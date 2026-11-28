@@ -232,7 +232,9 @@
       filtered = rows.filter((r) => kind === "all" || r.kind === kind),
       shown = filtered.slice(0, ui.limit || 30);
     const family = h.partner ? `${h.stage} · ${h.partner.name}` : p.marital;
-    const header = `<header class="mp-hero">${art("terrace")}<div class="mp-identity"><div class="mp-portrait">${g.TLCareerEntry.portrait(p)}</div><div><small>TOUCHLINE　/　 MANAGER DOSSIER</small><h2>${e(p.name)}</h2><strong>${e(status)}</strong><p>${e(active ? club.name : p.nation)} · Age ${age}</p></div></div></header><nav class="mp-tabs" aria-label="Profile sections">${button("overview", "Profile")}${button("history", "Biography & history")}</nav>`;
+    const sections = [["profile", "Profile"], ["career", "Career"], ["life", "Life"], ["history", "History"]];
+    const here = sections.some(([id]) => id === ui.tab) ? ui.tab : "profile";
+    const header = `<header class="mp-hero">${art("terrace")}<div class="mp-identity"><div class="mp-portrait">${g.TLCareerEntry.portrait(p)}</div><div><small>TOUCHLINE　/　 MANAGER DOSSIER</small><h2>${e(p.name)}</h2><strong>${e(status)}</strong><p>${e(active ? club.name : p.nation)} · Age ${age}</p></div></div></header><nav class="mp-tabs" aria-label="Profile sections">${sections.map(([id, label]) => `<button type="button" data-profile-view="${id}" aria-pressed="${here === id}">${label}</button>`).join("")}</nav>`;
     const name = p.name.split(" ")[0],
       spells = s.careerSpells || [],
       careerText = spells.length
@@ -240,7 +242,7 @@
         : "",
       partner = h.partner,
       homeText = partner?.met
-        ? `${name} met ${partner.name} at ${partner.met.place} on ${W.date(partner.met.day)}. ${h.stage === "Acquaintances" ? "They exchanged numbers and are getting to know each other." : h.stage === "Married" ? "They are now married." : "They are now dating."}`
+        ? `${name} met ${partner.name} at ${partner.met.place} on ${dayText(W.date(partner.met.day))}. ${h.stage === "Acquaintances" ? "They exchanged numbers and are getting to know each other." : h.stage === "Married" ? "They are now married." : "They are now dating."}`
         : partner
           ? `${partner.name} is part of ${name}’s life (${h.stage.toLowerCase()}).`
           : "";
@@ -271,70 +273,61 @@
       league = (W.table(nation, s.day) || []).find(r => r.name === club?.name) || null;
     } catch {}
     const founding = club?.owner
-      ? ` ${name} founded ${club.name}${club.nick ? ` (${club.nick})` : ""} and remains its owner. The FA registered the club on ${W.date(club.appointed)}${s.faDecision?.ok ? ` after the licence hearing` : ""}.`
+      ? ` ${name} founded ${club.name}${club.nick ? ` (${club.nick})` : ""} and remains its owner. The FA registered the club on ${dayText(W.date(club.appointed))}${s.faDecision?.ok ? ` after the licence hearing` : ""}.`
       : club
-        ? ` ${name} took charge of ${club.name} on ${W.date(club.appointed)}.`
+        ? ` ${name} took charge of ${club.name} on ${dayText(W.date(club.appointed))}.`
         : "";
     const seasonLine = league?.p
-      ? `The club has played ${league.p} league matches: ${league.w} won, ${league.d} drawn, ${league.l} lost, ${league.gs} scored and ${league.gc} conceded, sitting ${H_ordinal(league.rank)} with ${league.pts} points.`
+      ? `The club has played ${league.p} league matches: ${league.w} won, ${league.d} drawn, ${league.l} lost, ${league.gs} scored and ${league.gc} conceded, sitting ${H_ordinal(league.rank)} with ${league.pts} point${league.pts === 1 ? '' : 's'}.`
       : "";
+    const origin = `${p.name} began this career in ${p.nation} on ${dayText(W.date(start))}, ${p.path === "found" ? "with plans to found a club" : "looking for a club to manage"}.${founding}`;
+
+    /* Profile — who the manager is, said in two files and one line about now. */
+    const identity = `<article class="mp-card"><small>IDENTITY</small><h3>Personal file</h3>${factsList([
+      ["Home nation", p.nation],
+      ["Age", age],
+      ["Gender", p.gender],
+      ["Career background", p.job],
+      ["Home", g.TLFamilyPaths.titles[f.home] || f.home],
+      ["Relationship", family],
+      ["Children", f.kids.map((k) => `${k.name} (${g.TLFamilyPaths.age(k, s.day)})`).join(", ") || "None"],
+      ["Wellbeing", l.status],
+    ])}</article>`;
+    const dugout = `<article class="mp-card"><small>THE DUGOUT</small><h3>Managerial record</h3>${factsList([
+      ["Career started", dayText(W.date(start))],
+      ["Career route", p.path === "found" ? "Found a club" : "Apply to a team"],
+      ["Current role", status],
+      ["Club", active ? club.name : "No current club"],
+      ["Previous spells", spells.length],
+      ...(active ? [["Formation", s.tactic], ["Mentality", s.mentality || "Balanced"], ["First-team squad", s.roster.length]] : []),
+    ])}</article>`;
+    const nowCard = `<article class="mp-card mp-where"><small>WHERE YOU ARE NOW</small><h3>${e(todayText)}</h3><p>${e(nextSteps)}</p>${honoursPara}</article>`;
+
+    /* Career — the job: the club, the spells, and the public record of it. */
     const clubStats = active
-      ? `<article class="mp-card"><small>CLUB AT A GLANCE</small><h3>${e(club.name)}</h3>${factsList([["Role", club.owner ? "Founder & manager" : "First-team manager"], ["Appointed", W.date(club.appointed)], ["League position", league?.rank ? `#${league.rank} of the table` : "Season not started"], ["Record", league?.p ? `${league.p}P ${league.w}W ${league.d}D ${league.l}L` : "No matches played"], ["Squad", `${s.roster.length} players`], ["Backroom", `${(s.staff || []).length} appointments`], ["Club funds", W.money(s.fund)]])}<div class="mp-split"><button data-profile-view="history">Club story in your biography</button><button data-life="go" data-v="club">Open the club profile</button></div></article>`
-      : "";
-    const origin = `${p.name} began this career in ${p.nation} on ${W.date(start)}, ${p.path === "found" ? "with plans to found a club" : "looking for a club to manage"}.${founding}`,
-      chapter = `<article class="mp-card mp-story"><small>THE STORY SO FAR</small><h3>Biography</h3><p>${e(origin)} ${e(careerText)}</p><p>${e(todayText)}</p>${honoursPara}${homeText ? `<p>${e(homeText)}</p>` : ""}${kidsText ? `<p>${e(kidsText)}</p>` : ""}${seasonLine ? `<p><b>This season</b> ${e(seasonLine)}</p>` : ""}${first ? `<p><b>In football · ${W.date(first.day)}</b> ${e(first.text)}</p>` : ""}${social ? `<p><b>Off the pitch · ${W.date(social.day)}</b> ${e(social.text)}</p>` : ""}<p><b>What’s next</b> · ${e(nextSteps)}</p></article>`;
+      ? `<article class="mp-card"><small>CLUB AT A GLANCE</small><h3>${e(club.name)}</h3>${factsList([["Role", club.owner ? "Founder & manager" : "First-team manager"], ["Appointed", dayText(W.date(club.appointed))], ["League position", league?.rank ? `#${league.rank} of the table` : "Season not started"], ["Record", league?.p ? `${league.p}P ${league.w}W ${league.d}D ${league.l}L` : "No matches played"], ["Squad", `${s.roster.length} players`], ["Backroom", `${(s.staff || []).length} appointments`], ["Club funds", W.money(s.fund)]])}<div class="mp-split"><button data-life="go" data-v="club">Open the club profile</button><button data-life="go" data-v="competitions">Competitions</button></div></article>`
+      : `<article class="mp-card"><small>CLUB AT A GLANCE</small><h3>No current club</h3><p>${e(todayText)}</p><div class="mp-split"><button data-life="go" data-v="jobs">Open the job market</button></div></article>`;
+    const spellRows = [...spells, ...(club ? [{ club: club.name, from: club.appointed, until: l.exit?.day ?? s.day, founder: club.owner }] : [])];
+    const spellsCard = `<article class="mp-card"><small>CAREER RECORD</small><h3>Clubs you have managed</h3>${spellRows.length ? `<ul class="mp-spells">${spellRows.map((c) => `<li><b>${e(c.club)}</b><span>${e(dayText(W.date(c.from)))} – ${c.until ? e(dayText(W.date(c.until))) : "in post"}</span><em>${c.founder ? "Founded the club" : "Took charge"}</em></li>`).join("")}</ul>` : "<p>This is the first club of the career.</p>"}</article>`;
     const pressRows = (s.pressConferences || []).filter(c => ['answered', 'delegated', 'ended'].includes(c.status)).slice().sort((a,b)=>(b.answeredDay||b.endedDay||b.day)-(a.answeredDay||a.endedDay||a.day));
-    const pressHistory = `<section class="mp-card mp-press-history"><small>MEDIA &amp; PUBLIC RECORD</small><h3>Press conference history · ${pressRows.length}</h3>${pressRows.length ? pressRows.map(c => `<article class="mp-entry"><small>${e(W.date(c.answeredDay || c.endedDay || c.day))} · ${e(c.title)} · ${e(c.status)}</small><strong>${e(c.headline || c.title)}</strong><p>${e(c.club || s.club?.name || '')}${c.context?.opponent ? ` v ${e(c.context.opponent)}` : ''}${c.delegatedTo ? ` · handled by ${e(c.delegatedTo)}` : ''}</p>${c.questions.map(q => { const a = c.answers.find(x => x.questionId === q.id), j = g.TLMediaConference.byId[q.journalistId]; return `<details open><summary>${e(j?.name || 'Reporter')} · ${e(j?.publication || '')}: ${e(q.prompt)}</summary><p>${e(a?.quote || 'No answer recorded.')}</p></details>`; }).join('')}</article>`).join('') : '<p>No conference has been completed yet. Major football events may generate a media request.</p>'}</section>`;
-    const timeline = `${pressHistory}${chapter}${clubStats}<section class="mp-card"><small>FROM THE PRIVATE ARCHIVE</small><h3>Life history</h3><nav class="mp-filters" aria-label="History category">${Object.entries(
-      { all: "All chapters", ...labels },
-    )
-      .map(
-        ([k, v]) =>
-          `<button data-profile-kind="${k}" aria-pressed="${kind === k}">${v}</button>`,
-      )
-      .join(
-        "",
-      )}</nav><p>${filtered.length} recorded ${filtered.length === 1 ? "moment" : "moments"} · newest dates first</p>${shown.map((r, i) => `${!i || W.date(r.day).slice(0, 4) !== W.date(shown[i - 1].day).slice(0, 4) ? `<h4>${W.date(r.day).slice(0, 4)}</h4>` : ""}<article class="mp-entry ${r.kind}"><small><time>${W.date(r.day)}</time> · ${labels[r.kind]}</small><strong>${e(r.title)}</strong><p>${e(r.text)}</p></article>`).join("") || "<p>No moments in this chapter yet.</p>"}${shown.length < filtered.length ? "<button data-profile-more>Show older moments</button>" : ""}</section>`;
+    const pressHistory = `<section class="mp-card mp-press-history"><small>MEDIA &amp; PUBLIC RECORD</small><h3>Press conferences · ${pressRows.length}</h3>${pressRows.length ? `<div class="mp-press-list" data-wire-stream="press" data-wire-key="profile:press" data-wire-size="4" data-wire-size-phone="3" data-wire-noun="conferences">${pressRows.map(c => `<article class="mp-entry"><small>${e(dayText(W.date(c.answeredDay || c.endedDay || c.day)))} · ${e(c.title)} · ${e(c.status)}</small><strong>${e(c.headline || c.title)}</strong><p>${e(c.club || s.club?.name || '')}${c.context?.opponent ? ` v ${e(c.context.opponent)}` : ''}${c.delegatedTo ? ` · handled by ${e(c.delegatedTo)}` : ''}</p>${(c.questions || []).map(q => { const a = (c.answers || []).find(x => x.questionId === q.id), j = g.TLMediaConference.byId[q.journalistId]; return `<p class="mp-qa"><b>${e(j?.name || 'Reporter')}${j?.publication ? ` · ${e(j.publication)}` : ''}</b> “${e(q.prompt)}” <span>${e(a?.quote || 'No answer recorded.')}</span></p>`; }).join('')}</article>`).join("")}</div>` : '<p>No conference has been completed yet. Major football events may generate a media request.</p>'}</section>`;
+
+    /* Life — the home and the money, kept apart from the job. */
+    const money = `<article class="mp-card mp-wealth"><small>PERSONAL FINANCES</small><h3>Estimated net worth · ${W.money(wealth.total)}</h3><p>Available in your wallet: <b>${W.money(s.cash)}</b></p>${factsList(wealth.rows.filter(([,v],i)=>!i||v).map(([label,v])=>[label,W.money(v)]))}<p>Property and business equipment are valued at cost. Club funds and future income are excluded.</p><div class="mp-split"><button data-life="go" data-v="personal">Open personal accounts</button></div></article>`;
+    const home = `<article class="mp-card"><small>FAMILY AND HOME</small><h3>${e(g.TLFamilyPaths.titles[f.home] || f.home)}</h3>${factsList([["Relationship", family], ["Children", f.kids.length ? f.kids.map((k) => `${k.name} (${g.TLFamilyPaths.age(k, s.day)})`).join(", ") : "None"], ["Wellbeing", l.status]])}${homeText ? `<p>${e(homeText)}</p>` : ""}${kidsText ? `<p>${e(kidsText)}</p>` : ""}<div class="mp-split"><button data-life="go" data-v="household">Open household</button><button data-life="go" data-v="neighbourhood">Community</button></div></article>`;
+
+    /* History — the story in prose, then the archive a page at a time. */
+    const chapter = `<article class="mp-card mp-story"><small>THE STORY SO FAR</small><h3>Biography</h3><p>${e(origin)} ${e(careerText)}</p><p>${e(todayText)}</p>${honoursPara}${homeText ? `<p>${e(homeText)}</p>` : ""}${kidsText ? `<p>${e(kidsText)}</p>` : ""}${seasonLine ? `<p><b>This season</b> ${e(seasonLine)}</p>` : ""}${first ? `<p><b>In football · ${dayText(W.date(first.day))}</b> ${e(first.text)}</p>` : ""}${social ? `<p><b>Off the pitch · ${dayText(W.date(social.day))}</b> ${e(social.text)}</p>` : ""}<p><b>What’s next</b> · ${e(nextSteps.replace(/^Next: /, ''))}</p></article>`;
+    const archive = `<section class="mp-card mp-archive"><small>FROM THE PRIVATE ARCHIVE</small><h3>Life history</h3><nav class="mp-filters" aria-label="History category">${Object.entries({ all: "All chapters", ...labels }).map(([k, v]) => `<button data-profile-kind="${k}" aria-pressed="${kind === k}">${v}</button>`).join("")}</nav><p>${filtered.length} recorded ${filtered.length === 1 ? "moment" : "moments"} · newest dates first</p>${filtered.length ? `<div class="mp-timeline" data-wire-stream="moments" data-wire-key="profile:moments" data-wire-size="10" data-wire-size-phone="6" data-wire-noun="moments">${filtered.map((r) => `<article class="mp-entry ${r.kind}"><small><time>${e(dayText(W.date(r.day)))}</time> · ${labels[r.kind]}</small><strong>${e(r.title)}</strong><p>${e(r.text)}</p></article>`).join("")}</div>` : "<p>No moments in this chapter yet.</p>"}</section>`;
+    const save = `<article class="mp-card mp-save"><small>THIS DEVICE</small><h3>Save management</h3><p>Deleting the local profile removes this career from this browser only. Cloud saves and other careers stay untouched.</p><button class="cc-btn" data-remove-current>Delete local profile &amp; save</button></article>`;
     const switcher = `<nav class="profile-switch" aria-label="Switch profile"><button type="button" aria-pressed="false" data-life="go" data-v="club">Club profile</button><button type="button" aria-pressed="true" data-life="go" data-v="profile">Manager profile</button></nav>`;
-    return `<section class="manager-passport">${switcher}${header}${
-      ui.tab === "history"
-        ? timeline
-        : `<article class="mp-card mp-wealth"><small>PERSONAL FINANCES</small><h3>Estimated net worth · ${W.money(wealth.total)}</h3><p>Available in your wallet: <b>${W.money(s.cash)}</b></p><details open><summary>How this is calculated</summary>${factsList(wealth.rows.filter(([,v],i)=>!i||v).map(([label,v])=>[label,W.money(v)]))}<p>Property and business equipment are valued at cost. Club funds and future income are excluded.</p></details></article><div class="mp-grid"><article class="mp-card"><small>IDENTITY</small><h3>Personal file</h3>${factsList(
-            [
-              ["Home nation", p.nation],
-              ["Age", age],
-              ["Gender", p.gender],
-              ["Career background", p.job],
-              ["Home", g.TLFamilyPaths.titles[f.home] || f.home],
-              ["Relationship", family],
-              [
-                "Children",
-                f.kids
-                  .map((k) => `${k.name} (${g.TLFamilyPaths.age(k, s.day)})`)
-                  .join(", ") || "None",
-              ],
-              ["Wellbeing", l.status],
-            ],
-          )}</article><article class="mp-card"><small>THE DUGOUT</small><h3>Managerial record</h3>${factsList(
-            [
-              ["Career started", W.date(start)],
-              [
-                "Career route",
-                p.path === "found" ? "Found a club" : "Apply to a team",
-              ],
-              ["Current role", status],
-              ["Club", active ? club.name : "No current club"],
-              ["Previous spells", (s.careerSpells || []).length],
-              ...(active
-                ? [
-                    ["Formation", s.tactic],
-                    ["Mentality", s.mentality || "Balanced"],
-                    ["First-team squad", s.roster.length],
-                  ]
-                : []),
-            ],
-          )}</article></div><article class="mp-card"><small>PRIVATE JOURNAL</small><h3>Your life in football</h3><p>${e(origin)}</p><button data-profile-view="history">Read biography and history</button></article><details open class="mp-card"><summary>Save management</summary><p>This affects the local copy of this manager’s career.</p><button class="cc-btn" data-remove-current>Delete local profile &amp; save</button></details>`
-    }</section>`;
+    const body = {
+      profile: `<div class="mp-grid">${identity}${dugout}</div>${nowCard}${save}`,
+      career: `<div class="mp-grid">${clubStats}${spellsCard}</div>${pressHistory}`,
+      life: `<div class="mp-grid">${money}${home}</div>`,
+      history: `${chapter}${archive}`,
+    }[here];
+    return `<section class="manager-passport">${switcher}${header}${body}</section>`;
   }
   function renderWorld(s, id, clubHint = '') {
     const W = g.TLManagerLife, T = g.TLTechnical, e = g.TLClubUI.esc;

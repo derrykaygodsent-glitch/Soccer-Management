@@ -74,3 +74,22 @@ test("profile uses real identity and escaped biography, with navigable sections 
   );
   a.match(B.render(s, { tab: "history" }), /Opening chapter/);
 });
+
+test("the dossier is four named sections, and the archive is a page at a time", () => {
+  const s = start();
+  W.activate(s);
+  global.TLClubUI = { esc: (v) => String(v).replaceAll("<", "&lt;"), art: () => "" };
+  global.TLCareerEntry = { portrait: () => "<svg></svg>" };
+  s.household = { ...global.TLHousehold.read(s), log: Array.from({ length: 40 }, (_, i) => ({ day: i, text: `Moment ${i}` })) };
+  const tabs = [...B.render(s).matchAll(/data-profile-view="(\w+)" aria-pressed="(\w+)">([^<]+)</g)].map((m) => [m[1], m[2], m[3]]);
+  a.deepEqual(tabs, [["profile", "true", "Profile"], ["career", "false", "Career"], ["life", "false", "Life"], ["history", "false", "History"]]);
+  for (const tab of ["career", "life", "history"]) a.match(B.render(s, { tab }), new RegExp(`data-profile-view="${tab}" aria-pressed="true"`), `${tab} opens`);
+  a.match(B.render(s, { tab: "nonsense" }), /data-profile-view="profile" aria-pressed="true"/, "an unknown section falls back to the profile");
+  const history = B.render(s, { tab: "history" });
+  a.match(history, /data-wire-stream="moments" data-wire-key="profile:moments" data-wire-size="10" data-wire-size-phone="6" data-wire-noun="moments"/);
+  a.match(history, /Showing|Moment/, "the archive ships its rows");
+  a.doesNotMatch(history, /data-profile-more/, "no show-more button when the archive pages itself");
+  a.doesNotMatch(B.render(s), /<details/, "no collapsed disclosure left on the dossier");
+  a.match(B.render(s, { tab: "life" }), /PERSONAL FINANCES/);
+  a.doesNotMatch(B.render(s), /PERSONAL FINANCES/, "money lives in Life, not on the first screen");
+});
