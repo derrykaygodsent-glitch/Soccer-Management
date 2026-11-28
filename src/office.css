@@ -1237,3 +1237,60 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .board-equity>.br-register .br-split{grid-template-columns:minmax(0,1fr);row-gap:6px}
   .board-equity>h3,.board-equity>p,.board-equity>button{grid-column:1/-1}
 }
+/* Training room: the four panels were four equal columns, so the squad list — the only long one —
+   set the page height while the other three left holes under themselves. */
+.training-room .tr-table td[data-col="name"] small{display:inline;margin:0 0 0 8px;font-size:.72rem}
+@media(min-width:721px){.training-room .tr-table td[data-col="name"]{white-space:nowrap}}
+.training-room .tr-table td,.training-room .tr-table th{padding:4px 9px}
+.training-room .tr-table tr.tr-group th{padding:5px 9px}
+@media(min-width:1100px){
+  .training-room .cp-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.42fr) minmax(0,.95fr) minmax(0,.85fr)}
+  .training-room .cp-kpis>div{padding:8px 10px}
+  .training-room .cp-kpis b{font-size:1.15rem}
+  .training-room .cp-kpis small{font-size:.62rem}
+  .training-room .cp-kpis em{font-size:.66rem}
+  .training-room .org-agenda>p{margin:.4rem 0;line-height:1.45;font-size:12.5px}
+}
+@media(max-width:720px){
+  /* A report log is a log on a phone too. */
+  .staff-destination-reports .staff-destination-report{padding:.4rem .1rem}
+  .staff-destination-reports .staff-destination-report>div{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .staff-destination-reports .staff-destination-report>div>b{font-size:.78rem}
+  .staff-destination-reports .staff-destination-report small{font-size:9.5px;grid-column:auto;letter-spacing:0}
+  .staff-destination-reports .staff-destination-report>div>em{margin-left:auto;flex:none;font-size:9px}
+  .staff-destination-reports .staff-destination-report>div{gap:0 5px}
+  .staff-destination-reports .staff-destination-report>p{margin:.15rem 0 0;font-size:11.5px;line-height:1.35}
+  .staff-destination-reports>header p{margin:.2rem 0 .4rem;font-size:11.5px}
+  .training-room .tr-table[data-tl-table=cards] tr{padding:5px 9px;gap:1px 8px}
+  .training-room .tr-table[data-tl-table=cards] tr.tr-group{padding:0;margin-top:4px}
+  .training-room .tr-table[data-tl-table=cards] tr.tr-group th{padding:5px 9px}
+  .training-room .tr-table[data-tl-table=cards] th[data-col=name]{font-size:12px}
+  .training-room .tr-table[data-tl-table=cards] td[data-col=sharp],
+  .training-room .tr-table[data-tl-table=cards] td[data-col=fit]{font-size:11px}
+  .training-room .cp-grid{gap:6px}
+}
+/* Backroom accountability reads the same everywhere: one-line report rows, two to a desk. */
+@media(min-width:1100px){
+  .staff-destination-reports .staff-destination-log{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+  .staff-destination-reports .staff-destination-report{padding:.35rem .1rem}
+  .staff-destination-reports .staff-destination-report>div{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .staff-destination-reports .staff-destination-report>div>b{font-size:.8rem;white-space:nowrap}
+  .staff-destination-reports .staff-destination-report small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .staff-destination-reports .staff-destination-report>div>em{margin-left:auto;flex:none}
+  .staff-destination-reports .staff-destination-report>p{margin:.1rem 0 0;font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .staff-destination-reports .staff-assignments{gap:6px;margin:.4rem 0}
+  .staff-destination-reports .staff-assignment{padding:.35rem .5rem}
+  .staff-destination-reports>header p{margin:.2rem 0 .45rem;font-size:11.5px}
+  .dyn-room .org-agenda:not(:has(.dyn-player)) p{background:none;border:0;padding:0;margin:.3rem 0;line-height:1.45;font-size:12.5px;max-width:82ch}
+  .dyn-room>.org-cover{min-height:96px;padding:12px 18px}
+  .dyn-room>.org-cover h2{font-size:clamp(20px,2.4vw,26px);margin:2px 0 3px}
+  .dyn-room>.org-cover p{margin:0;font-size:12px}
+  .dyn-room .org-agenda h3{font-size:16px}
+}
+@media(min-width:1200px){
+  /* Seventeen dressing-room cards read better six across a desk than five. */
+  .dyn-room .dyn-players{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+  .dyn-room .dyn-player{padding:.55rem .6rem}
+  .dyn-room .dyn-player header b{font-size:13px}
+  .dyn-room .dyn-player .dyn-meta{font-size:.72rem}
+}
