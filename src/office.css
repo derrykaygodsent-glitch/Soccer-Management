@@ -1339,3 +1339,143 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .life-desk:has(.board-equity)>.org>.org-agenda{margin:0}
   .life-desk:has(.board-equity)>.org>.org-agenda .br-split{grid-template-columns:minmax(0,1fr);row-gap:6px}
 }
+
+/* ── Finance desk ───────────────────────────────────────────────────────────
+   2026-11-25 · personal capital panel, money plot and ledger read at desk size. */
+@media(min-width:1100px){
+  .lm-org .lm-chart-block{padding:8px 12px}
+  .lm-org .lm-chart-head{min-height:0;align-items:center}
+  .lm-org .lm-chart-head h3{font-size:15px;margin:0}
+  .lm-org .lm-view button{min-height:28px;padding:3px 9px;font-size:11.5px}
+  .lm-org .lm-range{margin:2px 0 4px;font-size:11.5px}
+  .lm-org .lm-bars{height:84px;padding-top:2px}
+  .lm-org .lm-bar span{font-size:10px}
+  .lm-org>.org-cover{padding:9px 18px;min-height:0}
+  .lm-org>.org-cover h2{font-size:clamp(19px,2.2vw,24px);margin:1px 0 2px}
+  .lm-org>.lm-overview{margin:.2rem 0 .3rem}
+  .lm-org .cp-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .lm-org .cp-kpis>div{padding:6px 9px}
+  .lm-org .cp-kpis b{font-size:15px}
+  .lm-org .cp-kpis small{font-size:9.5px}
+  .lm-org .lm-row{padding:.3rem 0}
+  .lm-org .lm-day h4{margin:.35rem 0 0;padding-bottom:.2rem}
+  .lm-org .lm-statement{margin-block:.2rem;padding:10px 14px}
+  .mp-card{padding:9px 12px}
+  .mp-card h3{font-size:15px;margin:1px 0 2px}
+  .mp-card p{margin:.2rem 0;font-size:12px;line-height:1.45}
+  .finance-side .venture-room header{padding:8px 14px}
+  .finance-side .venture-room header h3{font-size:18px;margin:1px 0 2px}
+  .finance-side .venture-room header p{margin:0;font-size:11.5px;line-height:1.4}
+  .finance-side .venture-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px 12px}
+  .finance-side .venture-grid article{padding:8px 10px}
+  .finance-side .venture-grid article h4{font-size:13px;margin:0 0 2px}
+  .finance-side .venture-grid article p{font-size:11.5px;line-height:1.42;margin:.15rem 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .finance-side .venture-grid article small{font-size:9.5px}
+  .finance-side .venture-grid button{min-height:30px;padding:4px 9px;font-size:11.5px;margin-top:2px}
+  .finance-side>.org-agenda{padding:10px 14px}
+  .finance-side>.org-agenda .org-cover{padding:8px 12px}
+  .finance-side>.org-agenda p{margin:.15rem 0;font-size:12px;line-height:1.45}
+  .finance-side>.org-agenda>.cc-btn{min-height:32px;padding:5px 10px;font-size:12px;margin-top:3px}
+}
+@media(min-width:1200px){
+  /* The ledger owns the left rail; the money desks sit beside it. */
+  .life-desk:has(.lm-org){display:grid!important;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)!important;column-gap:16px;row-gap:10px;align-items:start}
+  .life-desk:has(.lm-org)>p{margin:0}
+  .life-desk:has(.lm-org)>.org{grid-column:1;grid-row:1/span 3;margin:0}
+  .life-desk:has(.lm-org)>.arrival-brief{margin:0}
+  .life-desk:has(.lm-org)>.mp-card{margin:0}
+  .life-desk:has(.lm-org)>.finance-side{margin:0}
+}
+
+/* ── Finance + money panels, phone ─────────────────────────────────────────
+   2026-11-25 · one-line ledger movements, tighter money cards on the road. */
+@media(max-width:720px){
+  .life-desk .lm-statement{padding:.6rem .75rem;margin-block:.5rem}
+  .life-desk .lm-row{padding:.32rem 0;column-gap:.35rem}
+  .life-desk .lm-row b{font-size:.84rem;line-height:1.3}
+  .life-desk .lm-purpose small{font-size:.66rem}
+  .life-desk .lm-amount{font-size:.84rem}
+  .life-desk .lm-mark{width:22px;height:22px;font-size:.6rem}
+  .life-desk .lm-day h4{margin:.4rem 0 0;padding-bottom:.15rem;font-size:.74rem}
+  .life-desk .lm-statement>header h3{font-size:1.02rem;margin:.1rem 0}
+  .life-desk .lm-day{margin-block:.2rem}
+  .life-desk .mp-card{padding:.7rem .8rem}
+  .life-desk .mp-card h3{font-size:1.05rem;margin:.1rem 0}
+  .life-desk .mp-card p{font-size:.82rem;line-height:1.45;margin:.18rem 0}
+  .life-desk .venture-room header{padding:.7rem .85rem}
+  .life-desk .venture-room header h3{font-size:1.12rem;margin:.1rem 0}
+  .life-desk .venture-room header p{font-size:.78rem;line-height:1.4;margin:0}
+  .life-desk .venture-grid{gap:.45rem;padding:.5rem .65rem}
+  .life-desk .venture-grid article{padding:.55rem .65rem}
+  .life-desk .venture-grid article h4{font-size:.9rem;margin:0 0 .12rem}
+  .life-desk .venture-grid article p{font-size:.79rem;line-height:1.4;margin:.14rem 0}
+  .life-desk .venture-grid article small{font-size:.62rem}
+  .life-desk .venture-grid button{min-height:34px;padding:.3rem .55rem;font-size:.78rem;margin-top:.1rem}
+  .life-desk .arrival-brief{padding:.55rem .7rem;margin:.55rem 0}
+  .life-desk .arrival-brief h3{font-size:.94rem;margin:.1rem 0}
+  .life-desk .arrival-brief li{padding:.15rem 0}
+}
+
+/* ── Training room, phone ──────────────────────────────────────────────────
+   2026-11-25 · squad readiness reads one line a player; the week gets a grid. */
+@media(max-width:720px){
+  .life-desk .tr-week{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .life-desk .tr-day{flex-direction:column;gap:1px;padding:3px 2px;min-height:0}
+  .life-desk .tr-day small{font-size:9px}
+  .life-desk .tr-chip{font-size:9.5px;padding:1px 3px}
+  .life-desk .cp-actions{flex-wrap:nowrap}
+  .life-desk .cp-actions button{flex:1 1 0;min-width:0;font-size:.74rem;line-height:1.2;padding:.32rem .4rem;min-height:0}
+  .life-desk .tr-table[data-tl-table=cards] tr{padding:2px 6px;gap:0 6px}
+  .life-desk .tr-table[data-tl-table=cards] tr.tr-group{padding:0}
+  .life-desk .tr-table td{padding:2px 6px}
+  .life-desk .tr-table td[data-col=name]{display:flex;align-items:baseline;gap:5px;min-width:0}
+  .life-desk .tr-table td[data-col=name]>button{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .life-desk .tr-table td[data-col=name]>small{margin:0;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:1.2}
+  .life-desk .tr-table td[data-col=sharp],.life-desk .tr-table td[data-col=fit]{font-size:10.5px}
+  .life-desk .tr-table td[data-col=status] .dv-tag{font-size:9px;padding:1px 4px;white-space:nowrap}
+  .life-desk .tr-table tr.tr-group th{padding:2px 6px;font-size:9.5px}
+}
+
+/* ── Job market, phone ─────────────────────────────────────────────────────
+   2026-11-25 · the money panels, shifts and press list shed their air. */
+@media(max-width:720px){
+  :is(.work-hub,.life-desk,.guide-hub) .venture-room>header{padding:.6rem .75rem}
+  :is(.work-hub,.life-desk,.guide-hub) .venture-room>header h3{font-size:1.05rem;margin:.05rem 0}
+  :is(.work-hub,.life-desk,.guide-hub) .venture-room>header p{font-size:.75rem;line-height:1.35;margin:0}
+  :is(.work-hub,.life-desk,.guide-hub) .venture-room>header small{font-size:.6rem}
+  :is(.work-hub,.life-desk,.guide-hub) .venture-kpis>div{padding:.35rem .5rem}
+  :is(.work-hub,.life-desk,.guide-hub) .venture-kpis b{font-size:.98rem}
+  :is(.work-hub,.life-desk,.guide-hub) .venture-grid{gap:.4rem;padding:.45rem .6rem}
+  :is(.work-hub,.life-desk,.guide-hub) .venture-grid article{padding:.5rem .6rem}
+  :is(.work-hub,.life-desk,.guide-hub) .venture-grid article h4{font-size:.86rem;margin:0 0 .1rem}
+  :is(.work-hub,.life-desk,.guide-hub) .venture-grid article p{font-size:.76rem;line-height:1.38;margin:.12rem 0}
+  :is(.work-hub,.life-desk,.guide-hub) .venture-grid article small{font-size:.6rem}
+  :is(.work-hub,.life-desk,.guide-hub) .venture-grid article button{min-height:32px;padding:.25rem .5rem;font-size:.75rem;margin-top:.1rem}
+  :is(.work-hub,.life-desk) .shift-card{padding:.55rem .65rem;gap:.15rem}
+  :is(.work-hub,.life-desk) .shift-card>strong{font-size:1.05rem}
+  :is(.work-hub,.life-desk) .shift-card p{font-size:.76rem;line-height:1.4;margin:.1rem 0}
+  :is(.work-hub,.life-desk) .shift-card small{font-size:.58rem}
+  :is(.work-hub,.life-desk) .shift-card button{min-height:32px;padding:.25rem .5rem;font-size:.75rem}
+  :is(.work-hub,.life-desk) .shift-grid{gap:.45rem;padding:.6rem}
+  .media-desk>header{padding:.6rem .75rem}
+  .media-desk>header h2{font-size:1.15rem;margin:.1rem 0}
+  .media-desk>header p{font-size:.78rem;line-height:1.4;margin:.1rem 0}
+  .media-desrek,.media-reputation-grid{gap:.3rem}
+  .media-reputation-grid>div{padding:.35rem .5rem}
+  .media-reputation-grid small{font-size:.58rem}
+  .media-reputation-grid b{font-size:.95rem}
+  .media-reporters{margin:.3rem 0}
+  .media-reporter-row{padding:.3rem .45rem;gap:.45rem}
+  .media-reporter-row .media-avatar{width:20px;height:20px;font-size:.6rem}
+  .media-reporter-row b{font-size:.8rem}
+  .media-reporter-row small{font-size:.62rem;line-height:1.3}
+}
+@media(max-width:720px){
+  :is(.work-hub,.life-desk) .shift-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  :is(.work-hub,.life-desk,.guide-hub) .venture-grid article p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .media-reporter-row{padding:.22rem .3rem;gap:.4rem;min-height:0}
+  .media-reporter-row>div{display:flex;align-items:baseline;gap:.35rem;min-width:0}
+  .media-reporter-row>div b{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .media-reporter-row>div small{font-size:.6rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .media-reporter-row>span:last-child{font-size:.6rem}
+}
