@@ -1207,3 +1207,33 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 
 .rec-desk>.rec-banner p{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px}
 .rec-desk>.rec-banner p svg{flex:none;width:14px;height:14px}
+@media(max-width:600px){
+  /* Dressing room on a phone: two players a row, each figure on its own line with its meter. */
+  .dyn-room .dyn-players{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .dyn-room .dyn-player{padding:.45rem .5rem}
+  .dyn-room .dyn-player header{flex-direction:column;align-items:flex-start;gap:1px}
+  .dyn-room .dyn-player header b{font-size:12.5px;line-height:1.2}
+  .dyn-room .dyn-player header small{font-size:10px}
+  .dyn-room .dyn-player .dv-tag{font-size:9px;padding:1px 5px;align-self:flex-start}
+  .dyn-room .dyn-player .dyn-meta{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;margin:.28rem 0 0;font-size:10.5px;line-height:1.2}
+  .dyn-room .dyn-player .dyn-meta>span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+  .dyn-room .dyn-player>.dyn-meta:nth-of-type(2){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dyn-room .dyn-player .dyn-meter{width:2.6rem;height:5px;flex:none;margin:0}
+  .dyn-room .dyn-player .dyn-reason{font-size:10.5px;line-height:1.3;margin:.2rem 0 0;color:#a9bdc9}
+  .dyn-room .dyn-player .dyn-actions button{font-size:10.5px;min-height:26px;padding:3px 6px}
+}
+/* Boardroom: the valuation and the share register are one subject — they sit side by side, and the
+   panel prose stops being a stack of tinted boxes. */
+.life-desk:has(.board-equity) .org-agenda>p,.life-desk:has(.board-equity) .board-equity>p,
+.life-desk:has(.board-equity) .board-equity details>p{background:none;border:0;padding:0;margin:.3rem 0;line-height:1.45;font-size:12.5px}
+.life-desk:has(.board-equity) .org-agenda h3{font-size:16px}
+.life-desk:has(.board-equity) details{margin:.35rem 0}
+.life-desk:has(.board-equity) summary{padding-block:4px}
+@media(min-width:1100px){
+  .board-equity{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);column-gap:14px;row-gap:6px;align-content:start}
+  .board-equity>header{grid-column:1;align-self:start}
+  .board-equity>details{grid-column:1}
+  .board-equity>.br-register{grid-column:2;grid-row:1/span 2;align-self:start;margin:0}
+  .board-equity>.br-register .br-split{grid-template-columns:minmax(0,1fr);row-gap:6px}
+  .board-equity>h3,.board-equity>p,.board-equity>button{grid-column:1/-1}
+}
