@@ -653,3 +653,48 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .mp-archive .mp-timeline{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
   .mp-archive .mp-timeline>.wire-pager{grid-column:1/-1}
 }
+/* People: a network you can filter, one row a person, two rows across a desk. */
+.people-desk{max-width:1160px;width:100%;margin:auto;display:grid;gap:12px}
+.people-desk .org-cover{border-radius:14px}
+.people-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.people-summary div{background:#141c26;border:1px solid #2a3543;border-radius:12px;padding:12px 16px;display:grid;gap:2px}
+.people-summary small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#93a1b1;font-weight:700}
+.people-summary b{font-size:24px;line-height:1.1}
+.people-summary em{font-style:normal;color:#93a1b1;font-size:13px}
+.people-nav,.people-places{display:flex;gap:6px;flex-wrap:wrap}
+.people-nav button,.people-places button{appearance:none;background:#141c26;border:1px solid #2a3543;border-radius:999px;color:#c6d4e2;font:inherit;font-size:13px;font-weight:600;padding:7px 13px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.people-nav button[aria-pressed="true"],.people-places button[aria-pressed="true"]{background:#20303c;border-color:#dafa8a;color:#dafa8a}
+.people-nav button small{opacity:.75;font-weight:700}
+.people-places button{font-weight:500;background:none;color:#93a1b1}
+.people-list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.person-card{background:#141c26;border:1px solid #2a3543;border-radius:12px;padding:12px 16px;display:grid;gap:4px;align-content:start}
+.person-card header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.person-card header b{font-size:15px}
+.person-status{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:#c6d4e2;white-space:nowrap}
+.person-status-promised{background:rgba(200,241,105,.16);color:#dafa8a}
+.person-status-squad{background:rgba(120,200,255,.14);color:#9fd2ff}
+.person-status-trial{background:rgba(255,190,120,.14);color:#ffcf9d}
+.person-status-kept{background:rgba(160,255,190,.12);color:#a8f0c4}
+.person-where{margin:0;color:#93a1b1;font-size:13px}
+.person-last{margin:0;color:#c6d4e2;font-size:13px}
+.person-last time{color:#93a1b1}
+.person-due{margin:0;font-size:13px;color:#dafa8a}
+.person-due-late{color:#ffb0b0}
+.person-card footer{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.person-card footer button{appearance:none;background:none;border:1px solid #2a3543;border-radius:8px;color:#c6d4e2;font:inherit;font-size:13px;padding:5px 11px;min-height:32px;cursor:pointer}
+.people-none{margin:0;color:#93a1b1}
+.people-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(min-width:1000px){
+  .people-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .people-list>.wire-pager{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .people-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .people-summary div{padding:9px 10px}
+  .people-summary b{font-size:19px}
+  .people-summary em{font-size:11px;line-height:1.3}
+  .people-summary small{font-size:10px}
+  .people-nav,.people-places{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .people-nav button,.people-places button{white-space:nowrap;min-height:44px}
+  .person-card footer button{min-height:40px}
+}
