@@ -1782,3 +1782,55 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .dyn-room:not(:has(.dyn-player))>.staff-destination-reports .staff-destination-report>*{min-width:0;white-space:normal;overflow-wrap:anywhere}
   .dyn-room:not(:has(.dyn-player))>.staff-destination-reports .staff-assignments{grid-template-columns:minmax(0,1fr)}
 }
+@media(min-width:1100px){
+  /* Boardroom: the valuation sits beside the vote, the candidate list runs under both. */
+  .life-desk:has(.board-equity)>.org>.board-equity{grid-column:1;grid-row:2}
+  .life-desk:has(.board-equity)>.org>.org-agenda:has(.br-minutes){grid-column:2;grid-row:2;margin:0}
+  .life-desk:has(.board-equity)>.org>.br-network{grid-column:1/-1;grid-row:3}
+}
+@media(min-width:1100px){
+  .life-desk:has(.board-equity)>.org>.board-equity .br-register .br-split{grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:12px}
+  .life-desk:has(.board-equity)>.org>.board-equity .br-register .br-table th,.life-desk:has(.board-equity)>.org>.board-equity .br-register .br-table td{padding:3px 7px;font-size:12px}
+  .life-desk:has(.board-equity)>.org>.board-equity .br-register .br-table th[data-col=holder]{white-space:nowrap}
+  .life-desk:has(.board-equity)>.org>.board-equity .br-pane{padding:8px 12px}
+  .life-desk:has(.board-equity)>.org>.board-equity .br-pane>h3{font-size:15px;margin:1px 0}
+  .life-desk:has(.board-equity)>.org>.board-equity .br-pane>p{margin:.15rem 0;font-size:11.5px;line-height:1.4}
+  .life-desk:has(.board-equity)>.org>.board-equity .br-pane .br-facts{gap:2px;margin:.15rem 0}
+  .life-desk:has(.board-equity)>.org>.board-equity .br-pane .br-facts>div{padding:1px 0}
+}
+@media(min-width:1100px){
+  .rec-desk>.staff-destination-reports{grid-column:1;grid-row:2/span 2}
+  .rec-desk>details.rec-box{grid-column:2;grid-row:2}
+  .rec-desk>section.rec-box:nth-of-type(2){grid-column:2;grid-row:3}
+  .rec-desk>section.rec-box:nth-of-type(3){grid-column:1;grid-row:4}
+  .rec-desk>section.rec-box:nth-of-type(4){grid-column:2;grid-row:4}
+  .rec-board .tl-table-sort{min-height:0;margin:2px 0}
+  .rec-board .tl-col-views{margin:0 0 3px}
+  .rec-board .br-table td,.rec-board table td,.rec-board table th{padding:3px 7px;font-size:12px}
+  .rec-board table thead th{padding:4px 7px;font-size:10.5px}
+}
+@media(max-width:720px){
+  .life-desk:has(.board-equity) .board-equity>header{padding:.5rem .65rem}
+  .life-desk:has(.board-equity) .board-equity>header small{font-size:.58rem}
+  .life-desk:has(.board-equity) .board-equity>header h2{font-size:1.02rem;margin:0 0 1px}
+  .life-desk:has(.board-equity) .board-equity>header strong,.life-desk:has(.board-equity) .board-equity>header b{font-size:1.5rem}
+  .life-desk:has(.board-equity) .br-register{padding:.55rem .65rem}
+  .life-desk:has(.board-equity) .br-register>h3{font-size:1rem;margin:.1rem 0}
+  .life-desk:has(.board-equity) .br-register>p{margin:.15rem 0;font-size:.74rem;line-height:1.4}
+  .life-desk:has(.board-equity) .br-pane{padding:.5rem .65rem}
+  .life-desk:has(.board-equity) .br-pane>h3{font-size:.95rem}
+  .life-desk:has(.board-equity) .br-pane .br-facts{gap:0;margin:.1rem 0}
+  .life-desk:has(.board-equity) .br-pane .br-facts>div{padding:0}
+  .life-desk:has(.board-equity) .br-offers{margin:.15rem 0;gap:4px}
+  .life-desk:has(.board-equity) .br-offers button{min-height:30px;padding:.25rem .45rem;font-size:.72rem}
+  .life-desk:has(.board-equity) .org-agenda .org-agenda{padding:.4rem .55rem}
+  .life-desk:has(.board-equity) .br-minutes th,.life-desk:has(.board-equity) .br-minutes td{padding:2px 5px;font-size:.68rem;line-height:1.3}
+}
+@media(max-width:720px){
+  .life-desk .tr-table[data-tl-table=cards] tr{grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;column-gap:6px;row-gap:0}
+  .life-desk .tr-table[data-tl-table=cards] tr>*{grid-column:auto;padding:0}
+  .life-desk .tr-table[data-tl-table=cards] td[data-col=name]{overflow:hidden}
+  .life-desk .tr-table[data-tl-table=cards] td[data-col=name]>button{font-size:.74rem}
+  .life-desk .tr-table[data-tl-table=cards] td[data-col=name]>small{font-size:.56rem}
+  .life-desk .tr-table[data-tl-table=cards] td[data-col=sharp],.life-desk .tr-table[data-tl-table=cards] td[data-col=fit]{font-size:.6rem;white-space:nowrap}
+}
