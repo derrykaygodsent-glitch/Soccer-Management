@@ -1174,3 +1174,36 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .lm-org .lm-statement nav button{padding:.35rem .6rem;font-size:.74rem}
   .lm-org .lm-more{margin:.4rem auto 0}
 }
+/* Scouting: the toolbar came out as three full-width buttons (every button in the board inherited
+   the row-card grid), and four explainers each took a whole width to hold one paragraph. */
+.rec-board .tl-col-views{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rec-board .tl-col-views button,.rec-board .tl-table-sort button{width:auto;display:inline-flex;grid-template-columns:none;align-items:center;justify-content:center;border-bottom:1px solid #24384a;border-radius:4px;text-align:center}
+.rec-board .tl-col-views .tl-col-views-label{width:auto;display:inline-flex}
+.rec-board .tl-col-views .tl-col-view-select{width:auto;min-width:118px;height:26px;border-bottom:1px solid #24384a;border-radius:4px;background:#0e1a26;color:#dbe7ef}
+@media(min-width:1100px){
+  .rec-desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start;min-width:0}
+  .rec-desk>.rec-banner,.rec-desk>.staff-destination-reports,.rec-desk>.rec-switch,.rec-desk>.directory-filters,.rec-desk>.rec-board{grid-column:1/-1}
+  .rec-desk>.rec-box{margin:0;min-width:0}
+  .rec-desk>.rec-banner{min-height:96px;padding:12px 18px}
+  .rec-desk>.rec-banner h2{font-size:clamp(20px,2.4vw,26px);margin:2px 0 3px}
+  .rec-desk>.rec-banner p{margin:0;font-size:12px}
+  .rec-desk>.rec-box>p{background:none;border:0;padding:0;margin:.35rem 0 .55rem;max-width:none;font-size:12.5px;line-height:1.45;color:#c6d6e2}
+  .rec-desk>.rec-box>h3{margin:0 0 3px;font-size:15px;letter-spacing:-.01em;color:#eef5fa}
+  .rec-desk>.rec-box>small{display:block;margin-bottom:3px}
+  .rec-desk>.rec-box>button{margin-top:2px}
+  /* The report log is a log, not a stack of cards. */
+  .rec-desk .staff-destination-log{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+  .rec-desk .staff-destination-report{padding:.35rem .1rem}
+  .rec-desk .staff-destination-report>div{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .rec-desk .staff-destination-report>div>b{font-size:.8rem;white-space:nowrap}
+  .rec-desk .staff-destination-report small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rec-desk .staff-destination-report>div>em{margin-left:auto;flex:none}
+  .rec-desk .staff-destination-report>p{margin:.1rem 0 0;font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rec-desk .staff-assignments{gap:6px;margin:.4rem 0}
+  .rec-desk .staff-assignment{padding:.35rem .5rem}
+  .rec-desk .directory-filters{gap:6px}
+  .rec-desk .directory-filters input[type="search"],.rec-desk .directory-filters input[type="text"]{min-width:210px}
+}
+
+.rec-desk>.rec-banner p{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px}
+.rec-desk>.rec-banner p svg{flex:none;width:14px;height:14px}
