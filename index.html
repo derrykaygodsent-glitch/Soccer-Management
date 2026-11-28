@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="91b8ff6a0b7cb0471868">
+  <meta name="tl-build" content="519dc0a2923019e81812">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26 — canonical design tokens (Phase 0)
@@ -3558,6 +3558,94 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 @media(min-width:1100px){
   .kit-office .kit-table-card table.directory-table td,.kit-office .kit-table-card table.directory-table th,
   .kit-office .kit-table-card table td,.kit-office .kit-table-card table th{padding:2px 7px}
+}
+
+/* ── Football intelligence, phone ──────────────────────────────────────────
+   2026-11-25 · a dossier result is a name and a line of facts, not three. */
+@media(max-width:720px){
+  .football-intelligence>.org-cover{min-height:0;padding:10px 14px}
+  .football-intelligence>.org-cover h2{font-size:1.25rem;margin:1px 0}
+  .football-intelligence>.org-cover p{margin:0;font-size:.78rem;line-height:1.4}
+  .dossier-tabs{flex-wrap:nowrap;overflow-x:auto;padding:2px}
+  .dossier-tabs .dossier-tab{min-height:32px;padding:.25rem .55rem;font-size:.72rem;white-space:nowrap}
+  .dossier-search{padding:.45rem .55rem;gap:4px}
+  .dossier-search label{font-size:.72rem}
+  .dossier-search input{min-height:34px;padding:.25rem .5rem}
+  .dossier-search button{min-height:32px;padding:.25rem .55rem;font-size:.74rem}
+  .dossier-live-note{margin:.2rem 0;font-size:.72rem;line-height:1.4}
+  .dossier-results{gap:4px}
+  .dossier-result{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px;padding:.35rem .5rem;min-height:0}
+  .dossier-result small{font-size:.6rem;line-height:1.3}
+  .dossier-result strong{font-size:.82rem;line-height:1.3}
+  .dossier-result span{font-size:.68rem;line-height:1.3}
+  .dossier-content>.tl-range{margin:.2rem 0;font-size:.68rem}
+  .dossier-content>.tl-more{min-height:34px}
+}
+
+/* ── Scouting, phone ───────────────────────────────────────────────────────
+   2026-11-25 · the filter sheet goes two across; the log reads one line. */
+@media(max-width:720px){
+  .rec-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:end}
+  .rec-filters>label{gap:2px;min-height:0}
+  .rec-filters>label span,.rec-filters>label small{font-size:.62rem;line-height:1.25}
+  .rec-filters input,.rec-filters select,.rec-filters button{min-height:30px;padding:.2rem .4rem;font-size:.72rem}
+  .rec-desk>.staff-destination-reports{padding:.55rem .7rem;margin:0}
+  .rec-desk>.staff-destination-reports>header{padding:0 0 4px}
+  .rec-desk>.staff-destination-reports>header h3{font-size:.95rem;margin:0}
+  .rec-desk>.staff-destination-reports>header p{font-size:.72rem;line-height:1.4;margin:.1rem 0}
+  .staff-assignments{gap:5px}
+  .staff-assignment{padding:.4rem .5rem;gap:1px}
+  .staff-assignment p,.staff-assignment small{font-size:.66rem;line-height:1.35;margin:0}
+  .staff-destination-log{margin-top:5px;gap:2px}
+  .staff-destination-report,.rec-desk .staff-destination-report{padding:.2rem 0;gap:1px .4rem;min-height:0}
+  .staff-destination-report small,.staff-destination-report span{font-size:.62rem;line-height:1.3}
+  .rec-desk>.rec-box{padding:.6rem .7rem}
+  .rec-desk>.rec-box>h3{font-size:.92rem;margin:0 0 2px}
+  .rec-desk>.rec-box>p{margin:.2rem 0;font-size:.76rem;line-height:1.4}
+  .rec-desk>.rec-box>small{font-size:.58rem;margin-bottom:1px}
+  .rec-board>.recq-head{padding:6px 8px;min-height:0}
+  .rec-board>.recq-head h3{font-size:.98rem;margin:0}
+  .rec-board .tl-table-sort{min-height:0;margin:2px 0;align-items:center;gap:6px}
+  .rec-board .tl-col-views{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;margin:0}
+  .rec-board .tl-col-btn{min-height:24px;padding:2px 7px;font-size:.64rem;white-space:nowrap}
+}
+@media(max-width:720px){
+  :is(.work-hub,.life-desk) .media-desk>header{padding:.5rem .6rem}
+  :is(.work-hub,.life-desk) .media-desk>header h2{font-size:1.06rem;margin:.05rem 0}
+  :is(.work-hub,.life-desk) .media-desk>header p{font-size:.74rem;line-height:1.38;margin:.1rem 0}
+  :is(.work-hub,.life-desk) .media-reputation-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  :is(.work-hub,.life-desk) .media-reputation-grid>div{padding:.3rem .4rem}
+  :is(.work-hub,.life-desk) .media-reporters{margin:.2rem 0;gap:0}
+  :is(.work-hub,.life-desk) .media-reporter-row{flex-wrap:nowrap;align-items:center;gap:.35rem;padding:.15rem .25rem;min-height:0}
+  :is(.work-hub,.life-desk) .media-reporter-row>div{display:flex;align-items:baseline;gap:.3rem;min-width:0;flex:1 1 auto;overflow:hidden}
+  :is(.work-hub,.life-desk) .media-reporter-row>div b{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  :is(.work-hub,.life-desk) .media-reporter-row>div small{font-size:.58rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  :is(.work-hub,.life-desk) .media-reporter-row>span:last-child{font-size:.58rem;white-space:nowrap}
+  :is(.work-hub,.life-desk) .job-market-heading{padding:.55rem .65rem;gap:4px}
+  :is(.work-hub,.life-desk) .job-market-heading h3{font-size:1.05rem;margin:.05rem 0}
+  :is(.work-hub,.life-desk) .job-market-heading p{font-size:.74rem;line-height:1.38;margin:.1rem 0}
+  :is(.work-hub,.life-desk) .job-market-count{padding:2px 0 4px}
+  :is(.work-hub,.life-desk) .job-offer-grid{gap:.45rem;margin-top:.3rem}
+  :is(.work-hub,.life-desk) .job-vacancy-heading{margin:.3rem 0;font-size:.8rem}
+  :is(.work-hub,.life-desk) .venture-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+}
+@media(max-width:720px){
+  .life-desk .arrival-brief details>summary{padding:.3rem 0;font-size:.74rem}
+  .life-desk .arrival-brief details ul{margin:.2rem 0 0;gap:0}
+  .life-desk .arrival-brief details li{padding:.15rem 0;font-size:.72rem;line-height:1.35}
+  .dev-page .cp-kpis>div{padding:.4rem .55rem}
+  .dev-page .cp-kpis b{font-size:.98rem}
+  .dev-page .cp-kpis small{font-size:.6rem}
+  .dev-page .dv-card{padding:.45rem .55rem}
+  .dev-page .dv-card header{gap:3px;min-height:0}
+  .dev-page .dv-card header b{font-size:.8rem}
+  .dev-page .dv-card header small{font-size:.6rem}
+  .dev-page .dv-card .dv-bar{min-height:0;padding:2px 0}
+  .dev-page .dev-ceiling-note{margin:.1rem 0;font-size:.66rem;line-height:1.35}
+  .dev-page .dv-meta{margin:.1rem 0;font-size:.64rem;line-height:1.35}
+  .dev-page .dev-progress{margin:.2rem 0;gap:2px}
+  .dev-page .dev-progress>div,.dev-page .dev-progress>li{padding:.1rem 0;font-size:.66rem;line-height:1.3}
+  .dev-page .dv-advice{margin:.15rem 0 0;font-size:.68rem;line-height:1.35}
 }
 
 /* Shared reading rhythm. Never change the typeface, size, match canvas, table rows or HUD. */
