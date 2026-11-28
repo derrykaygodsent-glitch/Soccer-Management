@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="1f19e6e4ee522a31c0e6">
+  <meta name="tl-build" content="a2ca08d09dded11a802c">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26 — canonical design tokens (Phase 0)
@@ -3032,6 +3032,46 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .work-hub .media-reporter-row{flex-wrap:wrap;padding:6px 2px}
   .work-hub .media-reporter-row>div{flex-direction:column;align-items:flex-start;gap:1px}
   .work-hub .media-reporter-row>span:last-child{width:100%;padding-left:33px}
+}
+/* Club account: the four contribution amounts sit on one line, and the personal investments and
+   the club's commercial income share a row instead of each taking a full width of their own. */
+.lm-contribute{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 2px}
+.lm-contribute button{width:auto;margin:0}
+.finance-side{display:grid;gap:10px;min-width:0}
+.finance-side .venture-room,.finance-side .org-agenda{margin:0}
+.venture-grid article>small{display:block;margin-top:5px}
+.life-desk .lm-row{padding:.5rem 0}
+.life-desk .lm-day h4{margin-top:.7rem}
+.life-desk .lm-statement h3{margin:.2rem 0 .6rem;font-size:1.2rem}
+.life-desk .lm-period button{min-height:34px;padding:.3rem .7rem}
+.life-desk .lm-statement{margin-block:.7rem;padding:12px 14px}
+@media(min-width:1100px){
+  .finance-side{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:start}
+  .finance-side>.venture-room{grid-row:span 2}
+}
+@media(min-width:1100px){
+  /* The statement is the page; the chart and the runway are its margin notes. */
+  .lm-org{display:grid;grid-template-columns:minmax(0,1fr);row-gap:8px;align-items:start}
+  .lm-org>.lm-overview,.lm-org>.lm-runway,.lm-org>.lm-contribute{margin:0}
+  /* Three days of movements read across a desk, not down it. */
+  .lm-org>.lm-statement{column-count:2;column-gap:24px;column-rule:1px solid #2c3d4c}
+  .lm-org>.lm-statement>header,.lm-org>.lm-statement>nav,.lm-org>.lm-statement>.lm-more,.lm-org>.lm-statement>.lm-empty{column-span:all}
+  .lm-org>.lm-statement>.lm-days{column-span:all}
+  .lm-org .lm-day{break-inside:avoid}
+  .lm-org .lm-row{padding:.3rem 0;column-gap:.5rem}
+  .lm-org .lm-purpose{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .lm-org .lm-purpose b{font-size:.86rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lm-org>.org-cover{min-height:92px;padding:11px 18px}
+  .lm-org>.org-cover>b{width:46px;height:46px;margin:0 5%;border-width:4px;font-size:19px}
+  .lm-org>.org-cover h2{font-size:clamp(20px,2.4vw,26px);margin:2px 0 3px}
+  .lm-org>.org-cover p{margin:0;font-size:12px}
+  .lm-org .lm-purpose small{margin:0;font-size:.7rem;white-space:nowrap}
+  .lm-org .lm-mark{width:20px;height:20px;font-size:.62rem}
+  .lm-org .lm-day h4{margin:.5rem 0 0;padding-bottom:.25rem;font-size:.78rem}
+  .lm-org .lm-amount{font-size:.86rem}
+  .lm-org .lm-statement>header>small{font-size:.66rem}
+  .lm-org .lm-statement nav button{padding:.35rem .6rem;font-size:.74rem}
+  .lm-org .lm-more{margin:.4rem auto 0}
 }
 
 /* Shared reading rhythm. Never change the typeface, size, match canvas, table rows or HUD. */
@@ -16173,7 +16213,7 @@ function chartBlock(s,ui){const W=g.TLManagerLife,from=windowFrom(s,ui.period),a
 function wallet(s, ui = {}){const W=g.TLManagerLife,{esc}=g.TLClubUI,full=!!ui.full,
  period=PERIODS.some(([k])=>k===ui.period)?ui.period:'30',view=ui.view==='table'?'table':'chart',from=windowFrom(s,period),state=runway(s),
  accounts=`<div class="luma-accounts">${[['Personal wallet',s.cash,'Income from work and personal spending.'],['Club treasury',s.fund,'Registration, investment, staff and ground costs.']].map(([label,n,desc])=>`<article class="org-agenda"><small>${label}</small><h2>${format(n)}</h2><p>${desc}</p></article>`).join('')}</div>`;
- return `<section class="org"><header class="org-cover luma-cover"><div><small>MERIDIAN MONETARY UNION　 /　 MLU</small><h2>Meridian luma</h2><p>One currency across all twenty countries.</p></div><b aria-hidden="true">₥</b></header>${full?rail(s,{period})+`<nav class="lm-period" aria-label="Statement period">${PERIODS.map(([k,t])=>`<button type="button" data-lm-period="${k}" aria-pressed="${period===k}">${t}</button>`).join('')}</nav>`+chartBlock(s,{period,view})+`<p class="lm-runway ${state.ok?'ok':'warn'}">${esc(state.text)}</p>`:accounts}${[100,1000,5000,25000].map(v=>`<button data-life="deposit" data-v="${v}" ${s.cash<v?'disabled':''}>Contribute ${format(v)}</button>`).join(' ')}${ui.movements===false?'':statement(s,'all',3,full?from:null,full?windowLabel(s,period):'')}</section>`;}
+ return `<section class="org${full?' lm-org':''}"><header class="org-cover luma-cover"><div><small>MERIDIAN MONETARY UNION　 /　 MLU</small><h2>Meridian luma</h2><p>One currency across all twenty countries.</p></div><b aria-hidden="true">₥</b></header>${full?rail(s,{period})+`<nav class="lm-period" aria-label="Statement period">${PERIODS.map(([k,t])=>`<button type="button" data-lm-period="${k}" aria-pressed="${period===k}">${t}</button>`).join('')}</nav>`+chartBlock(s,{period,view})+`<p class="lm-runway ${state.ok?'ok':'warn'}">${esc(state.text)}</p>`:accounts}<div class="lm-contribute">${[100,1000,5000,25000].map(v=>`<button data-life="deposit" data-v="${v}" ${s.cash<v?'disabled':''}>Contribute ${format(v)}</button>`).join('')}</div>${ui.movements===false?'':statement(s,'all',3,full?from:null,full?windowLabel(s,period):'')}</section>`;}
 const api={personalWealth,format,inText,record,statement,wallet,windowFrom,windowLabel,runway,rail};g.TLLuma=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
 
 ;
@@ -21931,7 +21971,7 @@ function views(updates=[]){const p=s.profile,roster=s.roster.map(id=>W.pool.find
  case 'club':return g.TLClubProfile?.render?g.TLClubProfile.render(s):card(clubName,club?`${esc(club.emblem)} ${esc(club.nick)}`:'No club');
  case 'create':return card('National FA · club founding',g.TLFAHearing.application(s))+(s.worldVersion?g.TLFAHearing.render(s):'');case 'faOffice':return card('National FA · licensing & discipline',g.TLFAOffice.render(s));
  case 'vision':return g.TLBoardroom.render(s,board)+(club?careerDesk():'');
- case 'finance':return g.TLLuma.wallet(s,{...moneyView,full:true})+g.TLEconomy.panel(s)+g.TLPersonalEnterprise.render(s)+g.TLCommercial.render(s);
+ case 'finance':return g.TLLuma.wallet(s,{...moneyView,full:true})+g.TLEconomy.panel(s)+`<div class="finance-side">${g.TLPersonalEnterprise.render(s)}${g.TLCommercial.render(s)}</div>`;
  default:return card('Manager’s Office',btn('go','Home','home'));}}
 function player(x){return `<details open><summary>${esc(x.name)} · ${x.pos} · age ${x.age}</summary><p>${x.nation} · estimated value ${x.value}</p><p>${Object.entries(x.attrs).map(([a,v])=>`${esc(a)} ${v}`).join(' · ')}</p></details>`;}
 function mountGlobalSearch(root){const old=root.querySelector('.hc-search');if(old?.tagName==='BUTTON')old.outerHTML='<div class="hc-tool hc-search hc-global-search"><svg class="hc-icon" aria-hidden="true"><use href="#hc-i-search"/></svg><input id="globalEntitySearch" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="globalSearchResults" aria-haspopup="dialog" autocomplete="off" placeholder="Search game…" aria-label="Search players, clubs, managers, agents, nations and competitions"><div id="globalSearchResults" class="hc-global-results" role="dialog" aria-label="Search results" hidden></div></div>';}

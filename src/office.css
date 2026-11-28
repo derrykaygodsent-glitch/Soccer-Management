@@ -1134,3 +1134,43 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .work-hub .media-reporter-row>div{flex-direction:column;align-items:flex-start;gap:1px}
   .work-hub .media-reporter-row>span:last-child{width:100%;padding-left:33px}
 }
+/* Club account: the four contribution amounts sit on one line, and the personal investments and
+   the club's commercial income share a row instead of each taking a full width of their own. */
+.lm-contribute{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 2px}
+.lm-contribute button{width:auto;margin:0}
+.finance-side{display:grid;gap:10px;min-width:0}
+.finance-side .venture-room,.finance-side .org-agenda{margin:0}
+.venture-grid article>small{display:block;margin-top:5px}
+.life-desk .lm-row{padding:.5rem 0}
+.life-desk .lm-day h4{margin-top:.7rem}
+.life-desk .lm-statement h3{margin:.2rem 0 .6rem;font-size:1.2rem}
+.life-desk .lm-period button{min-height:34px;padding:.3rem .7rem}
+.life-desk .lm-statement{margin-block:.7rem;padding:12px 14px}
+@media(min-width:1100px){
+  .finance-side{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:start}
+  .finance-side>.venture-room{grid-row:span 2}
+}
+@media(min-width:1100px){
+  /* The statement is the page; the chart and the runway are its margin notes. */
+  .lm-org{display:grid;grid-template-columns:minmax(0,1fr);row-gap:8px;align-items:start}
+  .lm-org>.lm-overview,.lm-org>.lm-runway,.lm-org>.lm-contribute{margin:0}
+  /* Three days of movements read across a desk, not down it. */
+  .lm-org>.lm-statement{column-count:2;column-gap:24px;column-rule:1px solid #2c3d4c}
+  .lm-org>.lm-statement>header,.lm-org>.lm-statement>nav,.lm-org>.lm-statement>.lm-more,.lm-org>.lm-statement>.lm-empty{column-span:all}
+  .lm-org>.lm-statement>.lm-days{column-span:all}
+  .lm-org .lm-day{break-inside:avoid}
+  .lm-org .lm-row{padding:.3rem 0;column-gap:.5rem}
+  .lm-org .lm-purpose{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .lm-org .lm-purpose b{font-size:.86rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lm-org>.org-cover{min-height:92px;padding:11px 18px}
+  .lm-org>.org-cover>b{width:46px;height:46px;margin:0 5%;border-width:4px;font-size:19px}
+  .lm-org>.org-cover h2{font-size:clamp(20px,2.4vw,26px);margin:2px 0 3px}
+  .lm-org>.org-cover p{margin:0;font-size:12px}
+  .lm-org .lm-purpose small{margin:0;font-size:.7rem;white-space:nowrap}
+  .lm-org .lm-mark{width:20px;height:20px;font-size:.62rem}
+  .lm-org .lm-day h4{margin:.5rem 0 0;padding-bottom:.25rem;font-size:.78rem}
+  .lm-org .lm-amount{font-size:.86rem}
+  .lm-org .lm-statement>header>small{font-size:.66rem}
+  .lm-org .lm-statement nav button{padding:.35rem .6rem;font-size:.74rem}
+  .lm-org .lm-more{margin:.4rem auto 0}
+}
