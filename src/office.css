@@ -776,3 +776,64 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .legacy-where button{flex:1 1 46%;min-height:34px}
   .legacy-log p{padding:6px 2px;font-size:12.5px}
 }
+/* Career history: one row per spell across a desk, with the handover split stated before you take it. */
+.history-desk{display:grid;gap:12px;min-width:0}
+.history-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;display:flex;align-items:end;min-height:132px;padding:16px 18px;color:#fff;background:#182833}
+.history-hero>.cc-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.history-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08101be6,#08101b40 70%);z-index:-1}
+.history-hero small{font-size:10px;letter-spacing:.15em;font-weight:800;color:#cfe8a6;text-transform:uppercase}
+.history-hero h2{margin:4px 0 2px;font-size:clamp(24px,3.4vw,34px);letter-spacing:-.045em;line-height:1.02}
+.history-hero p{margin:0;color:#cbd8e6;font-size:13px}
+.history-grid{display:grid;gap:12px;min-width:0;align-items:start}
+.history-main{display:grid;gap:10px;min-width:0}
+.history-card{border:1px solid #364456;border-radius:14px;background:#182432;padding:12px 14px;min-width:0}
+.history-card>small{font-size:10px;letter-spacing:.15em;font-weight:800;color:#9fb3c8;text-transform:uppercase}
+.history-card p{margin:0 0 8px;line-height:1.5;color:#c6d4e2;font-size:13px}
+.history-card footer{display:flex;gap:8px;flex-wrap:wrap}
+.history-card footer button{min-height:38px}
+.history-current>header{display:flex;gap:10px;align-items:start;justify-content:space-between;margin-bottom:6px}
+.history-current h3,.history-spell h3{margin:0;font-size:18px;letter-spacing:-.02em}
+.history-meta{margin:2px 0 0!important;color:#9fb3c8!important;font-size:12px!important}
+.history-chip{border-radius:20px;background:#2b3d31;color:#dafa8a;font-size:11px;font-weight:800;padding:4px 10px;white-space:nowrap}
+.history-split{display:grid;gap:8px;margin:6px 0 10px}
+.history-split div{background:#0f1a24;border-radius:9px;padding:8px 11px}
+.history-split dt{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#9fb3c8}
+.history-split dd{margin:3px 0 0;font-size:13px;color:#d5e1ec;line-height:1.45}
+.history-spell{border-top:1px solid #2c3a49;padding:10px 0 4px}
+.history-spell:first-of-type,.history-list>small+.history-spell{border-top:0;padding-top:6px}
+.history-record{margin:4px 0 4px!important;font-size:12.5px!important;color:#a9bacb!important}
+.history-spell details{margin:2px 0 4px}
+.history-spell summary{cursor:pointer;color:#dafa8a;font-size:12px;font-weight:700;padding:4px 0}
+.history-squad p{margin:0;padding:5px 2px;border-top:1px solid #273443;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;color:#c9d6e3}
+.history-squad p:first-child{border-top:0}
+.history-squad button{background:transparent;border:0;color:#9fd0ff;font:inherit;font-weight:700;cursor:pointer;padding:2px 0}
+.history-event{margin:3px 0 0!important;font-size:12px!important;color:#8fa3b8!important}
+.history-empty{color:#93a1b1!important;font-size:12.5px!important}
+.history-return footer{gap:6px}
+.history-return footer button{flex:1 1 46%}
+.history-facts{margin:8px 0 0;display:grid;gap:6px}
+.history-facts div{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline}
+.history-facts dt{color:#a9bacb;font-size:12px}
+.history-facts dd{margin:0;font-weight:800;font-size:15px}
+.history-honours{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.history-honours li{display:grid;gap:1px;border-left:3px solid var(--cc-lime);padding-left:9px}
+.history-honours b{font-size:13px}
+.history-honours span{color:#a9bacb;font-size:12px}
+.history-where{display:flex;flex-wrap:wrap;gap:8px}
+.history-where small{width:100%}
+.history-where button{flex:1 1 46%;min-height:36px}
+@media(min-width:1000px){
+  .history-grid{grid-template-columns:minmax(0,1fr) 296px;gap:14px}
+  .history-hero{min-height:150px}
+  .history-rail{display:grid;gap:10px;position:sticky;top:8px}
+  .history-split{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .history-hero{min-height:118px;padding:12px 14px}
+  .history-card{padding:10px 12px}
+  .history-facts{grid-template-columns:1fr 1fr;gap:6px 12px}
+  .history-facts dt{font-size:11px}
+  .history-facts dd{font-size:14px}
+  .history-where button{flex:1 1 46%;min-height:34px}
+  .history-squad p{grid-template-columns:minmax(0,1fr);gap:2px}
+}
