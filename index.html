@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="c3a2f256d5824753dd1d">
+  <meta name="tl-build" content="91b8ff6a0b7cb0471868">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26 — canonical design tokens (Phase 0)
@@ -3484,6 +3484,80 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 }
 @media(min-width:1100px){
   .life-desk:has(.board-equity)>.org>.org-agenda.br-network .br-split{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:12px;row-gap:0;align-items:start}
+}
+
+/* ── Job market, desk ──────────────────────────────────────────────────────
+   2026-11-25 · the money row and the press room share the page. */
+@media(min-width:1200px){
+  .guide-hub.work-hub{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);column-gap:16px;row-gap:10px;align-items:start}
+  .guide-hub.work-hub>.org-cover,.guide-hub.work-hub>.shift-grid{grid-column:1/-1}
+  .guide-hub.work-hub>.work-columns{margin:0}
+  .guide-hub.work-hub>.manager-job-market{margin:0;padding:10px 14px}
+  .guide-hub.work-hub>.manager-job-market>header{padding:0 0 4px}
+  .guide-hub.work-hub>.manager-job-market>header h3{font-size:17px;margin:1px 0}
+  .guide-hub.work-hub>.manager-job-market>header p{margin:0;font-size:12px}
+  .guide-hub.work-hub>.manager-job-market .job-market-count{padding:4px 0 6px}
+  .guide-hub.work-hub>.manager-job-market .media-desk>header{padding:8px 0 4px}
+  .guide-hub.work-hub>.manager-job-market .media-desk>header h2{font-size:18px;margin:1px 0}
+  .guide-hub.work-hub>.manager-job-market .media-desk>header p{margin:0;font-size:12px;line-height:1.4}
+  .guide-hub.work-hub>.manager-job-market .media-reputation-grid{gap:6px}
+  .guide-hub.work-hub>.manager-job-market .media-reputation-grid>div{padding:5px 8px}
+  .guide-hub.work-hub>.manager-job-market .media-reporter-row{padding:.22rem .3rem;min-height:0}
+  .guide-hub.work-hub>.manager-job-market .job-offer-grid{gap:8px}
+  .guide-hub.work-hub>.shift-grid{gap:.55rem;padding:.7rem}
+  .guide-hub.work-hub>.shift-grid .shift-card{padding:.6rem .7rem}
+  .guide-hub.work-hub>.shift-grid .shift-card>strong{font-size:1.12rem}
+  .guide-hub.work-hub>.shift-grid .shift-card p{font-size:.78rem;line-height:1.4;margin:.12rem 0}
+}
+@media(min-width:1200px){
+  .guide-hub.work-hub>.manager-job-market{grid-template-columns:minmax(0,1fr);gap:10px}
+  .guide-hub.work-hub>.manager-job-market .job-market-heading{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .guide-hub.work-hub>.manager-job-market .media-desk{min-width:0}
+  .guide-hub.work-hub>.manager-job-market .media-reporter-row{flex-wrap:wrap;gap:.3rem .45rem}
+  .guide-hub.work-hub>.manager-job-market .media-reporter-row>*{min-width:0;white-space:normal}
+  .guide-hub.work-hub>.manager-job-market .media-reporters{min-width:0}
+  .guide-hub.work-hub>.manager-job-market .media-reputation-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1200px){
+  .guide-hub.work-hub>.manager-job-market .media-reporter-row small{white-space:normal;overflow-wrap:anywhere}
+  .guide-hub.work-hub>.manager-job-market .media-reporter-row b{white-space:normal}
+}
+
+/* ── Medical centre, desk ──────────────────────────────────────────────────
+   2026-11-25 · the condition table gets the width; the notes sit beside it. */
+@media(min-width:1100px){
+  .dyn-room:not(:has(.dyn-player)){display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,0.72fr);gap:10px 16px;align-items:start}
+  .dyn-room:not(:has(.dyn-player))>.org-cover,.dyn-room:not(:has(.dyn-player))>.cp-kpis{grid-column:1/-1;margin:0}
+  .dyn-room:not(:has(.dyn-player))>article.org-agenda{margin:0;padding:10px 14px}
+  .dyn-room:not(:has(.dyn-player))>article.org-agenda:nth-of-type(1){grid-column:2;grid-row:3}
+  .dyn-room:not(:has(.dyn-player))>article.org-agenda:nth-of-type(2){grid-column:1;grid-row:3/span 2}
+  .dyn-room:not(:has(.dyn-player))>article.org-agenda:nth-of-type(3){grid-column:2;grid-row:4}
+  .dyn-room:not(:has(.dyn-player))>.staff-destination-reports{grid-column:2;grid-row:5;margin:0}
+  .dyn-room:not(:has(.dyn-player))>article.org-agenda>h3{margin:0 0 4px;font-size:15px}
+  .dyn-room:not(:has(.dyn-player))>article.org-agenda>p{margin:.2rem 0;line-height:1.45}
+  .dyn-room .dyn-table td,.dyn-room .dyn-table th{padding:3px 7px}
+}
+
+/* ── Registration & numbers, desk ──────────────────────────────────────────
+   2026-11-25 · seventeen rows of shirt numbers fit above the fold. */
+@media(min-width:1100px){
+  .kit-office>.kit-table-card>.directory-scroll{max-height:none}
+  .kit-table-card td,.kit-table-card th{padding:2px 7px}
+  .kit-table-card select{min-height:28px;padding:0 4px;font-size:11.5px;border-radius:5px}
+  .kit-office>.kit-table-card>header{padding:7px 12px;min-height:0}
+  .kit-office>.kit-table-card>header h3{font-size:15px;margin:0}
+  .kit-lists{gap:10px}
+  .kit-list{padding:8px 11px}
+  .kit-list h3{font-size:14px;margin:1px 0 3px}
+  .kit-list p{margin:.15rem 0;font-size:11.5px;line-height:1.42}
+  .kit-office>.kit-note{margin:0;font-size:11.5px;line-height:1.4}
+  .kit-history>summary{padding:.4rem .2rem;font-size:12.5px}
+  .kit-history-log{margin-top:4px}
+  .kit-history-log>div,.kit-history-log>article{padding:3px 0}
+}
+@media(min-width:1100px){
+  .kit-office .kit-table-card table.directory-table td,.kit-office .kit-table-card table.directory-table th,
+  .kit-office .kit-table-card table td,.kit-office .kit-table-card table th{padding:2px 7px}
 }
 
 /* Shared reading rhythm. Never change the typeface, size, match canvas, table rows or HUD. */
