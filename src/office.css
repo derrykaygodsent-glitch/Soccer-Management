@@ -720,3 +720,59 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .wire-standings-foot{margin:8px 0 0;color:#93a1b1;font-size:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .wire-standings tr.wire-you th,.wire-standings tr.wire-you td{background:rgba(200,241,105,.12)}
 .wire-standings tr.wire-you th{color:#dafa8a}
+/* Health & legacy: a career journal that reads across a desk, not three full-width banners. */
+.legacy-desk{display:grid;gap:12px;min-width:0}
+.legacy-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;display:flex;align-items:end;min-height:132px;padding:16px 18px;color:#fff;background:#182833}
+.legacy-hero>.cc-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.legacy-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08101be6,#08101b40 70%);z-index:-1}
+.legacy-hero small{font-size:10px;letter-spacing:.15em;font-weight:800;color:#cfe8a6}
+.legacy-hero h2{margin:4px 0 2px;font-size:clamp(24px,3.4vw,34px);letter-spacing:-.045em;line-height:1.02}
+.legacy-hero p{margin:0;color:#cbd8e6;font-size:13px}
+.legacy-grid{display:grid;gap:12px;min-width:0;align-items:start}
+.legacy-main{display:grid;gap:10px;min-width:0}
+.legacy-card{border:1px solid #364456;border-radius:14px;background:#182432;padding:12px 14px;min-width:0}
+.legacy-card>small{font-size:10px;letter-spacing:.15em;font-weight:800;color:#9fb3c8}
+.legacy-card h3{margin:4px 0 6px;font-size:17px;letter-spacing:-.02em}
+.legacy-card p{margin:0 0 8px;line-height:1.5;color:#c6d4e2;font-size:13px}
+.legacy-card footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.legacy-card footer button{min-height:38px}
+.legacy-preview{background:#0f1a24;border-radius:9px;padding:9px 11px}
+.legacy-preview b{color:#dafa8a}
+.legacy-bars{display:grid;gap:8px;margin:8px 0}
+.legacy-bar{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.legacy-bar>span{font-size:12px;color:#a9bacb}
+.legacy-bar>b{font-size:13px}
+.legacy-meter{grid-column:1/-1;height:7px;border-radius:6px;background:#26333f;overflow:hidden}
+.legacy-meter>i{display:block;height:100%;background:linear-gradient(90deg,#8fd14a,#d6ee86);border-radius:6px}
+.legacy-pips{grid-column:1/-1;display:flex;gap:3px}
+.legacy-pips i{flex:1;height:7px;border-radius:3px;background:#26333f}
+.legacy-pips i.on{background:#e8a54a}
+.legacy-log p{margin:0;padding:7px 2px;border-top:1px solid #2c3a49;font-size:13px;line-height:1.45;color:#c9d6e3}
+.legacy-log p:first-child{border-top:0}
+.legacy-log p>span{display:inline-block;min-width:92px;color:#8fa3b8;font-size:12px}
+.legacy-log p.legacy-empty{color:#93a1b1;border-top:0}
+.legacy-facts{margin:8px 0 0;display:grid;gap:6px}
+.legacy-facts div{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline}
+.legacy-facts dt{color:#a9bacb;font-size:12px}
+.legacy-facts dd{margin:0;font-weight:800;font-size:15px}
+.legacy-where{display:flex;flex-wrap:wrap;gap:8px}
+.legacy-where small{width:100%}
+.legacy-where button{flex:1 1 46%;min-height:36px}
+@media(min-width:1000px){
+  .legacy-grid{grid-template-columns:minmax(0,1fr) 296px;gap:14px}
+  .legacy-hero{min-height:150px}
+  .legacy-rail{display:grid;gap:10px;position:sticky;top:8px}
+}
+@media(max-width:600px){
+  .legacy-hero{min-height:118px;padding:12px 14px}
+  .legacy-facts{grid-template-columns:1fr 1fr;gap:6px 12px}
+  .legacy-facts dt{font-size:11px}
+  .legacy-facts dd{font-size:14px}
+  .legacy-card{padding:10px 12px}
+  .legacy-card h3{font-size:16px}
+  .legacy-card p{font-size:12.5px}
+  .legacy-main{gap:8px}
+  .legacy-log p>span{min-width:0;display:block}
+  .legacy-where button{flex:1 1 46%;min-height:34px}
+  .legacy-log p{padding:6px 2px;font-size:12.5px}
+}
