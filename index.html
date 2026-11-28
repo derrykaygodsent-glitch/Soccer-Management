@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="9bc9fe68249ebc29675e">
+  <meta name="tl-build" content="a70e5cbd1d137355924d">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26 — canonical design tokens (Phase 0)
@@ -3129,12 +3129,14 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .life-desk:has(.board-equity) details{margin:.35rem 0}
 .life-desk:has(.board-equity) summary{padding-block:4px}
 @media(min-width:1100px){
-  .board-equity{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);column-gap:14px;row-gap:6px;align-content:start}
-  .board-equity>header{grid-column:1;align-self:start}
-  .board-equity>details{grid-column:1}
-  .board-equity>.br-register{grid-column:2;grid-row:1/span 2;align-self:start;margin:0}
-  .board-equity>.br-register .br-split{grid-template-columns:minmax(0,1fr);row-gap:6px}
-  .board-equity>h3,.board-equity>p,.board-equity>button{grid-column:1/-1}
+  .board-equity>.br-register{margin:2px 0}
+  .board-equity>.br-register .br-split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:12px;align-items:start}
+  .board-equity>header{min-height:0;padding:7px 12px}
+  .board-equity>header strong{font-size:clamp(22px,2.6vw,29px);line-height:1.05;display:block;margin:2px 0 1px}
+  .board-equity>header p{margin:0;font-size:12px}
+  .board-equity>details>summary{padding:3px 0;font-size:12px}
+  .board-equity>h3{margin:6px 0 2px;font-size:16px}
+  .board-equity>.br-register .br-head{margin-bottom:4px}
 }
 /* Training room: the four panels were four equal columns, so the squad list — the only long one —
    set the page height while the other three left holes under themselves. */
@@ -3217,6 +3219,24 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .contract-room>.org-cover{min-height:96px;padding:12px 18px}
   .contract-room>.org-cover h2{font-size:clamp(20px,2.4vw,26px);margin:2px 0 3px}
   .contract-room>.org-cover p{margin:0;font-size:12px}
+}
+/* The boardroom's vote panel was carrying a full club-estate hero and a nested estate panel inside
+   itself; on a desk they become a compact strip, and its three options sit on one line. */
+@media(min-width:1100px){
+  .life-desk:has(.board-equity) .org-agenda .org-cover{min-height:84px;padding:8px 14px;border-radius:10px}
+  .life-desk:has(.board-equity) .org-agenda .org-cover h2{font-size:clamp(17px,1.8vw,20px);margin:1px 0 2px}
+  .life-desk:has(.board-equity) .org-agenda .org-cover small{font-size:9px}
+  .life-desk:has(.board-equity) .org-agenda .org-agenda{margin:6px 0;padding:8px 10px}
+  .life-desk:has(.board-equity) .org-agenda .org-agenda>p{margin:.15rem 0}
+  .life-desk:has(.board-equity) .org-agenda>.cc-btn{display:inline-flex;width:auto;margin:2px 6px 2px 0;min-height:32px;padding:5px 10px;font-size:12px}
+  .life-desk:has(.board-equity) .org-agenda>.br-note{max-width:82ch}
+}
+@media(min-width:1100px){
+  /* Boardroom: the two agenda panels sit side by side under the register rather than stacking. */
+  .life-desk:has(.board-equity)>.org{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:8px;align-items:start}
+  .life-desk:has(.board-equity)>.org>.org-cover,.life-desk:has(.board-equity)>.org>.board-equity{grid-column:1/-1}
+  .life-desk:has(.board-equity)>.org>.org-agenda{margin:0}
+  .life-desk:has(.board-equity)>.org>.org-agenda .br-split{grid-template-columns:minmax(0,1fr);row-gap:6px}
 }
 
 /* Shared reading rhythm. Never change the typeface, size, match canvas, table rows or HUD. */
