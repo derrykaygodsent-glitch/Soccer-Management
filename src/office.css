@@ -698,3 +698,25 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .people-nav button,.people-places button{white-space:nowrap;min-height:44px}
   .person-card footer button{min-height:40px}
 }
+/* News & social: a desk reads the wire in two columns instead of one long strip. */
+@media(min-width:1100px){
+  .pulse .pulse-stream{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  .pulse .pulse-stream>.wire-breaking,.pulse .pulse-stream>.wire-pager{grid-column:1/-1}
+  .pulse .pulse-post{min-width:0}
+  .pulse .world-service-cover{height:118px}
+  .pulse .pulse-cover{min-height:150px}
+  .pulse .pulse-mast h2{font-size:32px;letter-spacing:-.045em}
+  .pulse .pulse-mast{padding:2px 13px}
+  .pulse .pulse-post h3{font-size:18px}
+  .pulse .pulse-post{padding:12px 14px}
+  .pulse .pulse-stream{gap:10px}
+  .pulse .wire-breaking{padding:10px 14px}
+}
+@media(max-width:1099px){
+  .pulse .world-service-cover{height:clamp(100px,26vw,170px)}
+  .pulse .pulse-cover{min-height:170px}
+  .pulse .pulse-mast h2{font-size:clamp(26px,7vw,34px)}
+}
+.wire-standings-foot{margin:8px 0 0;color:#93a1b1;font-size:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.wire-standings tr.wire-you th,.wire-standings tr.wire-you td{background:rgba(200,241,105,.12)}
+.wire-standings tr.wire-you th{color:#dafa8a}
