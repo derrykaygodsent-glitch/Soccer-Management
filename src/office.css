@@ -1055,3 +1055,82 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .kit-search{flex:1 1 100%}
   .kit-grid th,.kit-grid td{padding:3px 5px;font-size:12px}
 }
+/* Work & money: the band says where you are and what you have, the six shifts sit on one row,
+   and the money panels share a row instead of stacking four heroes down the page. */
+.work-hub{gap:8px}
+.work-hub>.work-band{min-height:96px;align-items:center;padding:12px 16px}
+.work-hub>.work-band small{font-size:9.5px}
+.work-hub>.work-band h2{margin:2px 0 4px;font-size:clamp(20px,2.4vw,26px)}
+.work-line{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0!important;font-size:12px;color:#c3d5e2}
+.work-line b{color:#fff}
+.work-line span{display:inline-flex;align-items:baseline}
+.work-hub .shift-grid{padding:0;gap:8px}
+.work-hub .shift-card{display:flex;flex-direction:column;gap:2px;padding:.62rem .72rem}
+.work-hub .shift-card small{font-size:.66rem;letter-spacing:.06em}
+.work-hub .shift-card h3{margin:0;font-size:13.5px;line-height:1.2}
+.work-hub .shift-card>strong{font-size:1.05rem;line-height:1.15}
+.work-hub .shift-card>p{margin:0;font-size:.76rem;line-height:1.35;color:#cfdedb}
+.work-hub .shift-terms{display:flex;flex-wrap:wrap;gap:0 8px}
+.work-hub .shift-terms b{font-weight:700;color:#e6f3ef}
+.work-hub .shift-terms span{color:#a9c0bb}
+.work-hub .venture-grid article>button{display:block;width:100%;margin:4px 0 0;padding:.4rem .45rem;font-size:11.5px}
+.work-hub .venture-grid article>small{display:block;margin-top:5px;font-size:.66rem}
+.work-hub .shift-card>p+p{color:#a9c0bb}
+.work-hub .shift-card button,.work-hub .shift-card .work-jump{margin-top:auto;padding:.38rem .5rem;font-size:.76rem;min-height:30px;align-self:start}
+.work-columns{display:grid;gap:8px;min-width:0}
+.work-hub .venture-room{margin:0}
+.work-hub .org-agenda{margin:0;padding:10px 12px}
+.work-hub .org-agenda>p{margin:.4rem 0;padding:.4rem .55rem;font-size:12px}
+.work-hub .org-agenda h3{font-size:15px;margin:0 0 2px}
+.work-hub .org-agenda button{min-height:32px;padding:5px 9px;font-size:12px}
+@media(min-width:1100px){
+  .work-hub .shift-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .work-columns{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:start}
+  .work-columns>.venture-room{grid-row:span 2}
+}
+@media(max-width:720px){
+  .work-hub .shift-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .work-hub>.work-band{min-height:88px;padding:10px 12px}
+  .work-line{gap:1px 10px;font-size:11px}
+  .work-hub .shift-card small{font-size:.6rem;letter-spacing:0}
+  .work-hub .shift-card h3{font-size:12.5px}
+}
+/* The career desk closes the page: one heading strip, then a press room of single-line rows. */
+.work-hub>.manager-job-market{gap:8px;margin-top:2px}
+.work-hub .job-market-heading{padding:10px 14px;align-items:center}
+.work-hub .job-market-heading small{font-size:9.5px}
+.work-hub .job-market-heading h3{margin:1px 0;font-size:19px}
+.work-hub .job-market-heading p{margin:2px 0 0;font-size:12px;line-height:1.45;max-width:80ch}
+.work-hub .job-market-count{min-width:56px;min-height:52px;border-radius:10px}
+.work-hub .job-market-count b{font-size:20px}
+.work-hub .job-market-count small{font-size:9.5px}
+.work-hub .job-vacancy-heading{gap:10px;align-items:center}
+.work-hub .job-vacancy-heading h3{font-size:14px;letter-spacing:.02em}
+.work-hub .job-vacancy-heading p{max-width:80ch;margin:3px 0 0;font-size:11.5px;line-height:1.4}
+.work-hub .media-desk{padding:12px 14px;border-radius:13px}
+.work-hub .media-desk>header small{font-size:.62rem}
+.work-hub .media-desk h2{margin:.15rem 0 .1rem;font-size:19px}
+.work-hub .media-desk>header p{margin:0;font-size:11.5px;line-height:1.45}
+.work-hub .media-desk h3{margin:9px 0 5px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9fb6b4}
+.work-hub .media-reputation-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 0}
+.work-hub .media-reputation-grid>div{padding:6px 9px;gap:1px;border-radius:8px}
+.work-hub .media-reputation-grid small{font-size:.6rem}
+.work-hub .media-reputation-grid b{font-size:.95rem}
+.work-hub .media-reporters{display:grid}
+.work-hub .media-reporter-row{padding:4px 2px;gap:9px;align-items:center;flex-wrap:nowrap;border-top:1px solid var(--media-edge)}
+.work-hub .media-reporter-row:first-child{border-top:0}
+.work-hub .media-avatar{width:24px;height:24px;font-size:9.5px;border-width:1px}
+.work-hub .media-reporter-row>div{display:flex;align-items:baseline;gap:7px;flex:1;min-width:0}
+.work-hub .media-reporter-row>div>b{font-size:13px;white-space:nowrap}
+.work-hub .media-reporter-row small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work-hub .media-reporter-row>span:last-child{width:auto;padding:0;font-size:11px;white-space:nowrap;flex:none}
+@media(max-width:720px){
+  .work-hub .venture-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:.4rem}
+  .work-hub .venture-grid article{padding:.55rem}
+  .work-hub .venture-grid article h4{margin:1px 0 3px;font-size:13px}
+  .work-hub .venture-grid article>p{margin:0;font-size:11.5px;line-height:1.4}
+  .work-hub .media-reputation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work-hub .media-reporter-row{flex-wrap:wrap;padding:6px 2px}
+  .work-hub .media-reporter-row>div{flex-direction:column;align-items:flex-start;gap:1px}
+  .work-hub .media-reporter-row>span:last-child{width:100%;padding-left:33px}
+}
