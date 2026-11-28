@@ -1903,3 +1903,17 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .life-desk .cp-grid>article.org-agenda>h3{font-size:.86rem}
   .life-desk .cp-grid>article.org-agenda>p.cp-muted{margin:.1rem 0;font-size:.7rem;line-height:1.38}
 }
+
+/* ── Long phone lists fold behind a stated count ───────────────────────────
+   2026-11-25 · a phone gets the first screen of a list and a named way to the rest.
+   The rows never leave the document: the toggle only shows them. */
+@media(max-width:720px){
+  .phone-fold{margin:.3rem 0}
+  .phone-fold-toggle{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:8px;padding:.45rem 0;border:0;border-top:1px solid #2f4453;background:none;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a9c6d8;cursor:pointer;text-align:left;min-height:34px}
+  .phone-fold-toggle small{font-size:.62rem;letter-spacing:.04em;color:#8fd6c0;font-weight:700}
+  .phone-fold-toggle:focus-visible{outline:2px solid #eec27a;outline-offset:2px}
+  .phone-fold .phone-fold-body{display:none}
+  .phone-fold.is-open .phone-fold-body{display:block;margin-top:.25rem}
+  .phone-fold .media-reporters{margin:0}
+  .phone-fold .dyn-players{margin-top:0}
+}

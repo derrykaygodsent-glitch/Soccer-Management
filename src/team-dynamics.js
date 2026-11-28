@@ -48,7 +48,7 @@ function render(s,players,medical=false){
   }
   const influencers=leaders.map((p,i)=>`<div class="dyn-person"><span class="dyn-avatar" aria-hidden="true">${e(p.name.split(' ').map(x=>x[0]).join('').slice(0,2))}</span><div><b>${e(p.name)}</b><small>${i===0?'Team leader':i===1?'Highly influential':'Influential'} · settled ${settled(p.id)}%, mood ${mood(p.id)}%</small></div></div>`).join('');
   const issues=[...unhappy.map(p=>[p.id,`${p.name} is unhappy (mood ${mood(p.id)}%).`,p]),...disputes.map(([k,v])=>[k,`Friction between ${playerName(k.split('|')[0])} and ${playerName(k.split('|')[1])}.`,by.get(k.split('|')[0])]),...knocks.map(p=>[p.id,`${p.name} is carrying a knock and cannot train fully.`,p])].filter(x=>x[2]);
-  const cards=players.map(p=>{const v=snap.players[p.id],others=players.filter(q=>q!==p),helper=others.slice().sort((a,b)=>settled(b.id)-settled(a.id))[0],rival=others.find(q=>r.ties[pair(q.id,p.id)]<0),
+  const cardList=players.map(p=>{const v=snap.players[p.id],others=players.filter(q=>q!==p),helper=others.slice().sort((a,b)=>settled(b.id)-settled(a.id))[0],rival=others.find(q=>r.ties[pair(q.id,p.id)]<0),
     nextTalk=(v.talkDay??-9)+7,locked=s.day<nextTalk,
     act=(k,q,text)=>`<button class="cc-btn" data-life="roomTalk" data-v="${e([k,p.id,q.id].join('|'))}" ${locked?'disabled':''}>${e(text)}</button>`,
     action=rival?act('mediate',rival,'Mediate with '+rival.name.split(' ').at(-1)):helper&&v.settled<80?act('welcome',helper,'Ask '+helper.name.split(' ').at(-1)+' to help'):'';
@@ -57,7 +57,8 @@ function render(s,players,medical=false){
       <p class="dyn-meta"><span>Condition <b>${v.fitness}%</b></span><span>Sharpness <b>${v.sharp}%</b></span></p>
       <p class="dyn-reason">${e(v.reason)}</p>
       ${v.mood<55?'<p class="dyn-guidance">Low morale can affect match readiness. Address the player’s stated concern before assuming selection will resolve it.</p>':v.settled<55?'<p class="dyn-guidance">The player is still settling in; a supportive teammate conversation may help them adapt.</p>':''}
-      <div class="dyn-actions">${action}${action&&locked?`<small>Conversation follow-up available ${g.TLManagerLife.date(nextTalk)}.</small>`:''}</div></article>`;}).join('');
+      <div class="dyn-actions">${action}${action&&locked?`<small>Conversation follow-up available ${g.TLManagerLife.date(nextTalk)}.</small>`:''}</div></article>`;});const cards=cardList.join('');
+  const phoneCards=cardList.length>6&&g.matchMedia&&g.matchMedia('(max-width:720px)').matches;
   return `<section class="dyn-room">${header}
     <div class="cp-kpis">${[kpi('Cohesion',`${cohesion}%`,'Mood and settling'),kpi('Happy',`${happy.length}`,'Mood 70% or better'),kpi('Unsettled',`${unhappy.length}`,'Mood under 55%'),kpi('Knocks',`${knocks.length}`,'In recovery')].join('')}</div>
     <div class="cp-grid">
@@ -66,7 +67,7 @@ function render(s,players,medical=false){
       <article class="org-agenda"><h3>Relationships</h3>${ties.filter(([,v])=>v!==0).length?ties.filter(([,v])=>v!==0).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,10).map(([k,v])=>`<div class="dyn-tie"><span>${playerName(k.split('|')[0])}</span><i>${v<0?'Friction':v>=3?'Friends':'Building trust'}</i><span>${playerName(k.split('|')[1])}</span></div>`).join(''):'<p class="cp-muted">No close relationships logged yet. New signings bond fastest with a familiar face.</p>'}</article>
       <article class="org-agenda"><h3>Room diary</h3>${diary.length?diary.slice(0,6).map(v=>`<div class="dyn-diary"><small>${g.TLManagerLife.date(v.day)}</small><span>${e(v.text)}</span></div>`).join(''):'<p class="cp-muted">Nothing recorded yet.</p>'}</article>
     </div>
-    <article class="org-agenda"><h3>The squad</h3><p class="cp-muted">Mood, settling and sharpness feed match readiness; condition affects the player’s ability to sustain performance. Low morale, unsettled players and knocks are flagged above. Talks can help a player settle, while mediation repairs a logged disagreement.</p><div class="dyn-players">${cards}</div></article>
+    <article class="org-agenda"><h3>The squad</h3><p class="cp-muted">Mood, settling and sharpness feed match readiness; condition affects the player’s ability to sustain performance. Low morale, unsettled players and knocks are flagged above. Talks can help a player settle, while mediation repairs a logged disagreement.</p>${phoneCards?`<div class="dyn-players">${cardList.slice(0,6).join('')}</div><div class="phone-fold dyn-rest" data-phone-fold><button type="button" class="phone-fold-toggle" data-phone-toggle aria-expanded="false"><span>The other ${cardList.length-6} players</span><small>Show</small></button><div class="phone-fold-body"><div class="dyn-players">${cardList.slice(6).join('')}</div></div></div>`:`<div class="dyn-players">${cards}</div>`}</article>
   </section>`;
 }
 function treatmentsLabel(n){return n?`${n}`:'0';}

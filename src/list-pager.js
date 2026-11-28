@@ -83,6 +83,18 @@
     button.blur();
   });
 
+  /* A phone shows the first screen of a long list and names the rest; the rows never leave the document. */
+  if (typeof document !== 'undefined') document.addEventListener('click', event => {
+    const button = event.target.closest('[data-phone-toggle]');
+    if (!button) return;
+    const box = button.closest('[data-phone-fold]');
+    if (!box) return;
+    const open = box.classList.toggle('is-open');
+    button.setAttribute('aria-expanded', String(open));
+    const label = button.querySelector('small');
+    if (label) label.textContent = open ? 'Hide' : 'Show';
+  });
+
   g.TLListPager = { apply, PAGE };
   if (typeof module !== 'undefined') module.exports = g.TLListPager;
 })(typeof window === 'undefined' ? globalThis : window);
