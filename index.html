@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="885d8ec24d051d723ee8">
+  <meta name="tl-build" content="c3a2f256d5824753dd1d">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26 — canonical design tokens (Phase 0)
@@ -3428,6 +3428,62 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .life-desk .dyn-players .dyn-reason{margin:0;font-size:.6rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .life-desk .dyn-players b{font-size:.76rem;line-height:1.25}
   .life-desk .dyn-players .dyn-mood{margin:1px 0}
+}
+
+/* ── World atlas, desk ─────────────────────────────────────────────────────
+   2026-11-25 · five continents read across the page, not down it. */
+@media(min-width:1100px){
+  .atlas-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;align-items:start}
+  .atlas-group>h3{margin:0 0 2px;font-size:15px}
+  .atlas-group>h3 small{font-size:10px}
+  .atlas-row{padding:2px 0;gap:8px;min-height:0}
+  .atlas-row .atlas-name,.atlas-row .atlas-league{min-height:28px;padding:2px 6px;font-size:12.5px}
+  .atlas-row .atlas-flag{width:18px;height:18px;font-size:12px}
+  .atlas-row .atlas-meta,.atlas-row .atlas-clubs{font-size:10.5px}
+}
+
+/* ── District life, desk ───────────────────────────────────────────────────
+   2026-11-25 · the diary is a column of entries, so it reads in two. */
+@media(min-width:1100px){
+  .district-life>details.org-agenda{columns:2;column-gap:24px}
+  .district-life>details.org-agenda>summary{column-span:all}
+  .district-life>details.org-agenda>p{break-inside:avoid;margin:.18rem 0;line-height:1.45}
+  .district-life .sq-strip>div{padding:5px 10px}
+  .district-life .sq-strip small{font-size:9.5px}
+  .district-life .sq-strip b{font-size:13px}
+  .district-life .org-cover{min-height:0;padding:10px 18px}
+  .district-life .org-cover h2{font-size:clamp(19px,2.2vw,24px);margin:1px 0 2px}
+  .district-life .district-stops>button{min-height:0;padding:8px 10px}
+}
+
+/* ── Scouting desk ─────────────────────────────────────────────────────────
+   2026-11-25 · the four explainers sit two by two under the banner. */
+@media(min-width:1100px){
+  .rec-desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;align-items:start}
+  .rec-desk>.rec-banner,.rec-desk>.staff-destination-reports,.rec-desk>.rec-switch,.rec-desk>.directory-filters,.rec-desk>.rec-board{grid-column:1/-1}
+  .rec-desk>.rec-box,.rec-desk>details.rec-box{margin:0;height:100%}
+  .rec-desk>.rec-box>p{margin:.2rem 0;line-height:1.45}
+  .rec-desk>.rec-box .recq-hint{margin:.2rem 0}
+  .rec-desk>.rec-switch>button{min-height:34px;padding:4px 12px}
+  .rec-desk>.directory-filters>summary,.rec-desk>details.rec-box>summary{padding:.35rem .1rem}
+  .rec-board .recq-head{padding:6px 10px;min-height:0}
+  .rec-board .recq-head h3{font-size:15px;margin:0}
+}
+@media(min-width:1100px){
+  /* Boardroom: a candidate list and the selected candidate share a card. */
+  .life-desk:has(.board-equity) .br-network .br-split{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:12px;align-items:start}
+  .life-desk:has(.board-equity) .br-network .br-pane{padding:8px 12px}
+  .life-desk:has(.board-equity) .br-network .br-pane>small{margin:0;font-size:10px}
+  .life-desk:has(.board-equity) .br-network .br-pane>h3{margin:1px 0;font-size:15px}
+  .life-desk:has(.board-equity) .br-network .br-pane>p{margin:.15rem 0;font-size:12px;line-height:1.42}
+  .life-desk:has(.board-equity) .br-network .br-offers{margin:.2rem 0;gap:6px}
+  .life-desk:has(.board-equity) .br-network .br-pane .br-facts{margin:.15rem 0;gap:2px}
+  .life-desk:has(.board-equity) .br-network .br-pane .br-facts>div{padding:1px 0}
+  .life-desk:has(.board-equity) .br-network .tl-col-views{margin:0 0 4px}
+  .life-desk:has(.board-equity) .br-network .br-table td,.life-desk:has(.board-equity) .br-network .br-table th{padding:3px 7px;font-size:12px}
+}
+@media(min-width:1100px){
+  .life-desk:has(.board-equity)>.org>.org-agenda.br-network .br-split{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:12px;row-gap:0;align-items:start}
 }
 
 /* Shared reading rhythm. Never change the typeface, size, match canvas, table rows or HUD. */
