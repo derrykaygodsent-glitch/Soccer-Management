@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="78240ce54e3fd62f4159">
+  <meta name="tl-build" content="4bdb0b2dc68084610572">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26 — canonical design tokens (Phase 0)
@@ -8273,40 +8273,34 @@ summary,
 #careerStart progress::-webkit-progress-value{background:linear-gradient(90deg,#8ee0c2,#d7f889);border-radius:999px}
 #careerStart progress::-moz-progress-bar{background:#d7f889;border-radius:999px}
 
-/* ---- world guide: a channel you watch, not a page you scroll ------------- */
+/* ---- world guide: typographic sections, and a story that types itself ----- */
+#careerEntry .nation-layout{display:grid;grid-template-columns:minmax(10rem,.56fr) minmax(0,1.7fr);gap:clamp(14px,2vw,26px);align-items:start;min-height:0}
 #careerEntry .nation-zones{display:flex;flex-wrap:wrap;gap:clamp(12px,2vw,26px);border-bottom:1px solid #ffffff14}
 #careerEntry .nation-zones button{padding:.5em .1em;margin-bottom:-1px;font-size:.82rem;font-weight:650;letter-spacing:.02em;background:none!important;border:0;border-bottom:2px solid transparent;border-radius:0;color:#9fbdb3;box-shadow:none}
 #careerEntry .nation-zones button[aria-pressed=true]{background:none!important;color:#f4faef;border:0;border-bottom:2px solid var(--ui-lime);border-radius:0;box-shadow:none;outline:0}
-#careerEntry .nation-show{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1.1vw,12px);padding:clamp(8px,1.3vw,14px) 0 0}
-#careerEntry .nation-screen{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:14px;background:#081614;isolation:isolate;box-shadow:0 30px 60px -38px #000d;outline:0}
-#careerEntry .nation-screen>.cc-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:nation-push 26s ease-out both}
-#careerEntry .nation-wash{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#04120fc4 0%,#04120f1f 30%,#04120f3d 52%,#03100ee6 80%,#020b0aff 100%)}
-#careerEntry .nation-screen:after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,#eaf7ee00 36%,#eaf7ee2e 50%,#eaf7ee00 64%);transform:translateX(-120%);animation:nation-wipe .85s ease-out both}
-#careerEntry .nation-slate{position:absolute;z-index:2;left:clamp(16px,3vw,34px);right:clamp(16px,3vw,34px);top:clamp(14px,2.4vw,26px);display:grid;gap:.1em;animation:nation-rise .6s cubic-bezier(.16,.85,.35,1) both}
-#careerEntry .nation-slate-top{display:flex;align-items:center;gap:9px;font:700 .62rem/1 var(--ui-font-ui);letter-spacing:.2em;text-transform:uppercase;color:#c7ded4}
-#careerEntry .nation-slate-top i{width:16px;height:1px;background:#ffffff5c}
-#careerEntry .nation-slate h2{margin:0;font:700 clamp(2rem,4.4vw,3.5rem)/.94 var(--ui-font-display);letter-spacing:-.01em;color:#f7fbf1;text-shadow:0 12px 34px #000a}
-#careerEntry .nation-slate p{margin:.2em 0 0;font-size:clamp(.78rem,1.05vw,.94rem);letter-spacing:.01em;color:#d3e3da}
-#careerEntry .nation-lower{position:absolute;z-index:2;left:clamp(16px,3vw,34px);right:clamp(16px,3vw,34px);bottom:clamp(14px,2.2vw,22px);display:grid;gap:clamp(8px,1.2vw,12px);animation:nation-rise .62s .06s cubic-bezier(.16,.85,.35,1) both}
-#careerEntry .nation-cards{display:grid}
-#careerEntry .nation-card{grid-area:1/1;display:grid;gap:.34em;padding:clamp(10px,1.4vw,16px) clamp(14px,1.8vw,22px);border-left:2px solid #ffffff3d;background:linear-gradient(90deg,#04120fd6 0%,#04120f86 62%,#04120f00 100%);opacity:0;transform:translateY(12px);transition:opacity .44s ease,transform .46s cubic-bezier(.16,.85,.35,1);pointer-events:none}
-#careerEntry .nation-card.is-on{opacity:1;transform:none}
-#careerEntry .nation-card small,#careerEntry .nation-card p{opacity:0;transform:translateY(9px);transition:opacity .38s ease,transform .5s cubic-bezier(.16,.85,.35,1)}
-#careerEntry .nation-card.is-on small{opacity:1;transform:none;transition-delay:.06s}
-#careerEntry .nation-card.is-on p{opacity:1;transform:none;transition-delay:.16s}
-#careerEntry .nation-card small{font:700 .6rem/1 var(--ui-font-ui);letter-spacing:.2em;text-transform:uppercase;color:#a9c9bc}
-#careerEntry .nation-card p{margin:0;max-width:58ch;font-size:clamp(.82rem,1.1vw,.98rem);line-height:1.45;color:#eef6ea}
-#careerEntry .nation-cues{display:flex;align-items:center;gap:clamp(6px,1vw,12px)}
-#careerEntry .nation-cues button{padding:0 0 .42em;background:none!important;border:0;border-bottom:2px solid #ffffff24;border-radius:0;box-shadow:none;color:#8fb2a6;font:700 .68rem/1 var(--ui-font-ui);letter-spacing:.14em}
-#careerEntry .nation-cues button[aria-pressed=true]{color:#f7fbf1;border-bottom-color:#e9f2e5;outline:0}
-#careerEntry .nation-cues button:hover{color:#f7fbf1}
-#careerEntry .nation-timer{position:relative;width:clamp(46px,7vw,86px);height:2px;margin-left:auto;background:#ffffff1f;overflow:hidden}
-#careerEntry .nation-timer i{position:absolute;inset:0;background:#ffffffad;transform-origin:left;transform:scaleX(0);animation:nation-tick 5.2s linear both}
-#careerEntry .nation-rail{display:flex;flex-wrap:wrap;align-items:baseline;gap:clamp(10px,1.8vw,22px);border-top:1px solid #ffffff14;padding-top:clamp(6px,.9vw,9px)}
-#careerEntry .nation-rail button{padding:.32em .1em;background:none!important;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:#9fbdb3;font:650 clamp(.78rem,1vw,.88rem)/1.2 var(--ui-font-ui)}
-#careerEntry .nation-rail button:hover{color:#e6f1e7}
-#careerEntry .nation-rail button[aria-pressed=true]{color:#f7fbf1;border-bottom-color:#e9f2e5;outline:0}
-#careerEntry .nation-rail small{margin-left:auto;font:700 .6rem/1 var(--ui-font-ui);letter-spacing:.18em;text-transform:uppercase;color:#8fada2}
+#careerEntry .nation-list{display:grid;gap:2px;align-content:start;min-height:0;overflow:auto;scrollbar-width:none}
+#careerEntry .nation-list::-webkit-scrollbar{display:none}
+#careerEntry .nation-list button{display:flex;align-items:center;gap:8px;width:100%;padding:.5em .5em;border-radius:0;background:none!important;border:0;border-left:2px solid transparent;font-size:.85rem;text-align:left;color:#dbe9e1;box-shadow:none}
+#careerEntry .nation-list button:hover{background:#ffffff0d}
+#careerEntry .nation-list button[aria-pressed=true]{background:#ffffff12!important;border:0;border-left:2px solid var(--ui-lime);border-radius:0;box-shadow:none;outline:0}
+#careerEntry .nation-list button b{font-family:var(--ui-font-display);letter-spacing:.06em;color:#d7f889}
+#careerEntry .nation-count{margin-top:8px;font:700 .6rem/1 var(--ui-font-ui);letter-spacing:.18em;text-transform:uppercase;color:#8fada2}
+#careerEntry .nation-dossier{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,20px);min-width:0;min-height:0}
+#careerEntry .nation-dossier .sq-banner{min-height:clamp(104px,15.5vh,142px);padding:14px 18px;border:0;border-radius:14px;box-shadow:0 22px 44px -28px #01100c}
+#careerEntry .nation-dossier .sq-banner h2{font:700 clamp(1.5rem,2.4vw,2rem)/1 var(--ui-font-display);margin:0;letter-spacing:.01em}
+#careerEntry .nation-dossier .sq-banner span{font-size:.82rem;color:#d7e7dd}
+#careerEntry .guide-note{--tint:123 196 160;padding:clamp(8px,1.1vw,12px) 0 0;border:0;border-top:1px solid #ffffff14;border-radius:0;background:none;min-width:0}
+#careerEntry .guide-note h3{font:700 clamp(.95rem,1.2vw,1.1rem)/1.15 var(--ui-font-display);letter-spacing:.02em;color:rgb(var(--tint));margin:0 0 .38rem}
+#careerEntry .guide-note p{margin:0;color:#c2d6cf}
+#careerEntry .nation-story{max-width:64ch;font-size:clamp(.95rem,1.15vw,1.06rem);line-height:1.55;color:#e6f1e8}
+#careerEntry .nation-word{display:inline-block;opacity:0;transform:translateY(7px);animation:nation-word .5s cubic-bezier(.16,.85,.35,1) both;animation-delay:var(--at,0ms)}
+#careerEntry .nation-capital{margin:.5rem 0 0!important;font-size:clamp(.78rem,.95vw,.86rem);line-height:1.45;color:#a9c6b9;opacity:0;animation:nation-rise .7s ease both;animation-delay:var(--at,0ms)}
+#careerEntry .nation-capital b{color:#e6f1e7;font-weight:650}
+#careerEntry .nation-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,26px);min-height:0;margin-top:auto}
+#careerEntry .guide-facts{display:grid;gap:4px;margin:.1rem 0 0}
+#careerEntry .guide-facts>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:.8rem;padding-top:5px;border-top:1px solid #ffffff10}
+#careerEntry .guide-facts dt{color:#9dbab1}
+#careerEntry .guide-facts dd{margin:0;font-weight:650;color:#f2f8ec;text-align:right;max-width:62%}
 #careerEntry .nation-choose{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:flex-start;margin-top:clamp(6px,1vw,12px);padding:12px 0 14px;border-top:1px solid #ffffff1f;background:linear-gradient(180deg,#08171aa8,#08171af2 55%);backdrop-filter:blur(8px)}
 #careerEntry .nation-choose>div:first-child{display:grid;gap:1px}
 #careerEntry .nation-choose small{font:700 .62rem/1.2 var(--ui-font-ui);letter-spacing:.18em;text-transform:uppercase;color:#9dbab1}
@@ -8314,11 +8308,8 @@ summary,
 #careerEntry .nation-choose-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #careerEntry .nation-choose [data-entry=confirmCountry]{background:var(--ui-lime);color:var(--ui-lime-ink);border-color:transparent;font-weight:750}
 #careerEntry .nation-choose [data-entry=confirmCountry]:hover{background:#e8ffab}
-#careerEntry .guide-note{--tint:123 196 160;padding:clamp(12px,1.6vw,18px) 0 0;border:0;border-top:1px solid #ffffff14;border-radius:0;background:none}
-@keyframes nation-push{from{transform:scale(1.02)}to{transform:scale(1.13) translate3d(-1.4%,-1%,0)}}
-@keyframes nation-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes nation-wipe{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
-@keyframes nation-tick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes nation-word{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes nation-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 
 /* ---- device controls: quiet, out of the composition ---------------------- */
@@ -8377,25 +8368,30 @@ summary,
  #careerEntry .entry-fields--look .look-tile>svg{height:40px;width:40px}
 }
 
-/* World guide: one screen — a stage, a rail and the action bar. Nothing scrolls. */
-#careerStart[data-entry=countries] #careerEntry{display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden;padding-bottom:14px}
+/* World guide: a fixed header, two panes and the action bar — nothing scrolls away. */
+#careerStart[data-entry=countries] #careerEntry{display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden;padding-bottom:12px}
+#careerStart[data-entry=countries] .nation-layout{flex:1;min-height:0;align-items:stretch}
 @media (max-width:720px){
- #careerEntry .nation-slate h2{font-size:1.86rem}
- #careerEntry .nation-slate{gap:0}
- #careerEntry .nation-slate p{font-size:.76rem}
- #careerEntry .nation-card p{font-size:.8rem;line-height:1.38}
- #careerEntry .nation-card{padding:9px 12px}
- #careerEntry .nation-lower{gap:7px}
+ #careerStart[data-entry=countries] #careerEntry{padding-bottom:0}
+ #careerStart[data-entry=countries] .nation-layout{grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
+ #careerEntry .nation-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 6px}
+ #careerEntry .nation-list button{padding:0 .3em;min-height:26px;font-size:.78rem}
+ #careerEntry .nation-count{display:none}
+ #careerEntry .nation-dossier{gap:7px}
+ #careerEntry .nation-facts{margin-top:0}
+ #careerEntry .nation-dossier .sq-banner{min-height:58px;padding:8px 10px}
+ #careerEntry .nation-dossier .sq-banner h2{font-size:1.35rem}
+ #careerEntry .nation-dossier .sq-banner span{font-size:.72rem}
+ #careerEntry .guide-note{padding-top:7px}
+ #careerEntry .nation-story{font-size:.79rem;line-height:1.38}
+ #careerEntry .nation-capital{font-size:.72rem;line-height:1.35}
+ #careerEntry .guide-facts>div{font-size:.68rem;padding-top:4px}
  #careerEntry .nation-choose{flex-direction:column;align-items:stretch;gap:8px;padding-bottom:calc(38px + env(safe-area-inset-bottom))}
  #careerEntry .nation-choose-acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px}
  #careerEntry .nation-choose-acts button{white-space:nowrap;font-size:.82rem;padding:.7em .6em}
- #careerEntry .nation-rail{gap:10px}
- #careerStart[data-entry=countries] #careerEntry{padding-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){
- #careerEntry .nation-card small,#careerEntry .nation-card p{transition:none;transform:none;opacity:1}
- #careerEntry .nation-screen>.cc-art,#careerEntry .nation-screen:after,#careerEntry .nation-slate,#careerEntry .nation-lower{animation:none!important}
- #careerEntry .nation-timer{display:none}
+ #careerEntry .nation-word,#careerEntry .nation-capital{animation:none!important;opacity:1;transform:none}
 }
 </style>
 </head>
@@ -17035,155 +17031,188 @@ function panel(s){const m=market(s),r=report(s),e=g.TLClubUI.esc;return `<articl
 const api={market,adjust,report,panel};g.TLEconomy=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
 
 ;
+/* ===== world-lore.js ===== */
+/* The Meridian world bible: what each football nation actually is, and what its towns are known for. */
+(function(g){'use strict';
+const stories={
+"Valdoria": "The iron mills at Ironhaven closed in '09 and the town never forgave anyone. Grandessa still counts the hours by the old shift whistle, and the clubs on either side of the river have not spoken since a cup final nobody agrees about. Boys learn the game on slag heaps; the ones who get out send money home.",
+"Estavelle": "In Castavelle the cathedral bells still set the kick-off, and every club belongs to the people standing in it. The old families keep the good seats and the good schools, the members keep the keys, and both sides call it tradition. Win here and it is a sermon; lose and it is a scandal.",
+"Caldria": "Caldria plays football after dark, when the heat lets go and the port begins. San Aurelio's clubs are run by men whose names are never in the programme, and the police stand at the tunnel for a reason. On a Tuesday night the whole city still stops for a derby.",
+"Monteluce": "In Bellacosta the away team walks up to the ground and arrives already beaten. The council built the pitch, the families built the club, and the two oldest names in town have hated each other for four generations. Players sign here for life, or they sign nothing.",
+"Zandora": "Kintaba's market opens at four and the football starts at five, on whatever ground is free. The men who own the stalls decide who owns the clubs, and a bad result can close a street by morning. Scouts come looking for bare feet.",
+"Nembala": "When the river rises half of Asenga moves and the football keeps going. Every dry season the towns hold a festival where unknown boys get one match to be seen. Most go home with a story; a few go home with a contract and a debt.",
+"Kordane": "Belako's docks belong to the union and the union belongs to the club. Kordane invented the works team and never let go: the crane crews train at dawn, the management watches from the far stand. A strike is a football problem here, and everyone knows it.",
+"Tavira": "Mavuno's farms are worked by families who share the water and the ground. Football is the only thing the districts agree on, and the harvest decides how many of them can afford the trip. In a bad year the league plays on with an empty away end.",
+"Norvaska": "Above the Arctic line the sun leaves for six weeks and football moves indoors, under lights, on boards. Vesterholm's children learn in a shed with the doors shut, and anyone who can play in that cold can play anywhere. The rest of Nordica calls them mad, quietly.",
+"Westmark": "Alverton was built on cloth, and the mill owners built the clubs to keep the hands out of trouble. It didn't work. Westmark's terraces are the loudest in Nordica, and the town still remembers which family sold what.",
+"Dravonia": "Novigrad grew along one railway, and every stop has a club and a grudge of its own. The works teams play each other like countries; a derby can empty a factory for a day. Nobody in Dravonia supports two clubs.",
+"Ravensk": "Arkenford's water is cold enough to keep the harbour empty half the year, so the season starts in spring and the town waits. The football is blunt, the away trip is hated, and the old whaling money still owns the best seats.",
+"Azmara": "Kaishen holds eleven million people, four hundred football schools and six families who own most of both. Children are tested at six and signed at twelve; the ones who fail vanish into the city. It is the richest football country in the world and a lonely place to be a boy.",
+"Veloria": "Veloria's coast built ships; now it builds screens and the clubs wear logos nobody outside the district can pronounce. School football is the way out of the estates, and every parent knows the scouts' cars. The shipyards are flats now, and the flats are full of players.",
+"Sorelia": "In Sorelia football is a subject: statistics, nutrition, a thesis on the offside trap. The academies are the best in Pacifica, the football is clever and cold, and the ultras are students, which is worse.",
+"Kintaro": "Port Senga's ferries run to a timetable the island leagues ignore. Clubs travel by boat, play in the rain and hold grudges across the water for years. Nobody on the mainland takes Kintaro seriously; nobody in Kintaro loses to the mainland without hearing about it.",
+"Meridia": "Santa Espera sits in a valley where the heat, the noise and the grudges stay in. The stands are close enough to touch a winger and be heard by him, and the men who sell the tickets sell everything else too. The football is beautiful and the people who run it are not.",
+"Solmera": "Nueva Sol's valleys grow fruit that reaches Nordica before it is ripe, and the pickers move with the seasons. Football is played at dusk through the summer, on grounds the co-operatives own together. When a boy is sold to Azmara, the village takes the fee and the boy takes a phone call.",
+"Bellvaria": "San Cordoba's market is the size of a town and the ground is carved into the slope above it. The stands are so steep the front row can touch the pitch, and the money that keeps the clubs alive comes from people who never watch. Bellvaria wins at home and nobody asks why.",
+"Orvessa": "Puerto Real was the last colonial port to close, and half its families still have someone across the water. The football is carnival: drums, rum, a kick-off an hour late. The money behind Orvessa's clubs arrives on boats that are not on the manifest."
+};
+// Canonical atlas order: nation index then settlement index (capital first).
+const districts=[
+[
+"The north bank watches the south bank and the river does the arguing.",
+"The northern ferry leaves when the driver feels like it, and nobody complains.",
+"The furnaces are cold, the union hall is not, and the club still trains beside it.",
+"Cloth money built the grandstand; the mill hands filled it.",
+"Two clubs, one street, and a police van parked between them on derby day."
+],
+[
+"The bishop, the mayor and the brewery all claim they own the club.",
+"Old money, older trees, and a club that has never been relegated or forgiven.",
+"The members own the club, the brewery owns the town, and both vote on matchday.",
+"A market town that remembers every player it sold and every one it should have.",
+"The school here has produced three national captains and one very famous fraud."
+],
+[
+"The old town sells its nights to tourists and its mornings to the port.",
+"Half the crates are counted, the other half are the reason the club has money.",
+"Tourists photograph the old town; the old town photographs the academy.",
+"The night boats leave at three and the reserve team trains at six.",
+"The mainland side of the strait, where the accents are wrong and the tickets are cheaper."
+],
+[
+"The capital is a staircase with a ground at the top and a church at the bottom.",
+"The green slopes hide a pitch with a drop behind one goal and no fence.",
+"A shrine, a square, and a club that has never sold a player it wanted to keep.",
+"The valley is one family, one vineyard and one very slow league.",
+"The fortress wall is the north stand; the club rents it for a token fee."
+],
+[
+"Kintaba never closes: the stalls change shifts and the floodlights follow.",
+"The traders' association picks the committee, and the committee picks the team.",
+"Barefoot trials every dry season; a scout with a phone is a local celebrity.",
+"A border town where the away fans arrive by lorry and leave in the same hour.",
+"New blocks, no pitches, and a generation playing in the gaps between them."
+],
+[
+"The capital's stadium has been rebuilt twice: once by the city, once by the fans.",
+"The dry-season festival gives unknown boys one match to be seen.",
+"A market so old the club was founded in it, and the pitch is behind the spice row.",
+"The bridge is the whole town, and the derby is against whoever is on the far side.",
+"The lake villages send a team by boat; sometimes they arrive with eleven, sometimes nine."
+],
+[
+"The union owns the docks, the docks own the club, and the club owns the town's mood.",
+"A dock district where the cranes are named after men who played here.",
+"The strike of '04 is still spoken about the way other towns talk about a cup final.",
+"A refinery town that smells of money and burns at the edges.",
+"Container ships, agents with briefcases, and a youth team nobody is allowed to photograph."
+],
+[
+"The co-operatives share the water, the harvester and the left-winger.",
+"The grain silo is the tallest building and the stand behind the goal.",
+"The last water tower in the district is now the club's clubhouse.",
+"Cattle money bought the floodlights; the herd is still on the badge.",
+"The border crossing closes at dark, so the evening match starts early."
+],
+[
+"The capital keeps the national stadium warm and the rest of the country cold.",
+"The ground is heated from the town's own pipes; the away dressing room is not.",
+"Whale money built the harbour, the grandstand and most of the silence.",
+"The lake freezes and the children play on it until somebody falls through.",
+"A drilling town with hard money, harder men and a very good goalkeeper."
+],
+[
+"Alverton's grandstand is a mill chimney with seats bolted on.",
+"The loudest terrace in Nordica and the cheapest tickets in the world.",
+"The owner's name is on the stand; the family's name is on the loans.",
+"A lace town that produces wingers and grudges in equal number.",
+"The old port has a new marina; the club has the same debts."
+],
+[
+"The station clock runs seven minutes fast; the derby starts on time anyway.",
+"The works empty for a derby and the foreman goes too.",
+"A foundry town where the ball is still called by its works number.",
+"The line ends here, the money ended earlier, the support did not.",
+"The border station, where the away fans change trains and opinions."
+],
+[
+"The capital keeps its icebreakers and its grudges in the same shed.",
+"The season starts in spring and nothing else in the town does.",
+"A name, a river and a club that has never lost a relegation fight.",
+"The whaling money still owns the best seats and the worst opinions.",
+"A hill village where the pitch slopes and both teams know it."
+],
+[
+"Eleven million people, four hundred football schools, six families.",
+"The island academy takes boys at six and returns them at twenty, changed.",
+"The industrial belt produces the players and buys the tickets it can afford.",
+"A temple town where the club's badge is a very old family seal.",
+"The container port never sleeps, and neither does the betting."
+],
+[
+"The shipyards are flats now, and the flats are full of kids who can play.",
+"The company club wears a logo nobody outside the district can pronounce.",
+"A screen factory town that scouts by spreadsheet and by grandmother.",
+"A town of one school, one pitch and forty scouts on a Saturday.",
+"The old quarter kept the pitches and lost the parking."
+],
+[
+"Football is a subject here: statistics, nutrition, a thesis on the offside trap.",
+"The university owns the ground and the ultras own the library.",
+"A market town with a laboratory club and a very cold dressing room.",
+"The academy sells three players a year and names a stand after them.",
+"The port is small; the analytics department is not."
+],
+[
+"A harbour with a stadium on the quay and no road out.",
+"The hillside ground has a view of four islands and a wall behind one goal.",
+"The pear orchards pay for the club; the club pays for the orchards.",
+"A monsoon town that plays in the rain because there is no other day.",
+"The smallest island, the loudest supporters, one boat each way."
+],
+[
+"The heat and the noise stay in the valley, and so do the grudges.",
+"A river town where the club's floodlights are the only lights after ten.",
+"The ticket men also sell everything else, and the police buy tickets.",
+"A mountain road, a ground at the top, and a coach who drives the bus.",
+"The beach empties in winter; the club does not."
+],
+[
+"The capital's market sets the price of fruit and the price of hope.",
+"A co-operative port where the boats are shared and so is the left-back.",
+"The green valley plays at dusk, when the heat leaves the ground.",
+"A shrine town where the pilgrimage and the matchday share the road.",
+"The lookout above the valley has the best view and the worst signal."
+],
+[
+"A market the size of a town, and a ground carved into the slope above it.",
+"A hill town built around one street, one chapel and one very old grudge.",
+"The blue mountain towns pay their players in favours and cash.",
+"The money that keeps the club alive arrives from people who never watch.",
+"The view is beautiful, the road is not, and the away coach is always late."
+],
+[
+"The old town is a museum; the docks are not, and neither is the money.",
+"The carnival starts after the match and the drums start before the second half.",
+"The hillside barrio's team trains on a slope and wins at home.",
+"The rich coast and the poor coast share a beach and nothing else.",
+"The name is a joke in Orvessa, and the club has never changed it."
+]
+];
+const story=n=>stories[n]||'';
+const place=(i,j)=>districts[i]?.[j]||'';
+g.TLWorldLore={stories,districts,story,place};if(typeof module!=='undefined')module.exports=g.TLWorldLore;
+})(typeof window==='undefined'?globalThis:window);
+
+;
 /* ===== fa-season.js ===== */
 /* Federation handbook. The common July archive is not a common league opening date. */
 (function(g){'use strict';
-const showMoney=n=>(g.TLLuma||require('./luma')).format(n);const A=g.TLMeridian||require('./meridian'),Y=g.TLTurnover||require('./season-turnover');
+const showMoney=n=>(g.TLLuma||require('./luma')).format(n);const A=g.TLMeridian||require('./meridian'),Y=g.TLTurnover||require('./season-turnover'),L=g.TLWorldLore||require('./world-lore');
 // Opening month/day, weeks between district rounds, domestic cup offset, local income index, identity.
-const profiles={Valdoria:[8,16,3,0,100,'Many towns grew around train stations. Local football clubs are part of town life.'],Estavelle:[8,23,3,4,112,'These cities have old cathedrals. Many football clubs are run by their members.'],Caldria:[9,6,3,8,96,'Ships bring goods into the ports. Many people play football in the evening.'],Monteluce:[9,13,3,12,118,'People work in small shops on the hillsides. Town councils provide football grounds.'],Zandora:[11,7,3,3,76,'Markets are busy meeting places. People play football on shared fields.'],Nembala:[10,10,3,7,82,'People trade goods along the river. Towns hold festivals where young players meet and play.'],Kordane:[11,14,3,11,88,'Many people work at the ports. Workers have unions and some workplaces have their own football teams.'],Tavira:[10,24,3,15,79,'Farmers work together to grow and sell food. Local districts have their own football grounds.'],Norvaska:[1,9,2,5,141,'People play indoors during winter. The outdoor football season is short.'],Westmark:[8,9,4,9,128,'Many towns grew around mills. Fans often stand together to watch matches.'],Dravonia:[9,20,3,13,93,'Many people work in factories. Clubs from towns along the railway play big local matches against each other.'],Ravensk:[1,16,2,17,121,'People work in ports where the water is cold. The football season starts in spring.'],Azmara:[10,3,3,2,132,'Large cities have football schools for young players. Busy train and bus routes connect the districts.'],Veloria:[2,6,2,6,136,'People make goods in factories near the coast. Many young players first play for their school.'],Sorelia:[1,23,2,10,108,'Several towns have universities. Football schools help young players practise their skills.'],Kintaro:[10,17,3,14,101,'Ferries connect the islands. Some football fields are close to the ports.'],Meridia:[9,27,3,1,91,'People live in valleys along the rivers. Local fans stand close together to watch their teams.'],Solmera:[1,30,2,5,85,'Farmers grow fruit in the valleys. People play football through the summer.'],Bellvaria:[9,5,4,9,89,'People trade in mountain markets. Some football grounds have steep banks on either side.'],Orvessa:[10,31,3,13,97,'Many people fish for a living. Matches between nearby coastal towns are a big part of local life.']};
+const profiles={Valdoria:[8,16,3,0,100,L.story('Valdoria')],Estavelle:[8,23,3,4,112,L.story('Estavelle')],Caldria:[9,6,3,8,96,L.story('Caldria')],Monteluce:[9,13,3,12,118,L.story('Monteluce')],Zandora:[11,7,3,3,76,L.story('Zandora')],Nembala:[10,10,3,7,82,L.story('Nembala')],Kordane:[11,14,3,11,88,L.story('Kordane')],Tavira:[10,24,3,15,79,L.story('Tavira')],Norvaska:[1,9,2,5,141,L.story('Norvaska')],Westmark:[8,9,4,9,128,L.story('Westmark')],Dravonia:[9,20,3,13,93,L.story('Dravonia')],Ravensk:[1,16,2,17,121,L.story('Ravensk')],Azmara:[10,3,3,2,132,L.story('Azmara')],Veloria:[2,6,2,6,136,L.story('Veloria')],Sorelia:[1,23,2,10,108,L.story('Sorelia')],Kintaro:[10,17,3,14,101,L.story('Kintaro')],Meridia:[9,27,3,1,91,L.story('Meridia')],Solmera:[1,30,2,5,85,L.story('Solmera')],Bellvaria:[9,5,4,9,89,L.story('Bellvaria')],Orvessa:[10,31,3,13,97,L.story('Orvessa')]};
 // Settlement entries follow the canonical atlas order (capital then four district grounds).
-const districts=[
-  [
-    "People change trains here. Workers also move goods from one train to another.",
-    "People take a ferry north from here.",
-    "Workers make iron here.",
-    "People sell goods near the mill.",
-    "Families live in rows of houses near the brick factory."
-  ],
-  [
-    "The old cathedral stands here.",
-    "People come here to walk in the public gardens.",
-    "Students learn to play and coach sports here.",
-    "People share an open field on the west side of town.",
-    "Workers make and repair things for the royal family here."
-  ],
-  [
-    "People gather in the square for festivals.",
-    "Traders buy and sell goods brought in by ship.",
-    "People shop at a market on the hill.",
-    "People make and sell cloth along these streets.",
-    "Trains run through the east side of town."
-  ],
-  [
-    "People walk along a path by the sea.",
-    "Farmers grow fruit trees in this valley.",
-    "Local teams play on fields near the church.",
-    "Boats take people across the lake.",
-    "People gather on the open ground by the old fort."
-  ],
-  [
-    "People come to the capital to buy and sell goods at the market.",
-    "People train to become coaches here.",
-    "Boats stop here to let people and goods on and off.",
-    "Many people here drive trucks that carry goods.",
-    "People work in small workshops on the east side of town."
-  ],
-  [
-    "People hold festivals on this open ground.",
-    "Boats bring goods to this town on the river.",
-    "People sell cloth they have woven at the market.",
-    "Local players practise on these fields.",
-    "Farmers buy and sell cattle here."
-  ],
-  [
-    "Traders set up stalls in the town square.",
-    "Workers keep and repair trains here.",
-    "Students come here to train as teachers.",
-    "These streets are lined with buildings where goods are stored.",
-    "Large ships can come close to shore here to load goods."
-  ],
-  [
-    "Farmers bring food here to sell.",
-    "Farmers work together and share equipment.",
-    "School teams play football here.",
-    "Workers turn grain into flour here.",
-    "Vehicles stop here between trips."
-  ],
-  [
-    "People play sports indoors here when it is cold.",
-    "Fishing boats leave from this town.",
-    "People catch a ferry here.",
-    "People make things from wood near the forest.",
-    "Young players can train here during winter."
-  ],
-  [
-    "Many people run shops and market stalls here.",
-    "The old mills stand beside the canal.",
-    "People use this open space for market days.",
-    "Rows of houses stand beside the railway.",
-    "Traders store goods in large buildings by the port."
-  ],
-  [
-    "Many people here work in the steel factory.",
-    "Workers keep and repair train engines here.",
-    "Students learn how to work in mines.",
-    "Families live in homes built near the factories.",
-    "Goods are loaded here before they travel by train or truck."
-  ],
-  [
-    "The town holds a fair here in spring.",
-    "Workers build and repair ships here.",
-    "Several mills stand along the river.",
-    "Young players train on the hill.",
-    "People meet and shop in the town square."
-  ],
-  [
-    "Young footballers train at a big city academy.",
-    "Workers load boats and repair equipment by the harbour.",
-    "Students learn the skills they need for factory work.",
-    "Students play on the university football fields.",
-    "Workers load large metal boxes of goods onto ships here."
-  ],
-  [
-    "Several train lines meet here.",
-    "Workers make and repair machine parts here.",
-    "Many of the town’s schools are here.",
-    "People meet in this public park.",
-    "Factories stand on the east side of town."
-  ],
-  [
-    "Many students live near the university here.",
-    "Trams run beside the river.",
-    "Students study sport and train here.",
-    "Several technology companies have offices here.",
-    "People wait here for the ferry."
-  ],
-  [
-    "People change ferries here to reach other islands.",
-    "People build boats here.",
-    "Players travel to this island to train.",
-    "Traders sell goods close to the harbour.",
-    "Port workers play football on this field."
-  ],
-  [
-    "The capital city sits in a valley.",
-    "Mills stand beside the river.",
-    "People make things by hand in small workshops.",
-    "Trains stop at a station in the mountains.",
-    "People buy and sell goods in a market near the palm trees."
-  ],
-  [
-    "Farmers bring their crops here to sell.",
-    "Boats carry fruit from this port.",
-    "Farmers grow oranges and other citrus fruit in this valley.",
-    "Families gather in the square near the school.",
-    "People come to this raised spot to look out over the town."
-  ],
-  [
-    "The capital city stands on a hill.",
-    "Traders set up stalls along the steps.",
-    "Farmers grow crops on the mountain slopes.",
-    "Teams from nearby churches play each other here.",
-    "Workers cut stone from the ground here."
-  ],
-  [
-    "Fishing boats still use the old port.",
-    "People make and sell things by hand here.",
-    "Families live in housing areas on the north side of town.",
-    "Fishing boats stop here to unload their catch.",
-    "People shop at a market by the sea."
-  ]
-];
+const districts=L.districts;
 function identity(n,town){const i=A.countries.findIndex(c=>c.name===n),j=A.countries[i]?.places.findIndex(t=>t.name===town);return districts[i]?.[j]||'';}
 function modern(s,y){return !!s?.faCalendarFrom&&y>=s.faCalendarFrom;}
 // Day zero is Monday. Keep old draws until the next July turnover.
@@ -20116,22 +20145,11 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
   children();}
  function children(){const host=panel.querySelector('[data-children]');if(!host)return;host.innerHTML=p.children.map((x,i)=>chips('child'+i,'Child '+(i+1),['Girl','Boy'],{['child'+i]:x})).join('');}
  function studioRefresh(){const node=panel.querySelector('.entry-studio');if(node)node.outerHTML=studio();}
- function countries(){const atlas=W.atlas,c=atlas.countries.find(x=>x.name===preview)||atlas.countries[0],zone=atlas.continents.find(x=>x.name===region),F=g.TLFASeason,profile=F.profiles[c.name],artKey={Europa:'terrace',Afrania:'supporters',Nordica:'floodlights',Pacifica:'quayside',Sudamerica:'training'}[region],wage=F.salary(c.name,100),sibs=atlas.countries.filter(n=>n.continent===region),here=Math.max(0,sibs.findIndex(n=>n.name===c.name)),month=new Date(Date.UTC(2026,profile[0]-1,1)).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),money=F.salary(c.name,W.careers[p.job]||0),
- cards=[['Life in '+esc(c.name),esc(profile[5])],['About '+esc(c.capital),esc(F.identity(c.name,c.capital))],['Pay and prices',`${wage>100?'Higher':wage<100?'Lower':'Standard'} local pay. One shift here pays ${W.money(wage)}; at the usual rate it is ${W.money(100)}. You arrive with ${W.money(money)}.`],['Football calendar',`${c.members.length} clubs · ${esc(zone.competition)}. First weekend on or after ${profile[1]} ${month}.`]];
- paint('countries','Manager file / World guide','Choose your home country',`<nav class="nation-zones" aria-label="Continent">${atlas.continents.map(z=>button('region',esc(z.name),`data-zone="${esc(z.name)}" aria-pressed="${region===z.name}"`)).join('')}</nav><div class="nation-show" data-show><section class="nation-screen" tabindex="-1" aria-label="${esc(c.name)}">${art(artKey)}<div class="nation-wash" aria-hidden="true"></div><div class="nation-slate"><small class="nation-slate-top">World guide<i></i>${esc(c.continent)}</small><h2>${esc(c.name)}</h2><p>Capital · ${esc(c.capital)} · ${esc(c.code)}</p></div><div class="nation-lower"><div class="nation-cards">${cards.map(([h,t],i)=>`<article class="nation-card${i?'':' is-on'}" data-card="${i}" aria-hidden="${i?'true':'false'}"><small>${h}</small><p>${t}</p></article>`).join('')}</div><div class="nation-cues"><span class="nation-timer" aria-hidden="true"><i></i></span>${cards.map((_,i)=>`<button type="button" data-entry="cue" data-cue="${i}" aria-pressed="${i?'false':'true'}" aria-label="Card ${i+1} of ${cards.length}"><b>0${i+1}</b></button>`).join('')}</div></div></section><nav class="nation-rail" aria-label="Countries in ${esc(region)}">${sibs.map(n=>button('inspect',esc(n.name),`data-nation="${esc(n.name)}" aria-pressed="${n.name===c.name}"`)).join('')}<small>${here+1} of ${sibs.length}</small></nav></div><div class="nation-choose"><div><small>Home nation</small><b>${esc(p.nation)} now${preview!==p.nation?` · ${esc(c.name)} chosen`:''}</b></div><div class="nation-choose-acts">${button('cancelCountry','Keep '+esc(p.nation))}${button('confirmCountry','Make '+esc(c.name)+' my home')}</div></div>`);
- // The cards present themselves; a cue or the arrow keys take over.
- const host=panel.querySelector('[data-show]');
- if(!host)return;
- const faces=[...host.querySelectorAll('.nation-card')],cues=[...host.querySelectorAll('[data-cue]')],bar=host.querySelector('.nation-timer i'),reduced=g.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const show=n=>{const i=(n+faces.length)%faces.length;
-  faces.forEach((el,k)=>{el.classList.toggle('is-on',k===i);el.setAttribute('aria-hidden',k===i?'false':'true');});
-  cues.forEach((el,k)=>el.setAttribute('aria-pressed',k===i?'true':'false'));
-  if(bar&&!reduced){bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';}
-  clearTimeout(showTimer);showTimer=0;
-  if(!reduced)showTimer=setTimeout(()=>{if(screen==='countries')show(i+1);},5200);};
- host.addEventListener('tl-cue',e=>show(+e.detail));
- host.addEventListener('keydown',e=>{const at=faces.findIndex(f=>f.classList.contains('is-on'));if(e.key==='ArrowRight'){show(at+1);e.preventDefault();}else if(e.key==='ArrowLeft'){show(at-1);e.preventDefault();}});
- show(0);}
+ function countries(){const atlas=W.atlas,c=atlas.countries.find(x=>x.name===preview)||atlas.countries[0],zone=atlas.continents.find(x=>x.name===region),F=g.TLFASeason,profile=F.profiles[c.name],artKey={Europa:'terrace',Afrania:'supporters',Nordica:'floodlights',Pacifica:'quayside',Sudamerica:'training'}[region],wage=F.salary(c.name,100),sibs=atlas.countries.filter(n=>n.continent===region),here=Math.max(0,sibs.findIndex(n=>n.name===c.name)),month=new Date(Date.UTC(2026,profile[0]-1,1)).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),money=F.salary(c.name,W.careers[p.job]||0),text=profile[5]||'',
+ // The nation's story types itself out one word at a time: 118 ms a word, a breath at every full stop.
+ words=(()=>{let at=200,q=[];for(const line of String(text).match(/[^.!?]+[.!?]*/g)||[text]){const row=line.trim().split(/\s+/).filter(Boolean);if(!row.length)continue;for(const w of row){q.push([w,at]);at+=118;}at+=430;}return q;})(),
+ last=words.length?words[words.length-1][1]+520:0,assoc=atlas.majorAssociations[c.name];
+ paint('countries','Manager file / World guide','Choose your home country',`<nav class="nation-zones" aria-label="Continent">${atlas.continents.map(z=>button('region',esc(z.name),`data-zone="${esc(z.name)}" aria-pressed="${region===z.name}"`)).join('')}</nav><div class="nation-layout"><nav class="nation-list" aria-label="Countries in ${esc(region)}">${sibs.map(n=>button('inspect',`${g.TLWorldGuide.flag(n)} <b>${esc(n.code)}</b> ${esc(n.name)}`,`data-nation="${esc(n.name)}" aria-pressed="${n.name===c.name}"`)).join('')}<small class="nation-count">${here+1} of ${sibs.length}</small></nav><article class="nation-dossier"><header class="sq-banner">${art(artKey)}<div><small>${esc(c.continent)} · ${esc(c.code)}</small><h2>${esc(c.name)}</h2><span>Capital · ${esc(c.capital)}</span></div></header><section class="guide-note guide-life"><h3>Life in ${esc(c.name)}</h3><p class="nation-story"><span class="hc-sr">${esc(text)}</span><span aria-hidden="true">${words.map(([w,at])=>`<span class="nation-word" style="--at:${at}ms">${esc(w)}</span>`).join(' ')}</span></p><p class="nation-capital" style="--at:${last}ms"><b>About ${esc(c.capital)}:</b> ${esc(F.identity(c.name,c.capital))}</p></section><div class="nation-facts"><section class="guide-note guide-economy"><h3>Pay and prices</h3><dl class="guide-facts"><div><dt>One regular shift</dt><dd>${W.money(wage)}</dd></div><div><dt>Your starting money (${esc(p.job)})</dt><dd>${W.money(money)}</dd></div></dl></section><section class="guide-note guide-calendar"><h3>Football calendar</h3><dl class="guide-facts"><div><dt>First weekend</dt><dd>${profile[1]} ${month}</dd></div><div><dt>Cup for this continent</dt><dd>${esc(zone.competition)}</dd></div><div><dt>Clubs</dt><dd>${c.members.length}${assoc?' · FA cap 20':''}</dd></div></dl></section></div></article></div><div class="nation-choose"><div><small>Home nation</small><b>${esc(p.nation)} now${preview!==p.nation?` · ${esc(c.name)} chosen`:''}</b></div><div class="nation-choose-acts">${button('cancelCountry','Keep '+esc(p.nation))}${button('confirmCountry','Make '+esc(c.name)+' my home')}</div></div>`);}
  panel.addEventListener('input',e=>{const n=e.target.name,v=e.target.value;if(!n)return;const status=panel.querySelector('.entry-status');if(status)status.textContent='';if(n==='count'){const count=Math.min(12,Math.max(0,Math.floor(+v)||0));p.children=Array.from({length:count},(_,i)=>p.children[i]||'Girl');children();}else if(n.startsWith('child'))p.children[+n.slice(5)]=v;else p[n]=['height','age'].includes(n)?+v:v;
   if(n==='marital'){const fam=panel.querySelector('[data-family]');if(fam)fam.hidden=v==='Single';if(v==='Single'){p.children=[];panel.querySelector('[name=count]').value=0;children();}}
   if(screen==='editor')studioRefresh();});
