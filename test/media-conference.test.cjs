@@ -6,7 +6,7 @@ global.TLClubUI = {
   esc: value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]),
   art: () => '',
 };
-global.TLManagerLife = { date: day => `Day ${day}`, pool: [] };
+global.TLManagerLife = { date: day => `Day ${day}`, iso: day => `Day ${day}`, pool: [] };
 const Press = require('../src/football-press.js');
 
 test('conference questions are grounded in fixtures and settled score context, with distinct reporters', () => {

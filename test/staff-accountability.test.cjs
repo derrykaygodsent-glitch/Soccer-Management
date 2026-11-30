@@ -1,6 +1,6 @@
 const test=require('node:test'),a=require('node:assert/strict');
 const money=n=>'₥'+Number(n||0).toLocaleString('en-GB');
-global.TLManagerLife={date:d=>'Day '+d,money};
+global.TLManagerLife={date:d=>'Day '+d,iso:d=>'Day '+d,money};
 global.TLLuma={format:money,record:()=>{}};
 global.TLClubUI={esc:v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;'),art:()=>''};
 global.TLDynamics=require('../src/team-dynamics');

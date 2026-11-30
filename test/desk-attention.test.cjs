@@ -3,7 +3,7 @@ const { test } = require("node:test"),
   vm = require("node:vm"),
   fs = require("node:fs");
 const g = {
-  TLManagerLife: { date: String },
+  TLManagerLife: { date: String, iso: String },
   TLClubUI: { esc: String, art: () => "" },
   TLData: require("../src/data"),
   TLKit: require("../src/squad-registration"),

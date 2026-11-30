@@ -46,7 +46,7 @@ function render(s, pool) {
     const explanations = (rec?.changes || []).filter(v => v.impact < 0 && !v.explained && s.roster.includes(v.id));
     return `<article class="kit-list" data-kit-list="${e(c.title)}" data-kit-box="${e(c.title)}" data-cap="${c.cap}">
       <header><h3>${e(c.title)}</h3><span class="kit-state ${open ? 'is-open' : ''}">${rec ? 'Filed' : 'Provisional'}</span></header>
-      ${windowCard(s, c, W.date)}
+      ${windowCard(s, c, W.iso)}
       <p class="kit-gap">${gap.length ? `<b>${gap.length} ${gap.length === 1 ? 'player has' : 'players have'} no number:</b> ${gap.map(e).join(', ')}` : '<b>Every eligible player has a number.</b>'}${blocked.length ? ` · ${blocked.length} filed by another club` : ''}</p>
       <footer><small data-kit-count>${Object.keys(nums).length} of ${c.cap} selected</small><small data-kit-status></small>${open ? `<button class="cc-btn" data-file-kit="${e(c.title)}">Review &amp; file list</button>` : '<small>Filing closed</small>'}</footer>
       ${explanations.length ? `<div class="kit-explain">${explanations.map(v => `<p>${e(v.name)}: ${e(v.text)}</p>${['rotation', 'selection'].map(why => `<button class="cc-btn" data-life="kitExplain" data-v="${e([c.title, v.id, why].join('|'))}">${why === 'rotation' ? 'Discuss rotation' : 'Explain sporting reasons'}</button>`).join('')}`).join('')}</div>` : ''}

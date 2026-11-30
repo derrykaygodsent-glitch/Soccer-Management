@@ -33,4 +33,6 @@ The free-world layer (district life, the manager's own street), the BitLife laye
 
 No em dashes and no en dashes, anywhere: not in copy, not in table cells, not in docs. Where a dash would go, use a comma or a colon. Ranges read as words or as a plain hyphen: `13 to 14 Nov 2027`, `07:00-18:00`, `2026-27`, and a score is `2-1`. An empty value prints a middle dot, never a dash.
 
+Dates read as a person writes them: **`13 Nov 2027`**, the same shape the top bar prints. `TLManagerLife.date(day)` is that string and is what copy, mail, tables and headings use. Machine-readable dates come from `TLManagerLife.iso(day)`, which is what `<time datetime="...">` attributes and any parsing use. A stored day is always a number; never format a date by slicing a string.
+
 No gold, amber or brass anywhere in the interface. The palette is the four tokens only: lime for the one action, teal for information, periwinkle (`--ui-attention`) for attention and warnings, and ink and neutrals for everything else. Two exceptions stay because they are emblems rather than accents, not decoration: the referee's yellow card, and the stripes inside a national flag.

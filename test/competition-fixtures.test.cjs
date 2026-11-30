@@ -5,7 +5,7 @@ const path = require('node:path');
 
 /* The competition module reaches for browser globals at call time; the pure helpers do not. */
 global.window = global;
-global.TLManagerLife = { date: d => d, atlas: { countries: [] }, nations: {}, pool: [], district: () => ({}) };
+global.TLManagerLife = { date: d => d, iso: d => d, atlas: { countries: [] }, nations: {}, pool: [], district: () => ({}) };
 global.TLClubUI = { esc: v => String(v), art: () => '' };
 global.TLData = { seedFor: () => 0 };
 global.TLTurnover = { season: () => 2027, round: () => 1 };

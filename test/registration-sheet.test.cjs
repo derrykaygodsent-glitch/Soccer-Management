@@ -29,7 +29,7 @@ test('each list states its window, its count and its own file button', () => {
   const card = page.slice(page.indexOf('return `<article class="kit-list"'), page.indexOf('}).join(\'\');'));
   assert.match(card, /data-kit-list="\$\{e\(c\.title\)\}" data-kit-box="\$\{e\(c\.title\)\}" data-cap="\$\{c\.cap\}"/, 'the list box carries the key, cap and a stable box name');
   assert.match(card, /class="kit-state \$\{open \? 'is-open' : ''\}">\$\{rec \? 'Filed' : 'Provisional'\}/, 'filed or provisional');
-  assert.match(card, /windowCard\(s, c, W\.date\)/, 'the windows are kept');
+  assert.match(card, /windowCard\(s, c, W\.iso\)/, 'the windows are kept');
   assert.match(card, /data-kit-count>\$\{Object\.keys\(nums\)\.length\} of \$\{c\.cap\} selected/, 'the count survives');
   assert.match(card, /data-file-kit="\$\{e\(c\.title\)\}">Review &amp; file list/, 'and the file button names its list rather than relying on nesting');
   assert.match(card, /data-life="kitExplain"/, 'the explanation buttons stay');

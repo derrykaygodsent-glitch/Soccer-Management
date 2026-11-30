@@ -72,7 +72,8 @@ test('the manager dossier renders both tabs, including a trophy line', () => {
     TLLegacy: { read: () => ({ exit: false, status: 'Healthy' }), age: () => 35 },
     TLLuma: { personalWealth: () => ({ total: 48000, rows: [['Wallet', 3000]] }), format: n => '₥' + n },
     TLCareerEntry: { portrait: () => '<svg></svg>' },
-    TLManagerLife: { money: n => '₥' + n, date: d => '2026-11-' + String(d).padStart(2, '0'), table: () => [{ rank: 1, name: 'Kay FC', p: 6, w: 4, d: 1, l: 1, gs: 12, gc: 6, pts: 13 }], nations: { Zandora: ['Kay FC'] }, pool: [] },
+    TLManagerLife: { money: n => '₥' + n, date: d => '2026-11-' + String(d).padStart(2, '0'),
+    iso: d => '2026-11-' + String(d).padStart(2, '0'), table: () => [{ rank: 1, name: 'Kay FC', p: 6, w: 4, d: 1, l: 1, gs: 12, gc: 6, pts: 13 }], nations: { Zandora: ['Kay FC'] }, pool: [] },
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('../src/manager-profile'), 'utf8'), { window: g });
   const s = {

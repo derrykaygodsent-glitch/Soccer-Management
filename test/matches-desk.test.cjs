@@ -19,7 +19,7 @@ const FIXTURES = [
 ];
 const PLAYERS = Array.from({ length: 14 }, (_, i) => ({ id: `p${i + 1}`, name: `Player ${i + 1}` }));
 const NUMBERS = Object.fromEntries(PLAYERS.map((p, i) => [p.id, i + 1]));
-global.TLManagerLife = { pool: PLAYERS, nations: { Zandora: ['Kay FC', 'Mavelle Teachers', 'Kintaba Teachers', 'Koroba Railway'] }, date: iso };
+global.TLManagerLife = { pool: PLAYERS, nations: { Zandora: ['Kay FC', 'Mavelle Teachers', 'Kintaba Teachers', 'Koroba Railway'] }, date: iso, iso };
 global.TLFASeason = {
   fixtures: () => FIXTURES,
   leagueName: () => 'Zandora Premier League',

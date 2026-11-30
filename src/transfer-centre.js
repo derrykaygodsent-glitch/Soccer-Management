@@ -110,7 +110,7 @@
         : "No deals in this list";
     const fmtDay = (d) => {
       try {
-        const iso = W.date(Number(d)),
+        const iso = W.iso(Number(d)),
           x = new Date(iso + "T12:00:00Z");
         return Number.isNaN(x.getTime())
           ? iso

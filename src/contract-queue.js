@@ -22,7 +22,7 @@
     return BUCKETS.length - 1;
   }
   function money(n) { return W.money(n || 0); }
-  function fmtDate(day) { const iso = W.date(Number(day)); const d = new Date(iso + 'T12:00:00Z'); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
+  function fmtDate(day) { const iso = W.iso(Number(day)); const d = new Date(iso + 'T12:00:00Z'); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
 
   function summary(s, rows) {
     const held = rows.filter(r => r.c);

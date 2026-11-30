@@ -7,9 +7,9 @@
   const Kit=g.TLKit||require('./squad-registration'), FA=g.TLFAOffice||require('./fa-office');
   const SECTIONS=[['next','Next match'],['season','Season']];
   const esc=v=>g.TLClubUI.esc(v);
-  const stamp=day=>new Date(W.date(day)+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
-  const long=day=>new Date(W.date(day)+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-  const short=day=>new Date(W.date(day)+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+  const stamp=day=>new Date(W.iso(day)+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  const long=day=>new Date(W.iso(day)+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  const short=day=>new Date(W.iso(day)+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
   const ago=(s,day)=>day===s.day?'Today':day===s.day+1?'Tomorrow':day===s.day-1?'Yesterday':day>s.day?`In ${day-s.day} days`:`${s.day-day} days ago`;
   const memo=new Map();
 
@@ -149,7 +149,7 @@
 
   function row(s,f){
     const home=f.own===0, res=result(f);
-    return `<li class="match-row"><time datetime="${W.date(f.day)}">${stamp(f.day)}</time><span class="match-comp">${esc(f.comp)}</span><b>${esc(f.team)} v ${esc(f.host)}</b><span class="match-side">${home?'Home':'Away'}</span>${res?`<span class="match-score match-score-${verdict(f).toLowerCase()}">${res}${f.pens?` <small>pens ${f.pens.join('·')}</small>`:''}</span>`:`<span class="match-score">${ago(s,f.day)}</span>`}</li>`;
+    return `<li class="match-row"><time datetime="${W.iso(f.day)}">${stamp(f.day)}</time><span class="match-comp">${esc(f.comp)}</span><b>${esc(f.team)} v ${esc(f.host)}</b><span class="match-side">${home?'Home':'Away'}</span>${res?`<span class="match-score match-score-${verdict(f).toLowerCase()}">${res}${f.pens?` <small>pens ${f.pens.join('·')}</small>`:''}</span>`:`<span class="match-score">${ago(s,f.day)}</span>`}</li>`;
   }
 
   function seasonView(s,L){

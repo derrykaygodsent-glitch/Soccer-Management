@@ -7,7 +7,7 @@ const label=k=>({workRate:'Work rate',freeKicks:'Free kicks',throwPower:'Throw p
 const ranked=x=>roles[x.pos].slice(1).filter(k=>Number.isFinite(x.attrs[k])).sort((a,b)=>x.attrs[b]-x.attrs[a]);
 const score=x=>{const keys=ranked(x);return Math.round(keys.reduce((n,k)=>n+x.attrs[k],0)/keys.length);};
 const grade=x=>score(x)>=16?'A':score(x)>=13?'B':score(x)>=10?'C':score(x)>=7?'D':score(x)>=4?'E':'F';
-const fmtDay=d=>{const iso=g.TLManagerLife.date(Number(d)),x=new Date(iso+'T12:00:00Z');return Number.isNaN(x.getTime())?iso:x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});};
+const fmtDay=d=>{const iso=g.TLManagerLife.iso(Number(d)),x=new Date(iso+'T12:00:00Z');return Number.isNaN(x.getTime())?iso:x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});};
 const act=(cmd,v,html)=>`<button type="button" class="rec-btn" data-life="${cmd}" data-v="${esc(v)}">${html}</button>`;
 const posXY={GK:[11,50],DC:[24,50],FB:[28,19],DM:[41,50],CM:[54,50],AM:[70,50],W:[75,17],ST:[87,50]};
 function face(x){const seed=g.TLData.seedFor(x.id);return g.TLCareerEntry.portrait({skin:W.skins[seed%4],face:W.faces[(seed>>>3)%3],build:['Medium','Lean','Broad'][(seed>>>5)%3],attire:'Training top'}).replace('Manager illustration','Player portrait');}

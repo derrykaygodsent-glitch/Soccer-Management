@@ -1,7 +1,7 @@
 const test=require('node:test'),a=require('node:assert/strict');
 const O=require('../src/staff-office');
 const money=n=>'₥'+Number(n||0).toLocaleString('en-GB');
-global.TLManagerLife={date:d=>'Day '+d,money};
+global.TLManagerLife={date:d=>'Day '+d,iso:d=>'Day '+d,money};
 global.TLLuma={format:money};
 global.TLClubUI={esc:v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;'),art:()=>''};
 const make=()=>({id:'ops',club:{name:'Kay FC'},profile:{nation:'Zandora',name:'Manager'},staff:[],fund:500000,cash:5000,day:0,roster:[],mail:[],plans:[]});

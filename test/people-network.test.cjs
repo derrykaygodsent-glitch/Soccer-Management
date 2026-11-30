@@ -17,6 +17,7 @@ global.TLManagerLife = {
   pool: [{ id: 'a' }, { id: 'b' }],
   money: n => `₥${n}`,
   date: day => new Date(Date.UTC(2026, 10, 1) + day * 864e5).toISOString().slice(0, 10),
+  iso: day => new Date(Date.UTC(2026, 10, 1) + day * 864e5).toISOString().slice(0, 10),
 };
 global.TLDistrictLife = { state: () => ({ place: 'cafe', hour: 10 }) };
 

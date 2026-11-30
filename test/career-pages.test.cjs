@@ -49,7 +49,7 @@ const g = {
     room: s => s.dressing,
     snapshot: s => ({ players: s.dressing.people, ties: s.dressing.ties }),
   },
-  TLManagerLife: { money, date: day, pool, nations: { Zandora: ['Kay FC', 'East Pier'] }, table: () => table, jobs: ['Assistant coach'] },
+  TLManagerLife: { money, date: day, iso: day, pool, nations: { Zandora: ['Kay FC', 'East Pier'] }, table: () => table, jobs: ['Assistant coach'] },
 };
 for (const file of ['club-profile.js', 'career-development.js', 'training-room.js', 'team-dynamics.js']) {
   vm.runInNewContext(read(file), { window: g, module: undefined });
