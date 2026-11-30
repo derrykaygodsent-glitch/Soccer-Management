@@ -260,36 +260,53 @@
 #careerStart progress::-webkit-progress-value{background:linear-gradient(90deg,#8ee0c2,#d7f889);border-radius:999px}
 #careerStart progress::-moz-progress-bar{background:#d7f889;border-radius:999px}
 
-/* ---- world guide: typographic sections, not boxes ------------------------ */
-#careerEntry .nation-layout{display:grid;grid-template-columns:minmax(11rem,.6fr) minmax(0,1.7fr);gap:clamp(14px,2.2vw,28px);align-items:start}
+/* ---- world guide: a channel you watch, not a page you scroll ------------- */
 #careerEntry .nation-zones{display:flex;flex-wrap:wrap;gap:clamp(12px,2vw,26px);border-bottom:1px solid #ffffff14}
 #careerEntry .nation-zones button{padding:.5em .1em;margin-bottom:-1px;font-size:.82rem;font-weight:650;letter-spacing:.02em;background:none!important;border:0;border-bottom:2px solid transparent;border-radius:0;color:#9fbdb3;box-shadow:none}
-#careerEntry .nation-zones button[aria-pressed=true],#careerEntry .nation-list button[aria-pressed=true]{outline:0}
-#careerEntry .nation-zones button[aria-pressed=true]{background:none!important;color:#f4faef;border:0;border-bottom:2px solid var(--ui-lime);border-radius:0;box-shadow:none}
-#careerEntry .nation-list{display:grid;gap:2px;align-content:start;max-height:min(60vh,34rem);overflow:auto;padding-right:6px}
-#careerEntry .nation-list button{display:flex;align-items:center;gap:8px;width:100%;padding:.55em .5em;border-radius:0;background:none!important;border:0;border-left:2px solid transparent;font-size:.85rem;text-align:left;color:#dbe9e1;box-shadow:none}
-#careerEntry .nation-list button:hover{background:#ffffff0d}
-#careerEntry .nation-list button[aria-pressed=true]{background:#ffffff12!important;border:0;border-left:2px solid var(--ui-lime);border-radius:0;box-shadow:none}
-#careerEntry .nation-list button b{font-family:var(--ui-font-display);letter-spacing:.06em;color:#d7f889}
-#careerEntry .nation-dossier{display:grid;gap:clamp(12px,1.8vw,20px);min-width:0;align-content:start}
-#careerEntry .nation-choose{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:flex-start;margin-top:clamp(6px,1vw,12px);padding:12px 0 14px;border-top:1px solid #ffffff1f;background:linear-gradient(180deg,#08171aa8,#08171af2 55%);backdrop-filter:blur(8px)}
+#careerEntry .nation-zones button[aria-pressed=true]{background:none!important;color:#f4faef;border:0;border-bottom:2px solid var(--ui-lime);border-radius:0;box-shadow:none;outline:0}
+#careerEntry .nation-show{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1.1vw,12px);padding:clamp(8px,1.3vw,14px) 0 0}
+#careerEntry .nation-screen{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:14px;background:#081614;isolation:isolate;box-shadow:0 30px 60px -38px #000d;outline:0}
+#careerEntry .nation-screen>.cc-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:nation-push 26s ease-out both}
+#careerEntry .nation-wash{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#04120fc4 0%,#04120f1f 30%,#04120f3d 52%,#03100ee6 80%,#020b0aff 100%)}
+#careerEntry .nation-screen:after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,#eaf7ee00 36%,#eaf7ee2e 50%,#eaf7ee00 64%);transform:translateX(-120%);animation:nation-wipe .85s ease-out both}
+#careerEntry .nation-slate{position:absolute;z-index:2;left:clamp(16px,3vw,34px);right:clamp(16px,3vw,34px);top:clamp(14px,2.4vw,26px);display:grid;gap:.1em;animation:nation-rise .6s cubic-bezier(.16,.85,.35,1) both}
+#careerEntry .nation-slate-top{display:flex;align-items:center;gap:9px;font:700 .62rem/1 var(--ui-font-ui);letter-spacing:.2em;text-transform:uppercase;color:#c7ded4}
+#careerEntry .nation-slate-top i{width:16px;height:1px;background:#ffffff5c}
+#careerEntry .nation-slate h2{margin:0;font:700 clamp(2rem,4.4vw,3.5rem)/.94 var(--ui-font-display);letter-spacing:-.01em;color:#f7fbf1;text-shadow:0 12px 34px #000a}
+#careerEntry .nation-slate p{margin:.2em 0 0;font-size:clamp(.78rem,1.05vw,.94rem);letter-spacing:.01em;color:#d3e3da}
+#careerEntry .nation-lower{position:absolute;z-index:2;left:clamp(16px,3vw,34px);right:clamp(16px,3vw,34px);bottom:clamp(14px,2.2vw,22px);display:grid;gap:clamp(8px,1.2vw,12px);animation:nation-rise .62s .06s cubic-bezier(.16,.85,.35,1) both}
+#careerEntry .nation-cards{display:grid}
+#careerEntry .nation-card{grid-area:1/1;display:grid;gap:.34em;padding:clamp(10px,1.4vw,16px) clamp(14px,1.8vw,22px);border-left:2px solid #ffffff3d;background:linear-gradient(90deg,#04120fd6 0%,#04120f86 62%,#04120f00 100%);opacity:0;transform:translateY(12px);transition:opacity .44s ease,transform .46s cubic-bezier(.16,.85,.35,1);pointer-events:none}
+#careerEntry .nation-card.is-on{opacity:1;transform:none}
+#careerEntry .nation-card small,#careerEntry .nation-card p{opacity:0;transform:translateY(9px);transition:opacity .38s ease,transform .5s cubic-bezier(.16,.85,.35,1)}
+#careerEntry .nation-card.is-on small{opacity:1;transform:none;transition-delay:.06s}
+#careerEntry .nation-card.is-on p{opacity:1;transform:none;transition-delay:.16s}
+#careerEntry .nation-card small{font:700 .6rem/1 var(--ui-font-ui);letter-spacing:.2em;text-transform:uppercase;color:#a9c9bc}
+#careerEntry .nation-card p{margin:0;max-width:58ch;font-size:clamp(.82rem,1.1vw,.98rem);line-height:1.45;color:#eef6ea}
+#careerEntry .nation-cues{display:flex;align-items:center;gap:clamp(6px,1vw,12px)}
+#careerEntry .nation-cues button{padding:0 0 .42em;background:none!important;border:0;border-bottom:2px solid #ffffff24;border-radius:0;box-shadow:none;color:#8fb2a6;font:700 .68rem/1 var(--ui-font-ui);letter-spacing:.14em}
+#careerEntry .nation-cues button[aria-pressed=true]{color:#f7fbf1;border-bottom-color:#e9f2e5;outline:0}
+#careerEntry .nation-cues button:hover{color:#f7fbf1}
+#careerEntry .nation-timer{position:relative;width:clamp(46px,7vw,86px);height:2px;margin-left:auto;background:#ffffff1f;overflow:hidden}
+#careerEntry .nation-timer i{position:absolute;inset:0;background:#ffffffad;transform-origin:left;transform:scaleX(0);animation:nation-tick 5.2s linear both}
+#careerEntry .nation-rail{display:flex;flex-wrap:wrap;align-items:baseline;gap:clamp(10px,1.8vw,22px);border-top:1px solid #ffffff14;padding-top:clamp(6px,.9vw,9px)}
+#careerEntry .nation-rail button{padding:.32em .1em;background:none!important;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:#9fbdb3;font:650 clamp(.78rem,1vw,.88rem)/1.2 var(--ui-font-ui)}
+#careerEntry .nation-rail button:hover{color:#e6f1e7}
+#careerEntry .nation-rail button[aria-pressed=true]{color:#f7fbf1;border-bottom-color:#e9f2e5;outline:0}
+#careerEntry .nation-rail small{margin-left:auto;font:700 .6rem/1 var(--ui-font-ui);letter-spacing:.18em;text-transform:uppercase;color:#8fada2}
+#careerEntry .nation-choose{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:flex-start;margin-top:clamp(6px,1vw,12px);padding:12px 0 14px;border-top:1px solid #ffffff1f;background:linear-gradient(180deg,#08171aa8,#08171af2 55%);backdrop-filter:blur(8px)}
 #careerEntry .nation-choose>div:first-child{display:grid;gap:1px}
 #careerEntry .nation-choose small{font:700 .62rem/1.2 var(--ui-font-ui);letter-spacing:.18em;text-transform:uppercase;color:#9dbab1}
 #careerEntry .nation-choose b{font:700 1rem/1.2 var(--ui-font-display);letter-spacing:.02em;color:#f2f8ec}
 #careerEntry .nation-choose-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #careerEntry .nation-choose [data-entry=confirmCountry]{background:var(--ui-lime);color:var(--ui-lime-ink);border-color:transparent;font-weight:750}
 #careerEntry .nation-choose [data-entry=confirmCountry]:hover{background:#e8ffab}
-#careerEntry .nation-dossier .sq-banner{overflow:hidden;border:0;border-radius:16px;box-shadow:0 22px 44px -26px #01100c}
 #careerEntry .guide-note{--tint:123 196 160;padding:clamp(12px,1.6vw,18px) 0 0;border:0;border-top:1px solid #ffffff14;border-radius:0;background:none}
-#careerEntry .guide-note h3{font:700 clamp(1.05rem,1.5vw,1.28rem)/1.15 var(--ui-font-display);letter-spacing:.02em;color:rgb(var(--tint));margin:0 0 .5rem}
-#careerEntry .guide-note p{color:#c2d6cf}
-#careerEntry .guide-note ul{padding-left:0;margin:.2rem 0 0;list-style:none;display:grid;gap:10px}
-#careerEntry .guide-note li{display:flex;gap:10px;align-items:flex-start}
-#careerEntry .guide-facts{display:grid;gap:6px;margin:.5rem 0 0}
-#careerEntry .guide-facts>div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:.85rem;padding-top:6px;border-top:1px solid #ffffff10}
-#careerEntry .guide-facts dt{color:#9dbab1}
-#careerEntry .guide-facts dd{margin:0;font-weight:650;color:#f2f8ec;text-align:right;max-width:60%}
-#careerEntry .nation-dossier .entry-actions{margin-top:.4rem}
+@keyframes nation-push{from{transform:scale(1.02)}to{transform:scale(1.13) translate3d(-1.4%,-1%,0)}}
+@keyframes nation-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes nation-wipe{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+@keyframes nation-tick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
 
 /* ---- device controls: quiet, out of the composition ---------------------- */
 .career-start .display-controls,#careerStart[data-entry=countries] .display-controls{position:fixed;top:auto;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));left:auto;z-index:4;display:flex;flex-wrap:nowrap;gap:2px;padding:4px;border-radius:999px;background:#04100fcc;backdrop-filter:blur(10px);align-self:auto}
@@ -347,16 +364,23 @@
  #careerEntry .entry-fields--look .look-tile>svg{height:40px;width:40px}
 }
 
-/* World guide: a fixed header and action bar with two panes that scroll inside it,
-   so the one action is always on screen and never sits under the display controls. */
-#careerStart[data-entry=countries] #careerEntry{height:100dvh;min-height:0;overflow:hidden}
-#careerStart[data-entry=countries] .nation-layout{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
-#careerStart[data-entry=countries] .nation-list{max-height:none;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:22px;mask-image:linear-gradient(180deg,#000 92%,transparent)}
-#careerStart[data-entry=countries] .nation-dossier{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 4px 26px 0;mask-image:linear-gradient(180deg,#000 94%,transparent)}
+/* World guide: one screen — a stage, a rail and the action bar. Nothing scrolls. */
+#careerStart[data-entry=countries] #careerEntry{display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden;padding-bottom:14px}
 @media (max-width:720px){
- #careerStart[data-entry=countries] .nation-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
- #careerStart[data-entry=countries] .nation-list{max-height:8.6rem}
+ #careerEntry .nation-slate h2{font-size:1.86rem}
+ #careerEntry .nation-slate{gap:0}
+ #careerEntry .nation-slate p{font-size:.76rem}
+ #careerEntry .nation-card p{font-size:.8rem;line-height:1.38}
+ #careerEntry .nation-card{padding:9px 12px}
+ #careerEntry .nation-lower{gap:7px}
  #careerEntry .nation-choose{flex-direction:column;align-items:stretch;gap:8px;padding-bottom:calc(38px + env(safe-area-inset-bottom))}
  #careerEntry .nation-choose-acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px}
  #careerEntry .nation-choose-acts button{white-space:nowrap;font-size:.82rem;padding:.7em .6em}
+ #careerEntry .nation-rail{gap:10px}
+ #careerStart[data-entry=countries] #careerEntry{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){
+ #careerEntry .nation-card small,#careerEntry .nation-card p{transition:none;transform:none;opacity:1}
+ #careerEntry .nation-screen>.cc-art,#careerEntry .nation-screen:after,#careerEntry .nation-slate,#careerEntry .nation-lower{animation:none!important}
+ #careerEntry .nation-timer{display:none}
 }
