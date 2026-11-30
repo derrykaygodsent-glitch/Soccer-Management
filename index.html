@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="399c252cab6e4bffece7">
+  <meta name="tl-build" content="3d4d1dae393bb14be405">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -3815,6 +3815,189 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .phone-fold .media-reporters{margin:0}
   .phone-fold .dyn-players{margin-top:0}
 }
+
+/* ---- the district is a place: a street of five stops, no cards ------------- */
+#homeScreen .district-life{gap:clamp(14px,2vw,22px)}
+#homeScreen .district-life .org-cover{min-height:clamp(150px,22vh,220px);border-radius:0;border-bottom:1px solid #ffffff1f;box-shadow:none;margin-bottom:2px}
+#homeScreen .district-life .org-cover h2{font:700 clamp(26px,3.4vw,40px)/1.02 var(--ui-font-display);letter-spacing:.01em;margin:2px 0 4px}
+#homeScreen .district-life .org-cover p{margin:0;color:#c8dbd0;font-size:13px}
+#homeScreen .district-life .arrival-mark{display:inline-block;margin:2px 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#dbef92}
+/* vitals: one hairline row, no box */
+#homeScreen .dl-vitals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff14}
+#homeScreen .dl-vitals>div{min-width:0;padding:9px 12px 10px 0;border-left:1px solid #ffffff14}
+#homeScreen .dl-vitals>div:first-child{border-left:0}
+#homeScreen .dl-vitals small{display:block;font:600 10px/1.2 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#94b3a6}
+#homeScreen .dl-vitals b{display:block;font:700 15px/1.3 var(--ui-font-display);color:#f1f8ec;margin-top:2px}
+/* the line */
+#homeScreen .dl-map{margin-top:2px}
+#homeScreen .dl-stops{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0}
+#homeScreen .dl-stop:before,#homeScreen .dl-stop:after{content:'';position:absolute;top:15px;height:1px;width:50%;background:linear-gradient(90deg,#ffffff2e,#ffffff3d)}
+#homeScreen .dl-stop:before{left:0;background:linear-gradient(90deg,#ffffff14,#ffffff3d 88%)}
+#homeScreen .dl-stop:after{left:50%}
+#homeScreen .dl-stop:first-child:before{display:none}
+#homeScreen .dl-stop:last-child:after{display:none}
+#homeScreen .dl-stop{position:relative;display:grid;justify-items:center;gap:6px;padding:0 4px;min-width:0;text-align:center}
+#homeScreen .dl-dot{position:relative;z-index:1;width:11px;height:11px;margin-top:10px;border-radius:50%;background:#0d1b22;border:1px solid #ffffff59;box-shadow:0 0 0 4px #0d1b22}
+#homeScreen .dl-stop.is-here .dl-dot{background:#d7f889;border-color:#d7f889;box-shadow:0 0 0 4px #0d1b22,0 0 14px #d7f88980}
+#homeScreen .dl-stop button{display:grid;gap:2px;width:100%;min-height:0;padding:0;background:none!important;border:0;border-radius:0;box-shadow:none;color:inherit;text-align:center;cursor:pointer}
+#homeScreen .dl-label{display:grid;gap:2px;min-width:0}
+#homeScreen .dl-label b{font:650 12px/1.25 var(--ui-font-ui);color:#e8f2e9;letter-spacing:.01em}
+#homeScreen .dl-stop.is-here .dl-label b{color:#d7f889}
+#homeScreen .dl-label small{font:500 10.5px/1.3 var(--ui-font-ui);color:#8fa9a0;text-transform:none;letter-spacing:0}
+#homeScreen .dl-stop button:hover .dl-label b{color:#fff}
+#homeScreen .dl-stop button:hover .dl-label small{color:#c1d6cc}
+#homeScreen .dl-stop button:focus-visible{outline:1px solid #91e2d4;outline-offset:3px}
+#homeScreen .dl-map-note{margin:14px 0 0;font-size:11px;letter-spacing:.02em;color:#7d968c}
+/* the two doorways and the here-now block */
+#homeScreen .district-life .dl-links{display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid #ffffff14;padding-top:9px}
+#homeScreen .district-life .dl-links button{padding:0;background:none!important;border:0;border-radius:0;box-shadow:none;color:#bfe1d2;font:650 12.5px/1.3 var(--ui-font-ui)}
+#homeScreen .district-life .dl-links button:hover{color:#fff;text-decoration:none}
+#homeScreen .district-life .dl-here{display:grid;gap:8px;border-top:1px solid #ffffff1f;padding-top:clamp(10px,1.4vw,14px)}
+#homeScreen .district-life .dl-here>small{font:700 10px/1.2 var(--ui-font-ui);letter-spacing:.2em;text-transform:uppercase;color:#8fb2a4}
+#homeScreen .district-life .dl-here h3{margin:0;font:700 clamp(18px,2.2vw,24px)/1.1 var(--ui-font-display);letter-spacing:.01em;color:#f4fbf0}
+#homeScreen .district-life .dl-here>p{margin:0;max-width:62ch;color:#b9d0c5;font-size:13px;line-height:1.5}
+#homeScreen .district-life .dl-acts{display:flex;flex-wrap:wrap;gap:8px}
+#homeScreen .district-life .dl-acts button{min-height:36px;padding:.5em .9em;background:#18302c;border:1px solid #2f5a4f;border-radius:6px;color:#eaf6e9;font:650 12.5px/1.2 var(--ui-font-ui)}
+#homeScreen .district-life .dl-acts button:hover{background:#1f3d37}
+#homeScreen .district-life .dl-acts button:disabled{opacity:.6;cursor:default}
+/* shifts: rows, one action each */
+#homeScreen .district-life .dl-offers{list-style:none;margin:2px 0 0;padding:0;border-top:1px solid #ffffff14}
+#homeScreen .district-life .dl-offer{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 16px;padding:9px 0;border-bottom:1px solid #ffffff10}
+#homeScreen .district-life .dl-offer-name{min-width:0;display:grid;gap:2px}
+#homeScreen .district-life .dl-offer-name b{font:650 13px/1.3 var(--ui-font-ui);color:#eef7ef}
+#homeScreen .district-life .dl-offer-name small{font-size:11px;line-height:1.35;color:#92ada2}
+#homeScreen .district-life .dl-pay{font:700 14px/1.2 var(--ui-font-display);color:#d7f889;white-space:nowrap}
+#homeScreen .district-life .dl-offer button{min-height:32px;padding:.35em .7em;background:none;border:1px solid #3a5c55;border-radius:6px;color:#dcf0e3;font:600 11.5px/1.2 var(--ui-font-ui);max-width:26ch;text-align:left}
+#homeScreen .district-life .dl-offer button:disabled{opacity:.65;border-color:#2a3a38;color:#9fb4ac;cursor:default}
+/* the diary, and no boxes anywhere on this screen */
+#homeScreen .district-life>details.dl-diary{border-top:1px solid #ffffff1f;padding-top:10px}
+#homeScreen .district-life>details.dl-diary>summary{cursor:pointer;font:600 11px/1.3 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#9dbab1;list-style:none}
+#homeScreen .district-life>details.dl-diary>summary::-webkit-details-marker{display:none}
+#homeScreen .district-life>details.dl-diary>div{columns:2;column-gap:26px;margin-top:8px}
+#homeScreen .district-life>details.dl-diary p{break-inside:avoid;margin:.16rem 0;font-size:12px;line-height:1.45;color:#b8cec4}
+#homeScreen .district-life>details.dl-diary p span{color:#87a196;margin-right:8px;font-variant-numeric:tabular-nums}
+#homeScreen .district-life .org-agenda{border:0;border-top:1px solid #ffffff1f;border-radius:0;background:none;padding:10px 0 0;box-shadow:none}
+#homeScreen .district-life .org-agenda h3{font:700 clamp(15px,1.8vw,19px)/1.15 var(--ui-font-display);margin:6px 0 4px;color:#f2f9ee}
+#homeScreen .district-life .org-agenda p{color:#b9d0c5}
+@media(max-width:720px){
+ #homeScreen .district-life .org-cover{min-height:132px;padding:10px 12px}
+ #homeScreen .district-life .org-cover h2{font-size:23px}
+ #homeScreen .dl-vitals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #homeScreen .dl-vitals>div:nth-child(3){border-left:0}
+ #homeScreen .dl-vitals>div{border-top:1px solid #ffffff10;padding:7px 10px 8px 0}
+ #homeScreen .dl-vitals>div:nth-child(-n+2){border-top:0}
+ /* the street stands up on a phone */
+ #homeScreen .dl-stops{grid-template-columns:minmax(0,1fr);gap:0}
+ #homeScreen .dl-stop:before,#homeScreen .dl-stop:after{top:auto;left:5px;width:1px;height:50%;background:linear-gradient(180deg,#ffffff2e,#ffffff3d)}
+ #homeScreen .dl-stop:before{top:0}
+ #homeScreen .dl-stop:after{top:50%}
+ #homeScreen .dl-stop{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:start;gap:10px;padding:7px 0;text-align:left}
+ #homeScreen .dl-dot{margin-top:4px;box-shadow:0 0 0 3px #0d1b22}
+ #homeScreen .dl-stop.is-here .dl-dot{box-shadow:0 0 0 3px #0d1b22,0 0 12px #d7f88980}
+ #homeScreen .dl-stop button,#homeScreen .dl-label{text-align:left;justify-items:start;padding-left:0}
+ #homeScreen .dl-label b{font-size:13px}
+ #homeScreen .dl-offer{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+ #homeScreen .district-life .dl-offer button{grid-column:1/-1;justify-self:start;max-width:none;min-height:34px}
+ #homeScreen .district-life>details.dl-diary>div{columns:1}
+}
+#homeScreen .district-life .dl-diary-more{margin:8px 0 0;font-size:11px;letter-spacing:.02em;color:#7d968c}
+/* ── World layer: no cards, no boxes. Type on a hairline. ─────────────── */
+#homeScreen .tl-flat .org-agenda,#homeScreen .tl-flat .cc-card,#homeScreen .tl-flat .sq-strip{
+ border:0;background:none;box-shadow:none;border-radius:0;padding:0;margin:0;min-width:0}
+#homeScreen .tl-flat .org-agenda>p,#homeScreen .tl-flat .org-agenda>small,#homeScreen .tl-flat .cc-card>p,
+#homeScreen .tl-flat .org-agenda details,#homeScreen .tl-flat .org-agenda summary,
+#homeScreen .tl-flat .org-note{
+ background:none;border:0;border-radius:0;box-shadow:none}
+#homeScreen .tl-flat .org-agenda{position:relative;margin-top:20px;padding-top:14px;border-top:1px solid #ffffff1f}
+#homeScreen .tl-flat .org-agenda:first-child,#homeScreen .tl-flat .dl-vitals+ .org-agenda{
+ margin-top:0;padding-top:0;border-top:0}
+#homeScreen .tl-flat .org-agenda>small{display:block;color:#dbef92;font:700 10px/1.2 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase}
+#homeScreen .tl-flat .org-agenda h3{font:700 19px/1.25 var(--ui-font-display);color:#f1f8ec;margin:3px 0 6px;letter-spacing:-.01em}
+/* doubled class: reading.css sets the wash and the spacing on these paragraphs */
+#homeScreen .tl-flat .org-agenda.org-agenda>p:not(:empty){margin:.35rem 0;padding:0;background:none;border:0;border-radius:0;max-inline-size:82ch;color:#b9c9c4;font-size:12.5px;line-height:1.5}
+#homeScreen .tl-flat .org-agenda p strong{color:#e8f1f5;font-weight:700}
+#homeScreen .tl-flat .org-agenda details{margin:10px 0 0;padding:10px 0 0;border-top:1px solid #ffffff14}
+#homeScreen .tl-flat .org-agenda summary{color:#c3d9ab;font:700 11px/1.4 var(--ui-font-ui);letter-spacing:.08em;text-transform:uppercase;padding:0;cursor:pointer}
+#homeScreen .tl-flat .org-agenda>details>p{margin-top:8px}
+#homeScreen .tl-flat .org-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#homeScreen .tl-flat .org-actions span{align-self:center;color:#93a9c0;font-size:12px}
+#homeScreen .tl-flat .org-actions button:not(:first-child):not(.is-primary){
+ background:none;border:1px solid #ffffff2e;color:#e8f1f5;box-shadow:none}
+#homeScreen .tl-flat .org-actions button:not(:first-child):not(.is-primary):hover{border-color:#ffffff59;background:#ffffff0a}
+/* the household reads as one page: numbers, then the thing to do, then detail */
+#homeScreen .household .house-vitals{margin:0 0 2px}
+#homeScreen .household .house-next h3{font-size:22px;margin-bottom:8px}
+#homeScreen .household .house-cols{margin-top:18px;padding-top:18px;border-top:1px solid #ffffff14}
+#homeScreen .household .house-cols>.org-agenda{margin-top:0;padding-top:0;border-top:0}
+#homeScreen .household .house-nav{margin:12px 0 16px;border-bottom-color:#ffffff1f}
+#homeScreen .household .house-nav button{border-radius:0}
+#homeScreen .household .house-nav button:hover{background:none;color:#f1f8ec}
+#homeScreen .household .house-journal p{margin:.35rem 0;padding:0;background:none;color:#b9c9c4}
+#homeScreen .household .org-cover{border-radius:0;box-shadow:none}
+@media (max-width:720px){
+ #homeScreen .tl-flat .org-agenda h3{font-size:17px}
+ #homeScreen .household .house-next h3{font-size:20px}
+}
+/* the life screens carry no rounded frames at all */
+#homeScreen .tl-flat .org-cover{border-radius:0;box-shadow:none}
+/* side by side columns share one top rule and divide with a hairline */
+#homeScreen .tl-flat .luma-accounts{align-items:start;border-top:1px solid #ffffff14;padding-top:16px;margin-top:2px}
+#homeScreen .tl-flat .luma-accounts>.org-agenda{margin-top:0;padding-top:0;border-top:0}
+#homeScreen .tl-flat .luma-accounts .org-agenda h2{font:700 clamp(30px,4vw,40px)/1.05 var(--ui-font-display);color:#f1f8ec;margin:2px 0 6px;letter-spacing:-.01em}
+#homeScreen .tl-flat .luma-accounts>.org-agenda+ .org-agenda{border-left:1px solid #ffffff14;padding-left:24px}
+#homeScreen .tl-flat .house-cols>.org-agenda+ .org-agenda{border-left:1px solid #ffffff14;padding-left:24px}
+/* the place filters are a second line of the same control, not another tab bar */
+#homeScreen .tl-flat .people-places{border-bottom:0;margin-top:-2px;padding-bottom:4px}
+#homeScreen .tl-flat .people-places button{min-height:34px;padding:6px 10px;font-size:11px}
+/* People: a notebook of names, not a stack of cards. */
+#homeScreen .tl-flat .people-desk .org-cover{border-radius:0;box-shadow:none;margin-bottom:2px}
+#homeScreen .tl-flat.org .people-desk{max-width:1160px}
+#homeScreen .tl-flat.people-desk>.org-cover{margin-bottom:2px}
+#homeScreen .tl-flat .people-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff14;margin:8px 0 2px}
+#homeScreen .tl-flat .people-summary>div{display:block;background:none;border:0;border-left:1px solid #ffffff14;border-radius:0;padding:9px 12px 10px 0;min-width:0}
+#homeScreen .tl-flat .people-summary>div:first-child{border-left:0}
+#homeScreen .tl-flat .people-summary small{display:block;color:#94b3a6;font:600 10px/1.2 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase}
+#homeScreen .tl-flat .people-summary b{display:block;font:700 19px/1.3 var(--ui-font-display);color:#f1f8ec;margin-top:2px}
+#homeScreen .tl-flat .people-summary em{display:block;color:#93a9c0;font-size:11.5px;font-style:normal;line-height:1.35;margin-top:1px}
+#homeScreen .tl-flat .people-nav,#homeScreen .tl-flat .people-places{gap:2px;flex-wrap:wrap;border-bottom:1px solid #ffffff1f;padding:0}
+#homeScreen .tl-flat .people-nav button,#homeScreen .tl-flat .people-places button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#aebcaf;font:750 12px/1 var(--ui-font-ui);padding:9px 12px;min-height:40px;letter-spacing:.02em}
+#homeScreen .tl-flat .people-nav button[aria-pressed="true"],#homeScreen .tl-flat .people-places button[aria-pressed="true"]{background:none;border-bottom-color:#dafa8a;color:#dafa8a}
+#homeScreen .tl-flat .people-nav button small{color:#93a9c0}
+#homeScreen .tl-flat .people-nav button[aria-pressed="true"] small{color:#dafa8a}
+#homeScreen .tl-flat .people-places button{font-weight:600;color:#93a9c0}
+#homeScreen .tl-flat .people-list{grid-template-columns:minmax(0,1fr);gap:0}
+#homeScreen .tl-flat .person-card{background:none;border:0;border-top:1px solid #ffffff14;border-radius:0;padding:12px 0;gap:3px}
+#homeScreen .tl-flat .person-card:first-child{border-top:0}
+#homeScreen .tl-flat .person-status{background:none;padding:0;border-radius:0;color:#c6d4e2;font-size:9.5px;letter-spacing:.14em}
+#homeScreen .tl-flat .person-status-promised{color:#dafa8a}
+#homeScreen .tl-flat .person-status-squad{color:#a8bdf5}
+#homeScreen .tl-flat .person-status-trial{color:#c6d4e2}
+#homeScreen .tl-flat .person-status-kept{color:#91e2d4}
+#homeScreen .tl-flat .person-card footer button{border-radius:6px;border-color:#ffffff2e;background:none}
+/* Personal accounts: the currency band, not a green card. */
+#homeScreen .tl-flat .luma-cover{background:none;border-radius:0;border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff14;min-height:0;padding:14px 0}
+#homeScreen .tl-flat .luma-cover>div{padding:0}
+#homeScreen .tl-flat .luma-cover h2{font:700 clamp(24px,3vw,32px)/1.05 var(--ui-font-display);margin:2px 0 4px}
+#homeScreen .tl-flat .luma-cover>b{width:54px;height:54px;border:4px double #d7f889;background:#12211f;color:#d7f889;font:italic bold 21px Georgia,serif;margin:0 2%}
+#homeScreen .tl-flat.personal-accounts .account-nav{margin:2px 0 4px}
+/* Ghost actions sit beside the one lime action, never in front of it. */
+#homeScreen .tl-flat .org-actions button.ghost{background:none;border:1px solid #ffffff2e;color:#e8f1f5;box-shadow:none;font-weight:600}
+#homeScreen .tl-flat .org-actions button.ghost:hover{border-color:#ffffff59;background:#ffffff0a}
+/* Community: the people who live there are a row of type with a portrait, not a card. */
+#homeScreen .tl-flat .district-person{min-height:132px;padding:12px 0!important;padding-right:40%!important}
+#homeScreen .tl-flat .district-person:after{inset:0 0 0 64%;border-radius:0}
+@media (max-width:720px){
+ #homeScreen .tl-flat .luma-accounts>.org-agenda+ .org-agenda,#homeScreen .tl-flat .house-cols>.org-agenda+ .org-agenda{border-left:0;padding-left:0}
+ #homeScreen .tl-flat .people-summary>div{padding:8px 8px 9px 0}
+ #homeScreen .tl-flat .people-summary b{font-size:16px}
+ #homeScreen .tl-flat .people-summary em{font-size:10.5px}
+ #homeScreen .tl-flat .district-person{min-height:0;padding-right:0!important;padding-bottom:0!important}
+ #homeScreen .tl-flat .district-person:after{position:relative;inset:auto;display:block;height:150px;margin-top:10px}
+}
+
+#homeScreen .dl-diary-more{grid-column:1/-1;margin-top:6px;padding-top:8px;border-top:1px solid #ffffff14}
+#homeScreen .tl-flat .org-agenda h3.house-amount{font:700 32px/1.05 var(--ui-font-display);letter-spacing:-.01em;margin:4px 0 8px}
+@media (max-width:720px){#homeScreen .tl-flat .org-agenda h3.house-amount{font-size:27px}}
 
 /* Shared reading rhythm. Never change the typeface, size, match canvas, table rows or HUD. */
 :root{--read-gap:.85rem;--read-line:1.58;--read-edge:#9bbdc029;--read-wash:#9fc3c409}
@@ -17477,7 +17660,18 @@ function reason(s,k){const d=state(s),[,place,,hours,cost,,open,close]=jobs[k];r
 function act(s,cmd,v){const d=s.districtLife||=fresh(),must=(ok,msg)=>{if(!ok)throw Error(msg);};let text;if(cmd==='districtTravel'){must(Object.hasOwn(places,v)&&v!==d.place,'Choose another destination.');const t=route(s,v);must(s.cash>=t.fare&&d.energy>=t.energy&&d.hour+t.hours<=22,'Not enough fare, time or energy.');s.cash-=t.fare;d.hour+=t.hours;d.energy-=t.energy;d.place=v;d.arrival={day:s.day,mode:s.neighbourhood?.car?.driving?'car':t.fare?'bus':'walk'};text='Arrived at '+places[v][0];}else if(cmd==='districtJob'){must(Object.hasOwn(jobs,v),'Unknown opening.');const why=reason(s,v);must(!why,why);const [name,,,hours,cost,trust]=jobs[v];d.hour+=hours;d.energy-=cost;d.trust=Math.max(-30,Math.min(30,d.trust+trust));d.done.push(v);if(['clinic','production'].includes(v))(d.nextWork||={})[v]=s.day+(v==='clinic'?7:14);s.cash+=pay(s,v);text=name+' · earned '+gMoney(pay(s,v))+' · trust '+(trust>0?'+':'')+trust;}else if(cmd==='districtWait'){const h=Number(v);must(!s.trip&&Number.isInteger(h)&&h>d.hour&&h<=22,'Choose a later hour today.');d.hour=h;text='Waited until '+clock(h)+' at '+places[d.place][0];}else if(cmd==='districtRest'){must(d.place==='home'&&d.hour<=20&&d.energy<100,'Rest at home before 21:00.');d.hour+=2;d.energy=Math.min(100,d.energy+30);text='Rested at home';}else if(cmd==='districtMeet'){must(d.place==='cafe'&&d.hour>=9&&d.hour<19&&!d.contacts.includes('organiser'),'The organiser is not available.');d.hour++;d.contacts.push('organiser');d.trust++;text='Met the supporters’ organiser. The fixture office now knows your name.';}else if(cmd==='districtPractice'){must(d.place==='ground'&&d.hour>=9&&d.hour<=17&&d.energy>=12&&!d.done.includes('practice'),'Practice needs one hour and 12 energy at the ground, 09:00-18:00.');d.hour++;d.energy-=12;d.done.push('practice');text='Checked in for district practice';}else throw Error('Unknown district action.');s.activity=text;d.history.unshift({day:s.day,text});d.history.length=Math.min(20,d.history.length);}
 function morning(s){if(!s.districtLife)return;const d=s.districtLife;d.energy=Math.min(100,d.energy+Math.max(18,(30-d.hour)*3));d.place='home';d.hour=8;d.done=[];}
 const gMoney=n=>(g.TLLuma||require('./luma')).format(n),clock=h=>String(h).padStart(2,'0')+':00';
-function render(s){const {esc:e,art}=g.TLClubUI,d=state(s),place=places[d.place],city=town(s),button=(cmd,v,label,why='')=>`<button data-life="${cmd}" data-v="${v}" ${why?'disabled':''}>${e(why||label)}</button>`;return `<section class="district-life org"><header class="org-cover ${d.place==='ground'&&s.day-(s.neighbourhood?.eventDay??-30)<7?'after-event':''}">${art(place[1])}<div><small>${e(city.toUpperCase())}　 /　 ${e(s.profile.nation)}</small><h2>${e(d.place==='home'?g.TLFamilyPaths.titles[g.TLFamilyPaths.read(s).home]:place[0])}</h2>${d.arrival?.day===s.day?`<span class="arrival-mark">${({car:'🚙　Parked outside',bus:'🚌　Off the district bus',walk:'🚶　Arrived on foot'})[d.arrival.mode]}</span>`:''}${d.place==='ground'&&s.day-(s.neighbourhood?.eventDay??-30)<7?`<p>${e(s.neighbourhood.eventCaption)}</p>`:''}<p>${e(F.identity(s.profile.nation,city))} · ${clock(d.hour)}</p></div></header><div class="sq-strip"><div><small>Wallet</small><b>${gMoney(s.cash)}</b></div><div><small>Energy</small><b>${d.energy}/100</b></div><div><small>Local trust</small><b>${d.trust>0?'+':''}${d.trust}</b></div></div><button data-life="go" data-v="neighbourhood">Beyond matchday · transport, community &amp; press </button>${streetCard(s,d)}<article class="org-agenda"><small>HERE NOW</small><h3>${e(place[0])}</h3>${d.place==='home'?button('districtRest','','Rest · 2h / +30 energy',d.energy>=100?'Fully rested':d.hour>20?'Too late for a break':''):''}${d.place==='cafe'?button('districtMeet','','Meet supporters’ organiser · 1h',d.contacts.includes('organiser')?'Organiser in your contacts':d.hour<9||d.hour>=19?'Returns at 09:00':''):''}${d.place==='cafe'&&!g.TLHousehold.read(s).partner?button('houseMeet','','Introduce yourself · 1h'):''}${d.place==='office'?button('go','create','Visit the FA registration desk'):''}${d.place==='ground'?g.TLDistrictView.invitation(s):''}${Object.entries(jobs).filter(([,j])=>j[1]===d.place).map(([k,j])=>`<section class="district-offer"><small>${k==='courier'?'OFF THE BOOKS':'DECLARED WORK'}　 /　 ${clock(j[6])}-${clock(j[7])}</small><h3>${e(j[0])}　${gMoney(pay(s,k))}</h3><p>${j[3]} hours · −${j[4]} energy · ${j[5]>0?'+':''}${j[5]} trust</p>${button('districtJob',k,'Take this shift',reason(s,k))}</section>`).join('')}</article>${g.TLPeople.render(s,'district')}<button data-life="go" data-v="people">People & promises </button><h3>Go somewhere</h3><div class="district-stops">${Object.entries(places).filter(([k])=>k!==d.place).map(([k,p])=>{const r=route(s,k);return `<button class="hub-link" data-life="districtTravel" data-v="${k}">${art(p[1])}<span>${e(p[0])}<small>${Object.entries(jobs).filter(([,j])=>j[1]===k).map(([id,j])=>e(j[0])+' '+gMoney(pay(s,id))).join(' / ')}</small><small>${r.fare?(s.neighbourhood?.car?.driving?'Car · ':'Bus · ')+gMoney(r.fare):'Walk · free'} · ${r.hours}h · −${r.energy} energy</small></span></button>`}).join('')}</div>${d.history.length?`<details open class="org-agenda"><summary>District diary</summary>${d.history.map(x=>`<p>${g.TLManagerLife.date(x.day)} · ${e(x.text)}</p>`).join('')}</details>`:''}</section>`;}
+const placeNotes={home:'A bed, a kettle and a door that locks. Rest here and the energy comes back fastest.',market:'Stalls open at four in the morning. Porter work, and the courier runs nobody writes down.',cafe:'Supporters’ corner, where the organiser holds the keys to the bigger work in the town.',ground:'The community ground. Practice, clinics, and the game behind the houses nobody scouts.',office:'The association office. Registration, licensing, and the paperwork that opens a club.'};
+function render(s){const {esc:e,art}=g.TLClubUI,d=state(s),place=places[d.place],city=town(s),here=places[d.place][0],button=(cmd,v,label,why='')=>`<button data-life="${cmd}" data-v="${v}" ${why?'disabled':''}>${e(why||label)}</button>`;
+ // The district is a line of five stops, and the fare already follows the distance, so the map and the model agree.
+ const stops=Object.entries(places).map(([k,p],i)=>{const isHere=k===d.place,r=route(s,k),cost=(r.fare?(s.neighbourhood?.car?.driving?'Car ':'Bus ')+gMoney(r.fare):'Walk, free')+` · ${r.hours}h · −${r.energy} energy`;
+  return `<li class="dl-stop${isHere?' is-here':''}" style="--i:${i}"><i class="dl-dot" aria-hidden="true"></i>${isHere?`<span class="dl-label"><b>${e(p[0])}</b><small>You are here</small></span>`:`<button type="button" data-life="districtTravel" data-v="${k}"><span class="dl-label"><b>${e(p[0])}</b><small>${e(cost)}</small></span></button>`}</li>`;}).join('');
+ const offers=Object.entries(jobs).filter(([,j])=>j[1]===d.place).map(([k,j])=>{const why=reason(s,k);return `<li class="dl-offer"><span class="dl-offer-name"><b>${e(j[0])}</b><small>${k==='courier'?'Off the books':'Declared work'} · ${j[3]}h · ${clock(j[6])} to ${clock(j[7])} · −${j[4]} energy · ${j[5]>0?'+':''}${j[5]} trust</small></span><b class="dl-pay">${gMoney(pay(s,k))}</b><button type="button" data-life="districtJob" data-v="${k}" ${why?'disabled':''}>${why?e(why):'Take the shift'}</button></li>`;}).join('');
+ const acts=[d.place==='home'?button('districtRest','',`Rest · 2h / +30 energy`,d.energy>=100?'Fully rested':d.hour>20?'Too late for a break':''):'',
+  d.place==='cafe'?button('districtMeet','','Meet the organiser · 1h',d.contacts.includes('organiser')?'Organiser in your contacts':d.hour<9||d.hour>=19?'Returns at 09:00':''):'',
+  d.place==='cafe'&&!g.TLHousehold.read(s).partner?button('houseMeet','','Introduce yourself · 1h'):'',
+  d.place==='office'?button('go','create','Visit the FA registration desk'):'',
+  d.place==='ground'?g.TLDistrictView.invitation(s):''].filter(Boolean).join('');
+ return `<section class="district-life org"><header class="org-cover ${d.place==='ground'&&s.day-(s.neighbourhood?.eventDay??-30)<7?'after-event':''}">${art(place[1])}<div><small>${e(city.toUpperCase())}　 /　 ${e(s.profile.nation)}</small><h2>${e(d.place==='home'?g.TLFamilyPaths.titles[g.TLFamilyPaths.read(s).home]:place[0])}</h2>${d.arrival?.day===s.day?`<span class="arrival-mark">${({car:'Parked outside',bus:'Off the district bus',walk:'Arrived on foot'})[d.arrival.mode]}</span>`:''}${d.place==='ground'&&s.day-(s.neighbourhood?.eventDay??-30)<7?`<p>${e(s.neighbourhood.eventCaption)}</p>`:''}<p>${e(F.identity(s.profile.nation,city))} · ${clock(d.hour)}</p></div></header><div class="dl-vitals"><div><small>Wallet</small><b>${gMoney(s.cash)}</b></div><div><small>Energy</small><b>${d.energy}/100</b></div><div><small>Local trust</small><b>${d.trust>0?'+':''}${d.trust}</b></div><div><small>Time</small><b>${clock(d.hour)}</b></div></div><nav class="dl-map" aria-label="The district"><ol class="dl-stops">${stops}</ol><p class="dl-map-note">Five places on one street. Fares follow the distance, and a shift costs the hours it prints.</p></nav><div class="dl-links"><button type="button" data-life="go" data-v="neighbourhood">Beyond matchday</button><button type="button" data-life="go" data-v="people">People &amp; promises</button></div>${streetCard(s,d)}<section class="dl-here"><small>Here now</small><h3>${e(here)}</h3><p>${e(placeNotes[d.place])}</p>${acts?`<div class="dl-acts">${acts}</div>`:''}${offers?`<ul class="dl-offers">${offers}</ul>`:''}</section>${g.TLPeople.render(s,'district')}${d.history.length?`<details open class="dl-diary"><summary>District diary</summary><div>${d.history.slice(0,6).map(x=>`<p><span>${g.TLManagerLife.date(x.day)}</span>${e(x.text)}</p>`).join('')}</div>${d.history.length>6?`<p class="dl-diary-more">The last six of ${d.history.length} entries.</p>`:''}</details>`:''}</section>`;}
 const api={places,reason,route,noticeGame,act,morning,render,state,jobs};g.TLDistrictLife=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
 
 ;
@@ -17685,7 +17879,7 @@ function render(s,mode,ui={}){
   const placeNav=places.length>1?`<nav class="people-places" aria-label="Filter people by place"><button type="button" data-people-place="" aria-pressed="${!place}">Every place</button>${places.map(t=>`<button type="button" data-people-place="${e(t)}" aria-pressed="${place===t}">${e(t)}</button>`).join('')}</nav>`:'';
   const card=r=>`<article class="person-card"><header><b>${e(r.p.name)}</b><span class="person-status person-status-${r.key}">${r.name}</span></header><p class="person-where">${e(r.p.town)} · ${e(r.p.place)}${r.p.trust?` · trust ${r.p.trust>0?'+':''}${r.p.trust}`:''}</p>${r.log.length?`<p class="person-last"><time datetime="${W.date(r.log.at(-1)[0])}">${e(dayText(r.log.at(-1)[0]))}</time> · ${e(r.log.at(-1)[1])}</p>`:''}${r.p.status==='Promised'?`<p class="person-due${r.overdue?' person-due-late':''}">${r.overdue?`Past the date · was due ${e(shortDay(r.p.due))}`:`Back at the ${e(r.p.place)} by ${e(shortDay(r.p.due))} · ${W.money(r.p.cost)}`}</p>`:''}<footer>${W.pool.some(x=>x.id===r.id)?`<button data-league-player="${e(r.id)}">Player file</button>`:''}</footer></article>`;
   const list=shown.length?`<div class="people-list" data-wire-stream="people" data-wire-key="people:list" data-wire-size="12" data-wire-size-phone="8" data-wire-noun="contacts">${shown.map(card).join('')}</div>`:`<p class="people-none">${rows.length?'Nobody matches that filter. Choose Everyone to see the whole network.':'Your encounters will appear here once you meet someone in the district.'}</p>`;
-  return `<section class="people-desk"><header class="org-cover">${art('supporters')}<div><small>PERSONAL NETWORK</small><h2>People & promises</h2><p>${rows.length?`${rows.length} local contact${rows.length===1?'':'s'} · ${open?`${open} promise${open===1?'':'s'} open`:'no promise outstanding'}`:'Nobody in the book yet'}</p></div></header>${summary}${scene}${rows.length?`${nav}${placeNav}${list}`:'<article class="org-agenda"><small>THE DISTRICT</small><h3>Meet people face to face</h3><p>Walk the market, the ground or the supporters’ corner during the day. People keep the promises you make them.</p><button data-life="go" data-v="district">Open the district</button></article>'}<nav class="people-actions"><button data-life="go" data-v="connections">Open contacts notebook · ${(s.connections?.people||[]).length}</button><button data-life="go" data-v="district">Explore district</button></nav></section>`;
+  return `<section class="people-desk tl-flat"><header class="org-cover">${art('supporters')}<div><small>PERSONAL NETWORK</small><h2>People & promises</h2><p>${rows.length?`${rows.length} local contact${rows.length===1?'':'s'} · ${open?`${open} promise${open===1?'':'s'} open`:'no promise outstanding'}`:'Nobody in the book yet'}</p></div></header>${summary}${scene}${rows.length?`${nav}${placeNav}${list}`:'<article class="org-agenda"><small>THE DISTRICT</small><h3>Meet people face to face</h3><p>Walk the market, the ground or the supporters’ corner during the day. People keep the promises you make them.</p><button data-life="go" data-v="district">Open the district</button></article>'}<nav class="people-actions"><button data-life="go" data-v="connections">Open contacts notebook · ${(s.connections?.people||[]).length}</button><button data-life="go" data-v="district">Explore district</button></nav></section>`;
 }
 const api={lead,act,review,render};g.TLPeople=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
 
@@ -17783,18 +17977,19 @@ const action=!p?(at?btn('houseMeet','Introduce yourself · 1h'):btn('go','Explor
  :h.billDay==null?btn('houseBudget','Start weekly payments')
  :btn('date','Book date night · ₥20');
 const cover=`<header class="org-cover house-cover"><div><small>PERSONAL LIFE　 /　 ${e(s.profile.nation)}</small><h2>At home</h2><p>${e(s.profile.name)}’s household</p></div></header>`;
-const relationshipSummary=`<article class="org-agenda"><small>YOUR RELATIONSHIPS</small><h3>${p?e(p.name):'Your own place'}</h3>${p?`<p>${e(p.work)} · ${p.age} · ${h.stage}<br>${e(Circle.details(s,p).trait)} · ${e(Circle.details(s,p).means)}</p><p>${h.trust>=6?'Close':h.trust>=3?'Building trust':h.stage==='Acquaintances'?'Getting acquainted':'Needs attention'} · ${h.dates} dates together · last time together ${W.date(h.lastTogether)}</p>`:`<p>Meet a local at Supporters’ corner during the day.</p>`}</article>`;
-const accountSummary=`<article class="org-agenda"><small>HOUSEHOLD ACCOUNT</small><h3>${cash(h.reserve)}</h3><p>Personal wallet: ${cash(s.cash)}. Club funds stay separate.</p><p>Weekly essentials: ${cash(weekly(s))} · ${h.billDay!=null?'next payment '+W.date(h.billDay):'not scheduled'}</p></article>`;
-const overview=`<div class="house-cols">${relationshipSummary}${accountSummary}</div><article class="org-agenda house-next"><small>YOUR NEXT STEP</small><h3>${p?e(p.name.split(' ')[0])+' · '+e(h.stage):'Meet someone'}</h3><p>${s.profile.children.length} ${s.profile.children.length===1?'child':'children'} in your family · ${contacts.length} ${contacts.length===1?'contact':'contacts'} in your circle.</p><div class="org-actions">${action}</div></article>`;
+const relationshipSummary=`<article class="org-agenda"><small>YOUR RELATIONSHIP</small><h3>${p?e(p.name):'Your own place'}</h3>${p?`<p>${e(p.work)}, ${p.age}. ${h.stage}. ${e(Circle.details(s,p).trait)}; ${e(Circle.details(s,p).means)}.</p><p>${h.trust>=6?'Close':h.trust>=3?'Building trust':h.stage==='Acquaintances'?'Getting acquainted':'Needs attention'} · ${h.dates} dates together · last time together ${W.date(h.lastTogether)}</p>`:`<p>Meet a local at Supporters’ corner during the day, or walk the district.</p>`}</article>`;
+const vitals=`<div class="dl-vitals house-vitals"><div><small>Household</small><b>${cash(h.reserve)}</b></div><div><small>Wallet</small><b>${cash(s.cash)}</b></div><div><small>Relationship</small><b>${p?e(p.name.split(' ')[0]):'Nobody yet'}</b></div><div><small>Family</small><b>${s.profile.children.length} ${s.profile.children.length===1?'child':'children'}</b></div></div>`;
+const accountSummary=`<article class="org-agenda"><small>THE ACCOUNT</small><h3>${h.billDay!=null?'Weekly essentials on':'Weekly essentials paused'}</h3><p>${cash(weekly(s))} a week from the household reserve. ${h.billDay!=null?'Next payment '+W.date(h.billDay)+'.':'Nothing is scheduled.'}</p><p>Personal money and club funds stay separate.</p></article>`;
+const overview=`${vitals}<article class="org-agenda house-next"><small>YOUR NEXT STEP</small><h3>${p?e(p.name.split(' ')[0])+' · '+e(h.stage):'Meet someone'}</h3><p>${!p?(at?'Someone is at the supporters’ corner now. Introducing yourself costs an hour.':'Walk the district in daylight to meet someone. The market and the ground both work.'):h.stage==='Acquaintances'?'You are getting to know each other. Time together builds trust.':h.stage==='Dating'?'Dating. Enough dates and enough trust make marriage a conversation.':'Married. Weekly essentials and time together keep this household steady.'}</p><div class="org-actions">${action}</div></article><div class="house-cols">${relationshipSummary}${accountSummary}</div>`;
 const relationship=p?`<article class="org-agenda"><small>${e(h.stage.toUpperCase())}</small><h3>${e(p.name)}</h3><p>${e(p.work)} · ${p.age} years old<br>${e(Circle.details(s,p).trait)} · ${e(Circle.details(s,p).means)}</p><p>${h.trust>=6?'Close':h.trust>=3?'Building trust':h.stage==='Acquaintances'?'Getting acquainted':'Needs attention'} · ${h.dates} dates together</p>${p.met?`<p>Met at ${e(p.met.place)} · ${W.date(p.met.day)} at ${p.met.hour}:00. You talked about ${e(p.met.topic)}.</p>`:''}<p>Last time together: ${W.date(h.lastTogether)}</p><div class="org-actions">${h.textDay!==s.day?btn('houseText','Send a personal message'):'<span class="org-note">Checked in today</span>'} ${btn('date','Book date night · ₥20')} ${btn('family','Plan family time')} ${h.stage!=='Married'?btn('houseCommit',h.stage==='Dating'?'Discuss marriage':'Talk about dating'):''}${h.trust>=5&&h.stage!=='Acquaintances'&&!p.backing?btn('houseBacking','Talk about supporting the dream'):''}</div><details open><summary>Relationship decisions</summary><p>Ending a relationship is permanent and is recorded in your journal.</p>${btn('houseEnd',h.stage==='Married'?'End marriage':'End relationship')}</details></article>`
  :`<article class="org-agenda"><small>YOUR RELATIONSHIPS</small><h3>Your own place</h3><p>Meet a local at Supporters’ corner during the day.</p>${at?btn('houseMeet','Introduce yourself · 1h'):btn('go','Explore the district ','district')}</article>`;
-const money=`<article class="org-agenda"><small>HOUSEHOLD ACCOUNT</small><h3>${cash(h.reserve)}</h3><p>Personal wallet: ${cash(s.cash)}. Club funds stay separate.</p><div class="org-actions">${[25,100,500].map(n=>btn('houseDeposit','Set aside '+cash(n),n)).join(' ')}</div><p>Weekly essentials: ${cash(weekly(s))} · ${h.billDay!=null?'next payment '+W.date(h.billDay):'not scheduled'}</p>${btn('houseBudget',h.billDay!=null?'Pause weekly payments':'Start weekly payments')}</article>`;
+const money=`<article class="org-agenda"><small>HOUSEHOLD ACCOUNT</small><h3 class="house-amount">${cash(h.reserve)}</h3><p>Personal wallet: ${cash(s.cash)}. Club funds stay separate.</p><div class="org-actions">${[25,100,500].map(n=>btn('houseDeposit','Set aside '+cash(n),n)).join(' ')}</div><p>Weekly essentials: ${cash(weekly(s))} · ${h.billDay!=null?'next payment '+W.date(h.billDay):'not scheduled'}</p>${btn('houseBudget',h.billDay!=null?'Pause weekly payments':'Start weekly payments')}</article>`;
 const circle=`<article class="org-agenda"><small>YOUR PERSONAL CIRCLE</small><h3>Contacts & introductions</h3>${[...contacts,...(p?[p]:[])].map(c=>{const info=Circle.details(s,c),v=h.circleProgress?.[c.id]||{level:0};
 return `<p><strong>${e(c.name)}</strong> · ${e(info.trait)} · ${e(info.means)}<br>${info.link?'Knows the '+e(info.link):'No public connections'} · ${v.level===3?'Met the president':v.level===2?'Sports council contact':v.level===1?'Local introduction made':'New contact'}</p>${info.link&&v.level<3?(Circle.availability(s,c,h)?`<small>${e(Circle.availability(s,c,h))}</small>`:btn('houseIntro',['Ask for an introduction','Pitch your club project','Request a presidential audience · 500 club followers'][v.level],c.id)):''}`;}).join('')||'Keep it professional or exchange numbers when you meet someone.'}<button data-life="go" data-v="connections">Open contacts notebook · ${(s.connections?.people||[]).length}</button></article>`;
 const family=g.TLFamilyPaths.render(s);
 const journal=h.log.length?`<article class="org-agenda"><small>FAMILY ALBUM</small><div class="house-journal" data-wire-stream="journal" data-wire-key="household:journal" data-wire-size="12" data-wire-size-phone="8" data-wire-noun="entries">${h.log.slice(0,80).map(r=>`<p>${W.date(r.day)} · ${e(r.text)}</p>`).join('')}</div></article>`:'<article class="org-agenda"><small>FAMILY ALBUM</small><p>Nothing recorded yet. Meetings, dates, family moments and decisions appear here.</p></article>';
 const body={overview,relationship,money,circle,family,journal}[here];
-return `<section class="org household">${cover}${nav}<div class="house-body">${body}</div></section>`;}
+return `<section class="org household tl-flat">${cover}${nav}<div class="house-body">${body}</div></section>`;}
 const api={encounter,sceneView,read,act,book,together,morning,settle,render};g.TLHousehold=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
 
 ;
@@ -18392,7 +18587,7 @@ function note(s,text){s.mail.unshift({day:s.day,from:'District desk',topic:'neig
 function act(s,k){const x=state(s),d=s.districtLife,spend=n=>{const v=cost(s,n);check(s.cash>=v,'Not enough in your personal wallet.');s.cash-=v;};if(k==='buyCar'){check(!x.car,'You already own a car.');spend(4800);x.car={driving:true,bought:s.day};}else if(k==='sellCar'){check(x.car,'No car to sell.');s.cash+=cost(s,2800);delete x.car;}else if(k==='transport'){check(x.car,'No car in the household.');x.car.driving=!x.car.driving;}else if(k==='gift'){const h=H.read(s);check(h.partner&&s.day-(x.gift??-7)>=7,'Gifts need a current partner and a week between occasions.');spend(35);s.household=h;x.gift=s.day;h.trust=Math.min(10,h.trust+1);h.log.unshift({day:s.day,text:`Picked out a gift for ${h.partner.name}.`});}else if(k==='boots'||k==='fare'){check(d?.place==='ground'&&d.hour<19&&x.donationWeek!==week(s),'Visit the community ground before 19:00. One contribution per week.');spend(k==='boots'?90:45);d.hour++;x.donationWeek=week(s);x.lastDonation=s.day;x.eventDay=s.day;x.eventCaption=k==='boots'?'Kit day · three new pairs of boots':'Youth access day · five bus fares covered';if(x.pledge)x.pledge.fulfilled=true;x.benefit=(x.benefit||0)+(k==='boots'?3:5);d.trust=Math.min(30,d.trust+1);s.activity=k==='boots'?'Supplied three pairs of youth boots':'Funded five youth bus fares';}else if(['pledge','context','decline'].includes(k)){check(d?.place==='cafe'&&d.hour>=9&&d.hour<19&&x.interviewWeek!==week(s),'The reporter is at Supporters’ corner, 09:00-19:00, once per week.');check(k!=='pledge'||(!x.pledge&&s.legacy?.status!=='Retired'),'Finish your outstanding pledge first.');x.interviewWeek=week(s);if(k==='decline')return;d.hour++;const by=name(s,'reporter');if(k==='pledge'){x.pledge={day:s.day,due:s.day+7};s.plans.push({kind:'pressReview',id:'Youth access pledge',due:s.day+7});post(s,by+' · On the record',s.profile.name+' pledged to help local youth football within seven days.');}else post(s,by+' · District interview',s.profile.name+(s.club?' spoke about life at '+s.club.name+'.':' spoke about finding a place in district football.')+(x.credibility>0?' Our previous interview ended with a promise kept.':x.credibility<0?' The last community pledge went unfulfilled.':''));}else if(k==='share'||k==='compete'){check(s.foundingRival&&s.club?.owner&&x.invite&&s.day<x.invite.due&&x.invite.choice==null,'There is no open founders’ invitation.');if(k==='share')spend(60);x.invite.choice=k;}else throw Error('Unknown district choice.');}
 function review(s){const x=s.neighbourhood;if(!x?.pledge||s.day<x.pledge.due)return;const met=x.lastDonation>=x.pledge.day&&x.lastDonation<=x.pledge.due&&x.pledge.fulfilled===true;x.credibility=Math.max(-4,Math.min(4,(x.credibility||0)+(met?1:-1)));post(s,name(s,'reporter')+' · Follow-up',s.profile.name+(met?' backed the youth access pledge.':' missed the youth access deadline.'));note(s,met?'The reporter verified your contribution.':'The reporter followed up: your public pledge was not met.');delete x.pledge;}
 function morning(s){if(!s.foundingRival||!s.club?.owner||s.legacy?.exit)return;const x=state(s),founder=name(s,s.foundingRival);if(!x.invite&&s.day>=(x.next??((s.club.appointed??0)+1))){const cause=(D.seedFor(s.foundingRival+s.day)%2?'youth open day':'community kit drive');x.invite={cause,due:s.day+5};note(s,`${founder} of ${s.foundingRival} is organising a ${cause}. You can share costs, compete for host or leave it to them.`);}if(x.invite&&s.day>=x.invite.due){const t=x.invite,share=t.choice==='share',win=t.choice==='compete'&&(s.districtLife?.trust||0)+(x.relation||0)>D.seedFor(s.id+t.due)%8;x.relation=Math.max(-5,Math.min(5,(x.relation||0)+(share?1:t.choice==='compete'?-1:0)));x.eventDay=s.day;x.eventCaption=`After the ${t.cause} · ${share?'Joint hosts':(win?s.club.name:s.foundingRival)}`;post(s,'Founders’ notebook',share?`${founder} and ${s.profile.name} co-hosted a ${t.cause}.`: `${win?s.club.name:s.foundingRival} secured the ${t.cause}.`);x.next=s.day+(x.relation>0?21:35);delete x.invite;}}
-function render(s){const x=s.neighbourhood||{},W=g.TLManagerLife,{art,esc:e}=g.TLClubUI,d=s.districtLife||{},btn=(k,t)=>`<button data-life="neighbourChoice" data-v="${k}">${e(t)}</button>`,m=n=>W.money(cost(s,n));return `<section class="org"><header class="org-cover">${art('quayside')}<div><small>TOUCHLINE · DISTRICT LIFE</small><h2>Beyond matchday</h2></div></header><article class="org-agenda"><small>HOUSEHOLD · ${W.money(s.cash)}</small><h3>Getting around</h3>${x.car?`${btn('transport',x.car.driving?'Park the car · walk or take the bus':'Use the car')} ${btn('sellCar','Sell car · '+m(2800))}`:btn('buyCar','Buy used hatchback · '+m(4800))}<p>Driving costs ${m(10)} per trip but takes one hour and two energy. Park it to travel normally.</p>${H.read(s).partner?btn('gift','Pick a personal gift · '+m(35)):''}</article><article class="org-agenda"><small>COMMUNITY GROUND</small><h3>Youth access fund</h3><p>Pay from your wallet, not the club treasury. Contributions take one hour at the ground.</p>${d.place==='ground'?btn('boots','Supply 3 pairs of boots · '+m(90))+' '+btn('fare','Cover 5 bus fares · '+m(45)):'Visit the ground to contribute.'}</article><article class="org-agenda district-person reporter"><small>SUPPORTERS’ CORNER · MERIDIAN WIRE</small><h3>${e(name(s,'reporter'))}</h3><p>Local football correspondent · ${x.credibility>0?'Trusts your follow-through':x.credibility<0?'Waiting for actions, not promises':'Getting to know you'}</p>${x.pledge?`<p>Public pledge due ${W.date(x.pledge.due)}</p>`:''}${d.place==='cafe'&&x.interviewWeek!==week(s)?btn('context','Discuss district football')+' '+btn('pledge','Pledge youth support within 7 days')+' '+btn('decline','Decline interview'):'Interviews at the café, once a week.'}</article>${s.foundingRival?`<article class="org-agenda district-person founder"><small>RIVAL FOUNDER</small><h3>${e(name(s,s.foundingRival))} · ${e(s.foundingRival)}</h3>${x.invite?`<p>${e(x.invite.cause)} · decision ${W.date(x.invite.due)}</p>${x.invite.choice?e(x.invite.choice):btn('share','Co-host · '+m(60))+' '+btn('compete','Bid to host')}`:'No invitation pending.'}</article>`:''}<button data-life="go" data-v="district">Travel in the district </button></section>`;}
+function render(s){const x=s.neighbourhood||{},W=g.TLManagerLife,{art,esc:e}=g.TLClubUI,d=s.districtLife||{},btn=(k,t)=>`<button data-life="neighbourChoice" data-v="${k}">${e(t)}</button>`,m=n=>W.money(cost(s,n));return `<section class="org tl-flat"><header class="org-cover">${art('quayside')}<div><small>TOUCHLINE · DISTRICT LIFE</small><h2>Beyond matchday</h2></div></header><article class="org-agenda"><small>HOUSEHOLD · ${W.money(s.cash)}</small><h3>Getting around</h3>${x.car?`${btn('transport',x.car.driving?'Park the car · walk or take the bus':'Use the car')} ${btn('sellCar','Sell car · '+m(2800))}`:btn('buyCar','Buy used hatchback · '+m(4800))}<p>Driving costs ${m(10)} per trip but takes one hour and two energy. Park it to travel normally.</p>${H.read(s).partner?btn('gift','Pick a personal gift · '+m(35)):''}</article><article class="org-agenda"><small>COMMUNITY GROUND</small><h3>Youth access fund</h3><p>Pay from your wallet, not the club treasury. Contributions take one hour at the ground.</p>${d.place==='ground'?btn('boots','Supply 3 pairs of boots · '+m(90))+' '+btn('fare','Cover 5 bus fares · '+m(45)):'Visit the ground to contribute.'}</article><article class="org-agenda district-person reporter"><small>SUPPORTERS’ CORNER · MERIDIAN WIRE</small><h3>${e(name(s,'reporter'))}</h3><p>Local football correspondent · ${x.credibility>0?'Trusts your follow-through':x.credibility<0?'Waiting for actions, not promises':'Getting to know you'}</p>${x.pledge?`<p>Public pledge due ${W.date(x.pledge.due)}</p>`:''}${d.place==='cafe'&&x.interviewWeek!==week(s)?btn('context','Discuss district football')+' '+btn('pledge','Pledge youth support within 7 days')+' '+btn('decline','Decline interview'):'Interviews at the café, once a week.'}</article>${s.foundingRival?`<article class="org-agenda district-person founder"><small>RIVAL FOUNDER</small><h3>${e(name(s,s.foundingRival))} · ${e(s.foundingRival)}</h3>${x.invite?`<p>${e(x.invite.cause)} · decision ${W.date(x.invite.due)}</p>${x.invite.choice?e(x.invite.choice):btn('share','Co-host · '+m(60))+' '+btn('compete','Bid to host')}`:'No invitation pending.'}</article>`:''}<button data-life="go" data-v="district">Travel in the district </button></section>`;}
 const api={act,review,morning,render};g.TLNeighbour=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
 
 ;
@@ -22765,7 +22960,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       `<button type="button" data-account-tab="${id}" aria-pressed="${here === id}">${label}</button>`).join('')}</nav>`;
 
     const wallet = L.wallet(s, { movements: false });
-    const explain = `<article class="org-agenda"><small>PERSONAL MONEY CHOICES</small><h3>What this money can do</h3><p>Use your wallet for savings, shares, a home, a local business, transport, household and family costs, and community football. Every personal purchase stays separate from the club treasury.</p><div class="org-actions"><button type="button" data-life="go" data-v="household">Household costs</button></div></article>`;
+    const explain = `<article class="org-agenda"><small>PERSONAL MONEY CHOICES</small><h3>What this money can do</h3><p>Use your wallet for savings, shares, a home, a local business, transport, household and family costs, and community football. Every personal purchase stays separate from the club treasury.</p><div class="org-actions"><button type="button" class="ghost" data-life="go" data-v="household">Household costs</button></div></article>`;
     const next = `<article class="org-agenda house-next"><small>YOUR NEXT STEP</small><h3>${W.money(s.cash)} in your wallet</h3><p>Club treasury ${W.money(s.fund)} · ${s.enterprise && Object.values(s.enterprise).filter(Boolean).length} personal holdings</p><div class="org-actions"><button type="button" data-account-tab="movements">Open movements</button></div></article>`;
 
     let body;
@@ -22779,7 +22974,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       body = `${wallet}<div class="account-cols">${explain}${next}</div>`;
     }
 
-    return `<section class="life-desk personal-accounts">${nav}<div class="account-body">${body}</div></section>`;
+    return `<section class="life-desk personal-accounts tl-flat">${nav}<div class="account-body">${body}</div></section>`;
   }
 
   const api = { render, SECTIONS };
