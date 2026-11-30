@@ -61,7 +61,7 @@
 
   const goalsFor=f=>f.score?f.score[f.own]:null;
   const goalsAgainst=f=>f.score?f.score[1-f.own]:null;
-  const result=f=>f.score?`${goalsFor(f)}–${goalsAgainst(f)}`:'';
+  const result=f=>f.score?`${goalsFor(f)}-${goalsAgainst(f)}`:'';
   const verdict=f=>!f.score?'':goalsFor(f)>goalsAgainst(f)?'W':goalsFor(f)===goalsAgainst(f)?'D':'L';
 
   function form(s,L){
@@ -144,12 +144,12 @@
     const rows=L.played.filter(f=>f.kind==='league');
     const w=rows.filter(f=>verdict(f)==='W').length, d=rows.filter(f=>verdict(f)==='D').length, l=rows.filter(f=>verdict(f)==='L').length;
     const gf=rows.reduce((n,f)=>n+goalsFor(f),0), ga=rows.reduce((n,f)=>n+goalsAgainst(f),0);
-    return `<section class="match-record"><div><small>Played</small><b>${rows.length}</b></div><div><small>Won</small><b>${w}</b></div><div><small>Drawn</small><b>${d}</b></div><div><small>Lost</small><b>${l}</b></div><div><small>Goals</small><b>${gf}–${ga}</b></div></section>`;
+    return `<section class="match-record"><div><small>Played</small><b>${rows.length}</b></div><div><small>Won</small><b>${w}</b></div><div><small>Drawn</small><b>${d}</b></div><div><small>Lost</small><b>${l}</b></div><div><small>Goals</small><b>${gf}-${ga}</b></div></section>`;
   }
 
   function row(s,f){
     const home=f.own===0, res=result(f);
-    return `<li class="match-row"><time datetime="${W.date(f.day)}">${stamp(f.day)}</time><span class="match-comp">${esc(f.comp)}</span><b>${esc(f.team)} v ${esc(f.host)}</b><span class="match-side">${home?'Home':'Away'}</span>${res?`<span class="match-score match-score-${verdict(f).toLowerCase()}">${res}${f.pens?` <small>pens ${f.pens.join('–')}</small>`:''}</span>`:`<span class="match-score">${ago(s,f.day)}</span>`}</li>`;
+    return `<li class="match-row"><time datetime="${W.date(f.day)}">${stamp(f.day)}</time><span class="match-comp">${esc(f.comp)}</span><b>${esc(f.team)} v ${esc(f.host)}</b><span class="match-side">${home?'Home':'Away'}</span>${res?`<span class="match-score match-score-${verdict(f).toLowerCase()}">${res}${f.pens?` <small>pens ${f.pens.join('·')}</small>`:''}</span>`:`<span class="match-score">${ago(s,f.day)}</span>`}</li>`;
   }
 
   function seasonView(s,L){

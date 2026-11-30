@@ -25,13 +25,13 @@
     'Stojan', 'Baptiste', 'Eriksen', 'Foden', 'Guerrero', 'Hansen', 'Ito', 'Jensen', 'Kone', 'Lombardi'];
 
   const CLUBS = [
-    { id: 'nbu', name: 'Northbridge United', short: 'NBU', city: 'Northbridge', rep: 88, primary: '#d62839', secondary: '#ffffff', gk: '#f4a300', stadium: 'The Ironworks', style: 'attack' },
+    { id: 'nbu', name: 'Northbridge United', short: 'NBU', city: 'Northbridge', rep: 88, primary: '#d62839', secondary: '#ffffff', gk: '#7c8cff', stadium: 'The Ironworks', style: 'attack' },
     { id: 'rvr', name: 'Riverside FC', short: 'RVR', city: 'Riverside', rep: 85, primary: '#1f6fd6', secondary: '#cfe3ff', gk: '#3ddc84', stadium: 'Quayside Park', style: 'possession' },
     { id: 'kgd', name: 'Kingsdown Athletic', short: 'KGD', city: 'Kingsdown', rep: 82, primary: '#6d28d9', secondary: '#f2e9ff', gk: '#ff7ab6', stadium: 'Crown Meadow', style: 'press' },
-    { id: 'efc', name: 'Eastvale City', short: 'EVC', city: 'Eastvale', rep: 78, primary: '#0ea5a4', secondary: '#063f3e', gk: '#ffd166', stadium: 'Vale Arena', style: 'counter' },
+    { id: 'efc', name: 'Eastvale City', short: 'EVC', city: 'Eastvale', rep: 78, primary: '#0ea5a4', secondary: '#063f3e', gk: '#8fe3d9', stadium: 'Vale Arena', style: 'counter' },
     { id: 'hpt', name: 'Harbourport Town', short: 'HPT', city: 'Harbourport', rep: 74, primary: '#f59e0b', secondary: '#232323', gk: '#7dd3fc', stadium: 'Dockside Road', style: 'direct' },
     { id: 'swl', name: 'Silverlake Wanderers', short: 'SLW', city: 'Silverlake', rep: 71, primary: '#e2e8f0', secondary: '#111827', gk: '#fb7185', stadium: 'Lakeview Ground', style: 'balanced' },
-    { id: 'oak', name: 'Oakfield Rovers', short: 'OAK', city: 'Oakfield', rep: 68, primary: '#15803d', secondary: '#fde68a', gk: '#c084fc', stadium: 'The Acorn', style: 'defend' },
+    { id: 'oak', name: 'Oakfield Rovers', short: 'OAK', city: 'Oakfield', rep: 68, primary: '#15803d', secondary: '#e9f2e5', gk: '#c084fc', stadium: 'The Acorn', style: 'defend' },
     { id: 'crl', name: 'Cinderlane FC', short: 'CRL', city: 'Cinderlane', rep: 64, primary: '#334155', secondary: '#f97316', gk: '#a3e635', stadium: 'Ember Lane', style: 'counter' }
   ];
 

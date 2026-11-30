@@ -70,7 +70,7 @@ function create(id,type,context={},history=[]){
    else if(key==='opponent')prompt=`You face ${ctx.opponent||'your next opponent'}${ctx.opponentStyle?`, who are known for ${ctx.opponentStyle}`:''}. What is the main tactical challenge?`;
    else if(key==='selection')prompt=`There are questions about injuries and selection ahead of ${ctx.opponent||'the match'}. How much can you reveal?`;
    else if(key==='expectation')prompt=`What would you consider a good result against ${ctx.opponent||'this opponent'}?`;
-   else if(key==='result'){const [forGoals,against]=ctx.score||[0,0];facts.won=forGoals>against;prompt=`${ctx.club||'Your side'} ${forGoals}–${against} ${ctx.opponent||'their opponents'}. What did this result tell you about the performance?`;}
+   else if(key==='result'){const [forGoals,against]=ctx.score||[0,0];facts.won=forGoals>against;prompt=`${ctx.club||'Your side'} ${forGoals}-${against} ${ctx.opponent||'their opponents'}. What did this result tell you about the performance?`;}
    else if(key==='player'){target=ctx.performer||ctx.player||null;facts.poor=!!ctx.poor;prompt=target?`${target.name}${ctx.hatTrick?' scored a hat-trick':ctx.performerGoals>1?` scored ${ctx.performerGoals} goals`:' stood out in the match'}. What did you make of that performance?`:`What did you make of the players’ performance today?`;}
    else if(key==='next')prompt=ctx.upcoming?`You next face ${ctx.upcoming}. What needs to improve before then?`:`Does this result change your expectations for the rest of the season?`;
    else if(key==='fee')prompt=`You have signed ${ctx.player?.name||'a new player'}${ctx.fee?` for a reported fee of ${ctx.fee}`:''}. Was the investment justified?`;

@@ -25,13 +25,13 @@ function render(s){
           <div class="legacy-bar"><span>Energy</span><b>${energy}/100</b><div class="legacy-meter" role="img" aria-label="Energy ${energy} of 100"><i style="width:${energy}%"></i></div></div>
           <div class="legacy-bar"><span>Strain</span><b>${l.strain}/10</b><div class="legacy-pips" role="img" aria-label="Strain ${l.strain} of 10">${pips}</div></div>
         </div>
-        <p>${l.until>s.day?`Recovery break until ${written(l.until)} — work and touchline duties pause; rest or let fixtures simulate.`:'Low energy or late finishes across several days build strain. Rest and lighter days reduce it.'}</p>
+        <p>${l.until>s.day?`Recovery break until ${written(l.until)}: work and touchline duties pause; rest or let fixtures simulate.`:'Low energy or late finishes across several days build strain. Rest and lighter days reduce it.'}</p>
         <footer>${btn('go','Visit district ','district')}${l.strain>=4?btn('go','Rest at home','district'):''}</footer>
       </article>`:''}
       ${!x?`<article class="legacy-card legacy-leaving">
         <small>Leaving the dugout</small>
         <h3>Retire from management</h3>
-        <p>Permanent for this career — end managerial duties, not the save: your family, standings and season books remain.</p>
+        <p>Permanent for this career: end managerial duties, not the save: your family, standings and season books remain.</p>
         <p class="legacy-preview">The record would read: <b>${seasons}</b> completed ${seasons===1?'season':'seasons'} · <b>${practice}</b> district ${practice===1?'session':'sessions'} · <b>${contacts}</b> remembered ${contacts===1?'contact':'contacts'}. At departure: <b>${players}</b> players · <b>${staff}</b> staff.</p>
         <footer>${btn('careerRetire','Announce retirement')}</footer>
       </article>`:''}

@@ -9,7 +9,7 @@
   const comp=f=>H.fixtureCompetition(f);
   const home=H.clubs[H.homeId];
   const kinds={training:'cone',fixture:'cup',staff:'team',press:'tv',news:'radar',mail:'mail'};
-  const resultText=f=>f.pen?`${f.score.join('–')} (${f.pen.join('–')}p)`:(f.score||[]).join('–');
+  const resultText=f=>f.pen?`${f.score.join('·')} (${f.pen.join('·')}p)`:(f.score||[]).join('·');
   const resultStatus=f=>{const [a,b]=f.pen||f.score;return a>b?'W':a===b?'D':'L';};
 
   function matchHero(c,next){
@@ -36,7 +36,7 @@
       available.slice(0,3).map(a=>{
         const f=a.kind==='fixture'?slate.find(f=>f.id===a.id):null;
         const control=f?`<button class="tl-row-action" type="button" data-hc-fixture="${esc(f.id)}" aria-label="Open ${esc(a.label)} fixture details">Open</button>`:'';
-        const detail=f?.result?`${a.desc} · FT ${f.result.goals.join('–')}`:a.desc;
+        const detail=f?.result?`${a.desc} · FT ${f.result.goals.join('·')}`:a.desc;
         return taskRow(c,{label:a.label,detail,glyph:kinds[a.kind]||'calendar',right:stamp(a.time),tone:f?'match':'',control});
       }).join('');
     return `<section class="tl-panel tl-agenda" aria-label="Today’s desk">${panelHead('Today’s desk',new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(s.now),`<button type="button" class="tl-icon" data-hc-open="day" aria-label="Open club calendar">${icon('calendar')}</button>`)}

@@ -24,7 +24,7 @@ test('conference questions are grounded in fixtures and settled score context, w
     performer: { id: 'player-7', name: 'A. Mensah' }, performerGoals: 3,
     hatTrick: true, upcoming: 'Ridge United',
   });
-  assert.ok(post.questions[0].prompt.includes('3–1'));
+  assert.ok(post.questions[0].prompt.includes('3-1'));
   assert.ok(post.questions[1].prompt.includes('A. Mensah'));
   assert.ok(post.questions[1].prompt.includes('hat-trick'));
   assert.ok(post.questions[2].prompt.includes('Ridge United'));

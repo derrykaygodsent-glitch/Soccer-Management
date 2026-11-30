@@ -1,5 +1,5 @@
 /* Extend the immutable catalogue without changing IDs or requiring a network save migration.
-   Authored 1–20 ratings win. Missing specialist skills are correlated with base ability,
+   Authored 1-20 ratings win. Missing specialist skills are correlated with base ability,
    with stable individual variation; calculations never advance the match RNG. */
 (function(g){'use strict';const D=g.TLData||require('./data');
 const groups={Technical:'corners crossing dribbling finishing firstTouch freeKicks heading longShots longThrows marking passing penalties tackling technique',Mental:'aggression anticipation bravery composure concentration decisions determination flair leadership offTheBall positioning teamwork vision workRate',Physical:'acceleration agility balance jumpingReach naturalFitness pace stamina strength',Goalkeeping:'aerialReach commandOfArea communication eccentricity handling kicking oneOnOnes passing reflexes rushingOut throwing'};

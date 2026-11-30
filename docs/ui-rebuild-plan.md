@@ -1,4 +1,4 @@
-# UI/UX rebuild — execution plan
+# UI/UX rebuild, execution plan
 
 **Owner:** this branch (`arena/35fc6963-soccer-management`)
 **Created:** 25 November 2026
@@ -14,11 +14,11 @@ and how do we prove each step worked?**
 
 The rebuild is done when all ten statements are true, measured on a real career at 390, 768 and 1440:
 
-1. **One shell.** Every screen — clubhouse, operations, world, life, career — is built from the same header, the same status language and the same components.
+1. **One shell.** Every screen, clubhouse, operations, world, life, career, is built from the same header, the same status language and the same components.
 2. **Two taps to anywhere.** Any of the ~35 destinations is reachable in two taps from any screen, with one Back control and a visible breadcrumb.
 3. **One dominant decision per screen.** Every page answers "what do I do next?" in the first viewport, with one primary action.
 4. **Status is words first.** `due`, `next`, `locked`, `safe`, `risk`, `pending` are text chips with a deadline, never colour alone.
-5. **No silent caps.** Every list longer than 25 rows shows `showing x–y of N` and a way forward.
+5. **No silent caps.** Every list longer than 25 rows shows `showing x, y of N` and a way forward.
 6. **Tables are decision-safe on phones.** Every table declares a mobile mode (cards, sticky identity, or deliberate scroll) and no table scrolls sideways by accident.
 7. **Readable type.** 11 px floor for anything a manager must read; 9 px only for metadata, marked as such.
 8. **Thumbs work.** Content tap targets are ≥ 44 px, primary actions are full width on phones, and nothing important hides under the notch.
@@ -34,7 +34,7 @@ contracts that both the CSS and a checker script understand.
 |---|---|---|---|
 | **Page** | `<section data-tl-page>` with eyebrow, `<h1>`, status line, primary action | One `h1`, one primary action, status line present | `ui-contract.cjs` |
 | **Status** | `<span data-tl-status="due" data-deadline="3d">Due in 3 days</span>` | Always has a text label; state is never colour-only | `ui-contract.cjs` |
-| **List** | `<div data-tl-list data-range="1–25 of 73">` + `[data-tl-pager]` | Any list > 25 shows a range; filters survive navigation | `ui-contract.cjs` |
+| **List** | `<div data-tl-list data-range="1-25 of 73">` + `[data-tl-pager]` | Any list > 25 shows a range; filters survive navigation | `ui-contract.cjs` |
 | **Table** | `<table data-tl-table data-mobile="cards|scroll">` + `data-cell-priority="1..3"` | Declares its phone behaviour; priority 1 columns never hide | `ui-contract.cjs` |
 | **Action** | `data-tl-action="primary|secondary|danger"`; danger also `data-tl-preflight` | Exactly one primary; danger always opens a consequence dialog | `ui-contract.cjs` |
 | **Nav** | `data-tl-tier="1|2|3"`, `data-tl-breadcrumb` | Exactly one Back; breadcrumb on every deep page | `ui-contract.cjs` |
@@ -47,14 +47,14 @@ fails loudly. **A phase is not finished until the contract checker is green.**
 | # | Phase | Outcome | Sessions | Risk |
 |---|---|---|---:|---|
 | **0** | Foundations | Tokens, type ramp, status anatomy, contract checker | 2 | Low |
-| **1** | Shell & navigation | Three-tier nav, one Back, breadcrumbs, command palette, mobile dock | 4 | Medium — touches every page |
+| **1** | Shell & navigation | Three-tier nav, one Back, breadcrumbs, command palette, mobile dock | 4 | Medium, touches every page |
 | **2** | Daily loop | Home as command centre, Inbox lanes, Calendar agenda, planner slots | 4 | Medium |
 | **3** | Squad family | Shared Squad IA, player context, phone roster, dossier, registration | 4 | Medium |
-| **4** | Operations family | Operations hub, Staff split, Contracts queue, Scouting/Transfers ranges, Finance period + runway | 6 | High — biggest surface |
+| **4** | Operations family | Operations hub, Staff split, Contracts queue, Scouting/Transfers ranges, Finance period + runway | 6 | High, biggest surface |
 | **5** | World intelligence | Breadcrumbs, Competition re-tab, Fixtures grouping, Stats filters, Atlas list parity | 4 | Low |
-| **6** | Tactics & matchday | Canonical tactics, prep rail, phone selection sheet, live-match tray, Season Book archive | 5 | High — flagship screen |
+| **6** | Tactics & matchday | Canonical tactics, prep rail, phone selection sheet, live-match tray, Season Book archive | 5 | High, flagship screen |
 | **7** | Life & career | Wire scopes, Household sections, People filters, Governance hub, timelines, legacy | 6 | Medium |
-| **8** | Polish & proof | Motion rules, 320–375 px hardening, archive tables, final sweep | 3 | Low |
+| **8** | Polish & proof | Motion rules, 320-375 px hardening, archive tables, final sweep | 3 | Low |
 
 **Total ≈ 38 focused sessions.** The game reads as a different product after Phase 2 (≈ 10 sessions).
 Everything after that is depth.
@@ -65,12 +65,12 @@ Everything after that is depth.
 - **1 before 2:** Home's command centre needs the new nav to link into, and Inbox needs the new header.
 - **2 before 3:** the daily loop is what players touch every session; families are visited weekly.
 - **3 before 4:** Squad's persistent-player-context pattern is reused by Operations (contracts, scouting, transfers).
-- **6 after 5:** Tactics and matchday are treated as the baseline per your audit — we change them last, once every shared primitive exists.
+- **6 after 5:** Tactics and matchday are treated as the baseline per your audit, we change them last, once every shared primitive exists.
 - **7 last but one:** life/governance has the most prose and the fewest players; it benefits from every pattern built before it.
 
 ## 4. Phase detail
 
-### Phase 0 — Foundations (2 sessions)
+### Phase 0, Foundations (2 sessions)
 
 **Deliverables**
 - `src/tokens.css`: surface tiers, border strength, ink tiers, status colours, spacing scale, radius, elevation, focus, motion, tabular numerals.
@@ -84,7 +84,7 @@ Everything after that is depth.
 - Sweep: 0 contrast failures, 0 page overflow, min font ≥ 9 px, decision text ≥ 11 px.
 - No raw hex added to any new rule (checked by a grep step in the checker).
 
-### Phase 1 — Shell and navigation (4 sessions)
+### Phase 1, Shell and navigation (4 sessions)
 
 **Deliverables**
 - **Tier 1 rail:** five hubs (Today, Football, Operations, World, Life) + Continue. At rest: ≤ 12 visible destinations.
@@ -100,10 +100,10 @@ Everything after that is depth.
 - Tab strip overflow: 0 of 208 phone states, or an explicit fade + arrow + count.
 - Contract checker: one Back, one h1, breadcrumb present on every page.
 
-### Phase 2 — Daily loop (4 sessions)
+### Phase 2, Daily loop (4 sessions)
 
-- **Home = command centre:** one next decision, next fixture, unread/response counts, Today's 3–5 commitments, club snapshot. Guide prose and pathways collapse into a footer rail.
-- **Inbox lanes:** *Needs response*, *Unread*, *Reference* as count-bearing chips; `1–25 of N`; next-unread button; reader keeps unread/due state in its header; phone keeps a clear back-to-list.
+- **Home = command centre:** one next decision, next fixture, unread/response counts, Today's 3-5 commitments, club snapshot. Guide prose and pathways collapse into a footer rail.
+- **Inbox lanes:** *Needs response*, *Unread*, *Reference* as count-bearing chips; `1-25 of N`; next-unread button; reader keeps unread/due state in its header; phone keeps a clear back-to-list.
 - **Calendar:** agenda-first on phones, month grid with `+N` overflow and a text legend, month/year jump, week/list switch.
 - **Planner:** reachable slots drawn before the form; travel, fare and energy in one strip; previous/next day and first-slot shortcuts.
 
@@ -112,17 +112,17 @@ Everything after that is depth.
 - Inbox controls ≤ 70 per screen at 1440 (from 150), range text present.
 - Calendar: every day with > 3 events shows `+N`.
 
-### Phase 3 — Squad family (4 sessions)
+### Phase 3, Squad family (4 sessions)
 
-- **Squad hub:** Roster, Stats, Availability, Registration, Development, Dynamics — one local nav, persistent player context.
+- **Squad hub:** Roster, Stats, Availability, Registration, Development, Dynamics, one local nav, persistent player context.
 - **Phone roster:** stacked player cards by default, table mode as an opt-in.
 - **Dossier:** identity + availability + KPI rail (ability, potential, value, condition, role fit) above attributes and history.
 - **Registration:** state/deadline/validation header, pinned selected list, searchable queue, inline conflicts.
 - **Medical/dynamics:** urgent-first groups; return date and selection-safe state dominant.
 
-**Gate** — `wideTables` 0 at all widths; contract checker: every table declares a mobile mode; roster tap targets ≥ 44 px on phones.
+**Gate**, `wideTables` 0 at all widths; contract checker: every table declares a mobile mode; roster tap targets ≥ 44 px on phones.
 
-### Phase 4 — Operations family (6 sessions)
+### Phase 4, Operations family (6 sessions)
 
 - **Operations hub:** Training, Staff, Scouting, Transfers, Contracts, Finance.
 - **Contracts/Renewals** as a first-class 30/60/90-day expiry queue.
@@ -132,21 +132,21 @@ Everything after that is depth.
 - **Transfers:** My club / World wire as separate scopes; route line `From → To`; pagination replaces the 12-row arrow browsing.
 - **Finance:** real period selector (kill the static October label), budget rail above charts, cash runway, chart→table alternative.
 
-**Gate** — staff fold ≤ 2.0× at 390; transfers show a range; finance period control changes the numbers; 0 tables overflow.
+**Gate**, staff fold ≤ 2.0× at 390; transfers show a range; finance period control changes the numbers; 0 tables overflow.
 
-### Phase 5 — World intelligence (4 sessions)
+### Phase 5, World intelligence (4 sessions)
 
 - Breadcrumbs `World / Country / Competition` and related-entity links everywhere.
 - Competition tabs: **Table · Fixtures · Leaders · Cups**, with Records (Dugouts, Trophy room, Season Book) in an overflow group.
 - Fixtures grouped by round/month with Upcoming / Results / All and a current-matchday spotlight.
 - Player stats: filters (position, club, min appearances), 25 rows per page, visible count.
-- Football Intelligence: `Showing x–y of N` + Load more on every category.
+- Football Intelligence: `Showing x, y of N` + Load more on every category.
 - Atlas: browse-countries list with the map as an enhancement.
 - Club and manager dossiers share hero → KPI → action rail → archive.
 
-**Gate** — no sliced list without a range; every dossier reachable ≤ 2 taps with a breadcrumb.
+**Gate**, no sliced list without a range; every dossier reachable ≤ 2 taps with a breadcrumb.
 
-### Phase 6 — Tactics and matchday (5 sessions)
+### Phase 6, Tactics and matchday (5 sessions)
 
 - Tactics stays the baseline shell; **canonical destination** decided: design (Tactics) vs fixture prep (Matchday).
 - Scope made explicit: team / zone / player, with plain-language names beside codes (`CB-At · Centre-back, attacking`).
@@ -156,9 +156,9 @@ Everything after that is depth.
 - Live match: touchline tray closed by default, one Tactical desk action.
 - Season Book: archive index with season navigation and real tables.
 
-**Gate** — tactics phone fold ≤ 3.0×; one CTA per prep step; Season Book has an index and filters.
+**Gate**, tactics phone fold ≤ 3.0×; one CTA per prep step; Season Book has an index and filters.
 
-### Phase 7 — Life and career/governance (6 sessions)
+### Phase 7, Life and career/governance (6 sessions)
 
 - **Wire scopes** stable: Wire · Terrace · Local · World · My feed (My feed stays a feed).
 - **Household:** Relationship · Money · Circle · Family · Journal, with one recommended action and explicit consent/consequence framing on sensitive choices.
@@ -168,16 +168,16 @@ Everything after that is depth.
 - **Succession:** handover hero first, history collapsed. **Legacy:** consequence surface with bullet facts, not agenda cards.
 - **Enterprise:** holdings + ledger, not equal-weight investment cards.
 
-**Gate** — household fold ≤ 2.0×; every governance deadline visible on one screen; danger actions all use preflight.
+**Gate**, household fold ≤ 2.0×; every governance deadline visible on one screen; danger actions all use preflight.
 
-### Phase 8 — Polish and proof (3 sessions)
+### Phase 8, Polish and proof (3 sessions)
 
 - Motion rules: only Continue readiness, new mail, selection, deadline change, match event, route progress.
-- 320–375 px hardening with long names, big money, long statuses.
+- 320-375 px hardening with long names, big money, long statuses.
 - Archive tables, numeric alignment, empty/loading/error states everywhere.
 - Final sweep + contract run + screenshots for the record.
 
-**Gate** — all ten statements in §1 true at 390/768/1440 on the real career.
+**Gate**, all ten statements in §1 true at 390/768/1440 on the real career.
 
 ## 5. Measurement gates (before → target)
 
@@ -199,7 +199,7 @@ Everything after that is depth.
 ## 6. How a phase runs
 
 1. **Measure** the phase's screens with the sweep (numbers before).
-2. **Design** on paper in the doc — layout zones, the one primary action, what collapses.
+2. **Design** on paper in the doc, layout zones, the one primary action, what collapses.
 3. **Build** tokens/components first, then screens; CSS and render strings only.
 4. **Verify** with `ui-contract.cjs`, the sweep, and the 312 tests.
 5. **Screenshot** before/after at 390 and 1440 into `.audit/`.
@@ -223,9 +223,9 @@ No phase skips step 4. If a number does not move, the phase is not done.
 - Paginate the active XI or an urgent queue.
 - Add neon decoration, or use lime for anything that is not state, focus or next action.
 - Add dependencies, fonts or network calls (offline-first stays).
-- Rewrite Tactics' restored shell — it is the baseline.
+- Rewrite Tactics' restored shell, it is the baseline.
 
-## 9. First sprint — the exact next tasks
+## 9. First sprint, the exact next tasks
 
 **Sprint 0-A (this week):**
 1. Script that inventories every colour, font size and radius in `src/*.css` (measure, do not guess).
@@ -235,4 +235,4 @@ No phase skips step 4. If a number does not move, the phase is not done.
 5. `scripts/ui-contract.cjs` with the six contracts.
 6. Run sweep + contract checker; record before/after in `ui-measurements.md` §9.
 
-**Sprint 0-B (next):** shell navigation model prototype — the five hubs, the tap-count script, and a single-page proof before touching every screen.
+**Sprint 0-B (next):** shell navigation model prototype, the five hubs, the tap-count script, and a single-page proof before touching every screen.

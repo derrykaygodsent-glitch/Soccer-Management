@@ -355,7 +355,7 @@
  #careerEntry .entry-fields--look .look-tile>svg{height:40px;width:40px}
 }
 
-/* World guide: a fixed header, two panes and the action bar — nothing scrolls away. */
+/* World guide: a fixed header, two panes and the action bar: nothing scrolls away. */
 #careerStart[data-entry=countries] #careerEntry{display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden;padding-bottom:12px}
 #careerStart[data-entry=countries] .nation-layout{flex:1;min-height:0;align-items:stretch}
 @media (max-width:720px){

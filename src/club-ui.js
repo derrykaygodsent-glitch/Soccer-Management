@@ -48,7 +48,7 @@
   function score(c,f,large = false) {
     const left=f.venue==='A'?f.opponent:H.homeId, right=f.venue==='A'?H.homeId:f.opponent;
     const numbers=f.score?(f.venue==='A'?[f.score[1],f.score[0]]:f.score):null;
-    return `<div class="cc-score${large?' cc-score-art':''}">${large?art('floodlights'):''}<div class="cc-score-line"><div>${c.crest(left)}<span>${esc(H.clubs[left].name)}</span></div><strong>${numbers?numbers.join(' – '):'v'}</strong><div>${c.crest(right)}<span>${esc(H.clubs[right].name)}</span></div></div></div>`;
+    return `<div class="cc-score${large?' cc-score-art':''}">${large?art('floodlights'):''}<div class="cc-score-line"><div>${c.crest(left)}<span>${esc(H.clubs[left].name)}</span></div><strong>${numbers?numbers.join('-'):'v'}</strong><div>${c.crest(right)}<span>${esc(H.clubs[right].name)}</span></div></div></div>`;
   }
   const resource = (small,big,description,symbol = 'money') => `<div class="cc-resource"><span class="cc-resource-icon">${icon(symbol)}</span><div><strong>${esc(small)}</strong><div>${big}</div>${description?`<small>${esc(description)}</small>`:''}</div></div>`;
   const breakdown = entries => `<dl class="cc-breakdown">${entries.map(([name,amount])=>`<div><dt>${esc(name)}</dt><dd>${H.money(amount)}</dd></div>`).join('')}</dl>`;

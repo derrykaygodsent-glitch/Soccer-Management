@@ -1,6 +1,6 @@
 /* Whole luma are the existing career accounting unit. Formatting never changes balances. */
 (function(g){'use strict';const number=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0});
-function format(n){if(!Number.isSafeInteger(n))return '–';return (n<0?'−':'')+'₥'+number.format(Math.abs(n));}
+function format(n){if(!Number.isSafeInteger(n))return '·';return (n<0?'−':'')+'₥'+number.format(Math.abs(n));}
 // Cost basis for property and stall; the car has an explicit resale price.
 function personalWealth(s){const cost=n=>(g.TLFASeason||require('./fa-season')).salary(s.profile.nation,n),home=s.familyLife;
  const rows=[['Personal wallet',s.cash??0],['Household reserve',s.household?.reserve??0],['Fixed-term deposit',s.enterprise?.deposit?.principal??0],['Home or construction',home?.owned||home?.building!=null?(home.propertyCost??cost(home.owned==='Townhouse'?95000:72000)):0],['Kit-printing stall',s.enterprise?.stall?(s.enterprise.stall.setupCost??cost(5000)):0],['Car resale value',s.neighbourhood?.car?(g.TLFASeason||require('./fa-season')).rate(s,s.profile.nation,2800):0],['Outstanding personal loan',-(s.support?.loan?.balance||0)]];
@@ -39,7 +39,7 @@ function windowRows(s,from){return (s.lumaJournal||[]).filter(r=>from==null||r.d
 function rail(s,ui){const W=g.TLManagerLife,wage=wageBill(s),from=windowFrom(s,ui.period),rows=windowRows(s,from),
   club=rows.reduce((n,r)=>n+(r.club||0),0),personal=rows.reduce((n,r)=>n+(r.personal||0),0),net=club+personal,
   cell=(label,value,note,cls='')=>`<div><small>${g.TLClubUI.esc(label)}</small><b${cls?` class="${cls}"`:''}>${value}</b><em>${g.TLClubUI.esc(note)}</em></div>`;
- return `<div class="cp-kpis lm-rail">${cell('Personal wallet',format(s.cash??0),'Yours to spend — income from work')}${cell('Club treasury',format(s.fund??0),'Club money — registration, staff, ground')}${cell('Wage bill',wage?`${format(wage)}/wk`:'No contracts',wage?'Committed weekly wages':`${(s.roster||[]).length} players on amateur terms`)}${cell(`Net · ${(PERIODS.find(([k])=>k===ui.period)||[])[1]||'30 days'}`,`${net>0?'+':''}${format(net)}`,`Wallet ${personal>=0?'+':''}${format(personal)} · club ${club>=0?'+':''}${format(club)}`,net>0?'lm-good':'lm-bad')}</div>`;}
+ return `<div class="cp-kpis lm-rail">${cell('Personal wallet',format(s.cash??0),'Yours to spend: income from work')}${cell('Club treasury',format(s.fund??0),'Club money: registration, staff, ground')}${cell('Wage bill',wage?`${format(wage)}/wk`:'No contracts',wage?'Committed weekly wages':`${(s.roster||[]).length} players on amateur terms`)}${cell(`Net · ${(PERIODS.find(([k])=>k===ui.period)||[])[1]||'30 days'}`,`${net>0?'+':''}${format(net)}`,`Wallet ${personal>=0?'+':''}${format(personal)} · club ${club>=0?'+':''}${format(club)}`,net>0?'lm-good':'lm-bad')}</div>`;}
 // Burn is measured on club money over the last 30 days, whatever period the statement is showing.
 function runway(s){const j=s.lumaJournal||[],from=Math.max(1,s.day-29),rows=j.filter(r=>r.day>=from),out=rows.reduce((n,r)=>n-Math.min(0,r.club||0),0),span=Math.max(1,Math.min(30,s.day-from+1)),burn=out/span;
  if(!out)return {ok:true,text:`No club spending in the last 30 days, so there is no burn to run down against a treasury of ${format(s.fund??0)}.`};

@@ -41,7 +41,7 @@
       <path d="M50 24l2 5h-4z" fill="#cd943e"/><circle cx="13" cy="49" r="3.2" fill="#f6c267"/><circle cx="87" cy="49" r="3.2" fill="#f6c267"/>
     </svg>`;
     if (id === 'hpt') return `${box}
-      <path d="M8 3h84v45c0 24-13 41-42 50C21 89 8 72 8 48Z" fill="#e8c539" stroke="#fff060" stroke-width="2"/>
+      <path d="M8 3h84v45c0 24-13 41-42 50C21 89 8 72 8 48Z" fill="#2f6f6a" stroke="#e9f2e5" stroke-width="2"/>
       <path d="M13 8h74v40c0 22-11 36-37 44C24 84 13 70 13 48Z" fill="#b8e4f5" stroke="#1d3a5c" stroke-width="3"/>
       <path d="M24 22h52v28c0 14-8 25-26 33-18-8-26-19-26-33Z" fill="#f4cc49" stroke="#283a51" stroke-width="2"/>
       <path d="M24 22h52v10H24zm0 42c9 0 13-5 21-5s13 5 21 5h9c-5 8-12 14-25 19-12-5-20-11-26-19Z" fill="#253c5b"/>

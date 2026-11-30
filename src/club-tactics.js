@@ -25,9 +25,9 @@
     const state=c.season.value, stats=S.playerStats(state);
     const filter=c.ui.tacticFilter||'all';
     const {xi,bench,out}=sheet;
-    const rows=[...xi.map(slot=>({player:slot.player,label:slot.label,group:'xi',slot})),...bench.map((player,i)=>({player,label:`S${i+1}`,group:'bench'})),...out.map(player=>({player,label:'–',group:'out'}))].filter(row=>filter==='all'||row.group===filter);
+    const rows=[...xi.map(slot=>({player:slot.player,label:slot.label,group:'xi',slot})),...bench.map((player,i)=>({player,label:`S${i+1}`,group:'bench'})),...out.map(player=>({player,label:'·',group:'out'}))].filter(row=>filter==='all'||row.group===filter);
     const body=rows.map(({player:p,label,group,slot})=>{
-      const isOut=group==='out',attackRole=slot?.attackJob?.[0]||'—',defenseRole=slot?.engineJob?.[0]||slot?.job?.[1]||'—',ipFit=slot?Z.fit(p,slot.attackPosition||slot.position,attackRole,state.plan.tactics.phaseRoles?.[state.plan.xi.indexOf(p.id)]?.attack):null,oopFit=slot?Z.fit(p,slot.position,defenseRole,state.plan.tactics.phaseRoles?.[state.plan.xi.indexOf(p.id)]?.defense):null;
+      const isOut=group==='out',attackRole=slot?.attackJob?.[0]||'·',defenseRole=slot?.engineJob?.[0]||slot?.job?.[1]||'·',ipFit=slot?Z.fit(p,slot.attackPosition||slot.position,attackRole,state.plan.tactics.phaseRoles?.[state.plan.xi.indexOf(p.id)]?.attack):null,oopFit=slot?Z.fit(p,slot.position,defenseRole,state.plan.tactics.phaseRoles?.[state.plan.xi.indexOf(p.id)]?.defense):null;
       const {today,risk}=S.availability(state,p.id), current=stats[p.id];
       return tr([`<b class="md-slot">${label}</b>`,`<span class="md-phase-role"><b>${attackRole}</b>${ipFit==null?'':`<small>${Z.fitRating(ipFit)}/5 · ${esc(Z.fitBand(ipFit))}</small>`}</span>`,`<span class="md-phase-role"><b>${defenseRole}</b>${oopFit==null?'':`<small>${Z.fitRating(oopFit)}/5 · ${esc(Z.fitBand(oopFit))}</small>`}</span>`,`<span class="md-person-shirt">${shirt(p,M.home.id)}${player(p.id)}</span>`,stars(p.ability),current.goals,condition(today),isOut?tag('Out','bad'):risk!=='Low'?tag('Load','warn'):'<span aria-label="Available" class="cc-dot cc-good"></span>',rank(current.rating)],isOut?'md-unavailable':group==='bench'?'md-reserve':'');
     });

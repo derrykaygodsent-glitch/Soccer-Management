@@ -1,12 +1,12 @@
-# Touchline 26 — measured UI results
+# Touchline 26, measured UI results
 
-Every number here was read from a live browser (Chromium 158) on **624 screen-states** — 35 destinations × their tabs × 3 widths (390 / 768 / 1440). Tool: [`scripts/ui-sweep.cjs`](../scripts/ui-sweep.cjs). Raw data: `.audit/sweep.json`. Screenshots: `.audit/shots/`.
+Every number here was read from a live browser (Chromium 158) on **624 screen-states**, 35 destinations × their tabs × 3 widths (390 / 768 / 1440). Tool: [`scripts/ui-sweep.cjs`](../scripts/ui-sweep.cjs). Raw data: `.audit/sweep.json`. Screenshots: `.audit/shots/`.
 
 **Zero runtime errors across all 624 loads.** The app is stable; everything below is presentation.
 
 ---
 
-## 1. What was measured — and what was not
+## 1. What was measured, and what was not
 
 **Measured:** page-level horizontal overflow, fold depth (page height ÷ viewport height), interactive control count, controls smaller than 44 px, the smallest font actually rendered, real computed text-on-background contrast, table width against its container, tab-strip overflow, scroll containers, visible `<h1>` count.
 
@@ -21,10 +21,10 @@ Every number here was read from a live browser (Chromium 158) on **624 screen-st
 | Screen-states measured | 624 |
 | Runtime errors | 0 |
 | Page-level horizontal overflow | 0 of 624 |
-| Smallest rendered font | **7.45 px** — present on every screen |
+| Smallest rendered font | **7.45 px**, present on every screen |
 | Controls below 44 px | **88%** of all controls |
-| Deepest page on a phone | `intelligence` — **15.06× viewport** |
-| Most sub-44 px targets on one screen | `atlas` — **406** controls |
+| Deepest page on a phone | `intelligence`, **15.06× viewport** |
+| Most sub-44 px targets on one screen | `atlas`, **406** controls |
 | Worst contrast | `tactics` 15, `jobs` 10, `home` 3, `inbox` 3 |
 
 ---
@@ -74,31 +74,31 @@ Every number here was read from a live browser (Chromium 158) on **624 screen-st
 ## 4. Findings the pixels confirmed
 
 ### 4.1 The phone header overflows and clips the primary button
-At 390 px the header row (menu · search · date · wallet · **Continue**) does not fit. `.audit/shots/390-home.png` shows **Continue cut off at the right edge**. The document reports no overflow because the header clips it — so no "is the page scrolling sideways?" check would catch this. **This is the worst mobile defect found: the main action of the whole game is partly off-screen.**
+At 390 px the header row (menu · search · date · wallet · **Continue**) does not fit. `.audit/shots/390-home.png` shows **Continue cut off at the right edge**. The document reports no overflow because the header clips it, so no "is the page scrolling sideways?" check would catch this. **This is the worst mobile defect found: the main action of the whole game is partly off-screen.**
 
 ### 4.2 There is no visible page heading on a phone
-`h1Count` is **0 at 390 px** on every screen, and 1 at 1440 px. The page title (`#homeTitle`) lives in the bar that collapses on mobile, so on a phone the player never sees which page they are on, and screen-reader heading navigation has nothing to land on. (`#homeTitle` keeps `tabindex="-1"`, so focus still works — but visually there is no title.)
+`h1Count` is **0 at 390 px** on every screen, and 1 at 1440 px. The page title (`#homeTitle`) lives in the bar that collapses on mobile, so on a phone the player never sees which page they are on, and screen-reader heading navigation has nothing to land on. (`#homeTitle` keeps `tabindex="-1"`, so focus still works, but visually there is no title.)
 
 ### 4.3 A duplicate "Back" control sits inside the tab strip
-Every screen at 1440 px shows **Back** twice: once in the history group at the top, and again as the first chip of the tab row (`Overview · Calendar · Inbox · Profile`). Visible in `1440-home.png` and `1440-tactics.png` — it looks like a stray button that leaked into the tab markup.
+Every screen at 1440 px shows **Back** twice: once in the history group at the top, and again as the first chip of the tab row (`Overview · Calendar · Inbox · Profile`). Visible in `1440-home.png` and `1440-tactics.png`, it looks like a stray button that leaked into the tab markup.
 
 ### 4.4 Tap targets are far below the platform minimum
-**88%** of all interactive controls are smaller than 44 px in at least one dimension. On Home at 390 px: **57 of 66** controls. On Tactics: **80 of 104**. On `atlas`: **406** controls below 44 px — the map is a field of sub-touchable hotspots. This is the largest single barrier to "phone first-class".
+**88%** of all interactive controls are smaller than 44 px in at least one dimension. On Home at 390 px: **57 of 66** controls. On Tactics: **80 of 104**. On `atlas`: **406** controls below 44 px, the map is a field of sub-touchable hotspots. This is the largest single barrier to "phone first-class".
 
 ### 4.5 7.45 px text is real, not a stylesheet artefact
 The minimum rendered font size is **7.45 px** and it appears on **every** screen measured. That confirms the audit's §3.1 finding by observation rather than inference.
 
 ### 4.6 Two pages are enormous on a phone
-`intelligence` is **15.06 viewports** tall at 390 px (≈12,700 px of scroll), `jobs` is 11.38×, `atlas` 10.11×. On desktop they shrink to 3.85× / 4.72× / 8.8× — so these pages stack instead of reflowing, and their length is largely unbroken card lists, which is exactly where pagination belongs.
+`intelligence` is **15.06 viewports** tall at 390 px (≈12,700 px of scroll), `jobs` is 11.38×, `atlas` 10.11×. On desktop they shrink to 3.85× / 4.72× / 8.8×, so these pages stack instead of reflowing, and their length is largely unbroken card lists, which is exactly where pagination belongs.
 
 ### 4.7 Contrast failures are concentrated, not spread
-Most screens show 1–3 failing text/background pairs, but **`tactics` shows 14–15** — genuinely unreadable label/background combinations. The palette-level pairs pass (7.55:1 / 5.12:1), so these are per-component pairings, e.g. muted labels sitting on the green pitch panel. Worth a targeted fix, not a global retune.
+Most screens show 1-3 failing text/background pairs, but **`tactics` shows 14-15**, genuinely unreadable label/background combinations. The palette-level pairs pass (7.55:1 / 5.12:1), so these are per-component pairings, e.g. muted labels sitting on the green pitch panel. Worth a targeted fix, not a global retune.
 
-### 4.8 What is actually fine — protect it
+### 4.8 What is actually fine, protect it
 - **No page ever scrolls sideways** at any width. The mobile-table failure I predicted did not happen at page level.
 - **Zero runtime errors** in 624 loads, including every tab transition.
 - The **tactics screen** in a real browser is much better than the stylesheet implied: a proper two-column board (tactical shape left, team sheet right), segmented phase chips, familiarity/intensity read-outs, and a save-tactic control. It reads like a real management tool, not a card grid.
-- Mobile **card body text** is a comfortable 13–14 px with good spacing. The problem is the chrome and the micro-labels, not the prose.
+- Mobile **card body text** is a comfortable 13-14 px with good spacing. The problem is the chrome and the micro-labels, not the prose.
 
 ---
 
@@ -106,9 +106,9 @@ Most screens show 1–3 failing text/background pairs, but **`tactics` shows 14�
 
 | Audit claim | What the browser showed | Correction |
 |---|---|---|
-| "18 destinations in 5 groups" | The sidebar renders **26 destinations** in this state, and **35 unique nav ids** across shells — life-shell and clubhouse pages share one sidebar | "26–35 depending on shell state" |
+| "18 destinations in 5 groups" | The sidebar renders **26 destinations** in this state, and **35 unique nav ids** across shells, life-shell and clubhouse pages share one sidebar | "26-35 depending on shell state" |
 | "The first screen is the main menu" | There is a **splash** first ("Enter Touchline"); the menu sits behind it | Added to the entry flow |
-| "Tables force horizontal scroll on phones" | Page overflow is **0**; only 2 states have a table wider than its own container (`scouting`, `league`) | Softened — contained risk, not systemic |
+| "Tables force horizontal scroll on phones" | Page overflow is **0**; only 2 states have a table wider than its own container (`scouting`, `league`) | Softened, contained risk, not systemic |
 | "Home is ~2,400 px on mobile" | Home measures **2.19×** (≈1,850 px) at 390 px. The long pages are `intelligence` (15×), `jobs` (11×), `atlas` (10×) | Replaced estimate with measurements |
 | "Contrast discipline is good" | Palette pairs pass, but **15 rendered pairs fail on Tactics** | Keep the praise, add the exception |
 
@@ -117,15 +117,15 @@ Most screens show 1–3 failing text/background pairs, but **`tactics` shows 14�
 ## 6. Next steps
 
 1. **Populate a save** (club + squad), then re-run `scripts/ui-sweep.cjs` so Squad, Tactics, Schedule, Finances and Transfers are measured with real rows.
-2. **Fix the four bugs found here** — clipped Continue, duplicate Back chip, missing mobile heading, Tactics contrast. Small, self-contained, and they make every later screenshot honest.
+2. **Fix the four bugs found here**, clipped Continue, duplicate Back chip, missing mobile heading, Tactics contrast. Small, self-contained, and they make every later screenshot honest.
 3. **Start Phase 0** (tokens, type ramp, primitives) with this baseline in hand.
 
 
 ---
 
-## 7. M2 — re-run with a real career (populated screens)
+## 7. M2, re-run with a real career (populated screens)
 
-**Save measured:** *Kay FC* — manager *Derry Kay Godsent*, game day **383**, **17 players**, 9 staff, 73 messages, founded club. Loaded from your exported career file; **624 screen-states re-measured, 0 runtime errors.**
+**Save measured:** *Kay FC*, manager *Derry Kay Godsent*, game day **383**, **17 players**, 9 staff, 73 messages, founded club. Loaded from your exported career file; **624 screen-states re-measured, 0 runtime errors.**
 
 This closes the gap from §1: the shop windows now contain real rows.
 
@@ -148,41 +148,41 @@ This closes the gap from §1: the shop windows now contain real rows.
 
 ### New findings from real data
 
-**7.1 The squad table overflows on every device — confirmed.**
+**7.1 The squad table overflows on every device, confirmed.**
 `wideTables = 1` at 390, 768 **and** 1440. On the phone (`.audit/shots-career/390-squad.png`) the columns `Position · Age · Nat · Value` run past the right edge with no scrollbar and no fade. This is the most-used table in the game, and my earlier softened claim (§5 of the audit) is now restored for this table specifically: it *does* force a sideways scroll on a phone. `scouting`, `league` and `kitOffice` overflow the same way.
 
 **7.2 The inbox triples in density when it has real mail.**
-71 controls empty → **150 controls** at 1440. Most of the shortfall is gone from this screen (75 of 150 are under 44 px, versus 65 of 68 in the empty state), so the Inbox is the best-adapted screen in the product — but 150 interactive elements on one screen is a lot to scan.
+71 controls empty → **150 controls** at 1440. Most of the shortfall is gone from this screen (75 of 150 are under 44 px, versus 65 of 68 in the empty state), so the Inbox is the best-adapted screen in the product, but 150 interactive elements on one screen is a lot to scan.
 
 **7.3 Two pages are effectively unrolled spreadsheets.**
-- `social` — **13.39× viewport on a phone, 11.52× on desktop**, 275 controls, 273 below 44 px. Roughly 10,800 px of feed on a 900 px-tall desktop window.
-- `staff` — 9.13× phone / 5.37× desktop.
+- `social`, **13.39× viewport on a phone, 11.52× on desktop**, 275 controls, 273 below 44 px. Roughly 10,800 px of feed on a 900 px-tall desktop window.
+- `staff`, 9.13× phone / 5.37× desktop.
 Neither has pagination or a "load more". These are the two pages that most need the Phase 4 pagination component.
 
-**7.4 Tactics has 12 failing contrast pairs — and now I know which.**
+**7.4 Tactics has 12 failing contrast pairs, and now I know which.**
 Measured samples: `Forward 2.9:1 @10.6px`, `★★☆ 2.0:1 @8px`, and a role dot at `3.0:1 @10px`. So it is the **role labels and star ratings on the pitch and in the roster**, not the coaching note. Any fix must lift those two, not darken the panel.
 
 **7.5 7 px text appears once there is real data.**
 The minimum rose from 7.45 px (empty) to **7 px** (populated). Star-rating and micro-badge glyphs are the culprits.
 
-**7.6 The Tactics screen is a genuine strength — protect it.**
+**7.6 The Tactics screen is a genuine strength, protect it.**
 The populated screenshot (`.audit/shots-career/1440-tactics.png`) shows the real design: *Gegenpressing*, **4-1-4-1 out of possession / 4-2-1-3 in possession**, familiarity 92 %, intensity 50 %, a segmented *Combined / In Possession / Out of Possession / Both* control, four read-outs (active pair, mentality, familiarity + role fit, coaching note with a named player and a reason), and **two live pitches side by side**. That is a better tactics screen than most of the category, and it should be the reference for the rest of Phase 2.
 
 ### Measurement caveat (be honest)
 
-The sub-44 px counts include the sidebar nav items (240 × 31), even when the drawer is closed on mobile. Real in-content shortfalls are therefore lower than the raw numbers — but every screen still has **50+** undersized controls, so the conclusion does not change: tap targets are the main thing between this and "phone first-class".
+The sub-44 px counts include the sidebar nav items (240 × 31), even when the drawer is closed on mobile. Real in-content shortfalls are therefore lower than the raw numbers, but every screen still has **50+** undersized controls, so the conclusion does not change: tap targets are the main thing between this and "phone first-class".
 
 ### Corrections carried into the audit
 
 | Claim | Now | Correction |
 |---|---|---|
-| "Tables force sideways scroll" — softened in §5 of the audit | Squad, Scouting, League and Kit Office tables **do** overflow at 390, 768 and 1440 | Restore for these four; keep it softened for the other workspaces |
+| "Tables force sideways scroll", softened in §5 of the audit | Squad, Scouting, League and Kit Office tables **do** overflow at 390, 768 and 1440 | Restore for these four; keep it softened for the other workspaces |
 | "Tactics contrast is one component" | It is the **star ratings (2.0:1) and role labels (2.9:1)** | Fix those two elements specifically |
 | "Home is the page that needs paging" | `social` (13.4× phone) and `staff` (9.1× phone) are far worse | Paging work starts there, not on Home |
 
 ---
 
-## 8. Step B — what was fixed, and what it measures now
+## 8. Step B, what was fixed, and what it measures now
 
 All five bugs were presentation-only: CSS and markup, no game rules, no save format, no simulation. Re-measured with the same real career (Kay FC, day 383): **624 screen-states, 0 errors**.
 
@@ -191,16 +191,16 @@ All five bugs were presentation-only: CSS and markup, no game rules, no save for
 | B1 | `.hc-bar` `scrollWidth` **457 @390 / 406 @360 / 483 @480**; Continue right edge **457** on a 390 px screen | Header is a two-row grid. Bar overflow **0 px** at 360/390/480/660/768/900/980/1100/1440; Continue right edge **377/390**, **349/360**, **647/660** | `src/home.css` |
 | B2 | `.hc-location` width **0** at 390 px; `h1Count` **0** on every page at 390 and 768 | Title owns a full-width header row. States with no visible `h1`: **0** at 390, 768 and 1440 | `src/home.css` |
 | B3 | Two Back controls at ≥661 px (header history **and** tab-strip chip) | Exactly **one** Back at ≤980 (tab chip; header history hidden), **no** duplicate chip at ≥981 | `src/home.css` |
-| B4 | Tactics **12** failing pairs; **1–3 per state** on almost every screen; worst `★☆` 2.03:1 @8px | **0** failing pairs across all 624 states | `src/reading.css`, `src/home.css`, `src/office.css` |
+| B4 | Tactics **12** failing pairs; **1-3 per state** on almost every screen; worst `★☆` 2.03:1 @8px | **0** failing pairs across all 624 states | `src/reading.css`, `src/home.css`, `src/office.css` |
 | B5 | `wideTables` 1 on `squad`, `scouting`, `league`, `kitOffice` at 390, 768 **and** 1440 | **0** at 768 and 1440; only `league` still over at 390 | `src/reading.css` |
 
 ### 8.1 The three token changes behind B4
 
 | Element | Was | Now | Ratio |
 |---|---|---|---|
-| `.fm-stars i` — empty star glyphs | `#3a5259` | `#7a8da0` | 2.03 → **4.93:1** |
-| `.hc-tool:disabled` — header Back with no history | `#53647b` | `#7d90a6` | 2.90 → **5.35:1** |
-| `.inbox-message-list small` — mail date line | `#8098b2` | `#93a9c0` | 3.76 → **4.63:1** on a selected row |
+| `.fm-stars i`, empty star glyphs | `#3a5259` | `#7a8da0` | 2.03 → **4.93:1** |
+| `.hc-tool:disabled`, header Back with no history | `#53647b` | `#7d90a6` | 2.90 → **5.35:1** |
+| `.inbox-message-list small`, mail date line | `#8098b2` | `#93a9c0` | 3.76 → **4.63:1** on a selected row |
 
 The "role labels 2.9:1" from §7.4 turned out to be the shell's history buttons, not text on the pitch: the pitch labels already passed. Nothing on the green panel was darkened.
 
@@ -214,18 +214,18 @@ This is the stop-the-bleeding version. The full row-card list (tap a row, read e
 
 ### 8.3 Two metric corrections
 
-1. **The stubborn 3 px** was `.table-column-resizer` — the column-width drag handle, which overhangs the table by 3 px by design. `wideTables` now compares the table's own box to its container, instead of the container's `scrollWidth`.
-2. **Contrast over art is not measurable.** Text over photographs, gradients or avatar art has no single backdrop colour, so the sweep now skips it and says so. The first version of that skip walked all the way to `<body>`, hit a gradient and skipped *everything* — it printed a perfect 0 that meant nothing. It now follows the same path as the background lookup and stops at the first opaque colour.
+1. **The stubborn 3 px** was `.table-column-resizer`, the column-width drag handle, which overhangs the table by 3 px by design. `wideTables` now compares the table's own box to its container, instead of the container's `scrollWidth`.
+2. **Contrast over art is not measurable.** Text over photographs, gradients or avatar art has no single backdrop colour, so the sweep now skips it and says so. The first version of that skip walked all the way to `<body>`, hit a gradient and skipped *everything*, it printed a perfect 0 that meant nothing. It now follows the same path as the background lookup and stops at the first opaque colour.
 
 ### 8.4 New findings from this pass (for later phases)
 
 - **The phone tab strip scrolls with no cue.** `#homeTabs` overflows on **207 of 208** states at 390 px (Back + 4 tabs is wider than 390). It does scroll, but nothing on screen says so. → Phase 1 navigation.
-- **`league` still overflows at 390 px** — the last table waiting for the Phase 4 table→list contract.
+- **`league` still overflows at 390 px**, the last table waiting for the Phase 4 table→list contract.
 - **Everything else is unchanged by design:** fold depth (social 13.39× at 390, staff 9.13×), tap targets (atlas 404, social 272 under 44 px at 1440) and the 7 px minimum text. Those are Phase 4 and Phase 6 work.
 
 ---
 
-## 9. Phase 0 — Foundations (tokens and the type floor)
+## 9. Phase 0, Foundations (tokens and the type floor)
 
 Two changes, both measurable: the product now has one token layer, and no text is smaller than 9 px.
 
@@ -239,9 +239,9 @@ Two changes, both measurable: the product now has one token layer, and no text i
 | Tables overflowing | 1 (`league` @390) | 1 | unchanged |
 | Runtime errors | 0 | **0** | ✅ = 0 |
 | Tests | 312 pass | **312 pass** | ✅ |
-| Fold depth @390 — social / staff | 13.39 / 9.13 | 13.40 / 9.36 | unchanged (Phase 2/4 work) |
-| Fold depth @1440 — staff | 5.37 | 5.48 | unchanged |
-| Sub-44 px targets @1440 — atlas / social | 404 / 272 | 404 / 271 | unchanged (Phase 1/8 work) |
+| Fold depth @390, social / staff | 13.39 / 9.13 | 13.40 / 9.36 | unchanged (Phase 2/4 work) |
+| Fold depth @1440, staff | 5.37 | 5.48 | unchanged |
+| Sub-44 px targets @1440, atlas / social | 404 / 272 | 404 / 271 | unchanged (Phase 1/8 work) |
 
 **587 font-size declarations were raised**: 539 + 6 (shorthand) + 11 (clamp minima) + 4 (second
 pass for the 14 px root) + 27 glyph values held at 9 px. One UA behaviour mattered: `<small>` is
@@ -256,7 +256,7 @@ sweep; a single `small { font-size: max(9px, .84em) }` rule closed it.
 | `docs/ui-tokens.md` | the rules, the ramp and what changed |
 | `scripts/ui-inventory.cjs` | reads the stylesheets and reports what they actually use (11,252 declarations scanned) |
 | `scripts/ui-contract.cjs` | walks 70 screens (35 destinations × 1440/390) and scores the six contracts |
-| `.tl-status` | the eight-state chip with a deadline slot — built, not yet used on screens |
+| `.tl-status` | the eight-state chip with a deadline slot, built, not yet used on screens |
 | `[data-tl-meta]` | marks the only text allowed below 11 px |
 
 Palette mapping: `--tl-*` now point at `--ui-*` (same values, one source). `.cc-workspace` and
@@ -281,7 +281,7 @@ the workspaces still read as their own rooms.
 | Screens with a breadcrumb | **0 / 70** | 70 / 70 |
 | Text under 11 px not marked metadata | **786** | 0 |
 
-Those numbers are the Phase 1–8 scoreboard. `ui-contract.cjs --strict` fails the build on the five
+Those numbers are the Phase 1-8 scoreboard. `ui-contract.cjs --strict` fails the build on the five
 that must be zero (contrast, danger-without-preflight, duplicate Back, no-h1, runtime errors).
 
 ### 9.4 A metric correction
@@ -291,7 +291,7 @@ scale with their drawing, so they are not a typographic choice; the sweep and th
 now skip anything inside `<svg>`. Without that, the "smallest text" number could never reach the
 floor, no matter how well the CSS was written.
 
-## 10. Phase 1 — Shell and navigation (first pass)
+## 10. Phase 1, Shell and navigation (first pass)
 
 Measured with `node scripts/ui-contract.cjs --live --career=.audit/career.json` (70 screens = 35
 destinations × 1440/390) and `node scripts/ui-sweep.cjs --career=.audit/career.json` (624 states).
@@ -307,43 +307,43 @@ destinations × 1440/390) and `node scripts/ui-sweep.cjs --career=.audit/career.
 | Exactly one `h1` | 70 / 70 | 70 / 70 | keep |
 | Duplicate Back controls | 0 | 0 | keep |
 | Contrast failures | 0 | 0 | keep |
-| Text under 11 px, not metadata | 786 | 786 | 0 (Phases 2–7) |
+| Text under 11 px, not metadata | 786 | 786 | 0 (Phases 2-7) |
 | Long lists without a range | 8 lists / 440 rows | 8 / 440 | 0 (Phase 2) |
 | Tables without a phone mode | 14 | 14 | 0 (Phase 4) |
 
 Sweep after the change: **624 states, 0 runtime errors, 0 contrast failures, 0 horizontal overflow**
 at 390 / 768 / 1440, smallest text **9 px** at all three widths. Widest fold 15.17 / 10.17 / 11.59
-viewports (was 15.07 / 10.11 / 11.53 — the head adds ~20 px above the fold on a phone).
+viewports (was 15.07 / 10.11 / 11.53, the head adds ~20 px above the fold on a phone).
 
 Tests: **313 pass, 0 fail**.
 
 ### 10.2 What was built
 
-- **`src/screen-head.js` — the navigation model.** Five hubs (Today 4, Squad 9, Club 13, World 5,
+- **`src/screen-head.js`, the navigation model.** Five hubs (Today 4, Squad 9, Club 13, World 5,
   Life 4) covering all 35 destinations exactly once (asserted in the file's own smoke check), plus a
   `NEXT` table naming the one dominant action per screen. `rail()` returns the shape the desk
   renderer already knew, so replacing the old three-group literal was a one-line change in
   `manager-desk.js`.
 - **One bar per screen**: `hub / screen` breadcrumb, `[data-tl-page]` anchor, status chips for queues
   already known to the desk (`1 unread in Inbox`, `2 to review · Registration deadline`), and exactly
-  one `[data-tl-action="primary"]`. The bar carries no title of its own — the screen's heading already
-  states it — so nothing is repeated twice above the fold.
+  one `[data-tl-action="primary"]`. The bar carries no title of its own, the screen's heading already
+  states it, so nothing is repeated twice above the fold.
 - **Primary actions are honest about what they do.** `home` runs the real command
   (`data-tl-do="continue"`, same handler as the header's Continue). The other 34 declare the screen
   where the decision is finished and label it as a jump ("Open the transfer desk"). Phase 3 replaces
-  them with in-place commands as each screen is rebuilt — the contract stays green either way because
+  them with in-place commands as each screen is rebuilt, the contract stays green either way because
   it measures *presence*, not intent.
 - **The rail says where you are**: sticky hub headings, a fade at the scroll edge instead of a row
   sliced mid-height, and a lime inset marker on the current item.
 
 ### 10.3 Two things that were wrong in the tooling
 
-1. **The checker was flaky in `--live` mode** — 3 of 5 runs reported 61–63 of 70 screens because the
+1. **The checker was flaky in `--live` mode**, 3 of 5 runs reported 61-63 of 70 screens because the
    service worker reloaded the tab and destroyed the execution context mid-click. It now waits for
    the rail to be complete (reloading once if it is not) and retries a destroyed probe by reopening
    the same destination. Five consecutive runs: 70/70, 0 errors.
 2. **`›` is banned** by `test/disclosure-defaults` (no arrow glyphs anywhere). The crumb separator is
-   now `.tl-crumb-sep::before { content: '/' }` in CSS — the same rule the audit asked for, expressed
+   now `.tl-crumb-sep::before { content: '/' }` in CSS, the same rule the audit asked for, expressed
    without a glyph.
 
 ### 10.4 What is still open in Phase 1
@@ -1034,7 +1034,7 @@ The player directory held 366 players in one table and offered "Show 25 more". T
 page state and no way back to where you were: closing the tab, changing a filter or opening a player lost
 your position, and the only number on the page was a footer that appeared once you had already scrolled
 past twenty-five rows. Reading a scouting report meant scrolling back up to find out what the player was
-worth, and the four things a scouting decision turns on — grade, role fit, value, status — were spread
+worth, and the four things a scouting decision turns on, grade, role fit, value, status, were spread
 between the row and the file.
 
 ### 22.2 What the board does now
@@ -1065,7 +1065,7 @@ position, age and nation.
 
 The pinned offset is 0 inside the desk's own scrollport (`#clubPage`), which already starts below the
 shell header, so the identity sits exactly one hairline under it at every width. At 390 px the headshot
-is hidden while pinned and the facts go two-up, which is what took the bar from 201 px to 172 px — a
+is hidden while pinned and the facts go two-up, which is what took the bar from 201 px to 172 px, a
 quarter of a phone viewport, and the four facts stay legible without a sideways scroll.
 
 ### 22.3 Also fixed
@@ -1095,8 +1095,7 @@ same pass.
 
 Depth on the real career, `scrollHeight / clientHeight` of the desk: board **4.26 at 1440**, 5.58 at
 1200×760, 7.48 at 390 (25 cards); player file 1.12, 1.47, 2.30. The directory now carries a range at the
-top and the foot, and the context blocks above it — the staff reports, the travel desk, the talent desk —
-are the leftover depth this session did not move; the plan puts that sorting in Phase 8.
+top and the foot, and the context blocks above it, the staff reports, the travel desk, the talent desk, are the leftover depth this session did not move; the plan puts that sorting in Phase 8.
 
 Sweep: 214 screens at 390, 768 and 1440 px, 0 horizontal overflow, nested scroll traps 38 / 38 / 38,
 smallest text 9 px. Tests: 313 pass, 0 fail.
@@ -1165,7 +1164,7 @@ Depth, `scrollHeight / clientHeight` of the desk:
 
 The honest reading is a trade, not a saving. On the real career the network shrank (1177 px to 906 px at
 390) because three 325 px cards became a 366 px table and a 440 px pane, but the register gained what
-this session was for — a 217 px detail pane and the search field — so the phone page ends 126 px taller.
+this session was for, a 217 px detail pane and the search field, so the phone page ends 126 px taller.
 On a career whose register has something to sort, the page is 3.03 / 4.74 against 3.27 / 5.08. What is
 left is the valuation header, the dividend rules, the ground agreements and the minutes, which are copy
 and a legal record rather than card stacks: the sections, at 390 px, are valuation 1077, network 906,
@@ -1197,7 +1196,7 @@ smallest text 9 px. Tests: 313 pass, 0 fail.
 
 ### 24.1 The problem the scopes fix
 
-Transfers had three tabs in one list — Arrivals, Departures, Around the leagues — so "my business" and
+Transfers had three tabs in one list, Arrivals, Departures, Around the leagues, so "my business" and
 "everyone else's business" were the same control, one tab apart. The list rendered twelve rows and then
 said "5 more in this list. Use the arrows on the deal card to step through them", which meant the only
 way to reach deal thirteen was a Previous/Next arrow on a different card. Every row read "Unnamed
@@ -1208,12 +1207,12 @@ route existed as two labelled shields with no arrow between them, and the page p
 
 | Before | Now |
 |---|---|
-| Three tabs: Arrivals, Departures, Around the leagues | Two scopes — **My club** (17) and **World wire** (15) — with Arrivals/Departures as sub-tabs inside My club only, which is what the world list never needed |
+| Three tabs: Arrivals, Departures, Around the leagues | Two scopes, **My club** (17) and **World wire** (15), with Arrivals/Departures as sub-tabs inside My club only, which is what the world list never needed |
 | Twelve rows, then "5 more… use the arrows on the deal card" | Twelve a page: `Showing 1 to 12 of 17 deals`, `Page 1 of 2`, Previous/Next at the head and the foot of the list |
 | Reaching deal 13 meant stepping an arrow on the deal card | A page, and the deal card follows the page: `Deal 13 of 17` is the first row of page two |
 | A deal card with Previous/Next and `1 / 17` | The card is a detail view for the selected row and says `Deal 3 of 15`; the browsing arrows are gone |
 | `FC From Unattached KF To Kay FC`, no arrow | `From Unattached → To Kay FC` with an arrow between the shields, and a written line `Unattached → Kay FC` |
-| A personal deal labelled `Manager’s project` at one end, which read `Unattached → Manager’s project` once an arrow was drawn | Both ends come from the record: the player was unattached, and the far end is the club he actually plays for — `Unattached → Kay FC` — with `Terms: Amateur · no contract` on the card |
+| A personal deal labelled `Manager’s project` at one end, which read `Unattached → Manager’s project` once an arrow was drawn | Both ends come from the record: the player was unattached, and the far end is the club he actually plays for, `Unattached → Kay FC`, with `Terms: Amateur · no contract` on the card |
 | Every row "Unnamed player", status only | Name, fee, `From → To` and the status chip on every row; names resolve from the squad pool |
 | `2027-11-13`, `2027-11-20`, `2027-11-11` | `13 Nov 2027`, `20 Nov 2027`, `11 Nov 2027` |
 
@@ -1248,8 +1247,8 @@ arrow glyphs in `src/`, so it is written as `\u2192` in a constant and rendered 
 | Tests | 313 | 313 pass, 0 fail |
 
 Depth, `scrollHeight / clientHeight` of the desk: **1.83 at 1440** and **2.64 at 390**, against 1.31 and
-2.10 before. The page grew by the scope switch, the sub-tabs and a second line in every row — the row now
-carries the route and a status chip — and it is still under three folds on a phone.
+2.10 before. The page grew by the scope switch, the sub-tabs and a second line in every row, the row now
+carries the route and a status chip, and it is still under three folds on a phone.
 
 Behaviour, measured in the browser on the real career:
 
@@ -1275,13 +1274,13 @@ smallest text 9 px. Tests: 313 pass, 0 fail.
 | Pagination replaces the 12-row arrow browsing | 12 a page with range and page count at both ends; the deal card's browsing arrows are gone and the card follows the page |
 | Transfers show a range (Phase 4 gate) | `Showing 1 to 12 of 17 deals` on both scopes |
 
-## 25. Phase 4, session 6: the club account you can set to a period — and the phase close
+## 25. Phase 4, session 6: the club account you can set to a period, and the phase close
 
 ### 25.1 The problem
 
 `[data-hc-open="finance"]` does not open `views.finance`. It opens **Club account**, which is
 `TLLuma.wallet(s)` + the economy panel + enterprise + commercial. The rich finance screen in
-`src/club-finance.js` — tabs, FFP, budget panel, `U.chart` — is registered on `views` and never called,
+`src/club-finance.js`, tabs, FFP, budget panel, `U.chart`, is registered on `views` and never called,
 and its `Breakdown · October 2026` label is the static month the plan complained about. The live
 surface had the opposite problem: a wallet with no period at all. `statement(s, account, days)` could
 filter by account and page three days at a time, but nothing said *which* span of the season the manager
@@ -1291,16 +1290,16 @@ was looking at, and the £ figures in the header had no context above them.
 
 | Before | Now |
 |---|---|
-| Two cards: `Personal wallet ₥3,878`, `Club treasury ₥223`, no relation stated | A four-cell rail above the activity: **Personal wallet** (yours to spend), **Club treasury** (club money — registration, staff, ground), **Wage bill** (`No contracts` / `17 players on amateur terms` when it is zero), and **Net** for the chosen period with the split `Wallet +₥2,703 · club −₥19,736` |
+| Two cards: `Personal wallet ₥3,878`, `Club treasury ₥223`, no relation stated | A four-cell rail above the activity: **Personal wallet** (yours to spend), **Club treasury** (club money, registration, staff, ground), **Wage bill** (`No contracts` / `17 players on amateur terms` when it is zero), and **Net** for the chosen period with the split `Wallet +₥2,703 · club −₥19,736` |
 | No period control: the statement paged three days at a time with no label | `Today · 7 days · 30 days · Season` as pressed buttons, 44 px, default 30 days; the choice drives the rail, the chart, the table and the statement window |
-| A chart's worth of numbers printed nowhere | `Club money` — bars above and below a zero line (green up = in, red down = out) for the days that moved money, with `in ₥15,000 · out ₥34,736 · net −₥19,736` and the span in days |
-| No alternative to the picture | `Chart | Table` toggle: 13 rows — day, in, out, net — with a `Total` foot, phone cards showing `In ₥0  Out ₥31,153  −₥31,153`, and the same numbers in the chart's `aria-label` |
+| A chart's worth of numbers printed nowhere | `Club money`, bars above and below a zero line (green up = in, red down = out) for the days that moved money, with `in ₥15,000 · out ₥34,736 · net −₥19,736` and the span in days |
+| No alternative to the picture | `Chart | Table` toggle: 13 rows, day, in, out, net, with a `Total` foot, phone cards showing `In ₥0  Out ₥31,153  −₥31,153`, and the same numbers in the chart's `aria-label` |
 | No answer to "how long can the club keep spending" | A runway line under the chart: `At ₥1,158 a day the treasury covers less than a day of club spending` (warn tone). No spending in 30 days says so; a treasury that covers 30 days or more reads in the calm tone |
 | `Recent movements` with no idea of the window | `ACCOUNT ACTIVITY · the last 30 days`, and the header follows the period |
 | `Breakdown · October 2026` in `src/club-finance.js` | `Breakdown this month`. No rendered text on the account carries a month name; the only `October 2026` left in the DOM is inside the inline bundle `<script>` |
 
 The rail, chart and runway only render on the finance surface (`wallet(s, {full:true})`). The Personal
-money page keeps the original compact wallet — two pot cards, contributions, the statement — because it
+money page keeps the original compact wallet, two pot cards, contributions, the statement, because it
 is about the manager's money, not the club's books.
 
 Burn is measured on club money over the last 30 days whatever period is showing, so the runway does not
@@ -1320,7 +1319,7 @@ than drawn as zero bars: the first pass counted them and claimed `30 days with c
 | Tests | 313 | 313 pass, 0 fail |
 
 Depth, `scrollHeight / clientHeight`: **3.34 at 1440** (2,694 px) and **5.41 at 390** (3,584 px), against
-3.04 / 5.10 before — one rail, one selector row, one chart block and one runway line. The table view is
+3.04 / 5.10 before, one rail, one selector row, one chart block and one runway line. The table view is
 the longer state (3.71 / 6.55 with 13 rows) and it is a deliberate alternative, not the default.
 
 Behaviour, measured in the browser on the real career (Kay FC, day 383 = Sat 13 Nov 2027, wallet ₥3,878,
@@ -1328,7 +1327,7 @@ treasury ₥223, no contracts):
 
 - **30 days** (default): 6 days with club movements, `in ₥15,000 · out ₥34,736 · net −₥19,736`, rail
   `Net · 30 days −₥17,033  Wallet +₥2,703 · club −₥19,736`.
-- **7 days**: `Net · 7 days −₥31,330  Wallet +₥754 · club −₥32,084` — the 9 Nov settlement of ₥31,153
+- **7 days**: `Net · 7 days −₥31,330  Wallet +₥754 · club −₥32,084`, the 9 Nov settlement of ₥31,153
   enters the window and the rail follows. **Today**: `Net · today +₥759  Wallet +₥759 · club +₥0`, and the
   chart says `No club movements today` instead of drawing an empty frame.
 - **Season**: 13 days with club movements, `17 Sept 2027 to 13 Nov 2027`, `in ₥49,000 · out ₥60,717 ·
@@ -1356,8 +1355,8 @@ smallest text 9 px.
 
 ### 26.1 The problem
 
-Competitions opened with seven tabs of equal weight — League table, Player stats, Cups, Fixtures,
-Dugouts, Trophy room, Season book — laid out in one strip, each 38 px tall, so the weekly four and the
+Competitions opened with seven tabs of equal weight, League table, Player stats, Cups, Fixtures,
+Dugouts, Trophy room, Season book, laid out in one strip, each 38 px tall, so the weekly four and the
 three record books looked like the same kind of thing. The head crumb read `Club / Competitions`: the
 country the screen is about (Zandora) lived only inside the hero, and nothing on the page could take you
 up to the world. Dates printed raw (`2027-10-29`, `2027-08-01`, and the standings header's `2027-11-13`),
@@ -1367,13 +1366,13 @@ and the Leaders panel described its count as "9 players with a goals".
 
 | Before | Now |
 |---|---|
-| Seven same-weight tabs, 38 px | **Four views** — `Table · Fixtures · Leaders · Cups` — and a separate **Records** group holding `Dugouts · Trophy room · Season book`, every button 44 px |
+| Seven same-weight tabs, 38 px | **Four views**, `Table · Fixtures · Leaders · Cups`, and a separate **Records** group holding `Dugouts · Trophy room · Season book`, every button 44 px |
 | `Club / Competitions` only; the nation appeared in the hero and nowhere else | A trail inside the screen: `World / Zandora / Premier League`, where **World** opens the atlas, **Zandora** opens that country's atlas page, and the competition is `aria-current="page"` |
-| Nothing above the league table but the table | `Round 1 · 20 clubs · 13 Nov 2027` in the standings header — a real round, a real count and a written date |
-| `2027-10-29`, `2027-08-01`, `2027-11-13` | `29 Oct 2027`, `1 Aug 2027`, `13 Nov 2027` — the whole screen, all seven views, no ISO dates left |
+| Nothing above the league table but the table | `Round 1 · 20 clubs · 13 Nov 2027` in the standings header, a real round, a real count and a written date |
+| `2027-10-29`, `2027-08-01`, `2027-11-13` | `29 Oct 2027`, `1 Aug 2027`, `13 Nov 2027`, the whole screen, all seven views, no ISO dates left |
 | `Leaders` counted players "with a goals" | `9 players ranked by goals` (and `by assists`, `by clean sheets` when the category changes) |
 | Fixtures headed by a flavour sentence about the association | `Zandora fixtures` with `380 fixtures this season`, the association line beneath it as context |
-| Pressing a tab moved focus to `<body>` | The pressed tab keeps focus across the redraw — Enter and Space both work, and the same is true of the leader categories |
+| Pressing a tab moved focus to `<body>` | The pressed tab keeps focus across the redraw, Enter and Space both work, and the same is true of the leader categories |
 
 The trail is one component (`TLScreenHead.trail`), not a one-off: each step that is not the current one
 carries the attributes of the control that opens it, so the trail is navigation rather than decoration,
@@ -1391,7 +1390,7 @@ and the competition page is the first caller. Phase 5 will use it for dossiers.
 | Tests | 313 | 313 pass, 0 fail |
 
 Depth, `scrollHeight / clientHeight`: **2.50 at 1440** (2,017 px) and **4.37 at 390** (2,890 px) on the
-Table view, against 2.44 / 4.25 before — a trail and a second tab row, paid for by 44 px tabs.
+Table view, against 2.44 / 4.25 before, a trail and a second tab row, paid for by 44 px tabs.
 Leaders is 1.44 / 1.86 and the Trophy room 1.61 / 3.86.
 
 Behaviour, measured in the browser on the real career:
@@ -1402,7 +1401,7 @@ Behaviour, measured in the browser on the real career:
   (`Kintaba, Zandora`), and coming back to Competitions returns to the same nation and the same view
   (`Leaders`), because the view is part of the desk's history state.
 - Seven views verified one by one: Table 20 rows, Fixtures `380 fixtures this season`, Leaders 9 rows
-  `ranked by goals`, Cups (`Round 1 · 29 Oct 2027`), Dugouts, Trophy room, Season book — 0 horizontal
+  `ranked by goals`, Cups (`Round 1 · 29 Oct 2027`), Dugouts, Trophy room, Season book, 0 horizontal
   overflow at both widths, no `20xx-xx-xx` anywhere in the rendered text.
 - Sub-44 px buttons on this screen are inline text links in rows (34 club links in the standings,
   the club names inside fixture rows), not primary controls; the sweep's worst screens are unchanged
@@ -1410,11 +1409,11 @@ Behaviour, measured in the browser on the real career:
 
 ### 26.4 What this session deliberately left
 
-- **Fixtures still prints every one of the 380 fixtures** — 31.9 folds at 1440, 59.3 at 390. Grouping by
+- **Fixtures still prints every one of the 380 fixtures**, 31.9 folds at 1440, 59.3 at 390. Grouping by
   round or month with `Upcoming / Results / All` and a current-matchday spotlight is session 2, and it is
   the reason that list is not in the sweep's tab walk yet.
-- **Leaders has no filters, no page size and no phone mode** — 25 rows a page with position, club and
-  minimum-appearances filters is session 3, along with `Showing x–y of N` on Football Intelligence.
+- **Leaders has no filters, no page size and no phone mode**, 25 rows a page with position, club and
+  minimum-appearances filters is session 3, along with `Showing x, y of N` on Football Intelligence.
 
 Sweep: 214 screens at 390, 768 and 1440 px, 0 horizontal overflow, nested scroll traps 41 / 38 / 38,
 smallest text 9 px.
@@ -1425,18 +1424,18 @@ smallest text 9 px.
 
 The Fixtures view printed the whole national schedule: 380 fixtures in one column, **31.88 folds at 1440**
 and **59.27 at 390** (day 383, Zandora). There was no filter, no round grouping, no count and no price on
-it — a manager scrolled past 380 rows to find the round being played. Scores existed in the engine but were
+it, a manager scrolled past 380 rows to find the round being played. Scores existed in the engine but were
 never printed, so a played match looked exactly like a future one.
 
 ### 27.2 What the view is now
 
 | Before | Now |
 |---|---|
-| 380 rows, one column, no controls | One **round** at a time: `Round 1 · 13–14 Nov 2027 · 10 fixtures` with `Previous` / `Next` (words, not chevrons — the disclosure contract bans arrow glyphs in `src/`) |
+| 380 rows, one column, no controls | One **round** at a time: `Round 1 · 13-14 Nov 2027 · 10 fixtures` with `Previous` / `Next` (words, not chevrons, the disclosure contract bans arrow glyphs in `src/`) |
 | No filter | `Upcoming 38 · Results 0 · All 38` counts **rounds**, and the default is the round being played or the next one |
 | No statement of where you are | `Round 1 of 38 · showing 10 of 380 fixtures · 38 rounds to come` (and `… 11 rounds played` in Results) |
-| No spotlight | `YOUR MATCH THIS ROUND` — the manager's own fixture, lifted out of the round with date and kick-off; `YOUR RESULT` with the score once the round is behind him, and the row itself carries a `YOUR CLUB` mark |
-| Scores stored but never shown | `Koroba Teachers v Kay FC 0–1` — the league's simulated result is joined to the fixture by the club pair it was played between |
+| No spotlight | `YOUR MATCH THIS ROUND`, the manager's own fixture, lifted out of the round with date and kick-off; `YOUR RESULT` with the score once the round is behind him, and the row itself carries a `YOUR CLUB` mark |
+| Scores stored but never shown | `Koroba Teachers v Kay FC 0-1`, the league's simulated result is joined to the fixture by the club pair it was played between |
 | Empty filters said nothing useful | `No results yet this season. The first round is still to be played.` on Results at day 383 |
 
 Rounds are the unit the engine already had (`fixtures()` returns an index per round) and a round is not a
@@ -1446,7 +1445,7 @@ still "round 12" to a reader who walks the list.
 
 Three defects found and fixed while building it:
 
-- `district(n, day)` returns `results: []` — the scores only come back when the call also asks for
+- `district(n, day)` returns `results: []`, the scores only come back when the call also asks for
   players. The first version of the panel joined an empty list and printed nothing; the fixtures view now
   asks for the richer call and the table view keeps the cheap one.
 - The reading-measure rule (`:is(#clubPage, …) .org-agenda > p` at 72ch) was shrinking the round bar and
@@ -1473,17 +1472,17 @@ Depth on the Fixtures view, `scrollHeight / clientHeight`:
 | Upcoming, 1440 | 31.88 | **1.88** (1,516 px) |
 | Upcoming, 390 | 59.27 | **3.15** (2,082 px) |
 | Results (empty, day 383), 1440 / 390 | 31.88 | 1.11 / 1.59 |
-| Results (11 rounds played, day 450), 1440 / 390 | — | 1.92 / 3.04 |
+| Results (11 rounds played, day 450), 1440 / 390 |, | 1.92 / 3.04 |
 
 Behaviour, measured in the browser:
 
 - Day 383: `Upcoming 38 · Results 0 · All 38`, `Round 1`, 10 rows, `Previous` disabled at the first round,
   spotlight `Kintaba United v Kay FC · 15:00 · 13 Nov 2027`.
-- `Next` walks to `Round 2 · 20–21 Nov 2027` and the person's place in the list survives the redraw (focus
+- `Next` walks to `Round 2 · 20-21 Nov 2027` and the person's place in the list survives the redraw (focus
   stays on the step button). Walking to round 38 disables `Next`; `Round 38 of 38`.
 - Mid-season (day 450, a copy of the career, tests only): `Upcoming 27 · Results 11 · All 38`, Results opens
-  on `Round 11 · 15–16 Jan 2028` with ten real scores (`0–2`, `1–1`, `1–2`, `0–0`, `2–1`, …), the
-  manager's own row marked and the spotlight reading `YOUR RESULT · Koroba Teachers v Kay FC · 0–1`.
+  on `Round 11 · 15-16 Jan 2028` with ten real scores (`0-2`, `1-1`, `1-2`, `0-0`, `2-1`, …), the
+  manager's own row marked and the spotlight reading `YOUR RESULT · Koroba Teachers v Kay FC · 0-1`.
 - Switching filter keeps focus on the pressed filter; a club name in a row opens that club's dossier
   (`worldClub`, `Densari Railway`).
 - 0 horizontal overflow at both widths; no ISO date anywhere in the view.
@@ -1494,16 +1493,16 @@ Sweep: 214 screens at 390, 768 and 1440 px, 0 horizontal overflow, nested scroll
 
 - **Leaders** still has no filters, no page size and no phone mode (session 3: position, club and
   minimum-appearances filters, 25 rows a page, visible count).
-- **Football Intelligence** still needs `Showing x–y of N` and Load more on every category (session 3).
-- The club's own **Matches** screen (`[data-hc-open="fixtures"]`) is the matchday hub — fixture card,
-  advance button, calendar — and was not part of this pass.
+- **Football Intelligence** still needs `Showing x, y of N` and Load more on every category (session 3).
+- The club's own **Matches** screen (`[data-hc-open="fixtures"]`) is the matchday hub, fixture card,
+  advance button, calendar, and was not part of this pass.
 
 ## 28. Phase 5, session 3: leaders you can filter, and dossiers that tell the truth about their totals
 
 ### 28.1 The problem
 
 Two lists lied about their size. **Leaders** printed every player with a goal, no filters, no page and no
-phone mode — a five-column table in a horizontal scroller. **Football Intelligence** sliced its categories
+phone mode, a five-column table in a horizontal scroller. **Football Intelligence** sliced its categories
 at 120 players, 100 clubs and 100 managers, and then printed `Showing 1 to 25 of 120` on top of a pool of
 **3,888 players**: the range was counting the slice, not the records. Forty-two clubs could not be reached
 at all.
@@ -1521,8 +1520,8 @@ at all.
 
 Appearances are not modelled: the league records **goals, assists and clean sheets** per player, and no
 appearance count exists on a player record. The plan asked for a minimum-appearances filter; printing one
-would mean inventing a number, so the "at least" filter counts the category being ranked — `At least 3
-assists` — and the note beside it names the unit (`goal`, `goal`, `clean sheet` when the minimum is 1).
+would mean inventing a number, so the "at least" filter counts the category being ranked, `At least 3
+assists`, and the note beside it names the unit (`goal`, `goal`, `clean sheet` when the minimum is 1).
 
 ### 28.3 Numbers
 
@@ -1536,7 +1535,7 @@ assists` — and the note beside it names the unit (`goal`, `goal`, `clean sheet
 | Tests | 318 | 319 pass, 0 fail (one new: position groups) |
 
 Leaders depth, `scrollHeight / clientHeight`: **1.63 at 1440** and **3.09 at 390** on the day-383 career
-(9 ranked players, one page). Mid-season (day 450 copy, tests only) **2.36 / 5.53** — twenty-five rows, which
+(9 ranked players, one page). Mid-season (day 450 copy, tests only) **2.36 / 5.53**, twenty-five rows, which
 is the page size the phase asked for.
 
 Behaviour, measured in the browser:
@@ -1549,7 +1548,7 @@ Behaviour, measured in the browser:
 - Football Intelligence: players `Showing 1 to 25 of 3888`; `Show 25 more` twice → `Showing 1 to 75 of 3888`
   with focus kept on the button; switching category resets to 25; `Agents` (four records) shows no range at
   all because there is no second page; searching `Koroma` gives `Showing 1 to 25 of 70`.
-- Clubs `Showing 1 to 25 of 142` — the 42 clubs the old cap hid are now reachable.
+- Clubs `Showing 1 to 25 of 142`, the 42 clubs the old cap hid are now reachable.
 - 0 horizontal overflow at 1440 and 390 on both screens.
 
 Sweep: 214 screens at 390, 768 and 1440 px, 0 horizontal overflow, nested scroll traps 41 / 38 / 38.
@@ -1561,12 +1560,12 @@ ranges are done; the reachability half is not: **Atlas** still opens on the map 
 country list, and club and manager dossiers still have their own layouts instead of one hero → KPI → action
 rail → archive shape with the trail above it.
 
-## 29. Phase 5, session 4: an atlas you can read, and one dossier shape — the phase close
+## 29. Phase 5, session 4: an atlas you can read, and one dossier shape, the phase close
 
 ### 29.1 The problem
 
 The World screen was a poster, not an index. **Atlas** opened on a passport card, a drawn map and five
-continent cards — **8,105 px at 1440 (10.04 folds)** and **8,910 px at 390 (13.46 folds)** — and the
+continent cards, **8,105 px at 1440 (10.04 folds)** and **8,910 px at 390 (13.46 folds)**, and the
 twenty nations existed only as pins on a picture. You could not read the list of countries the game
 actually models (20 nations, 142 registered clubs, 5 continents) without hunting for it.
 
@@ -1582,9 +1581,9 @@ instead of the club: the fast route to a club dossier did not exist at all.
 |---|---|
 | Opens on a passport card, a map poster and five continent cards | Opens on the `Countries` / `Map` toggle, with the list pressed first: `20 nations · 142 registered clubs · 5 continents` |
 | Twenty nations as map pins | Five continent groups (`Europa Champions Cup`…), one row per nation: flag, name, `CODE · capital X`, `N clubs`, a `Major league` chip where the season layer says so, and a `League` button |
-| No filters | Continent pills carrying their own counts — `All 20`, `Europa 4`, `Afrania 4`… — that hide the other groups in place without a redraw, so focus and scroll stay put |
+| No filters | Continent pills carrying their own counts, `All 20`, `Europa 4`, `Afrania 4`…, that hide the other groups in place without a redraw, so focus and scroll stay put |
 | The map is the screen | `Map` is the enhancement: the pick line names `nation · continent · capital`, the passport sits under it, and `Back to all 20 countries` returns to the index |
-| A country is a poster | A country page states `Continental competition`, the league (one press to `Open the X competition`) and `Registered clubs` — `19 across 5 settlements` for Zandora — plus the division blueprint |
+| A country is a poster | A country page states `Continental competition`, the league (one press to `Open the X competition`) and `Registered clubs`, `19 across 5 settlements` for Zandora, plus the division blueprint |
 
 The copy was corrected while doing it: the header says **`142 registered clubs`**, not `founding
 clubs`. One hundred clubs are founding clubs; the other forty-two were created in careers (Zandora alone
@@ -1596,7 +1595,7 @@ Both dossiers are now, in order: **trail → hero → KPIs → action rail → a
 
 | Part | Club dossier | Manager dossier |
 |---|---|---|
-| Trail | `World / Zandora / Kintaba United` — World opens the atlas list, the nation opens that country's map, the club is the current page | `World / Zandora / Kintaba United / Mara Rivas` — every step up is a press, including the club |
+| Trail | `World / Zandora / Kintaba United`, World opens the atlas list, the nation opens that country's map, the club is the current page | `World / Zandora / Kintaba United / Mara Rivas`, every step up is a press, including the club |
 | Hero | crest art, `WORLD CLUB DOSSIER · ZANDORA`, name, `Independent club ownership · #6 in Zandora` | the same cover, `WORLD MANAGER DOSSIER · ZANDORA`, the coach and the club |
 | KPIs | Nation · League record · First-team pool · Board target | the same four-cell rail (club, record, squad, board reading) |
 | Action rail | `Open the league` · `Open the manager` · `Open the atlas` | `Open the club` · `Open the league` · `Open the atlas` |
@@ -1628,7 +1627,7 @@ Atlas depth, `scrollHeight / clientHeight` on the day-383 career:
 
 The club dossier is deeper on a phone than it was (2.70 → 4.18). That is deliberate: the old page hid the
 squad's position, age and nation columns inside a horizontal scroller. The roster is now a captioned table
-that turns into 24 phone cards of 62 px — legible, and `0` horizontal overflow — and the trail and the
+that turns into 24 phone cards of 62 px, legible, and `0` horizontal overflow, and the trail and the
 44 px rail add about one more fold's worth of chrome at the top.
 
 Reachability, measured in the browser at 1440 and 390:
@@ -1652,7 +1651,7 @@ Reachability, measured in the browser at 1440 and 390:
 | Tests | 319 | **324 pass, 0 fail** |
 
 Five new tests: four for the atlas (row-per-nation inside continent groups, pill counts that match the
-data, the major chip appearing only where the season layer says so — and *nothing* where it does not, the
+data, the major chip appearing only where the season layer says so, and *nothing* where it does not, the
 map view naming its nation and offering the list back, and the explicit code winning over the manager's
 home nation), and one that walks both dossiers asserting the same trail, rail and archive order, the
 captioned phone-mode roster and the absence of ISO dates.
@@ -1663,17 +1662,17 @@ Sweep: 214 screens at 390, 768 and 1440 px, **0 horizontal overflow**, nested sc
 
 The phase gate was two statements. Both hold:
 
-- **No sliced list without a range.** Sessions 1–3 removed the sliced lists (`Showing x–y of N` on
+- **No sliced list without a range.** Sessions 1-3 removed the sliced lists (`Showing x, y of N` on
   Leaders, Football Intelligence, the dossiers and the competition tables); this session added no list
-  without one — the atlas is 20 rows that fit, and the two dossier archives are full, not capped.
+  without one, the atlas is 20 rows that fit, and the two dossier archives are full, not capped.
 - **Every dossier reachable ≤ 2 taps with a breadcrumb.** Every dossier now carries the trail, and the
   two-tap route exists from the league table, from the atlas map's passport, from a club's own page and
   from the manager dossier's rail.
 
 Out of scope, still: the club's own **Matches** screen (`[data-hc-open="fixtures"]`, the matchday hub) was
-not touched — it belongs to Phase 6, with tactics and the Season Book.
+not touched, it belongs to Phase 6, with tactics and the Season Book.
 
-## 30. Phase 6, session 1: one screen, one job — and codes that say their own name
+## 30. Phase 6, session 1: one screen, one job, and codes that say their own name
 
 > **Reverted 2026-11-25.** The tactics page was returned to exactly its pre-Phase-6 state at the owner's
 > request, so that the page can be reviewed together before any of this goes back in. Everything below
@@ -1684,7 +1683,7 @@ not touched — it belongs to Phase 6, with tactics and the Season Book.
 ### 30.1 The problem
 
 The tactics page was two screens pretending to be one. The head said `SQUAD / TACTICS`; a strip above
-the pitch said `TOUCHLINE 26 / MATCH PREPARATION` — a CSS pseudo-element, not a control — and neither
+the pitch said `TOUCHLINE 26 / MATCH PREPARATION`, a CSS pseudo-element, not a control, and neither
 line said whether this was where you *design* a tactic or where you *prepare for a match*. The next match
 was one press away in the head, so the two destinations existed without ever being named.
 
@@ -1692,7 +1691,7 @@ On a phone the header grid kept two columns at 390 px: the title column collapse
 `Kay FC` stacked one word per line and `Attacking mentality` broke mid-word (`Attac / king / menta / lity`).
 The layout was measured at 392 px of header where it needed 240.
 
-Every position was a bare code — `CB-De`, `FB-Su`, `LB`, `MR` — on the pitch, in the team sheet and on
+Every position was a bare code, `CB-De`, `FB-Su`, `LB`, `MR`, on the pitch, in the team sheet and on
 the bench, with no words anywhere. And the four facts a manager checks constantly (formation, mentality,
 familiarity, what needs reviewing) sat in the middle of the scroll, so reading them meant scrolling back
 up on every one of the three workspace tabs.
@@ -1700,7 +1699,7 @@ up on every one of the three workspace tabs.
 ### 30.2 What the screen is now
 
 **Canonical destination, decided and written down:** *Tactics designs; the next match prepares.* Design
-lives here — shape, phase roles, duties, instructions, the XI, saved tactics. Team news, the opposition
+lives here, shape, phase roles, duties, instructions, the XI, saved tactics. Team news, the opposition
 briefing and kickoff live in the match. The page says so in its own words (`TACTIC DESIGN · Kay FC`), the
 strip that claimed "match preparation" is gone, and the screen keeps exactly one primary action,
 `Open the next match`, as the bridge to prep.
@@ -1708,13 +1707,13 @@ strip that claimed "match preparation" is gone, and the screen keeps exactly one
 | Before | After |
 |---|---|
 | `TOUCHLINE 26 / MATCH PREPARATION` printed above the workspace, cut from CSS | Removed. The head crumb (`Squad / Tactics`) and the hero (`TACTIC DESIGN · Kay FC`) are the only two labels |
-| Codes and nothing else: `CB-De`, `FB-Su`, `LB`, `MR` | The pitch carries a key built from the same slots it draws: `CB-De Centre-back, defending` · `FB-Su Full-back, supporting` · `WM-Su Wide midfielder, supporting` — one line per distinct assignment, in sentence case |
+| Codes and nothing else: `CB-De`, `FB-Su`, `LB`, `MR` | The pitch carries a key built from the same slots it draws: `CB-De Centre-back, defending` · `FB-Su Full-back, supporting` · `WM-Su Wide midfielder, supporting`, one line per distinct assignment, in sentence case |
 | Position codes in the team sheet | `GK-De` over `Goalkeeper`; position codes carry their plain name as an `abbr` title (`LB` → Left-back, `MR` → Right midfielder) |
-| Pitch markers titled `Drag Serra to change position` | `CB-De · Centre-back, defending — drag to move Serra`, and the button's accessible name says the role in words |
+| Pitch markers titled `Drag Serra to change position` | `CB-De · Centre-back, defending, drag to move Serra`, and the button's accessible name says the role in words |
 | Formation, mentality, familiarity and warnings scattered mid-scroll | A sticky summary above the tab content: `OUT OF POSSESSION 4-1-4-1 · IN POSSESSION 4-2-1-3 · MENTALITY Attacking · FAMILIARITY 92% · 14 to review`, pinned to the top of the scroll and present on all three tabs |
 | `Combined` and `Both` as two names for two different views | `Out of possession` · `In possession` · `Average positions` · `Side by side` |
 | Two commands for one job: `Auto-pick best XI` (panel) and `Auto-select best XI` (below) | One: `Auto-pick best XI` |
-| Three different phrases for the review state, and a count that included notes | One phrase per state — `Needs review` / `Ready to rehearse` — and the sticky chip counts only things that need a decision: `14 to review`, not `15 warnings` |
+| Three different phrases for the review state, and a count that included notes | One phrase per state, `Needs review` / `Ready to rehearse`, and the sticky chip counts only things that need a decision: `14 to review`, not `15 warnings` |
 | A phone header in two columns (title 33 px wide, 392 px tall) | One column: title 366 px wide, header **240 px**; metrics, then the save controls, then the tabs |
 
 The team sheet's column header also stopped colliding with itself: `ABILITY` and `PLAYER` were printing on
@@ -1729,12 +1728,12 @@ one template (`34px · role · 58px · player · 46px · 62px · 54px`), and the
 | Tactics depth @1440 | 2.55 (2,055 px) | 2.64 (2,127 px) |
 | Tactics depth @390 | 4.27 (2,932 px) | 4.28 (2,939 px) |
 | Header height @390 | 392 px | **240 px** |
-| Team Instructions tab | — | 1.77 / 3.40 |
-| Player Instructions tab | — | 1.69 / 2.44 |
+| Team Instructions tab |, | 1.77 / 3.40 |
+| Player Instructions tab |, | 1.69 / 2.44 |
 
 The depth barely moved because the summary that was added is the same height as nothing at all on a
 phone: the header lost 152 px and the sticky bar took back a row. The gate for this phase is a phone fold
-of **≤ 3.0×**, and the screen is at **4.28** — session 2's work (line-grouped starters, collapsed bench,
+of **≤ 3.0×**, and the screen is at **4.28**, session 2's work (line-grouped starters, collapsed bench,
 a bottom-sheet editor) is where that gets paid for. Measured at 390: the pitch alone is the largest single
 block, and the team sheet below it runs 11 starters plus 6 substitutes as 17 rows.
 
@@ -1762,12 +1761,12 @@ Sweep: 214 screens at 390, 768 and 1440 px, **0 horizontal overflow**, nested sc
 ### 30.4 What this leaves for session 2
 
 The phone. Starters are still 11 identical rows, the bench is a flat list of 6, and the role/duty/condition
-editor is a panel below both — the plan's "line-grouped starters, collapsed bench, bottom-sheet
+editor is a panel below both, the plan's "line-grouped starters, collapsed bench, bottom-sheet
 role/duty/condition editor". That is also where the 4.28 folds get cut to under 3.0.
 
 ---
 
-## §31 · Phase 6, session 2 — the phone gets a phone layout
+## §31 · Phase 6, session 2, the phone gets a phone layout
 
 > **Reverted 2026-11-25.** The tactics page was returned to exactly its pre-Phase-6 state at the owner's
 > request, so that the page can be reviewed together before any of this goes back in. Everything below
@@ -1785,13 +1784,13 @@ rows above a role editor nobody could reach without scrolling past all of them.
 | Before (390 px) | After |
 |---|---|
 | Seventeen identical rows: eleven starters, a `SUBSTITUTES` label, six subs | The XI is grouped into **`GOALKEEPER` · `DEFENCE` · `MIDFIELD` · `ATTACK`**, each heading counting its rows, grouped from the same slots the pitch draws |
-| No names on a phone: the player column was a `<select>`, and a phone row had room for a code and a status | Each row is `CB · 4 Dario Novak · Centre-back · READY` — position code, shirt and name, role in words, status — on one 38 px line with no sideways scroll |
+| No names on a phone: the player column was a `<select>`, and a phone row had room for a code and a status | Each row is `CB · 4 Dario Novak · Centre-back · READY`, position code, shirt and name, role in words, status, on one 38 px line with no sideways scroll |
 | The bench always open, six more rows | `Substitutes · 6` with `Show` / `Hide`, `aria-expanded`, `aria-controls="fm-bench"`, closed to begin with; the rows stay in the document rather than being fetched when asked for |
-| The role/duty/condition editor rendered *below* the team sheet, reachable only by scrolling past it | The same editor is the **sheet you pull up**: `position:fixed`, full width, `82dvh`, scrolling inside itself, opened by tapping a player mark or a row, with `Close` and a picker that can change the player it describes. On a desktop it is unchanged — inline, static, under the list |
-| The pitch as the third block down, 549 px tall, under a caption that repeated the sticky bar | The phase switch and the two formation controls lead, then the **pitch at 262 px**, then the key, the coaching note and the selection actions. The caption is gone — the sticky bar one row above already states `4-1-4-1 OOP · 4-2-1-3 IP` |
+| The role/duty/condition editor rendered *below* the team sheet, reachable only by scrolling past it | The same editor is the **sheet you pull up**: `position:fixed`, full width, `82dvh`, scrolling inside itself, opened by tapping a player mark or a row, with `Close` and a picker that can change the player it describes. On a desktop it is unchanged, inline, static, under the list |
+| The pitch as the third block down, 549 px tall, under a caption that repeated the sticky bar | The phase switch and the two formation controls lead, then the **pitch at 262 px**, then the key, the coaching note and the selection actions. The caption is gone, the sticky bar one row above already states `4-1-4-1 OOP · 4-2-1-3 IP` |
 | A 240 px header: label, input, button, select and a second button, three rows deep | **188 px** in two rows, with the name label clipped for screen readers rather than stacked above the field |
-| The desk briefing above every desk: eyebrow, count, two wrapped entries (169 px) | One line of named arrivals under the count (**113 px**) — `New since your last visit · 2` and the two items beside it |
-| A code key whose longest entry (`DM-Su Defensive midfielder, supporting`) was 212 px inside a 167 px column — **22 px of page overflow at 390** | Two columns that fit: `DM-Su Defensive midfielder`, with the duty verb in its own `<em class="fm-duty">` — still `DM-Su Defensive midfielder, supporting` at 1440, dropped at ≤ 700 px where the role name is what a row shows |
+| The desk briefing above every desk: eyebrow, count, two wrapped entries (169 px) | One line of named arrivals under the count (**113 px**), `New since your last visit · 2` and the two items beside it |
+| A code key whose longest entry (`DM-Su Defensive midfielder, supporting`) was 212 px inside a 167 px column, **22 px of page overflow at 390** | Two columns that fit: `DM-Su Defensive midfielder`, with the duty verb in its own `<em class="fm-duty">`, still `DM-Su Defensive midfielder, supporting` at 1440, dropped at ≤ 700 px where the role name is what a row shows |
 
 The team sheet's own columns did not all disappear on a phone: **stars, fit %, condition % and the player
 picker are the sheet's job now**, so the row hides them below 701 px and the desktop keeps every one.
@@ -1803,7 +1802,7 @@ Measured at 390×844 and 1440×950, fresh career (no stored shape view), `#clubP
 | | Session 1 | Session 2 |
 |---|---:|---:|
 | Tactics, one shape @390 | 3.93 (2,697 px) | **2.92** (2,002 px) |
-| Tactics as it opens @390 (one shape) | — | **2.92** |
+| Tactics as it opens @390 (one shape) |, | **2.92** |
 | Tactics, side by side @390 | 4.28 (2,939 px) | 3.27 (2,241 px) |
 | Team Instructions @390 | 3.40 | 3.19 (2,191 px) |
 | Player Instructions @390 | 2.44 | 2.23 (1,533 px) |
@@ -1814,7 +1813,7 @@ Measured at 390×844 and 1440×950, fresh career (no stored shape view), `#clubP
 
 **The gate is met where the screen opens**: a career that has never chosen a shape view lands on
 `Out of possession` at **2.92 folds**. The two states that are deliberately longer are stated rather than
-hidden — `Side by side` draws two pitches (3.27) and the bench costs 228 px when a manager asks for it.
+hidden, `Side by side` draws two pitches (3.27) and the bench costs 228 px when a manager asks for it.
 
 The 1440 side-by-side view is 21 px *deeper* than session 1: four line headings were added to the team
 sheet. The single-shape views fell by 447 px at 1440 because the pitch card no longer prints the phase
@@ -1875,8 +1874,7 @@ from (fixed sheet, folded bench, `fm-duty` dropped, the row's columns handed to 
 the stylesheet. The pitch-key test now parses the duty as its own element and still requires every code to
 be named in words exactly once.
 
-Sweep: 214 screens at 390, 768 and 1440 px, **0 horizontal overflow**, nested scroll traps **39 / 38 / 38**
-— one fewer than session 1 at 390, because the team sheet stopped being a scroller of its own.
+Sweep: 214 screens at 390, 768 and 1440 px, **0 horizontal overflow**, nested scroll traps **39 / 38 / 38**, one fewer than session 1 at 390, because the team sheet stopped being a scroller of its own.
 
 ### 31.4 What this leaves
 
@@ -1890,14 +1888,14 @@ session wants `Side by side` on a phone to fit the same gate, the two pitches ha
 Two things were wrong with the pitch, found while checking whether session 2 had touched it. Neither was
 introduced by the layout work, but both were live on the screen this phase owns.
 
-**The shirts could not be dragged — in any session, at any width.** Every marker was rendered
+**The shirts could not be dragged, in any session, at any width.** Every marker was rendered
 `draggable="true"`, and there is no `dragstart` or `drop` handler anywhere in `src/`. So as soon as the
 pointer travelled the 7 px threshold, Chromium began a *native* drag, which releases the pointer capture
 the board depends on: `lostpointercapture` fired, `finish(ev, true)` treated it as a cancel, and `carried`
 was never applied. The pitch card had been printing `drag a shirt to adjust positions` the whole time.
 Served session 1's build on a second port and replayed the same pointer sequence: byte-identical event log
 (`pointerdown` → one `pointermove` → `lostpointercapture`), identical stillness. The attribute is gone. The
-board's own drag now runs — capture on the marker, 7 px threshold, the shirt carried under the pointer with
+board's own drag now runs, capture on the marker, 7 px threshold, the shirt carried under the pointer with
 `translate`, a FLIP animation on drop, and the post-drag click swallowed by the existing `suppressUntil`
 guard so it does not also select the player and open the editor.
 
@@ -1905,14 +1903,14 @@ guard so it does not also select the player and open the editor.
 |---|---|---|
 | Drag at 390 (slot 5, dropped on grass) | nothing moved, `81.5% / 28.6%` | `34.88% / 41%` |
 | Drag at 1440 | nothing moved | `50% / 56%` |
-| The new point after switching tabs and back | — | kept, so it is a stored command and not a paint |
-| CDP touch drag at 390 (`touch-action:none` was already on the markers) | — | carried and dropped in the same place, no sheet |
+| The new point after switching tabs and back |, | kept, so it is a stored command and not a paint |
+| CDP touch drag at 390 (`touch-action:none` was already on the markers) |, | carried and dropped in the same place, no sheet |
 
 **The sheet opened on every selection**, which on a phone covered the pitch. Tapping Close to see the pitch
 again cleared the selection the sheet had just made, so a two-tap swap was impossible on a phone, and a
 drag popped the sheet over the pitch it had just rearranged. Now a shirt tap only selects; a **team-sheet
 row** is what opens the sheet, and Close clears both (`sheet-open` on the panel, hidden by
-`:not(.sheet-open)` below 701 px). Desktop is unchanged — the editor stays inline whenever a player is
+`:not(.sheet-open)` below 701 px). Desktop is unchanged, the editor stays inline whenever a player is
 selected, and a drag selects the player it moved.
 
 Neither change moves the fold: 390 **2.92** (2,002 px) and 1440 **1.99**, with `Side by side` at 3.27 and
@@ -1928,21 +1926,21 @@ a row opens the sheet on a phone and a desktop keeps the editor inline.
 The page is `0a5b0d3` with exactly one attribute changed. Nothing from §30 or §31 is back: no pitch key, no
 sticky summary, no line headings, no folded bench, no sheet, no renamed views, no resized header. The four
 view chips still read `Combined · In Possession · Out of Possession · Both`, the team sheet is still
-seventeen flat rows with a `SUBSTITUTES` subhead, and the pitch is the big one — 439 px tall at 390, 494 px
+seventeen flat rows with a `SUBSTITUTES` subhead, and the pitch is the big one, 439 px tall at 390, 494 px
 at 1440, eleven jersey markers in a 4-1-4-1 with shirt numbers, role codes and surnames.
 
 ### 32.1 The one change
 
 Every marker was rendered `draggable="true"`, and `src/` has never contained a `dragstart`, `dragover` or
-`drop` handler — `git log -S'dragstart' --all` returns nothing. So in Chromium the first 7 px of a drag
+`drop` handler, `git log -S'dragstart' --all` returns nothing. So in Chromium the first 7 px of a drag
 started a *native* drag, which releases the pointer capture the board depends on: `lostpointercapture`
 fired, `finish(ev, true)` treated it as a cancel, and the shirt never followed the pointer. Browsers that
 ignore `draggable` on a `<button>` (mobile Safari among them) ran the board's own drag instead, which is
 why the same page could feel draggable on one device and dead on another.
 
-The attribute is gone; nothing else was touched. The board's drag — capture on the marker, a 7 px
+The attribute is gone; nothing else was touched. The board's drag, capture on the marker, a 7 px
 threshold, the shirt following the pointer with `translate` and a `.carried` shadow, `elementFromPoint` on
-release to decide move-or-swap — now runs everywhere.
+release to decide move-or-swap, now runs everywhere.
 
 | | Before (as found) | After |
 |---|---|---|
@@ -1953,7 +1951,7 @@ release to decide move-or-swap — now runs everywhere.
 | Tests, contracts | 324, 72/72 | 324, 72/72 |
 
 Two things were noticed and deliberately left alone, because this is the page as it was: the goalkeeper
-(slot 0) cannot be moved — the board keeps him where he is — and there is no keyboard or non-pointer way to
+(slot 0) cannot be moved, the board keeps him where he is, and there is no keyboard or non-pointer way to
 move a marker.
 
 ---
@@ -1973,7 +1971,7 @@ redesigned, re-laid-out or re-worded.
 | `src/match-board.js` | theirs (+162) | the plan: phase formations, role/instruction commands, presets |
 | `src/tactical-zones.js` | theirs (+33) | phase-local destinations and the instruction allow-list |
 | `src/club-tactics.js` | theirs (+14) | the projection the page renders from |
-| `src/reading.css` | three-way merge (base `b8ca8d6`) | their 142 lines of tactics CSS against our 630 lines of other-screen CSS; three conflicts — the tactics block (theirs), the shell grid rule (ours: no pinned rail on this branch), the mixed tail (both) |
+| `src/reading.css` | three-way merge (base `b8ca8d6`) | their 142 lines of tactics CSS against our 630 lines of other-screen CSS; three conflicts, the tactics block (theirs), the shell grid rule (ours: no pinned rail on this branch), the mixed tail (both) |
 | `src/data.js` | theirs (+46/−2) | the recognised-formation catalogue the Phase pickers and the matcher both list |
 | `src/engine.js` | two functions | `setPlayerInstruction` now validates against `Z.individualInstructionAllowed`; `refreshPhaseAssignments` reads index-keyed `phaseRoles` as well as player-keyed `phaseJobs` |
 | `test/tactics-board.test.cjs`, `test/tactical-zones.test.cjs` | theirs | their 43 tests replace this branch's 5 tests for the old page |
@@ -2005,11 +2003,11 @@ A real pointer path on the built page (mouse down on a shirt, twelve moves onto 
 
 ### 33.4 The two places this branch had to differ
 
-1. **Phone header.** Their header metrics use 9–10 px labels; this branch's run 11 px, so at 390 px the
+1. **Phone header.** Their header metrics use 9-10 px labels; this branch's run 11 px, so at 390 px the
    `1fr | auto` header left the title a 12 px sliver and `TACTICS · Kay FC` wrapped one character per line.
    One guarded block at `max-width:640px` stacks the header (`minmax(0,1fr)`) and lets the metrics wrap.
 2. **The shell test.** Their file asserts a 215 px rail that collapses (`hc-rail-collapsed`). This branch's
-   shell has no rail at any width — the drawer is the navigation everywhere — so that test now asserts the
+   shell has no rail at any width, the drawer is the navigation everywhere, so that test now asserts the
    drawer itself (off-canvas rules, `toggleDrawer` state, scrim click), and asserts that Tactics does *not*
    resurrect a pinned rail.
 
@@ -2024,14 +2022,13 @@ World, Life, and the phone header).
 
 ## §34 · The tactics desk: redesigned around the pitch, not through it
 
-The page is §33's copy of the tactics branch, with its chrome rebuilt. **The pitch is untouched** —
-`src/tactics-desk.css` is a new sheet whose every selector is scoped to
+The page is §33's copy of the tactics branch, with its chrome rebuilt. **The pitch is untouched**, `src/tactics-desk.css` is a new sheet whose every selector is scoped to
 `#homeScreen:has(.fm-tactics-workspace)`, and none of them selects `.shape-field`, `.fm-pitch-marker`,
 `.shirt-marker`, `.tactic-shirt`, `.board-lines`, `.fm-zone-overlay` or even `.fm-pitch-card`. Same grass,
 same lines, same docked markers with their ghost position labels, same pointer drag.
 
 Two things the owner asked for, kept literally: the three workspace tabs stay **at the top** on every
-width — they are now sticky, so they never scroll away — and the four phase views (`Combined · In
+width, they are now sticky, so they never scroll away, and the four phase views (`Combined · In
 Possession · Out of Possession · Both`) sit above the pitches in a toolbar. Nothing in this page is
 anchored to the bottom of a phone.
 
@@ -2039,8 +2036,8 @@ anchored to the bottom of a phone.
 
 | | Before (§33 copy) | Now |
 |---|---|---|
-| Header | title + two bare percentages + status chip, library controls wrapping into three rows | hero: eyebrow, 32 px tactic name, three chips (`4-1-4-1 OOP` — `4-2-1-3 IP` — `Attacking mentality`), two metric tiles with bars, the review chip, and the library on its own row |
-| Tabs | a row of buttons in the flow | sticky at the top of the scroll area, underlined current tab, 150–232 px each |
+| Header | title + two bare percentages + status chip, library controls wrapping into three rows | hero: eyebrow, 32 px tactic name, three chips (`4-1-4-1 OOP`, `4-2-1-3 IP`, `Attacking mentality`), two metric tiles with bars, the review chip, and the library on its own row |
+| Tabs | a row of buttons in the flow | sticky at the top of the scroll area, underlined current tab, 150-232 px each |
 | Toolbar | phase switcher inside the pitch card, four selects loose above it | one toolbar: the four phase views and the four shape controls, aligned, stacking in two rows when the column is narrow |
 | Snapshot | four equal cards repeating the header | one strip, four facts, hairline separators, two lines of coaching note |
 | Team sheet | one flat eight-column table | GK / Defence / Midfield / Attack groups with counts, capped columns, role chips, fit and status pills; eight columns beside a pitch, six under it, and a phone row that is a two-line card |
@@ -2066,7 +2063,7 @@ Hiding the second pitch or shrinking it would be a pitch change, which was the o
 
 ### 34.3 Proof
 
-- **Drag:** a real pointer path on the built page — mid-drag the source carries `fm-drag-source`, the
+- **Drag:** a real pointer path on the built page, mid-drag the source carries `fm-drag-source`, the
   destination `fm-drop-target`, the shirt `fm-snap-preview`; on release the marker's `left`/`bottom`
   change. 0 page errors.
 - **Sticky tabs:** at 390, scrolled 1,200 px, `.fm-workspace-nav` sits at the top of `#clubPage` (offset 0).
@@ -2083,7 +2080,7 @@ Round 1 (§34) was measured, gated and then rejected on sight: *"too many lines 
 *"it doesn't even look good on mobile"*. The numbers were fine; the composition was not. §34 had grown to
 thirty-four scoped override sections, each solving one symptom (a strip here, a card there), so the page
 still carried: a hero, a snapshot strip, a toolbar band, two card-shaped instruction panels and an
-overview card with a repeated readiness pill — five horizontal lines before the pitch.
+overview card with a repeated readiness pill, five horizontal lines before the pitch.
 
 Round 2 deletes those layers rather than restyling them, and lays the page out the way
 `docs/tactics-ui-research.md` describes the FM26 tactical workspace: **a large pitch, a dense assignment
@@ -2097,10 +2094,10 @@ no gradients, glass or decorative chrome.**
 | Lines before the pitch | hero band → snapshot strip → toolbar band → tabs | hero → one sticky bar (tabs + live state) → toolbar |
 | Header | two metric tiles with bars + review chip + library row | eyebrow, 31 px name, three chips on the left; library on the right (a `Tactics library` disclosure under 1100 px) |
 | State | header metrics **and** a four-card snapshot repeating them | one place: `Familiarity · Intensity · review` in the sticky bar, plus the formation pair in the toolbar chips |
-| Containers | six bordered panels | one bordered thing on the screen — the pitch. Everything else is type on the page surface |
+| Containers | six bordered panels | one bordered thing on the screen, the pitch. Everything else is type on the page surface |
 | Team sheet | eight columns of chip-shaped cells | a six-column table: position, In-Possession role, Out-of-Possession role, player, fit, readiness. Group rows (`GOALKEEPER 1`), hairline separators, 40 px rows |
 | Phone sheet | a two-line card inside a clipped 60vh scroll box | a two-line row that flows with the page: identity line, then both roles. Fit text is gone from the role cells because the `FIT` column already states it |
-| Instructions | three equal cards with header bands | two columns: visualiser (header, phase switch, pitch, zone analysis — one 520 px stack) + contextual instructions with the tactical overview beneath. Duplicated readiness pill removed |
+| Instructions | three equal cards with header bands | two columns: visualiser (header, phase switch, pitch, zone analysis, one 520 px stack) + contextual instructions with the tactical overview beneath. Duplicated readiness pill removed |
 | Player instructions | rail + empty detail pane until you pick | rail + detail that opens on the first starter; both phases side by side above 1100 px |
 | Opposition / leadership | two more boxes at the foot of every tab | one `Match context` strip: a hairline, one paragraph, one select |
 | Duplicate actions | `Auto-select best XI` in two places | once, in the sheet header it affects |
@@ -2130,10 +2127,10 @@ in `.fm-squad-group small`; the sheet headers now sit at 7.3:1.
 
 ### 35.3 Proof
 
-- **Drag:** real pointer path on the built page — `fm-drag-source` on the source, `fm-drop-target` on the
+- **Drag:** real pointer path on the built page, `fm-drag-source` on the source, `fm-drop-target` on the
   destination, `fm-snap-preview` on the shirt mid-drag; `left`/`bottom` change on release. 0 page errors.
 - **Sticky bar:** at 390 the bar pins under the fixed shell chrome (`.fm-desk-bar` top = 158 px, i.e. the
-  top of `#clubPage`'s visible area), tabs on top, state beneath — never at the bottom of the phone.
+  top of `#clubPage`'s visible area), tabs on top, state beneath, never at the bottom of the phone.
 - **Disclosures:** `Tactics library` opens (`aria-expanded="true"`, the name field measurable);
   `SUBSTITUTES · 6` opens six bench rows.
 - **Contracts:** 357 tests, contract **72/72**, **0 contrast failures**, `text under 11px` down from 778 to
@@ -2141,6 +2138,5 @@ in `.fm-squad-group small`; the sheet headers now sit at 7.3:1.
   went 2 → 0 (the sheet no longer scrolls inside itself).
 - **Blast radius:** every rule is scoped to the tactics route. Ten other pages were rebuilt from §34's
   commit and compared shot-for-shot at 1440 and 390: **18 of 20 captures byte-identical** (Home, Inbox,
-  Day, Squad, Training, Fixtures, Transfers, Finance, Intelligence, Job market). The two that differ —
-  Day and Finance at 1440 — differ between two captures of the *same* build as well, so they are the
+  Day, Squad, Training, Fixtures, Transfers, Finance, Intelligence, Job market). The two that differ, Day and Finance at 1440, differ between two captures of the *same* build as well, so they are the
   page's own live element, not a leak.

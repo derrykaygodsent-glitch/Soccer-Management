@@ -22,7 +22,7 @@ test('one sheet, one row per player, a column per competition', () => {
 });
 
 test('a locked list still shows the number instead of hiding it', () => {
-  assert.match(page, /class="kit-shut">\$\{!eligible\([^)]*\) \? '—' : nums\[p\.id\] \? '#' \+ nums\[p\.id\] : 'No shirt'\}/, 'a filed number is printed when the window is closed');
+  assert.match(page, /class="kit-shut">\$\{!eligible\([^)]*\) \? '·' : nums\[p\.id\] \? '#' \+ nums\[p\.id\] : 'No shirt'\}/, 'a filed number is printed when the window is closed');
 });
 
 test('each list states its window, its count and its own file button', () => {

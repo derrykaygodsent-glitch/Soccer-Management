@@ -1,4 +1,4 @@
-# Workspace setup — how this sandbox is wired
+# Workspace setup, how this sandbox is wired
 
 Everything below is reproducible from a bare checkout. If a new sandbox starts empty,
 run `bash scripts/bootstrap.sh --serve` and you are back where we are now.
@@ -9,7 +9,7 @@ run `bash scripts/bootstrap.sh --serve` and you are back where we are now.
 
 | Port | Process | What it is | Who sees it |
 |---|---|---|---|
-| **4173** | `node preview.cjs` | The built game (`index.html`, 5 MB, no server-side code) | The whole team — open the preview |
+| **4173** | `node preview.cjs` | The built game (`index.html`, 5 MB, no server-side code) | The whole team, open the preview |
 | **4180** | `node scripts/live-screen.cjs` | **Live screen**: the agent's own browser, streamed | Open this to watch work happen |
 | 9222 | (inside the live screen) | Chrome DevTools Protocol | Scripts only, `127.0.0.1` |
 
@@ -19,7 +19,7 @@ The same picture is mirrored on the game port, `http://<game>/live`, because the
 exposes the ports a process announces while it starts, and the screen's own port can be missed when the
 browser launches first. `/live` serves a viewer, `/live/frame.jpg` and `/live/state` pass through to
 4180, so the live picture is always one reload away on a port that is already open. If the mirror says
-"The live screen is not running", the screen process died — restart it, do not restart the game.
+"The live screen is not running", the screen process died, restart it, do not restart the game.
 
 ```bash
 npm run build && node preview.cjs &                                   # game
@@ -31,7 +31,7 @@ NODE_PATH=$PWD/node_modules LD_LIBRARY_PATH=/tmp/al2023/lib \
 
 `scripts/live-screen.cjs` opens the game in headless Chromium and streams the page:
 
-- **Frames** come from CDP `Page.screencastFrame` — the browser's real output, not a
+- **Frames** come from CDP `Page.screencastFrame`, the browser's real output, not a
   screenshot loop. When the page stops painting, the server asks for a fresh
   `Page.captureScreenshot` so the viewer never sits on a stale image.
 - **The cursor** is drawn by the viewer from the last real `mousemove` the page received.
@@ -55,7 +55,7 @@ node scripts/ui-contract.cjs --live
 node scripts/say.cjs "now editing the squad table"     # any note, any time
 ```
 
-Without `--live`, those scripts open a private browser — fast, but invisible. That is why an idle
+Without `--live`, those scripts open a private browser, fast, but invisible. That is why an idle
 screen does not mean nothing happened: check the work log and the "last action" clock first.
 
 ### Driving the same browser
@@ -88,7 +88,7 @@ export LD_LIBRARY_PATH=/tmp/al2023/lib
 ```
 
 `/tmp/chromium` and `/tmp/al2023` are **outside the repository**, so they do not survive a
-sandbox reset — that is why `scripts/bootstrap.sh` exists. Never commit them.
+sandbox reset, that is why `scripts/bootstrap.sh` exists. Never commit them.
 
 Playwright's own TypeScript types say `require('playwright').chromium`; with
 `@sparticuz` the class is on `.default`.
@@ -115,12 +115,12 @@ NODE_PATH=$PWD/node_modules node scripts/ui-sweep.cjs --career=.audit/career.jso
 ## 5. Local-only files
 
 `.audit/` is git-ignored and holds the real save (`career.json`), sweep JSON and
-screenshots. It is the user's exported career — it must never be committed. The live screen
+screenshots. It is the user's exported career, it must never be committed. The live screen
 loads that save automatically so the preview shows a real club instead of an empty state.
 
 ## 6. Rules that keep this clean
 
-1. `package.json` dependencies stay untouched — install with `--no-save`.
+1. `package.json` dependencies stay untouched, install with `--no-save`.
 2. `src/` changes require `npm run build` before the preview shows them.
 3. Anything started with `start_process` must bind `0.0.0.0` so the preview proxy can reach it.
 4. The live screen is a debugging aid, not a feature: it must stay out of the shipped bundle.

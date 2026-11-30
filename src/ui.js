@@ -54,7 +54,7 @@
     if (p.injury) score -= 45;
     return score;
   }
-  const shapeLabel = s => s.replace(/-/g, '–');
+  const shapeLabel = s => s.replace(/-/g, '·');
   const portraitKit = color => color === '#334155' ? '#647690' : color === '#15803d' ? '#35a75c' : color;
   const viewingMatch = () => !$('matchScreen').hidden;
   const activeDialog = () => ['setupDialog', 'deskDialog', 'breakDialog'].some(id => $(id).open);
@@ -192,7 +192,7 @@
     const score = `${homeScore}:${awayScore}`;
     if ($('score').dataset.score !== score) {
       $('score').dataset.score = score;
-      $('score').innerHTML = `${homeScore}<span class="score-dash">–</span>${awayScore}`;
+      $('score').innerHTML = `${homeScore}<span class="score-dash">·</span>${awayScore}`;
       attr($('score'), 'aria-label', `${m.teams[0].club.name} ${homeScore}, ${m.teams[1].club.name} ${awayScore}`);
     }
     const restart = viewingRestart();
@@ -842,7 +842,7 @@
     }
     const [h, a] = state.match.teams;
     text('breakTitle', type === 'ht' ? 'Half time' : 'Full time');
-    $('breakScore').innerHTML = `<span>${html(h.club.short)}</span><strong>${h.score} – ${a.score}</strong><span>${html(a.club.short)}</span>`;
+    $('breakScore').innerHTML = `<span>${html(h.club.short)}</span><strong>${h.score}-${a.score}</strong><span>${html(a.club.short)}</span>`;
     $('breakStats').innerHTML = statsMarkup(true);
     if(state.careerMatch&&type==='ft'){const summary=state.careerMatch.finish();if(summary){const note=document.createElement('p');note.textContent=summary;$('breakStats').append(note);}}
     text('btnBreakContinue', type === 'ht' ? 'Second half' : state.careerMatch?'Return to office':'Rematch');

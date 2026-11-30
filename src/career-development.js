@@ -54,7 +54,7 @@
     const coachLine=staff.sessions?`${staff.sessions} staff-led sessions · ${staff.block}/4 toward the next attribute increase`:'No staff-led development session recorded yet.';
     return `<article class="dv-card"><header><div><b>${esc(p.name)}</b><small>${esc(p.pos)} · age ${p.age} · ${esc(p.nation || '')}</small></div><span class="dv-tag ${tone}">${esc(state)}</span></header>
       ${bar(a, c, p.name)}<p class="dev-ceiling-note">Estimated potential uses this player’s individual ceiling; it is a projection, not a promise.</p>
-      <p class="dv-meta"><span>Sharpness <b>${v ? v.sharp + '%' : '–'}</b></span><span>Condition <b>${v ? v.fitness + '%' : '–'}</b></span><span>Match minutes <b>${mins ? mins.toLocaleString('en-GB') : 0}</b></span><span>Team sessions <b>${sessions(s,p)}</b></span></p>
+      <p class="dv-meta"><span>Sharpness <b>${v ? v.sharp + '%' : '·'}</b></span><span>Condition <b>${v ? v.fitness + '%' : '·'}</b></span><span>Match minutes <b>${mins ? mins.toLocaleString('en-GB') : 0}</b></span><span>Team sessions <b>${sessions(s,p)}</b></span></p>
       <section class="dev-progress"><h4>Individual progress</h4>${movementMarkup}<p class="dev-staff-progress">Youth coaching · ${esc(coachLine)}</p></section>
       <p class="dv-advice">${esc(advice(p, a, c, v, mins, s))}</p></article>`;
   }
@@ -72,7 +72,7 @@
     const club = s.club?.name || 'your club';
     const growth = youth.filter(p => ceiling(p) - ability(p) >= 8);
     const ready = youth.filter(p => ability(p) >= 60 && !training(s, p)?.knock);
-    const avgAge = team.length ? (team.reduce((n, p) => n + p.age, 0) / team.length).toFixed(1) : '–';
+    const avgAge = team.length ? (team.reduce((n, p) => n + p.age, 0) / team.length).toFixed(1) : '·';
     const best = youth.slice().sort((a,b)=>ceiling(b)-ceiling(a))[0];
     const youthMinutes = youth.reduce((n, p) => n + minutes(s, p), 0);
     const counter = (label, value, note) => `<div><small>${esc(label)}</small><b>${esc(value)}</b><em>${esc(note)}</em></div>`;
@@ -84,7 +84,7 @@
       <div class="cp-kpis">${[
         counter('Under 22', `${youth.length}`, `of ${team.length} players`),
         counter('Average age', avgAge, 'First-team squad'),
-        counter('Highest projected potential', best ? best.name : '–', best ? `${ability(best)} current ability · ${ceiling(best)} estimated potential` : 'No youth players'),
+        counter('Highest projected potential', best ? best.name : '·', best ? `${ability(best)} current ability · ${ceiling(best)} estimated potential` : 'No youth players'),
         counter('Youth minutes', youthMinutes.toLocaleString('en-GB'), 'Across all competitions'),
       ].join('')}</div>
       <div class="cp-grid">

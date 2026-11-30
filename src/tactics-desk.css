@@ -7,7 +7,7 @@
    repeats.
 
    Rules this sheet obeys, from docs/tactics-ui-research.md:
-     · no gradients, no glass, no decoration — flat surfaces, one accent
+     · no gradients, no glass, no decoration: flat surfaces, one accent
      · the pitch is the largest thing on the screen
      · labels are small caps, data is calm, hairline separators instead of boxes
      · one fact stated once: the sticky bar owns formation, mentality, readiness
@@ -30,7 +30,7 @@
   --tac-dim: #78899a;
   --tac-teal: #5ec8bd;
   --tac-teal-ink: #10231f;
-  --tac-amber: #e0ae66;
+  --tac-amber: #a8bdf5;
 }
 
 /* the section tabs (Overview / Calendar / Inbox / Profile) belong to the club
@@ -306,7 +306,7 @@
 #homeScreen:has(.fm-tactics-workspace) .fm-header-metrics .fm-status-chip.has-risks {
   border-color: #4a3b23;
   background: #2a2114;
-  color: #f0cd93;
+  color: #a8bdf5;
 }
 
 /* ---- the shape toolbar: which phase, and the four shapes ---------------- */
@@ -559,7 +559,7 @@
   border-radius: 50%;
   background: #5f7f74;
 }
-#homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-row .fm-pip.warn { color: #f0cd93; }
+#homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-row .fm-pip.warn { color: #a8bdf5; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-row .fm-pip.good { color: #b9e6a8; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-row .fm-pip.bad { color: #eaa392; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-row .fm-pip.warn::before { background: var(--tac-amber); }
@@ -896,7 +896,7 @@
   cursor: pointer;
 }
 /* the shared pitch rules push buttons with translate(-50%,50%) and the press
-   state swaps in a bare scale — either one slides the row out from under the
+   state swaps in a bare scale: either one slides the row out from under the
    finger. The grid already places this row, so kill both. */
 #homeScreen:has(.fm-tactics-workspace) .shape-field .fm-marker-player-trigger,
 #homeScreen:has(.fm-tactics-workspace) .shape-field .fm-marker-player-trigger:is(:hover,:focus,:active) {
@@ -1060,7 +1060,7 @@
 }
 #homeScreen:has(.fm-tactics-workspace) .fm-swap-row.is-knock { color: #f0b9a8; cursor: default; }
 /* a starter offered in the same list keeps his shirt number lit */
-#homeScreen:has(.fm-tactics-workspace) .fm-swap-row.is-on-pitch .fm-swap-num { color: #f2c14e; }
+#homeScreen:has(.fm-tactics-workspace) .fm-swap-row.is-on-pitch .fm-swap-num { color: #a8bdf5; }
 #homeScreen:has(.fm-tactics-workspace) .fm-swap-row.is-on-pitch { box-shadow: inset 2px 0 0 #2f6b52, inset 0 1px 0 #0d3125; }
 #homeScreen:has(.fm-tactics-workspace) .fm-swap-num {
   color: #7ea293;
@@ -1090,7 +1090,7 @@
   line-height: 1;
   letter-spacing: -.4px;
 }
-#homeScreen:has(.fm-tactics-workspace) .fm-swap-stars span { color: #f2c14e; }
+#homeScreen:has(.fm-tactics-workspace) .fm-swap-stars span { color: #a8bdf5; }
 #homeScreen:has(.fm-tactics-workspace) .fm-swap-stars i { color: #3d5a4e; font-style: normal; }
 #homeScreen:has(.fm-tactics-workspace) .fm-swap-stat {
   color: #c8dcd4;
@@ -1099,7 +1099,7 @@
   font-weight: 700;
   text-align: right;
 }
-#homeScreen:has(.fm-tactics-workspace) .fm-swap-stat.is-low { color: #e8a24a; }
+#homeScreen:has(.fm-tactics-workspace) .fm-swap-stat.is-low { color: #a8bdf5; }
 #homeScreen:has(.fm-tactics-workspace) .fm-swap-empty {
   margin: 0;
   padding: 10px 9px;
@@ -1359,7 +1359,7 @@
 #homeScreen:has(.fm-tactics-workspace) .fm-tactical-overview dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border: 0; }
 #homeScreen:has(.fm-tactics-workspace) .fm-tactical-overview dt { color: var(--tac-dim); font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 #homeScreen:has(.fm-tactics-workspace) .fm-tactical-overview dd { margin: 0; color: var(--tac-body); font-size: 11.5px; font-variant-numeric: tabular-nums; }
-#homeScreen:has(.fm-tactics-workspace) .fm-review-state { padding: 4px 9px; border-radius: 999px; background: #2a2114; color: #f0cd93; font-size: 10px; font-weight: 700; }
+#homeScreen:has(.fm-tactics-workspace) .fm-review-state { padding: 4px 9px; border-radius: 999px; background: #2a2114; color: #a8bdf5; font-size: 10px; font-weight: 700; }
 #homeScreen:has(.fm-tactics-workspace) .fm-review-state.is-clear { background: #1c2a1c; color: #b9e6a8; }
 #homeScreen:has(.fm-tactics-workspace) .fm-overview-risks { padding: 12px 0 0; border: 0; background: none; }
 #homeScreen:has(.fm-tactics-workspace) .fm-overview-risks > b {
@@ -1859,7 +1859,7 @@
   padding: 0 6px;
   margin-right: 6px;
   border-radius: 999px;
-  background: #e0ae66;
+  background: #a8bdf5;
   color: #221806;
   font-size: 11px;
   font-weight: 800;
@@ -1882,8 +1882,8 @@
   margin-right: 8px !important;
   border: 0 !important;
   border-radius: 11px !important;
-  background: #e8b574 !important;
-  background-color: #e8b574 !important;
+  background: #7fb6c9 !important;
+  background-color: #7fb6c9 !important;
   color: #1a1206 !important;
   font-size: 11px !important;
   font-weight: 800 !important;
@@ -1894,7 +1894,7 @@
   cursor: pointer;
   transition: background-color .12s ease;
 }
-#homeScreen:has(.fm-tactics-workspace) .fm-review-badge:hover { background: #f3c88c !important; background-color: #f3c88c !important; }
+#homeScreen:has(.fm-tactics-workspace) .fm-review-badge:hover { background: #a8bdf5 !important; background-color: #a8bdf5 !important; }
 #homeScreen:has(.fm-tactics-workspace) .fm-review-badge:focus-visible { outline: 2px solid #7fd6c8; outline-offset: 2px; }
 
 /* ---- the pitch card loses its heading and caption; the pitch itself shrinks a touch ---- */
@@ -2419,7 +2419,7 @@ th[data-col-id] > .column-sort::after { flex: none; }
 }
 
 /* ============================================================================
-   Team sheet: one flat, customisable data table — same column system as Squad.
+   Team sheet: one flat, customisable data table. Same column system as Squad.
    No panel card, no borders, no position bands; the sheet is a plain list.
    ========================================================================== */
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-squad-table {
@@ -2484,7 +2484,7 @@ th[data-col-id] > .column-sort::after { flex: none; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table tbody tr.fm-row > td { background: #192735; transition: background .1s linear; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table tbody tr.fm-row:hover > td { background: #20313f; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table tbody tr.fm-row.on > td { background: #1f3b4c; }
-#homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table tbody tr.fm-row.on > td:first-child { box-shadow: inset 3px 0 #e6b760; }
+#homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table tbody tr.fm-row.on > td:first-child { box-shadow: inset 3px 0 #91e2d4; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table tbody tr.fm-sub > td { background: #16232f; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table tbody tr.fm-sub:hover > td { background: #20313f; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table tbody tr.fm-sub.on > td { background: #1f3b4c; }
@@ -2563,7 +2563,7 @@ th[data-col-id] > .column-sort::after { flex: none; }
 }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table td.fm-sheet-player > b {
   margin-left: 8px;
-  color: #e6b760;
+  color: #91e2d4;
   font-weight: 700;
 }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table td.fm-sheet-player .fm-player-picker {
@@ -2881,8 +2881,8 @@ tr.fm-drag-placeholder { display: table-row !important; min-height: 0; }
 }
 .fm-role-menu-row strong.is-blank { color: #6f9587; font-size: 8.5px; font-weight: 650; }
 .fm-role-menu-row:is(:hover, :focus-visible) { background: #1b5540 !important; box-shadow: inset 0 0 0 1px #2a6f52; outline: 0; }
-.fm-role-menu-row.is-current { box-shadow: inset 2px 0 0 #f2c14e, inset 0 1px 0 #0d3125; }
-.fm-role-menu-row.is-current b { color: #f6e4b6; }
+.fm-role-menu-row.is-current { box-shadow: inset 2px 0 0 #a8bdf5, inset 0 1px 0 #0d3125; }
+.fm-role-menu-row.is-current b { color: #e9f2e5; }
 @media (max-width: 700px) {
   .fm-role-menu { width: min(250px, 94vw); }
   .fm-role-menu-row { padding: 6px 8px; font-size: 10px; }

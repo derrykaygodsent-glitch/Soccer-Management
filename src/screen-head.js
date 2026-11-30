@@ -160,7 +160,7 @@
 </section>`;
   }
 
-  /* A trail inside a screen names the world it sits in — World / Nation / Competition — where the
+  /* A trail inside a screen names the world it sits in: World / Nation / Competition, where the
      head crumb names the hub. Each step that is not the current one carries the attributes of the
      control that opens it, so a trail is navigation, not decoration. */
   function trail(items) {

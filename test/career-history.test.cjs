@@ -40,7 +40,7 @@ test('the handover is stated as a split before anyone takes it', () => {
 test('a spell is one row with written dates, its record and the file it kept', () => {
   const html = S.render(start());
   assert.equal((html.match(/class="history-spell"/g) || []).length, 2, 'one row per spell');
-  assert.match(html, /\d{1,2} \w{3} \d{4} – \d{1,2} \w{3} \d{4}/, 'spell dates bracket the job');
+  assert.match(html, /\d{1,2} \w{3} \d{4} to \d{1,2} \w{3} \d{4}/, 'spell dates bracket the job');
   assert.match(html, /Founder/, 'a founded club is marked');
   assert.match(html, /left the game/, 'a spell that ended in retirement says so');
   assert.match(html, /Treasury ₥5,000/, 'a club that kept going shows the money it kept');

@@ -11,7 +11,7 @@ const showMoney=n=>(g.TLLuma||require('./luma')).format(n);
     if(r.label&&r.personal!=null)return `${r.label} · wallet ${showMoney(r.personal)}, club ${showMoney(r.club)}`;
     if(r.approved)return 'FA hearing · '+r.approved.join(', ');
     if(desk==='bids')return `${r.name} · ${r.to} · ${r.status}`;
-    if(desk==='fixtures')return `${r.team} ${r.result?.join('–')||'v'} ${r.host}`;
+    if(desk==='fixtures')return `${r.team} ${r.result?.join('·')||'v'} ${r.host}`;
     if(desk==='transfers')return `${name(r.id)} · From ${r.from||'Free agent'} to ${r.to||'Released'}`;
     return r.title||r.text||r.name||r.club||r.opponent||r.label||`Record dated ${g.TLManagerLife.date(r.day??s.day)}`;
   }

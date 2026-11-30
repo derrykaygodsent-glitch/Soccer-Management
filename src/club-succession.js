@@ -19,7 +19,7 @@ function render(s){
     const f=former[r.club],b=B.office(s,r.club,r.nation,W.nations[r.nation]),line=W.table(r.nation,s.day).find(x=>x.name===r.club);
     const key=(r.club+':'+r.from).replace(/[^A-Za-z0-9:]/g,'-');
     return `<article class="history-spell">
-      <header><h3>${e(r.club)}</h3><p class="history-meta">${written(W.date(r.from))} – ${written(W.date(r.until))}${r.retired?' · left the game':''} · ${e(r.nation)}${r.founder?' · Founder':''}${f?' · Club kept going':r.retired?'':' · Back under your management'}</p></header>
+      <header><h3>${e(r.club)}</h3><p class="history-meta">${written(W.date(r.from))} to ${written(W.date(r.until))}${r.retired?' · left the game':''} · ${e(r.nation)}${r.founder?' · Founder':''}${f?' · Club kept going':r.retired?'':' · Back under your management'}</p></header>
       <p class="history-record">${line?`${line.pts} league points · ${line.rank?`${line.rank}${line.rank===1?'st':line.rank===2?'nd':line.rank===3?'rd':'th'} in the table`:'in the table'}`:'Awaiting league entry'}${f?` · Treasury ${W.money(s.marketFunds?.[r.club]||0)} · ${Object.keys(f.contracts||{}).length} agreements · ${e(f.club?.governance?.estate?.name||'No owned ground')}`:''}</p>
       ${f?`<details open><summary>Where are they now? · ${r.players.length} ${r.players.length===1?'player':'players'}</summary><div class="history-squad" data-wire-stream="spell" data-wire-key="spell:${key}" data-wire-size="12" data-wire-size-phone="8" data-wire-noun="players">${r.players.map(([id,name])=>{const p=W.pool.find(x=>x.id===id);return `<p><span>${e(name)}</span>${p?`<button data-league-player="${e(id)}">${e(p.club||'Unattached')}</button>`:'No longer in the active player pool'}</p>`}).join('')}</div></details>${f.events.slice(0,3).map(m=>`<p class="history-event">${written(m.day)} · ${e(m.text)}</p>`).join('')}`:''}
     </article>`;
@@ -44,7 +44,7 @@ function render(s){
       </article>`:''}
       <article class="history-card history-list">
         <small>Managerial spells</small>
-        ${spells.length?spells.map(row).join(''):'<p class="history-empty">No previous managerial spells yet. Every club you leave is written here with its final dates, its record and its squad — with the contracts, ground and treasury it kept.</p>'}
+        ${spells.length?spells.map(row).join(''):'<p class="history-empty">No previous managerial spells yet. Every club you leave is written here with its final dates, its record and its squad, with the contracts, ground and treasury it kept.</p>'}
       </article>
     </div>
     <aside class="history-rail">

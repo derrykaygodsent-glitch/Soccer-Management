@@ -18,8 +18,8 @@
   const stages=['meeting','selection','briefing','news','preTalk','preview','live','half','halfTalk','full','fullTalk'];
   const maxTicks=300000;
   const optionalPosts=(f,r)=>{
-    const rival=H.clubs[f.opponent].name, score=r.goals.join('–'), home=f.home===H.homeId, won=(r.pen||r.goals)[home?0:1]>(r.pen||r.goals)[home?1:0], tie=r.goals[0]===r.goals[1]&&!r.pen;
-    const posts=[mail(`result-${f.id}`,K.finish(f),'Sam Ellis','Press Officer','Match',`Full time: ${H.clubs[f.home].name} ${score} ${H.clubs[f.away].name}`,`Riverside ${tie?'drew with':won?'beat':'lost to'} ${rival}${r.pen?` on penalties (${r.pen.join('–')})`:''}. The staff report includes match statistics, key events and player ratings.`),
+    const rival=H.clubs[f.opponent].name, score=r.goals.join('·'), home=f.home===H.homeId, won=(r.pen||r.goals)[home?0:1]>(r.pen||r.goals)[home?1:0], tie=r.goals[0]===r.goals[1]&&!r.pen;
+    const posts=[mail(`result-${f.id}`,K.finish(f),'Sam Ellis','Press Officer','Match',`Full time: ${H.clubs[f.home].name} ${score} ${H.clubs[f.away].name}`,`Riverside ${tie?'drew with':won?'beat':'lost to'} ${rival}${r.pen?` on penalties (${r.pen.join('·')})`:''}. The staff report includes match statistics, key events and player ratings.`),
       mail(`press-${f.id}`,K.finish(f)+10*6e4,'Sam Ellis','Press Officer','Media',`Press reaction requested: ${rival}`,`The media are asking for a response to the ${score} result. You can give a quote or let Elliot Marsh speak for the club.`,[['team','Credit the work of the team','You told reporters the team’s work was the focus.'],['next','Turn attention to the next fixture','You told reporters attention now turns to the next fixture.'],['delegate','Send Elliot Marsh','Elliot Marsh spoke for the club.']])];
     const hurt=r.players[home?0:1].filter(p=>Number.isInteger(p.injury)&&p.injury>0);
     if(hurt.length)posts.push(mail(`injury-${f.id}`,K.finish(f)+7*6e4,C.namedStaff['Head Physio'],'Head Physio','Injuries',`Medical update after ${rival}`,hurt.map(p=>`${p.name} took a knock and is expected to return on ${H.calendar(day(K.finish(f))+p.injury*DAY).date}.`).join(' ')));
@@ -59,7 +59,7 @@
   function availability(s,id){
     const p=M.byPlayer(id), info=p?.injury, returnDate=Math.max(s.injuries[id]||0,info?.status==='Out'?Date.UTC(2026,10,4):0);
     const out=returnDate>s.now, today=condition(s,id), risk=!out&&info?.status!=='Out'&&today<96?info?.risk||'Low':'Low';
-    return {p,returnDate,out,today,risk,status:out?'Out':today<92?'Managing load':'Available',issue:out?(s.injuries[id]?'Match knock':info.issue):risk!=='Low'?info.issue:'–'};
+    return {p,returnDate,out,today,risk,status:out?'Out':today<92?'Managing load':'Available',issue:out?(s.injuries[id]?'Match knock':info.issue):risk!=='Low'?info.issue:'·'};
   }
   // All appearances below the opening snapshot are counted from completed
   // competitive fixtures, never from selection, the interval or a replay.

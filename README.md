@@ -46,9 +46,9 @@ In the match centre, choose **Highlights** beneath the pitch, then press **Kick 
 | Mode | Best for | Approx. viewing time at 1× | What you'll see |
 | --- | --- | ---: | --- |
 | **Full Match** | Tactical analysis | 90+ min | Continuous play: routine possession, off-ball movement, buildup and defending, as well as chances. |
-| **Comprehensive** | Important matches | 40–65 min | Everything in Extended, plus goal kicks, routine chances and more defensive recoveries. |
-| **Extended** | Normal league matches | 30–50 min | Everything in Key, plus other free kicks, offsides, throw-ins and selected attacks. |
-| **Key** | Quick season progression | 10–25 min | Goals, major chances, dangerous free kicks, corners, penalties, cards, woodwork and VAR. |
+| **Comprehensive** | Important matches | 40-65 min | Everything in Extended, plus goal kicks, routine chances and more defensive recoveries. |
+| **Extended** | Normal league matches | 30-50 min | Everything in Key, plus other free kicks, offsides, throw-ins and selected attacks. |
+| **Key** | Quick season progression | 10-25 min | Goals, major chances, dangerous free kicks, corners, penalties, cards, woodwork and VAR. |
 
 **1× is real time** and is the default for each new fixture. The **Speed** menu offers **0.75×** to slow down, **1.25× / 1.5× / 1.75×** for smaller steps above normal, and **2× / 4×** for faster viewing. The same rate applies to continuous play, highlight clips and goal replays. The keyboard shortcuts **1**, **2** and **3** still select **1×**, **2×** and **4×**. For a shorter watch at normal speed, use **Key at 1×**. Season goal replays are available with **Replay** when footage exists.
 
@@ -85,8 +85,8 @@ Open `index.html` offline, or run `npm run preview` with Node.js 20+. The previe
 
 ## Pinned checkpoints
 
-- `classic-2d-approved` — local Git tag for the approved Classic 2D foundation. Its standalone HTML SHA-256 is `d19da99cb41ae886a1bef224ec712e67388556c39615f240b45909e3c3aa1aed`.
-- `pre-classic-baseline` — the earlier playable version, kept for rollback or comparison.
+- `classic-2d-approved`, local Git tag for the approved Classic 2D foundation. Its standalone HTML SHA-256 is `d19da99cb41ae886a1bef224ec712e67388556c39615f240b45909e3c3aa1aed`.
+- `pre-classic-baseline`, the earlier playable version, kept for rollback or comparison.
 
 The original uploads are unchanged. The clubhouse art, fonts and icons are bundled offline. Navigation and room transitions respect reduced-motion settings. The match engine, saved-season schema and the approved Classic 2D copy were not changed in v0.9.0.
 

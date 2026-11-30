@@ -1,5 +1,5 @@
 /* ============================================================================
-   Touchline 26 — canonical design tokens (Phase 0)
+   Touchline 26: canonical design tokens (Phase 0)
    Loaded before every other stylesheet. Nothing here paints a screen on its own;
    it only names the values the rest of the product is allowed to use.
 
@@ -33,7 +33,7 @@
   --ui-ink-2: #d3deea;       /* strong body */
   --ui-muted: #a6b3c5;       /* body, secondary (7.0:1 on surface-3) */
   --ui-dim: #8193ab;         /* metadata, captions (4.6:1 on surface-3) */
-  --ui-ghost: #6b7d94;       /* disabled only — never body text */
+  --ui-ghost: #6b7d94;       /* disabled only, never body text */
 
   /* ---- action and identity ---------------------------------------------- */
   --ui-lime: #d7f889;        /* the only "you can act" colour */
@@ -65,7 +65,7 @@
   --ui-font-numeric: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
 
   --ui-text-micro: 9px;    /* glyphs, badge counts, star ratings only */
-  --ui-text-meta: 10.5px;  /* metadata: dates, captions, chips — mark with [data-tl-meta] */
+  --ui-text-meta: 10.5px;  /* metadata: dates, captions, chips, mark with [data-tl-meta] */
   --ui-text-s: 11.5px;     /* dense UI: table heads, tab labels */
   --ui-text-m: 12.5px;     /* table cells, list rows, body in dense workspaces */
   --ui-text-l: 14px;       /* default body */

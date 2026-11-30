@@ -11,7 +11,7 @@
   const kits = [['Home', '#17478f', '#448dde', '#e8d3a0'], ['Away', '#f0f2ef', '#287d9e', '#113d6e'], ['Third', '#d1b88d', '#ab8d61', '#282a3d']];
   const leaders = { captain: 'rvr_3', vice: 'rvr_12', forward: 'rvr_17', winger: 'rvr_14' };
   const medical = [
-    { id: 'rvr_11', issue: 'Tight hamstring', status: 'Out', return: '7–10 days', match: 'Medium', training: 'Light', susceptibility: 'Average', risk: 'High' },
+    { id: 'rvr_11', issue: 'Tight hamstring', status: 'Out', return: '7-10 days', match: 'Medium', training: 'Light', susceptibility: 'Average', risk: 'High' },
     { id: 'rvr_12', issue: 'Accumulated workload', status: 'At risk', return: 'Available', match: 'Heavy', training: 'Heavy', susceptibility: 'Low', risk: 'High' },
     { id: 'rvr_14', issue: 'Accumulated workload', status: 'At risk', return: 'Available', match: 'Heavy', training: 'Medium', susceptibility: 'Low', risk: 'Elevated' },
     { id: 'rvr_6', issue: 'Returning to full training', status: 'Managing load', return: 'Available', match: 'Medium', training: 'Light', susceptibility: 'Low', risk: 'Low' }
@@ -182,7 +182,7 @@
     ['Benji Hall','DC','brk',11,7.18],['Callum Wright','CM','mer',12,7.05],['Toby Madden','W','dun',8,6.91],['Théo Dahan','GK','ard',12,7.10],
     ['Rafi Noor','ST','ash',5,6.58],['Myles Kim','DM','wst',10,7.04],['Nathan Key','AM','elm',6,6.77],['Elias Young','FB','red',11,7.21]
   ].map(([name,pos,club,apps,rating],i)=>({id:`loan-${i}`,name,pos,club,apps,rating,advice:apps<7?'Review playing time with the loan club.':'Regular minutes are helping his development.'}));
-  const youthFixtures = { u21:[['2026-10-21','wst','H','2 – 0'],['2026-10-28','kgd','A',''],['2026-11-04','nbu','H','']], u18:[['2026-10-19','ash','A','1 – 1'],['2026-11-02','mer','H',''],['2026-11-09','efc','A','']] };
+  const youthFixtures = { u21:[['2026-10-21','wst','H','2-0'],['2026-10-28','kgd','A',''],['2026-11-04','nbu','H','']], u18:[['2026-10-19','ash','A','1-1'],['2026-11-02','mer','H',''],['2026-11-09','efc','A','']] };
 
   const finance = { ...H.finance, scouting:269372, scoutingOriginal:390000, scoutingRange:'World', income:16856408, expenditure:40040050, previousProfit:279974068,
     incomeParts:[['Gate receipts',2626224],['Broadcast revenue',5921963],['Sponsorship',5099468],['Merchandising',998372],['Prize money & other',2210381]],

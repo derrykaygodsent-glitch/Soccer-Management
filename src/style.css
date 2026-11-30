@@ -66,7 +66,7 @@ h1{font:700 clamp(35px,4vw,45px)/.99 'Barlow Condensed','Arial Narrow',sans-seri
 .match-status{display:flex;align-items:center;gap:6px;padding:3px 0 3px 12px;border-left:1px solid #36493a;font-weight:750;color:#c3cfc2;font-size:11px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .match-status i{width:6px;height:6px;border-radius:50%;background:#9da59b;flex:none}
 .match-status[data-status=live] i{background:#a9e88b;box-shadow:0 0 7px #a9e88b4f}
-.match-status[data-status=paused] i,.match-status[data-status=replay] i,.match-status[data-status=review] i,.match-status[data-status=restart] i{background:#efc580}
+.match-status[data-status=paused] i,.match-status[data-status=replay] i,.match-status[data-status=review] i,.match-status[data-status=restart] i{background:#a8bdf5}
 .match-status[data-status=ready] i{background:#c6e8a8}
 .board-meta{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:11px;font-weight:750;letter-spacing:.12em;white-space:nowrap;color:#a2b1a1}
 .meta-divider{height:10px;width:1px;background:#46574a}
@@ -80,14 +80,14 @@ h1{font:700 clamp(35px,4vw,45px)/.99 'Barlow Condensed','Arial Narrow',sans-seri
 .field-stamp i{width:4px;height:4px;border-radius:1px;background:#7d957e}
 .pitch-indicator,.goal-card,.player-focus{position:absolute;background:#111d16eF;border:1px solid #577050;border-radius:8px;color:var(--text);box-shadow:0 6px 25px #080f0bb0}
 .pitch-indicator{top:14px;left:15px;display:flex;align-items:center;gap:6px;padding:6px 9px;letter-spacing:.12em;font-size:11px;font-weight:800;text-transform:uppercase;pointer-events:none}
-.pitch-indicator i{width:6px;height:6px;background:#efc580;border-radius:50%;flex:none}
+.pitch-indicator i{width:6px;height:6px;background:#a8bdf5;border-radius:50%;flex:none}
 #indicatorDetail{display:none}
 .pitch-indicator[data-restart]{align-items:flex-start;gap:8px;padding:7px 10px;max-width:min(240px,64%);border-color:#879674;background:#142117f5;line-height:1.2;letter-spacing:.085em}
 .pitch-indicator[data-side=right]{left:auto;right:15px}
 .pitch-indicator[data-restart] i{margin-top:3px;width:7px;height:7px;border-radius:2px;background:#d7eaa9}
 .pitch-indicator[data-restart=offside] i{width:12px;height:10px;margin-top:0;border-radius:0;background:linear-gradient(135deg,#ffe3a2 0 49%,#e8a74d 51%);clip-path:polygon(0 0,100% 0,72% 42%,100% 78%,13% 78%,13% 100%,0 100%)}
 .pitch-indicator[data-restart=offside],.pitch-indicator[data-restart=indirect]{border-color:#b39d68}
-.pitch-indicator[data-restart=indirect] i,.pitch-indicator[data-restart=penalty] i{background:#efc580}
+.pitch-indicator[data-restart=indirect] i,.pitch-indicator[data-restart=penalty] i{background:#a8bdf5}
 .pitch-indicator[data-restart=yellow] i{background:#ffdf58}
 .pitch-indicator[data-restart=red] i{background:#ff636b}
 .pitch-indicator[data-restart=red]{border-color:#cb6c6c}
@@ -174,7 +174,7 @@ select{width:100%;min-width:0;border:1px solid #425a48;background:#101b14;color:
 .events{list-style:none;padding:0;margin:0;display:grid}.events li{display:grid;grid-template-columns:38px 1fr;gap:5px;align-items:baseline;min-height:34px;padding:7px 0;border-bottom:1px solid #304538;line-height:1.4;font-size:12px}.events time{font-size:11px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--accent)}.events .key{color:#e1f3d1;font-weight:680}
 .break-score{font:700 34px/1.2 'Barlow Condensed',sans-serif;display:flex;align-items:center;justify-content:center;gap:12px;margin:1px 0 12px}.break-score span{font:760 13px/1 Inter,sans-serif;letter-spacing:.08em;color:#b0c1af}.break-score strong{color:var(--accent)}
 .toast{position:fixed;z-index:4;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);padding:9px 12px;border:1px solid #678260;border-radius:8px;background:#26392a;color:#f2f9ee;box-shadow:0 7px 24px #060c07b3;text-align:center;font-size:12px;font-weight:610;pointer-events:none}
-.noscript{padding:9px 12px;text-align:center;color:#ffe5a5}
+.noscript{padding:9px 12px;text-align:center;color:#e9f2e5}
 
 .referee-key{display:inline-flex;align-items:center;gap:5px;margin-left:3px;white-space:nowrap}
 .referee-key b{display:grid;place-items:center;width:13px;height:13px;border:1px solid #bae9e3;border-radius:3px;background:#142722;color:#effffa;font-size:11px;line-height:1;letter-spacing:0}

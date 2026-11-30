@@ -1,4 +1,4 @@
-# Design tokens — the rules the rebuild runs on
+# Design tokens, the rules the rebuild runs on
 
 **File:** `src/tokens.css` (loaded first, before every other stylesheet)
 **Phase:** 0 · created 25 November 2026
@@ -40,7 +40,7 @@ There is no gold in the interface. The old amber token is now a cool periwinkle 
 **Lime is not decoration.** It marks state, focus and the next action. If a screen has lime in
 three places, two of them are wrong.
 
-## 3. Status — the one way state is shown
+## 3. Status, the one way state is shown
 
 Every state is a chip with **words first**, then a deadline if there is one, then a colour:
 
@@ -66,7 +66,7 @@ All eight pairs are ≥ 4.5:1 ink-on-background. The chip never carries meaning 
 | Token | Size | Use |
 |---|---|---|
 | `--ui-text-micro` | 9 px | glyphs, badge counts, star ratings |
-| `--ui-text-meta` | 10.5 px | metadata — must carry `[data-tl-meta]` |
+| `--ui-text-meta` | 10.5 px | metadata, must carry `[data-tl-meta]` |
 | `--ui-text-s` | 11.5 px | dense UI: tab labels, table heads |
 | `--ui-text-m` | 12.5 px | table cells, list rows |
 | `--ui-text-l` | 14 px | default body |
@@ -94,7 +94,7 @@ Line heights: `--ui-leading-tight` 1.15, `--ui-leading` 1.45, `--ui-leading-loos
 | Clubhouse palette | `--tl-*` now resolve to `--ui-*` (same values, one source) |
 | Workspace palette | `.cc-workspace` / `.hc-dialog` surfaces, edges, ink and status moved from the purple-grey family onto the navy tokens; their identity accents (electric cyan, lime, purple data colours) were kept |
 | Type floor | 587 declarations raised: 11 px for text, 9 px for glyphs; `<small>` can no longer fall below 9 px |
-| Status component | `.tl-status` with eight states and a deadline slot — ready for Phase 1, not yet used on screens |
+| Status component | `.tl-status` with eight states and a deadline slot, ready for Phase 1, not yet used on screens |
 | Metadata hook | `[data-tl-meta]` / `.tl-meta` for the only text allowed at 10.5 px |
 | Numeric alignment | `.tl-num` for tabular figures |
 

@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
   const U=global.TLClubUI, {H,C,views,esc,icon,btn,link,card,empty,values,tag,select,search,table,tr,avatar,grade,stars,compact,nation,lookup,resource,clubName,tabs}=U;
-  const range = (from,to) => `${compact(from)}–${compact(to)}`;
+  const range = (from,to) => `${compact(from)}-${compact(to)}`;
   const player = (p,label=p.name,kind='text')=>link('scouting',label,'report',p.id,kind,kind!=='text');
   const prospectMark = p=>[p.pos==='GK'?10:p.pos==='DC'?7:p.pos==='FB'?6:p.pos==='DM'?4:p.pos==='CM'?4:p.pos==='AM'?1:p.pos==='W'?2:1,p.pos==='GK'?null:p.pos==='DC'?8:p.pos==='FB'?8:p.pos==='W'?0:null];
   function miniPitch(p){const markers=prospectMark(p);return `<span class="cc-pos-plot" aria-hidden="true">${Array.from({length:12},(_,j)=>`<i${markers.includes(j)?' class="cc-pos-lit"':''}></i>`).join('')}</span>`;}
@@ -131,7 +131,7 @@
     return `<section class="cc-transfer-activity"><div class="cc-toolbar"><h2 class="cc-title">${history?'Transfer History':'Transfer activity'}</h2><span class="cc-spacer"></span>${history?'':U.check('inactive','Hide inactive deals',c.ui.inactive)}${btn(c.ui.showFilters?'Hide filters':'Show filters','transfer-filters','',{pressed:!!c.ui.showFilters})}</div><div class="cc-chip-tabs" aria-label="Transfer direction">${['All','In','Out'].map(x=>btn(x,'direction',x,{pressed:direction===x,icon:'swap'})).join('')}</div>
       ${c.ui.showFilters?`<div class="cc-toolbar">${search('transferQ',c.ui.transferQ,'Find a deal')}${select(statusField,'Deal status',[['all','All statuses'],...(history?['Completed']:['Draft','Watching','Completed','Closed'])],status)}</div>`:''}
       ${list.length?table('Transfer activity',head,list.map(t=>tr([
-        `<span class="cc-icon-text cc-${t.direction==='In'?'good':'bad'}">${icon('swap')}<span>${esc(t.name)}</span></span>`,esc(t.club),esc(C.roles[t.pos][0]),tag(t.status,t.status==='Draft'?'teal':t.status==='Watching'?'warn':t.status==='Completed'?'good':'muted'),H.money(t.fee),history?H.shortDate(t.date):t.status==='Draft'?`${player(lookup(C.prospects,t.prospect),'Edit','outline')} ${btn('Delete','draft-remove',t.prospect,{label:`Delete draft for ${t.name}`})}`:t.status==='Watching'?player(lookup(C.prospects,'velden'),'View report','outline'):'–'
+        `<span class="cc-icon-text cc-${t.direction==='In'?'good':'bad'}">${icon('swap')}<span>${esc(t.name)}</span></span>`,esc(t.club),esc(C.roles[t.pos][0]),tag(t.status,t.status==='Draft'?'teal':t.status==='Watching'?'warn':t.status==='Completed'?'good':'muted'),H.money(t.fee),history?H.shortDate(t.date):t.status==='Draft'?`${player(lookup(C.prospects,t.prospect),'Edit','outline')} ${btn('Delete','draft-remove',t.prospect,{label:`Delete draft for ${t.name}`})}`:t.status==='Watching'?player(lookup(C.prospects,'velden'),'View report','outline'):'·'
       ],c.r.id===t.id?'cc-club-row':'')),history?'history':'activity'):empty('No deals match these filters','Drafts from scouting will appear here.')}
       ${history?'':`<footer class="cc-transfer-total"><span>Draft offers: <b>${drafts.length}</b></span><span>Proposed fees: <b>${H.money(drafts.reduce((a,t)=>a+t.fee,0))}</b></span><span>Potential outgoing income: <b>£0</b></span></footer>`}</section>`;
   }

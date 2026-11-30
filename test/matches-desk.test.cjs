@@ -110,10 +110,10 @@ test('the season states the record, the next five and every played match, paged'
   const html = Matches.render(career(), 'season');
   assert.match(html, /<small>Played<\/small><b>1<\/b>/, 'a fixture is counted once even when every season asks for it');
   assert.match(html, /<small>Lost<\/small><b>1<\/b>/);
-  assert.match(html, /<small>Goals<\/small><b>0–1<\/b>/);
+  assert.match(html, /<small>Goals<\/small><b>0-1<\/b>/);
   assert.match(html, /Coming up/);
   assert.match(html, /data-wire-stream="season" data-wire-key="matches:season" data-wire-size="14" data-wire-size-phone="8" data-wire-noun="matches"/);
-  assert.match(html, /match-score match-score-l">0–1</, 'a defeat is marked as one');
+  assert.match(html, /match-score match-score-l">0-1</, 'a defeat is marked as one');
   assert.doesNotMatch(html, /data-none/, 'no placeholder markup is left in the page');
 });
 
