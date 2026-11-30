@@ -57,7 +57,7 @@ const districts=[
 "The traders' association picks the committee, and the committee picks the team.",
 "Barefoot trials every dry season; a scout with a phone is a local celebrity.",
 "A border town where the away fans arrive by lorry and leave in the same hour.",
-"New blocks, no pitches, and a generation playing in the gaps between them."
+"Housing went up faster than pitches, so the gaps between the blocks became the ground."
 ],
 [
 "The capital's stadium has been rebuilt twice: once by the city, once by the fans.",

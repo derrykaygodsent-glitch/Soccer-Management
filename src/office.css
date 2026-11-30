@@ -1917,91 +1917,6 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .phone-fold .dyn-players{margin-top:0}
 }
 
-/* ---- the district is a place: a street of five stops, no cards ------------- */
-#homeScreen .district-life{gap:clamp(14px,2vw,22px)}
-#homeScreen .district-life .org-cover{min-height:clamp(150px,22vh,220px);border-radius:0;border-bottom:1px solid #ffffff1f;box-shadow:none;margin-bottom:2px}
-#homeScreen .district-life .org-cover h2{font:700 clamp(26px,3.4vw,40px)/1.02 var(--ui-font-display);letter-spacing:.01em;margin:2px 0 4px}
-#homeScreen .district-life .org-cover p{margin:0;color:#c8dbd0;font-size:13px}
-#homeScreen .district-life .arrival-mark{display:inline-block;margin:2px 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#dbef92}
-/* vitals: one hairline row, no box */
-#homeScreen .dl-vitals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff14}
-#homeScreen .dl-vitals>div{min-width:0;padding:9px 12px 10px 0;border-left:1px solid #ffffff14}
-#homeScreen .dl-vitals>div:first-child{border-left:0}
-#homeScreen .dl-vitals small{display:block;font:600 10px/1.2 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#94b3a6}
-#homeScreen .dl-vitals b{display:block;font:700 15px/1.3 var(--ui-font-display);color:#f1f8ec;margin-top:2px}
-/* the line */
-#homeScreen .dl-map{margin-top:2px}
-#homeScreen .dl-stops{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0}
-#homeScreen .dl-stop:before,#homeScreen .dl-stop:after{content:'';position:absolute;top:15px;height:1px;width:50%;background:linear-gradient(90deg,#ffffff2e,#ffffff3d)}
-#homeScreen .dl-stop:before{left:0;background:linear-gradient(90deg,#ffffff14,#ffffff3d 88%)}
-#homeScreen .dl-stop:after{left:50%}
-#homeScreen .dl-stop:first-child:before{display:none}
-#homeScreen .dl-stop:last-child:after{display:none}
-#homeScreen .dl-stop{position:relative;display:grid;justify-items:center;gap:6px;padding:0 4px;min-width:0;text-align:center}
-#homeScreen .dl-dot{position:relative;z-index:1;width:11px;height:11px;margin-top:10px;border-radius:50%;background:#0d1b22;border:1px solid #ffffff59;box-shadow:0 0 0 4px #0d1b22}
-#homeScreen .dl-stop.is-here .dl-dot{background:#d7f889;border-color:#d7f889;box-shadow:0 0 0 4px #0d1b22,0 0 14px #d7f88980}
-#homeScreen .dl-stop button{display:grid;gap:2px;width:100%;min-height:0;padding:0;background:none!important;border:0;border-radius:0;box-shadow:none;color:inherit;text-align:center;cursor:pointer}
-#homeScreen .dl-label{display:grid;gap:2px;min-width:0}
-#homeScreen .dl-label b{font:650 12px/1.25 var(--ui-font-ui);color:#e8f2e9;letter-spacing:.01em}
-#homeScreen .dl-stop.is-here .dl-label b{color:#d7f889}
-#homeScreen .dl-label small{font:500 10.5px/1.3 var(--ui-font-ui);color:#8fa9a0;text-transform:none;letter-spacing:0}
-#homeScreen .dl-stop button:hover .dl-label b{color:#fff}
-#homeScreen .dl-stop button:hover .dl-label small{color:#c1d6cc}
-#homeScreen .dl-stop button:focus-visible{outline:1px solid #91e2d4;outline-offset:3px}
-#homeScreen .dl-map-note{margin:14px 0 0;font-size:11px;letter-spacing:.02em;color:#7d968c}
-/* the two doorways and the here-now block */
-#homeScreen .district-life .dl-links{display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid #ffffff14;padding-top:9px}
-#homeScreen .district-life .dl-links button{padding:0;background:none!important;border:0;border-radius:0;box-shadow:none;color:#bfe1d2;font:650 12.5px/1.3 var(--ui-font-ui)}
-#homeScreen .district-life .dl-links button:hover{color:#fff;text-decoration:none}
-#homeScreen .district-life .dl-here{display:grid;gap:8px;border-top:1px solid #ffffff1f;padding-top:clamp(10px,1.4vw,14px)}
-#homeScreen .district-life .dl-here>small{font:700 10px/1.2 var(--ui-font-ui);letter-spacing:.2em;text-transform:uppercase;color:#8fb2a4}
-#homeScreen .district-life .dl-here h3{margin:0;font:700 clamp(18px,2.2vw,24px)/1.1 var(--ui-font-display);letter-spacing:.01em;color:#f4fbf0}
-#homeScreen .district-life .dl-here>p{margin:0;max-width:62ch;color:#b9d0c5;font-size:13px;line-height:1.5}
-#homeScreen .district-life .dl-acts{display:flex;flex-wrap:wrap;gap:8px}
-#homeScreen .district-life .dl-acts button{min-height:36px;padding:.5em .9em;background:#18302c;border:1px solid #2f5a4f;border-radius:6px;color:#eaf6e9;font:650 12.5px/1.2 var(--ui-font-ui)}
-#homeScreen .district-life .dl-acts button:hover{background:#1f3d37}
-#homeScreen .district-life .dl-acts button:disabled{opacity:.6;cursor:default}
-/* shifts: rows, one action each */
-#homeScreen .district-life .dl-offers{list-style:none;margin:2px 0 0;padding:0;border-top:1px solid #ffffff14}
-#homeScreen .district-life .dl-offer{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 16px;padding:9px 0;border-bottom:1px solid #ffffff10}
-#homeScreen .district-life .dl-offer-name{min-width:0;display:grid;gap:2px}
-#homeScreen .district-life .dl-offer-name b{font:650 13px/1.3 var(--ui-font-ui);color:#eef7ef}
-#homeScreen .district-life .dl-offer-name small{font-size:11px;line-height:1.35;color:#92ada2}
-#homeScreen .district-life .dl-pay{font:700 14px/1.2 var(--ui-font-display);color:#d7f889;white-space:nowrap}
-#homeScreen .district-life .dl-offer button{min-height:32px;padding:.35em .7em;background:none;border:1px solid #3a5c55;border-radius:6px;color:#dcf0e3;font:600 11.5px/1.2 var(--ui-font-ui);max-width:26ch;text-align:left}
-#homeScreen .district-life .dl-offer button:disabled{opacity:.65;border-color:#2a3a38;color:#9fb4ac;cursor:default}
-/* the diary, and no boxes anywhere on this screen */
-#homeScreen .district-life>details.dl-diary{border-top:1px solid #ffffff1f;padding-top:10px}
-#homeScreen .district-life>details.dl-diary>summary{cursor:pointer;font:600 11px/1.3 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#9dbab1;list-style:none}
-#homeScreen .district-life>details.dl-diary>summary::-webkit-details-marker{display:none}
-#homeScreen .district-life>details.dl-diary>div{columns:2;column-gap:26px;margin-top:8px}
-#homeScreen .district-life>details.dl-diary p{break-inside:avoid;margin:.16rem 0;font-size:12px;line-height:1.45;color:#b8cec4}
-#homeScreen .district-life>details.dl-diary p span{color:#87a196;margin-right:8px;font-variant-numeric:tabular-nums}
-#homeScreen .district-life .org-agenda{border:0;border-top:1px solid #ffffff1f;border-radius:0;background:none;padding:10px 0 0;box-shadow:none}
-#homeScreen .district-life .org-agenda h3{font:700 clamp(15px,1.8vw,19px)/1.15 var(--ui-font-display);margin:6px 0 4px;color:#f2f9ee}
-#homeScreen .district-life .org-agenda p{color:#b9d0c5}
-@media(max-width:720px){
- #homeScreen .district-life .org-cover{min-height:132px;padding:10px 12px}
- #homeScreen .district-life .org-cover h2{font-size:23px}
- #homeScreen .dl-vitals{grid-template-columns:repeat(2,minmax(0,1fr))}
- #homeScreen .dl-vitals>div:nth-child(3){border-left:0}
- #homeScreen .dl-vitals>div{border-top:1px solid #ffffff10;padding:7px 10px 8px 0}
- #homeScreen .dl-vitals>div:nth-child(-n+2){border-top:0}
- /* the street stands up on a phone */
- #homeScreen .dl-stops{grid-template-columns:minmax(0,1fr);gap:0}
- #homeScreen .dl-stop:before,#homeScreen .dl-stop:after{top:auto;left:5px;width:1px;height:50%;background:linear-gradient(180deg,#ffffff2e,#ffffff3d)}
- #homeScreen .dl-stop:before{top:0}
- #homeScreen .dl-stop:after{top:50%}
- #homeScreen .dl-stop{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:start;gap:10px;padding:7px 0;text-align:left}
- #homeScreen .dl-dot{margin-top:4px;box-shadow:0 0 0 3px #0d1b22}
- #homeScreen .dl-stop.is-here .dl-dot{box-shadow:0 0 0 3px #0d1b22,0 0 12px #d7f88980}
- #homeScreen .dl-stop button,#homeScreen .dl-label{text-align:left;justify-items:start;padding-left:0}
- #homeScreen .dl-label b{font-size:13px}
- #homeScreen .dl-offer{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
- #homeScreen .district-life .dl-offer button{grid-column:1/-1;justify-self:start;max-width:none;min-height:34px}
- #homeScreen .district-life>details.dl-diary>div{columns:1}
-}
-#homeScreen .district-life .dl-diary-more{margin:8px 0 0;font-size:11px;letter-spacing:.02em;color:#7d968c}
 /* ── World layer: no cards, no boxes. Type on a hairline. ─────────────── */
 #homeScreen .tl-flat .org-agenda,#homeScreen .tl-flat .cc-card,#homeScreen .tl-flat .sq-strip{
  border:0;background:none;box-shadow:none;border-radius:0;padding:0;margin:0;min-width:0}
@@ -2009,15 +1924,14 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 #homeScreen .tl-flat .org-agenda details,#homeScreen .tl-flat .org-agenda summary,
 #homeScreen .tl-flat .org-note{
  background:none;border:0;border-radius:0;box-shadow:none}
-#homeScreen .tl-flat .org-agenda{position:relative;margin-top:20px;padding-top:14px;border-top:1px solid #ffffff1f}
-#homeScreen .tl-flat .org-agenda:first-child,#homeScreen .tl-flat .dl-vitals+ .org-agenda{
- margin-top:0;padding-top:0;border-top:0}
+#homeScreen .tl-flat .org-agenda{position:relative;margin-top:30px}
+#homeScreen .tl-flat .org-agenda:first-child{margin-top:0}
 #homeScreen .tl-flat .org-agenda>small{display:block;color:#dbef92;font:700 10px/1.2 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase}
 #homeScreen .tl-flat .org-agenda h3{font:700 19px/1.25 var(--ui-font-display);color:#f1f8ec;margin:3px 0 6px;letter-spacing:-.01em}
 /* doubled class: reading.css sets the wash and the spacing on these paragraphs */
 #homeScreen .tl-flat .org-agenda.org-agenda>p:not(:empty){margin:.35rem 0;padding:0;background:none;border:0;border-radius:0;max-inline-size:82ch;color:#b9c9c4;font-size:12.5px;line-height:1.5}
 #homeScreen .tl-flat .org-agenda p strong{color:#e8f1f5;font-weight:700}
-#homeScreen .tl-flat .org-agenda details{margin:10px 0 0;padding:10px 0 0;border-top:1px solid #ffffff14}
+#homeScreen .tl-flat .org-agenda details{margin:12px 0 0;padding:0}
 #homeScreen .tl-flat .org-agenda summary{color:#c3d9ab;font:700 11px/1.4 var(--ui-font-ui);letter-spacing:.08em;text-transform:uppercase;padding:0;cursor:pointer}
 #homeScreen .tl-flat .org-agenda>details>p{margin-top:8px}
 #homeScreen .tl-flat .org-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -2028,9 +1942,9 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 /* the household reads as one page: numbers, then the thing to do, then detail */
 #homeScreen .household .house-vitals{margin:0 0 2px}
 #homeScreen .household .house-next h3{font-size:22px;margin-bottom:8px}
-#homeScreen .household .house-cols{margin-top:18px;padding-top:18px;border-top:1px solid #ffffff14}
-#homeScreen .household .house-cols>.org-agenda{margin-top:0;padding-top:0;border-top:0}
-#homeScreen .household .house-nav{margin:12px 0 16px;border-bottom-color:#ffffff1f}
+#homeScreen .household .house-cols{margin-top:26px;gap:clamp(18px,3vw,40px)}
+#homeScreen .household .house-cols>.org-agenda{margin-top:0}
+#homeScreen .household .house-nav{margin:12px 0 18px;border-bottom:0}
 #homeScreen .household .house-nav button{border-radius:0}
 #homeScreen .household .house-nav button:hover{background:none;color:#f1f8ec}
 #homeScreen .household .house-journal p{margin:.35rem 0;padding:0;background:none;color:#b9c9c4}
@@ -2042,33 +1956,29 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 /* the life screens carry no rounded frames at all */
 #homeScreen .tl-flat .org-cover{border-radius:0;box-shadow:none}
 /* side by side columns share one top rule and divide with a hairline */
-#homeScreen .tl-flat .luma-accounts{align-items:start;border-top:1px solid #ffffff14;padding-top:16px;margin-top:2px}
-#homeScreen .tl-flat .luma-accounts>.org-agenda{margin-top:0;padding-top:0;border-top:0}
+#homeScreen .tl-flat .luma-accounts{align-items:start;margin-top:18px;gap:clamp(18px,3vw,40px)}
+#homeScreen .tl-flat .luma-accounts>.org-agenda{margin-top:0}
 #homeScreen .tl-flat .luma-accounts .org-agenda h2{font:700 clamp(30px,4vw,40px)/1.05 var(--ui-font-display);color:#f1f8ec;margin:2px 0 6px;letter-spacing:-.01em}
-#homeScreen .tl-flat .luma-accounts>.org-agenda+ .org-agenda{border-left:1px solid #ffffff14;padding-left:24px}
-#homeScreen .tl-flat .house-cols>.org-agenda+ .org-agenda{border-left:1px solid #ffffff14;padding-left:24px}
 /* the place filters are a second line of the same control, not another tab bar */
-#homeScreen .tl-flat .people-places{border-bottom:0;margin-top:-2px;padding-bottom:4px}
-#homeScreen .tl-flat .people-places button{min-height:34px;padding:6px 10px;font-size:11px}
+#homeScreen .tl-flat .people-places{margin-top:2px}
+#homeScreen .tl-flat .people-places button{min-height:30px;font-size:11.5px}
 /* People: a notebook of names, not a stack of cards. */
 #homeScreen .tl-flat .people-desk .org-cover{border-radius:0;box-shadow:none;margin-bottom:2px}
 #homeScreen .tl-flat.org .people-desk{max-width:1160px}
 #homeScreen .tl-flat.people-desk>.org-cover{margin-bottom:2px}
-#homeScreen .tl-flat .people-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff14;margin:8px 0 2px}
-#homeScreen .tl-flat .people-summary>div{display:block;background:none;border:0;border-left:1px solid #ffffff14;border-radius:0;padding:9px 12px 10px 0;min-width:0}
-#homeScreen .tl-flat .people-summary>div:first-child{border-left:0}
+#homeScreen .tl-flat .people-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin:22px 0 2px}
+#homeScreen .tl-flat .people-summary>div{display:block;background:none;border:0;border-radius:0;padding:0;min-width:0}
 #homeScreen .tl-flat .people-summary small{display:block;color:#94b3a6;font:600 10px/1.2 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase}
-#homeScreen .tl-flat .people-summary b{display:block;font:700 19px/1.3 var(--ui-font-display);color:#f1f8ec;margin-top:2px}
+#homeScreen .tl-flat .people-summary b{display:block;font:750 21px/1.25 var(--ui-font-ui);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#f1f8ec;margin-top:2px}
 #homeScreen .tl-flat .people-summary em{display:block;color:#93a9c0;font-size:11.5px;font-style:normal;line-height:1.35;margin-top:1px}
-#homeScreen .tl-flat .people-nav,#homeScreen .tl-flat .people-places{gap:2px;flex-wrap:wrap;border-bottom:1px solid #ffffff1f;padding:0}
-#homeScreen .tl-flat .people-nav button,#homeScreen .tl-flat .people-places button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#aebcaf;font:750 12px/1 var(--ui-font-ui);padding:9px 12px;min-height:40px;letter-spacing:.02em}
-#homeScreen .tl-flat .people-nav button[aria-pressed="true"],#homeScreen .tl-flat .people-places button[aria-pressed="true"]{background:none;border-bottom-color:#dafa8a;color:#dafa8a}
+#homeScreen .tl-flat .people-nav,#homeScreen .tl-flat .people-places{gap:6px 18px;flex-wrap:wrap;padding:0}
+#homeScreen .tl-flat .people-nav button,#homeScreen .tl-flat .people-places button{background:none;border:0;border-radius:0;color:#aebcaf;font:650 12.5px/1 var(--ui-font-ui);padding:6px 0;min-height:34px;letter-spacing:.01em}
+#homeScreen .tl-flat .people-nav button[aria-pressed="true"],#homeScreen .tl-flat .people-places button[aria-pressed="true"]{background:none;color:#dafa8a;font-weight:750}
 #homeScreen .tl-flat .people-nav button small{color:#93a9c0}
 #homeScreen .tl-flat .people-nav button[aria-pressed="true"] small{color:#dafa8a}
 #homeScreen .tl-flat .people-places button{font-weight:600;color:#93a9c0}
-#homeScreen .tl-flat .people-list{grid-template-columns:minmax(0,1fr);gap:0}
-#homeScreen .tl-flat .person-card{background:none;border:0;border-top:1px solid #ffffff14;border-radius:0;padding:12px 0;gap:3px}
-#homeScreen .tl-flat .person-card:first-child{border-top:0}
+#homeScreen .tl-flat .people-list{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:26px}
+#homeScreen .tl-flat .person-card{background:none;border:0;border-radius:0;padding:0;gap:5px}
 #homeScreen .tl-flat .person-status{background:none;padding:0;border-radius:0;color:#c6d4e2;font-size:9.5px;letter-spacing:.14em}
 #homeScreen .tl-flat .person-status-promised{color:#dafa8a}
 #homeScreen .tl-flat .person-status-squad{color:#a8bdf5}
@@ -2076,7 +1986,7 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 #homeScreen .tl-flat .person-status-kept{color:#91e2d4}
 #homeScreen .tl-flat .person-card footer button{border-radius:6px;border-color:#ffffff2e;background:none}
 /* Personal accounts: the currency band, not a green card. */
-#homeScreen .tl-flat .luma-cover{background:none;border-radius:0;border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff14;min-height:0;padding:14px 0}
+#homeScreen .tl-flat .luma-cover{background:none;border-radius:0;min-height:0;padding:18px 0}
 #homeScreen .tl-flat .luma-cover>div{padding:0}
 #homeScreen .tl-flat .luma-cover h2{font:700 clamp(24px,3vw,32px)/1.05 var(--ui-font-display);margin:2px 0 4px}
 #homeScreen .tl-flat .luma-cover>b{width:54px;height:54px;border:4px double #d7f889;background:#12211f;color:#d7f889;font:italic bold 21px Georgia,serif;margin:0 2%}
@@ -2099,3 +2009,142 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 #homeScreen .dl-diary-more{grid-column:1/-1;margin-top:6px;padding-top:8px;border-top:1px solid #ffffff14}
 #homeScreen .tl-flat .org-agenda h3.house-amount{font:700 32px/1.05 var(--ui-font-display);letter-spacing:-.01em;margin:4px 0 8px}
 @media (max-width:720px){#homeScreen .tl-flat .org-agenda h3.house-amount{font-size:27px}}
+/* ============ the district is a scene, a drawn street, a HUD ============ */
+#homeScreen .district-life{gap:clamp(20px,3vw,34px);padding-bottom:8px}
+#homeScreen .district-life .dl-scene{min-height:clamp(230px,34vh,320px);border:0;border-radius:0;box-shadow:none;align-items:end;padding:0}
+#homeScreen .district-life .dl-scene>div:not(.dl-hud){padding:22px clamp(16px,2.4vw,28px);max-width:68%}
+#homeScreen .district-life .dl-scene:after{background:linear-gradient(118deg,#071119f2 8%,#07111980 48%,#07111912 78%)}
+#homeScreen .district-life .dl-scene small{color:#dbef92}
+#homeScreen .district-life .dl-scene h2{font:750 clamp(28px,4vw,46px)/1.02 var(--ui-font-ui);letter-spacing:-.03em;margin:4px 0 6px;text-shadow:0 2px 18px #000c}
+#homeScreen .district-life .dl-scene p{margin:0;max-width:44ch;color:#d6e6de;font-size:13.5px;line-height:1.5;text-shadow:0 1px 10px #000c}
+#homeScreen .district-life .arrival-mark{display:inline-block;margin:0 0 6px;font:700 10px/1.3 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#dbef92}
+/* HUD on the glass: four figures, nothing drawn round them */
+#homeScreen .dl-hud{position:absolute;right:clamp(14px,2vw,26px);bottom:18px;display:flex;gap:clamp(16px,2.6vw,36px);align-items:flex-end;z-index:2}
+#homeScreen .dl-hud>span{display:grid;gap:1px;justify-items:end;text-shadow:0 1px 10px #000d}
+#homeScreen .dl-hud small{font:600 9.5px/1.2 var(--ui-font-ui);letter-spacing:.18em;text-transform:uppercase;color:#a6c9bc}
+#homeScreen .dl-hud b{font:750 clamp(17px,1.7vw,23px)/1.1 var(--ui-font-ui);letter-spacing:-.025em;color:#f4fbef;font-variant-numeric:tabular-nums}
+#homeScreen .dl-hud b i{font:600 10px/1 var(--ui-font-ui);font-style:normal;color:#9bb8ab;margin-left:2px}
+/* the district in its own words, then the street */
+#homeScreen .dl-board{display:grid;gap:14px}
+#homeScreen .dl-board-head{display:grid;gap:3px;max-width:66ch}
+#homeScreen .dl-board-head small{font:700 10px/1.2 var(--ui-font-ui);letter-spacing:.2em;text-transform:uppercase;color:#dbef92}
+#homeScreen .dl-board-head p{margin:0;color:#c6d9cf;font-size:13.5px;line-height:1.5}
+#homeScreen .dl-diagram{position:relative}
+#homeScreen .dl-street{display:block;width:100%;height:auto;overflow:visible}
+#homeScreen .dl-pins{position:absolute;inset:0}
+#homeScreen .dl-pin{position:absolute;left:calc(10% + var(--i)*20%);bottom:6px;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;width:19%;min-height:0;padding:0;background:none!important;border:0;border-radius:0;box-shadow:none;color:inherit;text-align:center;cursor:pointer}
+#homeScreen .dl-pin-dot{width:10px;height:10px;border-radius:50%;background:#0b1620;box-shadow:0 0 0 2px #ffffff59}
+#homeScreen .dl-pin:hover .dl-pin-dot,#homeScreen .dl-pin:focus-visible .dl-pin-dot{background:#d7f889;box-shadow:0 0 0 2px #d7f889,0 0 14px #d7f88999}
+#homeScreen .dl-pin.is-here .dl-pin-dot{background:#d7f889;box-shadow:0 0 0 2px #d7f889,0 0 16px #d7f889b3;animation:dlGlow 2.8s ease-in-out infinite}
+@keyframes dlGlow{0%,100%{box-shadow:0 0 0 2px #d7f889,0 0 9px #d7f88970}50%{box-shadow:0 0 0 2px #d7f889,0 0 22px #d7f889cc}}
+#homeScreen .dl-pin-label{display:grid;gap:2px;min-width:0;text-shadow:0 1px 8px #000e,0 0 3px #000}
+#homeScreen .dl-pin-label b{font:700 12px/1.2 var(--ui-font-ui);color:#eaf4ec;letter-spacing:.01em}
+#homeScreen .dl-pin-label small{font:600 10px/1.35 var(--ui-font-ui);color:#a6c3b8;text-transform:none;letter-spacing:0}
+#homeScreen .dl-pin.is-here .dl-pin-label b{color:#d7f889}
+#homeScreen .dl-pin.is-here .dl-pin-label small{color:#d3e79f}
+#homeScreen .dl-pin:hover .dl-pin-label b{color:#fff}
+#homeScreen .dl-pin:focus-visible{outline:1px solid #91e2d4;outline-offset:6px}
+#homeScreen .dl-pin-glyph{display:none}
+#homeScreen .dl-board-foot{margin:0;font-size:11.5px;line-height:1.5;color:#7d968c}
+/* what you can do here: buttons and shifts, no rules */
+#homeScreen .dl-here{display:grid;gap:14px}
+#homeScreen .dl-here>small{font:700 10px/1.2 var(--ui-font-ui);letter-spacing:.2em;text-transform:uppercase;color:#8fb2a4}
+#homeScreen .dl-acts{display:flex;flex-wrap:wrap;gap:10px}
+#homeScreen .dl-acts button{min-height:40px;padding:.6em 1.05em;background:#18302c;border:1px solid #2f5a4f;border-radius:7px;color:#eaf6e9;font:650 13px/1.2 var(--ui-font-ui);cursor:pointer}
+#homeScreen .dl-acts button:hover{background:#1f3d37;border-color:#3f7a6b}
+#homeScreen .dl-acts button:disabled{opacity:.55;cursor:default}
+#homeScreen .dl-offers{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+#homeScreen .dl-offer{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 18px}
+#homeScreen .dl-offer-name{min-width:0;display:grid;gap:3px}
+#homeScreen .dl-offer-name b{font:700 14px/1.3 var(--ui-font-ui);color:#eef7ef;letter-spacing:-.01em}
+#homeScreen .dl-offer-name small{font-size:11.5px;line-height:1.4;color:#92ada2}
+#homeScreen .dl-pay{font:750 16px/1.2 var(--ui-font-ui);color:#d7f889;white-space:nowrap;font-variant-numeric:tabular-nums}
+#homeScreen .dl-offer button{min-height:34px;padding:.4em .8em;background:none;border:1px solid #3a5c55;border-radius:7px;color:#dcf0e3;font:600 12px/1.2 var(--ui-font-ui);max-width:32ch;cursor:pointer}
+#homeScreen .dl-offer button:disabled{opacity:.6;border-color:#2a3a38;color:#9fb4ac;cursor:default}
+#homeScreen .dl-quiet{margin:0;color:#9fbdb2;font-size:12.5px}
+#homeScreen .dl-links{display:flex;flex-wrap:wrap;gap:10px 26px}
+#homeScreen .dl-links button{padding:0;background:none!important;border:0;border-radius:0;box-shadow:none;color:#bfe1d2;font:650 12.5px/1.3 var(--ui-font-ui);cursor:pointer}
+#homeScreen .dl-links button:hover{color:#fff}
+#homeScreen .district-life>details.dl-diary{padding:0}
+#homeScreen .district-life>details.dl-diary>summary{cursor:pointer;font:700 10px/1.3 var(--ui-font-ui);letter-spacing:.2em;text-transform:uppercase;color:#9dbab1;list-style:none}
+#homeScreen .district-life>details.dl-diary>summary::-webkit-details-marker{display:none}
+#homeScreen .district-life>details.dl-diary>div{columns:2;column-gap:34px;margin-top:12px}
+#homeScreen .district-life>details.dl-diary p{break-inside:avoid;margin:.2rem 0;font-size:12px;line-height:1.5;color:#b8cec4}
+#homeScreen .district-life>details.dl-diary p span{color:#87a196;margin-right:8px;font-variant-numeric:tabular-nums}
+#homeScreen .dl-diary-more{margin:12px 0 0;padding:0;border:0;font-size:11px;color:#7d968c}
+/* the household's four facts, no rules */
+#homeScreen .dl-vitals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+#homeScreen .dl-vitals>div{min-width:0;padding:0}
+#homeScreen .dl-vitals small{display:block;font:600 10px/1.2 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#94b3a6}
+#homeScreen .dl-vitals b{display:block;font:750 17px/1.3 var(--ui-font-ui);color:#f1f8ec;margin-top:2px;letter-spacing:-.01em}
+/* the tab rows lose their underline; the active word carries the lime */
+#homeScreen .household .house-nav button[aria-pressed="true"]{border-bottom-color:transparent;color:#dafa8a}
+#homeScreen .household .house-nav button{font-family:var(--ui-font-ui);letter-spacing:.01em}
+#homeScreen .tl-flat .account-nav{border-bottom:0}
+#homeScreen .tl-flat .account-nav button[aria-pressed="true"]{border-bottom-color:transparent;color:#dafa8a}
+#homeScreen .tl-flat .people-nav button[aria-pressed="true"],#homeScreen .tl-flat .people-places button[aria-pressed="true"]{text-decoration:none}
+/* the world layer speaks in Inter, tight, never in the condensed face */
+#homeScreen .district-life h2,#homeScreen .district-life h3,
+#homeScreen .tl-flat h2,#homeScreen .tl-flat h3,#homeScreen .tl-flat .org-cover h2,
+#homeScreen .tl-flat .org-agenda h3,#homeScreen .household .house-next h3{
+ font-family:var(--ui-font-ui);font-weight:750;letter-spacing:-.022em}
+@media (max-width:720px){
+ #homeScreen .district-life .dl-scene{min-height:0;padding:0}
+ #homeScreen .district-life .dl-scene>div:not(.dl-hud){max-width:100%;padding:16px 14px 84px}
+ #homeScreen .district-life .dl-scene h2{font-size:29px}
+ #homeScreen .dl-hud{left:14px;right:14px;bottom:14px;justify-content:space-between;gap:6px}
+ #homeScreen .dl-hud>span{justify-items:start}
+ #homeScreen .dl-hud b{font-size:17px}
+ #homeScreen .dl-street{display:none}
+ #homeScreen .dl-pins{position:static;display:grid;gap:16px;margin-top:2px}
+ #homeScreen .dl-pin{position:static;transform:none;width:auto;grid-template-columns:48px minmax(0,1fr);justify-items:start;align-items:center;gap:12px;text-align:left;padding:0}
+ #homeScreen .dl-pin-dot{display:none}
+ #homeScreen .dl-pin-glyph{display:block;grid-row:1/2;grid-column:1;width:48px;height:36px;border-radius:5px;background:#0c1a24}
+ #homeScreen .dl-pin-label{grid-column:2;text-align:left}
+ #homeScreen .dl-pin-label b{font-size:14px}
+ #homeScreen .dl-pin-label small{font-size:11.5px}
+ #homeScreen .dl-offer{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+ #homeScreen .dl-offer button{grid-column:1/-1;justify-self:start;max-width:none;min-height:38px}
+ #homeScreen .district-life>details.dl-diary>div{columns:1}
+ #homeScreen .dl-vitals{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+}
+/* the district is one column of scenes, spaced, never ruled */
+#homeScreen .district-life{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:clamp(22px,3vw,36px)}
+#homeScreen .dl-board{gap:16px}
+#homeScreen .dl-pin{bottom:10px;width:20%}
+#homeScreen .dl-pin-label b{font-size:12.5px}
+#homeScreen .dl-pin-label small{font-size:10px}
+#homeScreen .dl-pin{bottom:4px;width:20%}
+#homeScreen .dl-pin-label{gap:1px}
+#homeScreen .dl-board-foot{font-size:11px}
+/* a bottom vignette so the title and the HUD sit on glass, not on the photo */
+#homeScreen .district-life .dl-scene:before{content:'';position:absolute;left:0;right:0;bottom:0;height:66%;background:linear-gradient(to top,#04100fe6 4%,#04100f66 42%,transparent);z-index:1;pointer-events:none}
+#homeScreen .district-life .dl-scene>div:not(.dl-hud),#homeScreen .district-life .dl-hud{position:relative;z-index:2}
+#homeScreen .district-life .dl-hud{position:absolute}
+/* the district changes with the hour */
+#homeScreen .district-life[data-time="morning"] .dl-street{filter:brightness(1.12) saturate(1.05)}
+#homeScreen .district-life[data-time="day"] .dl-street{filter:brightness(1.24) saturate(1.1)}
+#homeScreen .district-life[data-time="evening"] .dl-street{filter:brightness(.94) saturate(1.05)}
+#homeScreen .district-life[data-time="night"] .dl-street{filter:brightness(.82) saturate(.92)}
+/* the figures on the money page are Inter too, tabular so they line up */
+#homeScreen .tl-flat .luma-accounts .org-agenda h2{font:750 clamp(30px,4vw,42px)/1.04 var(--ui-font-ui);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:2px 0 8px}
+/* a notebook reads in a column, so the name and its status stay together */
+#homeScreen .tl-flat.people-desk{max-width:920px}
+#homeScreen .tl-flat.people-desk>.org-cover{border-radius:0}
+@media (max-width:720px){
+ /* the phone gets a list of places with their drawn front, not a map */
+ #homeScreen .dl-hud{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0;justify-items:start}
+ #homeScreen .dl-hud>span{justify-items:start;min-width:0}
+ #homeScreen .dl-hud small{font-size:8.5px;letter-spacing:.12em}
+ #homeScreen .dl-hud b{font-size:15px;letter-spacing:-.02em}
+ #homeScreen .dl-hud b i{font-size:8.5px}
+ #homeScreen .dl-pin{position:static;transform:none;bottom:auto;width:100%;justify-self:stretch;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;justify-items:start;text-align:left;padding:0}
+ #homeScreen .dl-pin-glyph{display:block;width:44px;height:33px;grid-row:1;grid-column:1;border-radius:4px;background:#0c1a24}
+ #homeScreen .dl-pin-dot{display:none}
+ #homeScreen .dl-pin-label{grid-column:2;text-align:left;justify-items:start}
+ #homeScreen .dl-pin-label b{font-size:14.5px}
+ #homeScreen .dl-pin-label small{font-size:11.5px}
+}
+/* no rule under a summary, and no rule above a pager, anywhere in the life screens */
+#homeScreen .district-life>details.dl-diary>summary{border-bottom:0;margin-bottom:0}
+#homeScreen .tl-flat .wire-pager{border-top:0;padding-top:0;margin-top:18px}
