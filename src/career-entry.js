@@ -3,7 +3,8 @@
 const W=g.TLManagerLife,{esc,art,icon}=g.TLClubUI;
 const steps=['Personal','Appearance','Review'];
 const hairStyles=['Short crop','Buzz cut','Swept','Bun'];
-const defaults={name:'',age:28,gender:'Male',nation:W.atlas.countries[0].name,job:'Unemployed',marital:'Single',children:[],skin:'Brown',face:'Oval',hair:'Short crop',height:174,build:'Medium',attire:'Track jacket',accessory:'None'};
+const defaults={name:'',age:28,gender:'Male',nation:W.atlas.countries[0].name,job:'Unemployed',marital:'Single',children:[],skin:'Brown',face:'Oval',hair:'Short crop',beard:'None',height:174,build:'Medium',attire:'Track jacket',accessory:'None'};
+const beardStyles=['None','Stubble','Moustache','Goatee','Beard'];
 const kit={Blazer:'#364361','Training top':'#347c77','Track jacket':'#16494e'};
 const marks={Unemployed:'search','Former footballer':'ball','Corporate official':'case','Community coach':'cone',Single:'star',Married:'heart'};
 const field=(key,title,value,attrs)=>`<label>${title}<input name="${key}" value="${esc(value)}" ${attrs}></label>`;
@@ -27,8 +28,20 @@ const HAIR={
  'Buzz cut':(h)=>`<path d="M63 104C60 70 80 50 110 50s51 20 48 54c-4-15-11-26-19-32-8 6-17 9-29 9s-21-3-29-9c-8 6-15 17-19 32Z" fill="${h}"/><path d="M64 98c2-24 19-40 46-40s44 16 46 40c-6-13-15-22-25-25-14 5-28 5-42 0-10 3-19 12-25 25Z" fill="#000" opacity=".16"/>`,
  Swept:(h)=>`<path d="M57 110C51 64 78 42 112 42c33 0 55 22 51 64-4-17-10-29-18-37-8 14-22 22-40 24-16 1-30-3-40-12-4 5-6 12-8 29Z" fill="${h}"/><path d="M76 60c11-9 24-13 38-13-12 6-21 14-26 24-4-4-8-8-12-11Z" fill="#6b5540" opacity=".3"/>`,
  Bun:(h)=>`<circle cx="154" cy="68" r="15" fill="${h}"/><path d="M61 108C58 70 80 48 110 48s52 22 50 60c-4-15-9-25-16-32-7 8-17 13-29 14-12 1-24-3-34-10-8 6-16 15-20 28Z" fill="${h}"/>`};
+/* Facial hair is drawn on the face, not added as a decal: a jaw band for a beard,
+   a lip line for a moustache, a chin patch for a goatee. Lips paint over it. */
+const BEARD='M62 110c1 34 19 64 48 78 29-14 47-44 48-78-10 26-24 40-34 44-5 3-9 4-14 4s-9-1-14-4c-10-4-24-18-34-44Z';
+const GOATEE='M98 166c1 13 6 21 12 25 6-4 11-12 12-25-8 5-16 5-24 0Z';
+const LIPLINE='M93 150q8-7 17-2 9-5 17 2-5 8-17 8t-17-8Z';
+function facial(style,h,k){
+ if(style==='Stubble')return {base:`<path d="${BEARD}" fill="${k.deep}" opacity=".26"/><path d="${LIPLINE}" fill="${k.deep}" opacity=".16"/>`,top:''};
+ if(style==='Moustache')return {base:'',top:`<path d="${LIPLINE}" fill="${h}" opacity=".95"/>`};
+ if(style==='Goatee')return {base:`<path d="${GOATEE}" fill="${h}"/>`,top:`<path d="${LIPLINE}" fill="${h}" opacity=".95"/>`};
+ if(style==='Beard')return {base:`<path d="${BEARD}" fill="${h}"/>`,top:`<path d="${LIPLINE}" fill="${h}"/>`};
+ return {base:'',top:''};}
 function portrait(p,bust){
  const u=++portraitTag,k=SKIN[p.skin]||SKIN.Brown,jk=JACKET[p.attire]||JACKET['Track jacket'],style=p.hair||'Short crop',face=HEAD[p.face]||HEAD.Oval,h=`url(#hair${u})`;
+ const fh=facial(p.beard,h,k);
  const view=bust==='head'?'52 34 116 152':bust?'34 24 152 218':'0 0 220 300';
  const wide=p.build==='Broad'?8:p.build==='Lean'?-7:0;
  return `<svg viewBox="${view}" role="img" aria-label="Manager illustration">
@@ -53,6 +66,7 @@ function portrait(p,bust){
  <path d="M61 106c-2 6-1 11 2 14M159 106c2 6 1 11-2 14" stroke="${k.deep}" stroke-width="1.6" opacity=".5" fill="none"/>
  <path d="M158 100c0 24-8 48-22 62-6 6-12 11-18 14 14-4 24-12 32-24 8-12 12-28 12-46 0-19-6-34-17-44 9 7 13 22 13 38Z" fill="${k.shade}" opacity=".42"/>
  <path d="M110 178c9 0 17-6 25-16-6 13-15 21-25 21s-19-8-25-21c8 10 16 16 25 16Z" fill="${k.deep}" opacity=".28"/>
+ ${fh.base}
  <path d="M84 86c6-4 14-5 20-3" stroke="${k.light}" stroke-width="2.6" opacity=".3" fill="none" stroke-linecap="round"/>
  <path d="M104 116c-2 8-2 16 1 21" stroke="${k.shade}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>
  <path d="M116 118c1 7 1 14-1 19" stroke="${k.light}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".45"/>
@@ -72,6 +86,7 @@ function portrait(p,bust){
  <path d="M96 155q14 4 28 0" stroke="${k.deep}" stroke-width="1.5" fill="none" opacity=".5"/>
  <path d="M104 163q6 3 12 0" stroke="${k.light}" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>
  <path d="M100 180q10 4 20 0" stroke="${k.shade}" stroke-width="1.8" fill="none" opacity=".22"/>
+ ${fh.top}
  ${(HAIR[style]||HAIR['Short crop'])(h)}
  <path d="M62 96c14 8 30 11 48 9 5 0 9-1 13-2-16 6-34 8-50 3-5-2-9-5-11-10Z" fill="#000" opacity=".14"/>
  ${p.accessory==='Glasses'?'<g fill="#eaf4ff" fill-opacity=".12" stroke="#1d2733" stroke-width="2.4"><rect x="72" y="102" width="30" height="22" rx="8"/><rect x="118" y="102" width="30" height="22" rx="8"/><path d="M102 111h16M72 108l-9-4M148 108l9-4" fill="none"/></g>':''}
@@ -81,7 +96,7 @@ function portrait(p,bust){
 /* Picture tiles: the art carries the choice, the words carry the meaning. */
 const tile=(cmd,image,eyebrow,title,line,glyph)=>`<button type="button" class="entry-path" data-entry="${cmd}">${art(image)}<span class="entry-path-copy"><small>${eyebrow}</small><b>${title}</b><span>${line}</span></span><i class="entry-path-mark" aria-hidden="true">${icon(glyph)}</i></button>`;
 function visualChoice(key,title,values,p){const swatches=['#f0c4a3','#c18b66','#98603f','#623d30'];
- return `<fieldset class="look-picker"><legend>${title}</legend><div>${values.map((v,i)=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile">${key==='skin'?`<i class="skin-sample" style="background:${swatches[i]}"></i>`:key==='attire'?`<i class="kit-sample" style="background:${kit[v]||'#16494e'}"></i>`:['face','hair','accessory'].includes(key)?portrait({...p,[key]:v},'head'):icon(marks[v]||'team')}<b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
+ return `<fieldset class="look-picker"><legend>${title}</legend><div style="--n:${values.length}">${values.map((v,i)=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile">${key==='skin'?`<i class="skin-sample" style="background:${swatches[i]}"></i>`:['face','hair','beard','accessory'].includes(key)?portrait({...p,[key]:v},'head'):icon(marks[v]||'team')}<b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
 /* Text chips for short lists: no native dropdowns in the studio. */
 function chips(key,title,values,p){return `<fieldset class="look-picker look-chips"><legend>${title}</legend><div>${values.map(v=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile"><b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
 function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0,screen='',generation=0;
@@ -136,16 +151,14 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
   <div class="entry-span">${visualChoice('job','Your work background',Object.keys(W.careers),p)}</div>
   <fieldset class="entry-family" data-family ${p.marital==='Single'?'hidden':''}><legend>Family</legend><label>Children<input type="number" name="count" value="${p.children.length}" min="0" max="12" required></label><div data-children class="entry-kids"></div></fieldset>
  </div>`;}
- function appearance(){return `<div class="entry-fields">
+ function appearance(){return `<div class="entry-fields entry-fields--look">
   ${visualChoice('face','Face shape',W.faces,p)}
   ${visualChoice('skin','Skin tone',W.skins,p)}
   ${visualChoice('hair','Hairstyle',hairStyles,p)}
-  ${visualChoice('attire','Matchday clothing',['Track jacket','Blazer','Training top'],p)}
-  ${visualChoice('accessory','Accessory',['None','Glasses'],p)}
-  ${field('height','Height (cm)',p.height,'type="number" required min="140" max="220"')}
-  ${chips('build','Build',['Lean','Medium','Broad'],p)}
+  ${visualChoice('beard','Facial hair',beardStyles,p)}
+  ${visualChoice('accessory','Accessories',['None','Glasses'],p)}
  </div>`;}
- function review(){return `<div class="entry-review"><h2>Ready to sign</h2><p>${esc(p.name)||'This manager'} takes the licence today.</p><dl class="entry-facts"><div><dt>Look</dt><dd>${esc(p.face)} face · ${esc(p.skin)} · ${esc(p.hair||'Short crop')}</dd></div><div><dt>Matchday kit</dt><dd>${esc(p.attire)}${p.accessory!=='None'?` · ${esc(p.accessory)}`:''}</dd></div><div><dt>Family</dt><dd>${esc(p.marital)}${p.children.length?` · ${p.children.length} ${p.children.length===1?'child':'children'}`:''}</dd></div><div><dt>Starting money</dt><dd>${W.money(g.TLFASeason.salary(p.nation,W.careers[p.job]||0))}</dd></div></dl><p class="entry-lead">${path==='found'?'You start at the district pitch: find players, name the badge, build the ground.':'You start with an interview: a board, a squad and a table to climb.'} The match engine, the calendar and the world outside the ground are the same either way.</p><p class="entry-note">Every fixture this season is played by the same engine: conditions, roles, benches and all.</p></div>`;}
+ function review(){return `<div class="entry-review"><h2>Ready to sign</h2><p>${esc(p.name)||'This manager'} takes the licence today.</p><dl class="entry-facts"><div><dt>Look</dt><dd>${esc(p.face)} face · ${esc(p.skin)} · ${esc(p.hair||'Short crop')}${p.beard&&p.beard!=='None'?` · ${esc(p.beard)}`:''}</dd></div><div><dt>Accessories</dt><dd>${esc(p.accessory||'None')}</dd></div><div><dt>Family</dt><dd>${esc(p.marital)}${p.children.length?` · ${p.children.length} ${p.children.length===1?'child':'children'}`:''}</dd></div><div><dt>Starting money</dt><dd>${W.money(g.TLFASeason.salary(p.nation,W.careers[p.job]||0))}</dd></div></dl><p class="entry-lead">${path==='found'?'You start at the district pitch: find players, name the badge, build the ground.':'You start with an interview: a board, a squad and a table to climb.'} The match engine, the calendar and the world outside the ground are the same either way.</p><p class="entry-note">Every fixture this season is played by the same engine: conditions, roles, benches and all.</p></div>`;}
  function editor(){const titles=['Personal details','Build your appearance','Review your profile'];
   paint('editor',`Manager file / ${steps[step]}`,titles[step],`<div class="entry-studio-grid">${studio()}<form class="entry-form" novalidate><ol class="entry-rail">${steps.map((x,i)=>`<li${i===step?' aria-current="step"':''}><small>0${i+1}</small>${x}</li>`).join('')}</ol>${step===0?personal():step===1?appearance():review()}<div class="entry-actions">${button('previous','Back')}<button type="submit">${step===2?'Begin career':'Next step'}</button></div><p role="status" class="entry-status"></p></form></div>`);
   children();}
@@ -160,7 +173,6 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
   if(step===0){const name=form.querySelector('[name=name]'),age=form.querySelector('[name=age]'),years=+age.value;
    if(!String(p.name||'').trim()){status.textContent='Give the manager a name.';name.focus();return;}
    if(!(years>=18&&years<=90)){status.textContent='Enter an age between 18 and 90.';age.focus();return;}}
-  if(step===1){const height=+p.height;if(!(height>=140&&height<=220)){status.textContent='Enter a height between 140 and 220 cm.';form.querySelector('[name=height]').focus();return;}}
   if(step<2){step++;editor();}else try{create({...p,path});}catch(err){status.textContent=err.message;}});
  panel.addEventListener('click',async e=>{const b=e.target.closest('[data-entry]');if(!b||b===start)return;const cmd=b.dataset.entry;if(cmd==='countries'){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();return;}if(cmd==='region'){region=b.dataset.zone;preview=W.atlas.countries.find(c=>c.continent===region).name;countries();return;}if(cmd==='inspect'){preview=b.dataset.nation;countries();panel.querySelector('.nation-dossier')?.scrollIntoView({block:'nearest'});return;}if(cmd==='confirmCountry'||cmd==='cancelCountry'){if(cmd==='confirmCountry')p.nation=preview;editor();return;}if(cmd==='menu'){if(screen==='splash')revealMenu();else menu();return;}if(cmd==='archive')return archive();if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return paths();if(cmd==='paths')return paths();if(['found','apply'].includes(cmd))return prepare(cmd);if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;step=cmd==='reuse'?2:0;return editor();}if(cmd==='previous'){if(step){step--;editor();}else profiles();}});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
