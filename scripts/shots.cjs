@@ -53,7 +53,8 @@ async function describe(page) {
     const panel = document.getElementById('careerEntry');
     const text = (panel?.innerText || '').replace(/\s+/g, ' ').trim();
     const boxes = [...(panel?.querySelectorAll('button,a,input,select') || [])].filter(el => el.offsetParent !== null).length;
-    return { state: root?.dataset.entry || '', controls: boxes, words: text.slice(0, 220) };
+    const entries = [...(panel?.querySelectorAll('[data-entry]') || [])].map(el => `${el.tagName.toLowerCase()}:${el.dataset.entry}`).slice(0, 14);
+    return { state: root?.dataset.entry || '', controls: boxes, entries, errors: (window.__ltErr || []).slice(0, 3), words: text.slice(0, 220) };
   });
 }
 
@@ -78,6 +79,11 @@ async function main() {
         reducedMotion: 'reduce', colorScheme: 'dark'
       });
       const page = await context.newPage();
+      await page.addInitScript(() => {
+        window.__ltErr = [];
+        addEventListener('error', e => window.__ltErr.push(String(e.message).slice(0, 200)));
+        addEventListener('unhandledrejection', e => window.__ltErr.push('rejection: ' + String((e.reason && e.reason.message) || e.reason).slice(0, 200)));
+      });
       const jsErrors = [];
       page.on('pageerror', e => jsErrors.push(String(e.message).slice(0, 160)));
       const file = path.join(OUT, `${flow.id}-${name}.jpg`);
@@ -94,12 +100,18 @@ async function main() {
         const info = await describe(page);
         await page.screenshot({ path: file, type: 'jpeg', quality: 88 });
         shots++;
-        log(`shot  ${flow.id}-${name}  state=${info.state}  controls=${info.controls}  ${jsErrors.length ? 'JSErrors: ' + jsErrors.slice(0, 2).join(' | ') : ''}`);
+        log(`shot  ${flow.id}-${name}  state=${info.state}  controls=${info.controls}  entries=${info.entries.join(',')}`);
+        if (info.errors.length || jsErrors.length) log(`      errors: ${[...info.errors, ...jsErrors].slice(0, 3).join(' | ')}`);
         log(`      words: ${info.words}`);
       } catch (err) {
         fails++;
         log(`FAIL  ${flow.id}-${name}  ${String(err.message).split('\n')[0]}`);
-        try { const info = await describe(page); log(`      state=${info.state}  controls=${info.controls}  words: ${info.words}`); } catch {}
+        try {
+          const info = await describe(page);
+          log(`      state=${info.state}  controls=${info.controls}  entries=${info.entries.join(',')}`);
+          if (info.errors.length || jsErrors.length) log(`      errors: ${[...info.errors, ...jsErrors].slice(0, 3).join(' | ')}`);
+          log(`      words: ${info.words}`);
+        } catch {}
         try { await page.screenshot({ path: file, type: 'jpeg', quality: 88 }); } catch {}
       }
       await context.close();
