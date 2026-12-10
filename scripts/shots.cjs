@@ -35,8 +35,8 @@ const FLOWS = [
   { id: '01-splash', note: 'boot screen, as the app opens', state: 'splash', steps: [] },
   { id: '02-career-centre', note: 'the save select', state: 'menu', steps: [{ click: '[data-entry="menu"]', state: 'menu' }] },
   { id: '03-two-roads', note: 'new game, path choice', state: 'paths', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }] },
-  { id: '04-manager-file', note: 'character creation', state: null, steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]' }] },
-  { id: '05-world-guide', note: 'nation dossier', state: null, steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]' }, { click: '[data-entry="countries"]' }] }
+  { id: '04-manager-file', note: 'character creation', state: 'editor', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]', state: 'profiles' }, { click: '[data-entry="blank"]', state: 'editor' }] },
+  { id: '05-world-guide', note: 'nation dossier', state: 'countries', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]', state: 'profiles' }, { click: '[data-entry="blank"]', state: 'editor' }, { click: '[data-entry="countries"]', state: 'countries' }] }
 ];
 
 async function waitForServer(url, ms = 40000) {
