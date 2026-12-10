@@ -1,6 +1,13 @@
-/* Screenshot harness. Drives the real app in a real browser and writes pictures plus a report.
-   The report matters as much as the pictures: it says which state each frame is in and what broke.
-   Run in CI (see .github/workflows/screens.yml), or locally where a browser exists. */
+/* Screenshot harness. Drives the real app in a real browser and returns pictures plus a report.
+   The report matters as much as the pictures: it says which state each frame is in, and what broke.
+
+   Run in CI (see .github/workflows/screens.yml); artifacts are unreachable from this workspace,
+   so the runner commits the folder back over git instead. Locally: node scripts/shots.cjs [ids]
+
+   Notes learned the hard way:
+   - Artifact upload skips dot directories.
+   - The offline worker reloads the page once on a fresh profile, which undoes a click, so
+     service workers are blocked here and every step re-asserts the state it means to reach. */
 'use strict';
 const { spawn } = require('node:child_process');
 const path = require('node:path');
@@ -20,16 +27,16 @@ const VIEWPORTS = {
   phone: { width: 390, height: 844, deviceScaleFactor: 2 }
 };
 
-/* A flow is a name, the state it should end in, and the buttons that get it there.
-   Clicks go through element.click() rather than the mouse, so an overlapping decoration
-   cannot swallow the press and silently photograph the same screen again. */
+/* A flow is a name, the state it should end in, and the presses that get it there.
+   Clicks go through element.click() so an overlapping decoration cannot swallow the press
+   and silently photograph the same screen again. */
 const FLOWS = [
-  { id: '00-probe', note: 'diagnostic: what the entry shell really is', steps: [], probe: true },
-  { id: '01-splash', state: 'splash', note: 'boot screen, as the app opens', steps: [] },
-  { id: '02-career-centre', state: 'menu', note: 'the save select', steps: ['[data-entry="menu"]'] },
-  { id: '03-two-roads', state: 'paths', note: 'new game, path choice', steps: ['[data-entry="menu"]', '[data-entry="new"]'] },
-  { id: '04-manager-file', state: null, note: 'character creation', steps: ['[data-entry="menu"]', '[data-entry="new"]', '[data-entry="found"]'] },
-  { id: '05-world-guide', state: null, note: 'nation dossier', steps: ['[data-entry="menu"]', '[data-entry="new"]', '[data-entry="found"]', '[data-entry="countries"]'] }
+  { id: '00-probe', note: 'diagnostic: what the entry shell really is', probe: true, steps: [] },
+  { id: '01-splash', note: 'boot screen, as the app opens', state: 'splash', steps: [] },
+  { id: '02-career-centre', note: 'the save select', state: 'menu', steps: [{ click: '[data-entry="menu"]', state: 'menu' }] },
+  { id: '03-two-roads', note: 'new game, path choice', state: 'paths', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }] },
+  { id: '04-manager-file', note: 'character creation', state: null, steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]' }] },
+  { id: '05-world-guide', note: 'nation dossier', state: null, steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]' }, { click: '[data-entry="countries"]' }] }
 ];
 
 async function waitForServer(url, ms = 40000) {
@@ -47,16 +54,56 @@ async function freeze(page) {
   await page.waitForTimeout(300);
 }
 
+async function press(page, step) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await page.waitForSelector(step.click, { timeout: 8000 });
+      await page.$eval(step.click, el => el.click());
+    } catch {}
+    if (!step.state) { await page.waitForTimeout(450); return; }
+    try {
+      await page.waitForFunction(s => document.getElementById('careerStart')?.dataset.entry === s, step.state, { timeout: 4000 });
+      return;
+    } catch {}
+  }
+  throw new Error(`could not reach state "${step.state}" through ${step.click}`);
+}
+
 /* What is on the glass, in words, so a wrong frame cannot pass as a right one. */
 async function describe(page) {
   return page.evaluate(() => {
     const root = document.getElementById('careerStart');
     const panel = document.getElementById('careerEntry');
     const text = (panel?.innerText || '').replace(/\s+/g, ' ').trim();
-    const boxes = [...(panel?.querySelectorAll('button,a,input,select') || [])].filter(el => el.offsetParent !== null).length;
+    const controls = [...(panel?.querySelectorAll('button,a,input,select') || [])].filter(el => el.offsetParent !== null).length;
     const entries = [...(panel?.querySelectorAll('[data-entry]') || [])].map(el => `${el.tagName.toLowerCase()}:${el.dataset.entry}`).slice(0, 14);
-    return { state: root?.dataset.entry || '', controls: boxes, entries, errors: (window.__ltErr || []).slice(0, 3), words: text.slice(0, 220) };
+    return { state: root?.dataset.entry || '', controls, entries, errors: (window.__ltErr || []).slice(0, 3), words: text.slice(0, 200) };
   });
+}
+
+async function probe(browser) {
+  const context = await browser.newContext({ viewport: VIEWPORTS.desktop, reducedMotion: 'reduce', serviceWorkers: 'block' });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/`, { waitUntil: 'load', timeout: 60000 });
+  await page.waitForSelector('#careerEntry [data-entry]', { timeout: 30000 });
+  let findings = [];
+  try {
+    findings = await page.evaluate(async () => {
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      const out = [];
+      const starts = [...document.querySelectorAll('[id="careerStart"]')];
+      const panels = [...document.querySelectorAll('[id="careerEntry"]')];
+      out.push(`careerStart nodes=${starts.length} careerEntry nodes=${panels.length}`);
+      starts.forEach((st, i) => out.push(` start[${i}] entry=${st.dataset.entry} html=${st.innerHTML.length} visible=${st.offsetParent !== null}`));
+      panels.forEach((p, i) => out.push(` panel[${i}] html=${p.innerHTML.length} buttons=${p.querySelectorAll('[data-entry]').length} parent=${p.parentElement?.id || p.parentElement?.tagName}`));
+      const btn = document.querySelector('[data-entry="menu"]');
+      if (btn) { btn.click(); await sleep(600); }
+      out.push(`after press: starts=${starts.map(s => s.dataset.entry).join('/')}`);
+      return out;
+    });
+  } catch (err) { log(`probe stopped: ${String(err.message).split('\n')[0]}`); }
+  findings.forEach(f => log(`probe ${f}`));
+  await context.close();
 }
 
 async function main() {
@@ -74,61 +121,26 @@ async function main() {
 
   for (const flow of FLOWS) {
     if (want.length && !want.some(w => flow.id.includes(w))) continue;
-    if (flow.probe) {
-      const context = await browser.newContext({ viewport: VIEWPORTS.desktop, reducedMotion: 'reduce' });
-      const page = await context.newPage();
-      await page.goto(`${BASE}/`, { waitUntil: 'load', timeout: 60000 });
-      await page.waitForSelector('#careerEntry [data-entry]', { timeout: 30000 });
-      let findings = [];
-      try {
-      findings = await page.evaluate(async () => {
-        const sleep = ms => new Promise(r => setTimeout(r, ms));
-        const out = [];
-        const starts = [...document.querySelectorAll('[id="careerStart"]')];
-        const panels = [...document.querySelectorAll('[id="careerEntry"]')];
-        out.push(`careerStart nodes=${starts.length} careerEntry nodes=${panels.length}`);
-        starts.forEach((st, i) => out.push(` start[${i}] entry=${st.dataset.entry} html=${st.innerHTML.length} visible=${st.offsetParent !== null}`));
-        panels.forEach((p, i) => out.push(` panel[${i}] html=${p.innerHTML.length} entryButtons=${p.querySelectorAll('[data-entry]').length} parent=${p.parentElement?.id || p.parentElement?.tagName}`));
-        const btns = [...document.querySelectorAll('[data-entry="menu"]')];
-        out.push(`menu buttons=${btns.length}`);
-        for (const b of btns) {
-          b.click();
-          await sleep(500);
-          out.push(` after .click(): starts=${starts.map(s => s.dataset.entry).join('/')}`);
-        }
-        document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-        await sleep(500);
-        out.push(` after Enter: starts=${starts.map(s => s.dataset.entry).join('/')}`);
-        return out;
-      });
-      } catch (err) { log(`probe FAILED: ${String(err.message).split('\n')[0]}`); }
-      findings.forEach(f => log(`probe ${f}`));
-      await context.close();
-      continue;
-    }
+    if (flow.probe) { await probe(browser); continue; }
+
     for (const [name, vp] of Object.entries(VIEWPORTS)) {
       const context = await browser.newContext({
         viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.deviceScaleFactor,
-        reducedMotion: 'reduce', colorScheme: 'dark'
+        reducedMotion: 'reduce', colorScheme: 'dark', serviceWorkers: 'block'
       });
       const page = await context.newPage();
+      const jsErrors = [];
+      page.on('pageerror', e => jsErrors.push(String(e.message).slice(0, 160)));
       await page.addInitScript(() => {
         window.__ltErr = [];
         addEventListener('error', e => window.__ltErr.push(String(e.message).slice(0, 200)));
         addEventListener('unhandledrejection', e => window.__ltErr.push('rejection: ' + String((e.reason && e.reason.message) || e.reason).slice(0, 200)));
       });
-      const jsErrors = [];
-      page.on('pageerror', e => jsErrors.push(String(e.message).slice(0, 160)));
       const file = path.join(OUT, `${flow.id}-${name}.jpg`);
       try {
         await page.goto(`${BASE}/`, { waitUntil: 'load', timeout: 60000 });
         await page.waitForSelector('#careerEntry [data-entry]', { timeout: 30000 });
-        for (const sel of flow.steps) {
-          await page.waitForSelector(sel, { timeout: 8000 });
-          await page.$eval(sel, el => el.click());
-          await page.waitForTimeout(320);
-        }
+        for (const step of flow.steps) await press(page, step);
         if (flow.state) await page.waitForFunction(s => document.getElementById('careerStart')?.dataset.entry === s, flow.state, { timeout: 8000 });
         await freeze(page);
         const info = await describe(page);
@@ -154,7 +166,7 @@ async function main() {
 
   await browser.close();
   server.kill();
-  log(`\n${shots} shots, ${fails} failed, ${VIEWPORTS.desktop.width}x${VIEWPORTS.desktop.height} and ${VIEWPORTS.phone.width}x${VIEWPORTS.phone.height}`);
+  log(`\n${shots} shots, ${fails} failed, desktop ${VIEWPORTS.desktop.width}x${VIEWPORTS.desktop.height}, phone ${VIEWPORTS.phone.width}x${VIEWPORTS.phone.height}`);
   fs.writeFileSync(path.join(OUT, 'report.txt'), lines.join('\n') + '\n');
   if (!shots) process.exit(1);
 }
