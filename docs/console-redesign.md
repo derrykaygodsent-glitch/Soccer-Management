@@ -50,14 +50,14 @@ not only the world screens: it is the face the owner rejected.
 **Space.** 4px base. Layout gaps at 24, 32 and 48. Screen gutter `clamp(16px, 3vw, 40px)`. Vertical rhythm is a
 single scale: 4, 8, 12, 18, 26, 38, 56.
 
-**Surfaces, three devices only.**
+**Surfaces, three devices.**
 
-1. **The scene.** Full bleed art or a drawn SVG, with a tuned gradient for legibility.
-2. **The glass.** A translucent darkening over a scene, used only to hold type or a HUD. Never a card.
-3. **The grid.** Tables, and only tables, keep ruled rows and cells.
-
-There are no filled panels, no rounded boxes, no dividers, no hairlines. If two things need separating the tools are
-space, type size and alignment.
+1. **The photograph.** A cinematic still carries the screen. This comes first, always.
+2. **The glass.** A translucent panel that holds an object: a hub, a continue block, a tile. Panels may carry a
+   hairline at 13 per cent white and a matched corner radius. This is the owner's ruling of 25 November: cards are
+   fine where the whole screen is beautiful. The earlier ban on cards and borders is relaxed by that answer, and the
+   flat variant is kept behind `#careerStart.is-flat` in case they want it back.
+3. **The grid.** Tables, and only tables, keep ruled rows and cells. A rule used as decoration is still wrong.
 
 **Motion, six named moves and nothing else.**
 
@@ -71,6 +71,19 @@ space, type size and alignment.
 | `whisper` | ambient drift in a scene image | 40s loop |
 
 `prefers-reduced-motion` turns all six into instant states except `whisper`, which stops.
+
+## The imagery
+
+The world is a fictional West African coastal nation, and the pictures say so: a young manager looking down at a
+floodlit ground, a family compound at dusk, a club office with framed team photographs, a dressing room with hooped
+shirts, a dusty pitch between low buildings, a fork in a red earth road. Register: dusk, deep teal shadows, warm
+highlights, film grain, no readable text and no logos in frame.
+
+These are generated stills kept in `src/media/world-*.jpg`, sized for their job (760 by 507 for thumbnails, 1680 wide
+for the hero) and embedded once each by `build.cjs`. They are the reference's world, not the reference's pictures.
+
+**Fonts.** Inter carries every word of the interface. Kalam 700 is used for exactly one thing, the painted third line
+of the main menu headline, because the reference's accent line is a brush script and nothing in the build had one.
 
 ## The kit
 
@@ -128,3 +141,9 @@ selection and a single back line returns.
 4. **The club screens**, then **matchday**, then the last two world layer screens (the Wire, Health and legacy).
 5. **Retire the old CSS** as each screen moves: `entry.css`, the `org-*` rules and the `sq-*` rules are deleted
    screen by screen, not left underneath.
+
+**Done so far.** The splash and the main menu (front door) are on this language. The main menu is the composition of
+the owner's reference: bar with mark, nav, identity chip and badge, three line headline with a painted accent line,
+accent barred paragraph, four hubs with photographs, the continue panel and a strip of photo tiles. On the phone it is
+its own arrangement: photograph band, headline, continue at the thumb, hubs with pictures and no sentences, tiles as a
+scroll strip.

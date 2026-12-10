@@ -129,7 +129,7 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
   const cont=recent?`<button type="button" class="fd-continue" data-entry="resume" data-id="${esc(recent.id)}"><span class="fd-continue-face" aria-hidden="true">${portrait(recent.profile,'head')}</span><span class="fd-continue-copy"><small>Continue career</small><b>${esc(recent.club?recent.club.name:'Between clubs')}</b><span>Day ${recent.day} · ${esc(W.date(recent.day))}</span></span><span class="fd-continue-go" aria-hidden="true">${icon('go')}</span></button>`
    :`<button type="button" class="fd-continue fd-continue--empty" data-entry="new"><span class="fd-continue-copy"><small>No career on this device</small><b>Your dugout is waiting</b><span>Start a new game · Season 2026-27</span></span><span class="fd-continue-go" aria-hidden="true">${icon('go')}</span></button>`;
   paint('menu','Career centre','',`
-   <div class="fd-hero" aria-hidden="true">${art('ground')}</div>
+   <div class="fd-hero" aria-hidden="true">${art('hero')}</div>
    <header class="fd-bar">
     <span class="fd-logo">${mark(34)}<span class="fd-logo-copy"><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
     <nav class="fd-nav" aria-label="Main menu">${tabs.map(([c,l],i)=>`<button type="button" class="fd-tab${i===0?' is-on':''}" data-entry="${c}">${l}</button>`).join('')}</nav>
@@ -142,20 +142,20 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
      <p class="fd-blurb">Build a life, chase opportunities, manage clubs and leave a legacy, in a world where every fixture is played by the same engine.</p>
     </div>
     <nav class="fd-hubs" aria-label="Where to go">
-     ${hub('blank','Life','Your manager, your home, the people around you.','terrace','home')}
-     ${hub('paths','Career','Apply for a job, or found a club of your own.','pressroom','case')}
-     ${hub('found','Club','The district pitch: players, badge, ground, board.','dressing','shield')}
-     ${hub('archive','Saves','Every career on this device, ready to pick up.','silverware','bookmark')}
+     ${hub('blank','Life','Your manager, your home, the people around you.','life','home')}
+     ${hub('paths','Career','Apply for a job, or found a club of your own.','career','case')}
+     ${hub('found','Club','The district pitch: players, badge, ground, board.','club','shield')}
+     ${hub('archive','Saves','Every career on this device, ready to pick up.','trophy','bookmark')}
     </nav>
    </div>
    <div class="fd-foot">
     ${cont}
     <ul class="fd-tiles">
-     <li>${tile('apply','Find a job','briefing','search')}</li>
-     <li>${tile('found','Start a club','training','cone')}</li>
-     <li>${tile('paths','Two roads','quayside','swap')}</li>
-     <li>${tile('blank','Manager file','dressing','pencil')}</li>
-     <li>${tile('archive','Career files','silverware','bookmark')}</li>
+     <li>${tile('apply','Find a job','job','search')}</li>
+     <li>${tile('found','Start a club','pitch','cone')}</li>
+     <li>${tile('paths','Two roads','roads','swap')}</li>
+     <li>${tile('blank','Manager file','club','pencil')}</li>
+     <li>${tile('archive','Career files','trophy','bookmark')}</li>
     </ul>
    </div>`,{head:false,bare:true});
  }

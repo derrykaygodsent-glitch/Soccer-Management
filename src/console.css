@@ -194,7 +194,9 @@
   background:none;
 }
 /* The photograph comes from office.css, so it is embedded once. The scrim rides on ::after. */
-#careerStart[data-entry="splash"] #careerScene{background-position:center 46%;background-size:cover}
+#careerStart[data-entry="splash"] #careerScene{
+  background:url('data:image/jpeg;base64,{{WORLD_TUNNEL}}') center 46%/cover no-repeat;
+}
 #careerStart[data-entry="splash"] #careerScene::before{display:none}
 #careerStart[data-entry="splash"] #careerScene::after{
   content:'';
@@ -648,10 +650,10 @@
   #careerStart[data-entry="menu"] .fd-nav{grid-column:1/-1;grid-row:2;overflow-x:auto;scrollbar-width:none;gap:2px;padding:2px 0 4px;margin-inline:-4px}
   #careerStart[data-entry="menu"] .fd-nav::-webkit-scrollbar{display:none}
   #careerStart[data-entry="menu"] .fd-tab{padding:7px 11px;font-size:11.5px}
-  #careerStart[data-entry="menu"] .fd-hero img{object-position:56% 40%}
+  #careerStart[data-entry="menu"] .fd-hero img{object-position:50% 58%}
   #careerStart[data-entry="menu"] .fd-hero::after{
     background:
-      linear-gradient(180deg,#04100f8a 0%,#04100f2e 18%,#04100f9c 36%,#04100fe8 52%,#04100ffb 64%,#04100f 78%);
+      linear-gradient(180deg,#04100f73 0%,#04100f24 22%,#04100f7a 42%,#04100fe0 56%,#04100ffa 66%,#04100f 80%);
   }
   #careerStart[data-entry="menu"] .fd-body{display:contents}
   #careerStart[data-entry="menu"] .fd-foot{display:contents}
@@ -667,11 +669,13 @@
   #careerStart[data-entry="menu"] .fd-blurb{font-size:12px;max-width:none;padding-left:11px;border-left-width:2px}
   #careerStart[data-entry="menu"] .fd-continue{grid-row:4;margin:0 var(--gutter) 10px}
   #careerStart[data-entry="menu"] .fd-hubs{grid-row:5;gap:7px;padding:0 var(--gutter);align-content:start}
-  #careerStart[data-entry="menu"] .fd-hub{grid-template-columns:auto minmax(0,1fr) auto;padding:9px 11px;gap:10px}
-  #careerStart[data-entry="menu"] .fd-hub-photo{display:none}
+  #careerStart[data-entry="menu"] .fd-hub{grid-template-columns:auto minmax(0,1fr) auto auto;padding:8px 10px;gap:10px}
+  /* the phone rows trade their sentence for a picture */
+  #careerStart[data-entry="menu"] .fd-hub-copy small{display:none}
+  #careerStart[data-entry="menu"] .fd-hub-photo{display:block;width:60px;height:38px;border-radius:6px;order:3}
   #careerStart[data-entry="menu"] .fd-hub-mark{width:32px;height:32px;border-radius:8px}
   #careerStart[data-entry="menu"] .fd-hub-mark svg{width:17px;height:17px}
-  #careerStart[data-entry="menu"] .fd-hub-copy b{font-size:14.5px}
+  #careerStart[data-entry="menu"] .fd-hub-copy b{font-size:15px}
   #careerStart[data-entry="menu"] .fd-hub-copy small{font-size:10.5px;line-height:1.35}
   #careerStart[data-entry="menu"] .fd-tiles{
     grid-row:6;
