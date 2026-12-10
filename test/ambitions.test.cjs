@@ -1,0 +1,85 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
+const W = require('../src/manager-life'), A = require('../src/ambitions'), F = require('../src/fa-season'), H = require('../src/household');
+const profile = extra => ({
+  name: 'Jo', age: 28, gender: 'Female', nation: 'Espanya', job: 'Corporate official', marital: 'Single', children: [],
+  skin: 'Brown', face: 'Oval', hair: 'Short crop', beard: 'None', height: 174, build: 'Medium', attire: 'Track jacket', accessory: 'None',
+  ...extra
+});
+const base = W.careers['Corporate official'];
+
+test('there are six beginnings, each with its own road, money, standing and photograph', () => {
+  const list = A.list;
+  assert.equal(list.length, 6, 'six beginnings');
+  assert.equal(new Set(list.map(a => a.id)).size, 6, 'every id is unique');
+  for (const a of list) {
+    assert.ok(['found', 'apply'].includes(a.path), `${a.id} takes a real road`);
+    assert.ok(a.cash > 0 && a.cash <= 2, `${a.id} scales starting money`);
+    assert.ok(a.reputation >= 1 && a.reputation <= 100, `${a.id} sets a standing`);
+    for (const field of ['label', 'eyebrow', 'line', 'short', 'photo']) assert.ok(String(a[field] || '').trim(), `${a.id} has a ${field}`);
+  }
+  assert.equal(new Set(list.map(a => a.label)).size, 6, 'no two cards say the same thing');
+});
+
+test('the two beginnings that need systems we do not have yet say so on the card', () => {
+  const reach = A.list.filter(a => a.reach);
+  assert.deepEqual(reach.map(a => a.id).sort(), ['global', 'staff'], 'only the staff and global beginnings flag what comes later');
+  for (const a of reach) assert.match(a.reach, /open later|comes later|later/, 'the note is about the future, not a promise now');
+});
+
+test('a beginning chooses the road, and forcing a road cannot leave a career without boards', () => {
+  assert.equal(A.conditions('own').path, 'found');
+  assert.equal(A.conditions('grassroots').path, 'found');
+  assert.equal(A.conditions('existing').path, 'apply');
+  assert.equal(A.conditions('existing').intro, true, 'a club beginning opens board introductions');
+  assert.equal(A.conditions('own').intro, false, 'a founder has no board waiting');
+  assert.equal(A.conditions('existing', 'found').path, 'found', 'the chosen road wins');
+  assert.equal(A.conditions('own', 'apply').intro, true, 'any apply road keeps its invitations');
+  const legacy = A.conditions(undefined, 'apply');
+  assert.equal(legacy.path, 'apply', 'a career made before ambitions keeps its road');
+  assert.equal(legacy.intro, true);
+  assert.equal(A.conditions('not-a-real-beginning').path, 'found', 'an unknown id falls back, it never throws');
+});
+
+test('the beginning and the circumstances reach the career: money, standing, introductions, home', () => {
+  const wanted = Math.round(F.salary('Espanya', base) * 0.6 * 1.5);
+  const founder = W.create(profile({ ambition: 'grassroots', circumstances: { money: 'comfortable', home: 'owned' } }), 'founder');
+  assert.equal(founder.profile.ambition, 'grassroots');
+  assert.equal(founder.profile.path, 'found');
+  assert.equal(founder.profile.circumstances.home, 'owned');
+  assert.equal(founder.cash, wanted, 'money is the background pay, scaled by the beginning and by what you arrive with');
+  assert.equal(founder.media.reputation, 44, 'the beginning sets your standing');
+  assert.equal(founder.boardIntroductions, false);
+
+  const hired = W.create(profile({ ambition: 'existing', circumstances: { money: 'steady', home: 'rented' } }), 'hired');
+  assert.equal(hired.profile.path, 'apply');
+  assert.equal(hired.boardIntroductions, true);
+  assert.equal(hired.media.reputation, 58);
+  assert.ok(hired.cash > founder.cash, 'an established club beginning starts with more behind it than a district pitch');
+
+  const thin = W.create(profile({ ambition: 'unemployed', circumstances: { money: 'thin', home: 'rented' } }), 'thin');
+  assert.equal(thin.cash, Math.round(F.salary('Espanya', base) * 0.55 * 0.7), 'thin money is thin');
+});
+
+test('where you live decides the weekly household bill, and it is the number the career carries', () => {
+  const a = W.create(profile({ ambition: 'own', circumstances: { money: 'steady', home: 'family' } }), 'a');
+  const b = W.create(profile({ ambition: 'own', circumstances: { money: 'steady', home: 'owned' } }), 'b');
+  const flat = F.rate(a, 'Espanya', 25);
+  assert.equal(a.profile.circumstances.home, 'family');
+  assert.equal(b.profile.circumstances.home, 'owned');
+  assert.ok(H.read(a) && H.read(b), 'both careers open a household account');
+  assert.equal(A.homeFactor({ home: 'family' }), 0.7);
+  assert.equal(A.homeFactor({ home: 'owned' }), 1.3);
+  assert.equal(A.homeLabel({ home: 'owned' }), 'Your own place');
+  assert.ok(flat > 0, 'the household rate is real money');
+  assert.equal(A.summary({ money: 'thin', home: 'family' }), 'Family home, thin money');
+});
+
+test('the front door offers all six beginnings and the rail names the four steps', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'career-entry.js'), 'utf8');
+  assert.ok(src.includes("AMB.list.map(a=>"), 'the screen draws its cards from the ambition list, not from copy written into the screen');
+  assert.ok(src.includes("['Starting ambition','Create manager','Starting circumstances','Confirm and start']"), 'the four steps are named');
+  for (const cmd of ['pickAmbition', 'chooseAmbition', 'toConfirm', 'backToCircumstances']) assert.ok(src.includes(`cmd==='${cmd}'`), `${cmd} is wired`);
+  assert.ok(!src.includes("'Two roads'"), 'the two road tile is gone, because the choice is no longer two roads');
+  assert.ok(!src.includes('paths()'), 'the old two road screen is gone');
+});

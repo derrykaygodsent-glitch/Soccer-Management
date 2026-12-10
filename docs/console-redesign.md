@@ -180,3 +180,22 @@ its photograph and its place; it loses the arrow, dims the photograph and prints
 reason in the description line. Nothing disappears, because a first timer should see
 what the game contains and what it will give them.
 
+
+## The six beginnings
+
+The career setup is one journey in four steps: Starting ambition, Create manager, Starting circumstances, Confirm and start. A beginning is not a label. It sets the road you take, the money you arrive with, your standing with boards, and whether a board already knows your name.
+
+| Beginning | Road | Starting money | Standing |
+|---|---|---|---|
+| Start from the Grassroots | found a club | 0.6 of your background pay | 44 |
+| Find a Job in Football | apply | 0.8 | 46 |
+| Start Unemployed | apply | 0.55 | 40 |
+| Manage an Existing Club | apply | 1.25 | 58 |
+| Start Your Own Club | found a club | 1 | 50 |
+| The Global Journey | apply | 1.5 | 52 |
+
+Starting circumstances then scale what you carry in: money (thin, steady, comfortable at 0.7, 1, 1.5) and where you live (family home, rented flat, your own place at 0.7, 1, 1.3 of the weekly household bill). Both are applied when the career is created, printed on the confirm screen before you begin, and stored on the profile so the manager file can show where you started and where you live.
+
+Two beginnings need systems the game does not have yet, and say so on their cards rather than pretending: staff roles for Find a Job in Football, and short term contracts abroad for The Global Journey. Both open the manager route in the meantime. When those systems exist, the cards stop needing the note.
+
+The front door no longer offers two roads. Its tiles that used to promise one now open the six beginnings with the matching card already chosen: Find a job chooses Find a Job in Football, Start a club chooses Start Your Own Club, and the third tile is named Starting ambition.

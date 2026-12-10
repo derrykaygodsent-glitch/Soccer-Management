@@ -46,6 +46,7 @@ const BUILD_A_CAREER = [
   { type: { sel: 'input[name="name"]', text: 'Marco Silvestri' } },
   { click: '.entry-form button[type="submit"]' },
   { click: '.entry-form button[type="submit"]' },
+  { click: '[data-entry="toConfirm"]', state: 'confirm' },
   { click: '.entry-form button[type="submit"]' },
   { run: BACK_TO_CENTRE, state: 'menu' }
 ];
@@ -58,13 +59,14 @@ const FLOWS = [
   { id: '01-splash', note: 'boot screen, as the app opens', state: 'splash', steps: [] },
   { id: '02-career-centre', note: 'the save select', state: 'menu', steps: [{ click: '[data-entry="menu"]', state: 'menu' }] },
   { id: '02b-career-centre-with-a-career', note: 'the save select with a real save', state: 'menu',
-    steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]', state: 'profiles' }, ...BUILD_A_CAREER] },
+    steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'ambitions' }, { click: '[data-entry="chooseAmbition"]', state: 'profiles' }, ...BUILD_A_CAREER] },
   { id: '02c-menu-flat', note: 'the same menu without panels, our flat grammar', state: 'menu',
-    steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]', state: 'profiles' }, ...BUILD_A_CAREER,
+    steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'ambitions' }, { click: '[data-entry="chooseAmbition"]', state: 'profiles' }, ...BUILD_A_CAREER,
             { run: "document.getElementById('careerStart').classList.add('is-flat')" }] },
-  { id: '03-two-roads', note: 'new game, path choice', state: 'paths', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }] },
-  { id: '04-manager-file', note: 'character creation', state: 'editor', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]', state: 'profiles' }, { click: '[data-entry="blank"]', state: 'editor' }] },
-  { id: '05-world-guide', note: 'nation dossier', state: 'countries', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]', state: 'profiles' }, { click: '[data-entry="blank"]', state: 'editor' }, { click: '[data-entry="countries"]', state: 'countries' }] }
+  { id: '03-starting-ambition', note: 'new game, six beginnings', state: 'ambitions', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'ambitions' }] },
+  { id: '03b-starting-circumstances', note: 'the money and the home you begin with', state: 'circumstances', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'ambitions' }, { click: '[data-entry="chooseAmbition"]', state: 'profiles' }, { click: '[data-entry="blank"]', state: 'editor' }, { type: { sel: 'input[name="name"]', text: 'Marco Silvestri' } }, { click: '.entry-form button[type="submit"]' }, { click: '.entry-form button[type="submit"]', state: 'circumstances' }] },
+  { id: '04-manager-file', note: 'character creation', state: 'editor', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'ambitions' }, { click: '[data-entry="chooseAmbition"]', state: 'profiles' }, { click: '[data-entry="blank"]', state: 'editor' }] },
+  { id: '05-world-guide', note: 'nation dossier', state: 'countries', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'ambitions' }, { click: '[data-entry="chooseAmbition"]', state: 'profiles' }, { click: '[data-entry="blank"]', state: 'editor' }, { click: '[data-entry="countries"]', state: 'countries' }] }
 ];
 
 async function waitForServer(url, ms = 40000) {

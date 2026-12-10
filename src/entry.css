@@ -311,3 +311,48 @@
 @media (prefers-reduced-motion:reduce){
  #careerEntry .nation-word,#careerEntry .nation-capital{animation:none!important;opacity:1;transform:none}
 }
+
+/* ---- six beginnings ------------------------------------------------------ */
+#careerStart[data-entry=ambitions] #careerEntry{max-width:92rem}
+#careerStart[data-entry=circumstances] #careerEntry,#careerStart[data-entry=confirm] #careerEntry{max-width:78rem}
+#careerEntry .entry-steps{display:flex;flex-wrap:wrap;gap:clamp(9px,1.2vw,20px);margin:0;padding:0;list-style:none;font:650 clamp(.72rem,.94vw,.84rem)/1.2 var(--ui-font-ui);letter-spacing:.01em;color:#7e9a92}
+#careerEntry .entry-steps li{display:flex;align-items:baseline;gap:.42em}
+#careerEntry .entry-steps li small{font:700 .92em/1 var(--ui-font-display);letter-spacing:.06em;color:#6d8a83}
+#careerEntry .entry-steps li[aria-current]{color:#f4faef}
+#careerEntry .entry-steps li[aria-current] small{color:var(--ui-lime)}
+#careerEntry .entry-ambitions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(clamp(7.4rem,19.4vh,12.4rem),1fr);gap:clamp(8px,1vw,14px);flex:1 1 auto;min-height:0}
+#careerEntry .entry-ambition{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:0;padding:clamp(11px,1.2vw,17px);font:inherit;text-align:left;border:0;border-radius:12px;background:#0c1f21;color:#f4f9ef;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff16;transition:box-shadow .16s ease}
+#careerEntry .entry-ambition img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .42s cubic-bezier(.2,.7,.3,1)}
+#careerEntry .entry-ambition::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#05130f14,#05130f8a 46%,#05130ff2)}
+#careerEntry .entry-ambition:hover img{transform:scale(1.05)}
+#careerEntry .entry-ambition.is-chosen{box-shadow:inset 0 0 0 2px var(--ui-lime),0 14px 30px #04100f70}
+#careerEntry .entry-ambition:focus-visible{outline:2px solid var(--ui-lime);outline-offset:2px}
+#careerEntry .entry-ambition-copy{display:grid;gap:.24rem;max-width:34ch}
+#careerEntry .entry-ambition-copy small{font:700 .58rem/1.2 var(--ui-font-ui);letter-spacing:.19em;text-transform:uppercase;color:#b7dcc4}
+#careerEntry .entry-ambition-copy b{font:700 clamp(1rem,1.34vw,1.26rem)/1.05 var(--ui-font-display);letter-spacing:.011em}
+#careerEntry .entry-ambition-copy span{color:#d5e5dd;font-size:clamp(.72rem,.82vw,.82rem);line-height:1.35}
+#careerEntry .entry-ambition-copy em{display:none}
+#careerEntry .entry-ambition-tick{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid #ffffffa8;background:#05130f9e;color:#0b1b12;backdrop-filter:blur(4px);transition:background .14s ease,border-color .14s ease}
+#careerEntry .entry-ambition-tick svg{width:15px;height:15px;opacity:0;transition:opacity .14s ease}
+#careerEntry .entry-ambition.is-chosen .entry-ambition-tick{background:var(--ui-lime);border-color:var(--ui-lime)}
+#careerEntry .entry-ambition.is-chosen .entry-ambition-tick svg{opacity:1}
+#careerEntry .entry-ambition-foot{display:flex;margin-top:auto;align-items:flex-end;justify-content:space-between;gap:clamp(12px,2vw,28px);flex-wrap:wrap}
+#careerEntry .entry-ambition-note{display:flex;gap:10px;align-items:flex-start;margin:0;max-width:66ch;color:#c9dbd2;font-size:.86rem;line-height:1.45}
+#careerEntry .entry-ambition-note .hc-icon{width:17px;height:17px;margin-top:2px;color:#b9e08f}
+#careerEntry .entry-ambition-note b{color:#f2f9ec}
+#careerEntry .entry-ambition-note em{display:block;margin-top:4px;color:#b9d6c2;font-style:italic;font-size:.79rem;line-height:1.35}
+#careerEntry .entry-circumstances{display:grid;margin-block:auto;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:clamp(12px,1.8vw,26px)}
+#careerEntry .entry-choice{margin:0;padding:0;border:0;display:grid;gap:9px}
+#careerEntry .entry-choice legend{padding:0;font:700 .68rem/1.2 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#a9c6b7}
+#careerEntry .entry-choice>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#careerEntry .entry-option{position:relative;display:block;cursor:pointer}
+#careerEntry .entry-option input{position:absolute;opacity:0;pointer-events:none}
+#careerEntry .entry-option>span{display:grid;gap:3px;padding:14px 16px;border-radius:12px;border:1px solid #26403d;background:#0b1d1f;transition:background .16s ease,border-color .16s ease}
+#careerEntry .entry-option b{font:700 .95rem/1.2 var(--ui-font-display);color:#f4f9ef}
+#careerEntry .entry-option small{color:#9db6ad;font-size:.78rem}
+#careerEntry .entry-option input:checked+span{border-color:#d7f889;background:#163327;box-shadow:inset 0 0 0 1px #d7f88966}
+#careerEntry .entry-option input:focus-visible+span{outline:2px solid #d7f889;outline-offset:2px}
+#careerEntry .entry-actions .entry-next{margin-left:auto;background:var(--ui-lime);color:var(--ui-lime-ink);border-color:transparent;font-weight:750;padding:.8em 1.5em}
+#careerEntry .entry-actions .entry-next:hover{background:#e8ffab}
+@media (max-width:900px){#careerEntry .entry-ambitions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){#careerEntry .entry-choice>div{grid-template-columns:minmax(0,1fr)}#careerEntry .entry-ambition-copy span{display:none}#careerEntry .entry-ambitions{flex:0 1 auto;grid-auto-rows:auto}#careerEntry .entry-ambition{min-height:clamp(5.2rem,13vh,6.8rem)}#careerEntry .entry-ambition-note{font-size:.79rem}#careerEntry .entry-steps{font-size:.66rem}}

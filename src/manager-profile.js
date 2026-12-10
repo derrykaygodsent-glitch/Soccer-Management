@@ -295,7 +295,8 @@
     ])}</article>`;
     const dugout = `<article class="mp-card"><small>THE DUGOUT</small><h3>Managerial record</h3>${factsList([
       ["Career started", dayText(W.date(start))],
-      ["Career route", p.path === "found" ? "Found a club" : "Apply to a team"],
+      ["Beginning", (function(){const A=globalThis.TLAmbitions;const a=A&&A.ambition(p.ambition);return a?a.label:p.path === "found" ? "Found a club" : "Apply to a team";})()],
+      ["Home", (function(){const A=globalThis.TLAmbitions;return A?A.homeLabel(p.circumstances):"Not recorded";})()],
       ["Current role", status],
       ["Club", active ? club.name : "No current club"],
       ["Previous spells", spells.length],
