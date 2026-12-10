@@ -1,7 +1,7 @@
 name: Screens
 
-# The workspace this project is edited in has no browser and cannot download one.
-# The runner does, so the runner takes the screenshots and hands them back as an artifact.
+# This workspace has no browser and cannot download one, and artifact blobs live on a host it
+# cannot reach. The runner has a browser, so it takes the screenshots and hands them back over git.
 
 on:
   push:
@@ -13,12 +13,17 @@ on:
         required: false
         default: ''
 
+permissions:
+  contents: write
+
 jobs:
   screens:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -32,10 +37,12 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Shoot
         run: node scripts/shots.cjs ${{ inputs.only }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: screens
-          path: screens
-          if-no-files-found: warn
-          retention-days: 14
+      - name: Return the screenshots
+        run: |
+          if [ ! -d screens ]; then echo "nothing to return"; exit 0; fi
+          git config user.name "Touchline screens"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f screens
+          if git diff --cached --quiet; then echo "no change to return"; exit 0; fi
+          git commit -q -m "screens: latest from the runner [skip ci]"
+          git push origin "HEAD:$GITHUB_REF_NAME"

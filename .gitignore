@@ -8,4 +8,5 @@ npm-debug.log*
 # FM26 reference captures (research only, not shipped)
 image-search/
 
-screens/
+screens/*
+!screens/.keep
