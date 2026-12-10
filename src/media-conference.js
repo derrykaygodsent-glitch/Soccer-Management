@@ -1,13 +1,13 @@
 /* Context-first press conference data, journalistic identities and persistent consequences. */
 (function(g){'use strict';
 const journalists=[
- {id:'nora-quaye',name:'Nora Quaye',publication:'Meridian Wire',nation:'Zandora',specialty:'tactics',personality:'curious',style:'Analytical; asks for evidence behind your plan.',credibility:86},
- {id:'david-wilson',name:'David Wilson',publication:'The Football Chronicle',nation:'Zandora',specialty:'results',personality:'direct',style:'Direct questions about results and expectations.',credibility:82},
- {id:'ama-mensah',name:'Ama Mensah',publication:'Touchline Sports',nation:'Zandora',specialty:'players',personality:'supportive',style:'Interested in player development and dressing-room trust.',credibility:78},
- {id:'kofi-adjei',name:'Kofi Adjei',publication:'Saturday Review',nation:'Zandora',specialty:'transfers',personality:'sceptical',style:'Tests the evidence behind recruitment and spending.',credibility:88},
- {id:'florence-shaw',name:'Florence Shaw',publication:'The Sporting Post',nation:'Zandora',specialty:'supporters',personality:'community',style:'Asks what decisions mean for the club’s people.',credibility:80},
- {id:'jack-hale',name:'Jack Hale',publication:'The Evening Desk',nation:'Zandora',specialty:'controversy',personality:'provocative',style:'Looks for a clear answer when pressure rises.',credibility:74},
- {id:'dina-brooks',name:'Dina Brooks',publication:'Riverside Chronicle',nation:'Zandora',specialty:'club',personality:'local',style:'Local reporting, focused on club identity and supporters.',credibility:76},
+ {id:'nora-quaye',name:'Nora Quaye',publication:'Meridian Wire',nation:'Gana',specialty:'tactics',personality:'curious',style:'Analytical; asks for evidence behind your plan.',credibility:86},
+ {id:'david-wilson',name:'David Wilson',publication:'The Football Chronicle',nation:'Gana',specialty:'results',personality:'direct',style:'Direct questions about results and expectations.',credibility:82},
+ {id:'ama-mensah',name:'Ama Mensah',publication:'Touchline Sports',nation:'Gana',specialty:'players',personality:'supportive',style:'Interested in player development and dressing-room trust.',credibility:78},
+ {id:'kofi-adjei',name:'Kofi Adjei',publication:'Saturday Review',nation:'Gana',specialty:'transfers',personality:'sceptical',style:'Tests the evidence behind recruitment and spending.',credibility:88},
+ {id:'florence-shaw',name:'Florence Shaw',publication:'The Sporting Post',nation:'Gana',specialty:'supporters',personality:'community',style:'Asks what decisions mean for the club’s people.',credibility:80},
+ {id:'jack-hale',name:'Jack Hale',publication:'The Evening Desk',nation:'Gana',specialty:'controversy',personality:'provocative',style:'Looks for a clear answer when pressure rises.',credibility:74},
+ {id:'dina-brooks',name:'Dina Brooks',publication:'Riverside Chronicle',nation:'Gana',specialty:'club',personality:'local',style:'Local reporting, focused on club identity and supporters.',credibility:76},
  {id:'stefan-miles',name:'Stefan Miles',publication:'Planet Football',nation:'International',specialty:'managers',personality:'theatrical',style:'Big-picture questions about reputation and rivalries.',credibility:84}
 ];
 const byId=Object.fromEntries(journalists.map(x=>[x.id,x]));

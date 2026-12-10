@@ -19,7 +19,7 @@ global.TLLuma = Luma;
 global.TLManagerLife = Life;
 
 function career() {
-  const s = Life.create({ name: 'Jo', age: 28, gender: 'Female', nation: 'Valdoria', job: 'Corporate official', marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'found' }, 'accounts');
+  const s = Life.create({ name: 'Jo', age: 28, gender: 'Female', nation: 'Espanya', job: 'Corporate official', marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'found' }, 'accounts');
   Life.activate(s);
   s.lumaJournal = [
     { day: s.day, personal: -20, club: 0, label: 'Date night' },

@@ -13,16 +13,16 @@ global.TLClubUI = {
 
 /* The desk reads the career, not the match shell: every seam is a stub so the tests state the contract. */
 const FIXTURES = [
-  { day: 90, team: 'Mavelle Teachers', host: 'Kay FC', key: 'k0', kickoff: '15:00' },
-  { day: 104, team: 'Kay FC', host: 'Kintaba Teachers', key: 'k1', kickoff: '17:30' },
-  { day: 118, team: 'Koroba Railway', host: 'Kay FC', key: 'k2', kickoff: '' },
+  { day: 90, team: 'Tema Teachers', host: 'Kay FC', key: 'k0', kickoff: '15:00' },
+  { day: 104, team: 'Kay FC', host: 'Akra Teachers', key: 'k1', kickoff: '17:30' },
+  { day: 118, team: 'Tamale Railway', host: 'Kay FC', key: 'k2', kickoff: '' },
 ];
 const PLAYERS = Array.from({ length: 14 }, (_, i) => ({ id: `p${i + 1}`, name: `Player ${i + 1}` }));
 const NUMBERS = Object.fromEntries(PLAYERS.map((p, i) => [p.id, i + 1]));
-global.TLManagerLife = { pool: PLAYERS, nations: { Zandora: ['Kay FC', 'Mavelle Teachers', 'Kintaba Teachers', 'Koroba Railway'] }, date: iso, iso };
+global.TLManagerLife = { pool: PLAYERS, nations: { Gana: ['Kay FC', 'Tema Teachers', 'Akra Teachers', 'Tamale Railway'] }, date: iso, iso };
 global.TLFASeason = {
   fixtures: () => FIXTURES,
-  leagueName: () => 'Zandora Premier League',
+  leagueName: () => 'Gana Premier League',
   kickoff: () => '',
 };
 global.TLTurnover = { season: () => 2027 };
@@ -43,7 +43,7 @@ function career(extra = {}) {
   return {
     id: 'matches-test',
     day: 100,
-    profile: { nation: 'Zandora' },
+    profile: { nation: 'Gana' },
     club: { name: 'Kay FC' },
     roster: PLAYERS.map(p => p.id),
     leagueScores: { k0: { score: [1, 0] } },
@@ -66,7 +66,7 @@ test('two sections, the fixture first, and the open one says so', () => {
 
 test('the fixture in focus names both clubs, the date, the venue and the countdown', () => {
   const soon = Matches.render(career());
-  assert.match(soon, /Kay FC<\/span> <em>v<\/em> <span>Kintaba Teachers/, 'the next fixture is the one after today');
+  assert.match(soon, /Kay FC<\/span> <em>v<\/em> <span>Akra Teachers/, 'the next fixture is the one after today');
   assert.match(soon, /In 4 days/);
   assert.match(soon, /Home/);
   const today = Matches.render(career({ day: 104 }));

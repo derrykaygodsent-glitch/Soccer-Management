@@ -9,7 +9,7 @@ global.TLManagerLife = { money: n => '₥' + n, date: d => '2026-11-' + d, iso: 
 src('board-room.js');
 
 const attrs = { pace: 12, passing: 13, shooting: 11, tackling: 10, positioning: 12, composure: 11, stamina: 12, vision: 11, handling: 12, reflexes: 13, aerial: 11, strength: 11, dribbling: 12, crossing: 11, workrate: 12, decisions: 11, aggression: 10, jumping: 11, heading: 10, longpass: 11 };
-const mk = (id, name, pos, age) => ({ id, name, pos, age, nation: 'Zandora', club: 'Kay FC', attrs, value: 42000, num: 9 });
+const mk = (id, name, pos, age) => ({ id, name, pos, age, nation: 'Gana', club: 'Kay FC', attrs, value: 42000, num: 9 });
 const pool = [
   mk('p1', 'Amar Neri', 'ST', 24), mk('p2', 'Haru Vale', 'ST', 20), mk('p3', 'Luca Novak', 'CB', 19),
   mk('p4', 'Kofi Vico', 'CM', 27), mk('p5', 'Ben Ash', 'GK', 30), mk('p6', 'Oli Reed', 'W', 22),
@@ -19,7 +19,7 @@ const pool = [
 ];
 const career = () => ({
   id: 'c1', day: 14, cash: 3000,
-  profile: { name: 'Derry Kay Godsent', nation: 'Zandora' },
+  profile: { name: 'Derry Kay Godsent', nation: 'Gana' },
   club: { name: 'Kay FC', owner: true, governance: { lease: { capacity: 900, until: 200 } } },
   roster: pool.map(p => p.id), tactic: '4-2-3-1', style: 'Balanced shape', mentality: 'Positive',
   boards: { 0: {} }, boardIndex: 0, armband: [],

@@ -9,7 +9,7 @@
 #careerStart,#careerStart:not([data-entry=splash]){display:block;overflow-y:auto;overflow-x:hidden;padding:0;background:#04100f;color:#eef6ec;scrollbar-gutter:stable}
 #careerStart::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 70% at 78% -10%,#163f3a5c,transparent 62%),radial-gradient(90% 60% at 0% 100%,#0b2b2a80,transparent 70%)}
 #careerScene{position:fixed;inset:0;z-index:0;pointer-events:none}
-#careerScene::after{content:'';position:absolute;inset:0;background:linear-gradient(96deg,#04100f 2%,#04100fe8 34%,#04100fa8 60%,#04100f3d 84%),linear-gradient(0deg,#04100fd9,transparent 44%)}
+#careerScene::after{content:'';position:absolute;inset:0;background:linear-gradient(96deg,#04100fd2 2%,#04100fb4 34%,#04100f66 62%,#04100f14 86%),linear-gradient(0deg,#04100fa8,transparent 46%)}
 #careerStart[data-entry=splash]{scrollbar-gutter:auto}
 #careerEntry{--gutter:clamp(16px,3.6vw,60px);position:relative;z-index:1;width:100%;max-width:none;margin:0 auto;min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(14px,2vw,26px);padding:clamp(14px,2.2vw,28px) 0 clamp(58px,7vw,88px);border:0;border-radius:0;background:none;box-shadow:none}
 #careerEntry>*{padding-inline:var(--gutter);box-sizing:border-box}
@@ -206,9 +206,9 @@
 
 /* ---- world guide: typographic sections, and a story that types itself ----- */
 #careerEntry .nation-layout{display:grid;grid-template-columns:minmax(10rem,.56fr) minmax(0,1.7fr);gap:clamp(14px,2vw,26px);align-items:start;min-height:0}
-#careerEntry .nation-zones{display:flex;flex-wrap:wrap;gap:clamp(12px,2vw,26px);border-bottom:1px solid #ffffff14}
-#careerEntry .nation-zones button{padding:.5em .1em;margin-bottom:-1px;font-size:.82rem;font-weight:650;letter-spacing:.02em;background:none!important;border:0;border-bottom:2px solid transparent;border-radius:0;color:#9fbdb3;box-shadow:none}
-#careerEntry .nation-zones button[aria-pressed=true]{background:none!important;color:#f4faef;border:0;border-bottom:2px solid var(--ui-lime);border-radius:0;box-shadow:none;outline:0}
+#careerEntry .nation-zones{display:flex;flex-wrap:wrap;gap:clamp(6px,.7vw,10px);padding-bottom:2px}
+#careerEntry .nation-zones button{padding:.5em .9em;font-size:.82rem;font-weight:650;letter-spacing:.02em;background:#04100f52!important;border:0;border-radius:999px;color:#c3d8cd;box-shadow:none}
+#careerEntry .nation-zones button[aria-pressed=true]{background:var(--ui-lime)!important;color:#08180f;border:0;border-radius:999px;box-shadow:none;outline:0}
 #careerEntry .nation-list{display:grid;gap:2px;align-content:start;min-height:0;overflow:auto;scrollbar-width:none}
 #careerEntry .nation-list::-webkit-scrollbar{display:none}
 #careerEntry .nation-list button{display:flex;align-items:center;gap:8px;width:100%;padding:.5em .5em;border-radius:0;background:none!important;border:0;border-left:2px solid transparent;font-size:.85rem;text-align:left;color:#dbe9e1;box-shadow:none}
@@ -217,10 +217,10 @@
 #careerEntry .nation-list button b{font-family:var(--ui-font-display);letter-spacing:.06em;color:#d7f889}
 #careerEntry .nation-count{margin-top:8px;font:700 .6rem/1 var(--ui-font-ui);letter-spacing:.18em;text-transform:uppercase;color:#8fada2}
 #careerEntry .nation-dossier{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,20px);min-width:0;min-height:0}
-#careerEntry .nation-dossier .sq-banner{min-height:clamp(104px,15.5vh,142px);padding:14px 18px;border:0;border-radius:14px;box-shadow:0 22px 44px -28px #01100c}
+#careerEntry .nation-dossier .sq-banner img{object-position:center 62%}#careerEntry .nation-dossier .sq-banner{min-height:clamp(104px,15.5vh,142px);padding:14px 18px;border:0;border-radius:14px;box-shadow:0 22px 44px -28px #01100c}
 #careerEntry .nation-dossier .sq-banner h2{font:700 clamp(1.5rem,2.4vw,2rem)/1 var(--ui-font-display);margin:0;letter-spacing:.01em}
 #careerEntry .nation-dossier .sq-banner span{font-size:.82rem;color:#d7e7dd}
-#careerEntry .guide-note{--tint:123 196 160;padding:clamp(8px,1.1vw,12px) 0 0;border:0;border-top:1px solid #ffffff14;border-radius:0;background:none;min-width:0}
+#careerEntry .guide-note{--tint:123 196 160;padding:clamp(9px,1.1vw,13px) clamp(11px,1.2vw,16px);border:0;border-radius:12px;background:#04100f6b;min-width:0}
 #careerEntry .guide-note h3{font:700 clamp(.95rem,1.2vw,1.1rem)/1.15 var(--ui-font-display);letter-spacing:.02em;color:rgb(var(--tint));margin:0 0 .38rem}
 #careerEntry .guide-note p{margin:0;color:#c2d6cf}
 #careerEntry .nation-story{max-width:64ch;font-size:clamp(.95rem,1.15vw,1.06rem);line-height:1.55;color:#e6f1e8}

@@ -73,14 +73,14 @@ test('the manager dossier renders both tabs, including a trophy line', () => {
     TLLuma: { personalWealth: () => ({ total: 48000, rows: [['Wallet', 3000]] }), format: n => '₥' + n },
     TLCareerEntry: { portrait: () => '<svg></svg>' },
     TLManagerLife: { money: n => '₥' + n, date: d => '2026-11-' + String(d).padStart(2, '0'),
-    iso: d => '2026-11-' + String(d).padStart(2, '0'), table: () => [{ rank: 1, name: 'Kay FC', p: 6, w: 4, d: 1, l: 1, gs: 12, gc: 6, pts: 13 }], nations: { Zandora: ['Kay FC'] }, pool: [] },
+    iso: d => '2026-11-' + String(d).padStart(2, '0'), table: () => [{ rank: 1, name: 'Kay FC', p: 6, w: 4, d: 1, l: 1, gs: 12, gc: 6, pts: 13 }], nations: { Gana: ['Kay FC'] }, pool: [] },
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('../src/manager-profile'), 'utf8'), { window: g });
   const s = {
     day: 14, cash: 3119, fund: 31376, roster: ['a', 'b'], staff: ['Assistant coach'],
-    profile: { name: 'Derry Kay Godsent', nation: 'Zandora', job: 'Community coach', path: 'found', marital: 'Single', age: 35, children: [], gender: 'Male', face: 'Round', skin: 'Tan' },
+    profile: { name: 'Derry Kay Godsent', nation: 'Gana', job: 'Community coach', path: 'found', marital: 'Single', age: 35, children: [], gender: 'Male', face: 'Round', skin: 'Tan' },
     club: { name: 'Kay FC', owner: true, appointed: 3, nick: 'The Destroyers', emblem: '★', board: 'Founding members' },
-    seasonBook: [{ year: 2026, nations: {}, cupAwards: [{ title: 'District Cup', club: 'Kay FC', level: 'Zandora' }] }],
+    seasonBook: [{ year: 2026, nations: {}, cupAwards: [{ title: 'District Cup', club: 'Kay FC', level: 'Gana' }] }],
     careerSpells: [],
   };
   for (const tab of [undefined, 'history']) {

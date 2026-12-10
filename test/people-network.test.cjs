@@ -27,13 +27,13 @@ function career(extra = {}) {
   return {
     id: 'people-test',
     day: 100,
-    profile: { nation: 'Zandora' },
+    profile: { nation: 'Gana' },
     roster: [],
     approached: {},
     people: {
-      a: { name: 'Dario Novak', town: 'Kintaba', place: 'cafe', status: 'In touch', trust: 2, log: [[90, 'You covered the course fees.']] },
-      b: { name: 'Luca Novak', town: 'Koroba', place: 'ground', status: 'Promised', trust: 0, due: 95, cost: 35, log: [[80, 'You promised the boot money within two days.']] },
-      c: { name: 'Nico Daro', town: 'Kintaba', place: 'market', status: 'Away on trial', until: 105, log: [[70, 'I’m spending a week on trial with Densari Teachers.']] },
+      a: { name: 'Dario Novak', town: 'Akra', place: 'cafe', status: 'In touch', trust: 2, log: [[90, 'You covered the course fees.']] },
+      b: { name: 'Luca Novak', town: 'Tamale', place: 'ground', status: 'Promised', trust: 0, due: 95, cost: 35, log: [[80, 'You promised the boot money within two days.']] },
+      c: { name: 'Nico Daro', town: 'Akra', place: 'market', status: 'Away on trial', until: 105, log: [[70, 'I’m spending a week on trial with Kumase Teachers.']] },
     },
     ...extra,
   };
@@ -55,21 +55,21 @@ test('the network filters by status and by place, and says how many each holds',
   const all = People.render(career(), 'people');
   const chips = [...all.matchAll(/data-people-status="(\w+)" aria-pressed="(\w+)">([^<]+)(?:<small>(\d+)<\/small>)?/g)].map(m => [m[1], m[3], m[4]]);
   assert.deepEqual(chips, [['all', 'Everyone', '3'], ['promised', 'Promised', '1'], ['touch', 'In touch', '1'], ['trial', 'Away on trial', '1']], 'status chips carry their own counts');
-  assert.match(all, /data-people-place="Kintaba" aria-pressed="false">Kintaba</);
+  assert.match(all, /data-people-place="Akra" aria-pressed="false">Akra</);
   const promised = People.render(career(), 'people', { status: 'promised' });
   assert.match(promised, /data-people-status="promised" aria-pressed="true"/);
   assert.ok(promised.includes('Luca Novak'));
   assert.ok(!promised.includes('Dario Novak'), 'the other contacts are filtered out');
-  const kintaba = People.render(career(), 'people', { status: 'all', place: 'Kintaba' });
-  assert.match(kintaba, /data-people-place="Kintaba" aria-pressed="true"/);
-  assert.ok(kintaba.includes('Dario Novak') && kintaba.includes('Nico Daro'));
-  assert.ok(!kintaba.includes('Luca Novak'));
+  const Akra = People.render(career(), 'people', { status: 'all', place: 'Akra' });
+  assert.match(Akra, /data-people-place="Akra" aria-pressed="true"/);
+  assert.ok(Akra.includes('Dario Novak') && Akra.includes('Nico Daro'));
+  assert.ok(!Akra.includes('Luca Novak'));
   assert.match(People.render(career(), 'people', { status: 'nonsense', place: 'Nowhere' }), /data-people-status="all" aria-pressed="true"/, 'an unknown filter falls back to everyone');
 });
 
 test('a long book turns pages instead of unrolling', () => {
   const many = {};
-  for (let i = 0; i < 30; i++) many[`p${i}`] = { name: `Person ${i}`, town: 'Kintaba', place: 'cafe', status: 'In touch', log: [[90, 'Met in the market.']] };
+  for (let i = 0; i < 30; i++) many[`p${i}`] = { name: `Person ${i}`, town: 'Akra', place: 'cafe', status: 'In touch', log: [[90, 'Met in the market.']] };
   const html = People.render(career({ people: many }), 'people');
   assert.match(html, /data-wire-stream="people" data-wire-key="people:list" data-wire-size="12" data-wire-size-phone="8" data-wire-noun="contacts"/);
   assert.equal((html.match(/class="person-card"/g) || []).length, 30, 'every contact stays in the document');

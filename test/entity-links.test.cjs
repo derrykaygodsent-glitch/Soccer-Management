@@ -13,7 +13,7 @@ const links = require('../src/entity-links');
 
 function openCareer() {
   const s = W.create({
-    name: 'Nia Bell', age: 31, gender: 'Female', nation: 'Valdoria',
+    name: 'Nia Bell', age: 31, gender: 'Female', nation: 'Espanya',
     job: 'Community coach', marital: 'Single', children: [], face: 'Oval',
     skin: 'Brown', path: 'apply',
   }, 'auto-links');
@@ -22,10 +22,10 @@ function openCareer() {
 }
 
 test('entity names resolve to dossier targets for clubs, players, AI managers and the user manager', () => {
-  const s = openCareer(), club = W.nations.Valdoria[1], player = W.pool.find(p => p.club === club), manager = global.TLTechnical.office(s, club, 'Valdoria', W.nations.Valdoria).coach;
+  const s = openCareer(), club = W.nations.Espanya[1], player = W.pool.find(p => p.club === club), manager = global.TLTechnical.office(s, club, 'Espanya', W.nations.Espanya).coach;
   assert.equal(links.descriptor(club, s).kind, 'club');
-  assert.equal(links.descriptor('Valdoria', s).kind, 'league');
-  assert.equal(links.descriptor('Grandessa', s).kind, 'place');
+  assert.equal(links.descriptor('Espanya', s).kind, 'league');
+  assert.equal(links.descriptor('Madrida', s).kind, 'place');
   assert.equal(links.descriptor(player.name, s).id, player.id);
   assert.equal(links.descriptor(player.name, { ...s, roster: [player.id] }).kind, 'squad');
   assert.equal(links.descriptor(manager.name, s).id, manager.id);
@@ -51,7 +51,7 @@ test('generated destinations are handled by the manager desk router', () => {
 });
 
 test('mention linker creates actionable buttons, preserves surrounding text, and skips existing controls', () => {
-  const s = openCareer(), club = W.nations.Valdoria[1], player = W.pool.find(p => p.club === club);
+  const s = openCareer(), club = W.nations.Espanya[1], player = W.pool.find(p => p.club === club);
   const button = { tagName: 'BUTTON', parentElement: null };
   const textNode = value => ({ nodeValue: value, parentElement: null, parentNode: null });
   const plain = textNode(`Visit ${club}; read ${player.name}.`);

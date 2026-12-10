@@ -10,8 +10,8 @@ const W = require('../src/manager-life');
 const L = require('../src/career-legacy');
 
 const start = () => {
-  const s = W.create({ name: 'Ari', age: 55, nation: 'Valdoria', job: 'Unemployed', path: 'apply', gender: 'Male', face: 'Oval', skin: 'Tan', marital: 'Married', children: ['Girl'] }, 'wellbeing');
-  s.club = { name: 'Grandessa FC', owner: false };
+  const s = W.create({ name: 'Ari', age: 55, nation: 'Espanya', job: 'Unemployed', path: 'apply', gender: 'Male', face: 'Oval', skin: 'Tan', marital: 'Married', children: ['Girl'] }, 'wellbeing');
+  s.club = { name: 'Madrida FC', owner: false };
   s.roster = ['p1', 'p2'];
   s.staff = ['coach1'];
   s.people = { a: {}, b: {}, c: {} };
@@ -20,7 +20,7 @@ const start = () => {
 const retire = s => {
   s.legacy = {
     status: 'Retired', strain: 0, until: 0, mortality: false,
-    exit: { day: s.day, age: 65, club: 'Grandessa FC', owner: false, players: 2, staff: 1, practice: 4, seasons: 3, contacts: 3 },
+    exit: { day: s.day, age: 65, club: 'Madrida FC', owner: false, players: 2, staff: 1, practice: 4, seasons: 3, contacts: 3 },
     history: [{ day: s.day - 9, text: 'Several demanding days have caught up with you.' }],
   };
   return s;

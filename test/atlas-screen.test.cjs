@@ -11,7 +11,7 @@ const career = nation => ({ profile: { nation }, day: 0 });
 const rows = html => (html.match(/class="atlas-row"/g) || []).length;
 
 test('the atlas opens as a country index, not a poster: every nation is one row inside its continent', () => {
-  const html = G.atlas(career('Zandora'), {});
+  const html = G.atlas(career('Gana'), {});
   a.match(html, /aria-pressed="true">Countries</, 'the list view is the default');
   a.match(html, new RegExp(`${A.countries.length} nations · ${A.countries.reduce((n, c) => n + c.members.length, 0)} registered clubs · ${A.continents.length} continents`));
   a.equal(rows(html), A.countries.length, 'one row per nation');
@@ -25,33 +25,33 @@ test('the atlas opens as a country index, not a poster: every nation is one row 
 });
 
 test('continent pills carry their real counts and the major badge only marks nations that have one', () => {
-  global.TLFASeason = { major: (_s, nation) => nation === 'Zandora' };
-  const html = G.atlas(career('Zandora'), {});
+  global.TLFASeason = { major: (_s, nation) => nation === 'Gana' };
+  const html = G.atlas(career('Gana'), {});
   a.match(html, new RegExp(`data-atlas-continent="" aria-pressed="true">All ${A.countries.length}<`));
   for (const k of A.continents) {
     const count = A.countries.filter(c => c.continent === k.name).length;
     if (count) a.match(html, new RegExp(`data-atlas-continent="${k.name}" aria-pressed="false">${k.name} ${count}<`));
   }
-  a.equal((html.match(/class="atlas-major"/g) || []).length, 1, 'only Zandora is flagged major here');
+  a.equal((html.match(/class="atlas-major"/g) || []).length, 1, 'only Gana is flagged major here');
   a.match(html, /atlas-major">Major league</);
   global.TLFASeason = undefined;
 });
 
 test('the map view stays an enhancement that names the country it shows and can be left', () => {
-  const html = G.atlas(career('Zandora'), { view: 'map' });
+  const html = G.atlas(career('Gana'), { view: 'map' });
   a.match(html, /aria-pressed="true">Map</);
-  const zandora = A.countries.find(c => c.name === 'Zandora');
-  a.match(html, new RegExp(`<b>Zandora</b> · ${zandora.continent} · capital ${zandora.capital}`), 'the pick line names nation, continent and capital');
+  const zandora = A.countries.find(c => c.name === 'Gana');
+  a.match(html, new RegExp(`<b>Gana</b> · ${zandora.continent} · capital ${zandora.capital}`), 'the pick line names nation, continent and capital');
   a.match(html, new RegExp(`Back to all ${A.countries.length} countries`), 'the list is one press away');
-  a.match(html, /class="map-stub" data-map="ZAN:/, 'the map receives the chosen country');
+  a.match(html, /class="map-stub" data-map="GAN:/, 'the map receives the chosen country');
   a.match(html, /Continental competition/, 'facts name the continental competition');
   a.match(html, /Registered clubs/);
   a.equal(rows(html), 0, 'the map view is not a second list');
 });
 
 test('an explicit country wins over the manager home nation and a missing one falls back to the first', () => {
-  const westmark = A.countries.find(c => c.name === 'Westmark');
-  a.match(G.atlas(career('Zandora'), { view: 'map', code: westmark.code }), new RegExp(`<b>${westmark.name}</b>`));
-  a.match(G.atlas(career('Zandora'), { view: 'map', code: 'NOPE' }), new RegExp(`<b>Zandora</b>`));
+  const westmark = A.countries.find(c => c.name === 'Kanada');
+  a.match(G.atlas(career('Gana'), { view: 'map', code: westmark.code }), new RegExp(`<b>${westmark.name}</b>`));
+  a.match(G.atlas(career('Gana'), { view: 'map', code: 'NOPE' }), new RegExp(`<b>Gana</b>`));
   a.match(G.atlas({ profile: { nation: 'NOPE' }, day: 0 }, { view: 'map' }), new RegExp(`<b>${A.countries[0].name}</b>`));
 });

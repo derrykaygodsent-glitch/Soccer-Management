@@ -72,15 +72,23 @@ single scale: 4, 8, 12, 18, 26, 38, 56.
 
 `prefers-reduced-motion` turns all six into instant states except `whisper`, which stops.
 
+## The world
+
+Twenty nations, each a close cousin of a country you already know: Espanya, Inglaterra, Franza, Italya, Gana, Ngeria,
+Kenia, Marrucos, USA, Kanada, Mexiko, Kostarika, Japona, Koreia, China, Indya, Brasila, Argenta, Kolombia, Urugua.
+The spelling is ours, the flags are drawn from a spec of bands, a canton and one emblem in `src/meridian.js`, and the
+five towns of each nation carry clubs that belong to it. Recognition first: a player should place Gana or Espanya at a
+glance from the code, the flag and the cities.
+
 ## The imagery
 
-The world is a fictional West African coastal nation, and the pictures say so: a young manager looking down at a
-floodlit ground, a family compound at dusk, a club office with framed team photographs, a dressing room with hooped
-shirts, a dusty pitch between low buildings, a fork in a red earth road. Register: dusk, deep teal shadows, warm
-highlights, film grain, no readable text and no logos in frame.
+This is a game about a beautiful life in football, so the pictures are bright, wealthy and inhabited: a stadium plaza at
+golden hour with fans walking in, a sunny training ground, a boardroom with a stadium in the window, a perfect pitch
+under a white roof, a gleaming trophy hall, a coastal skyline. Register: sunlight, clean lines, generous space, no
+readable text and no logos in frame. Nothing in the set may read as hardship; that reading was rejected outright.
 
 These are generated stills kept in `src/media/world-*.jpg`, sized for their job (760 by 507 for thumbnails, 1680 wide
-for the hero) and embedded once each by `build.cjs`. They are the reference's world, not the reference's pictures.
+for the hero) and embedded once each by `build.cjs`. They are the reference's register, not the reference's pictures.
 
 **Fonts.** Inter carries every word of the interface. Kalam 700 is used for exactly one thing, the painted third line
 of the main menu headline, because the reference's accent line is a brush script and nothing in the build had one.

@@ -6,7 +6,7 @@
   const D = node ? require('./data.js') : global.TLData;
   const at = (m, d, h = 15, min = 0) => Date.UTC(2026, m - 1, d, h, min);
   const by = rows => Object.fromEntries(rows.map(row => [row.id, row]));
-  const nation = { ENG: 'England', WAL: 'Wales', GHA: 'Ghana', TUR: 'Türkiye', SWE: 'Sweden', IRL: 'Ireland', POR: 'Portugal', DEN: 'Denmark', JPN: 'Japan', ITA: 'Italy', FIN: 'Finland', NOR: 'Norway', NZL: 'New Zealand', GER: 'Germany', ESP: 'Spain', NED: 'Netherlands', BEL: 'Belgium' };
+  const nation = { ENG: 'England', WAL: 'Wales', GHA: 'Ghana', TUR: 'Türkiye', SWE: 'Sweden', IRL: 'Ireland', POR: 'Portugal', DEN: 'Denmark', JPN: 'Japan', ITA: 'Italy', FIN: 'Finland', USA: 'Norway', NZL: 'New Zealand', GER: 'Germany', ESP: 'Spain', NED: 'Netherlands', COL: 'Belgium' };
   const roles = { GK: ['Goalkeeper', 'GK', 'Sweeper Keeper'], DC: ['Centre-back', 'D (C)', 'Ball-Playing Defender'], FB: ['Full-back', 'D (RL)', 'Full-Back'], DM: ['Defensive midfielder', 'DM', 'Ball-Winning Midfielder'], CM: ['Central midfielder', 'M (C)', 'Deep-Lying Playmaker'], AM: ['Attacking midfielder', 'AM (C)', 'Advanced Playmaker'], W: ['Winger', 'AM (RL)', 'Inverted Winger'], ST: ['Striker', 'ST (C)', 'Advanced Forward'] };
   const kits = [['Home', '#17478f', '#448dde', '#e8d3a0'], ['Away', '#f0f2ef', '#287d9e', '#113d6e'], ['Third', '#d1b88d', '#ab8d61', '#282a3d']];
   const leaders = { captain: 'rvr_3', vice: 'rvr_12', forward: 'rvr_17', winger: 'rvr_14' };
@@ -27,7 +27,7 @@
     return { ...p, position, bestPos, role, ability, potential, goals, assists, rating, appearances: [13,3,11,14,7,10,13,8,10,11,14,12,15,9,15,12,11,16][i],
       pass: p.id === leaders.captain ? 94 : 76 + i * 7 % 17,
       yellow: p.id === leaders.vice ? 5 : i * 5 % 4, redCards: p.id === leaders.captain ? 1 : 0, awards: p.id === leaders.forward ? 7 : i % 3,
-      nation: ['TUR','DEN','WAL','DEN','GHA','ENG','POR','ENG','JPN','JPN','TUR','ITA','ENG','NOR','SWE','GER','GHA','ENG'][i],
+      nation: ['TUR','DEN','WAL','DEN','GHA','ENG','POR','ENG','JPN','JPN','TUR','ITA','ENG','USA','SWE','GER','GHA','ENG'][i],
       playing: p.id === leaders.forward || i === 3 || i === 14 ? 'Important Player' : i % 4 === 0 ? 'Regular Starter' : p.age < 21 ? 'Future Prospect' : 'Squad Player',
       value: Math.round((ability ** 2 * 2.4 + Math.max(0, 28-p.age)*2.1) * (1 + i % 4 * .07)) * 1e6,
       injury: injury[p.id] || null
@@ -74,8 +74,8 @@
     ['lehto','Arto Lehto',26,'FIN','Turku City','FB','B+',6400000,36000,3.5,3.5,'Finland','Recruitment focus',['Crossing','Work rate','Availability'],['Aerial duels','Limited resale upside']],
     ['steen','Oscar Steen',27,'DEN','Øresund FC','DM','B',13900000,48000,3.5,3.5,'Nordics','Recommended',['Tackling','Balance','Teamwork'],['Limited attacking output']],
     ['borges','Rafael Borges',19,'POR','Porto Norte','AM','A−',17900000,35500,3,5,'Portugal','Recruitment focus',['First touch','Creativity','Potential'],['May need a loan','End product']],
-    ['raes','Bastien Raes',23,'BEL','Antwerp Union','GK','B−',9200000,36000,3.5,4,'Benelux','Recommended',['Reflexes','Claiming crosses'],['Distribution under pressure']],
-    ['lund','Oskar Lund',22,'NOR','Bergen FK','W','B+',11800000,39500,3.5,4,'Nordics','Recommended',['Crossing','Energy','Versatility'],['Possession decisions']]
+    ['raes','Bastien Raes',23,'COL','Antwerp Union','GK','B−',9200000,36000,3.5,4,'Benelux','Recommended',['Reflexes','Claiming crosses'],['Distribution under pressure']],
+    ['lund','Oskar Lund',22,'USA','Bergen FK','W','B+',11800000,39500,3.5,4,'Nordics','Recommended',['Crossing','Energy','Versatility'],['Possession decisions']]
   ];
   const prospects = prospectData.map(([id,name,age,nat,club,pos,grade,value,wage,ability,potential,region,source,pros,cons], i) => ({
     id,name,age,nat,club: H.clubs[club.toLowerCase()]?.name || club, clubId: H.clubs[club.toLowerCase()]?.id, pos, grade,value,wage,ability,potential,region,source,pros,cons,

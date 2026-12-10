@@ -19,11 +19,11 @@ Touchline 26 is one fictional world: a football management game that also lets a
 
 ## The twenty
 
-Europa, **Valdoria** (closed ironworks, two banks of one river), **Estavelle** (cathedral cities, member-owned clubs), **Caldria** (football after dark, port money), **Monteluce** (hill towns, family dynasties).
-Afrania, **Zandora** (market committees, barefoot trials), **Nembala** (river festivals, one match to be seen), **Kordane** (union docks, works teams), **Tavira** (co-operatives, the harvest decides the away end).
-Nordica, **Norvaska** (six weeks without sun, indoor football), **Westmark** (mill money, loudest terrace), **Dravonia** (one railway, eleven grudges), **Ravensk** (cold water, spring seasons, whaling money).
-Pacifica, **Azmara** (six families, four hundred schools), **Veloria** (shipyards to screens, school football), **Sorelia** (universities, analytics, student ultras), **Kintaro** (island leagues, ferries, mainland contempt).
-Sudamerica, **Meridia** (valley heat, ticket men who sell everything), **Solmera** (fruit, seasonal pickers, co-operative grounds), **Bellvaria** (mountain markets, steep stands, money that never watches), **Orvessa** (colonial port, carnival football, boats off the manifest).
+Europe, **Espanya** (closed ironworks, two banks of one river), **Inglaterra** (cathedral cities, member-owned clubs), **Franza** (football after dark, port money), **Italya** (hill towns, family dynasties).
+Africa, **Gana** (market committees, barefoot trials), **Ngeria** (river festivals, one match to be seen), **Kenia** (union docks, works teams), **Marrucos** (co-operatives, the harvest decides the away end).
+North America, **USA** (six weeks without sun, indoor football), **Kanada** (mill money, loudest terrace), **Mexiko** (one railway, eleven grudges), **Kostarika** (cold water, spring seasons, whaling money).
+Asia, **Japona** (six families, four hundred schools), **Koreia** (shipyards to screens, school football), **China** (universities, analytics, student ultras), **Indya** (island leagues, ferries, mainland contempt).
+South America, **Brasila** (valley heat, ticket men who sell everything), **Argenta** (fruit, seasonal pickers, co-operative grounds), **Kolombia** (mountain markets, steep stands, money that never watches), **Urugua** (colonial port, carnival football, boats off the manifest).
 
 ## Next content that has to speak this way
 

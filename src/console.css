@@ -413,8 +413,8 @@
   position:absolute;
   inset:0;
   background:
-    linear-gradient(90deg,#04100fbd 0%,#04100f8a 26%,#04100f33 56%,#04100f05 86%),
-    linear-gradient(180deg,#04100f78 0%,#04100f0d 14%,#04100f00 40%,#04100f4f 68%,#04100fc9 100%);
+    linear-gradient(90deg,#04100fd6 0%,#04100fa3 26%,#04100f3a 52%,#04100f00 80%),
+    linear-gradient(180deg,#04100f8f 0%,#04100f14 16%,#04100f00 42%,#04100f3d 70%,#04100fbd 100%);
 }
 
 /* the bar */

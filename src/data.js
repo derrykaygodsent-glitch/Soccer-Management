@@ -18,7 +18,7 @@
     'Finn', 'Aleks', 'Joel', 'Ravi', 'Sergio', 'Tariq', 'Viktor', 'Wes', 'Yannick', 'Zane',
     'Adam', 'Bilal', 'Cesar', 'Dani', 'Erik', 'Fabio', 'Gavin', 'Hugo', 'Iker', 'Jamal'];
   const LAST = ['Mensah', 'Vidic', 'Larsson', 'Moreau', 'Okafor', 'Silva', 'Kovacs', 'Diallo', 'Petrov', 'Haaland',
-    'Ferreira', 'Nakamura', 'Olsen', 'Castillo', 'Boateng', 'Lindgren', 'Rossi', 'Volkov', 'Yilmaz', 'Torres',
+    'Ferreira', 'Busana', 'Olsen', 'Castillo', 'Boateng', 'Lindgren', 'Rossi', 'Volkov', 'Yilmaz', 'Torres',
     'Brennan', 'Costa', 'Andersen', 'Haddad', 'Almeida', 'Berg', 'Clarke', 'Markovic', 'Herrera', 'Ndiaye',
     'Ozdemir', 'Novak', 'Meyer', 'Kaur', 'Ramos', 'Farouk', 'Sokolov', 'Hughes', 'Dubois', 'Adeyemi',
     'Keller', 'Santos', 'Weiss', 'Iqbal', 'Duran', 'Conti', 'Walsh', 'Vargas', 'Zidane', 'Keita',

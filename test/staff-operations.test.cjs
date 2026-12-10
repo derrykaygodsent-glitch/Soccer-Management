@@ -4,7 +4,7 @@ const money=n=>'₥'+Number(n||0).toLocaleString('en-GB');
 global.TLManagerLife={date:d=>'Day '+d,iso:d=>'Day '+d,money};
 global.TLLuma={format:money};
 global.TLClubUI={esc:v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;'),art:()=>''};
-const make=()=>({id:'ops',club:{name:'Kay FC'},profile:{nation:'Zandora',name:'Manager'},staff:[],fund:500000,cash:5000,day:0,roster:[],mail:[],plans:[]});
+const make=()=>({id:'ops',club:{name:'Kay FC'},profile:{nation:'Gana',name:'Manager'},staff:[],fund:500000,cash:5000,day:0,roster:[],mail:[],plans:[]});
 const hire=(s,i,j=0)=>O.act(s,'staffHire',`${i}|${j}`);
 
 test('the backroom has specialist departments beyond three posts and renders recurring work targets',()=>{
@@ -19,7 +19,7 @@ test('the backroom has specialist departments beyond three posts and renders rec
 });
 
 test('youth coaching produces saved attribute growth and a weekly work record',()=>{
-  const s=make(),player={id:'young',name:'Kofi Mensah',pos:'CM',age:18,nation:'Zandora',club:'Kay FC',attrs:{pace:12,passing:13,shooting:11,tackling:10,dribbling:12,positioning:12,composure:11,aggression:10,workRate:12,stamina:12,handling:8,reflexes:8}};
+  const s=make(),player={id:'young',name:'Kofi Mensah',pos:'CM',age:18,nation:'Gana',club:'Kay FC',attrs:{pace:12,passing:13,shooting:11,tackling:10,dribbling:12,positioning:12,composure:11,aggression:10,workRate:12,stamina:12,handling:8,reflexes:8}};
   s.roster=[player.id];hire(s,7);s.staff=s.staff.filter(x=>x!=='Youth development coach');s.staff.push('Youth development coach');O.act(s,'staffDuty','7|0');
   for(const day of [7,14,21,28]){s.day=day;O.morning(s,[player]);}
   a.equal(s.staffGrowth.young.sessions,4);
@@ -31,15 +31,15 @@ test('youth coaching produces saved attribute growth and a weekly work record',(
 
 test('scouts, analyst and director prepare a proposal but only the manager signature submits it',()=>{
   const s=make();
-  const player={id:'target',name:'Ama Soro',pos:'ST',age:21,nation:'Zandora',club:'East Pier',value:60000,attrs:{pace:14,passing:12,shooting:15,tackling:5,dribbling:13,positioning:14,composure:13,aggression:8,workRate:12,stamina:13,handling:4,reflexes:4}};
-  const own={id:'own',name:'Ben Cole',pos:'GK',age:25,nation:'Zandora',club:'Kay FC',value:50000,attrs:player.attrs};
+  const player={id:'target',name:'Ama Soro',pos:'ST',age:21,nation:'Gana',club:'East Pier',value:60000,attrs:{pace:14,passing:12,shooting:15,tackling:5,dribbling:13,positioning:14,composure:13,aggression:8,workRate:12,stamina:13,handling:4,reflexes:4}};
+  const own={id:'own',name:'Ben Cole',pos:'GK',age:25,nation:'Gana',club:'Kay FC',value:50000,attrs:player.attrs};
   s.roster=[own.id];hire(s,10);hire(s,11);hire(s,12);O.act(s,'staffBudget','10000');
   s.day=7;O.morning(s,[own,player]);
   const o=s.club.staffOffice;
   a.ok(o.recommendations.some(r=>r.id===player.id));
   a.equal(o.approvals.length,1);
   a.equal(o.approvals[0].status,'pending');
-  a.ok(s.fieldNotes.Zandora.includes(player.id),'fieldwork unlocks the player file');
+  a.ok(s.fieldNotes.Gana.includes(player.id),'fieldwork unlocks the player file');
   let signed=0;global.TLFieldwork={known:()=>true};global.TLMarket={order(save,p,pool,kind){signed++;a.equal(p.id,player.id);a.equal(kind,'buy');}};
   O.approve(s,player.id,[own,player]);
   a.equal(signed,1);

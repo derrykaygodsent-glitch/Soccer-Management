@@ -555,7 +555,7 @@ Date: 25 November 2026. Career: Kay FC, day 13 November 2027, 17 players.
 
 ## 15.2 The render, looked at
 
-- `.audit/look-390-squad.png`: cards at 390 px. Row reads `GK Ari Serra ₥432,000 GK · 25 · Zandora Available`.
+- `.audit/look-390-squad.png`: cards at 390 px. Row reads `GK Ari Serra ₥432,000 GK · 25 · Gana Available`.
 - `.audit/phase3-squad-phone-sorted.png`: same screen after sorting by value.
 - `.audit/phase3-player.png`: role fit, form, radar, scouting panel, then the four attribute groups.
 - `.audit/phase3-player-phone.png`: the same page at 390 px, stacked, no sideways scroll.
@@ -691,7 +691,7 @@ Measured by driving the browser:
 
 | Step | Result |
 |---|---|
-| Open Haru Vico, go to Training | bar shown: `IN FOCUS Haru Vico · Holding midfielder · 18 · Zandora · Role Anchor 13 · Condition 100% · Value ₥138,900` |
+| Open Haru Vico, go to Training | bar shown: `IN FOCUS Haru Vico · Holding midfielder · 18 · Gana · Role Anchor 13 · Condition 100% · Value ₥138,900` |
 | Go to Club profile at 390 px | bar 364 px wide, 77 px tall, 0 px page overflow, both buttons 44 px or taller |
 | Press Clear | bar removed, `[data-player-context-clear]` no longer in the page |
 | Bar on the player page itself | not drawn, so nothing is stated twice |
@@ -1053,7 +1053,7 @@ columns already use, so they survive a reload without touching the career save. 
 
 The player file now opens with a sticky identity that carries the decision facts as four labelled cells:
 
-`GRADE A · ROLE FIT 18/20 · VALUE ₥1,252,900 · STATUS Registered · Densari FC`, under the player's name,
+`GRADE A · ROLE FIT 18/20 · VALUE ₥1,252,900 · STATUS Registered · Kumase FC`, under the player's name,
 position, age and nation.
 
 | Measurement | 1440 px | 390 px |
@@ -1256,8 +1256,8 @@ Behaviour, measured in the browser on the real career:
   `Departures 0` sub-tabs, World wire has no sub-tabs.
 - My club page one: 12 rows, `Showing 1 to 12 of 17 deals`, `Page 1 of 2`; page two: 5 rows,
   `Showing 13 to 17 of 17 deals`, and the card reads `Deal 13 of 17` with Amar Miro selected.
-- World wire: 12 of 15 rows, routes like `Densari FC → East Kintaba FC`, `World wire · 15` heading.
-- Selecting the third world row moves the card to `Luca Kone`, `Koroba City → Koroba Market Stars`,
+- World wire: 12 of 15 rows, routes like `Kumase FC → Sekondi FC`, `World wire · 15` heading.
+- Selecting the third world row moves the card to `Luca Kone`, `Tamale City → Tamale Market Stars`,
   `Deal 3 of 15`, with exactly one `.tc-row-on`.
 - Rows no longer read "Unnamed player"; names come from the pool (`Nico Koroma`, `Haru Vico`).
 - 0 horizontal overflow at 1440 and 390.
@@ -1358,7 +1358,7 @@ smallest text 9 px.
 Competitions opened with seven tabs of equal weight, League table, Player stats, Cups, Fixtures,
 Dugouts, Trophy room, Season book, laid out in one strip, each 38 px tall, so the weekly four and the
 three record books looked like the same kind of thing. The head crumb read `Club / Competitions`: the
-country the screen is about (Zandora) lived only inside the hero, and nothing on the page could take you
+country the screen is about (Gana) lived only inside the hero, and nothing on the page could take you
 up to the world. Dates printed raw (`2027-10-29`, `2027-08-01`, and the standings header's `2027-11-13`),
 and the Leaders panel described its count as "9 players with a goals".
 
@@ -1367,11 +1367,11 @@ and the Leaders panel described its count as "9 players with a goals".
 | Before | Now |
 |---|---|
 | Seven same-weight tabs, 38 px | **Four views**, `Table · Fixtures · Leaders · Cups`, and a separate **Records** group holding `Dugouts · Trophy room · Season book`, every button 44 px |
-| `Club / Competitions` only; the nation appeared in the hero and nowhere else | A trail inside the screen: `World / Zandora / Premier League`, where **World** opens the atlas, **Zandora** opens that country's atlas page, and the competition is `aria-current="page"` |
+| `Club / Competitions` only; the nation appeared in the hero and nowhere else | A trail inside the screen: `World / Gana / Premier League`, where **World** opens the atlas, **Gana** opens that country's atlas page, and the competition is `aria-current="page"` |
 | Nothing above the league table but the table | `Round 1 · 20 clubs · 13 Nov 2027` in the standings header, a real round, a real count and a written date |
 | `2027-10-29`, `2027-08-01`, `2027-11-13` | `29 Oct 2027`, `1 Aug 2027`, `13 Nov 2027`, the whole screen, all seven views, no ISO dates left |
 | `Leaders` counted players "with a goals" | `9 players ranked by goals` (and `by assists`, `by clean sheets` when the category changes) |
-| Fixtures headed by a flavour sentence about the association | `Zandora fixtures` with `380 fixtures this season`, the association line beneath it as context |
+| Fixtures headed by a flavour sentence about the association | `Gana fixtures` with `380 fixtures this season`, the association line beneath it as context |
 | Pressing a tab moved focus to `<body>` | The pressed tab keeps focus across the redraw, Enter and Space both work, and the same is true of the leader categories |
 
 The trail is one component (`TLScreenHead.trail`), not a one-off: each step that is not the current one
@@ -1397,8 +1397,8 @@ Behaviour, measured in the browser on the real career:
 
 - Tab press → the view changes and the pressed button keeps focus (`Trophy room` focused after Enter,
   `Assists` focused after Enter on a leader category).
-- Trail **World** → atlas, head crumb `World / Atlas`. Trail **Zandora** → the atlas on that country
-  (`Kintaba, Zandora`), and coming back to Competitions returns to the same nation and the same view
+- Trail **World** → atlas, head crumb `World / Atlas`. Trail **Gana** → the atlas on that country
+  (`Akra, Gana`), and coming back to Competitions returns to the same nation and the same view
   (`Leaders`), because the view is part of the desk's history state.
 - Seven views verified one by one: Table 20 rows, Fixtures `380 fixtures this season`, Leaders 9 rows
   `ranked by goals`, Cups (`Round 1 · 29 Oct 2027`), Dugouts, Trophy room, Season book, 0 horizontal
@@ -1423,7 +1423,7 @@ smallest text 9 px.
 ### 27.1 The problem
 
 The Fixtures view printed the whole national schedule: 380 fixtures in one column, **31.88 folds at 1440**
-and **59.27 at 390** (day 383, Zandora). There was no filter, no round grouping, no count and no price on
+and **59.27 at 390** (day 383, Gana). There was no filter, no round grouping, no count and no price on
 it, a manager scrolled past 380 rows to find the round being played. Scores existed in the engine but were
 never printed, so a played match looked exactly like a future one.
 
@@ -1435,11 +1435,11 @@ never printed, so a played match looked exactly like a future one.
 | No filter | `Upcoming 38 · Results 0 · All 38` counts **rounds**, and the default is the round being played or the next one |
 | No statement of where you are | `Round 1 of 38 · showing 10 of 380 fixtures · 38 rounds to come` (and `… 11 rounds played` in Results) |
 | No spotlight | `YOUR MATCH THIS ROUND`, the manager's own fixture, lifted out of the round with date and kick-off; `YOUR RESULT` with the score once the round is behind him, and the row itself carries a `YOUR CLUB` mark |
-| Scores stored but never shown | `Koroba Teachers v Kay FC 0-1`, the league's simulated result is joined to the fixture by the club pair it was played between |
+| Scores stored but never shown | `Tamale Teachers v Kay FC 0-1`, the league's simulated result is joined to the fixture by the club pair it was played between |
 | Empty filters said nothing useful | `No results yet this season. The first round is still to be played.` on Results at day 383 |
 
 Rounds are the unit the engine already had (`fixtures()` returns an index per round) and a round is not a
-day: Zandora's first round runs Sat 13 and Sun 14 November, so the heading states a span and every row
+day: Gana's first round runs Sat 13 and Sun 14 November, so the heading states a span and every row
 carries its own date. Rounds are numbered in date order rather than by index, so a postponed round is
 still "round 12" to a reader who walks the list.
 
@@ -1477,14 +1477,14 @@ Depth on the Fixtures view, `scrollHeight / clientHeight`:
 Behaviour, measured in the browser:
 
 - Day 383: `Upcoming 38 · Results 0 · All 38`, `Round 1`, 10 rows, `Previous` disabled at the first round,
-  spotlight `Kintaba United v Kay FC · 15:00 · 13 Nov 2027`.
+  spotlight `Akra United v Kay FC · 15:00 · 13 Nov 2027`.
 - `Next` walks to `Round 2 · 20-21 Nov 2027` and the person's place in the list survives the redraw (focus
   stays on the step button). Walking to round 38 disables `Next`; `Round 38 of 38`.
 - Mid-season (day 450, a copy of the career, tests only): `Upcoming 27 · Results 11 · All 38`, Results opens
   on `Round 11 · 15-16 Jan 2028` with ten real scores (`0-2`, `1-1`, `1-2`, `0-0`, `2-1`, …), the
-  manager's own row marked and the spotlight reading `YOUR RESULT · Koroba Teachers v Kay FC · 0-1`.
+  manager's own row marked and the spotlight reading `YOUR RESULT · Tamale Teachers v Kay FC · 0-1`.
 - Switching filter keeps focus on the pressed filter; a club name in a row opens that club's dossier
-  (`worldClub`, `Densari Railway`).
+  (`worldClub`, `Kumase Railway`).
 - 0 horizontal overflow at both widths; no ISO date anywhere in the view.
 
 Sweep: 214 screens at 390, 768 and 1440 px, 0 horizontal overflow, nested scroll traps 41 / 38 / 38.
@@ -1543,7 +1543,7 @@ Behaviour, measured in the browser:
 - Day 383: `9 players ranked by goals`, `Showing 1 to 9 of 9 players`, `Page 1 of 1`, both pager buttons
   disabled; `Goalkeepers` with `At least 1 goal` is honestly empty and says so.
 - Day 450: `119 players ranked by goals`, 25 rows, `Showing 1 to 25 of 119`, `Page 1 of 5`; `Next` gives
-  `Showing 26 to 50 of 119`, first row `26 · Sergio Andersen · Kintaba Teachers · ST · 4`, and focus stays on
+  `Showing 26 to 50 of 119`, first row `26 · Sergio Andersen · Akra Teachers · ST · 4`, and focus stays on
   the pager button. `At least 3 assists` → `26 players`, every value 3 or more.
 - Football Intelligence: players `Showing 1 to 25 of 3888`; `Show 25 more` twice → `Showing 1 to 75 of 3888`
   with focus kept on the button; switching category resets to 25; `Agents` (four records) shows no range at
@@ -1580,13 +1580,13 @@ instead of the club: the fast route to a club dossier did not exist at all.
 | Before | After |
 |---|---|
 | Opens on a passport card, a map poster and five continent cards | Opens on the `Countries` / `Map` toggle, with the list pressed first: `20 nations · 142 registered clubs · 5 continents` |
-| Twenty nations as map pins | Five continent groups (`Europa Champions Cup`…), one row per nation: flag, name, `CODE · capital X`, `N clubs`, a `Major league` chip where the season layer says so, and a `League` button |
-| No filters | Continent pills carrying their own counts, `All 20`, `Europa 4`, `Afrania 4`…, that hide the other groups in place without a redraw, so focus and scroll stay put |
+| Twenty nations as map pins | Five continent groups (`Europe Champions Cup`…), one row per nation: flag, name, `CODE · capital X`, `N clubs`, a `Major league` chip where the season layer says so, and a `League` button |
+| No filters | Continent pills carrying their own counts, `All 20`, `Europe 4`, `Africa 4`…, that hide the other groups in place without a redraw, so focus and scroll stay put |
 | The map is the screen | `Map` is the enhancement: the pick line names `nation · continent · capital`, the passport sits under it, and `Back to all 20 countries` returns to the index |
-| A country is a poster | A country page states `Continental competition`, the league (one press to `Open the X competition`) and `Registered clubs`, `19 across 5 settlements` for Zandora, plus the division blueprint |
+| A country is a poster | A country page states `Continental competition`, the league (one press to `Open the X competition`) and `Registered clubs`, `19 across 5 settlements` for Gana, plus the division blueprint |
 
 The copy was corrected while doing it: the header says **`142 registered clubs`**, not `founding
-clubs`. One hundred clubs are founding clubs; the other forty-two were created in careers (Zandora alone
+clubs`. One hundred clubs are founding clubs; the other forty-two were created in careers (Gana alone
 has nineteen members), and the atlas must not claim a total it does not have.
 
 ### 29.3 One dossier shape
@@ -1595,8 +1595,8 @@ Both dossiers are now, in order: **trail → hero → KPIs → action rail → a
 
 | Part | Club dossier | Manager dossier |
 |---|---|---|
-| Trail | `World / Zandora / Kintaba United`, World opens the atlas list, the nation opens that country's map, the club is the current page | `World / Zandora / Kintaba United / Mara Rivas`, every step up is a press, including the club |
-| Hero | crest art, `WORLD CLUB DOSSIER · ZANDORA`, name, `Independent club ownership · #6 in Zandora` | the same cover, `WORLD MANAGER DOSSIER · ZANDORA`, the coach and the club |
+| Trail | `World / Gana / Akra United`, World opens the atlas list, the nation opens that country's map, the club is the current page | `World / Gana / Akra United / Mara Rivas`, every step up is a press, including the club |
+| Hero | crest art, `WORLD CLUB DOSSIER · ZANDORA`, name, `Independent club ownership · #6 in Gana` | the same cover, `WORLD MANAGER DOSSIER · ZANDORA`, the coach and the club |
 | KPIs | Nation · League record · First-team pool · Board target | the same four-cell rail (club, record, squad, board reading) |
 | Action rail | `Open the league` · `Open the manager` · `Open the atlas` | `Open the club` · `Open the league` · `Open the atlas` |
 | Archive | dugout and benches, ownership, `First-team players` (captioned table, phone cards, `data-tl-table="cards"`) | career record, appointment history, links out |
@@ -1637,7 +1637,7 @@ Reachability, measured in the browser at 1440 and 390:
 - Club dossier → manager dossier → back to the club: **1 tap each**, on the rail.
 - Club dossier → `World` → the atlas list of 20 rows: **1 tap**; → the nation → that country's map: **1 tap**.
 - Trail steps keep their `data-` payloads, so the trail is navigation, not decoration: `World` carries
-  `data-life="go" data-v="atlas"`, the nation carries `data-atlas-choose="ZAN"`, the club carries
+  `data-life="go" data-v="atlas"`, the nation carries `data-atlas-choose="GAN"`, the club carries
   `data-world-club`.
 - 0 horizontal overflow on all four screens at both widths.
 

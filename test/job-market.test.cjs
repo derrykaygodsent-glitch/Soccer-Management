@@ -14,7 +14,7 @@ const Press = require('../src/football-press');
 const Guide = require('../src/career-guide');
 
 function career(id = 'multi0') {
-  const s = W.create({ name: 'Jo Bell', age: 28, gender: 'Female', nation: 'Valdoria', job: 'Community coach', marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'apply' }, id);
+  const s = W.create({ name: 'Jo Bell', age: 28, gender: 'Female', nation: 'Espanya', job: 'Community coach', marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'apply' }, id);
   W.activate(s);
   return s;
 }

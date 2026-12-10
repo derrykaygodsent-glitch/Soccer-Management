@@ -16,7 +16,7 @@ global.TLClubUI = {
 
 function start() {
   const s = W.create({
-    name: 'Nia Bell', age: 31, gender: 'Female', nation: 'Valdoria',
+    name: 'Nia Bell', age: 31, gender: 'Female', nation: 'Espanya',
     job: 'Community coach', marital: 'Single', children: [], face: 'Oval',
     skin: 'Brown', path: 'found',
   }, 'contact-network');
@@ -54,7 +54,7 @@ test('earned reputation makes the introduction chain deliver local access, club 
   const local = Circle.step(s, s.household, source, mail);
   assert.match(local.outcome, /trusted local contact/);
   assert.equal(s.connections.people[0].role, Circle.details(s, source).link);
-  assert.ok(Talent.connections(s, W.pool).includes('Valdoria'));
+  assert.ok(Talent.connections(s, W.pool).includes('Espanya'));
   assert.equal(s.household.circleProgress[source.id].level, 1);
 
   s.day += 14;

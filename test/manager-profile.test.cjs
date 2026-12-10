@@ -8,7 +8,7 @@ function start() {
       name: "Nia <Bell>",
       age: 31,
       gender: "Female",
-      nation: "Valdoria",
+      nation: "Espanya",
       job: "Community coach",
       marital: "Single",
       children: [],

@@ -3,7 +3,7 @@ const test = require('node:test'), a = require('node:assert/strict'), vm = requi
 const read = n => fs.readFileSync(require.resolve('../src/' + n), 'utf8');
 const esc = v => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 const attrs = { pace: 12, passing: 13, shooting: 11, tackling: 10, positioning: 12, composure: 11, stamina: 12, vision: 11, dribbling:12, workRate:12, handling:8, reflexes:8, aggression:10 };
-const player = (id, name, pos, age, club) => ({ id, name, pos, age, nation: 'Zandora', club, attrs, value: 42000, num: 9 });
+const player = (id, name, pos, age, club) => ({ id, name, pos, age, nation: 'Gana', club, attrs, value: 42000, num: 9 });
 const pool = [
   player('p1', 'Amar Neri', 'ST', 24, 'Kay FC'),
   player('p2', 'Haru Vale', 'ST', 20, 'Kay FC'),
@@ -16,10 +16,10 @@ const career = {
   day: 14,
   cash: 3119,
   fund: 31376,
-  profile: { name: 'Derry Kay Godsent', nation: 'Zandora', job: 'Community coach', path: 'found', marital: 'Single', children: [] },
+  profile: { name: 'Derry Kay Godsent', nation: 'Gana', job: 'Community coach', path: 'found', marital: 'Single', children: [] },
   club: {
     name: 'Kay FC', owner: true, appointed: 3, nick: 'The Destroyers', emblem: '★', board: 'Founding members',
-    promise: { answer: 'budget', reserve: 20000, nation: 'Zandora', target: 4, day: 5 },
+    promise: { answer: 'budget', reserve: 20000, nation: 'Gana', target: 4, day: 5 },
     report: 'First month: 4 players, 0 staff and ₥31,376 in the club account.',
     governance: { members: [{ i: 0, share: 60 }], minutes: [{ day: 9, text: 'Season lease: approved (2/2).', votes: [] }], gates: [{ day: 12, opponent: 'East Pier', attendance: 620, capacity: 900, net: 3900 }], lease: { name: 'Kay FC Municipal Ground', capacity: 900, until: 200 } },
   },
@@ -27,8 +27,8 @@ const career = {
   staff: ['Assistant coach'],
   contracts: { p1: { wage: 120, end: 100 }, p2: { wage: 90, end: 100 } },
   plans: [{ kind: 'training', id: 'Team practice', due: 15 }],
-  seasonBook: [{ year: 2026, nations: { Zandora: { honours: [{ level: 'Zandora', title: 'League champions', club: 'Kay FC', cash: 5000 }] } }, cupAwards: [{ title: 'District Cup', club: 'Kay FC', level: 'Zandora' }] }],
-  entries: { 2026: { nation: 'Zandora', name: 'Kay FC', ids: pool.map(p => p.id) } },
+  seasonBook: [{ year: 2026, nations: { Gana: { honours: [{ level: 'Gana', title: 'League champions', club: 'Kay FC', cash: 5000 }] } }, cupAwards: [{ title: 'District Cup', club: 'Kay FC', level: 'Gana' }] }],
+  entries: { 2026: { nation: 'Gana', name: 'Kay FC', ids: pool.map(p => p.id) } },
   armband: [],
   dressing: { club: 'Kay FC', people: { p1: { day: 14, fitness: 92, sharp: 88, mood: 74, settled: 86, injuredUntil: 0, missed: 0, reason: 'Trusted with match minutes.' }, p2: { day: 14, fitness: 88, sharp: 52, mood: 61, settled: 70, injuredUntil: 0, missed: 1, talkDay:14, reason: 'Wants more minutes.' }, p3: { day: 14, fitness: 70, sharp: 60, mood: 48, settled: 55, injuredUntil: 20, missed: 0, reason: 'Carrying a knock; rest is advised.' }, p4: { day: 14, fitness: 95, sharp: 90, mood: 80, settled: 90, injuredUntil: 0, missed: 0, reason: 'Ready for selection.' } }, ties: { 'p2|p3': -3, 'p1|p4': 4 }, diary: [{ day: 13, text: 'Amar Neri: spoke with Kofi Vico about the disagreement.' }], workload: { p1: { minutes: 540, sessions: 6 }, p2: { minutes: 90, sessions: 4 } } },
   staffGrowth:{p2:{sessions:6,points:2}},playerGrowth:{p2:{log:[{day:13,staff:'Youth Coach',attribute:'passing',delta:1,source:'Youth development coach'}]}},
@@ -49,7 +49,7 @@ const g = {
     room: s => s.dressing,
     snapshot: s => ({ players: s.dressing.people, ties: s.dressing.ties }),
   },
-  TLManagerLife: { money, date: day, iso: day, pool, nations: { Zandora: ['Kay FC', 'East Pier'] }, table: () => table, jobs: ['Assistant coach'] },
+  TLManagerLife: { money, date: day, iso: day, pool, nations: { Gana: ['Kay FC', 'East Pier'] }, table: () => table, jobs: ['Assistant coach'] },
 };
 for (const file of ['club-profile.js', 'career-development.js', 'training-room.js', 'team-dynamics.js']) {
   vm.runInNewContext(read(file), { window: g, module: undefined });

@@ -11,7 +11,7 @@ const Press = require('../src/football-press.js');
 
 test('conference questions are grounded in fixtures and settled score context, with distinct reporters', () => {
   const pre = Media.create('pre:fixture-1', 'pre-match', {
-    day: 42, club: 'Harbour FC', nation: 'Zandora', opponent: 'Cedar Town',
+    day: 42, club: 'Harbour FC', nation: 'Gana', opponent: 'Cedar Town',
     opponentStyle: 'a narrow defensive block', competition: 'District Premier',
   });
   assert.equal(pre.questions.length, 3);
@@ -64,11 +64,11 @@ test('repeated topics are phrased differently when recent conference history is 
 test('press desk renders an active conference and its answer controls without completing it', () => {
   const state = {
     id: 'desk-render', day: 17,
-    profile: { name: 'Jordan Boateng', nation: 'Valdoria' },
+    profile: { name: 'Jordan Boateng', nation: 'Espanya' },
     club: { name: 'Harbour FC' }, mail: [],
   };
   const conference = Press.open(state, 'pre-match', {
-    club: 'Harbour FC', nation: 'Valdoria', opponent: 'Cedar Town',
+    club: 'Harbour FC', nation: 'Espanya', opponent: 'Cedar Town',
     opponentStyle: 'a narrow defensive block',
   }, 'pre:render-test');
   const html = Press.conferencePanel(state, conference);

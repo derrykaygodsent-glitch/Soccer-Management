@@ -11,7 +11,7 @@
     ['wst', 'Westhaven', '#28608d', '#f3e4a5'], ['sby', 'Stonebury', '#9a263f', '#f6dee3'],
     ['brk', 'Brockley FC', '#21395b', '#e4c272'], ['ard', 'Arden City', '#2d7849', '#e1f2d8'],
     ['dun', 'Dunmore', '#8b3844', '#f5c880'], ['ash', 'Ashcombe', '#5555a0', '#dce0fa'],
-    ['red', 'Redwick', '#b53a39', '#f7ebd0'], ['val', 'Valemoor', '#2c7183', '#ccedee'],
+    ['red', 'Bilbado', '#b53a39', '#f7ebd0'], ['val', 'Valemoor', '#2c7183', '#ccedee'],
     ['crt', 'Creston', '#572b65', '#f4e5f8'], ['elm', 'Elmbrook', '#1e5d42', '#eeefb5'],
     ['lyd', 'Lydden County', '#a43d37', '#f3e4ce'], ['mer', 'Mereford', '#3b567f', '#d3e7f9']
   ].map(([id, name, primary, secondary]) => ({ id, name, primary, secondary, short: id.toUpperCase() }));

@@ -3,14 +3,14 @@
 const world=g.TLMeridian||require('./meridian');
 // Nine shared survey points per landmass (NW to SE). Adjacent territories use the same boundary.
 const surveys={
- Nordica:[[47,40],[126,26],[220,49],[36,90],[117,106],[214,92],[75,153],[134,161],[194,143]],
- Europa:[[274,74],[351,56],[419,73],[252,120],[333,119],[413,132],[274,169],[339,190],[395,173]],
- Pacifica:[[529,64],[602,79],[658,119],[495,116],[576,129],[669,156],[515,164],[581,194],[643,208]],
- Sudamerica:[[69,212],[158,207],[228,226],[100,264],[171,270],[222,286],[140,331],[176,351],[204,330]],
- Afrania:[[305,216],[383,213],[453,239],[289,265],[369,267],[460,284],[317,313],[373,338],[420,325]]
+ 'North America':[[47,40],[126,26],[220,49],[36,90],[117,106],[214,92],[75,153],[134,161],[194,143]],
+ 'Europe':[[274,74],[351,56],[419,73],[252,120],[333,119],[413,132],[274,169],[339,190],[395,173]],
+ 'Asia':[[529,64],[602,79],[658,119],[495,116],[576,129],[669,156],[515,164],[581,194],[643,208]],
+ 'South America':[[69,212],[158,207],[228,226],[100,264],[171,270],[222,286],[140,331],[176,351],[204,330]],
+ 'Africa':[[305,216],[383,213],[453,239],[289,265],[369,267],[460,284],[317,313],[373,338],[420,325]]
 };
 const cells=[[0,1,4,3],[1,2,5,4],[3,4,7,6],[4,5,8,7]];
-const tones={Europa:'#777f58',Afrania:'#a4774e',Nordica:'#557c81',Pacifica:'#477f70',Sudamerica:'#926674'};
+const tones={'Europe':'#777f58','Africa':'#a4774e','North America':'#557c81','Asia':'#477f70','South America':'#926674'};
 function edge(points,a,b){const lo=Math.min(a,b),hi=Math.max(a,b),p=points[lo],q=points[hi];const bend=(lo+hi)%3===0?.09:-.07;
  const path=[p,...[.26,.62,.81].map((t,i)=>[p[0]+(q[0]-p[0])*t+(q[1]-p[1])*bend*(i===1?-1:1),p[1]+(q[1]-p[1])*t-(q[0]-p[0])*bend*(i===1?-1:1)]),q];return a===lo?path:path.reverse();}
 const regions=world.continents.flatMap(k=>world.countries.filter(c=>c.continent===k.name).map((c,i)=>{const grid=surveys[k.name],ids=cells[i],corners=ids.map(j=>grid[j]);const polygon=ids.flatMap((id,j)=>edge(grid,id,ids[(j+1)%4]).slice(0,-1));

@@ -19,7 +19,7 @@ test('the household module loads with the club UI available', () => {
 });
 
 function career(marital = 'Married') {
-  return Life.create({ name: 'Jo', age: 28, gender: 'Female', nation: 'Valdoria', job: 'Corporate official', marital, children: [], face: 'Oval', skin: 'Brown', path: 'found' }, 'home');
+  return Life.create({ name: 'Jo', age: 28, gender: 'Female', nation: 'Espanya', job: 'Corporate official', marital, children: [], face: 'Oval', skin: 'Brown', path: 'found' }, 'home');
 }
 
 test('the household opens on one overview with a single next step', () => {
