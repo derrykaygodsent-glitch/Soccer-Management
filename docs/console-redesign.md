@@ -87,7 +87,9 @@ golden hour with fans walking in, a sunny training ground, a boardroom with a st
 under a white roof, a gleaming trophy hall, a coastal skyline. Register: sunlight, clean lines, generous space, no
 readable text and no logos in frame. Nothing in the set may read as hardship; that reading was rejected outright.
 
-These are generated stills kept in `src/media/world-*.jpg`, sized for their job (760 by 507 for thumbnails, 1680 wide
+The main menu background is the owner's own still, supplied directly and kept at `src/media/world-hero.jpg`: a manager on a
+bridge above a stadium district at golden hour, the crowd arriving below. The rest of the set is generated in that
+register. They live in `src/media/world-*.jpg`, sized for their job (760 by 507 for thumbnails, 1680 wide
 for the hero) and embedded once each by `build.cjs`. They are the reference's register, not the reference's pictures.
 
 **Fonts.** Inter carries every word of the interface. Kalam 700 is used for exactly one thing, the painted third line

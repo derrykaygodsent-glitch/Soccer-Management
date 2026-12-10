@@ -418,14 +418,14 @@
 
 /* the photograph, fixed under everything */
 #careerStart[data-entry="menu"] .fd-hero{position:fixed;inset:0;z-index:0;overflow:hidden}
-#careerStart[data-entry="menu"] .fd-hero img{width:100%;height:100%;object-fit:cover;object-position:52% 38%;transform:scale(1.16);display:block}
+#careerStart[data-entry="menu"] .fd-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.01);display:block}
 #careerStart[data-entry="menu"] .fd-hero::after{
   content:'';
   position:absolute;
   inset:0;
   background:
-    linear-gradient(90deg,#04100fd6 0%,#04100fa3 26%,#04100f3a 52%,#04100f00 80%),
-    linear-gradient(180deg,#04100f8f 0%,#04100f14 16%,#04100f00 42%,#04100f3d 70%,#04100fbd 100%);
+    linear-gradient(90deg,#04100fc4 0%,#04100f8c 24%,#04100f2c 50%,#04100f00 76%),
+    linear-gradient(180deg,#04100f80 0%,#04100f10 16%,#04100f00 42%,#04100f30 70%,#04100f9e 100%);
 }
 
 /* the bar */
@@ -589,8 +589,8 @@
   padding:clamp(26px,3.4vw,56px) var(--gutter) clamp(14px,1.9vw,30px);
 }
 #careerStart[data-entry="menu"] .fd-band{position:absolute;inset:0;z-index:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 30%)}
-#careerStart[data-entry="menu"] .fd-band img{width:100%;height:100%;object-fit:cover;object-position:center 58%;display:block}
-#careerStart[data-entry="menu"] .fd-band::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#04100fc4 0%,#04100f3d 46%,#04100fa6 100%)}
+#careerStart[data-entry="menu"] .fd-band img{display:none}
+#careerStart[data-entry="menu"] .fd-band::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#04100fd2 0%,#04100f45 52%,#04100f00 100%)}
 #careerStart[data-entry="menu"] .fd-continue{
   appearance:none;
   position:relative;
@@ -662,10 +662,10 @@
   #careerStart[data-entry="menu"] .fd-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:2px;padding:2px 0 4px;margin-inline:-4px}
   #careerStart[data-entry="menu"] .fd-nav::-webkit-scrollbar{display:none}
   #careerStart[data-entry="menu"] .fd-tab{padding:7px 11px;font-size:11.5px}
-  #careerStart[data-entry="menu"] .fd-hero img{object-position:52% 58%}
+  #careerStart[data-entry="menu"] .fd-hero img{object-position:64% 50%}
   #careerStart[data-entry="menu"] .fd-hero::after{
     background:
-      linear-gradient(180deg,#04100f73 0%,#04100f24 22%,#04100f7a 42%,#04100fe0 56%,#04100ffa 66%,#04100f 80%);
+      linear-gradient(180deg,#04100f8a 0%,#04100f1f 20%,#04100f4d 40%,#04100fa8 58%,#04100fdc 74%,#04100ff0 88%);
   }
   #careerStart[data-entry="menu"] .fd-body{display:contents}
   #careerStart[data-entry="menu"] .fd-foot{display:contents}
