@@ -30,6 +30,17 @@
   color:var(--meta);
 }
 
+/* The build that is on screen, so a stale browser copy can be named out loud. */
+.hud-build{
+  margin-left:8px;
+  padding:2px 5px;
+  border-radius:4px;
+  background:#ffffff14;
+  font:600 9px/1 var(--ui-font-ui);
+  letter-spacing:.1em;
+  color:#9dbaad;
+}
+
 /* The one big line on a screen. */
 #careerStart .hud-display{
   margin:0;

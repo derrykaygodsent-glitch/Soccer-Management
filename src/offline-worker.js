@@ -15,9 +15,17 @@ self.addEventListener('fetch', event => {
   const u=new URL(event.request.url);
   if(event.request.mode!=='navigate'||event.request.method!=='GET'||u.origin!==self.location.origin||![new URL('./',shell).pathname,new URL(shell).pathname].includes(u.pathname))return;
   event.respondWith((async()=>{
-    // Use the installed build immediately, including on a weak mobile signal.
-    // A changed worker installs its matching shell atomically for the next visit.
-    const page=await (await caches.open(cacheName)).match(shell);
-    return page || fetch(event.request);
+    // Network first. The installed copy is the fallback for a dead signal, never the first
+    // answer, so a browser can no longer keep showing an older deploy than the one that is live.
+    try{
+      const fresh=await fetch(event.request,{cache:'no-cache'});
+      if(!fresh.ok||!fresh.headers.get('content-type')?.includes('text/html'))return fresh;
+      const text=await fresh.clone().text();
+      if(text.includes('id="matchScreen"'))await (await caches.open(cacheName)).put(shell,fresh.clone());
+      return fresh;
+    }catch{
+      const page=await (await caches.open(cacheName)).match(shell);
+      return page||Response.error();
+    }
   })());
 });

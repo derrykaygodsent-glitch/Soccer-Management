@@ -227,7 +227,7 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
  const letters='TOUCHLINE'.split('').map((c,i)=>`<span aria-hidden="true" style="--order:${i}">${c}</span>`).join('');
  function splash(){
   paint('splash','','',`<div class="door-splash">
-   <div class="door-top"><div class="door-brand">${mark(44)}<p class="hud-kicker">Matchday edition · 2026/27</p></div></div>
+   <div class="door-top"><div class="door-brand">${mark(44)}<p class="hud-kicker">Matchday edition · 2026/27<span class="hud-build" title="Build">${(document.querySelector('meta[name="tl-build"]')?.content||'').slice(0,8)}</span></p></div></div>
    <div class="door-ident">
     <h1 class="door-lockup"><span class="hc-sr">Touchline 26</span><span class="door-word" aria-hidden="true">${letters}</span><em class="door-year" aria-hidden="true">26</em></h1>
     <p class="door-tag">From the district pitch to the dugout.</p>
