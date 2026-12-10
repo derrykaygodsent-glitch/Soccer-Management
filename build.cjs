@@ -16,6 +16,7 @@ const css = [read('tokens.css'), read('style.css'), read('home.css'), read('club
   .replaceAll('{{ENTRY_ROOM}}', () => base64('media/entry-room.jpg'))
   .replaceAll('{{ENTRY_TUNNEL}}', () => base64('media/entry-tunnel.jpg'))
   .replaceAll('{{WORLD_TUNNEL}}', () => base64('media/world-tunnel.jpg'))
+  .replaceAll('{{WORLD_HERO}}', () => base64('media/world-hero.jpg'))
   .replaceAll('{{WORLD_CLUB}}', () => base64('media/world-club.jpg'))
   .replaceAll('{{WORLD_WORLD}}', () => base64('media/world-world.jpg'))
   .replaceAll('{{INTER}}', () => base64('fonts/inter-variable.woff2'))

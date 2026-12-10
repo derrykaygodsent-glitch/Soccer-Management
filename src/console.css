@@ -31,6 +31,7 @@
 }
 
 /* The build that is on screen, so a stale browser copy can be named out loud. */
+@media (max-width:640px){.hud-build{display:none}}
 .hud-build{
   margin-left:8px;
   padding:2px 5px;
@@ -206,7 +207,7 @@
 }
 /* The photograph comes from office.css, so it is embedded once. The scrim rides on ::after. */
 #careerStart[data-entry="splash"] #careerScene{
-  background:url('data:image/jpeg;base64,{{WORLD_TUNNEL}}') center 46%/cover no-repeat;
+  background:url('data:image/jpeg;base64,{{WORLD_HERO}}') 50% 50%/cover no-repeat;
 }
 #careerStart[data-entry="splash"] #careerScene::before{display:none}
 #careerStart[data-entry="splash"] #careerScene::after{
@@ -214,8 +215,8 @@
   position:absolute;
   inset:0;
   background:
-    linear-gradient(0deg,#04100f 3%,#04100fef 27%,#04100f52 66%,#04100f0a 94%),
-    linear-gradient(90deg,#04100fc6 0%,#04100f33 52%,transparent 78%);
+    linear-gradient(0deg,#04100fe8 0%,#04100fb8 26%,#04100f1c 64%,#04100f00 90%),
+    linear-gradient(90deg,#04100f96 0%,#04100f24 48%,transparent 74%);
 }
 
 .door-splash{
@@ -333,10 +334,10 @@
   #careerStart{--gutter:20px}
 
   /* splash: the lockup low, the prompt a full width band at the thumb. */
-  #careerStart[data-entry="splash"] #careerScene{background-position:52% center}
+  #careerStart[data-entry="splash"] #careerScene{background-position:64% 46%}
   #careerStart[data-entry="splash"] #careerScene::after{
     background:
-      linear-gradient(180deg,#04100f85 0%,#04100f33 20%,#04100f70 50%,#04100fe4 72%,#04100ffa 88%,#04100f 96%);
+      linear-gradient(180deg,#04100f7d 0%,#04100f2c 20%,#04100f5c 48%,#04100fd2 70%,#04100ff2 86%,#04100ffc 96%);
   }
   .door-splash{
     grid-template-rows:1fr auto auto;
