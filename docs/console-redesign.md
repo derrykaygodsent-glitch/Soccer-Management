@@ -1,0 +1,130 @@
+# The console redesign: the language (25 November 2026)
+
+This is the contract for the redesign that starts at the front door. It fixes the language before any screen is
+repainted, so thirty seven destinations cannot drift apart. Where it disagrees with older CSS, this wins, and the
+older CSS is deleted as each screen moves.
+
+## What the owner decided
+
+- **Look and flows.** The visual language changes, and the shell, the navigation and the daily loop are rebuilt
+  around it. The game logic is not rewritten.
+- **Start at the front door.** Splash, career centre, manager file, world guide.
+- **Game console feel.** Hardware, HUD, drawn scenes, chunky numbers, motion that reports state.
+- **Two deliberate layouts.** The phone is composed for the phone, not a desktop squeezer.
+
+## The three ideas
+
+1. **The screen is a viewfinder.** Full bleed art, or a drawn scene, sits behind the interface. The interface floats
+   on the image. There is never a web page inside a frame.
+2. **The HUD is the interface.** Money, time, energy, standing and dates read like instrument readouts: a small caps
+   label above a large tabular figure, with nothing drawn around either. Proven on the district screen.
+3. **One focus.** A console always has a cursor. Exactly one element on a screen is the thing to press, and it is
+   lime. Everything else is quiet type. If the eye cannot find the cursor in one second, the screen is wrong.
+
+## Tokens
+
+**Colour roles, four and no more.**
+
+| Role | Value | Use |
+|---|---|---|
+| Ink | `#07131e` | the ground, page and scene shadows |
+| Action | `#d7f889` | the one primary action, and "you are here" markers |
+| Information | `#91e2d4` | state, selection trails, links that are not actions |
+| Attention | `#a8bdf5` | warnings, deadlines, anything the player must notice |
+| Neutrals | `#f1f8ec` to `#7d968c` | type, in five steps: display, body, meta, quiet, ghost |
+
+No gold, amber or brass. No second accent invented for a new screen.
+
+**Type. Inter variable, one family, retired alternatives.** The condensed face (Barlow Condensed) leaves the product,
+not only the world screens: it is the face the owner rejected.
+
+| Step | Size and weight | Use |
+|---|---|---|
+| Display | clamp(34px, 4.4vw, 56px), 750, tracking `-0.03em` | the one big line per screen |
+| Title | clamp(24px, 2.6vw, 34px), 750, `-0.025em` | section leads, panel heads |
+| Section | 22px, 750, `-0.02em` | section heads |
+| Body | 13.5px, 1.5, 400 | prose and notes, measure 66ch |
+| Meta | 11px, 650, tracking `.16em`, upper case | kickers, labels above figures |
+| Figure | 28px, 750, tabular | HUD numbers, money, scores |
+
+**Space.** 4px base. Layout gaps at 24, 32 and 48. Screen gutter `clamp(16px, 3vw, 40px)`. Vertical rhythm is a
+single scale: 4, 8, 12, 18, 26, 38, 56.
+
+**Surfaces, three devices only.**
+
+1. **The scene.** Full bleed art or a drawn SVG, with a tuned gradient for legibility.
+2. **The glass.** A translucent darkening over a scene, used only to hold type or a HUD. Never a card.
+3. **The grid.** Tables, and only tables, keep ruled rows and cells.
+
+There are no filled panels, no rounded boxes, no dividers, no hairlines. If two things need separating the tools are
+space, type size and alignment.
+
+**Motion, six named moves and nothing else.**
+
+| Name | What it does | Time |
+|---|---|---|
+| `boot` | the logotype and the first screen settling in | 420ms |
+| `advance` | a screen entering: 8px rise and fade | 180ms |
+| `focus` | the cursor moving between targets | 120ms |
+| `tick` | a figure changing | 90ms |
+| `press` | a button acknowledging a press at scale `.985` | 60ms |
+| `whisper` | ambient drift in a scene image | 40s loop |
+
+`prefers-reduced-motion` turns all six into instant states except `whisper`, which stops.
+
+## The kit
+
+Nine primitives, no more. Every screen is assembled from these, so a new screen cannot invent a tenth.
+
+- **Kicker.** Small caps label, at most one per block.
+- **Display.** The single big line, once per screen.
+- **Figure.** Label above figure. Used in rows on the glass.
+- **Prompt.** The console "press to start": key cap, verb, and a breathing underline only on the splash.
+- **SlotRow.** A saved career or a selectable record: portrait or crest, name, club, date, last played.
+  Focusable, full width, no background.
+- **Action.** One lime button, plus ghost text actions beside it.
+- **Scene.** Full bleed media, gradient, time tint, optional HUD.
+- **Rail.** Destinations: a vertical list on desktop, a horizontal strip on the phone.
+- **Table.** The ruled surface, for standings, ledgers, fixtures.
+
+## The front door, screen by screen
+
+### 1. Boot
+The entry room in the dark, drifting (`whisper`). Bottom left: the logotype and the build stamp in ghost type.
+Bottom right: `Press to start` with a key cap, settling with `boot`. Nothing else on screen, no menu, no buttons
+in the corner. Phone: logotype top left, the prompt pinned to the bottom as a full width tap target, safe area
+respected.
+
+### 2. Career centre
+The console save select. The most recent career is focused, named in the display step, with its club, its date
+(`13 Nov 2027`) and its hours. Other careers sit under it as `SlotRow`s, dimmed. `New career` is a ghost line at the
+foot. No card, no table. Phone: the same list, 64px rows, one thumb reachable primary pinned at the bottom.
+
+### 3. Manager file
+Character creation. Desktop: the portrait large on the left third, studio controls as two columns on the right,
+the portrait updating in place as faces, hair and accessories change. Phone: a fixed portrait band under the header,
+controls scrolling beneath, one action at the foot.
+
+### 4. World guide
+The dossier stays (owner's decision): two panes, continent rail, nation list, dossier. Console framing means the
+continent rail is `Kicker` lines, nations are focusable rows with a lime edge on the chosen one, and the story types
+at 118ms per word. No stage, no wipes, no timer bar. Phone: the list is full width, the dossier replaces it on
+selection and a single back line returns.
+
+## Shell rules
+
+- One lime element per screen. The lime is the action, or the "you are here" marker, never both.
+- Every screen states where you are in one line of `Kicker` at the top left, and its name once in `Display`.
+- Numbers are tabular, and in columns they align right.
+- Chronology reads `13 Nov 2027`. Machine readable dates live in `<time datetime>` only.
+- Nothing is drawn around content. No card, no frame, no rule outside a table.
+- Copy keeps the voice rules in `world-voice.md`: no dashes, no gold, fiction that reads like a book.
+
+## Order of work
+
+1. **Splash and career centre**, painted with the kit, desktop and phone.
+2. **Manager file and world guide.**
+3. **Shell chrome:** top bar, rail, the daily desk, the inbox.
+4. **The club screens**, then **matchday**, then the last two world layer screens (the Wire, Health and legacy).
+5. **Retire the old CSS** as each screen moves: `entry.css`, the `org-*` rules and the `sq-*` rules are deleted
+   screen by screen, not left underneath.
