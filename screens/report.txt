@@ -5,11 +5,11 @@ probe after press: starts=menu
 shot  01-splash-desktop  state=splash  controls=1  entries=button:menu
       words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. ENTER Press to start OFFLINE EDITION SEASON 2026-27 ONE WORLD, ONE MATCH ENGINE
 shot  01-splash-phone  state=splash  controls=1  entries=button:menu
-      words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. ENTER Press to start OFFLINE EDITION SEASON 2026-27 ONE WORLD, ONE MATCH ENGINE
+      words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. ENTER Press to start OFFLINE EDITION SEASON 2026-27
 shot  02-career-centre-desktop  state=menu  controls=1  entries=button:new
-      words: TOUCHLINE 26 CAREER CENTRE NO CAREER ON THIS DEVICE Your dugout is waiting Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one matc
+      words: TOUCHLINE 26 CAREER CENTRE NO CAREER ON THIS DEVICE Your dugout is waiting Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one engi
 shot  02-career-centre-phone  state=menu  controls=1  entries=button:new
-      words: CAREER CENTRE NO CAREER ON THIS DEVICE Your dugout is waiting Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one match engine, whi
+      words: CAREER CENTRE NO CAREER ON THIS DEVICE Your dugout is waiting Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one engine, whichever
 shot  03-two-roads-desktop  state=paths  controls=3  entries=button:menu,button:apply,button:found
       words: TOUCHLINE 26 CAREER SETUP Main menu Your first move Two roads, one dugout. The world, the calendar and the match engine are the same whichever road you take. PATH ONE · THE INTERVIEW Apply for a job W
 shot  03-two-roads-phone  state=paths  controls=3  entries=button:menu,button:apply,button:found
