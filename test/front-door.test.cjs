@@ -24,7 +24,12 @@ test('no second image layer sits on top of the front door', () => {
   assert.doesNotMatch(console_, /fd-hero/, 'and its styles are gone with it');
 });
 
-test('the composition compresses on short windows instead of dropping off the screen', () => {
-  assert.match(console_, /@media \(max-height:780px\)/, 'short laptop windows get their own fitted composition');
-  assert.match(console_, /@media \(max-height:660px\)/, 'and very short ones get a second');
+test('the composition fills the window instead of shrinking into the top of it', () => {
+  assert.match(console_, /#careerStart\[data-entry="menu"\] \.fd-body\{[^}]*flex:1 1 auto/,
+    'the middle row absorbs the slack, so no dead band sits under the tiles');
+  assert.match(console_, /#careerStart\[data-entry="menu"\] \.fd-hubs\{[^}]*align-content:stretch/,
+    'and the hub column fills that row');
+  assert.match(console_, /#careerStart\[data-entry="menu"\] \.fd-hub\{[^}]*height:100%/,
+    'the cards fill the column rather than staying at a fixed size');
+  assert.match(console_, /@media \(max-height:830px\)/, 'a genuinely short window trims paddings and gaps');
 });
