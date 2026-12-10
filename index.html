@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="330c52b5c56686dd9109">
+  <meta name="tl-build" content="74908f856c4b47d644c1">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -8858,11 +8858,11 @@ summary,
 }
 .door-line{
   margin:0;
-  max-width:52ch;
+  max-width:46ch;
   font:500 clamp(14px,1.15vw,16px)/1.55 var(--ui-font-ui);
   color:#b5cbc0;
 }
-.door-press{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px);margin-top:clamp(6px,1vw,12px)}
+.door-press{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px);margin-top:clamp(10px,1.6vw,20px)}
 #careerStart .door-meta{position:relative;z-index:1;padding-top:0;border-top:0}
 #careerStart[data-entry="menu"] .door-meta{padding-top:clamp(16px,2.4vw,26px)}
 
@@ -8879,7 +8879,7 @@ summary,
   #careerStart[data-entry="splash"] #careerScene{background-position:52% center}
   #careerStart[data-entry="splash"] #careerScene::after{
     background:
-      linear-gradient(180deg,#04100f3d 0%,#04100f1f 30%,#04100f9c 62%,#04100ff2 84%,#04100f 96%);
+      linear-gradient(180deg,#04100f85 0%,#04100f33 20%,#04100f70 50%,#04100fe4 72%,#04100ffa 88%,#04100f 96%);
   }
   .door-splash{
     grid-template-rows:1fr auto auto;
@@ -8887,8 +8887,8 @@ summary,
     padding:calc(20px + env(safe-area-inset-top)) var(--gutter) calc(18px + env(safe-area-inset-bottom));
   }
   .door-brand svg{width:34px;height:34px}
-  .door-lockup{font-size:clamp(46px,15.4vw,64px);letter-spacing:-.05em}
-  .door-tag{max-width:26ch}
+  .door-lockup{font-size:clamp(50px,16.6vw,72px);letter-spacing:-.055em}
+  .door-tag{max-width:30ch;font-size:15px}
   .door-press{justify-self:stretch;align-self:end}
   #careerStart .hud-prompt{
     justify-items:start;
@@ -8897,12 +8897,13 @@ summary,
     padding:12px 0 16px;
   }
   #careerStart .hud-prompt-label{font-size:20px}
-  .door-meta{gap:4px 18px;font-size:9px;letter-spacing:.16em}
-  #careerStart .display-controls{right:var(--gutter);bottom:calc(6px + env(safe-area-inset-bottom));gap:14px}
+  .door-meta{gap:4px 18px;font-size:9px;letter-spacing:.16em;padding-bottom:26px}
+  .door-meta span:nth-child(3){display:none}
+  #careerStart .display-controls{right:var(--gutter);bottom:calc(8px + env(safe-area-inset-bottom));gap:14px}
   #careerStart .display-controls button,#careerStart .display-controls a{font-size:8.5px}
 
   /* career centre: one column, figures as a tight row, action under the thumb. */
-  #careerStart[data-entry="menu"] #careerScene{background-position:58% center}
+  #careerStart[data-entry="menu"] #careerScene{background-position:56% 62%}
   #careerStart[data-entry="menu"] #careerScene::after{
     background:
       linear-gradient(180deg,#04100f5c 0%,#04100f9e 22%,#04100ff0 44%,#04100f 56%,#04100f 100%);
@@ -8911,7 +8912,7 @@ summary,
     padding:calc(18px + env(safe-area-inset-top)) 0 calc(26px + env(safe-area-inset-bottom));
   }
   #careerStart .entry-bar .entry-brand-type{display:none}
-  #careerStart .entry-kicker{font-size:9.5px;letter-spacing:.18em}
+  #careerStart .entry-kicker{font-size:9px;letter-spacing:.16em}
   .door-slot{align-content:end;gap:14px}
   #careerStart .hud-display{font-size:clamp(28px,8.6vw,36px)}
   #careerStart .hud-figures{gap:20px}
@@ -20701,7 +20702,7 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
    <div class="door-press"><button type="button" class="hud-action" data-entry="resume" data-id="${esc(recent.id)}">Continue career<i aria-hidden="true">${icon('ball')}</i></button>${saves?button('new','New career','class="hud-ghost"'):''}</div>`
   :`<p class="hud-kicker">No career on this device</p>
    <h1 class="hud-display">Your dugout is waiting</h1>
-   <p class="door-line">Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one match engine, whichever road you take.</p>
+   <p class="door-line">Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one engine, whichever road you take.</p>
    <div class="door-press"><button type="button" class="hud-action" data-entry="new">Start a new game<i aria-hidden="true">${icon('ball')}</i></button></div>`;
   const list=others.length?`<ul class="hud-rows">${others.map(slotRow).join('')}</ul>`:'';
   paint('menu','Career centre','',`<section class="door-slot">${focus}${list}</section><footer class="door-meta"><span>${saves?`${saves} local ${saves===1?'career':'careers'}`:'No local career'}</span><span>Season 2026-27</span>${recent?`<span>Day ${recent.day} ready</span>`:''}${saves?button('archive','Career files'):''}</footer>`,{head:false});

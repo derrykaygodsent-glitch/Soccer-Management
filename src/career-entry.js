@@ -127,7 +127,7 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
    <div class="door-press"><button type="button" class="hud-action" data-entry="resume" data-id="${esc(recent.id)}">Continue career<i aria-hidden="true">${icon('ball')}</i></button>${saves?button('new','New career','class="hud-ghost"'):''}</div>`
   :`<p class="hud-kicker">No career on this device</p>
    <h1 class="hud-display">Your dugout is waiting</h1>
-   <p class="door-line">Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one match engine, whichever road you take.</p>
+   <p class="door-line">Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one engine, whichever road you take.</p>
    <div class="door-press"><button type="button" class="hud-action" data-entry="new">Start a new game<i aria-hidden="true">${icon('ball')}</i></button></div>`;
   const list=others.length?`<ul class="hud-rows">${others.map(slotRow).join('')}</ul>`:'';
   paint('menu','Career centre','',`<section class="door-slot">${focus}${list}</section><footer class="door-meta"><span>${saves?`${saves} local ${saves===1?'career':'careers'}`:'No local career'}</span><span>Season 2026-27</span>${recent?`<span>Day ${recent.day} ready</span>`:''}${saves?button('archive','Career files'):''}</footer>`,{head:false});
