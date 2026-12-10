@@ -9,18 +9,18 @@ shot  01-splash-phone  state=splash  controls=1  entries=button:menu
 shot  02-career-centre-desktop  state=menu  controls=1  entries=button:new
       words: TOUCHLINE 26 CAREER CENTRE NO CAREER ON THIS DEVICE Your dugout is waiting Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one matc
 shot  02-career-centre-phone  state=menu  controls=1  entries=button:new
-      words: TOUCHLINE 26 CAREER CENTRE NO CAREER ON THIS DEVICE Your dugout is waiting Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one matc
+      words: CAREER CENTRE NO CAREER ON THIS DEVICE Your dugout is waiting Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one match engine, whi
 shot  03-two-roads-desktop  state=paths  controls=3  entries=button:menu,button:apply,button:found
       words: TOUCHLINE 26 CAREER SETUP Main menu Your first move Two roads, one dugout. The world, the calendar and the match engine are the same whichever road you take. PATH ONE · THE INTERVIEW Apply for a job W
 shot  03-two-roads-phone  state=paths  controls=3  entries=button:menu,button:apply,button:found
-      words: TOUCHLINE 26 CAREER SETUP Main menu Your first move Two roads, one dugout. The world, the calendar and the match engine are the same whichever road you take. PATH ONE · THE INTERVIEW Apply for a job W
+      words: CAREER SETUP Main menu Your first move Two roads, one dugout. The world, the calendar and the match engine are the same whichever road you take. PATH ONE · THE INTERVIEW Apply for a job Win a place in
 shot  04-manager-file-desktop  state=editor  controls=14  entries=button:menu,button:countries,button:previous
       words: TOUCHLINE 26 MANAGER FILE / PERSONAL Main menu Personal details MANAGER LICENCE · 2026 Unnamed manager Valdoria · 28 years · Male Path Found a club Background Unemployed Starting money ₥80 01 Personal
 shot  04-manager-file-phone  state=editor  controls=14  entries=button:menu,button:countries,button:previous
-      words: TOUCHLINE 26 MANAGER FILE / PERSONAL Main menu Personal details MANAGER LICENCE · 2026 Unnamed manager Valdoria · 28 years · Male Path Found a club Background Unemployed Starting money ₥80 01 Personal
+      words: MANAGER FILE / PERSONAL Main menu Personal details MANAGER LICENCE · 2026 Unnamed manager Valdoria · 28 years · Male Path Found a club Background Unemployed Starting money ₥80 01 Personal 02 Appearanc
 shot  05-world-guide-desktop  state=countries  controls=12  entries=button:menu,button:region,button:region,button:region,button:region,button:region,button:inspect,button:inspect,button:inspect,button:inspect,button:cancelCountry,button:confirmCountry
       words: TOUCHLINE 26 MANAGER FILE / WORLD GUIDE Main menu Choose your home country Europa Afrania Nordica Pacifica Sudamerica VLD Valdoria EST Estavelle CAL Caldria MTL Monteluce 1 OF 4 Europa · VLD Valdoria 
 shot  05-world-guide-phone  state=countries  controls=12  entries=button:menu,button:region,button:region,button:region,button:region,button:region,button:inspect,button:inspect,button:inspect,button:inspect,button:cancelCountry,button:confirmCountry
-      words: TOUCHLINE 26 MANAGER FILE / WORLD GUIDE Main menu Choose your home country Europa Afrania Nordica Pacifica Sudamerica VLD Valdoria EST Estavelle CAL Caldria MTL Monteluce Europa · VLD Valdoria Capital
+      words: MANAGER FILE / WORLD GUIDE Main menu Choose your home country Europa Afrania Nordica Pacifica Sudamerica VLD Valdoria EST Estavelle CAL Caldria MTL Monteluce Europa · VLD Valdoria Capital · Grandessa 
 
 10 shots, 0 failed, desktop 1440x900, phone 390x844
