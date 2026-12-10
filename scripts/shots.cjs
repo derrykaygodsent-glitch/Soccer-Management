@@ -1,5 +1,6 @@
-/* Screenshot harness. Drives the real app in a real browser and writes PNGs to ./screens.
-   Run locally with a browser present, or in CI (see .github/workflows/screens.yml). */
+/* Screenshot harness. Drives the real app in a real browser and writes pictures plus a report.
+   The report matters as much as the pictures: it says which state each frame is in and what broke.
+   Run in CI (see .github/workflows/screens.yml), or locally where a browser exists. */
 'use strict';
 const { spawn } = require('node:child_process');
 const path = require('node:path');
@@ -9,42 +10,51 @@ const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, process.env.SHOTS_DIR || 'screens');
 const PORT = Number(process.env.SHOT_PORT || 4181);
-const LIVE_PORT = PORT + 1;
 const BASE = `http://127.0.0.1:${PORT}`;
 const want = process.argv.slice(2).filter(Boolean);
+const lines = [];
+const log = s => { lines.push(s); console.log(s); };
 
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900, deviceScaleFactor: 1 },
   phone: { width: 390, height: 844, deviceScaleFactor: 2 }
 };
 
-/* Each flow gets a clean context, clicks its way to a state, and is photographed at both widths. */
+/* A flow is a name, the state it should end in, and the buttons that get it there.
+   Clicks go through element.click() rather than the mouse, so an overlapping decoration
+   cannot swallow the press and silently photograph the same screen again. */
 const FLOWS = [
-  { id: '01-splash', note: 'boot screen, as the app opens', steps: [] },
-  { id: '02-career-centre', note: 'the save select', steps: [{ click: '[data-entry="menu"]' }] },
-  { id: '03-two-roads', note: 'new game, path choice', steps: [{ click: '[data-entry="menu"]' }, { click: '[data-entry="new"]' }] },
-  { id: '04-manager-file', note: 'character creation', steps: [{ click: '[data-entry="menu"]' }, { click: '[data-entry="new"]' }, { click: '[data-entry="found"]' }] },
-  { id: '05-world-guide', note: 'nation dossier', steps: [{ click: '[data-entry="menu"]' }, { click: '[data-entry="new"]' }, { click: '[data-entry="found"]' }, { click: '[data-entry="countries"]' }] }
+  { id: '01-splash', state: 'splash', note: 'boot screen, as the app opens', steps: [] },
+  { id: '02-career-centre', state: 'menu', note: 'the save select', steps: ['[data-entry="menu"]'] },
+  { id: '03-two-roads', state: 'paths', note: 'new game, path choice', steps: ['[data-entry="menu"]', '[data-entry="new"]'] },
+  { id: '04-manager-file', state: null, note: 'character creation', steps: ['[data-entry="menu"]', '[data-entry="new"]', '[data-entry="found"]'] },
+  { id: '05-world-guide', state: null, note: 'nation dossier', steps: ['[data-entry="menu"]', '[data-entry="new"]', '[data-entry="found"]', '[data-entry="countries"]'] }
 ];
 
 async function waitForServer(url, ms = 40000) {
   const end = Date.now() + ms;
   while (Date.now() < end) {
-    try {
-      const r = await fetch(url, { cache: 'no-store' });
-      if (r.ok) return true;
-    } catch {}
+    try { const r = await fetch(url, { cache: 'no-store' }); if (r.ok) return true; } catch {}
     await new Promise(r => setTimeout(r, 400));
   }
   throw new Error(`preview did not answer on ${url}`);
 }
 
 async function freeze(page) {
-  await page.addStyleTag({
-    content: '*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}'
-  });
+  await page.addStyleTag({ content: '*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}' });
   await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
-  await page.waitForTimeout(350);
+  await page.waitForTimeout(300);
+}
+
+/* What is on the glass, in words, so a wrong frame cannot pass as a right one. */
+async function describe(page) {
+  return page.evaluate(() => {
+    const root = document.getElementById('careerStart');
+    const panel = document.getElementById('careerEntry');
+    const text = (panel?.innerText || '').replace(/\s+/g, ' ').trim();
+    const boxes = [...(panel?.querySelectorAll('button,a,input,select') || [])].filter(el => el.offsetParent !== null).length;
+    return { state: root?.dataset.entry || '', controls: boxes, words: text.slice(0, 220) };
+  });
 }
 
 async function main() {
@@ -52,39 +62,45 @@ async function main() {
   fs.mkdirSync(OUT, { recursive: true });
 
   const server = spawn(process.execPath, [path.join(ROOT, 'preview.cjs')], {
-    cwd: ROOT,
-    env: { ...process.env, PORT: String(PORT), LIVE_PORT: String(LIVE_PORT) },
-    stdio: 'ignore'
+    cwd: ROOT, env: { ...process.env, PORT: String(PORT), LIVE_PORT: String(PORT + 1) }, stdio: 'ignore'
   });
   process.on('exit', () => { try { server.kill(); } catch {} });
-
   await waitForServer(`${BASE}/`);
-  const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 
-  let shot = 0, failed = 0;
+  const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+  let shots = 0, fails = 0;
+
   for (const flow of FLOWS) {
     if (want.length && !want.some(w => flow.id.includes(w))) continue;
     for (const [name, vp] of Object.entries(VIEWPORTS)) {
-      const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.deviceScaleFactor, reducedMotion: 'reduce', colorScheme: 'dark' });
+      const context = await browser.newContext({
+        viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.deviceScaleFactor,
+        reducedMotion: 'reduce', colorScheme: 'dark'
+      });
       const page = await context.newPage();
-      const errors = [];
-      page.on('pageerror', e => errors.push(e.message));
-      const file = path.join(OUT, `${flow.id}-${name}.png`);
+      const jsErrors = [];
+      page.on('pageerror', e => jsErrors.push(String(e.message).slice(0, 160)));
+      const file = path.join(OUT, `${flow.id}-${name}.jpg`);
       try {
         await page.goto(`${BASE}/`, { waitUntil: 'load', timeout: 60000 });
         await page.waitForSelector('#careerEntry [data-entry]', { timeout: 30000 });
-        for (const step of flow.steps) {
-          await page.click(step.click, { timeout: 8000 });
-          await page.waitForTimeout(220);
+        for (const sel of flow.steps) {
+          await page.waitForSelector(sel, { timeout: 8000 });
+          await page.$eval(sel, el => el.click());
+          await page.waitForTimeout(320);
         }
+        if (flow.state) await page.waitForFunction(s => document.getElementById('careerStart')?.dataset.entry === s, flow.state, { timeout: 8000 });
         await freeze(page);
-        await page.screenshot({ path: file });
-        shot++;
-        console.log(`shot  ${flow.id}-${name}  (${flow.note})${errors.length ? `  [js errors: ${errors.slice(0, 2).join(' | ')}]` : ''}`);
+        const info = await describe(page);
+        await page.screenshot({ path: file, type: 'jpeg', quality: 88 });
+        shots++;
+        log(`shot  ${flow.id}-${name}  state=${info.state}  controls=${info.controls}  ${jsErrors.length ? 'JSErrors: ' + jsErrors.slice(0, 2).join(' | ') : ''}`);
+        log(`      words: ${info.words}`);
       } catch (err) {
-        failed++;
-        console.log(`FAIL  ${flow.id}-${name}  ${String(err.message).split('\n')[0]}`);
-        try { await page.screenshot({ path: file }); } catch {}
+        fails++;
+        log(`FAIL  ${flow.id}-${name}  ${String(err.message).split('\n')[0]}`);
+        try { const info = await describe(page); log(`      state=${info.state}  controls=${info.controls}  words: ${info.words}`); } catch {}
+        try { await page.screenshot({ path: file, type: 'jpeg', quality: 88 }); } catch {}
       }
       await context.close();
     }
@@ -92,8 +108,9 @@ async function main() {
 
   await browser.close();
   server.kill();
-  console.log(`\n${shot} shots, ${failed} failed, in ${OUT}`);
-  if (!shot) process.exit(1);
+  log(`\n${shots} shots, ${fails} failed, ${VIEWPORTS.desktop.width}x${VIEWPORTS.desktop.height} and ${VIEWPORTS.phone.width}x${VIEWPORTS.phone.height}`);
+  fs.writeFileSync(path.join(OUT, 'report.txt'), lines.join('\n') + '\n');
+  if (!shots) process.exit(1);
 }
 
 main().catch(err => { console.error(err); process.exit(1); });
