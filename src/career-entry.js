@@ -108,7 +108,7 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
  function paint(id,kicker,title,body,opts={}){generation++;screen=id;start.dataset.entry=id;panel.classList.toggle('is-splash',id==='splash');
   const reduced=g.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(id!=='splash')for(const stale of start.querySelectorAll('.entry-curtain,.entry-wipe'))stale.remove();
-  const bar=id==='splash'?'':`<header class="entry-bar"><span class="entry-brand">${mark(26)}<span class="entry-brand-type"><b>TOUCHLINE</b><em>26</em></span></span><span class="entry-kicker">${kicker}</span>${id==='menu'?'':button('menu','Main menu','class="entry-ghost"')}</header>`;
+  const bar=(id==='splash'||opts.bare)?'':`<header class="entry-bar"><span class="entry-brand">${mark(26)}<span class="entry-brand-type"><b>TOUCHLINE</b><em>26</em></span></span><span class="entry-kicker">${kicker}</span>${id==='menu'?'':button('menu','Main menu','class="entry-ghost"')}</header>`;
   panel.innerHTML=id==='splash'?body:`${bar}${opts.head===false?'':`<div class="entry-head"><h1>${title}</h1>${opts.lead?`<p class="entry-lead">${opts.lead}</p>`:''}</div>`}${body}`;
   start.scrollTop=0;
   if(id!=='splash'&&!reduced)panel.animate?.([{opacity:.55,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});
@@ -119,19 +119,45 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
  function load(id){const slot=slots.find(x=>x.id===id);if(slot){try{localStorage.setItem('touchline.recent.v2',id);}catch{}enter(slot);}}
  function latest(){let recent;try{recent=slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'));}catch{}return recent||slots.at(-1);}
  const amount=n=>String(W.money(n)).replace(/^[^\d−-]+/,'');
- const slotRow=x=>`<li><button type="button" class="hud-row" data-entry="resume" data-id="${esc(x.id)}"><span class="hud-row-face" aria-hidden="true">${portrait(x.profile,'head')}</span><span class="hud-row-name">${esc(x.profile.name)}</span><span class="hud-row-meta">${esc(x.club?x.club.name:'Between clubs')} · ${esc(W.date(x.day))}</span></button></li>`;
- function menu(){const recent=latest(),saves=slots.length,others=slots.filter(x=>x!==recent);
-  const focus=recent?`<p class="hud-kicker">Most recent · day ${recent.day} · ${esc(W.date(recent.day))}</p>
-   <h1 class="hud-display">${esc(recent.profile.name)}</h1>
-   <p class="door-line">${esc(recent.profile.nation)}${recent.club?` · ${esc(recent.club.name)}`:' · between clubs'}</p>
-   <dl class="hud-figures"><div><dt>Background</dt><dd>${esc(recent.profile.job)}</dd></div><div><dt>Squad</dt><dd>${recent.roster?.length||0}</dd></div><div><dt>Club funds</dt><dd>${amount(recent.fund||0)}</dd></div></dl>
-   <div class="door-press"><button type="button" class="hud-action" data-entry="resume" data-id="${esc(recent.id)}">Continue career<i aria-hidden="true">${icon('ball')}</i></button>${button('new','New career','class="hud-ghost"')}${button('archive','Career files','class="hud-ghost"')}</div>`
-  :`<p class="hud-kicker">No career on this device</p>
-   <h1 class="hud-display">Your dugout is waiting</h1>
-   <p class="door-line">Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one engine, whichever road you take.</p>
-   <div class="door-press"><button type="button" class="hud-action" data-entry="new">Start a new game<i aria-hidden="true">${icon('ball')}</i></button></div>`;
-  const list=others.length?`<ul class="hud-rows">${others.map(slotRow).join('')}</ul>`:'';
-  paint('menu','Career centre','',`<section class="door-slot">${focus}${list}</section><footer class="door-meta"><span>${saves?`${saves} local ${saves===1?'career':'careers'}`:'No local career'}</span><span>Season 2026-27</span>${recent?`<span>Day ${recent.day} ready</span>`:''}</footer>`,{head:false});
+ /* The console main menu: one composition, our colours, our photographs. */
+ function menu(){const recent=latest(),saves=slots.length;
+  const hub=(cmd,title,desc,photo,glyph)=>`<button type="button" class="fd-hub" data-entry="${cmd}"><span class="fd-hub-mark" aria-hidden="true">${icon(glyph)}</span><span class="fd-hub-copy"><b>${title}</b><small>${desc}</small></span><span class="fd-hub-photo" aria-hidden="true">${art(photo)}</span><span class="fd-hub-go" aria-hidden="true">${icon('go')}</span></button>`;
+  const tile=(cmd,label,photo,glyph)=>`<button type="button" class="fd-tile" data-entry="${cmd}"><span class="fd-tile-photo" aria-hidden="true">${art(photo)}</span><span class="fd-tile-label"><i aria-hidden="true">${icon(glyph)}</i><span>${label}</span></span></button>`;
+  const tabs=[[recent?'resume':'new',recent?'Continue':'Start a career'],['new','New journey'],['archive','Load game'],['blank','Manager file']];
+  const user=recent?`<span class="fd-user-face" aria-hidden="true">${portrait(recent.profile,'head')}</span><span class="fd-user-copy"><b>${esc(recent.profile.name)}</b><small>${esc(recent.club?recent.club.name:'Free agent')} · ${esc(recent.profile.nation)}</small></span>`
+   :`<span class="fd-user-face fd-user-face--none" aria-hidden="true">${mark(28)}</span><span class="fd-user-copy"><b>No manager yet</b><small>Manager licence · 2026</small></span>`;
+  const cont=recent?`<button type="button" class="fd-continue" data-entry="resume" data-id="${esc(recent.id)}"><span class="fd-continue-face" aria-hidden="true">${portrait(recent.profile,'head')}</span><span class="fd-continue-copy"><small>Continue career</small><b>${esc(recent.club?recent.club.name:'Between clubs')}</b><span>Day ${recent.day} · ${esc(W.date(recent.day))}</span></span><span class="fd-continue-go" aria-hidden="true">${icon('go')}</span></button>`
+   :`<button type="button" class="fd-continue fd-continue--empty" data-entry="new"><span class="fd-continue-copy"><small>No career on this device</small><b>Your dugout is waiting</b><span>Start a new game · Season 2026-27</span></span><span class="fd-continue-go" aria-hidden="true">${icon('go')}</span></button>`;
+  paint('menu','Career centre','',`
+   <div class="fd-hero" aria-hidden="true">${art('ground')}</div>
+   <header class="fd-bar">
+    <span class="fd-logo">${mark(34)}<span class="fd-logo-copy"><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
+    <nav class="fd-nav" aria-label="Main menu">${tabs.map(([c,l],i)=>`<button type="button" class="fd-tab${i===0?' is-on':''}" data-entry="${c}">${l}</button>`).join('')}</nav>
+    <span class="fd-user">${user}</span>
+    <button type="button" class="fd-bell" data-entry="archive" aria-label="Career files">${icon('bookmark')}${saves?`<b>${saves}</b>`:''}</button>
+   </header>
+   <div class="fd-body">
+    <div class="fd-lead">
+     <h1 class="fd-headline"><span>Your life</span><span>Your football</span><em>your story</em></h1>
+     <p class="fd-blurb">Build a life, chase opportunities, manage clubs and leave a legacy, in a world where every fixture is played by the same engine.</p>
+    </div>
+    <nav class="fd-hubs" aria-label="Where to go">
+     ${hub('blank','Life','Your manager, your home, the people around you.','terrace','home')}
+     ${hub('paths','Career','Apply for a job, or found a club of your own.','pressroom','case')}
+     ${hub('found','Club','The district pitch: players, badge, ground, board.','dressing','shield')}
+     ${hub('archive','Saves','Every career on this device, ready to pick up.','silverware','bookmark')}
+    </nav>
+   </div>
+   <div class="fd-foot">
+    ${cont}
+    <ul class="fd-tiles">
+     <li>${tile('apply','Find a job','briefing','search')}</li>
+     <li>${tile('found','Start a club','training','cone')}</li>
+     <li>${tile('paths','Two roads','quayside','swap')}</li>
+     <li>${tile('blank','Manager file','dressing','pencil')}</li>
+     <li>${tile('archive','Career files','silverware','bookmark')}</li>
+    </ul>
+   </div>`,{head:false,bare:true});
  }
  function paths(){paint('paths','Career setup','Your first move',`<div class="entry-paths">${tile('apply','briefing','Path one · the interview','Apply for a job','Win a place in the dugout at a club that already has a badge, a squad and a board.','case')}${tile('found','training','Path two · the founder','Found a club','Start at the district pitch. Find the players, name the badge, build the ground.','shield')}</div>`,{lead:'Two roads, one dugout. The world, the calendar and the match engine are the same whichever road you take.'});}
  async function prepare(v){path=v;paint('preparing','World office','Opening the world',`<div class="entry-loading">${mark(76)}<p role="status" class="entry-loading-line"></p><progress max="${Object.keys(W.nations).length}" value="0"></progress><small class="entry-loading-note">Every nation builds its own league table before you arrive.</small></div>`);const version=generation,total=Object.keys(W.nations).length;for(const [i,n] of Object.keys(W.nations).entries()){if(generation!==version)return;panel.querySelector('[role=status]').textContent=`Checking the league table in ${n}`;panel.querySelector('.entry-loading-note').textContent=`${i+1} of ${total} football nations ready`;W.table(n,0);panel.querySelector('progress').value=i+1;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}profiles();}
