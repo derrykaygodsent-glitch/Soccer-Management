@@ -1,4 +1,4 @@
-/* Screenshot harness. Drives the real app in a real browser and writes PNGs to .shots.
+/* Screenshot harness. Drives the real app in a real browser and writes PNGs to ./screens.
    Run locally with a browser present, or in CI (see .github/workflows/screens.yml). */
 'use strict';
 const { spawn } = require('node:child_process');
@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
-const OUT = path.join(ROOT, '.shots');
+const OUT = path.join(ROOT, process.env.SHOTS_DIR || 'screens');
 const PORT = Number(process.env.SHOT_PORT || 4181);
 const LIVE_PORT = PORT + 1;
 const BASE = `http://127.0.0.1:${PORT}`;
