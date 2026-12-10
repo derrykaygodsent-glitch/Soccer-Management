@@ -157,3 +157,26 @@ the owner's reference: bar with mark, nav, identity chip and badge, three line h
 accent barred paragraph, four hubs with photographs, the continue panel and a strip of photo tiles. On the phone it is
 its own arrangement: photograph band, headline, continue at the thumb, hubs with pictures and no sentences, tiles as a
 scroll strip.
+
+## The doors
+
+The career centre is a set of doors, and each one has to do the thing its label says.
+
+| Door | Opens | Without the prerequisite |
+|---|---|---|
+| Continue | the latest career | disabled, "No career on this device yet" |
+| New career | the two roads: apply for a job, or found a club | always open |
+| Load save | career files: local, recovery, cloud, export | always open |
+| Manager file | choose a manager you built, or create one | always open |
+| Life | the household page of the latest career | disabled, "Starts with a career" |
+| Career | the job market page | disabled, "Starts with a career" |
+| Club | the club page | disabled, "Sign for a club first" |
+| Saves | career files | always open |
+
+The three career cards open a named page inside the career through the desk's own
+`enter(career,{view:{page}})` route, so Life lands on Household and Career lands on the
+job market rather than on a separate front door screen. A locked card keeps its card,
+its photograph and its place; it loses the arrow, dims the photograph and prints the
+reason in the description line. Nothing disappears, because a first timer should see
+what the game contains and what it will give them.
+

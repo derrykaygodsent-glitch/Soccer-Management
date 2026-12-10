@@ -120,10 +120,11 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
  function latest(){let recent;try{recent=slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'));}catch{}return recent||slots.at(-1);}
  const amount=n=>String(W.money(n)).replace(/^[^\d−-]+/,'');
  /* The console main menu: one composition, our colours, our photographs. */
- function menu(){const recent=latest(),saves=slots.length;
-  const hub=(cmd,title,desc,photo,glyph)=>`<button type="button" class="fd-hub" data-entry="${cmd}"><span class="fd-hub-mark" aria-hidden="true">${icon(glyph)}</span><span class="fd-hub-copy"><b>${title}</b><small>${desc}</small></span><span class="fd-hub-photo" aria-hidden="true">${art(photo)}</span><span class="fd-hub-go" aria-hidden="true">${icon('go')}</span></button>`;
+ function menu(){const recent=latest(),saves=slots.length,hasCareer=!!recent,hasClub=!!recent?.club;
+  /* A door that cannot open says why, and never pretends to be a link. */
+  const hub=(cmd,title,desc,photo,glyph,lock)=>`<button type="button" class="fd-hub${lock?' is-locked':''}" data-entry="${cmd}"${lock?' disabled aria-disabled="true"':''}><span class="fd-hub-mark" aria-hidden="true">${icon(glyph)}</span><span class="fd-hub-copy"><b>${title}</b><small>${lock?`<em>${lock}</em>`:desc}</small></span><span class="fd-hub-photo" aria-hidden="true">${art(photo)}</span><span class="fd-hub-go" aria-hidden="true">${icon('go')}</span></button>`;
   const tile=(cmd,label,photo,glyph)=>`<button type="button" class="fd-tile" data-entry="${cmd}"><span class="fd-tile-photo" aria-hidden="true">${art(photo)}</span><span class="fd-tile-label"><i aria-hidden="true">${icon(glyph)}</i><span>${label}</span></span></button>`;
-  const tabs=[[recent?'resume':'new',recent?'Continue':'Start a career'],['new','New journey'],['archive','Load game'],['blank','Manager file']];
+  const tabs=[['resume','Continue',saves>0,'No career on this device yet'],['new','New career',true],['archive','Load save',true],['profiles','Manager file',true]];
   const user=recent?`<span class="fd-user-face" aria-hidden="true">${portrait(recent.profile,'head')}</span><span class="fd-user-copy"><b>${esc(recent.profile.name)}</b><small>${esc(recent.club?recent.club.name:'Free agent')} · ${esc(recent.profile.nation)}</small></span>`
    :`<span class="fd-user-face fd-user-face--none" aria-hidden="true">${mark(28)}</span><span class="fd-user-copy"><b>No manager yet</b><small>Manager licence · 2026</small></span>`;
   const seasonYear=(day)=>{try{const T=g.TLTurnover;return T&&T.season?T.season(day):2026;}catch{return 2026;}};
@@ -133,7 +134,7 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
   paint('menu','Career centre','',`
    <header class="fd-bar">
     <span class="fd-logo">${mark(34)}<span class="fd-logo-copy"><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
-    <nav class="fd-nav" aria-label="Main menu">${tabs.map(([c,l],i)=>`<button type="button" class="fd-tab${i===0?' is-on':''}" data-entry="${c}">${l}</button>`).join('')}</nav>
+    <nav class="fd-nav" aria-label="Main menu">${tabs.map(([c,l,on,why])=>`<button type="button" class="fd-tab${on?(c==='resume'?' is-on':''):' is-locked'}" data-entry="${c}"${on?'':` disabled aria-disabled="true" title="${why}"`}>${l}</button>`).join('')}</nav>
     <span class="fd-user">${user}</span>
     <button type="button" class="fd-bell" data-entry="archive" aria-label="Career files">${icon('bookmark')}${saves?`<b>${saves}</b>`:''}</button>
    </header>
@@ -143,9 +144,9 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
      <p class="fd-blurb">Build a life, chase opportunities, manage clubs and leave a legacy, in a world where every fixture is played by the same engine.</p>
     </div>
     <nav class="fd-hubs" aria-label="Where to go">
-     ${hub('blank','Life','Home, money, family, health.','life','home')}
-     ${hub('paths','Career','Apply for a job, or found your own club.','career','case')}
-     ${hub('found','Club','Players, badge, ground and board.','club','shield')}
+     ${hub('life','Life','Home, money, family, health.','life','home',hasCareer?'':'Starts with a career')}
+     ${hub('careerDesk','Career','Your job, your contract, the board.','career','case',hasCareer?'':'Starts with a career')}
+     ${hub('clubDesk','Club','Players, badge, ground and board.','club','shield',hasClub?'':(hasCareer?'Sign for a club first':'Starts with a career'))}
      ${hub('archive','Saves','Every career on this device.','trophy','bookmark')}
     </nav>
    </div>
@@ -156,7 +157,7 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
      <li>${tile('apply','Find a job','job','search')}</li>
      <li>${tile('found','Start a club','pitch','cone')}</li>
      <li>${tile('paths','Two roads','roads','swap')}</li>
-     <li>${tile('blank','Manager file','club','pencil')}</li>
+     <li>${tile('profiles','Manager file','club','pencil')}</li>
      <li>${tile('archive','Career files','trophy','bookmark')}</li>
     </ul>
    </div>`,{head:false,bare:true});
@@ -211,7 +212,16 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
    if(!String(p.name||'').trim()){status.textContent='Give the manager a name.';name.focus();return;}
    if(!(years>=18&&years<=90)){status.textContent='Enter an age between 18 and 90.';age.focus();return;}}
   if(step<2){step++;editor();}else try{create({...p,path});}catch(err){status.textContent=err.message;}});
- panel.addEventListener('click',async e=>{const b=e.target.closest('[data-entry]');if(!b||b===start)return;const cmd=b.dataset.entry;if(cmd==='countries'){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();return;}if(cmd==='cue'){const host=b.closest('[data-show]');if(host)host.dispatchEvent(new CustomEvent('tl-cue',{detail:b.dataset.cue}));return;}if(cmd==='region'){region=b.dataset.zone;preview=W.atlas.countries.find(c=>c.continent===region).name;countries();return;}if(cmd==='inspect'){preview=b.dataset.nation;countries();panel.querySelector('.nation-screen')?.focus({preventScroll:true});return;}if(cmd==='confirmCountry'||cmd==='cancelCountry'){if(cmd==='confirmCountry')p.nation=preview;editor();return;}if(cmd==='menu'){if(screen==='splash')revealMenu();else menu();return;}if(cmd==='archive')return archive();if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return paths();if(cmd==='paths')return paths();if(['found','apply'].includes(cmd))return prepare(cmd);if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;step=cmd==='reuse'?2:0;return editor();}if(cmd==='previous'){if(step){step--;editor();}else profiles();}});
+ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-entry]');if(!b||b===start)return;const cmd=b.dataset.entry;if(cmd==='countries'){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();return;}if(cmd==='cue'){const host=b.closest('[data-show]');if(host)host.dispatchEvent(new CustomEvent('tl-cue',{detail:b.dataset.cue}));return;}if(cmd==='region'){region=b.dataset.zone;preview=W.atlas.countries.find(c=>c.continent===region).name;countries();return;}if(cmd==='inspect'){preview=b.dataset.nation;countries();panel.querySelector('.nation-screen')?.focus({preventScroll:true});return;}if(cmd==='confirmCountry'||cmd==='cancelCountry'){if(cmd==='confirmCountry')p.nation=preview;editor();return;}if(cmd==='menu'){if(screen==='splash')revealMenu();else menu();return;}if(cmd==='archive')return archive();
+if(cmd==='profiles')return profiles();
+if(['life','careerDesk','clubDesk'].includes(cmd)){
+ const slot=latest();
+ if(!slot)return;
+ if(cmd==='clubDesk'&&!slot.club)return;
+ const page={life:'household',careerDesk:'jobs',clubDesk:'club'}[cmd];
+ enter(slot,{view:{page}});
+ return;
+}if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return paths();if(cmd==='paths')return paths();if(['found','apply'].includes(cmd))return prepare(cmd);if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;step=cmd==='reuse'?2:0;return editor();}if(cmd==='previous'){if(step){step--;editor();}else profiles();}});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
  let introTimer;
  function revealMenu(){
