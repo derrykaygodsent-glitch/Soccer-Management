@@ -24,6 +24,7 @@ const VIEWPORTS = {
    Clicks go through element.click() rather than the mouse, so an overlapping decoration
    cannot swallow the press and silently photograph the same screen again. */
 const FLOWS = [
+  { id: '00-probe', note: 'diagnostic: what the entry shell really is', steps: [], probe: true },
   { id: '01-splash', state: 'splash', note: 'boot screen, as the app opens', steps: [] },
   { id: '02-career-centre', state: 'menu', note: 'the save select', steps: ['[data-entry="menu"]'] },
   { id: '03-two-roads', state: 'paths', note: 'new game, path choice', steps: ['[data-entry="menu"]', '[data-entry="new"]'] },
@@ -73,6 +74,36 @@ async function main() {
 
   for (const flow of FLOWS) {
     if (want.length && !want.some(w => flow.id.includes(w))) continue;
+    if (flow.probe) {
+      const context = await browser.newContext({ viewport: VIEWPORTS.desktop, reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      await page.goto(`${BASE}/`, { waitUntil: 'load', timeout: 60000 });
+      await page.waitForSelector('#careerEntry [data-entry]', { timeout: 30000 });
+      const findings = await page.evaluate(async () => {
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        const out = [];
+        const starts = [...document.querySelectorAll('[id="careerStart"]')];
+        const panels = [...document.querySelectorAll('[id="careerEntry"]')];
+        out.push(`careerStart nodes=${starts.length} careerEntry nodes=${panels.length}`);
+        starts.forEach((st, i) => out.push(` start[${i}] entry=${st.dataset.entry} html=${st.innerHTML.length} visible=${st.offsetParent !== null}`));
+        panels.forEach((p, i) => out.push(` panel[${i}] html=${p.innerHTML.length} entryButtons=${p.querySelectorAll('[data-entry]').length} parent=${p.parentElement?.id || p.parentElement?.tagName}`));
+        const btns = [...document.querySelectorAll('[data-entry="menu"]')];
+        out.push(`menu buttons=${btns.length}`);
+        for (const b of btns) {
+          b.click();
+          await sleep(500);
+          out.push(` after .click(): starts=${starts.map(s => s.dataset.entry).join('/')}`);
+        }
+        document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        await sleep(500);
+        out.push(` after Enter: starts=${starts.map(s => s.dataset.entry).join('/')}`);
+        return out;
+      });
+      findings.forEach(f => log(`probe ${f}`));
+      await context.close();
+      continue;
+    }
     for (const [name, vp] of Object.entries(VIEWPORTS)) {
       const context = await browser.newContext({
         viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.deviceScaleFactor,
