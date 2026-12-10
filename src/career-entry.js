@@ -118,14 +118,19 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
  }
  function load(id){const slot=slots.find(x=>x.id===id);if(slot){try{localStorage.setItem('touchline.recent.v2',id);}catch{}enter(slot);}}
  function latest(){let recent;try{recent=slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'));}catch{}return recent||slots.at(-1);}
- function menu(){const recent=latest(),saves=slots.length;
-  const hero=recent?`<section class="entry-hero">${art('floodlights')}<div class="entry-hero-copy"><small>Most recent · day ${recent.day} · ${esc(W.date(recent.day))}</small><h1>${esc(recent.profile.name)}</h1><p>${esc(recent.profile.nation)}${recent.club?` · ${esc(recent.club.name)}`:' · between clubs'}</p><dl class="entry-facts"><div><dt>Background</dt><dd>${esc(recent.profile.job)}</dd></div><div><dt>Squad</dt><dd>${recent.roster?.length||0} players</dd></div><div><dt>Club funds</dt><dd>${W.money(recent.fund||0)}</dd></div></dl><button type="button" class="entry-cta" data-entry="resume" data-id="${esc(recent.id)}"><span>Continue career</span><i aria-hidden="true">${icon('ball')}</i></button></div><div class="entry-hero-figure" aria-hidden="true">${portrait(recent.profile,true)}</div></section>`
-   :`<section class="entry-hero entry-hero--new">${art('floodlights')}<div class="entry-hero-copy"><small>No career on this device</small><h1>Your dugout is waiting</h1><p>Found a club from the district pitch, or apply for a job inside the football pyramid. One world, two ambitions, the same match engine.</p><button type="button" class="entry-cta" data-entry="new"><span>Start a new game</span><i aria-hidden="true">${icon('ball')}</i></button></div></section>`;
-  const tail=saves?`<div class="entry-doors">
-   <button type="button" class="entry-door" data-entry="new">${art('training')}<span class="entry-door-copy"><small>New save</small><b>Start a new game</b><span>Choose a path, build a manager, sign the licence.</span></span></button>
-   <button type="button" class="entry-door" data-entry="archive">${art('pressroom')}<span class="entry-door-copy"><small>${saves} local ${saves===1?'career':'careers'}</small><b>Load a career</b><span>${esc(slots.map(x=>x.profile.name).join(' · '))}</span></span></button>
-  </div>`:`<ul class="entry-strip">${[['ball','Match engine','Every fixture is simulated, not scripted.'],['team','A living world','Nations, leagues, boards, press and weather.'],['bookmark','Local saves','Careers stay on this device, ready when you are.']].map(([g,b,c])=>`<li>${icon(g)}<b>${b}</b><span>${c}</span></li>`).join('')}</ul>`;
-  paint('menu','Career centre','',`${hero}${tail}<footer class="entry-foot"><span>Offline edition</span><span>Season 2026-27</span><span>${recent?'Day '+recent.day+' ready':''}</span></footer>`,{head:false});
+ const slotRow=x=>`<li><button type="button" class="hud-row" data-entry="resume" data-id="${esc(x.id)}"><span class="hud-row-face" aria-hidden="true">${portrait(x.profile,'head')}</span><span class="hud-row-name">${esc(x.profile.name)}</span><span class="hud-row-meta">${esc(x.club?x.club.name:'Between clubs')} · ${esc(W.date(x.day))}</span></button></li>`;
+ function menu(){const recent=latest(),saves=slots.length,others=slots.filter(x=>x!==recent);
+  const focus=recent?`<p class="hud-kicker">Most recent · day ${recent.day} · ${esc(W.date(recent.day))}</p>
+   <h1 class="hud-display">${esc(recent.profile.name)}</h1>
+   <p class="door-line">${esc(recent.profile.nation)}${recent.club?` · ${esc(recent.club.name)}`:' · between clubs'}</p>
+   <dl class="hud-figures"><div><dt>Background</dt><dd>${esc(recent.profile.job)}</dd></div><div><dt>Squad</dt><dd>${recent.roster?.length||0}</dd></div><div><dt>Club funds</dt><dd>${W.money(recent.fund||0)}</dd></div></dl>
+   <div class="door-press"><button type="button" class="hud-action" data-entry="resume" data-id="${esc(recent.id)}">Continue career<i aria-hidden="true">${icon('ball')}</i></button>${saves?button('new','New career','class="hud-ghost"'):''}</div>`
+  :`<p class="hud-kicker">No career on this device</p>
+   <h1 class="hud-display">Your dugout is waiting</h1>
+   <p class="door-line">Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one match engine, whichever road you take.</p>
+   <div class="door-press"><button type="button" class="hud-action" data-entry="new">Start a new game<i aria-hidden="true">${icon('ball')}</i></button></div>`;
+  const list=others.length?`<ul class="hud-rows">${others.map(slotRow).join('')}</ul>`:'';
+  paint('menu','Career centre','',`<section class="door-slot">${focus}${list}</section><footer class="door-meta"><span>${saves?`${saves} local ${saves===1?'career':'careers'}`:'No local career'}</span><span>Season 2026-27</span>${recent?`<span>Day ${recent.day} ready</span>`:''}${saves?button('archive','Career files'):''}</footer>`,{head:false});
  }
  function paths(){paint('paths','Career setup','Your first move',`<div class="entry-paths">${tile('apply','briefing','Path one · the interview','Apply for a job','Win a place in the dugout at a club that already has a badge, a squad and a board.','case')}${tile('found','training','Path two · the founder','Found a club','Start at the district pitch. Find the players, name the badge, build the ground.','shield')}</div>`,{lead:'Two roads, one dugout. The world, the calendar and the match engine are the same whichever road you take.'});}
  async function prepare(v){path=v;paint('preparing','World office','Opening the world',`<div class="entry-loading">${mark(76)}<p role="status" class="entry-loading-line"></p><progress max="${Object.keys(W.nations).length}" value="0"></progress><small class="entry-loading-note">Every nation builds its own league table before you arrive.</small></div>`);const version=generation,total=Object.keys(W.nations).length;for(const [i,n] of Object.keys(W.nations).entries()){if(generation!==version)return;panel.querySelector('[role=status]').textContent=`Checking the league table in ${n}`;panel.querySelector('.entry-loading-note').textContent=`${i+1} of ${total} football nations ready`;W.table(n,0);panel.querySelector('progress').value=i+1;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}profiles();}
@@ -191,13 +196,14 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
  }
  const letters='TOUCHLINE'.split('').map((c,i)=>`<span aria-hidden="true" style="--order:${i}">${c}</span>`).join('');
  function splash(){
-  paint('splash','','',`<div class="entry-ident">
-   <div class="entry-ident-brand">${mark(84)}<p class="entry-kicker">Matchday edition · 2026/27</p></div>
-   <h1 class="entry-lockup"><span class="hc-sr">Touchline 26</span><span class="entry-word" aria-hidden="true">${letters}</span><em class="entry-year" aria-hidden="true">26</em></h1>
-   <div class="intro-track" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#f4f7df" stroke="#132a26" stroke-width="2"/><path fill="#1d4037" d="m24 15 9 7-4 10H19l-4-10zM8 9l7-5 3 5-6 7zM35 8l6 6-3 7-6-6zM5 27l8 2 3 8-7-1zM36 30l7-3-3 10-7 1zM19 41l7-4 6 6-9 2z"/></svg></div>
-   <p class="entry-tagline">From the district pitch to the dugout.</p>
-   <div class="entry-cta-row"><button type="button" class="entry-cta" data-entry="menu"><span>Enter Touchline</span><i aria-hidden="true">${icon('ball')}</i></button><small class="entry-hint">or press Enter</small></div>
-   <footer class="entry-ident-foot"><span>Offline edition</span><span>Season 2026-27</span><span>One world · one match engine</span></footer>
+  paint('splash','','',`<div class="door-splash">
+   <div class="door-ident">
+    <div class="door-brand">${mark(44)}<p class="hud-kicker">Matchday edition · 2026/27</p></div>
+    <h1 class="door-lockup"><span class="hc-sr">Touchline 26</span><span class="door-word" aria-hidden="true">${letters}</span><em class="door-year" aria-hidden="true">26</em></h1>
+    <p class="door-tag">From the district pitch to the dugout.</p>
+   </div>
+   <div class="door-press"><button type="button" class="hud-prompt" data-entry="menu"><span class="hud-key">Enter</span><span class="hud-prompt-label">Press to start</span></button></div>
+   <footer class="door-meta"><span>Offline edition</span><span>Season 2026-27</span><span>One world, one match engine</span></footer>
   </div>`);
   introTimer=setTimeout(revealMenu,9500);
  }

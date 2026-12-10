@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="69dd616d034945039ea5">
+  <meta name="tl-build" content="4a0069d918b46879e804">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -8623,6 +8623,382 @@ summary,
 }
 @media (prefers-reduced-motion:reduce){
  #careerEntry .nation-word,#careerEntry .nation-capital{animation:none!important;opacity:1;transform:none}
+}
+
+/* ==========================================================================
+   console.css, the language from docs/console-redesign.md, applied screen by screen.
+   Loaded last: what is here retires the card-and-border rules underneath as each
+   screen moves across. Nothing in this file draws a card, a border or a rule.
+   First screens: the splash and the career centre.
+   ========================================================================== */
+
+#careerStart{
+  --ink:#04100f;
+  --paper:#f1f8ec;
+  --meta:#9dbaad;
+  --quiet:#71907f;
+  --ghost:#4e6b5f;
+  --act:#d7f889;
+  --info:#91e2d4;
+  --attn:#a8bdf5;
+  --gutter:clamp(22px,4.4vw,72px);
+  background:var(--ink);
+  color:var(--paper);
+}
+
+/* ---- primitives ---------------------------------------------------------- */
+
+/* A label above a thing. The only all caps voice on a screen. */
+.hud-kicker{
+  margin:0;
+  font:650 11px/1 var(--ui-font-ui);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--meta);
+}
+
+/* The one big line on a screen. */
+#careerStart .hud-display{
+  margin:0;
+  font:750 clamp(30px,4.4vw,56px)/1.02 var(--ui-font-ui);
+  letter-spacing:-.03em;
+  color:var(--paper);
+}
+
+/* Instrument readouts: label above figure, nothing drawn around either. */
+#careerStart .hud-figures{
+  display:flex;
+  flex-wrap:wrap;
+  gap:clamp(22px,3.6vw,52px);
+  margin:0;
+  padding:0;
+}
+#careerStart .hud-figures>div{display:grid;gap:7px;min-width:0}
+#careerStart .hud-figures dt{
+  font:650 10px/1 var(--ui-font-ui);
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  color:var(--quiet);
+}
+#careerStart .hud-figures dd{
+  margin:0;
+  font:750 clamp(19px,2.1vw,26px)/1 var(--ui-font-ui);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
+  color:var(--paper);
+}
+
+/* The one action on a screen: a wash of lime, no border, no radius. */
+#careerStart .hud-action{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  gap:16px;
+  min-height:52px;
+  padding:15px 22px;
+  border:0;
+  border-radius:0;
+  background:#d7f8891a;
+  color:var(--act);
+  font:750 clamp(16px,1.5vw,19px)/1 var(--ui-font-ui);
+  letter-spacing:-.01em;
+  cursor:pointer;
+  transition:background .12s linear,transform .06s linear;
+}
+#careerStart .hud-action:hover{background:#d7f8892e}
+#careerStart .hud-action:active{transform:scale(.985)}
+#careerStart .hud-action i{display:inline-flex;color:var(--act);transition:transform .12s ease-out}
+#careerStart .hud-action i svg{width:19px;height:19px;fill:currentColor}
+#careerStart .hud-action:hover i{transform:translateX(3px)}
+
+/* Anything optional: a word, no fill. */
+#careerStart .hud-ghost{
+  appearance:none;
+  border:0;
+  padding:10px 0;
+  background:none;
+  color:var(--meta);
+  font:650 12px/1 var(--ui-font-ui);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+#careerStart .hud-ghost:hover{color:var(--paper)}
+
+/* The console "press to start": the key, the verb, a breathing line under it. */
+#careerStart .hud-prompt{
+  appearance:none;
+  display:grid;
+  justify-items:end;
+  gap:10px;
+  border:0;
+  padding:0;
+  background:none;
+  color:var(--paper);
+  cursor:pointer;
+}
+#careerStart .hud-prompt-label{
+  font:750 clamp(18px,1.7vw,22px)/1 var(--ui-font-ui);
+  letter-spacing:-.01em;
+}
+#careerStart .hud-key{
+  font:700 10px/1 var(--ui-font-ui);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--act);
+}
+#careerStart .hud-prompt::after{
+  content:'';
+  grid-row:3;
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg,#d7f889,#d7f88900);
+  transform-origin:right;
+  animation:hud-breathe 2.6s ease-in-out infinite;
+}
+
+/* A row in the save list. */
+#careerStart .hud-rows{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#careerStart .hud-row{
+  appearance:none;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:16px;
+  width:100%;
+  min-height:56px;
+  padding:6px 0;
+  border:0;
+  background:none;
+  color:var(--paper);
+  text-align:left;
+  cursor:pointer;
+}
+#careerStart .hud-row-face{width:34px;height:34px;overflow:hidden;display:block;filter:saturate(.9)}
+#careerStart .hud-row-face svg,#careerStart .hud-row-face img{width:100%;height:100%;object-fit:cover;display:block}
+#careerStart .hud-row-name{font:650 14px/1.2 var(--ui-font-ui)}
+#careerStart .hud-row-meta{font:600 11px/1 var(--ui-font-ui);letter-spacing:.06em;color:var(--quiet);text-align:right}
+#careerStart .hud-row:hover .hud-row-name{color:var(--act)}
+
+/* ---- shell chrome -------------------------------------------------------- */
+
+/* Cloud saves and friends are utilities, not actions: they whisper. */
+#careerStart .display-controls{
+  position:fixed;
+  right:var(--gutter);
+  bottom:14px;
+  z-index:2;
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+#careerStart .display-controls button,
+#careerStart .display-controls a{
+  appearance:none;
+  border:0;
+  border-radius:0;
+  padding:6px 0;
+  background:none;
+  color:var(--ghost);
+  font:650 9px/1 var(--ui-font-ui);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  text-decoration:none;
+  cursor:pointer;
+}
+#careerStart .display-controls button:hover,
+#careerStart .display-controls a:hover{color:var(--meta)}
+
+/* The bar at the top of every screen after the splash. */
+#careerStart[data-entry="menu"] .entry-bar{
+  min-height:0;
+  padding:0;
+  gap:14px;
+  align-items:center;
+}
+#careerStart[data-entry="menu"] .entry-brand-type{font-family:var(--ui-font-ui);letter-spacing:-.01em}
+#careerStart[data-entry="menu"] .entry-brand-type em{border-left:0;padding-left:.2em;color:var(--quiet);letter-spacing:.02em}
+#careerStart[data-entry="menu"] .entry-kicker{color:var(--meta);letter-spacing:.2em}
+
+/* ---- the splash ---------------------------------------------------------- */
+
+#careerStart[data-entry="splash"] #careerEntry{
+  padding:0;
+  gap:0;
+  min-height:100dvh;
+  background:none;
+}
+#careerStart[data-entry="splash"] #careerScene{
+  background:
+    linear-gradient(0deg,#04100f 2%,#04100fd6 30%,#04100f47 68%,#04100f14 92%),
+    linear-gradient(90deg,#04100fc4 0%,#04100f2e 58%,transparent 80%),
+    url('data:image/jpeg;base64,{{ENTRY_TUNNEL}}') center/cover;
+}
+#careerStart[data-entry="splash"] #careerScene::before{display:none}
+#careerStart[data-entry="splash"] #careerScene::after{display:none}
+
+.door-splash{
+  position:relative;
+  z-index:1;
+  min-height:100dvh;
+  box-sizing:border-box;
+  display:grid;
+  grid-template-rows:1fr auto auto;
+  gap:clamp(22px,3.4vw,46px);
+  padding:clamp(26px,4vw,54px) var(--gutter) clamp(20px,2.6vw,34px);
+}
+.door-ident{
+  display:grid;
+  align-content:end;
+  gap:clamp(12px,1.6vw,20px);
+  animation:hud-boot .42s cubic-bezier(.2,.7,.3,1) both;
+}
+.door-brand{display:flex;align-items:center;gap:14px}
+.door-brand svg{width:44px;height:44px}
+.door-lockup{
+  margin:0;
+  display:flex;
+  align-items:flex-start;
+  gap:.18em;
+  font:750 clamp(52px,9.2vw,146px)/.86 var(--ui-font-ui);
+  letter-spacing:-.055em;
+  color:var(--paper);
+}
+.door-word{display:inline-flex}
+.door-word span{display:inline-block}
+.door-year{
+  font-style:normal;
+  font-size:.3em;
+  line-height:1;
+  letter-spacing:-.02em;
+  margin-top:.14em;
+  color:var(--act);
+  font-variant-numeric:tabular-nums;
+}
+.door-tag{
+  margin:0;
+  max-width:34ch;
+  font:500 clamp(14px,1.3vw,17px)/1.45 var(--ui-font-ui);
+  letter-spacing:-.005em;
+  color:#c3d6cb;
+}
+.door-press{
+  justify-self:end;
+  align-self:end;
+  animation:hud-boot .42s .12s cubic-bezier(.2,.7,.3,1) both;
+}
+.door-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 26px;
+  font:650 9.5px/1 var(--ui-font-ui);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ghost);
+}
+.door-meta button{
+  appearance:none;border:0;background:none;padding:0;
+  color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;
+}
+.door-meta button:hover{color:var(--meta)}
+
+/* ---- the career centre --------------------------------------------------- */
+
+#careerStart[data-entry="menu"] #careerEntry{
+  padding:clamp(20px,2.6vw,34px) 0 clamp(44px,5vw,60px);
+  gap:0;
+  min-height:100dvh;
+  background:none;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+#careerStart[data-entry="menu"] #careerScene{
+  background:
+    linear-gradient(90deg,#04100ff5 0%,#04100fe0 38%,#04100f5c 72%,#04100f1f 100%),
+    linear-gradient(0deg,#04100fcc 0%,#04100f26 46%,transparent 70%),
+    url('data:image/jpeg;base64,{{ENTRY_ROOM}}') 62% center/cover;
+}
+.door-slot{
+  position:relative;
+  z-index:1;
+  flex:1;
+  display:grid;
+  align-content:center;
+  gap:clamp(14px,1.7vw,22px);
+  max-width:min(46rem,100%);
+  animation:hud-advance .18s ease-out both;
+}
+.door-line{
+  margin:0;
+  max-width:52ch;
+  font:500 clamp(14px,1.15vw,16px)/1.55 var(--ui-font-ui);
+  color:#b5cbc0;
+}
+.door-press{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px);margin-top:clamp(6px,1vw,12px)}
+#careerStart[data-entry="menu"] .door-meta{position:relative;z-index:1;padding-top:clamp(16px,2.4vw,26px)}
+
+@keyframes hud-boot{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hud-advance{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes hud-breathe{0%,100%{opacity:.28;transform:scaleX(.72)}50%{opacity:1;transform:scaleX(1)}}
+
+/* ---- the phone, composed for the phone ----------------------------------- */
+
+@media (max-width:640px){
+  #careerStart{--gutter:20px}
+
+  /* splash: the lockup low, the prompt a full width band at the thumb. */
+  #careerStart[data-entry="splash"] #careerScene{
+    background:
+      linear-gradient(0deg,#04100f 4%,#04100fdc 34%,#04100f5e 64%,#04100f1a 88%),
+      url('data:image/jpeg;base64,{{ENTRY_TUNNEL}}') 52% center/cover;
+  }
+  .door-splash{
+    grid-template-rows:1fr auto auto;
+    gap:26px;
+    padding:calc(20px + env(safe-area-inset-top)) var(--gutter) calc(18px + env(safe-area-inset-bottom));
+  }
+  .door-brand svg{width:34px;height:34px}
+  .door-lockup{font-size:clamp(46px,15.4vw,64px);letter-spacing:-.05em}
+  .door-tag{max-width:26ch}
+  .door-press{justify-self:stretch;align-self:end}
+  #careerStart .hud-prompt{
+    justify-items:start;
+    gap:8px;
+    width:100%;
+    padding:14px 0 18px;
+  }
+  #careerStart .hud-prompt-label{font-size:20px}
+  .door-meta{gap:4px 18px;font-size:9px;letter-spacing:.16em}
+  #careerStart .display-controls{right:var(--gutter);bottom:calc(6px + env(safe-area-inset-bottom));gap:14px}
+  #careerStart .display-controls button,#careerStart .display-controls a{font-size:8.5px}
+
+  /* career centre: one column, figures as a tight row, action under the thumb. */
+  #careerStart[data-entry="menu"] #careerScene{
+    background:
+      linear-gradient(0deg,#04100f 6%,#04100fee 44%,#04100f7a 74%,#04100f24 96%),
+      url('data:image/jpeg;base64,{{ENTRY_ROOM}}') 58% center/cover;
+  }
+  #careerStart[data-entry="menu"] #careerEntry{
+    padding:calc(18px + env(safe-area-inset-top)) 0 calc(30px + env(safe-area-inset-bottom));
+  }
+  .door-slot{align-content:end;gap:14px}
+  #careerStart .hud-display{font-size:clamp(28px,8.6vw,36px)}
+  #careerStart .hud-figures{gap:20px}
+  #careerStart .hud-figures dd{font-size:19px}
+  .door-press{margin-top:10px}
+  #careerStart .hud-action{
+    width:100%;
+    justify-content:space-between;
+    min-height:56px;
+    padding:17px 20px;
+  }
+  #careerStart[data-entry="menu"] .door-meta{padding-bottom:6px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .door-ident,.door-press,.door-slot{animation:none!important}
+  #careerStart .hud-prompt::after{animation:none;opacity:.5;transform:none}
 }
 </style>
 </head>
@@ -20385,14 +20761,19 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
  }
  function load(id){const slot=slots.find(x=>x.id===id);if(slot){try{localStorage.setItem('touchline.recent.v2',id);}catch{}enter(slot);}}
  function latest(){let recent;try{recent=slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'));}catch{}return recent||slots.at(-1);}
- function menu(){const recent=latest(),saves=slots.length;
-  const hero=recent?`<section class="entry-hero">${art('floodlights')}<div class="entry-hero-copy"><small>Most recent · day ${recent.day} · ${esc(W.date(recent.day))}</small><h1>${esc(recent.profile.name)}</h1><p>${esc(recent.profile.nation)}${recent.club?` · ${esc(recent.club.name)}`:' · between clubs'}</p><dl class="entry-facts"><div><dt>Background</dt><dd>${esc(recent.profile.job)}</dd></div><div><dt>Squad</dt><dd>${recent.roster?.length||0} players</dd></div><div><dt>Club funds</dt><dd>${W.money(recent.fund||0)}</dd></div></dl><button type="button" class="entry-cta" data-entry="resume" data-id="${esc(recent.id)}"><span>Continue career</span><i aria-hidden="true">${icon('ball')}</i></button></div><div class="entry-hero-figure" aria-hidden="true">${portrait(recent.profile,true)}</div></section>`
-   :`<section class="entry-hero entry-hero--new">${art('floodlights')}<div class="entry-hero-copy"><small>No career on this device</small><h1>Your dugout is waiting</h1><p>Found a club from the district pitch, or apply for a job inside the football pyramid. One world, two ambitions, the same match engine.</p><button type="button" class="entry-cta" data-entry="new"><span>Start a new game</span><i aria-hidden="true">${icon('ball')}</i></button></div></section>`;
-  const tail=saves?`<div class="entry-doors">
-   <button type="button" class="entry-door" data-entry="new">${art('training')}<span class="entry-door-copy"><small>New save</small><b>Start a new game</b><span>Choose a path, build a manager, sign the licence.</span></span></button>
-   <button type="button" class="entry-door" data-entry="archive">${art('pressroom')}<span class="entry-door-copy"><small>${saves} local ${saves===1?'career':'careers'}</small><b>Load a career</b><span>${esc(slots.map(x=>x.profile.name).join(' · '))}</span></span></button>
-  </div>`:`<ul class="entry-strip">${[['ball','Match engine','Every fixture is simulated, not scripted.'],['team','A living world','Nations, leagues, boards, press and weather.'],['bookmark','Local saves','Careers stay on this device, ready when you are.']].map(([g,b,c])=>`<li>${icon(g)}<b>${b}</b><span>${c}</span></li>`).join('')}</ul>`;
-  paint('menu','Career centre','',`${hero}${tail}<footer class="entry-foot"><span>Offline edition</span><span>Season 2026-27</span><span>${recent?'Day '+recent.day+' ready':''}</span></footer>`,{head:false});
+ const slotRow=x=>`<li><button type="button" class="hud-row" data-entry="resume" data-id="${esc(x.id)}"><span class="hud-row-face" aria-hidden="true">${portrait(x.profile,'head')}</span><span class="hud-row-name">${esc(x.profile.name)}</span><span class="hud-row-meta">${esc(x.club?x.club.name:'Between clubs')} · ${esc(W.date(x.day))}</span></button></li>`;
+ function menu(){const recent=latest(),saves=slots.length,others=slots.filter(x=>x!==recent);
+  const focus=recent?`<p class="hud-kicker">Most recent · day ${recent.day} · ${esc(W.date(recent.day))}</p>
+   <h1 class="hud-display">${esc(recent.profile.name)}</h1>
+   <p class="door-line">${esc(recent.profile.nation)}${recent.club?` · ${esc(recent.club.name)}`:' · between clubs'}</p>
+   <dl class="hud-figures"><div><dt>Background</dt><dd>${esc(recent.profile.job)}</dd></div><div><dt>Squad</dt><dd>${recent.roster?.length||0}</dd></div><div><dt>Club funds</dt><dd>${W.money(recent.fund||0)}</dd></div></dl>
+   <div class="door-press"><button type="button" class="hud-action" data-entry="resume" data-id="${esc(recent.id)}">Continue career<i aria-hidden="true">${icon('ball')}</i></button>${saves?button('new','New career','class="hud-ghost"'):''}</div>`
+  :`<p class="hud-kicker">No career on this device</p>
+   <h1 class="hud-display">Your dugout is waiting</h1>
+   <p class="door-line">Start at the district pitch with a club of your own, or apply for a job inside the pyramid. One calendar, one world, one match engine, whichever road you take.</p>
+   <div class="door-press"><button type="button" class="hud-action" data-entry="new">Start a new game<i aria-hidden="true">${icon('ball')}</i></button></div>`;
+  const list=others.length?`<ul class="hud-rows">${others.map(slotRow).join('')}</ul>`:'';
+  paint('menu','Career centre','',`<section class="door-slot">${focus}${list}</section><footer class="door-meta"><span>${saves?`${saves} local ${saves===1?'career':'careers'}`:'No local career'}</span><span>Season 2026-27</span>${recent?`<span>Day ${recent.day} ready</span>`:''}${saves?button('archive','Career files'):''}</footer>`,{head:false});
  }
  function paths(){paint('paths','Career setup','Your first move',`<div class="entry-paths">${tile('apply','briefing','Path one · the interview','Apply for a job','Win a place in the dugout at a club that already has a badge, a squad and a board.','case')}${tile('found','training','Path two · the founder','Found a club','Start at the district pitch. Find the players, name the badge, build the ground.','shield')}</div>`,{lead:'Two roads, one dugout. The world, the calendar and the match engine are the same whichever road you take.'});}
  async function prepare(v){path=v;paint('preparing','World office','Opening the world',`<div class="entry-loading">${mark(76)}<p role="status" class="entry-loading-line"></p><progress max="${Object.keys(W.nations).length}" value="0"></progress><small class="entry-loading-note">Every nation builds its own league table before you arrive.</small></div>`);const version=generation,total=Object.keys(W.nations).length;for(const [i,n] of Object.keys(W.nations).entries()){if(generation!==version)return;panel.querySelector('[role=status]').textContent=`Checking the league table in ${n}`;panel.querySelector('.entry-loading-note').textContent=`${i+1} of ${total} football nations ready`;W.table(n,0);panel.querySelector('progress').value=i+1;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}profiles();}
@@ -20458,13 +20839,14 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
  }
  const letters='TOUCHLINE'.split('').map((c,i)=>`<span aria-hidden="true" style="--order:${i}">${c}</span>`).join('');
  function splash(){
-  paint('splash','','',`<div class="entry-ident">
-   <div class="entry-ident-brand">${mark(84)}<p class="entry-kicker">Matchday edition · 2026/27</p></div>
-   <h1 class="entry-lockup"><span class="hc-sr">Touchline 26</span><span class="entry-word" aria-hidden="true">${letters}</span><em class="entry-year" aria-hidden="true">26</em></h1>
-   <div class="intro-track" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#f4f7df" stroke="#132a26" stroke-width="2"/><path fill="#1d4037" d="m24 15 9 7-4 10H19l-4-10zM8 9l7-5 3 5-6 7zM35 8l6 6-3 7-6-6zM5 27l8 2 3 8-7-1zM36 30l7-3-3 10-7 1zM19 41l7-4 6 6-9 2z"/></svg></div>
-   <p class="entry-tagline">From the district pitch to the dugout.</p>
-   <div class="entry-cta-row"><button type="button" class="entry-cta" data-entry="menu"><span>Enter Touchline</span><i aria-hidden="true">${icon('ball')}</i></button><small class="entry-hint">or press Enter</small></div>
-   <footer class="entry-ident-foot"><span>Offline edition</span><span>Season 2026-27</span><span>One world · one match engine</span></footer>
+  paint('splash','','',`<div class="door-splash">
+   <div class="door-ident">
+    <div class="door-brand">${mark(44)}<p class="hud-kicker">Matchday edition · 2026/27</p></div>
+    <h1 class="door-lockup"><span class="hc-sr">Touchline 26</span><span class="door-word" aria-hidden="true">${letters}</span><em class="door-year" aria-hidden="true">26</em></h1>
+    <p class="door-tag">From the district pitch to the dugout.</p>
+   </div>
+   <div class="door-press"><button type="button" class="hud-prompt" data-entry="menu"><span class="hud-key">Enter</span><span class="hud-prompt-label">Press to start</span></button></div>
+   <footer class="door-meta"><span>Offline edition</span><span>Season 2026-27</span><span>One world, one match engine</span></footer>
   </div>`);
   introTimer=setTimeout(revealMenu,9500);
  }
