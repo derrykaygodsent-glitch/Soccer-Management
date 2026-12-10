@@ -79,7 +79,9 @@ async function main() {
       const page = await context.newPage();
       await page.goto(`${BASE}/`, { waitUntil: 'load', timeout: 60000 });
       await page.waitForSelector('#careerEntry [data-entry]', { timeout: 30000 });
-      const findings = await page.evaluate(async () => {
+      let findings = [];
+      try {
+      findings = await page.evaluate(async () => {
         const sleep = ms => new Promise(r => setTimeout(r, ms));
         const out = [];
         const starts = [...document.querySelectorAll('[id="careerStart"]')];
@@ -100,6 +102,7 @@ async function main() {
         out.push(` after Enter: starts=${starts.map(s => s.dataset.entry).join('/')}`);
         return out;
       });
+      } catch (err) { log(`probe FAILED: ${String(err.message).split('\n')[0]}`); }
       findings.forEach(f => log(`probe ${f}`));
       await context.close();
       continue;
@@ -156,4 +159,8 @@ async function main() {
   if (!shots) process.exit(1);
 }
 
-main().catch(err => { console.error(err); process.exit(1); });
+main().catch(err => {
+  console.error(err);
+  try { fs.writeFileSync(path.join(OUT, 'report.txt'), lines.join('\n') + `\nHARNESS STOPPED: ${err && err.message}\n`); } catch {}
+  process.exit(1);
+});

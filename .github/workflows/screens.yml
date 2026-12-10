@@ -38,6 +38,7 @@ jobs:
       - name: Shoot
         run: node scripts/shots.cjs ${{ inputs.only }}
       - name: Return the screenshots
+        if: always()
         run: |
           if [ ! -d screens ]; then echo "nothing to return"; exit 0; fi
           git config user.name "Touchline screens"
