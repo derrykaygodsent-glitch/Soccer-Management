@@ -71,16 +71,16 @@
   padding:15px 22px;
   border:0;
   border-radius:0;
-  background:#d7f8891a;
-  color:var(--act);
+  background:var(--act);
+  color:#08180f;
   font:750 clamp(16px,1.5vw,19px)/1 var(--ui-font-ui);
   letter-spacing:-.01em;
   cursor:pointer;
   transition:background .12s linear,transform .06s linear;
 }
-#careerStart .hud-action:hover{background:#d7f8892e}
+#careerStart .hud-action:hover{background:#e4ff9e}
 #careerStart .hud-action:active{transform:scale(.985)}
-#careerStart .hud-action i{display:inline-flex;color:var(--act);transition:transform .12s ease-out}
+#careerStart .hud-action i{display:inline-flex;color:#08180f;transition:transform .12s ease-out}
 #careerStart .hud-action i svg{width:19px;height:19px;fill:currentColor}
 #careerStart .hud-action:hover i{transform:translateX(3px)}
 
@@ -111,8 +111,8 @@
   cursor:pointer;
 }
 #careerStart .hud-prompt-label{
-  font:750 clamp(18px,1.7vw,22px)/1 var(--ui-font-ui);
-  letter-spacing:-.01em;
+  font:750 clamp(19px,1.9vw,25px)/1 var(--ui-font-ui);
+  letter-spacing:-.015em;
 }
 #careerStart .hud-key{
   font:700 10px/1 var(--ui-font-ui);
@@ -240,7 +240,7 @@
   line-height:1;
   letter-spacing:-.02em;
   margin-top:.14em;
-  color:var(--act);
+  color:var(--paper);
   font-variant-numeric:tabular-nums;
 }
 .door-tag{
@@ -287,8 +287,8 @@
   position:absolute;
   inset:0;
   background:
-    linear-gradient(90deg,#04100ff5 0%,#04100fe2 40%,#04100f66 74%,#04100f1f 100%),
-    linear-gradient(0deg,#04100fd2 0%,#04100f1a 50%,transparent 74%);
+    linear-gradient(90deg,#04100ffc 0%,#04100ff5 36%,#04100fb3 62%,#04100f45 92%),
+    linear-gradient(0deg,#04100fe8 0%,#04100f70 42%,#04100f3d 100%);
 }
 .door-slot{
   position:relative;
@@ -323,7 +323,7 @@
   #careerStart[data-entry="splash"] #careerScene{background-position:52% center}
   #careerStart[data-entry="splash"] #careerScene::after{
     background:
-      linear-gradient(0deg,#04100f 4%,#04100fef 32%,#04100f5e 64%,#04100f12 92%);
+      linear-gradient(180deg,#04100f3d 0%,#04100f1f 30%,#04100f9c 62%,#04100ff2 84%,#04100f 96%);
   }
   .door-splash{
     grid-template-rows:1fr auto auto;
@@ -349,11 +349,13 @@
   #careerStart[data-entry="menu"] #careerScene{background-position:58% center}
   #careerStart[data-entry="menu"] #careerScene::after{
     background:
-      linear-gradient(0deg,#04100f 6%,#04100ff2 42%,#04100f7f 72%,#04100f26 96%);
+      linear-gradient(180deg,#04100f5c 0%,#04100f9e 22%,#04100ff0 44%,#04100f 56%,#04100f 100%);
   }
   #careerStart[data-entry="menu"] #careerEntry{
-    padding:calc(18px + env(safe-area-inset-top)) 0 calc(30px + env(safe-area-inset-bottom));
+    padding:calc(18px + env(safe-area-inset-top)) 0 calc(26px + env(safe-area-inset-bottom));
   }
+  #careerStart .entry-bar .entry-brand-type{display:none}
+  #careerStart .entry-kicker{font-size:9.5px;letter-spacing:.18em}
   .door-slot{align-content:end;gap:14px}
   #careerStart .hud-display{font-size:clamp(28px,8.6vw,36px)}
   #careerStart .hud-figures{gap:20px}
@@ -365,7 +367,8 @@
     min-height:56px;
     padding:17px 20px;
   }
-  #careerStart[data-entry="menu"] .door-meta{padding-bottom:6px}
+  #careerStart[data-entry="menu"] .door-meta{padding-bottom:24px;font-size:9px}
+  #careerStart[data-entry="menu"] .door-meta span:nth-child(2){display:none}
 }
 
 @media (prefers-reduced-motion:reduce){
