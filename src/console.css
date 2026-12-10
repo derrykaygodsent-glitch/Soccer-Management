@@ -347,7 +347,7 @@
   #careerStart .display-controls button,#careerStart .display-controls a{font-size:8.5px}
 
   /* career centre: one column, figures as a tight row, action under the thumb. */
-  #careerStart[data-entry="menu"] #careerScene{background-position:42% 78%}
+  #careerStart[data-entry="menu"] #careerScene{background-position:56% 62%}
   #careerStart[data-entry="menu"] #careerScene::after{
     background:
       linear-gradient(180deg,#04100f5c 0%,#04100f9e 22%,#04100ff0 44%,#04100f 56%,#04100f 100%);
