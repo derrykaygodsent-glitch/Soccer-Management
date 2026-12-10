@@ -1,6 +1,6 @@
 probe careerStart nodes=1 careerEntry nodes=1
-probe  start[0] entry=splash html=1693 visible=false
-probe  panel[0] html=1358 buttons=1 parent=careerStart
+probe  start[0] entry=splash html=1720 visible=false
+probe  panel[0] html=1385 buttons=1 parent=careerStart
 probe after press: starts=menu
 shot  01-splash-desktop  state=splash  controls=1  entries=button:menu
       words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. ENTER Press to start OFFLINE EDITION SEASON 2026-27 ONE WORLD, ONE MATCH ENGINE
