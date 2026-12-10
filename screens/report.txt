@@ -1,22 +1,30 @@
-shot  01-splash-desktop  state=splash  controls=1  
+shot  01-splash-desktop  state=splash  controls=1  entries=button:menu
       words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OR PRESS ENTER OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
-shot  01-splash-phone  state=splash  controls=1  
+shot  01-splash-phone  state=splash  controls=1  entries=button:menu
       words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
 FAIL  02-career-centre-desktop  page.waitForFunction: Timeout 8000ms exceeded.
-      state=splash  controls=1  words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OR PRESS ENTER OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
+      state=splash  controls=1  entries=button:menu
+      words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OR PRESS ENTER OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
 FAIL  02-career-centre-phone  page.waitForFunction: Timeout 8000ms exceeded.
-      state=splash  controls=1  words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
+      state=splash  controls=1  entries=button:menu
+      words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
 FAIL  03-two-roads-desktop  page.waitForSelector: Timeout 8000ms exceeded.
-      state=splash  controls=1  words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OR PRESS ENTER OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
+      state=splash  controls=1  entries=button:menu
+      words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OR PRESS ENTER OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
 FAIL  03-two-roads-phone  page.waitForSelector: Timeout 8000ms exceeded.
-      state=splash  controls=1  words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
+      state=splash  controls=1  entries=button:menu
+      words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
 FAIL  04-manager-file-desktop  page.waitForSelector: Timeout 8000ms exceeded.
-      state=splash  controls=1  words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OR PRESS ENTER OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
+      state=splash  controls=1  entries=button:menu
+      words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OR PRESS ENTER OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
 FAIL  04-manager-file-phone  page.waitForSelector: Timeout 8000ms exceeded.
-      state=splash  controls=1  words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
+      state=splash  controls=1  entries=button:menu
+      words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
 FAIL  05-world-guide-desktop  page.waitForSelector: Timeout 8000ms exceeded.
-      state=splash  controls=1  words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OR PRESS ENTER OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
+      state=splash  controls=1  entries=button:menu
+      words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OR PRESS ENTER OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
 FAIL  05-world-guide-phone  page.waitForSelector: Timeout 8000ms exceeded.
-      state=splash  controls=1  words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
+      state=splash  controls=1  entries=button:menu
+      words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
 
 2 shots, 8 failed, 1440x900 and 390x844
