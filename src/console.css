@@ -103,7 +103,7 @@
   appearance:none;
   display:grid;
   justify-items:end;
-  gap:10px;
+  gap:9px;
   border:0;
   padding:0;
   background:none;
@@ -120,15 +120,7 @@
   text-transform:uppercase;
   color:var(--act);
 }
-#careerStart .hud-prompt::after{
-  content:'';
-  grid-row:3;
-  width:100%;
-  height:1px;
-  background:linear-gradient(90deg,#d7f889,#d7f88900);
-  transform-origin:right;
-  animation:hud-breathe 2.6s ease-in-out infinite;
-}
+#careerStart .hud-prompt .hud-key{animation:hud-breathe 2.6s ease-in-out infinite}
 
 /* A row in the save list. */
 #careerStart .hud-rows{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -201,14 +193,17 @@
   min-height:100dvh;
   background:none;
 }
-#careerStart[data-entry="splash"] #careerScene{
-  background:
-    linear-gradient(0deg,#04100f 2%,#04100fd6 30%,#04100f47 68%,#04100f14 92%),
-    linear-gradient(90deg,#04100fc4 0%,#04100f2e 58%,transparent 80%),
-    url('data:image/jpeg;base64,{{ENTRY_TUNNEL}}') center/cover;
-}
+/* The photograph comes from office.css, so it is embedded once. The scrim rides on ::after. */
+#careerStart[data-entry="splash"] #careerScene{background-position:center 46%;background-size:cover}
 #careerStart[data-entry="splash"] #careerScene::before{display:none}
-#careerStart[data-entry="splash"] #careerScene::after{display:none}
+#careerStart[data-entry="splash"] #careerScene::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(0deg,#04100f 3%,#04100fef 27%,#04100f52 66%,#04100f0a 94%),
+    linear-gradient(90deg,#04100fc6 0%,#04100f33 52%,transparent 78%);
+}
 
 .door-splash{
   position:relative;
@@ -216,8 +211,8 @@
   min-height:100dvh;
   box-sizing:border-box;
   display:grid;
-  grid-template-rows:1fr auto auto;
-  gap:clamp(22px,3.4vw,46px);
+  grid-template-rows:auto 1fr auto auto;
+  gap:clamp(18px,2.4vw,30px);
   padding:clamp(26px,4vw,54px) var(--gutter) clamp(20px,2.6vw,34px);
 }
 .door-ident{
@@ -286,11 +281,14 @@
   border-radius:0;
   box-shadow:none;
 }
-#careerStart[data-entry="menu"] #careerScene{
+#careerStart[data-entry="menu"] #careerScene{background-position:62% center;background-size:cover}
+#careerStart[data-entry="menu"] #careerScene::after{
+  content:'';
+  position:absolute;
+  inset:0;
   background:
-    linear-gradient(90deg,#04100ff5 0%,#04100fe0 38%,#04100f5c 72%,#04100f1f 100%),
-    linear-gradient(0deg,#04100fcc 0%,#04100f26 46%,transparent 70%),
-    url('data:image/jpeg;base64,{{ENTRY_ROOM}}') 62% center/cover;
+    linear-gradient(90deg,#04100ff5 0%,#04100fe2 40%,#04100f66 74%,#04100f1f 100%),
+    linear-gradient(0deg,#04100fd2 0%,#04100f1a 50%,transparent 74%);
 }
 .door-slot{
   position:relative;
@@ -309,11 +307,12 @@
   color:#b5cbc0;
 }
 .door-press{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px);margin-top:clamp(6px,1vw,12px)}
-#careerStart[data-entry="menu"] .door-meta{position:relative;z-index:1;padding-top:clamp(16px,2.4vw,26px)}
+#careerStart .door-meta{position:relative;z-index:1;padding-top:0;border-top:0}
+#careerStart[data-entry="menu"] .door-meta{padding-top:clamp(16px,2.4vw,26px)}
 
 @keyframes hud-boot{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes hud-advance{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes hud-breathe{0%,100%{opacity:.28;transform:scaleX(.72)}50%{opacity:1;transform:scaleX(1)}}
+@keyframes hud-breathe{0%,100%{opacity:.45}50%{opacity:1}}
 
 /* ---- the phone, composed for the phone ----------------------------------- */
 
@@ -321,10 +320,10 @@
   #careerStart{--gutter:20px}
 
   /* splash: the lockup low, the prompt a full width band at the thumb. */
-  #careerStart[data-entry="splash"] #careerScene{
+  #careerStart[data-entry="splash"] #careerScene{background-position:52% center}
+  #careerStart[data-entry="splash"] #careerScene::after{
     background:
-      linear-gradient(0deg,#04100f 4%,#04100fdc 34%,#04100f5e 64%,#04100f1a 88%),
-      url('data:image/jpeg;base64,{{ENTRY_TUNNEL}}') 52% center/cover;
+      linear-gradient(0deg,#04100f 4%,#04100fef 32%,#04100f5e 64%,#04100f12 92%);
   }
   .door-splash{
     grid-template-rows:1fr auto auto;
@@ -337,9 +336,9 @@
   .door-press{justify-self:stretch;align-self:end}
   #careerStart .hud-prompt{
     justify-items:start;
-    gap:8px;
+    gap:7px;
     width:100%;
-    padding:14px 0 18px;
+    padding:12px 0 16px;
   }
   #careerStart .hud-prompt-label{font-size:20px}
   .door-meta{gap:4px 18px;font-size:9px;letter-spacing:.16em}
@@ -347,10 +346,10 @@
   #careerStart .display-controls button,#careerStart .display-controls a{font-size:8.5px}
 
   /* career centre: one column, figures as a tight row, action under the thumb. */
-  #careerStart[data-entry="menu"] #careerScene{
+  #careerStart[data-entry="menu"] #careerScene{background-position:58% center}
+  #careerStart[data-entry="menu"] #careerScene::after{
     background:
-      linear-gradient(0deg,#04100f 6%,#04100fee 44%,#04100f7a 74%,#04100f24 96%),
-      url('data:image/jpeg;base64,{{ENTRY_ROOM}}') 58% center/cover;
+      linear-gradient(0deg,#04100f 6%,#04100ff2 42%,#04100f7f 72%,#04100f26 96%);
   }
   #careerStart[data-entry="menu"] #careerEntry{
     padding:calc(18px + env(safe-area-inset-top)) 0 calc(30px + env(safe-area-inset-bottom));
@@ -371,5 +370,5 @@
 
 @media (prefers-reduced-motion:reduce){
   .door-ident,.door-press,.door-slot{animation:none!important}
-  #careerStart .hud-prompt::after{animation:none;opacity:.5;transform:none}
+  #careerStart .hud-prompt .hud-key{animation:none;opacity:.8}
 }
