@@ -1,0 +1,41 @@
+name: Screens
+
+# The workspace this project is edited in has no browser and cannot download one.
+# The runner does, so the runner takes the screenshots and hands them back as an artifact.
+
+on:
+  push:
+    branches: ['arena/**']
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Flow ids to shoot, space separated. Empty shoots all.'
+        required: false
+        default: ''
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build
+        run: |
+          npm ci --no-audit --no-fund
+          node build.cjs
+      - name: Browser
+        run: |
+          npm install --no-save --no-package-lock playwright@latest
+          npx playwright install --with-deps chromium
+      - name: Shoot
+        run: node scripts/shots.cjs ${{ inputs.only }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens
+          path: .shots
+          if-no-files-found: warn
+          retention-days: 14
