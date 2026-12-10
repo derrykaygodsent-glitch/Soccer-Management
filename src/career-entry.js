@@ -144,21 +144,21 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
      <p class="fd-blurb">Build a life, chase opportunities, manage clubs and leave a legacy, in a world where every fixture is played by the same engine.</p>
     </div>
     <nav class="fd-hubs" aria-label="Where to go">
-     ${hub('life','Life','Home, money, family, health.','life','home',hasCareer?'':'Starts with a career')}
-     ${hub('careerDesk','Career','Your job, your contract, the board.','career','case',hasCareer?'':'Starts with a career')}
-     ${hub('clubDesk','Club','Players, badge, ground and board.','club','shield',hasClub?'':(hasCareer?'Sign for a club first':'Starts with a career'))}
-     ${hub('archive','Saves','Every career on this device.','trophy','bookmark')}
+     ${hub('life','Life','Home, money, family, health.','life','fd-life',hasCareer?'':'Starts with a career')}
+     ${hub('careerDesk','Career','Your job, your contract, the board.','career','fd-career',hasCareer?'':'Starts with a career')}
+     ${hub('clubDesk','Club','Players, badge, ground and board.','club','fd-club',hasClub?'':(hasCareer?'Sign for a club first':'Starts with a career'))}
+     ${hub('archive','Saves','Every career on this device.','trophy','fd-saves')}
     </nav>
    </div>
    <div class="fd-foot">
     <div class="fd-band" aria-hidden="true">${art('roads')}</div>
     ${cont}
     <ul class="fd-tiles">
-     <li>${tile('apply','Find a job','job','search')}</li>
-     <li>${tile('found','Start a club','pitch','cone')}</li>
-     <li>${tile('paths','Two roads','roads','swap')}</li>
-     <li>${tile('profiles','Manager file','club','pencil')}</li>
-     <li>${tile('archive','Career files','trophy','bookmark')}</li>
+     <li>${tile('apply','Find a job','job','fd-job')}</li>
+     <li>${tile('found','Start a club','pitch','fd-found')}</li>
+     <li>${tile('paths','Two roads','roads','fd-roads')}</li>
+     <li>${tile('profiles','Manager file','club','fd-manager')}</li>
+     <li>${tile('archive','Career files','trophy','fd-files')}</li>
     </ul>
    </div>`,{head:false,bare:true});
  }

@@ -24,9 +24,9 @@ test('Life no longer opens the manager creator', () => {
 test('doors that need a career are disabled and say why', () => {
   has(menu, 'const recent=latest(),saves=slots.length,hasCareer=!!recent,hasClub=!!recent?.club',
     'the menu knows what the device holds');
-  has(menu, "hub('life','Life','Home, money, family, health.','life','home',hasCareer?'':'Starts with a career')",
+  has(menu, "hub('life','Life','Home, money, family, health.','life','fd-life',hasCareer?'':'Starts with a career')",
     'the household door waits for a career');
-  has(menu, "hub('careerDesk','Career','Your job, your contract, the board.','career','case',hasCareer?'':'Starts with a career')",
+  has(menu, "hub('careerDesk','Career','Your job, your contract, the board.','career','fd-career',hasCareer?'':'Starts with a career')",
     'the career door waits for a career');
   has(menu, "(hasCareer?'Sign for a club first':'Starts with a career')",
     'the club door waits for a club, and says so');
@@ -44,4 +44,14 @@ test('every door has one job and its own label', () => {
   has(menu, "['archive','Load save'", 'loading a save says so');
   has(menu, "['profiles','Manager file'", 'the manager file opens the manager screen');
   has(entry, "if(cmd==='profiles')return profiles();", 'and that command is wired, not decorative');
+});
+
+test('the cards carry drawn game icons, not generic interface glyphs', () => {
+  const icons = fs.readFileSync(path.join(__dirname, '..', 'src', 'home-icons.html'), 'utf8');
+  for (const id of ['fd-life', 'fd-career', 'fd-club', 'fd-saves', 'fd-job', 'fd-found', 'fd-roads', 'fd-manager', 'fd-files']) {
+    has(icons, `<symbol id="hc-i-${id}"`, `the ${id} icon is drawn in the sprite`);
+  }
+  const all = ['fd-life', 'fd-career', 'fd-club', 'fd-saves' + "'"].join('');
+  assert.ok(!/hub\('[a-z]+','[A-Za-z ]+','[^']*','[a-z]+','(home|case|shield|bookmark)'/.test(menu),
+    'no card falls back to a generic home, case, shield or bookmark glyph');
 });
