@@ -131,7 +131,6 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
   const cont=recent?`<button type="button" class="fd-continue" data-entry="resume" data-id="${esc(recent.id)}"><span class="fd-continue-face" aria-hidden="true">${portrait(recent.profile,'head')}</span><span class="fd-continue-copy"><b>Continue career</b><span class="fd-continue-line"><em>${esc(recent.club?recent.club.name:'Between clubs')}</em><i>${season}</i></span><small>Day ${recent.day} · ${esc(W.date(recent.day))}</small></span></button>`
    :`<button type="button" class="fd-continue fd-continue--empty" data-entry="new"><span class="fd-continue-copy"><b>No career on this device</b><span class="fd-continue-line"><em>Your dugout is waiting</em><i>${season}</i></span><small>Start a new game · ${esc(W.date(1))}</small></span></button>`;
   paint('menu','Career centre','',`
-   <div class="fd-hero" aria-hidden="true">${art('hero')}</div>
    <header class="fd-bar">
     <span class="fd-logo">${mark(34)}<span class="fd-logo-copy"><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
     <nav class="fd-nav" aria-label="Main menu">${tabs.map(([c,l],i)=>`<button type="button" class="fd-tab${i===0?' is-on':''}" data-entry="${c}">${l}</button>`).join('')}</nav>

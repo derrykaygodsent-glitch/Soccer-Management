@@ -207,7 +207,7 @@
 }
 /* The photograph comes from office.css, so it is embedded once. The scrim rides on ::after. */
 #careerStart[data-entry="splash"] #careerScene{
-  background:url('data:image/jpeg;base64,{{WORLD_HERO}}') 50% 50%/cover no-repeat;
+  background-position:50% 50%;
 }
 #careerStart[data-entry="splash"] #careerScene::before{display:none}
 #careerStart[data-entry="splash"] #careerScene::after{
@@ -295,14 +295,14 @@
   border-radius:0;
   box-shadow:none;
 }
-#careerStart[data-entry="menu"] #careerScene{background-position:62% center;background-size:cover}
+#careerStart[data-entry="menu"] #careerScene{background-position:50% 50%}
 #careerStart[data-entry="menu"] #careerScene::after{
   content:'';
   position:absolute;
   inset:0;
   background:
-    linear-gradient(90deg,#04100ffc 0%,#04100ff5 36%,#04100fb3 62%,#04100f45 92%),
-    linear-gradient(0deg,#04100fe8 0%,#04100f70 42%,#04100f3d 100%);
+    linear-gradient(90deg,#04100fc4 0%,#04100f8c 24%,#04100f2c 50%,#04100f00 76%),
+    linear-gradient(180deg,#04100f80 0%,#04100f10 16%,#04100f00 42%,#04100f30 70%,#04100f9e 100%);
 }
 .door-slot{
   position:relative;
@@ -417,17 +417,7 @@
 /* the bar owns the chrome on this screen */
 #careerStart[data-entry="menu"] .display-controls{display:none}
 
-/* the photograph, fixed under everything */
-#careerStart[data-entry="menu"] .fd-hero{position:fixed;inset:0;z-index:0;overflow:hidden}
-#careerStart[data-entry="menu"] .fd-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.01);display:block}
-#careerStart[data-entry="menu"] .fd-hero::after{
-  content:'';
-  position:absolute;
-  inset:0;
-  background:
-    linear-gradient(90deg,#04100fc4 0%,#04100f8c 24%,#04100f2c 50%,#04100f00 76%),
-    linear-gradient(180deg,#04100f80 0%,#04100f10 16%,#04100f00 42%,#04100f30 70%,#04100f9e 100%);
-}
+/* the photograph is painted by #careerScene, one layer, edge to edge */
 
 /* the bar */
 #careerStart[data-entry="menu"] .fd-bar{
@@ -663,8 +653,8 @@
   #careerStart[data-entry="menu"] .fd-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:2px;padding:2px 0 4px;margin-inline:-4px}
   #careerStart[data-entry="menu"] .fd-nav::-webkit-scrollbar{display:none}
   #careerStart[data-entry="menu"] .fd-tab{padding:7px 11px;font-size:11.5px}
-  #careerStart[data-entry="menu"] .fd-hero img{object-position:64% 50%}
-  #careerStart[data-entry="menu"] .fd-hero::after{
+  #careerStart[data-entry="menu"] #careerScene{background-position:64% 50%}
+  #careerStart[data-entry="menu"] #careerScene::after{
     background:
       linear-gradient(180deg,#04100f8a 0%,#04100f1f 20%,#04100f4d 40%,#04100fa8 58%,#04100fdc 74%,#04100ff0 88%);
   }
@@ -703,4 +693,25 @@
   #careerStart[data-entry="menu"] .fd-tiles li{scroll-snap-align:start}
   #careerStart[data-entry="menu"] .fd-tile{height:86px}
   #careerStart[data-entry="menu"] .fd-tile-label{font-size:11px;bottom:7px;left:9px}
+}
+
+/* ---- short windows: the composition gives way instead of dropping off the screen ---- */
+
+@media (max-height:780px){
+  #careerStart[data-entry="menu"] #careerEntry{padding-bottom:clamp(16px,3.2vh,44px)}
+  #careerStart[data-entry="menu"] .fd-hub{height:clamp(56px,8.4vh,78px)}
+  #careerStart[data-entry="menu"] .fd-hubs{gap:clamp(6px,1vh,10px)}
+  #careerStart[data-entry="menu"] .fd-tile{height:clamp(56px,9vh,84px)}
+  #careerStart[data-entry="menu"] .fd-foot{padding-top:clamp(10px,2.2vh,28px);padding-bottom:clamp(8px,1.4vh,20px)}
+  #careerStart[data-entry="menu"] .fd-continue{padding-top:clamp(10px,1.8vh,18px);padding-bottom:clamp(10px,1.8vh,18px)}
+}
+
+@media (max-height:660px){
+  #careerStart[data-entry="menu"] .fd-bar{padding-top:clamp(10px,2vh,22px);padding-bottom:clamp(6px,1.2vh,14px)}
+  #careerStart[data-entry="menu"] .fd-headline{font-size:clamp(26px,3.2vw,40px)}
+  #careerStart[data-entry="menu"] .fd-blurb{font-size:13px;line-height:1.45}
+  #careerStart[data-entry="menu"] .fd-hub{height:clamp(50px,8.2vh,62px)}
+  #careerStart[data-entry="menu"] .fd-tile{height:52px}
+  #careerStart[data-entry="menu"] .fd-hubs{gap:6px}
+  #careerStart[data-entry="menu"] .fd-foot{gap:10px}
 }
