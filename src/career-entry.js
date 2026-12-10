@@ -126,8 +126,10 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
   const tabs=[[recent?'resume':'new',recent?'Continue':'Start a career'],['new','New journey'],['archive','Load game'],['blank','Manager file']];
   const user=recent?`<span class="fd-user-face" aria-hidden="true">${portrait(recent.profile,'head')}</span><span class="fd-user-copy"><b>${esc(recent.profile.name)}</b><small>${esc(recent.club?recent.club.name:'Free agent')} · ${esc(recent.profile.nation)}</small></span>`
    :`<span class="fd-user-face fd-user-face--none" aria-hidden="true">${mark(28)}</span><span class="fd-user-copy"><b>No manager yet</b><small>Manager licence · 2026</small></span>`;
-  const cont=recent?`<button type="button" class="fd-continue" data-entry="resume" data-id="${esc(recent.id)}"><span class="fd-continue-face" aria-hidden="true">${portrait(recent.profile,'head')}</span><span class="fd-continue-copy"><small>Continue career</small><b>${esc(recent.club?recent.club.name:'Between clubs')}</b><span>Day ${recent.day} · ${esc(W.date(recent.day))}</span></span><span class="fd-continue-go" aria-hidden="true">${icon('go')}</span></button>`
-   :`<button type="button" class="fd-continue fd-continue--empty" data-entry="new"><span class="fd-continue-copy"><small>No career on this device</small><b>Your dugout is waiting</b><span>Start a new game · Season 2026-27</span></span><span class="fd-continue-go" aria-hidden="true">${icon('go')}</span></button>`;
+  const seasonYear=(day)=>{try{const T=g.TLTurnover;return T&&T.season?T.season(day):2026;}catch{return 2026;}};
+  const season=recent?`Season ${Math.max(1,seasonYear(recent.day)-2025)}`:'Season 2026-27';
+  const cont=recent?`<button type="button" class="fd-continue" data-entry="resume" data-id="${esc(recent.id)}"><span class="fd-continue-face" aria-hidden="true">${portrait(recent.profile,'head')}</span><span class="fd-continue-copy"><b>Continue career</b><span class="fd-continue-line"><em>${esc(recent.club?recent.club.name:'Between clubs')}</em><i>${season}</i></span><small>Day ${recent.day} · ${esc(W.date(recent.day))}</small></span></button>`
+   :`<button type="button" class="fd-continue fd-continue--empty" data-entry="new"><span class="fd-continue-copy"><b>No career on this device</b><span class="fd-continue-line"><em>Your dugout is waiting</em><i>${season}</i></span><small>Start a new game · ${esc(W.date(1))}</small></span></button>`;
   paint('menu','Career centre','',`
    <div class="fd-hero" aria-hidden="true">${art('hero')}</div>
    <header class="fd-bar">
@@ -142,13 +144,14 @@ function open({panel,slots,enter,create,skipIdent}){let path='found',p={},step=0
      <p class="fd-blurb">Build a life, chase opportunities, manage clubs and leave a legacy, in a world where every fixture is played by the same engine.</p>
     </div>
     <nav class="fd-hubs" aria-label="Where to go">
-     ${hub('blank','Life','Your manager, your home, the people around you.','life','home')}
-     ${hub('paths','Career','Apply for a job, or found a club of your own.','career','case')}
-     ${hub('found','Club','The district pitch: players, badge, ground, board.','club','shield')}
-     ${hub('archive','Saves','Every career on this device, ready to pick up.','trophy','bookmark')}
+     ${hub('blank','Life','Home, money, family, health.','life','home')}
+     ${hub('paths','Career','Apply for a job, or found your own club.','career','case')}
+     ${hub('found','Club','Players, badge, ground and board.','club','shield')}
+     ${hub('archive','Saves','Every career on this device.','trophy','bookmark')}
     </nav>
    </div>
    <div class="fd-foot">
+    <div class="fd-band" aria-hidden="true">${art('roads')}</div>
     ${cont}
     <ul class="fd-tiles">
      <li>${tile('apply','Find a job','job','search')}</li>
