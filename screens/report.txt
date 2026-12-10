@@ -1,3 +1,4 @@
+probe FAILED: page.evaluate: Execution context was destroyed, most likely because of a navigation.
 shot  01-splash-desktop  state=splash  controls=1  entries=button:menu
       words: MATCHDAY EDITION · 2026/27 Touchline 26 T O U C H L I N E 26 From the district pitch to the dugout. Enter Touchline OR PRESS ENTER OFFLINE EDITION SEASON 2026-27 ONE WORLD · ONE MATCH ENGINE
 shot  01-splash-phone  state=splash  controls=1  entries=button:menu
