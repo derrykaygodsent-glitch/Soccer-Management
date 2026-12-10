@@ -1,11 +1,12 @@
 name: Screens
 
-# This workspace has no browser and cannot download one, and artifact blobs live on a host it
-# cannot reach. The runner has a browser, so it takes the screenshots and hands them back over git.
+# Fallback screenshot run. The workspace normally shoots locally in about fifteen seconds;
+# this exists for machines where that fails, and returns its frames over git because
+# artifact blobs live on a host the workspace cannot reach.
 
 on:
-  push:
-    branches: ['arena/**']
+  # The workspace runs its own browser now (scripts/browser.cjs), so this is the fallback
+  # for a machine where that is not possible. Fire it by hand.
   workflow_dispatch:
     inputs:
       only:

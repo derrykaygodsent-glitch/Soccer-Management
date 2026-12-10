@@ -12,7 +12,18 @@
 const { spawn } = require('node:child_process');
 const path = require('node:path');
 const fs = require('node:fs');
-const { chromium } = require('playwright');
+
+/* Playwright is not a dependency of the app: resolve it wherever it happens to live,
+   which locally means the copy unpacked next to the browser in .cache/browser. */
+let local = null;
+try { local = require('./browser.cjs').ensure(); } catch (err) { local = null; }
+function loadPlaywright() {
+  const tries = ['playwright', 'playwright-core'];
+  if (local) tries.push(path.join(local.modules, 'playwright-core'));
+  for (const id of tries) { try { return require(id); } catch {} }
+  throw new Error('no playwright available: run node scripts/browser.cjs');
+}
+const { chromium } = loadPlaywright();
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, process.env.SHOTS_DIR || 'screens');
@@ -27,6 +38,18 @@ const VIEWPORTS = {
   phone: { width: 390, height: 844, deviceScaleFactor: 2 }
 };
 
+/* A career has to exist before the save select can be photographed with one in it.
+   Build it through the real studio, then come back to the front door. */
+const BACK_TO_CENTRE = "history.replaceState({careerMenu:true},'');location.reload();";
+const BUILD_A_CAREER = [
+  { click: '[data-entry="blank"]', state: 'editor' },
+  { type: { sel: 'input[name="name"]', text: 'Marco Silvestri' } },
+  { click: '.entry-form button[type="submit"]' },
+  { click: '.entry-form button[type="submit"]' },
+  { click: '.entry-form button[type="submit"]' },
+  { run: BACK_TO_CENTRE, state: 'menu' }
+];
+
 /* A flow is a name, the state it should end in, and the presses that get it there.
    Clicks go through element.click() so an overlapping decoration cannot swallow the press
    and silently photograph the same screen again. */
@@ -34,6 +57,8 @@ const FLOWS = [
   { id: '00-probe', note: 'diagnostic: what the entry shell really is', probe: true, steps: [] },
   { id: '01-splash', note: 'boot screen, as the app opens', state: 'splash', steps: [] },
   { id: '02-career-centre', note: 'the save select', state: 'menu', steps: [{ click: '[data-entry="menu"]', state: 'menu' }] },
+  { id: '02b-career-centre-with-a-career', note: 'the save select with a real save', state: 'menu',
+    steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]', state: 'profiles' }, ...BUILD_A_CAREER] },
   { id: '03-two-roads', note: 'new game, path choice', state: 'paths', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }] },
   { id: '04-manager-file', note: 'character creation', state: 'editor', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]', state: 'profiles' }, { click: '[data-entry="blank"]', state: 'editor' }] },
   { id: '05-world-guide', note: 'nation dossier', state: 'countries', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'paths' }, { click: '[data-entry="found"]', state: 'profiles' }, { click: '[data-entry="blank"]', state: 'editor' }, { click: '[data-entry="countries"]', state: 'countries' }] }
@@ -57,17 +82,26 @@ async function freeze(page) {
 async function press(page, step) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      await page.waitForSelector(step.click, { timeout: 8000 });
-      await page.$eval(step.click, el => el.click());
+      if (step.type) {
+        await page.fill(step.type.sel, step.type.text, { timeout: 8000 });
+      } else if (step.run) {
+        await page.evaluate(step.run);
+      } else {
+        await page.waitForSelector(step.click, { timeout: 8000 });
+        await page.$eval(step.click, el => el.click());
+      }
     } catch {}
     if (!step.state) { await page.waitForTimeout(450); return; }
     try {
-      await page.waitForFunction(s => document.getElementById('careerStart')?.dataset.entry === s, step.state, { timeout: 4000 });
+      await page.waitForFunction(s => document.getElementById('careerStart')?.dataset.entry === s, step.state, { timeout: 5000 });
+      await page.waitForTimeout(250);
       return;
     } catch {}
   }
-  throw new Error(`could not reach state "${step.state}" through ${step.click}`);
+  throw new Error(`could not reach state "${step.state}"`);
 }
+
+
 
 /* What is on the glass, in words, so a wrong frame cannot pass as a right one. */
 async function describe(page) {
@@ -116,7 +150,10 @@ async function main() {
   process.on('exit', () => { try { server.kill(); } catch {} });
   await waitForServer(`${BASE}/`);
 
-  const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+  const browser = await chromium.launch({
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--font-render-hinting=none'],
+    ...(local ? { executablePath: local.executablePath, env: { ...process.env, ...local.env } } : {})
+  });
   let shots = 0, fails = 0;
 
   for (const flow of FLOWS) {

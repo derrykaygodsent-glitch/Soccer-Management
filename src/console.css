@@ -264,8 +264,8 @@
   text-transform:uppercase;
   color:var(--ghost);
 }
-.door-meta button{
-  appearance:none;border:0;background:none;padding:0;
+#careerStart .door-meta button{
+  appearance:none;border:0;border-radius:0;background:none;padding:0;
   color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;
 }
 .door-meta button:hover{color:var(--meta)}
@@ -306,7 +306,7 @@
   font:500 clamp(14px,1.15vw,16px)/1.55 var(--ui-font-ui);
   color:#b5cbc0;
 }
-.door-press{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px);margin-top:clamp(10px,1.6vw,20px)}
+.door-press{display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(16px,2.4vw,28px);margin-top:clamp(10px,1.6vw,20px)}
 #careerStart .door-meta{position:relative;z-index:1;padding-top:0;border-top:0}
 #careerStart[data-entry="menu"] .door-meta{padding-top:clamp(16px,2.4vw,26px)}
 
@@ -347,7 +347,7 @@
   #careerStart .display-controls button,#careerStart .display-controls a{font-size:8.5px}
 
   /* career centre: one column, figures as a tight row, action under the thumb. */
-  #careerStart[data-entry="menu"] #careerScene{background-position:56% 62%}
+  #careerStart[data-entry="menu"] #careerScene{background-position:42% 78%}
   #careerStart[data-entry="menu"] #careerScene::after{
     background:
       linear-gradient(180deg,#04100f5c 0%,#04100f9e 22%,#04100ff0 44%,#04100f 56%,#04100f 100%);
@@ -356,12 +356,14 @@
     padding:calc(18px + env(safe-area-inset-top)) 0 calc(26px + env(safe-area-inset-bottom));
   }
   #careerStart .entry-bar .entry-brand-type{display:none}
-  #careerStart .entry-kicker{font-size:9px;letter-spacing:.16em}
+  #careerStart .entry-kicker{font-size:8.5px;letter-spacing:.13em;margin-right:-.13em}
   .door-slot{align-content:end;gap:14px}
   #careerStart .hud-display{font-size:clamp(28px,8.6vw,36px)}
   #careerStart .hud-figures{gap:20px}
   #careerStart .hud-figures dd{font-size:19px}
-  .door-press{margin-top:10px}
+  .door-press{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:12px}
+  .door-press .hud-action{grid-column:1/-1}
+  .door-press .hud-ghost{justify-self:start}
   #careerStart .hud-action{
     width:100%;
     justify-content:space-between;
