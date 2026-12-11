@@ -11,7 +11,7 @@ const pool = [
   player('p4', 'Kofi Vico', 'CM', 27, 'Kay FC'),
 ];
 const day = d => new Date(Date.UTC(2026, 9, 26 + d)).toISOString().slice(0, 10);
-const money = n => '₥' + Number(n || 0).toLocaleString('en-GB');
+const money = n => 'L' + Number(n || 0).toLocaleString('en-GB');
 const career = {
   day: 14,
   cash: 3119,
@@ -20,7 +20,7 @@ const career = {
   club: {
     name: 'Kay FC', owner: true, appointed: 3, nick: 'The Destroyers', emblem: '★', board: 'Founding members',
     promise: { answer: 'budget', reserve: 20000, nation: 'Gana', target: 4, day: 5 },
-    report: 'First month: 4 players, 0 staff and ₥31,376 in the club account.',
+    report: 'First month: 4 players, 0 staff and L31,376 in the club account.',
     governance: { members: [{ i: 0, share: 60 }], minutes: [{ day: 9, text: 'Season lease: approved (2/2).', votes: [] }], gates: [{ day: 12, opponent: 'East Pier', attendance: 620, capacity: 900, net: 3900 }], lease: { name: 'Kay FC Municipal Ground', capacity: 900, until: 200 } },
   },
   roster: pool.map(p => p.id),

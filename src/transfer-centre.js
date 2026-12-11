@@ -19,7 +19,7 @@
             w.text.includes(m.from) &&
             w.text.includes(m.to),
         );
-        const quoted = line?.text.match(/₥([\d,]+)\.$/);
+        const quoted = line?.text.match(/L([\d,]+)\.$/);
         return {
           ...m,
           price:

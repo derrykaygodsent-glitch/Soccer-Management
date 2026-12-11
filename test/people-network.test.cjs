@@ -15,7 +15,7 @@ global.TLFASeason = { rate: (s, nation, n) => n };
 global.TLData = { seedFor: v => String(v).length };
 global.TLManagerLife = {
   pool: [{ id: 'a' }, { id: 'b' }],
-  money: n => `₥${n}`,
+  money: n => `L${n}`,
   date: day => new Date(Date.UTC(2026, 10, 1) + day * 864e5).toISOString().slice(0, 10),
   iso: day => new Date(Date.UTC(2026, 10, 1) + day * 864e5).toISOString().slice(0, 10),
 };

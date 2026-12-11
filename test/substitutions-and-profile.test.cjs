@@ -70,9 +70,9 @@ test('the manager dossier renders both tabs, including a trophy line', () => {
     TLFamilyPaths: { read: () => ({ partner: null, kids: [], home: 'flat' }), titles: { flat: 'A flat' }, age: () => 6 },
     TLHousehold: { read: () => ({ partner: null, stage: 'Single' }) },
     TLLegacy: { read: () => ({ exit: false, status: 'Healthy' }), age: () => 35 },
-    TLLuma: { personalWealth: () => ({ total: 48000, rows: [['Wallet', 3000]] }), format: n => '₥' + n },
+    TLLuma: { personalWealth: () => ({ total: 48000, rows: [['Wallet', 3000]] }), format: n => 'L' + n },
     TLCareerEntry: { portrait: () => '<svg></svg>' },
-    TLManagerLife: { money: n => '₥' + n, date: d => '2026-11-' + String(d).padStart(2, '0'),
+    TLManagerLife: { money: n => 'L' + n, date: d => '2026-11-' + String(d).padStart(2, '0'),
     iso: d => '2026-11-' + String(d).padStart(2, '0'), table: () => [{ rank: 1, name: 'Kay FC', p: 6, w: 4, d: 1, l: 1, gs: 12, gc: 6, pts: 13 }], nations: { Gana: ['Kay FC'] }, pool: [] },
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('../src/manager-profile'), 'utf8'), { window: g });

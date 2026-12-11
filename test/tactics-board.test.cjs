@@ -5,7 +5,7 @@ const src = n => require(path.join('..', 'src', n));
 for (const f of ['data.js', 'player-intelligence.js', 'team-dynamics.js', 'tactical-zones.js', 'squad-registration.js', 'match-board.js']) src(f);
 const esc = v => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 global.TLClubUI = { esc, art: () => '' };
-global.TLManagerLife = { money: n => '₥' + n, date: d => '2026-11-' + d, iso: d => '2026-11-' + d };
+global.TLManagerLife = { money: n => 'L' + n, date: d => '2026-11-' + d, iso: d => '2026-11-' + d };
 src('board-room.js');
 
 const attrs = { pace: 12, passing: 13, shooting: 11, tackling: 10, positioning: 12, composure: 11, stamina: 12, vision: 11, handling: 12, reflexes: 13, aerial: 11, strength: 11, dribbling: 12, crossing: 11, workrate: 12, decisions: 11, aggression: 10, jumping: 11, heading: 10, longpass: 11 };

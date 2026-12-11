@@ -46,7 +46,7 @@ test("deal room separates registered moves from offers and scheduled deals, neve
     ["sale", "old"],
   );
   s.transferWire = [
-    { id: "old", day: 1, text: "Gate to Port · permanent transfer · ₥51,000." },
+    { id: "old", day: 1, text: "Gate to Port · permanent transfer · L51,000." },
   ];
   a.equal(T.deals(s).in[1].price, 51000);
 });

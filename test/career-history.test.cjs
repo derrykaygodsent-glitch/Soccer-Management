@@ -33,7 +33,7 @@ test('the handover is stated as a split before anyone takes it', () => {
   assert.match(html, /class="history-card history-current"/, 'the club in charge leads the page');
   assert.match(html, /Stays at Madrida FC/, 'what the club keeps is named against the club');
   assert.match(html, /Travels with you/, 'and what leaves with the manager');
-  assert.match(html, /Your family, your wallet ₥900 and your coaching licence/, 'including the wallet, which is not the club treasury');
+  assert.match(html, /Your family, your wallet L900 and your coaching licence/, 'including the wallet, which is not the club treasury');
   assert.match(html, /data-life="clubResign"/, 'the deliberate leave button is still the only way out');
 });
 
@@ -43,7 +43,7 @@ test('a spell is one row with written dates, its record and the file it kept', (
   assert.match(html, /\d{1,2} \w{3} \d{4} to \d{1,2} \w{3} \d{4}/, 'spell dates bracket the job');
   assert.match(html, /Founder/, 'a founded club is marked');
   assert.match(html, /left the game/, 'a spell that ended in retirement says so');
-  assert.match(html, /Treasury ₥5,000/, 'a club that kept going shows the money it kept');
+  assert.match(html, /Treasury L5,000/, 'a club that kept going shows the money it kept');
   assert.match(html, /Kumase Park/, 'and the ground');
   assert.match(html, /data-wire-stream="spell" data-wire-key="spell:Kumase-FC:35" data-wire-size="12" data-wire-size-phone="8" data-wire-noun="players"/, 'each squad pages on its own key');
   assert.match(html, /Where are they now\? · 1 player</, 'and counts in the singular when it is one');
