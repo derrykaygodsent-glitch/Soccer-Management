@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="471fdd571ab9777a1587">
+  <meta name="tl-build" content="8782a4f4ca89072b20c0">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -8253,7 +8253,10 @@ summary,
 #careerStart::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 70% at 78% -10%,#163f3a5c,transparent 62%),radial-gradient(90% 60% at 0% 100%,#0b2b2a80,transparent 70%)}
 #careerScene{position:fixed;inset:0;z-index:0;pointer-events:none}
 #careerScene::after{content:'';position:absolute;inset:0;background:linear-gradient(96deg,#04100fd2 2%,#04100fb4 34%,#04100f66 62%,#04100f14 86%),linear-gradient(0deg,#04100fa8,transparent 46%)}
-#careerStart[data-entry=splash]{scrollbar-gutter:auto}
+/* Full bleed surfaces own the window. A reserved scrollbar gutter narrowed the
+   entry panel by fifteen pixels at 1440, and the photograph is sized to the
+   panel, so a strip of the layer beneath showed down the right edge. */
+#careerStart[data-entry=splash],#careerStart[data-entry=editor],#careerStart[data-entry=preparing],#careerStart[data-entry=circumstances],#careerStart[data-entry=confirm]{scrollbar-gutter:auto}
 #careerEntry{--gutter:clamp(16px,3.6vw,60px);position:relative;z-index:1;width:100%;max-width:none;margin:0 auto;min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(14px,2vw,26px);padding:clamp(14px,2.2vw,28px) 0 clamp(58px,7vw,88px);border:0;border-radius:0;background:none;box-shadow:none}
 #careerEntry>*{padding-inline:var(--gutter);box-sizing:border-box}
 #careerStart[data-entry=editor] #careerEntry,#careerStart[data-entry=paths] #careerEntry,#careerStart[data-entry=profiles] #careerEntry,#careerStart[data-entry=archive] #careerEntry,#careerStart[data-entry=menu] #careerEntry,#careerStart[data-entry=countries] #careerEntry,#careerStart[data-entry=preparing] #careerEntry{width:100%}

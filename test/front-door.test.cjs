@@ -11,6 +11,7 @@ const root = path.join(__dirname, '..');
 const office = fs.readFileSync(path.join(root, 'src', 'office.css'), 'utf8');
 const console_ = fs.readFileSync(path.join(root, 'src', 'console.css'), 'utf8');
 const entry = fs.readFileSync(path.join(root, 'src', 'career-entry.js'), 'utf8');
+const entryCss = fs.readFileSync(path.join(root, 'src', 'entry.css'), 'utf8');
 
 test('the scene layer carries the front door photograph, once', () => {
   assert.match(office, /#careerScene\{[^}]*\{\{WORLD_HERO\}\}[^}]*\}/,
@@ -32,4 +33,26 @@ test('the composition fills the window instead of shrinking into the top of it',
   assert.match(console_, /#careerStart\[data-entry="menu"\] \.fd-hub\{[^}]*height:100%/,
     'the cards fill the column rather than staying at a fixed size');
   assert.match(console_, /@media \(max-height:830px\)/, 'a genuinely short window trims paddings and gaps');
+});
+
+/* The entry pages size their photograph to the entry panel, and the panel is the
+   width of the page's content box. A reserved scrollbar gutter on a page that
+   never scrolls therefore narrowed the panel by fifteen pixels at 1440, and the
+   photograph stopped fifteen pixels short of the right edge, showing the shell
+   beneath it. Measured in the browser: the image box was 1425 wide in a 1440
+   window on the manager, circumstances and confirm pages. */
+test('a full bleed entry page never reserves a scrollbar gutter', () => {
+  const rule = entryCss.match(/#careerStart\[data-entry=splash\][^{]*\{scrollbar-gutter:auto\}/);
+  assert.ok(rule, 'the pages that own the window set the gutter to auto');
+  for (const page of ['splash', 'editor', 'preparing', 'circumstances', 'confirm']) {
+    assert.ok(rule[0].includes(`[data-entry=${page}]`), `${page} reaches the edge of the window`);
+  }
+  assert.ok(!/#careerStart\{scrollbar-gutter:stable\}/.test(entryCss), 'no blanket gutter rule can come back');
+});
+
+test('the entry photograph is sized by the panel, so the panel must be the window', () => {
+  assert.match(entryCss, /\.cv2-photo img,\.cv2-photo \.entry-art\{[^}]*object-fit:cover/, 'the still fills its box without distortion');
+  for (const page of ['editor', 'circumstances', 'confirm']) {
+    assert.match(entryCss, new RegExp(`#careerStart\\[data-entry=${page}\\] #careerEntry\\{[^}]*padding:0`), `${page} gives the still the whole panel, with no inner padding`);
+  }
 });
