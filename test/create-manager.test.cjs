@@ -1,0 +1,42 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const entry = fs.readFileSync(path.join(root, 'src', 'career-entry.js'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'src', 'entry.css'), 'utf8');
+
+test('create manager follows the reference sheet', () => {
+  // The rail, its four steps and the back action sit across the top.
+  assert.ok(entry.includes('class="cv2-bar"'), 'the page carries its own bar');
+  assert.ok(entry.includes("['Starting Ambition','done'],['Create Manager','active'],['Starting Circumstances','next'],['Confirm &amp; Start','next']"), 'the rail names the four steps and marks the second as current');
+  assert.ok(entry.includes('data-entry="previous"'), 'Back returns to the ambitions');
+
+  // Headline, lead and the lime rule under it.
+  assert.ok(entry.includes('<span>Create your</span><em>Manager</em>'), 'the headline is the two line statement from the sheet');
+  assert.ok(css.includes('.cv2-rule{'), 'the lime rule under the headline exists');
+
+  // Appearance panel: five tabs and a carousel of portraits.
+  for (const tab of ['Preset', 'Face', 'Hair', 'Beard', 'Extras']) assert.ok(entry.includes(`data-tab="${tab.toLowerCase()}"`) || entry.includes(`'${tab.toLowerCase()}','${tab}'`), `${tab} is a tab`);
+  assert.ok(entry.includes('data-entry="cvScroll"'), 'the carousel has arrows');
+  assert.ok(entry.includes('cv2-tick'), 'the chosen look carries the tick');
+
+  // Left file nav, the personal details panel and the summary.
+  for (const label of ['Personal Details', 'Background', 'Manager Profile', 'Personality', 'Life & Interests']) assert.ok(entry.includes(label), `${label} is in the file nav`);
+  assert.ok(entry.includes('Profile Summary') && entry.includes("cvSummaryRow('cap','Qualification'"), 'the summary lists qualification, experience, reputation and status');
+  assert.ok(entry.includes("cvSummaryRow('team','Starting Status'"), 'the starting status comes from the chosen ambition');
+
+  // The promise bar with Randomise and Continue.
+  assert.ok(entry.includes('data-entry="cvRandom"'), 'Randomise is wired');
+  assert.ok(entry.includes('class="cv2-go"') && entry.includes('type="submit"'), 'Continue submits the file');
+
+  // Everything still arrives in the same career: name, nation, birth, background.
+  for (const field of ['name="name"', "cvNationSelect('nation'", "cvNationSelect('homeNation'", "'dobD'", "'dobM'", "'dobY'", 'name="place"', 'name="gender"', 'name="job"', 'name="count"']) assert.ok(entry.includes(field), `${field} is part of the page`);
+});
+
+test('the create page is a single screen that clears the shell chrome', () => {
+  assert.match(css, /\.cv2-mid\{[^}]*grid-template-columns:clamp\(146px,14vw,208px\)/, 'the file sits in three columns');
+  assert.match(css, /\.cv2-foot\{[^}]*margin:0 var\(--pad-r\) clamp\(38px,5vh,62px\)/, 'the promise bar clears the cloud save row');
+  assert.ok(!/[\u2013\u2014]/.test(entry), 'no en or em dashes in the page copy');
+});

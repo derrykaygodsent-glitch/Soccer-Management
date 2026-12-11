@@ -211,42 +211,219 @@ function open({panel,slots,enter,create,skipIdent}){let ambition='own',circ={mon
    ?`<p class="entry-lead">A new career, a new start. Keep the manager you already built, or draw a new one.</p><div class="entry-persons">${create}${slots.map(x=>person(x,'reuse')).join('')}</div><div class="entry-actions">${button('paths','Back to the ambitions')}</div>`
    :`<div class="entry-blank"><div class="entry-blank-copy"><p class="entry-lead">No manager licence on this device yet. Your licence carries your name, home nation, look and background: start new careers with it and it stays with you.</p><button type="button" class="entry-cta" data-entry="blank"><span>Create a profile</span><i aria-hidden="true">${icon('ball')}</i></button><div class="entry-actions">${button('paths','Back to the ambitions')}</div></div><div class="entry-blank-figure" aria-hidden="true">${portrait({...defaults},true)}</div></div>`);
  }
- function studio(){const pay=g.TLFASeason.salary(p.nation,W.careers[p.job]||0);
-  return `<aside class="entry-studio">${art('dressing')}<div class="entry-studio-figure" aria-hidden="true">${portrait(p,true)}</div><div class="entry-studio-copy"><small>Manager licence · 2026</small><h2>${esc(p.name)||'Unnamed manager'}</h2><p>${esc(p.nation)} · ${p.age} years · ${esc(p.gender)}</p><dl class="entry-facts"><div><dt>Beginning</dt><dd>${esc(chosenAmbition().label)}</dd></div><div><dt>Background</dt><dd>${esc(p.job)}</dd></div><div><dt>Starting money</dt><dd>${W.money(missionMoney())}</dd></div></dl></div></aside>`;}
- function personal(){return `<div class="entry-fields">
-  ${field('name','Manager name',p.name,'required maxlength="48" autocomplete="off"')}
-  ${field('age','Age',p.age,'required type="number" min="18" max="90"')}
-  ${chips('gender','Gender',['Female','Male'],p)}
-  ${chips('marital','Marital status',['Single','Married'],p)}
-  <div class="entry-nation"><small>Home nation</small>${button('countries',`${esc(p.nation)}<i>Explore countries</i>`)}</div>
-  <div class="entry-span">${visualChoice('job','Your work background',Object.keys(W.careers),p)}</div>
-  <fieldset class="entry-family" data-family ${p.marital==='Single'?'hidden':''}><legend>Family</legend><label>Children<input type="number" name="count" value="${p.children.length}" min="0" max="12" required></label><div data-children class="entry-kids"></div></fieldset>
- </div>`;}
- function appearance(){return `<div class="entry-fields entry-fields--look">
-  ${visualChoice('face','Face shape',W.faces,p)}
-  ${visualChoice('skin','Skin tone',W.skins,p)}
-  ${visualChoice('hair','Hairstyle',hairStyles,p)}
-  ${visualChoice('beard','Facial hair',beardStyles,p)}
-  ${visualChoice('accessory','Accessories',['None','Glasses'],p)}
- </div>`;}
- function editor(){const titles=['Personal details','Build your appearance'];
-  paint('editor',`Career setup / Create manager · step ${step+1} of ${steps.length}`,titles[step],`<div class="entry-studio-grid">${studio()}<form class="entry-form" novalidate>${journeyRail(1)}${step===0?personal():appearance()}<div class="entry-actions">${button('previous','Back')}<button type="submit">Next step</button></div><p role="status" class="entry-status"></p></form></div>`);}
- function children(){const host=panel.querySelector('[data-children]');if(!host)return;host.innerHTML=p.children.map((x,i)=>chips('child'+i,'Child '+(i+1),['Girl','Boy'],{['child'+i]:x})).join('');}
- function studioRefresh(){const node=panel.querySelector('.entry-studio');if(node)node.outerHTML=studio();}
+ /* ---- Create manager, drawn to the reference sheet ------------------------ */
+const CVI={
+ person:'<path d="M12 12.4a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4.9 20.6c.7-3.7 3.5-5.6 7.1-5.6s6.4 1.9 7.1 5.6"/>',
+ book:'<path d="M12 6.5C10.2 5.2 7.9 4.7 5 5.1v13c2.9-.4 5.2.1 7 1.4 1.8-1.3 4.1-1.8 7-1.4v-13c-2.9-.4-5.2.1-7 1.4Z"/><path d="M12 6.5v13"/>',
+ chart:'<path d="M6 20v-6"/><path d="M12 20V8.5"/><path d="M18 20v-9.5"/>',
+ head:'<path d="M14.6 20.6h-2.9c-2.9 0-5-2.2-5-5.1 0-1.3.4-2.1 1-3-.9-2.2-.4-4.5 1.4-5.8 2-1.6 5-1.4 6.8.4 1.7 1.7 2 4.2 1 6.3.6.9 1 1.7 1 3 0 1.9-.6 3.3-1.6 4.2"/>',
+ heart:'<path d="M12 20.2S4.8 15.8 4.8 11a4 4 0 0 1 7.2-2.5A4 4 0 0 1 19.2 11c0 4.8-7.2 9.2-7.2 9.2Z"/>',
+ cap:'<path d="M3.2 9.4 12 5l8.8 4.4L12 13.8 3.2 9.4Z"/><path d="M7 11.5V16c0 1.5 2.2 2.6 5 2.6s5-1.1 5-2.6v-4.5"/><path d="M20.4 10v4.6"/>',
+ star:'<path d="m12 4.6 2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 10.1l5.2-.8L12 4.6Z"/>',
+ trend:'<path d="M5 19v-5"/><path d="M10 19V9.5"/><path d="M15 19v-6.5"/><path d="M20 19V7"/>',
+ team:'<path d="M8.5 11.4a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M2.9 19.6c.6-3 2.9-4.6 5.6-4.6s5 1.6 5.6 4.6"/><path d="M15.8 6.2a2.6 2.6 0 0 1 0 5"/><path d="M17.2 15.2c2 .4 3.4 1.9 3.9 4.4"/>',
+ shuffle:'<path d="M4 7.2h2.9l9.4 9.6H20"/><path d="M4 16.8h2.9l3.1-3.2"/><path d="m14.2 9.9 1.6-2.7"/><path d="M17.4 4.8 20 7.2l-2.6 2.4"/><path d="M17.4 14.4 20 16.8l-2.6 2.4"/>',
+ info:'<circle cx="12" cy="12" r="8.3"/><path d="M12 11.2v5.1"/><path d="M12 8.1h.01"/>',
+ panel:'<rect x="4.2" y="5.4" width="15.6" height="13.2" rx="2"/><path d="M4.2 9.3h15.6"/><path d="M7 7.4h.01"/>',
+ pencil:'<path d="M5 19h3.1l9.2-9.2a2.1 2.1 0 0 0-3-3L5 16v3Z"/><path d="m13.6 7.5 3 3"/>',
+ shield:'<path d="M12 3.6 18.8 6v6.1c0 3.9-2.7 6.9-6.8 8.3-4.1-1.4-6.8-4.4-6.8-8.3V6L12 3.6Z"/>',
+ check:'<path d="m5.6 12.4 4.1 4.1 8.7-8.9"/>',
+ arrow:'<path d="M4.4 12h14.2"/><path d="m13.4 6.4 5.9 5.6-5.9 5.6"/>',
+ back:'<path d="M19.6 12H5.4"/><path d="M10.6 6.4 4.7 12l5.9 5.6"/>'};
+function cvIcon(name,size){size=size||18;return `<svg class="cv2-ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${CVI[name]||''}</svg>`;}
+const CV_PRESETS=[
+ {skin:'Brown',face:'Oval',hair:'Short crop',beard:'Beard',accessory:'None'},
+ {skin:'Deep',face:'Square',hair:'Buzz cut',beard:'Stubble',accessory:'None'},
+ {skin:'Tan',face:'Round',hair:'Short crop',beard:'Goatee',accessory:'Glasses'},
+ {skin:'Light',face:'Oval',hair:'Swept',beard:'None',accessory:'None'},
+ {skin:'Deep',face:'Oval',hair:'Buzz cut',beard:'Moustache',accessory:'None'},
+ {skin:'Brown',face:'Round',hair:'Bun',beard:'None',accessory:'Glasses'}];
+const CV_LANGS=['English','Spanish','French','Portuguese','Arabic'];
+const CV_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const CV_JOB_NOTES={Unemployed:'No club, no salary. You begin with time on your hands.',
+ 'Former footballer':'A playing career behind you and a name the game already knows.',
+ 'Corporate official':'A career outside football, and money behind you.',
+ 'Community coach':'Years on local pitches, and a licence to build.'};
+let cvTab='preset',cvSection='personal';
+function cvCountry(name){return W.atlas.countries.find(c=>c.name===name)||W.atlas.countries[0];}
+function cvPlaces(name){return (cvCountry(name).places||[]).map(x=>x.name);}
+function cvAge(){const b=p.dob||{d:14,m:3,y:1998},now=new Date(Date.UTC(2026,6,1));let a=now.getUTCFullYear()-b.y;const m=now.getUTCMonth()+1;if(m<b.m||(m===b.m&&now.getUTCDate()<b.d))a--;return a;}
+function cvSeed(){
+ p.lang=p.lang||'English';
+ p.homeNation=p.homeNation||p.nation;
+ const places=cvPlaces(p.nation);
+ if(!p.place||!places.includes(p.place))p.place=places[0]||cvCountry(p.nation).capital;
+ if(!p.dob){p.dob={d:14,m:3,y:2026-(p.age||28)};}
+ if(p.age!==cvAge())p.age=cvAge();
+}
+function cvNationSelect(name,value){
+ const c=cvCountry(value);
+ return `<span class="cv2-flagsel">${g.TLWorldGuide.flag(c)}<select class="cv2-input" name="${name}" aria-label="${name==='nation'?'Nationality':'Home nation'}">${W.atlas.countries.map(x=>`<option value="${esc(x.name)}"${x.name===value?' selected':''}>${esc(x.name)}</option>`).join('')}</select></span>`;
+}
+function cvRow(label,control){return `<div class="cv2-field"><span class="cv2-flabel">${label}</span><span class="cv2-ctl">${control}</span></div>`;}
+function cvDob(){
+ const b=p.dob,days=Array.from({length:31},(_,i)=>i+1),years=[];for(let y=2008;y>=1940;y--)years.push(y);
+ const sel=(name,list,fmt,cur)=>`<select class="cv2-input" name="${name}" aria-label="${name==='dobD'?'Day':name==='dobM'?'Month':'Year'}">${list.map(v=>`<option value="${v}"${(+cur||0)===v?' selected':''}>${fmt(v)}</option>`).join('')}</select>`;
+ return `<span class="cv2-dob">${sel('dobD',days,v=>v,b.d)}${sel('dobM',CV_MONTHS.map((m,i)=>i+1),v=>CV_MONTHS[v-1],b.m)}${sel('dobY',years,v=>v,b.y)}<small>Age: <b data-cv-age>${p.age}</b></small></span>`;
+}
+function cvGender(){return `<span class="cv2-radios">${['Male','Female'].map(v=>`<label class="cv2-radio"><input type="radio" name="gender" value="${v}"${p.gender===v?' checked':''}><i aria-hidden="true"></i>${v}</label>`).join('')}</span>`;}
+function cvPersonal(){
+ return `<div class="cv2-panel-head">${cvIcon('panel',20)}Personal Details</div>
+ <div class="cv2-fields">
+  ${cvRow('Full Name',`<span class="cv2-namewrap"><input class="cv2-input" name="name" value="${esc(p.name)}" maxlength="48" autocomplete="off" placeholder="Enter your name" aria-label="Full name"><i class="cv2-pencil" aria-hidden="true">${cvIcon('pencil',15)}</i></span>`)}
+  ${cvRow('Preferred Language',`<select class="cv2-input" name="lang" aria-label="Preferred language">${CV_LANGS.map(v=>`<option${p.lang===v?' selected':''}>${v}</option>`).join('')}</select>`)}
+  ${cvRow('Nationality',cvNationSelect('nation',p.nation))}
+  ${cvRow('Home Nation <button type="button" class="cv2-info" data-entry="countries" title="Explore countries" aria-label="Explore countries">'+cvIcon('info',15)+'</button>',cvNationSelect('homeNation',p.homeNation))}
+  ${cvRow('Date of Birth',cvDob())}
+  ${cvRow('Place of Birth',`<select class="cv2-input" name="place" aria-label="Place of birth">${cvPlaces(p.nation).map(v=>`<option${p.place===v?' selected':''}>${esc(v)}</option>`).join('')}</select>`)}
+  ${cvRow('Gender',cvGender())}
+ </div>`;
+}
+function cvBackground(){
+ const jobs=Object.keys(W.careers);
+ return `<div class="cv2-panel-head">${cvIcon('book',20)}Background</div>
+ <p class="cv2-note">Where you come from sets the money you arrive with and what the game already assumes you know.</p>
+ <div class="cv2-jobs">${jobs.map(j=>`<label class="cv2-job"><input type="radio" name="job" value="${esc(j)}"${p.job===j?' checked':''}><span><b>${esc(j)}</b><small>${esc(CV_JOB_NOTES[j]||'')}</small></span><i class="cv2-jobtick" aria-hidden="true">${cvIcon('check',15)}</i></label>`).join('')}</div>`;
+}
+function cvProfilePanel(){
+ const c=cvCountry(p.nation);
+ return `<div class="cv2-panel-head">${cvIcon('chart',20)}Manager Profile</div>
+ <dl class="cv2-profile">
+  <div><dt>Name</dt><dd>${esc(p.name)||'Unnamed manager'}</dd></div>
+  <div><dt>Age</dt><dd>${p.age}</dd></div>
+  <div><dt>Nationality</dt><dd>${g.TLWorldGuide.flag(c)} ${esc(c.name)}</dd></div>
+  <div><dt>Home nation</dt><dd>${g.TLWorldGuide.flag(cvCountry(p.homeNation))} ${esc(p.homeNation)}</dd></div>
+  <div><dt>Place of birth</dt><dd>${esc(p.place)}</dd></div>
+  <div><dt>Beginning</dt><dd>${esc(chosenAmbition().label)}</dd></div>
+  <div><dt>Qualification</dt><dd>None (to be earned)</dd></div>
+  <div><dt>Reputation</dt><dd>Unknown</dd></div>
+ </dl>`;
+}
+function cvLife(){
+ return `<div class="cv2-panel-head">${cvIcon('heart',20)}Life &amp; Interests</div>
+ <div class="cv2-life">
+  <fieldset class="cv2-choice"><legend>Marital status</legend><div class="cv2-radios">${['Single','Married'].map(v=>`<label class="cv2-radio"><input type="radio" name="marital" value="${v}"${p.marital===v?' checked':''}><i aria-hidden="true"></i>${v}</label>`).join('')}</div></fieldset>
+  <div class="cv2-family" data-family ${p.marital==='Single'?'hidden':''}><span class="cv2-flabel">Children</span><input class="cv2-input cv2-count" type="number" name="count" value="${p.children.length}" min="0" max="12" aria-label="Children"><div data-children class="cv2-kids"></div></div>
+ </div>`;
+}
+function cvSectionPanel(){
+ if(cvSection==='background')return cvBackground();
+ if(cvSection==='profile')return cvProfilePanel();
+ if(cvSection==='life')return cvLife();
+ return cvPersonal();
+}
+function cvNav(){
+ const items=[['personal','Personal Details','person'],['background','Background','book'],['profile','Manager Profile','chart'],['personality','Personality','head'],['life','Life & Interests','heart']];
+ return items.map(([k,label,ic])=>k==='personality'
+  ?`<button type="button" class="cv2-navbtn" data-entry="cvLater" disabled>${cvIcon(ic,20)}${label}</button>`
+  :`<button type="button" class="cv2-navbtn" data-entry="cvSection" data-section="${k}" aria-current="${cvSection===k}">${cvIcon(ic,20)}${label}</button>`).join('');
+}
+function cvTiles(){
+ if(cvTab==='preset')return CV_PRESETS.map((preset,i)=>({key:'preset',val:i,look:{...p,...preset},label:'Preset '+(i+1)}));
+ if(cvTab==='face')return W.faces.map(v=>({key:'face',val:v,look:{...p,face:v},label:v+' face'}));
+ if(cvTab==='hair')return hairStyles.map(v=>({key:'hair',val:v,look:{...p,hair:v},label:v}));
+ if(cvTab==='beard')return beardStyles.map(v=>({key:'beard',val:v,look:{...p,beard:v},label:v}));
+ return [...W.skins.map(v=>({key:'skin',val:v,look:{...p,skin:v},label:v+' skin'})),
+  ...['None','Glasses'].map(v=>({key:'accessory',val:v,look:{...p,accessory:v},label:v==='None'?'No glasses':'Glasses'}))];
+}
+function cvIsOn(t){
+ if(t.key==='preset'){const q=CV_PRESETS[t.val];return p.preset===t.val&&q.skin===p.skin&&q.face===p.face&&q.hair===(p.hair||'Short crop')&&q.beard===(p.beard||'None')&&q.accessory===(p.accessory||'None');}
+ if(t.key==='hair')return (p.hair||'Short crop')===t.val;
+ if(t.key==='beard')return (p.beard||'None')===t.val;
+ if(t.key==='accessory')return (p.accessory||'None')===t.val;
+ return p[t.key]===t.val;
+}
+function cvLookPanel(){
+ const tabs=[['preset','Preset'],['face','Face'],['hair','Hair'],['beard','Beard'],['extras','Extras']];
+ const tiles=cvTiles(),on=tiles.find(cvIsOn);
+ return `<div class="cv2-look-head">${cvIcon('person',20)}Appearance</div>
+ <div class="cv2-tabs">${tabs.map(([k,t])=>`<button type="button" class="cv2-tab" aria-pressed="${cvTab===k}" data-entry="cvTab" data-tab="${k}">${t}</button>`).join('')}</div>
+ <div class="cv2-stripwrap">
+  <button type="button" class="cv2-arrow cv2-arrow--back" data-entry="cvScroll" data-dir="-1" aria-label="Previous looks">${cvIcon('back',22)}</button>
+  <div class="cv2-strip" data-cv-strip>${tiles.map(t=>`<button type="button" class="cv2-tile${cvIsOn(t)?' is-on':''}" data-entry="cvPick" data-key="${t.key}" data-val="${t.val}" aria-pressed="${cvIsOn(t)}" title="${esc(t.label)}"><span class="hc-sr">${esc(t.label)}</span>${portrait(t.look,true)}${cvIsOn(t)?`<i class="cv2-tick" aria-hidden="true">${cvIcon('check',13)}</i>`:''}</button>`).join('')}</div>
+  <button type="button" class="cv2-arrow" data-entry="cvScroll" data-dir="1" aria-label="More looks">${cvIcon('arrow',22)}</button>
+ </div>`;
+}
+function cvBust(){return `<svg class="cv2-bustsvg" viewBox="0 0 64 78" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="32" cy="24" r="13"/><path d="M8 74c3.6-16 12.4-23 24-23s20.4 7 24 23"/></svg>`;}
+function cvSummaryRow(ic,label,value){return `<div class="cv2-row">${cvIcon(ic,20)}<span>${label}</span><b>${esc(value)}</b></div>`;}
+function cvSummary(){const c=cvCountry(p.nation);
+ return `<h2>Profile Summary</h2>
+ <div class="cv2-id"><span class="cv2-bust">${cvBust()}</span><div class="cv2-idcopy"><b data-cv-name>${esc(p.name)||'Unnamed manager'}</b><small>${g.TLWorldGuide.flag(c)} ${esc(c.name)} <i>|</i> Age <span data-cv-age2>${p.age}</span></small></div><span class="cv2-shield" aria-hidden="true">${cvIcon('shield',64)}<em>TL26</em></span></div>
+ <div class="cv2-rows">${cvSummaryRow('cap','Qualification','None (to be earned)')}${cvSummaryRow('star','Past Experience',p.job)}${cvSummaryRow('trend','Reputation','Unknown')}${cvSummaryRow('team','Starting Status',chosenAmbition().label)}</div>`;
+}
+function cvRail(){
+ const items=[['Starting Ambition','done'],['Create Manager','active'],['Starting Circumstances','next'],['Confirm &amp; Start','next']];
+ return `<ol class="cv2-rail" aria-label="Career setup">${items.map(([t,s],i)=>`<li class="cv2-step is-${s}"${s==='active'?' aria-current="step"':''}><span class="cv2-dot">${s==='done'?cvIcon('check',14):i+1}</span>${s==='active'?`<b>${t}</b>`:`<span>${t}</span>`}</li>`).join('<li class="cv2-join" aria-hidden="true"><i></i></li>')}</ol>`;
+}
+function cvBar(){
+ return `<header class="cv2-bar">
+  <span class="cv2-brand"><span class="entry-mark" style="width:30px;height:30px;border-radius:7px"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:58%;height:58%;fill:currentColor"><use href="#tl-i-mark"/></svg></span><span class="cv2-brandtype"><b>TOUCHLINE<em>26</em></b><small>FOOTBALL &middot; LIFE &middot; LEGACY</small></span></span>
+  ${cvRail()}
+  <button type="button" class="cv2-back" data-entry="previous">${cvIcon('back',20)}Back</button>
+ </header>`;
+}
+function cvFoot(){
+ return `<footer class="cv2-foot"><i class="cv2-footico" aria-hidden="true">${cvIcon('info',22)}</i><p>This is your starting identity. Your skills, reputation and background will grow through your choices, experiences and the life you build in the game.</p><button type="button" class="cv2-ghost" data-entry="cvRandom">${cvIcon('shuffle',18)}Randomise</button><button type="submit" class="cv2-go">Continue ${cvIcon('arrow',20)}</button></footer>`;
+}
+function editor(){
+ cvSeed();
+ paint('editor','','',`<div class="cv2">
+  <div class="cv2-photo" aria-hidden="true">${art('dressing')}</div>
+  <div class="cv2-shade" aria-hidden="true"></div>
+  <div class="cv2-figure" aria-hidden="true">${portrait(p,true)}</div>
+  <form class="entry-form cv2-form" novalidate>
+   ${cvBar()}
+   <div class="cv2-body">
+    <section class="cv2-intro"><h1><span>Create your</span><em>Manager</em></h1><i class="cv2-rule" aria-hidden="true"></i><p>Build the person you will become in the Touchline world. Set your identity, background and early profile.</p></section>
+    <section class="cv2-look" aria-label="Appearance">${cvLookPanel()}</section>
+    <div class="cv2-mid"><nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite">${cvSectionPanel()}</section><aside class="cv2-summary">${cvSummary()}</aside></div>
+   </div>
+   ${cvFoot()}
+   <p role="status" class="entry-status"></p>
+  </form>
+ </div>`,{bare:true,head:false});
+ if(cvSection==='life')children();
+}
+function children(){const host=panel.querySelector('[data-children]');if(!host)return;host.innerHTML=p.children.map((x,i)=>chips('child'+i,'Child '+(i+1),['Girl','Boy'],{['child'+i]:x})).join('');}
+function cvMid(){
+ const mid=panel.querySelector('.cv2-mid');if(!mid)return;
+ mid.innerHTML=`<nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite">${cvSectionPanel()}</section><aside class="cv2-summary">${cvSummary()}</aside>`;
+ if(cvSection==='life')children();
+}
+function cvLookRefresh(){const node=panel.querySelector('.cv2-look');if(node)node.innerHTML=cvLookPanel();}
+function cvFigure(){const node=panel.querySelector('.cv2-figure');if(node)node.innerHTML=portrait(p,true);}
+function cvChange(n,v){
+ if(n==='name'){p.name=v;const t=panel.querySelector('[data-cv-name]');if(t)t.textContent=v||'Unnamed manager';return;}
+ if(n==='lang'){p.lang=v;return;}
+ if(n==='place'){p.place=v;return;}
+ if(n==='nation'){p.nation=v;p.homeNation=v;const places=cvPlaces(v);p.place=places[0]||cvCountry(v).capital;cvMid();return;}
+ if(n==='homeNation'){p.homeNation=v;cvMid();return;}
+ if(n==='dobD'||n==='dobM'||n==='dobY'){p.dob={...p.dob,[n.slice(3).toLowerCase()]:+v};p.age=cvAge();const a=panel.querySelector('[data-cv-age]'),b=panel.querySelector('[data-cv-age2]');if(a)a.textContent=p.age;if(b)b.textContent=p.age;return;}
+ if(n==='count'){const count=Math.min(12,Math.max(0,Math.floor(+v)||0));p.children=Array.from({length:count},(_,i)=>p.children[i]||'Girl');children();return;}
+ if(n.startsWith('child')){p.children[+n.slice(5)]=v;return;}
+ p[n]=v;
+ if(n==='marital'){if(v==='Single'){p.children=[];}cvMid();return;}
+ cvMid();
+}
+function cvRandomise(){
+ const preset=CV_PRESETS[Math.floor(Math.random()*CV_PRESETS.length)];
+ Object.assign(p,preset,{preset:CV_PRESETS.indexOf(preset)});
+ cvLookRefresh();cvFigure();cvMid();
+}
  function countries(){const atlas=W.atlas,c=atlas.countries.find(x=>x.name===preview)||atlas.countries[0],zone=atlas.continents.find(x=>x.name===region),F=g.TLFASeason,profile=F.profiles[c.name],artKey={'Europe':'club','Africa':'pitch','North America':'world','Asia':'roads','South America':'life'}[region],wage=F.salary(c.name,100),sibs=atlas.countries.filter(n=>n.continent===region),here=Math.max(0,sibs.findIndex(n=>n.name===c.name)),month=new Date(Date.UTC(2026,profile[0]-1,1)).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),money=F.salary(c.name,W.careers[p.job]||0),text=profile[5]||'',
  // The nation's story types itself out one word at a time: 118 ms a word, a breath at every full stop.
  words=(()=>{let at=200,q=[];for(const line of String(text).match(/[^.!?]+[.!?]*/g)||[text]){const row=line.trim().split(/\s+/).filter(Boolean);if(!row.length)continue;for(const w of row){q.push([w,at]);at+=118;}at+=430;}return q;})(),
  last=words.length?words[words.length-1][1]+520:0,assoc=atlas.majorAssociations[c.name];
  paint('countries','Manager file / World guide','Choose your home country',`<nav class="nation-zones" aria-label="Continent">${atlas.continents.map(z=>button('region',esc(z.name),`data-zone="${esc(z.name)}" aria-pressed="${region===z.name}"`)).join('')}</nav><div class="nation-layout"><nav class="nation-list" aria-label="Countries in ${esc(region)}">${sibs.map(n=>button('inspect',`${g.TLWorldGuide.flag(n)} <b>${esc(n.code)}</b> ${esc(n.name)}`,`data-nation="${esc(n.name)}" aria-pressed="${n.name===c.name}"`)).join('')}<small class="nation-count">${here+1} of ${sibs.length}</small></nav><article class="nation-dossier"><header class="sq-banner">${art(artKey)}<div><small>${esc(c.continent)} · ${esc(c.code)}</small><h2>${esc(c.name)}</h2><span>Capital · ${esc(c.capital)}</span></div></header><section class="guide-note guide-life"><h3>Life in ${esc(c.name)}</h3><p class="nation-story"><span class="hc-sr">${esc(text)}</span><span aria-hidden="true">${words.map(([w,at])=>`<span class="nation-word" style="--at:${at}ms">${esc(w)}</span>`).join(' ')}</span></p><p class="nation-capital" style="--at:${last}ms"><b>About ${esc(c.capital)}:</b> ${esc(F.identity(c.name,c.capital))}</p></section><div class="nation-facts"><section class="guide-note guide-economy"><h3>Pay and prices</h3><dl class="guide-facts"><div><dt>One regular shift</dt><dd>${W.money(wage)}</dd></div><div><dt>Your starting money (${esc(p.job)})</dt><dd>${W.money(money)}</dd></div></dl></section><section class="guide-note guide-calendar"><h3>Football calendar</h3><dl class="guide-facts"><div><dt>First weekend</dt><dd>${profile[1]} ${month}</dd></div><div><dt>Cup for this continent</dt><dd>${esc(zone.competition)}</dd></div><div><dt>Clubs</dt><dd>${c.members.length}${assoc?' · FA cap 20':''}</dd></div></dl></section></div></article></div><div class="nation-choose"><div><small>Home nation</small><b>${esc(p.nation)} now${preview!==p.nation?` · ${esc(c.name)} chosen`:''}</b></div><div class="nation-choose-acts">${button('cancelCountry','Keep '+esc(p.nation))}${button('confirmCountry','Make '+esc(c.name)+' my home')}</div></div>`);}
- panel.addEventListener('input',e=>{const n=e.target.name,v=e.target.value;if(!n)return;const status=panel.querySelector('.entry-status');if(status)status.textContent='';if(n==='count'){const count=Math.min(12,Math.max(0,Math.floor(+v)||0));p.children=Array.from({length:count},(_,i)=>p.children[i]||'Girl');children();}else if(n.startsWith('child'))p.children[+n.slice(5)]=v;else p[n]=['height','age'].includes(n)?+v:v;
+ panel.addEventListener('input',e=>{const n=e.target.name,v=e.target.value;if(!n)return;const status=panel.querySelector('.entry-status');if(status)status.textContent='';if(screen==='editor'){cvChange(n,v);return;}if(n==='count'){const count=Math.min(12,Math.max(0,Math.floor(+v)||0));p.children=Array.from({length:count},(_,i)=>p.children[i]||'Girl');children();}else if(n.startsWith('child'))p.children[+n.slice(5)]=v;else p[n]=['height','age'].includes(n)?+v:v;
   if(n==='marital'){const fam=panel.querySelector('[data-family]');if(fam)fam.hidden=v==='Single';if(v==='Single'){p.children=[];panel.querySelector('[name=count]').value=0;children();}}
-  if(n==='money'||n==='home'){circ[n]=v;const arrival=panel.querySelector('[data-arrival]');if(arrival)arrival.textContent=W.money(missionMoney());return;}
-  if(screen==='editor')studioRefresh();});
+  if(n==='money'||n==='home'){circ[n]=v;const arrival=panel.querySelector('[data-arrival]');if(arrival)arrival.textContent=W.money(missionMoney());return;}});
  panel.addEventListener('submit',e=>{e.preventDefault();const form=e.target,status=form.querySelector('[role=status]');
   if(screen==='confirm'){try{create({...p,path:chosenAmbition().path,ambition:chosenAmbition().id,circumstances:{...circ}});}catch(err){status.textContent=err.message;}return;}
-  if(step===0){const name=form.querySelector('[name=name]'),age=form.querySelector('[name=age]'),years=+age.value;
+  if(screen==='editor'){const name=form.querySelector('[name=name]');p.age=cvAge();
    if(!String(p.name||'').trim()){status.textContent='Give the manager a name.';name.focus();return;}
-   if(!(years>=18&&years<=90)){status.textContent='Enter an age between 18 and 90.';age.focus();return;}}
+   if(!(p.age>=18&&p.age<=90)){status.textContent='Enter a date of birth between the ages of 18 and 90.';const y=form.querySelector('[name=dobY]');if(y)y.focus();return;}
+   return circumstances();}
   if(step<steps.length-1){step++;editor();}else circumstances();});
  panel.addEventListener('click',async e=>{const b=e.target.closest('[data-entry]');if(!b||b===start)return;const cmd=b.dataset.entry;if(cmd==='countries'){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();return;}if(cmd==='cue'){const host=b.closest('[data-show]');if(host)host.dispatchEvent(new CustomEvent('tl-cue',{detail:b.dataset.cue}));return;}if(cmd==='region'){region=b.dataset.zone;preview=W.atlas.countries.find(c=>c.continent===region).name;countries();return;}if(cmd==='inspect'){preview=b.dataset.nation;countries();panel.querySelector('.nation-screen')?.focus({preventScroll:true});return;}if(cmd==='confirmCountry'||cmd==='cancelCountry'){if(cmd==='confirmCountry')p.nation=preview;editor();return;}if(cmd==='menu'){if(screen==='splash')revealMenu();else menu();return;}if(cmd==='archive')return archive();
 if(cmd==='profiles')return profiles();
@@ -258,7 +435,7 @@ if(['life','careerDesk','clubDesk'].includes(cmd)){
  enter(slot,{view:{page}});
  return;
 }if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return ambitions();if(cmd==='paths')return ambitions();if(['found','apply'].includes(cmd))return ambitions(cmd==='found'?'own':'staff');if(cmd==='pickAmbition'){ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='chooseAmbition')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});
-if(cmd==='customStart')return prepare(chosenAmbition().path);if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=1;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(step){step--;editor();}else profiles();}});
+if(cmd==='customStart')return prepare(chosenAmbition().path);if(cmd==='cvTab'){cvTab=b.dataset.tab;cvLookRefresh();return;}if(cmd==='cvPick'){const k=b.dataset.key,val=b.dataset.val;if(k==='preset'){Object.assign(p,CV_PRESETS[+val],{preset:+val});}else{p[k]=val;p.preset=-1;}cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();return;}if(cmd==='cvScroll'){const strip=panel.querySelector('[data-cv-strip]');if(strip){const tile=strip.querySelector('.cv2-tile'),w=tile?tile.getBoundingClientRect().width+8:100;strip.scrollBy({left:+b.dataset.dir*w*2,behavior:'smooth'});}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
  let introTimer;
  function revealMenu(){

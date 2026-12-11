@@ -43,8 +43,7 @@ const VIEWPORTS = {
 const BACK_TO_CENTRE = "history.replaceState({careerMenu:true},'');location.reload();";
 const BUILD_A_CAREER = [
   { type: { sel: 'input[name="name"]', text: 'Marco Silvestri' } },
-  { click: '.entry-form button[type="submit"]' },
-  { click: '.entry-form button[type="submit"]' },
+  { click: '.entry-form button[type="submit"]', state: 'circumstances' },
   { click: '[data-entry="toConfirm"]', state: 'confirm' },
   { click: '.entry-form button[type="submit"]' },
   { run: BACK_TO_CENTRE, state: 'menu' }
@@ -63,7 +62,7 @@ const FLOWS = [
     steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'ambitions' }, { click: '[data-entry="chooseAmbition"]', state: 'editor' }, ...BUILD_A_CAREER,
             { run: "document.getElementById('careerStart').classList.add('is-flat')" }] },
   { id: '03-starting-ambition', note: 'new game, six beginnings', state: 'ambitions', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'ambitions' }] },
-  { id: '03b-starting-circumstances', note: 'the money and the home you begin with', state: 'circumstances', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'ambitions' }, { click: '[data-entry="chooseAmbition"]', state: 'editor' }, { type: { sel: 'input[name="name"]', text: 'Marco Silvestri' } }, { click: '.entry-form button[type="submit"]' }, { click: '.entry-form button[type="submit"]', state: 'circumstances' }] },
+  { id: '03b-starting-circumstances', note: 'the money and the home you begin with', state: 'circumstances', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'ambitions' }, { click: '[data-entry="chooseAmbition"]', state: 'editor' }, { type: { sel: 'input[name="name"]', text: 'Marco Silvestri' } }, { click: '.entry-form button[type="submit"]', state: 'circumstances' }] },
   { id: '04-manager-file', note: 'character creation', state: 'editor', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'ambitions' }, { click: '[data-entry="chooseAmbition"]', state: 'editor' }, { click: '[data-entry="blank"]', state: 'editor' }] },
   { id: '05-world-guide', note: 'nation dossier', state: 'countries', steps: [{ click: '[data-entry="menu"]', state: 'menu' }, { click: '[data-entry="new"]', state: 'ambitions' }, { click: '[data-entry="chooseAmbition"]', state: 'editor' }, { click: '[data-entry="countries"]', state: 'countries' }] }
 ];

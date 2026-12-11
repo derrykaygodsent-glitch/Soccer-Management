@@ -202,4 +202,14 @@ The six beginnings sit on the owner's overlook: the town below in its evening li
 
 The screen itself follows the reference sheet. A bar across the top carries the Touchline 26 mark, the four steps as numbered chips with the current one filled, and Back at the far right. Under it a two tone headline (the last word in the accent italic) and one sentence of lead. Then one row of six cards: photograph above, tick circle in the corner, name, the sentence that describes the start, and for two of them a smaller reach line saying which nearby road opens now. At the foot, the promise that you can change paths later, with Custom start beside Continue. Continue lands on Create manager; Custom start opens the hub of pages.
 
+## Creating the manager
+
+The create manager page is drawn to the reference sheet, colour for colour except the accent, which stays lime: a bar across the top with the mark, the four step rail (step one ticked, step two filled, steps three and four outlined) and Back at the right; the headline Create your Manager at the left with the lime rule and one sentence under it; the Appearance card at the right with its five tabs (Preset, Face, Hair, Beard, Extras) and the portrait carousel with arrows and a lime tick on the chosen look; the manager file below in three columns (the five file sections at the left, Personal Details in the middle, Profile Summary at the right); and the promise bar at the foot with Randomise and Continue.
+
+The manager himself stands behind the cards, head above them and shoulders behind, as the sheet draws him. The room behind is the dressing room photograph, warmed, with the sheet's dark grade so every card reads.
+
+Personal Details holds the sheet's fields: full name, preferred language, nationality, home nation, date of birth with the age beside it, place of birth and gender. Background holds the four work backgrounds, Life and Interests holds marital status and children, and Manager Profile repeats the read only facts. Personality is drawn but deactivated, because there are no traits to choose yet.
+
+Two things differ from the sheet on purpose. The rail separates its steps with dots instead of dashes, because dividing lines are not allowed in this build. The summary lists its four rows without rules between them, for the same reason.
+
 The front door no longer offers two roads. Its tiles that used to promise one now open the six beginnings with the matching card already chosen: Find a job chooses Find a Job in Football, Start a club chooses Start Your Own Club, and the third tile is named Starting ambition.
