@@ -227,3 +227,17 @@ The right column carries three panels. Your Starting Situation lists starting mo
 Difficulty is honest about what it does: it multiplies the money the manager arrives with, 1.15 down to 0.7, and it moves nothing else yet.
 
 Two things differ from the sheet on purpose. The step rail separates its steps with dots instead of dashes, and the rows and panels are separated by space rather than rules, because dividing lines are not allowed in this build. The row photographs are narrower than the sheet's so that every situation line stays on one line at every window size.
+
+## Confirming the journey
+
+The fourth page is the only one in these five that is read rather than filled in, so it is built as a review: the headline and its one sentence at the left, six cards at the right, and the promise bar across the foot.
+
+The headline is Confirm over Your Journey, the second word in the accent, over the lime rule, with the sheet's sentence below it. The left column is deliberately wide, 40.5 of the 100, so the headline and the sentence sit in open air over the landscape rather than inside a panel.
+
+The manager card comes first and spans both card columns: the portrait, the name, the flag and nationality with the age, and the licence crest watermarked at the right. Below it the cards fall into two columns. Starting Ambition and Starting Situation take the left, Life Circumstance, World and Location and Difficulty the right.
+
+Starting Situation is the busiest card, so it carries six facts, starting money, housing, current job, dependants, relationship and health, spaced at the sheet's generous rhythm over the room photograph. World and Location carries three, the country with its flag, the city and the home district, over the city at dusk. Difficulty prints the level in its colour next to the scales, then the long line the difficulty option carries, which is why each of the four options now has a sentence of its own in `src/ambitions.js` as well as its short line on the circumstances page.
+
+The foot is the sheet's closing promise: the information dot, the sentence that says the settings can still be adjusted in the game, and Start My Journey with the play mark drawn in place. The button submits the same form as every other step, so the last press creates the career it has just described.
+
+Two details are worth writing down because they are not obvious from the sheet. The start button's triangle is drawn rather than typed, because no character survives across both of the build's fonts. And the long lines under Lifestyle, Ambition and Difficulty are allowed to wrap to two lines at narrow windows, but the fact values never do: the facts column gives up width to the photograph before it gives up a name, since a truncated "Unemployed" would be a lie about the starting state.

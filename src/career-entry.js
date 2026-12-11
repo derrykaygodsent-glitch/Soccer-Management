@@ -294,10 +294,95 @@ function csRefresh(){
  const m=panel.querySelector('[data-cs-home]');if(m)m.textContent=AMB.homeLabel(circ);
 }
 function csMoney(){const node=panel.querySelector('[data-cs-money]');if(node)node.textContent=W.money(missionMoney());}
- function confirmScreen(){
-  const a=chosenAmbition();
-  paint('confirm','Career setup / Confirm and start','Confirm and start',`${journeyRail(3)}<form class="entry-form" novalidate"><div class="entry-review"><h2>Ready to begin</h2><p>${esc(p.name)||'This manager'} takes the licence today.</p><dl class="entry-facts"><div><dt>Beginning</dt><dd>${esc(a.label)}</dd></div><div><dt>Home</dt><dd>${esc(AMB.homeLabel(circ))}</dd></div><div><dt>Starting money</dt><dd>${W.money(missionMoney())}</dd></div><div><dt>Background</dt><dd>${esc(p.job)}</dd></div><div><dt>Look</dt><dd>${esc(p.face)} face · ${esc(p.skin)} · ${esc(p.hair||'Short crop')}${p.beard&&p.beard!=='None'?` · ${esc(p.beard)}`:''}</dd></div><div><dt>Family</dt><dd>${esc(p.marital)}${p.children.length?` · ${p.children.length} ${p.children.length===1?'child':'children'}`:''}</dd></div></dl><p class="entry-lead">${a.path==='found'?'You start at the district pitch: find players, name the badge, build the ground.':'You start with an interview: a board, a squad and a table to climb.'} The match engine, the calendar and the world outside the ground are the same either way.</p>${a.reach?`<p class="entry-note">${esc(a.reach)}</p>`:''}<p class="entry-note">Every fixture this season is played by the same engine: conditions, roles, benches and all.</p></div><div class="entry-actions">${button('backToCircumstances','Back')}<button type="submit">Begin career</button></div><p role="status" class="entry-status"></p></form>`);
- }
+/* ---- Confirm your journey, drawn to the reference sheet ------------------ */
+const CFI={
+ aim:'<circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="3.1"/><path d="M12 4.4V1.8"/><path d="M12 22.2v-2.6"/><path d="M4.4 12H1.8"/><path d="M22.2 12h-2.6"/>',
+ coins:'<ellipse cx="12" cy="6.4" rx="7.2" ry="2.9"/><path d="M4.8 6.4v4.4c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9V6.4"/><path d="M4.8 10.8v4.4c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9v-4.4"/>',
+ globe:'<circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4"/><path d="M12 3.8c2.4 2.3 3.6 5.1 3.6 8.2s-1.2 5.9-3.6 8.2c-2.4-2.3-3.6-5.1-3.6-8.2S9.6 6.1 12 3.8Z"/>',
+ bars:'<path d="M5.4 20v-5.6"/><path d="M12 20V9.4"/><path d="M18.6 20v-8.2"/>',
+ scales:'<path d="M12 4.6v14.2"/><path d="M7.6 20.2h8.8"/><path d="M4.8 7.8h14.4"/><path d="M4.8 7.8 2.6 13.2a2.6 2.6 0 0 0 4.4 0L4.8 7.8Z"/><path d="M19.2 7.8l-2.2 5.4a2.6 2.6 0 0 0 4.4 0l-2.2-5.4Z"/>',
+ pin:'<path d="M12 20.8c3.8-4.1 5.8-7.5 5.8-10.2a5.8 5.8 0 0 0-11.6 0c0 2.7 2 6.1 5.8 10.2Z"/><circle cx="12" cy="10.2" r="2.1"/>'
+};
+function cfIcon(name,size){size=size||19;const path=CFI[name]||CSI[name]||CVI[name]||'';
+ return `<svg class="cv2-ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;}
+function cfFacts(){
+ const rows=[['cash','Starting Money',W.money(missionMoney())],['home','Housing',AMB.homeLabel(circ)],['case','Current Job',p.job],['family','Dependants',csDependants()],['heart','Relationship',p.marital],['pulse','Health','Fit']];
+ return rows.map(([ic,label,value])=>`<div><i>${cfIcon(ic,19)}</i><span>${label}</span><b>${esc(value)}</b></div>`).join('');
+}
+function cfWorld(){
+ const c=W.atlas.countries.find(x=>x.name===p.nation)||W.atlas.countries[0];
+ return `<div><span>Starting Country</span><b class="cf2-flag">${g.TLWorldGuide.flag(c)}${esc(p.nation)}</b></div>
+ <div><span>Starting City</span><b>${cfIcon('pin',16)}${esc(p.startCity||p.place||'')}</b></div>
+ <div><span>Home District</span><b>${cfIcon('pin',16)}${esc(p.district||p.startCity||'')}</b></div>`;
+}
+function cfFoot(){
+ return `<footer class="cv2-foot cf2-foot"><i class="cv2-footico" aria-hidden="true">${cvIcon('info',24)}</i><p>You're ready to begin. You can still adjust some of these settings later in the game (e.g. lifestyle, job, housing, relationships and career path).</p><button type="submit" class="cv2-go cf2-go"><i class="cf2-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 4.6 19.4 12 8 19.4V4.6Z" fill="currentColor"/></svg></i>Start My Journey</button></footer>`;
+}
+function confirmScreen(){
+ const a=chosenAmbition(),sit=AMB.situationFor(circ),diff=AMB.difficultyOption(circ.difficulty),
+  c=W.atlas.countries.find(x=>x.name===p.nation)||W.atlas.countries[0];
+ paint('confirm','Career setup / Confirm and start','Confirm and start',`<div class="cv2 cf2">
+  <div class="cv2-photo" aria-hidden="true">${art('overlook')}</div>
+  <div class="cv2-shade" aria-hidden="true"></div>
+  <form class="entry-form cv2-form cf2-form" novalidate>
+   ${cvBar(3)}
+   <div class="cf2-body">
+    <section class="cf2-intro">
+     <h1><span>Confirm</span><span>Your <em>Journey</em></span></h1>
+     <i class="cv2-rule" aria-hidden="true"></i>
+     <p>Review your choices and start your story in the Touchline world.</p>
+    </section>
+    <section class="cf2-review" aria-label="Your career so far">
+     <article class="cf2-panel cf2-manager">
+      <span class="cf2-portrait" aria-hidden="true">${portrait(p,'head')}</span>
+      <div class="cf2-mcopy">
+       <h2>${cfIcon('person',20)}Your Manager</h2>
+       <b data-cf-name>${esc(p.name)||'Unnamed manager'}</b>
+       <small>${g.TLWorldGuide.flag(c)}${esc(p.nation)} <i>|</i> Age ${p.age}</small>
+      </div>
+      <i class="cf2-crest" aria-hidden="true">${cvIcon('shield',120)}<em>TL26</em></i>
+     </article>
+     <div class="cf2-grid">
+      <div class="cf2-col">
+       <article class="cf2-panel cf2-ambition">
+        <div class="cf2-card-photo" aria-hidden="true">${art('ground')}</div>
+        <h2>${cfIcon('aim',21)}Starting Ambition</h2>
+        <b>${esc(a.label)}</b>
+        <small>${esc(a.short||a.line||'')}</small>
+       </article>
+       <article class="cf2-panel cf2-sit">
+        <div class="cf2-card-photo" aria-hidden="true">${art('household')}</div>
+        <h2>${cfIcon('coins',21)}Starting Situation</h2>
+        <div class="cf2-facts">${cfFacts()}</div>
+       </article>
+      </div>
+      <div class="cf2-col">
+       <article class="cf2-panel cf2-life">
+        <div class="cf2-card-photo" aria-hidden="true">${art('roads')}</div>
+        <h2>${cfIcon('home',21)}Life Circumstance</h2>
+        <b>${esc(sit.label)}</b>
+        <small>${esc(sit.line)}</small>
+       </article>
+       <article class="cf2-panel cf2-world">
+        <div class="cf2-card-photo" aria-hidden="true">${art('world')}</div>
+        <h2>${cfIcon('globe',21)}World &amp; Location</h2>
+        <div class="cf2-wrows">${cfWorld()}</div>
+       </article>
+       <article class="cf2-panel cf2-diff">
+        <div class="cf2-card-photo" aria-hidden="true">${art('floodlights')}</div>
+        <h2>${cfIcon('bars',21)}Difficulty</h2>
+        <div class="cf2-dlevel">${cfIcon('scales',26)}<b>${esc(diff.label)}</b></div>
+        <small>${esc(diff.detail||diff.line)}</small>
+       </article>
+      </div>
+     </div>
+    </section>
+   </div>
+   ${cfFoot()}
+   <p role="status" class="entry-status"></p>
+  </form>
+ </div>`,{bare:true,head:false});
+}
  async function prepare(v,then){path=v;paint('preparing','World office','Opening the world',`<div class="entry-loading">${mark(76)}<p role="status" class="entry-loading-line"></p><progress max="${Object.keys(W.nations).length}" value="0"></progress><small class="entry-loading-note">Every nation builds its own league table before you arrive.</small></div>`);const version=generation,total=Object.keys(W.nations).length;for(const [i,n] of Object.keys(W.nations).entries()){if(generation!==version)return;panel.querySelector('[role=status]').textContent=`Checking the league table in ${n}`;panel.querySelector('.entry-loading-note').textContent=`${i+1} of ${total} football nations ready`;W.table(n,0);panel.querySelector('progress').value=i+1;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}(then||profiles)();}
  const face=x=>`<span class="entry-person-face" aria-hidden="true">${portrait(x.profile,'head')}</span>`;
  const person=(x,cmd)=>`<div class="entry-person"><button type="button" class="entry-person-main" data-entry="${cmd}" data-id="${esc(x.id)}">${face(x)}<span class="entry-person-copy"><b>${esc(x.profile.name)}</b><small>${esc(x.profile.job)} · ${esc(x.profile.nation)}</small><small>Day ${x.day} · ${esc(W.date(x.day))}</small></span></button>${button('removeFile','Delete',`class="entry-person-del" data-id="${esc(x.id)}" aria-label="Delete ${esc(x.profile.name)} from this device"`)}</div>`;

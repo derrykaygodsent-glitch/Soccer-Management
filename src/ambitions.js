@@ -51,10 +51,10 @@ const situations=[
 ];
 /* Difficulty moves the money you arrive with, and nothing else yet. */
 const difficulty=[
- {id:'story',label:'Story',line:'More life and story freedom',factor:1.15},
- {id:'balanced',label:'Balanced',line:'A realistic experience',factor:1},
- {id:'hard',label:'Hard',line:'Greater challenges',factor:0.85},
- {id:'legend',label:'Legend',line:'A demanding journey',factor:0.7}
+ {id:'story',label:'Story',line:'More life and story freedom',detail:'A forgiving world with room for the story to breathe.',factor:1.15},
+ {id:'balanced',label:'Balanced',line:'A realistic experience',detail:'A realistic experience with a good mix of opportunities and challenges.',factor:1},
+ {id:'hard',label:'Hard',line:'Greater challenges',detail:'A testing journey where every good result is earned.',factor:0.85},
+ {id:'legend',label:'Legend',line:'A demanding journey',detail:'A demanding journey that asks everything of you and gives little back.',factor:0.7}
 ];
 const findSituation=id=>find(situations,id);
 const situationFor=c=>findSituation(c?.situation)||situations.find(x=>x.money===moneyOption(c?.money).id&&x.home===homeOption(c?.home).id)||situations[0];

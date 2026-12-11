@@ -738,3 +738,112 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
  .cs2-wlabel{white-space:normal}
  .cs2-go{min-width:0;width:100%}
 }
+
+/* ============================================================================
+   Confirm your journey, drawn to the reference sheet: the headline over the
+   manager's photograph at the left, the manager, ambition, circumstance,
+   situation, location and difficulty panels at the right, the promise bar and
+   the start button at the foot.
+   ========================================================================== */
+#careerStart[data-entry=confirm]{overflow:hidden}
+#careerStart[data-entry=confirm] #careerEntry{display:block;max-width:none;gap:0;padding:0;min-height:0;height:100%}
+#careerStart[data-entry=confirm] #careerEntry>.cv2{padding-inline:0}
+.cf2-body{flex:1;display:grid;grid-template-columns:40.5fr 59.5fr;gap:clamp(10px,1.4vw,26px);padding:clamp(4px,1.6vh,20px) clamp(24px,3.4vw,58px) 0 var(--pad-x);min-height:0}
+.cf2-intro{display:flex;flex-direction:column;min-width:0;padding:clamp(4px,1.6vh,18px) 5% 0 38.5%}
+#careerEntry .cf2-intro h1{margin:0;font-family:var(--ui-font-display);font-weight:700;font-size:clamp(24px,min(6.5vh,3.5vw),62px);line-height:.92;letter-spacing:.002em;text-transform:uppercase;color:#fff}
+.cf2-intro h1 span{display:block;white-space:nowrap;transform:skewX(-9deg);transform-origin:left bottom}
+.cf2-intro h1 em{font-style:normal;color:var(--ui-lime)}
+#careerEntry .cf2-intro .cv2-rule{width:clamp(62px,6vw,100px);height:6px;margin:clamp(9px,1.7vh,16px) 0 clamp(9px,1.7vh,16px)}
+.cf2-intro p{margin:0;font-size:max(11.5px,min(2vh,.95vw));line-height:1.45;color:#e9f1f8}
+
+.cf2-review{display:flex;flex-direction:column;gap:clamp(8px,1.4vh,16px);min-width:0;min-height:0}
+.cf2-panel{position:relative;background:#0a0f17d9;border:1px solid #96a8c03d;border-radius:14px;box-shadow:0 22px 55px #0000008c;backdrop-filter:blur(14px);overflow:hidden;min-width:0}
+.cf2-manager{display:flex;align-items:center;gap:clamp(12px,1.6vw,28px);padding:clamp(6px,.9vh,11px) clamp(12px,1.6vw,28px);min-height:clamp(84px,15vh,148px)}
+.cf2-portrait{flex:none;width:clamp(70px,13vh,130px);height:clamp(62px,11.2vh,112px);border-radius:12px;background:#0b1119;overflow:hidden;display:grid;place-items:center}
+.cf2-portrait svg{display:block;width:100%;height:100%}
+.cf2-mcopy{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(2px,.5vh,6px)}
+.cf2-mcopy h2{display:flex;align-items:center;gap:clamp(6px,.5vw,10px);margin:0;font:600 clamp(13px,2.1vh,21px)/1.1 var(--ui-font-ui);color:#f2f7fc}
+.cf2-mcopy b{font:800 clamp(16px,3.4vh,34px)/1.08 var(--ui-font-ui);color:#fff;overflow-wrap:anywhere}
+.cf2-mcopy small{display:flex;align-items:center;gap:clamp(7px,.6vw,11px);color:#c9d5e3;font-size:max(11px,min(1.9vh,.95vw))}
+.cf2-mcopy small .guide-flag{flex:none;width:clamp(19px,1.9vw,32px);height:clamp(13px,1.4vw,22px);overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #ffffff26}
+.cf2-mcopy small .guide-flag svg{display:block;width:100%;height:100%}
+.cf2-mcopy small i{color:#7f8ea0;font-style:normal}
+.cf2-crest{position:absolute;right:clamp(10px,1.4vw,26px);top:50%;transform:translateY(-50%);display:grid;place-items:center;color:#e2eaf4;opacity:.16}
+.cf2-crest svg{width:clamp(48px,9.4vh,96px);height:auto}
+.cf2-crest em{position:absolute;font:700 clamp(11px,1.7vh,17px)/1 var(--ui-font-ui);font-style:normal}
+
+.cf2-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.7vh,24px);min-height:0}
+.cf2-col{display:flex;flex-direction:column;gap:clamp(8px,1.7vh,24px);min-width:0;min-height:0}
+.cf2-col>.cf2-panel:last-child{flex:1}
+.cf2-panel h2{display:flex;align-items:center;gap:clamp(6px,.55vw,11px);margin:0 0 clamp(3px,.6vh,8px);font:700 clamp(12.5px,2.2vh,22px)/1.1 var(--ui-font-ui);color:#fff}
+.cf2-panel h2 svg{flex:none}
+.cf2-card-photo{position:absolute;top:0;right:0;bottom:0;width:34%;overflow:hidden;opacity:.95;-webkit-mask-image:linear-gradient(to left,#000 50%,transparent 100%);mask-image:linear-gradient(to left,#000 50%,transparent 100%)}
+.cf2-card-photo img,.cf2-card-photo .cc-art{display:block;width:100%;height:100%;object-fit:cover}
+.cf2-sit .cf2-card-photo,.cf2-world .cf2-card-photo{width:52%;-webkit-mask-image:linear-gradient(to left,#000 34%,transparent 100%);mask-image:linear-gradient(to left,#000 34%,transparent 100%)}
+.cf2-ambition,.cf2-life{display:flex;flex-direction:column;min-height:clamp(74px,13.1vh,128px);padding:clamp(8px,1.3vh,14px) 35% clamp(8px,1.3vh,14px) clamp(10px,1.2vw,20px)}
+.cf2-ambition h2,.cf2-life h2{margin-bottom:auto}
+.cf2-ambition b,.cf2-life b{display:block;font:700 clamp(12.5px,2.1vh,21px)/1.2 var(--ui-font-ui);color:#fff;margin:clamp(4px,.9vh,10px) 0 2px}
+.cf2-ambition small,.cf2-life small{color:#c2cedd;font-size:max(10px,min(1.58vh,.8vw));line-height:1.35}
+.cf2-sit{min-height:clamp(180px,31.5vh,306px);padding:clamp(8px,1.3vh,14px) clamp(10px,1.2vw,20px)}
+.cf2-facts{display:flex;flex-direction:column;gap:clamp(6px,2.2vh,26px);padding-right:30%}
+.cf2-facts div{display:grid;grid-template-columns:auto minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(6px,.7vw,13px);font-size:max(10px,min(1.72vh,.86vw));color:#e6edf5}
+.cf2-facts i{display:grid;place-items:center;color:#dae5f1}
+.cf2-facts span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf2-facts b{min-width:0;text-align:left;font-weight:600;color:#f5f9fd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf2-world{min-height:clamp(88px,15.5vh,150px);padding:clamp(8px,1.3vh,14px) clamp(10px,1.2vw,20px)}
+.cf2-wrows{display:flex;flex-direction:column;gap:clamp(4px,1.5vh,16px);padding-right:34%}
+.cf2-wrows div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(6px,.6vw,11px);font-size:max(10px,min(1.66vh,.82vw));color:#e2eaf4}
+.cf2-wrows span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf2-wrows b{display:flex;align-items:center;gap:clamp(4px,.4vw,7px);min-width:0;font-weight:600;color:#f5f9fd;white-space:nowrap;overflow:hidden}
+.cf2-wrows b svg{flex:none;opacity:.85}
+.cf2-wrows .guide-flag{flex:none;width:clamp(15px,1.5vw,24px);height:clamp(10px,1vw,16px);overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #ffffff26}
+.cf2-wrows .guide-flag svg{display:block;width:100%;height:100%}
+.cf2-diff{display:flex;flex-direction:column;min-height:clamp(86px,14.5vh,142px);padding:clamp(8px,1.3vh,14px) 35% clamp(8px,1.3vh,14px) clamp(10px,1.2vw,20px)}
+.cf2-dlevel{display:flex;align-items:center;gap:clamp(6px,.6vw,12px);margin:clamp(2px,.6vh,8px) 0 clamp(3px,.6vh,7px)}
+.cf2-dlevel svg{flex:none;color:var(--ui-lime)}
+.cf2-dlevel b{font:700 clamp(12.5px,2.1vh,21px)/1.1 var(--ui-font-ui);color:var(--ui-lime)}
+.cf2-diff small{color:#c6d2e0;font-size:max(10px,min(1.55vh,.78vw));line-height:1.35}
+
+.cf2-foot{margin:0 clamp(24px,3.4vw,58px) clamp(30px,7vh,80px) clamp(60px,25.4vw,430px);padding:clamp(8px,1.2vh,14px) clamp(14px,1.6vw,26px);min-height:clamp(58px,9.2vh,92px);gap:clamp(12px,1.5vw,22px)}
+.cf2-foot p{font-size:max(11.5px,min(1.95vh,.94vw))}
+.cf2-foot .cv2-footico svg{width:clamp(20px,3.2vh,32px);height:auto}
+.cf2-go{height:clamp(40px,6.2vh,60px);min-width:clamp(180px,21vw,360px);justify-content:center;gap:clamp(8px,.8vw,14px);font-size:max(13px,min(2.35vh,1.1vw));padding:0 clamp(18px,2.4vw,34px)}
+.cf2-play{display:grid;place-items:center;width:clamp(15px,2.1vh,22px);height:clamp(15px,2.1vh,22px)}
+.cf2-play svg{display:block;width:100%;height:100%}
+#careerEntry .cv2 .cf2-foot .cf2-go,#careerEntry .cv2 .cf2-foot .cf2-go:hover:not(:disabled){background:linear-gradient(180deg,#dcff86,#b7e84c);color:#101a08}
+#careerEntry .cv2 .cf2-foot .cf2-go:hover:not(:disabled){filter:brightness(1.05)}
+
+@media (max-width:1400px){
+ .cf2-facts{padding-right:24%}
+ .cf2-facts div{grid-template-columns:auto minmax(0,1.15fr) minmax(0,1fr)}
+ .cf2-wrows{padding-right:30%}
+}
+@media (max-height:820px){
+ #careerEntry .cf2-intro h1{font-size:clamp(24px,min(7vh,3.9vw),58px)}
+ .cf2-manager{min-height:clamp(76px,13.6vh,120px)}
+ .cf2-panel h2{font-size:clamp(12px,2vh,18px)}
+ .cf2-mcopy b{font-size:clamp(15px,3.1vh,28px)}
+ .cf2-facts div{font-size:max(9.5px,min(1.6vh,1.6vw))}
+ .cf2-wrows div{font-size:max(9.5px,min(1.55vh,1.5vw))}
+}
+@media (max-width:1080px){
+ #careerStart[data-entry=confirm]{overflow:auto}
+ #careerStart[data-entry=confirm] #careerEntry{height:auto}
+ .cv2.cf2{position:relative;min-height:100%;overflow:visible}
+ .cv2.cf2 .cf2-form{height:auto;min-height:100%}
+ .cf2-body{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:10px}
+ .cf2-intro{padding:2px 0 0 4px}
+ #careerEntry .cf2-intro h1{font-size:clamp(26px,4.6vw,40px)}
+ .cf2-intro h1 span{white-space:normal}
+ .cf2-grid{grid-template-columns:minmax(0,1fr)}
+ .cf2-foot{margin-left:clamp(12px,2.6vw,32px)}
+}
+@media (max-width:620px){
+ .cf2-manager{flex-wrap:wrap}
+ .cf2-crest{display:none}
+ .cf2-ambition,.cf2-life,.cf2-sit,.cf2-world,.cf2-diff{padding-right:clamp(10px,1.2vw,20px)}
+ .cf2-card-photo{display:none}
+ .cf2-foot{flex-wrap:wrap}
+ .cf2-go{min-width:0;width:100%}
+ .cf2-facts div{grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr)}
+}
