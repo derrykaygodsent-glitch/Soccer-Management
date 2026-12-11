@@ -27,7 +27,7 @@ const mediaFiles = {
   terrace: 'club-terrace.webp', floodlights: 'club-floodlights.webp', pressroom: 'club-pressroom.webp',
   briefing: 'club-briefing.webp', dressing: 'club-dressing.webp', quayside: 'club-quayside.webp',
   supporters: 'club-supporters.webp', training: 'club-training.webp', silverware: 'club-silverware.webp',
-  ground: 'open-ground.jpg',
+  ground: 'open-ground.jpg', overlook: 'ambition-overlook.jpg',
   hero: 'world-hero.jpg', life: 'world-life.jpg', career: 'world-career.jpg', club: 'world-club.jpg',
   world: 'world-world.jpg', job: 'world-job.jpg', pitch: 'world-pitch.jpg', roads: 'world-roads.jpg',
   trophy: 'world-trophy.jpg'

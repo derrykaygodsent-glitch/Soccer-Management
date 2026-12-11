@@ -198,4 +198,6 @@ Starting circumstances then scale what you carry in: money (thin, steady, comfor
 
 Two beginnings need systems the game does not have yet, and say so on their cards rather than pretending: staff roles for Find a Job in Football, and short term contracts abroad for The Global Journey. Both open the manager route in the meantime. When those systems exist, the cards stop needing the note.
 
+The six beginnings sit on the owner's overlook: the town below in its evening lights, the ground lit in the distance, the manager looking out at it. It is the page's own photograph, not the shared front door still, and the copy column is graded dark over it so every card and heading stays legible.
+
 The front door no longer offers two roads. Its tiles that used to promise one now open the six beginnings with the matching card already chosen: Find a job chooses Find a Job in Football, Start a club chooses Start Your Own Club, and the third tile is named Starting ambition.

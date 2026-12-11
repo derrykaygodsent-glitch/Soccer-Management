@@ -312,6 +312,12 @@
  #careerEntry .nation-word,#careerEntry .nation-capital{animation:none!important;opacity:1;transform:none}
 }
 
+
+/* The overlook carries the six beginnings: the town below, the ground in the distance, the man deciding. */
+#careerEntry .entry-ambitions-scene{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#careerEntry .entry-ambitions-scene img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+#careerEntry .entry-ambitions-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(96deg,#04100fd2 0%,#04100fa6 30%,#04100f4e 58%,#04100f12 88%),linear-gradient(180deg,#04100fc6,#04100f2e 20%,transparent 34%),linear-gradient(0deg,#04100f9c,#04100f10 40%,transparent)}
+
 /* ---- six beginnings ------------------------------------------------------ */
 #careerStart[data-entry=ambitions] #careerEntry{max-width:92rem}
 #careerStart[data-entry=circumstances] #careerEntry,#careerStart[data-entry=confirm] #careerEntry{max-width:78rem}
@@ -355,4 +361,4 @@
 #careerEntry .entry-actions .entry-next{margin-left:auto;background:var(--ui-lime);color:var(--ui-lime-ink);border-color:transparent;font-weight:750;padding:.8em 1.5em}
 #careerEntry .entry-actions .entry-next:hover{background:#e8ffab}
 @media (max-width:900px){#careerEntry .entry-ambitions{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){#careerEntry .entry-choice>div{grid-template-columns:minmax(0,1fr)}#careerEntry .entry-ambition-copy span{display:none}#careerEntry .entry-ambitions{flex:0 1 auto;grid-auto-rows:auto}#careerEntry .entry-ambition{min-height:clamp(5.2rem,13vh,6.8rem)}#careerEntry .entry-ambition-note{font-size:.79rem}#careerEntry .entry-steps{font-size:.66rem}}
+@media (max-width:620px){#careerEntry .entry-ambitions-scene img{object-position:58% 6%}#careerEntry .entry-choice>div{grid-template-columns:minmax(0,1fr)}#careerEntry .entry-ambition-copy span{display:none}#careerEntry .entry-ambitions{flex:0 1 auto;grid-auto-rows:auto}#careerEntry .entry-ambition{min-height:clamp(5.2rem,13vh,6.8rem)}#careerEntry .entry-ambition-note{font-size:.79rem}#careerEntry .entry-steps{font-size:.66rem}}
