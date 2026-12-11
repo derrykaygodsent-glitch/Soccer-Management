@@ -314,7 +314,7 @@
 
 
 /* The overlook carries the six beginnings: the town below, the ground in the distance, the man deciding. */
-#careerEntry .entry-ambitions-scene{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#careerEntry>.entry-ambitions-scene{position:fixed;inset:0;z-index:-1;pointer-events:none;padding:0;margin:0;width:100%;height:100%}
 #careerEntry .entry-ambitions-scene img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
 #careerEntry .entry-ambitions-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(96deg,#04100fd2 0%,#04100fa6 30%,#04100f4e 58%,#04100f12 88%),linear-gradient(180deg,#04100fc6,#04100f2e 20%,transparent 34%),linear-gradient(0deg,#04100f9c,#04100f10 40%,transparent)}
 

@@ -83,3 +83,15 @@ test('the front door offers all six beginnings and the rail names the four steps
   assert.ok(!src.includes("'Two roads'"), 'the two road tile is gone, because the choice is no longer two roads');
   assert.ok(!src.includes('paths()'), 'the old two road screen is gone');
 });
+
+test('the overlook covers the whole page, not a panel wide strip of it', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'entry.css'), 'utf8');
+  const rule = (css.match(/#careerEntry>\.entry-ambitions-scene\{[^}]*\}/) || [''])[0];
+  assert.ok(rule.includes('position:fixed'), 'the backdrop is pinned to the viewport');
+  assert.ok(rule.includes('inset:0'), 'it fills the viewport');
+  assert.ok(rule.includes('padding:0'), 'the panel gutter must not inset it, or the old still shows at both edges');
+  const img = (css.match(/\.entry-ambitions-scene img\{[^}]*\}/) || [''])[0];
+  assert.ok(img.includes('object-fit:cover'), 'the photograph covers rather than letterboxes');
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'career-entry.js'), 'utf8');
+  assert.ok(src.includes('entry-ambitions-scene'), 'the ambition screen is the page that carries it');
+});
