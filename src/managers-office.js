@@ -1,0 +1,471 @@
+/* The Manager's Office — the page a manager lands on after the journey.
+   One scene: a lit office at dusk, a rail of rooms, the next fixture, what needs doing
+   today, the money, and the news wire. Everything is drawn from the live career. */
+(function (g) {
+  'use strict';
+
+  const U = () => g.TLClubUI || {};
+  const W = () => g.TLManagerLife;
+  const esc = (v) => (U().esc ? U().esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+
+  /* ---------- drawn marks: no emoji, one stroke weight ---------- */
+  const PATHS = {
+    home: 'M3.6 10.4 12 3.6l8.4 6.8V19a1.6 1.6 0 0 1-1.6 1.6h-4v-6H9.2v6h-4A1.6 1.6 0 0 1 3.6 19Z',
+    users: 'M9.4 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M2.8 19.6v-1.2a4.6 4.6 0 0 1 4.6-4.6h4a4.6 4.6 0 0 1 4.6 4.6v1.2M16.4 5.2a3.2 3.2 0 0 1 0 6.2M17.6 13.9a4.6 4.6 0 0 1 3.6 4.5v1.2',
+    team: 'M8.2 10.6a3 3 0 1 0 0-6 3 3 0 0 0 0 6M2.6 19.8v-1.4a4.4 4.4 0 0 1 4.4-4.4h2.4a4.4 4.4 0 0 1 4.4 4.4v1.4M16 4.8a3 3 0 0 1 0 5.8M17 14.2a4.4 4.4 0 0 1 4.4 4.4v1.2',
+    shield: 'M12 3.2 19.6 6v5.6c0 4.7-3.2 7.7-7.6 8.9-4.4-1.2-7.6-4.2-7.6-8.9V6Z',
+    globe: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M3.8 12h16.4M12 3.6c2.2 2.3 3.4 5.2 3.4 8.4s-1.2 6.1-3.4 8.4c-2.2-2.3-3.4-5.2-3.4-8.4S8.8 6 12 3.6',
+    heart: 'M12 20s-7.6-4.6-7.6-9.6A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.6 3.2C19.6 15.4 12 20 12 20Z',
+    case: 'M4 8.4h16v10a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.4ZM9 8.4V6.6A1.8 1.8 0 0 1 10.8 4.8h2.4A1.8 1.8 0 0 1 15 6.6v1.8M4 13.2h16',
+    card: 'M3.6 7.6h16.8v9.6a1.8 1.8 0 0 1-1.8 1.8H5.4a1.8 1.8 0 0 1-1.8-1.8ZM3.6 11h16.8M7 15h3.4',
+    money: 'M3.8 7.4h13.4a2 2 0 0 1 2 2v7.2a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2ZM6.6 7.4V5.8a1.6 1.6 0 0 1 2-1.6l9 2M10.5 13.1h.02',
+    gear: 'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M19.2 12a7.2 7.2 0 0 0-.12-1.3l1.8-1.4-1.7-3-2.2.8a7.2 7.2 0 0 0-2.2-1.3L14.4 3.4h-3.4L10.6 6a7.2 7.2 0 0 0-2.2 1.3l-2.2-.8-1.7 3 1.8 1.4a7.2 7.2 0 0 0 0 2.6l-1.8 1.4 1.7 3 2.2-.8a7.2 7.2 0 0 0 2.2 1.3l.4 2.6h3.4l.4-2.6a7.2 7.2 0 0 0 2.2-1.3l2.2.8 1.7-3-1.8-1.4c.08-.42.12-.86.12-1.3',
+    search: 'M10.8 17.6a6.8 6.8 0 1 0 0-13.6 6.8 6.8 0 0 0 0 13.6M15.8 15.8 20.4 20.4',
+    mail: 'M3.6 7.2h16.8v9.6a1.8 1.8 0 0 1-1.8 1.8H5.4a1.8 1.8 0 0 1-1.8-1.8ZM3.8 7.6 12 13.4l8.2-5.8',
+    bell: 'M6.4 16.8V11a5.6 5.6 0 0 1 11.2 0v5.8l1.6 2H4.8ZM10 20.4a2.2 2.2 0 0 0 4 0',
+    chevron: 'M9.4 5.6 15.8 12l-6.4 6.4',
+    back: 'M14.6 5.6 8.2 12l6.4 6.4',
+    calendar: 'M4.2 6.6h15.6v12.2a1.8 1.8 0 0 1-1.8 1.8H6a1.8 1.8 0 0 1-1.8-1.8ZM4.2 10.4h15.6M8.2 4.2v3.4M15.8 4.2v3.4',
+    clock: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 7.2V12l3.2 2',
+    stadium: 'M3.6 9.2c0-1.7 3.8-3 8.4-3s8.4 1.3 8.4 3v6.4c0 1.7-3.8 3-8.4 3s-8.4-1.3-8.4-3ZM3.6 9.2v2.4c0 1.7 3.8 3 8.4 3s8.4-1.3 8.4-3V9.2M8 19.6v-2.4M16 19.6v-2.4',
+    trophy: 'M8.2 4.2h7.6v4.6a3.8 3.8 0 0 1-7.6 0ZM8.2 5.6H5.4v1.6a3.4 3.4 0 0 0 2.8 3.3M15.8 5.6h2.8v1.6a3.4 3.4 0 0 1-2.8 3.3M12 12.6v3.6M8.4 20h7.2M9.6 16.2h4.8l.6 3.8H9Z',
+    plan: 'M6.2 4.6h11.6a1.4 1.4 0 0 1 1.4 1.4v13a1.4 1.4 0 0 1-1.4 1.4H6.2a1.4 1.4 0 0 1-1.4-1.4V6a1.4 1.4 0 0 1 1.4-1.4M9 4.6V3h6v1.6M8.4 10.2h7.2M8.4 13.8h7.2M8.4 17.4h4.2',
+    up: 'M12 19V6M6.4 11.4 12 5.6l5.6 5.8',
+    warn: 'M12 4.4 21 19.6H3ZM12 9.6v4.2M12 16.6h.02',
+    news: 'M4 5.6h12.4v13.2a1.6 1.6 0 0 0 1.6 1.6H5.6A1.6 1.6 0 0 1 4 18.8ZM16.4 9.4h2a1.6 1.6 0 0 1 1.6 1.6v6.6a1.6 1.6 0 0 1-1.6 1.6M6.8 9h6.6M6.8 12.2h6.6M6.8 15.4h4.2',
+    check: 'M5 12.6 9.6 17.2 19 7.8',
+    ball: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 8l3.2 2.3-1.2 3.8h-4L8.8 10.3ZM12 3.8v4.2M5.2 9.4l3.6.9M18.8 9.4l-3.6.9M7.4 18.6l2.4-3.2M16.6 18.6l-2.4-3.2',
+    pin: 'M12 20.6s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10ZM12 13.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2',
+    weather: 'M12 4.6v2M6.8 6.8l1.4 1.4M17.2 6.8l-1.4 1.4M7.8 17.4h8.6a3.4 3.4 0 0 0 .2-6.8 4.8 4.8 0 0 0-9.2 1.2 2.9 2.9 0 0 0 .4 5.6Z',
+    plus: 'M12 5.6v12.8M5.6 12h12.8'
+  };
+  function ico(name, cls) {
+    const p = PATHS[name] || PATHS.ball;
+    return `<svg class="mof-i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${p}"/></svg>`;
+  }
+
+  /* ---------- small facts ---------- */
+  const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const FULLWD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  function isoOf(d) {
+    try { return W().iso(d); } catch { return '2026-10-12'; }
+  }
+  function dateOf(d) {
+    const dt = new Date(isoOf(d) + 'T12:00:00Z');
+    return Number.isNaN(dt.getTime()) ? new Date('2026-10-12T12:00:00Z') : dt;
+  }
+  function stamp(d) {
+    const dt = dateOf(d);
+    return `${WD[dt.getUTCDay()]}, ${dt.getUTCDate()} ${MO[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`;
+  }
+  function longDay(d) { return FULLWD[dateOf(d).getUTCDay()]; }
+  function weekOf(s) { return Math.floor((Number(s.day) || 0) / 7) + 1; }
+  function seasonOf(s) { return 1 + Math.floor((Number(s.day) || 0) / 364); }
+  function hourOf(s) {
+    try { return Number(g.TLDistrictLife.state(s).hour) || 9; } catch { return 9; }
+  }
+  function clockText(s) { return String(hourOf(s)).padStart(2, '0') + ':00'; }
+  function greet(s) {
+    const h = hourOf(s);
+    return h < 12 ? 'Good Morning' : h < 18 ? 'Good Afternoon' : 'Good Evening';
+  }
+  function temperature(s) {
+    const h = hourOf(s), base = h < 7 ? 21 : h < 10 ? 24 : h < 13 ? 28 : h < 16 ? 31 : h < 19 ? 29 : h < 22 ? 26 : 23;
+    const wobble = (String(s.id || '').length + (Number(s.day) || 0)) % 3;
+    return base + wobble - 1;
+  }
+  /* 12-hour clock from a "15:00" kickoff. */
+  function kickoff(v) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
+    if (!m) return '3:00 PM';
+    let h = Number(m[1]);
+    const suffix = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return `${h}:${m[2]} ${suffix}`;
+  }
+  const money = (n) => {
+    let text = 'L0';
+    try { text = String(W().money(Number(n) || 0)); } catch { text = 'L' + Math.round(Number(n) || 0); }
+    return text.replace(/\u20a5/g, 'L').replace(/\u00a5/g, 'L');
+  };
+
+  /* ---------- badges ---------- */
+  const CREST = [
+    ['#7d1b22', '#f2e3cf', '#3d0d11'],
+    ['#15335f', '#eaf0f8', '#0b1c36'],
+    ['#1c4a37', '#f0e2b4', '#0d2a1e'],
+    ['#3a2a5c', '#e4d6f6', '#1c1233'],
+    ['#6d3c12', '#f6e6c8', '#3a1d06'],
+    ['#0e3f49', '#d3e8ec', '#06232a']
+  ];
+  function hash(text) { let h = 0; const str = String(text || 'x'); for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; }
+  function initials(name) {
+    const words = String(name || '?').replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+    return (words.length > 1 ? words[0][0] + words[1][0] : (words[0] || '?').slice(0, 2)).toUpperCase();
+  }
+  function crest(name, glyph) {
+    const h = hash(name), [base, ink, dark] = CREST[h % CREST.length];
+    const id = 'mofc' + (h % 9973);
+    if (glyph && glyph.length <= 2) {
+      return `<span class="mof-crest"><svg viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="url(#${id})"/><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="none" stroke="${ink}" stroke-opacity=".55" stroke-width="2.2"/><text x="32" y="41" text-anchor="middle" font-family="Barlow Condensed, Inter, sans-serif" font-weight="700" font-size="24" fill="${ink}" letter-spacing="1">${esc(glyph.toUpperCase())}</text></svg></span>`;
+    }
+    return `<span class="mof-crest"><svg viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="url(#${id})"/><path d="M6 30h52" stroke="${ink}" stroke-opacity=".5" stroke-width="5"/><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="none" stroke="${ink}" stroke-opacity=".5" stroke-width="2.2"/><text x="32" y="42" text-anchor="middle" font-family="Barlow Condensed, Inter, sans-serif" font-weight="700" font-size="21" fill="${ink}" letter-spacing="1">${esc(initials(name))}</text><circle cx="32" cy="57" r="4" fill="${ink}" fill-opacity=".8"/></svg></span>`;
+  }
+  function avatar(p) {
+    try {
+      const svg = g.TLCareerEntry.portrait(p, 'head');
+      return `<span class="mof-avatar">${svg}</span>`;
+    } catch { return `<span class="mof-avatar mof-avatar-empty">${esc(initials(p?.name))}</span>`; }
+  }
+
+  /* ---------- the fixture ahead ---------- */
+  function nextFixture(s) {
+    try {
+      const ahead = g.TLMatchesDesk.ledger(s).ahead || [];
+      if (ahead.length) return ahead[0];
+    } catch { /* the ledger needs a real league; fall through */ }
+    const f = s.friendly && !s.friendly.result ? s.friendly : null;
+    if (f) return { kind: 'friendly', comp: 'Friendly', day: f.day, team: f.team, host: f.host, kickoff: f.kickoff || '' };
+    return null;
+  }
+  function groundName(s, home, opponent) {
+    if (home) {
+      try { const v = g.TLEstate?.venue?.(s); if (v?.name) return v.name; } catch { /* ignore */ }
+      return s.club?.stadium || `${s.club?.name || 'Home'} Park`;
+    }
+    return `${opponent} Stadium`;
+  }
+  function matchCard(s) {
+    const club = s.club;
+    const f = club ? nextFixture(s) : null;
+    if (!f) {
+      const line = club ? 'No fixture in the diary yet.' : 'No club yet. Your name is on the market.';
+      return `<section class="mof-card mof-next mof-next-empty">
+        <header class="mof-card-head"><span class="mof-chip">${ico('trophy')}</span><div><h2>Next Match</h2><p>${esc(club ? 'Pre-season' : 'Unattached')}</p></div></header>
+        <p class="mof-next-note">${esc(line)}</p>
+        <div class="mof-next-foot"><button type="button" class="mof-link" data-hc-open="${club ? 'fixtures' : 'jobs'}">${club ? 'Arrange a friendly' : 'Open the job market'} ${ico('chevron')}</button></div>
+      </section>`;
+    }
+    const home = f.host === club?.name;
+    const opponent = home ? f.team : f.host;
+    const comp = f.comp || (f.kind === 'cup' ? 'Cup' : f.kind === 'friendly' ? 'Friendly' : 'Premier Division');
+    const round = f.matchday ? ` · Matchday ${f.matchday}` : f.stage ? ` · ${f.stage}` : '';
+    const stadium = groundName(s, home, opponent);
+    return `<section class="mof-card mof-next">
+      <div class="mof-next-art" aria-hidden="true">${U().art ? U().art('floodlights') : ''}</div>
+      <header class="mof-card-head"><span class="mof-chip">${ico('trophy')}</span><div><h2>Next Match</h2><p>${esc(comp)}${esc(round)} · ${home ? 'Home' : 'Away'}</p></div><button type="button" class="mof-primary" data-hc-open="tactics">Set the team</button></header>
+      <div class="mof-versus">
+        <div class="mof-side">${crest(club.name, club.emblem)}<b>${esc(club.name)}</b></div>
+        <span class="mof-vs">VS</span>
+        <div class="mof-side">${crest(opponent)}<b>${esc(opponent)}</b></div>
+      </div>
+      <footer class="mof-next-foot">
+        <span>${ico('calendar')}${esc(stamp(f.day))}</span>
+        <span>${ico('clock')}${esc(kickoff(f.kickoff))}</span>
+        <span>${ico('stadium')}${esc(stadium)}</span>
+      </footer>
+    </section>`;
+  }
+
+  /* ---------- to-do ---------- */
+  function toDo(s) {
+    const club = s.club, rows = [], seen = new Set();
+    const add = (label, page, why) => {
+      if (!label || seen.has(label)) return;
+      seen.add(label);
+      rows.push({ label, page, why: why || '' });
+    };
+    let urgent = null;
+    try { urgent = g.TLGuide.decision(s, g.TLCareerClock?.matchday); } catch { urgent = null; }
+    if (urgent) add(urgent[1], urgent[3], urgent[2]);
+    try {
+      const counts = g.TLDeskAttention.badges(s, 'home').counts || {};
+      if (counts.inbox) add(`Read the board's mail (${counts.inbox})`, 'inbox', 'Unread in the office inbox');
+    } catch { /* badges are optional */ }
+    const expiring = Object.values(s.contracts || {}).filter((c) => c && c.end - (Number(s.day) || 0) <= 30).length;
+    if (expiring) add(`Renew ${expiring} expiring contract${expiring > 1 ? 's' : ''}`, 'contracts', 'Deals end inside a month');
+    if (club && s.trained !== s.day) add("Set today's training", 'training', 'No session planned yet');
+    const hurt = (s.roster || []).map((id) => (W().pool || []).find((p) => p.id === id)).filter((p) => p && (p.injury || p.condition === 'Injured'));
+    if (club && hurt.length) add(`Check on ${hurt.length} injured player${hurt.length > 1 ? 's' : ''}`, 'medical', 'Treatment room');
+    if (club) add('Set the team for the next match', 'tactics', 'Pick the eleven');
+    add('Plan the week', 'day', 'Shift times and free days');
+    if (!club) add('Apply for your first job', 'jobs', 'Three boards are reading files');
+    add('Look in on the family', 'household', 'Life outside the ground');
+    return rows.slice(0, 4);
+  }
+
+  /* ---------- life ---------- */
+  function lifeRows(s) {
+    const rows = [];
+    let house = null;
+    try { house = g.TLHousehold.read(s); } catch { house = null; }
+    const bill = (s.plans || []).find((plan) => plan.kind === 'houseBill');
+    const due = bill ? bill.due : house && house.billDay;
+    if (due != null) {
+      const days = Number(due) - (Number(s.day) || 0);
+      rows.push({
+        icon: 'money',
+        label: 'Household bills',
+        note: days <= 0 ? 'today' : `in ${days}d`,
+        page: 'household',
+        alert: days <= 1,
+        why: days <= 0 ? 'Due today' : `Due in ${days} day${days === 1 ? '' : 's'}`
+      });
+    } else {
+      rows.push({ icon: 'money', label: 'Pay the household bills', note: '', page: 'household', alert: false, why: 'Weekly essentials' });
+    }
+    const partner = house && house.partner;
+    rows.push({ icon: 'heart', label: partner ? `Call ${partner.name.split(' ')[0]}` : 'Call the family', note: '', page: 'household', alert: false, why: partner ? 'She is waiting to hear about the game' : 'Someone at home' });
+    rows.push({ icon: 'calendar', label: 'Plan the weekend', note: '', page: 'day', alert: false, why: 'Two days free' });
+    return rows;
+  }
+
+  /* ---------- the four tiles ---------- */
+  function leagueRow(s) {
+    if (!s.club) return null;
+    try {
+      const nation = g.TLClubProfile?.clubNation ? g.TLClubProfile.clubNation(s) : s.profile.nation;
+      const rows = W().table(nation, s.day) || [];
+      return rows.find((r) => r.name === s.club.name) || null;
+    } catch { return null; }
+  }
+  function lastResult(s) {
+    try { const played = g.TLMatchesDesk.ledger(s).played || []; return played[0] || null; } catch { return null; }
+  }
+  function won(s) {
+    const r = lastResult(s);
+    if (!r || !r.score) return null;
+    const mine = r.own === 0 ? r.score[0] : r.score[1], theirs = r.own === 0 ? r.score[1] : r.score[0];
+    if (typeof mine !== 'number' || typeof theirs !== 'number') return null;
+    return mine > theirs ? 'up' : mine < theirs ? 'down' : 'flat';
+  }
+  function ordinal(n) {
+    const v = Number(n) || 0;
+    const tail = v % 100 >= 11 && v % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][v % 10] || 'th';
+    return v + tail;
+  }
+  function stats(s) {
+    const row = leagueRow(s);
+    const pos = row?.rank || row?.position || null;
+    const form = won(s);
+    const status = s.club ? (pos ? `${ordinal(pos)} in League` : 'Pre-season') : 'Unattached';
+    const board = s.club ? (form === 'down' ? 'Wavering' : form === 'up' ? 'Behind you' : 'Stable') : 'No board yet';
+    const bars = s.club ? (form === 'down' ? 2 : form === 'up' ? 5 : 4) : 0;
+    return `<div class="mof-stats">
+      <button type="button" class="mof-stat" data-hc-open="${s.club ? 'league' : 'jobs'}">
+        <span class="mof-chip">${ico('shield')}</span>
+        <small>Club Status</small>
+        <b>${esc(status)}${form === 'up' ? `<i class="mof-trend up">${ico('up')}</i>` : form === 'down' ? `<i class="mof-trend down">${ico('up')}</i>` : ''}</b>
+      </button>
+      <button type="button" class="mof-stat" data-hc-open="vision">
+        <span class="mof-chip">${ico('team')}</span>
+        <small>Board Confidence</small>
+        <b>${esc(board)}</b>
+        ${bars ? `<span class="mof-meter" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map((n) => `<i class="${n <= bars ? 'on' : ''}"></i>`).join('')}</span>` : ''}
+      </button>
+      <button type="button" class="mof-stat" data-hc-open="finance">
+        <span class="mof-chip">${ico('money')}</span>
+        <small>Finances (Club)</small>
+        <b>${esc(money(s.fund))}</b>
+      </button>
+      <button type="button" class="mof-stat" data-hc-open="personal">
+        <span class="mof-chip">${ico('card')}</span>
+        <small>Personal Money</small>
+        <b>${esc(money(s.cash))}</b>
+      </button>
+    </div>`;
+  }
+
+  /* ---------- the one thing worth a nudge ---------- */
+  function opportunity(s) {
+    let title = 'A New Opportunity?', body = '', go = 'jobs', kicker = 'The wire';
+    if (s.club) {
+      let vacancy = null;
+      try {
+        const rows = typeof g.TLGuide.managerJobs === 'function' ? g.TLGuide.managerJobs(s) : '';
+        if (rows) vacancy = rows;
+      } catch { vacancy = null; }
+      title = 'A New Opportunity?';
+      body = 'A nearby club is reportedly looking for a manager. Do you want to learn more?';
+      go = 'jobs';
+      if (typeof vacancy === 'string' && /offer/i.test(vacancy)) {
+        body = 'A board has put an offer in front of you. Read it before the week turns.';
+        go = 'inbox';
+      }
+    } else {
+      body = 'Three boards are reading manager files this week. Yours is on the desk.';
+      go = 'jobs';
+    }
+    return `<button type="button" class="mof-card mof-open" data-hc-open="${go}">
+      <span class="mof-open-art" aria-hidden="true">${U().art ? U().art('overlook') : ''}</span>
+      <span class="mof-open-copy"><b>${esc(title)}</b><span>${esc(body)}</span></span>
+      <span class="mof-open-go">${ico('chevron')}</span>
+    </button>`;
+  }
+
+  /* ---------- the wire ---------- */
+  /* a ticker line is one breath, not a paragraph */
+  function clip(text, max = 88) {
+    const clean = String(text || '').replace(/\s+/g, ' ').replace(/\.$/, '').trim();
+    if (clean.length <= max) return clean;
+    const cut = clean.slice(0, max);
+    const space = cut.lastIndexOf(' ');
+    return (space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[,;:]$/, '') + '\u2026';
+  }
+  function headlines(s) {
+    const out = [];
+    const r = lastResult(s);
+    if (r && r.score) {
+      const mine = r.own === 0 ? r.score[0] : r.score[1];
+      const theirs = r.own === 0 ? r.score[1] : r.score[0];
+      const opponent = r.own === 0 ? r.host : r.team;
+      out.push(`${s.club?.name || 'The club'} ${mine}\u2013${theirs} ${opponent}`);
+    }
+    let comp = '';
+    try { comp = (g.TLMatchesDesk.ledger(s).ahead[0] || {}).comp || ''; } catch { comp = ''; }
+    if (comp && comp !== 'Friendly') {
+      try {
+        const nation = g.TLClubProfile?.clubNation ? g.TLClubProfile.clubNation(s) : s.profile.nation;
+        const leader = (W().table(nation, s.day) || [])[0];
+        const points = leader?.points ?? leader?.pts;
+        if (leader?.name && points) out.push(`${leader.name} lead ${comp} with ${points} points`);
+      } catch { /* no table yet */ }
+    }
+    try {
+      const wire = (s.transferWire || [])[0];
+      if (wire?.text) out.push(clip(wire.text));
+    } catch { /* ignore */ }
+    if (out.length < 3) {
+      try {
+        const edition = (g.TLWorldService.editions(s, 'World') || [])[0];
+        for (const item of (edition?.stories || edition?.items || [])) if (item?.title) out.push(item.title);
+        if (!out.length && edition?.title) out.push(edition.title);
+      } catch { /* no wire */ }
+    }
+    try {
+      const mail = (s.mail || []).find((m) => m.text && m.text.length > 24);
+      if (mail && out.length < 3) out.push(clip(mail.text));
+    } catch { /* ignore */ }
+    while (out.length < 3) {
+      out.push(['Premier Division: the title race tightens after the weekend round', 'Transfer talk heats up as clubs line up moves', 'Local youth talents impress in the Regional Cup'][out.length]);
+    }
+    return out.filter(Boolean).slice(0, 3);
+  }
+
+  /* ---------- rail ---------- */
+  const RAIL = () => {
+    const hubs = g.TLScreenHead?.HUBS || [];
+    const pick = (id) => hubs.find((h) => h.id === id)?.items || [];
+    const item = (id, label, icon, extra) => ({ id, label, icon, extra: extra || [] });
+    return [
+      item('home', 'Today', 'home'),
+      item('squad', 'Squad', 'team', pick('squad').slice(1)),
+      item('club', 'Club', 'shield', pick('club').slice(1)),
+      item('world', 'World', 'globe', pick('world').slice(1)),
+      item('life', 'Life', 'heart', pick('life').slice(1)),
+      { divider: true },
+      item('succession', 'Career', 'case'),
+      item('people', 'Relationships', 'users'),
+      item('finance', 'Finance', 'money'),
+      item('personal', 'Assets', 'home'),
+      item('profile', 'Settings', 'gear')
+    ];
+  };
+  function rail(s) {
+    const rows = RAIL();
+    return `<nav class="mof-rail" aria-label="Rooms in the office">${rows.map((r) => {
+      if (r.divider) return '<span class="mof-rail-rule" role="separator"></span>';
+      const primary = r.id === 'squad' ? 'squad' : r.id === 'club' ? 'club' : r.id === 'world' ? 'atlas' : r.id === 'life' ? 'household' : r.id;
+      const active = r.id === 'home' ? ' aria-current="page"' : '';
+      const extra = (r.extra || []).filter(([id]) => id !== primary).slice(0, 5);
+      return `<div class="mof-rail-item">
+        <button type="button" class="mof-rail-go" data-hc-open="${esc(primary)}"${active}>${ico(r.icon)}<span>${esc(r.label)}</span></button>
+        ${extra.length ? `<div class="mof-fly" role="group" aria-label="${esc(r.label)} rooms">${extra.map(([id, label]) => `<button type="button" data-hc-open="${esc(id)}">${esc(label)}</button>`).join('')}</div>` : ''}
+      </div>`;
+    }).join('')}</nav>`;
+  }
+
+  /* ---------- the page ---------- */
+  function render(s) {
+    const p = s.profile || {};
+    const club = s.club;
+    const unread = (() => { try { return g.TLDeskAttention.badges(s, 'home').counts.inbox || 0; } catch { return 0; } })();
+    const bell = (() => { try { const a = g.TLDeskAttention.badges(s, 'home').actions || {}; return Object.values(a).filter(Boolean).length; } catch { return 0; } })();
+    const dot = (n) => (n ? `<i class="mof-dot">${n > 9 ? '9+' : n}</i>` : '');
+    const todos = toDo(s), life = lifeRows(s), news = headlines(s);
+    const place = [p.place || club?.town, p.nation].filter(Boolean).join(', ');
+
+    return `<section class="mof" aria-label="Manager's Office">
+      <div class="mof-scene" aria-hidden="true">${U().art ? U().art('officeDusk') : ''}</div>
+
+      <header class="mof-top">
+        <button type="button" class="mof-brand" data-hc-open="home" aria-label="Touchline 26 home">
+          <span class="mof-wordmark">TOUCHLINE <em>26</em></span>
+          <small>FOOTBALL · LIFE · LEGACY</small>
+        </button>
+        <div class="mof-strip">
+          <button type="button" class="mof-stamp" data-hc-open="day">
+            ${ico('calendar')}
+            <span><b>${esc(stamp(s.day))}</b><small>Week ${weekOf(s)}, Season ${seasonOf(s)}</small></span>
+          </button>
+          <span class="mof-where">${ico('pin')}${esc(place || 'The district')}</span>
+          <span class="mof-weather">${ico('weather')}${temperature(s)}°C</span>
+          <span class="mof-tools">
+            <button type="button" class="mof-tool" data-hc-open="search" aria-label="Search the office" title="Search">${ico('search')}</button>
+            <button type="button" class="mof-tool" data-hc-open="inbox" aria-label="Office mail${unread ? `, ${unread} unread` : ''}" title="Mail">${ico('mail')}${dot(unread)}</button>
+            <button type="button" class="mof-tool" data-hc-open="inbox" aria-label="Notifications${bell ? `, ${bell} to review` : ''}" title="Notifications">${ico('bell')}${dot(bell)}</button>
+          </span>
+          <button type="button" class="mof-manager" data-hc-open="profile">
+            ${avatar(p)}
+            <span><b>${esc(p.name || 'Manager')}</b><small>${esc(p.job && p.job !== 'Unemployed' ? p.job : 'Manager')}</small></span>
+            ${ico('chevron', 'mof-i-turn')}
+          </button>
+        </div>
+      </header>
+
+      ${rail(s)}
+
+      <div class="mof-body">
+        <div class="mof-hero">
+          <p class="mof-kicker">Manager's Office</p>
+          <h1>Today <em>Overview</em></h1>
+          <span class="mof-rule" aria-hidden="true"></span>
+          <h2>${esc(greet(s))}, ${esc((p.name || 'Manager').split(' ')[0])}</h2>
+          <p>A new week in your Touchline journey.<br>Here's what's ahead.</p>
+        </div>
+        <div class="mof-column">
+          ${matchCard(s)}
+          <div class="mof-pair">
+            <section class="mof-card mof-todo">
+              <header class="mof-card-head"><span class="mof-chip">${ico('plan')}</span><h2>Your To-Do</h2><button type="button" class="mof-link" data-hc-open="inbox">View All ${ico('chevron')}</button></header>
+              <ul>${todos.map((t) => `<li><button type="button" data-hc-open="${esc(t.page)}" title="${esc(t.why)}"><span class="mof-box" aria-hidden="true"></span>${esc(t.label)}</button></li>`).join('')}</ul>
+            </section>
+            <section class="mof-card mof-life">
+              <header class="mof-card-head"><span class="mof-chip">${ico('heart')}</span><h2>Life &amp; Personal</h2><button type="button" class="mof-link" data-hc-open="household" aria-label="Open the household">${ico('chevron')}</button></header>
+              <div class="mof-life-body">
+                <span class="mof-life-art" aria-hidden="true">${U().art ? U().art('household') : ''}</span>
+                <ul>${life.map((r) => `<li><button type="button" data-hc-open="${esc(r.page)}"><span class="mof-life-row" title="${esc(r.why)}">${ico(r.icon)}<span class="mof-life-text">${esc(r.label)}</span>${r.alert ? `<i class="mof-alert" title="${esc(r.why)}">!</i>` : ''}</span></button></li>`).join('')}</ul>
+              </div>
+            </section>
+          </div>
+          ${stats(s)}
+          ${opportunity(s)}
+        </div>
+      </div>
+
+      <footer class="mof-wire">
+        <span class="mof-wire-mark">${ico('news')}</span>
+        <b>Touchline News</b>
+        <span class="mof-wire-rule" aria-hidden="true"></span>
+        <div class="mof-wire-lines">${news.map((n, i) => `<span>${esc(n)}</span>${i < news.length - 1 ? '<i aria-hidden="true">·</i>' : ''}`).join('')}</div>
+        <button type="button" class="mof-wire-go" data-hc-open="social" aria-label="Open the news desk">${ico('chevron')}</button>
+      </footer>
+    </section>`;
+  }
+
+  const api = { render, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture };
+  g.TLManagersOffice = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
