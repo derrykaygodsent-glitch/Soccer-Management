@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="50d132d4033eca9e31c8">
+  <meta name="tl-build" content="7e1f175aa47a07ddbddc">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -11377,6 +11377,493 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
   .sqd-fit i { width: 4px; height: 12px; }
   .sqd-ovr b { font-size: 12px; }
   .sqd-face { width: 24px; height: 27px; }
+}
+
+/* The Tactics room — the shape on the board, the eleven on it, the orders behind it. */
+
+.tac {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  color: var(--mof-ink, #f6eee3);
+  font-family: var(--ui-font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.tac *, .tac *::before, .tac *::after { box-sizing: border-box; }
+.tac :where(button) {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.tac :where(button, [tabindex], select, input):focus-visible { outline: 2px solid var(--mof-red, #e4202e); outline-offset: 2px; }
+.tac-i { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.tac-scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #0b0709; }
+.tac-scene .cc-art { width: 100%; height: 100%; object-fit: cover; opacity: .42; }
+.tac-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 22% 0%, rgba(228, 32, 46, .1), transparent 62%),
+    linear-gradient(180deg, rgba(10, 6, 8, .78), rgba(9, 5, 7, .92) 44%, rgba(8, 5, 6, .97));
+}
+
+.tac-in { position: relative; display: flex; flex-direction: column; gap: 10px; height: calc(100dvh - 126px); }
+
+/* ---- header ---- */
+.tac-head {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto minmax(240px, 1fr);
+  align-items: center;
+  gap: 16px;
+  flex: none;
+}
+.tac-title h1 {
+  margin: 0;
+  font: italic 800 27px/1 var(--ui-font-display, var(--ui-font-ui));
+  letter-spacing: -.015em;
+  color: #fff;
+}
+.tac-title p { margin: 4px 0 0; font: 500 11.5px/1.3 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.tac-title p b { color: var(--mof-ink, #f6eee3); font-weight: 600; }
+
+.tac-tabs { display: flex; gap: 6px; justify-self: center; padding: 4px; border: 1px solid rgba(255, 236, 220, .1); border-radius: 999px; background: rgba(20, 13, 15, .72); }
+.tac-tabs button {
+  padding: 7px 15px;
+  border-radius: 999px;
+  font: 600 11.5px/1 var(--ui-font-ui);
+  color: var(--mof-soft, #c6b6a8);
+  white-space: nowrap;
+}
+.tac-tabs button:hover { color: #fff; }
+.tac-tabs button[aria-pressed="true"] { background: linear-gradient(180deg, #e4202e, #b4141f); color: #fff; box-shadow: 0 6px 16px rgba(180, 20, 31, .34); }
+
+.tac-vitals { display: flex; align-items: center; gap: 14px; justify-self: end; }
+.tac-vitals > div { display: grid; gap: 2px; }
+.tac-vitals small { font: 600 9.5px/1 var(--ui-font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.tac-vitals b { font: 700 14px/1 var(--ui-font-ui); font-variant-numeric: tabular-nums; }
+.tac-vitals > div + div { padding-left: 14px; border-left: 1px solid rgba(255, 236, 220, .1); }
+.tac-state {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 236, 220, .14);
+  font: 600 10.5px/1.2 var(--ui-font-ui);
+  white-space: nowrap;
+}
+.tac-state[data-tone="good"] { color: #d3efa0; border-color: rgba(200, 232, 122, .3); background: rgba(120, 160, 60, .14); }
+.tac-state[data-tone="warn"] { color: #ffc9a2; border-color: rgba(240, 160, 90, .32); background: rgba(180, 90, 30, .16); }
+
+/* ---- frame ---- */
+.tac-main { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 318px; gap: 10px; flex: 1 1 auto; min-height: 0; }
+.tac-main-wide { grid-template-columns: minmax(0, 1fr) 330px; }
+
+.tac-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  min-width: 0;
+  padding: 11px 13px 9px;
+  border: 1px solid rgba(255, 236, 220, .09);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(30, 20, 22, .9), rgba(20, 13, 15, .92));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .34);
+}
+.tac-stage-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; flex-wrap: wrap; }
+.tac-h2 { margin: 0; font: 700 13.5px/1.2 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.tac-phase { display: flex; gap: 4px; flex-wrap: wrap; }
+.tac-phase button {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 236, 220, .1);
+  font: 600 10.5px/1 var(--ui-font-ui);
+  color: var(--mof-soft, #c6b6a8);
+}
+.tac-phase button:hover { color: #fff; border-color: rgba(255, 236, 220, .24); }
+.tac-phase button[aria-pressed="true"] { color: #fff; border-color: rgba(228, 32, 46, .6); background: rgba(228, 32, 46, .18); }
+.tac-shape-line { margin: 0; display: flex; align-items: center; gap: 7px; font: 500 10.5px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.tac-shape-line b { color: var(--mof-ink, #f6eee3); font-weight: 600; }
+.tac-shape-line i { width: 3px; height: 3px; border-radius: 50%; background: rgba(255, 236, 220, .34); }
+.tac-hint {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font: 500 10px/1.3 var(--ui-font-ui);
+  color: var(--mof-faint, #9c8b7e);
+}
+.tac-dir { margin-left: auto; font: 500 9.5px/1.3 var(--ui-font-ui); letter-spacing: .04em; text-transform: uppercase; color: rgba(156, 139, 126, .75); }
+
+/* ---- the board ---- */
+.tac-slot { flex: 1 1 auto; min-height: 0; display: grid; place-items: center; }
+.tac-ground {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 140 / 100;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .022) 0 42px, rgba(0, 0, 0, .05) 42px 84px),
+    radial-gradient(80% 60% at 50% 50%, rgba(58, 96, 62, .4), rgba(20, 42, 28, .62) 70%, rgba(12, 26, 18, .78));
+  box-shadow: inset 0 0 0 1px rgba(214, 240, 200, .08), inset 0 24px 60px rgba(0, 0, 0, .34);
+  touch-action: none;
+  transition: box-shadow .15s ease;
+}
+.tac-ground.is-target { box-shadow: inset 0 0 0 1px rgba(228, 32, 46, .6), inset 0 24px 60px rgba(0, 0, 0, .34); }
+.tac-lines { position: absolute; inset: 0; width: 100%; height: 100%; color: rgba(226, 244, 214, .22); pointer-events: none; }
+
+.tac-mk {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 66px;
+  margin: -19px 0 0 -33px;
+  padding: 0;
+  border-radius: 10px;
+  transition: transform .12s ease;
+  z-index: 2;
+}
+.tac-mk-shirt {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px 12px 10px 10px;
+  background: linear-gradient(180deg, #2f3a44, #1c232a);
+  box-shadow: 0 0 0 1.5px rgba(233, 243, 233, .38), 0 6px 14px rgba(0, 0, 0, .45);
+}
+.tac-mk-shirt b { font: 800 15px/1 var(--ui-font-ui); color: #fff; font-variant-numeric: tabular-nums; }
+.tac-mk.is-keeper .tac-mk-shirt { background: linear-gradient(180deg, #b9992f, #8a6d17); box-shadow: 0 0 0 1.5px rgba(255, 235, 170, .4), 0 6px 14px rgba(0, 0, 0, .45); }
+.tac-mk-name {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(9, 6, 7, .82);
+  font: 600 9.5px/1.35 var(--ui-font-ui);
+  color: #f6eee3;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+}
+.tac-mk-role { font: 600 8px/1.2 var(--ui-font-ui); letter-spacing: .05em; text-transform: uppercase; color: rgba(240, 228, 214, .55); white-space: nowrap; }
+.tac-mk:hover .tac-mk-shirt { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .8), 0 8px 18px rgba(0, 0, 0, .5); }
+.tac-mk.is-sel { z-index: 6; }
+.tac-mk.is-sel .tac-mk-shirt { background: linear-gradient(180deg, #e4202e, #a5121c); box-shadow: 0 0 0 2px #fff, 0 8px 20px rgba(190, 20, 32, .5); }
+.tac-mk.is-sel .tac-mk-role { color: #ffc2c6; }
+.tac-mk.is-open .tac-mk-shirt { background: rgba(20, 15, 16, .5); box-shadow: inset 0 0 0 1.5px rgba(255, 236, 220, .3); }
+.tac-mk.is-open .tac-mk-shirt b { color: rgba(246, 238, 227, .5); }
+.tac-mk.is-dragging { opacity: .55; transform: scale(.94); }
+.tac-mk.is-over .tac-mk-shirt { box-shadow: 0 0 0 2px var(--mof-red, #e4202e), 0 8px 18px rgba(0, 0, 0, .5); }
+
+.tac-both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex: 1 1 auto; min-height: 0; align-content: center; }
+.tac-both section { display: flex; flex-direction: column; gap: 6px; min-height: 0; justify-content: center; }
+.tac-both header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.tac-both header b { font: 600 10.5px/1.2 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.tac-both header small { font: 500 10px/1.2 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.tac-ground.is-mini { height: auto; width: 100%; }
+.tac-ground.is-mini .tac-mk { width: 44px; margin-left: -22px; margin-top: -16px; }
+.tac-ground.is-mini .tac-mk-shirt { width: 26px; height: 26px; border-radius: 8px; }
+.tac-ground.is-mini .tac-mk-shirt b { font-size: 11px; }
+.tac-ground.is-mini .tac-mk-role { display: none; }
+.tac-ground.is-mini .tac-mk-name { font-size: 8px; padding: 0 4px; }
+
+/* ---- the side ---- */
+.tac-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid rgba(255, 236, 220, .09);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(30, 20, 22, .92), rgba(20, 13, 15, .94));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .34);
+  overflow: hidden;
+}
+.tac-side-head { flex: none; padding: 10px 13px 9px; border-bottom: 1px solid rgba(255, 236, 220, .08); }
+.tac-side-head h2 { margin: 0; font: 700 15px/1.2 var(--ui-font-display, var(--ui-font-ui)); color: #fff; }
+.tac-side-head p { margin: 3px 0 0; font: 500 10.5px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.tac-side-head p b { color: var(--mof-ink, #f6eee3); }
+.tac-back { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 5px; font: 600 10px/1 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.tac-back:hover { color: #fff; }
+.tac-side-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 8px 9px 10px; scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .22) transparent; }
+.tac-side-sub { margin: 10px 4px 5px; font: 700 9.5px/1 var(--ui-font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.tac-side-sub small { color: var(--mof-soft, #c6b6a8); }
+.tac-side-note { margin: 8px 4px 0; font: 500 9.5px/1.4 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.tac-side-foot { flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-top: 1px solid rgba(255, 236, 220, .08); }
+.tac-side-foot button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 236, 220, .16);
+  font: 600 10.5px/1 var(--ui-font-ui);
+  color: var(--mof-ink, #f6eee3);
+  background: rgba(255, 236, 220, .05);
+}
+.tac-side-foot button:hover { border-color: rgba(228, 32, 46, .58); background: rgba(228, 32, 46, .16); color: #fff; }
+
+.tac-sheet { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.tac-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 7px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.tac-row:hover { background: rgba(255, 236, 220, .05); }
+.tac-row.is-sel { background: rgba(228, 32, 46, .16); border-color: rgba(228, 32, 46, .5); }
+.tac-row.is-held { border-color: rgba(228, 32, 46, .5); background: rgba(228, 32, 46, .1); }
+.tac-row-num { font: 700 10.5px/1 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); font-variant-numeric: tabular-nums; text-align: center; }
+.tac-row-who { min-width: 0; font: 600 11.5px/1.25 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tac-row-who small { display: block; font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); letter-spacing: .01em; }
+.tac-arm { display: inline-grid; place-items: center; width: 13px; height: 13px; margin-left: 5px; border-radius: 50%; background: #e4b53a; color: #241a06; font: 800 8px/1 var(--ui-font-ui); font-style: normal; vertical-align: 1px; }
+.tac-row-state { font: 600 9.5px/1 var(--ui-font-ui); font-style: normal; color: var(--mof-faint, #9c8b7e); white-space: nowrap; }
+.tac-row-state[data-state="ready"] { color: #b9dc8c; }
+.tac-row-state[data-state="warn"] { color: #f0c26a; }
+.tac-row-state[data-state="bad"] { color: #ff8b90; }
+.tac-bench-list { display: grid; gap: 3px; }
+.tac-row.is-bench .tac-row-num { color: var(--mof-soft, #c6b6a8); }
+
+/* ---- the opened player ---- */
+.tac-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; padding: 8px 9px; margin-bottom: 8px; border-radius: 9px; background: rgba(255, 236, 220, .04); }
+.tac-facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.tac-facts span { font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.tac-facts b { font: 600 10.5px/1.3 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.tac-sec { margin-bottom: 10px; }
+.tac-sec h3 { margin: 0 0 5px; font: 700 9.5px/1 var(--ui-font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.tac-sec-sub { margin: 7px 0 4px; font: 600 9.5px/1 var(--ui-font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--mof-soft, #c6b6a8); }
+.tac-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.tac-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 236, 220, .12);
+  background: rgba(255, 236, 220, .04);
+  font: 600 10px/1.2 var(--ui-font-ui);
+  color: var(--mof-soft, #c6b6a8);
+}
+.tac-chip i { font: 700 9px/1 var(--ui-font-ui); font-style: normal; color: var(--mof-faint, #9c8b7e); font-variant-numeric: tabular-nums; }
+.tac-chip:hover { color: #fff; border-color: rgba(255, 236, 220, .3); }
+.tac-chip.is-on { color: #fff; border-color: rgba(228, 32, 46, .62); background: rgba(228, 32, 46, .18); }
+.tac-chip.is-on i { color: #ffc2c6; }
+.tac-cands { display: grid; gap: 3px; }
+.tac-cand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 236, 220, .1);
+  background: rgba(255, 236, 220, .03);
+}
+.tac-cand:hover { border-color: rgba(228, 32, 46, .5); background: rgba(228, 32, 46, .12); }
+.tac-cand span { min-width: 0; font: 600 10.5px/1.25 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.tac-cand span small { display: block; font: 500 9px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.tac-cand i { font: 700 11px/1 var(--ui-font-ui); font-style: normal; color: var(--mof-soft, #c6b6a8); }
+.tac-cand i[data-band="good"] { color: #b9dc8c; }
+.tac-cand i[data-band="fair"] { color: #f0c26a; }
+.tac-cand i[data-band="low"] { color: #ff8b90; }
+.tac-ind-grid { display: grid; gap: 4px; }
+.tac-ind-grid label { display: grid; gap: 3px; font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.tac-danger { display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; font: 600 10px/1 var(--ui-font-ui); color: #ff9ba0; }
+.tac-danger:hover { color: #ffd0d2; }
+.tac-none { margin: 0; font: 500 10px/1.35 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+
+/* ---- controls ---- */
+.tac-ctl { display: grid; gap: 3px; }
+.tac-ctl > span { display: flex; align-items: baseline; gap: 6px; font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.tac-ctl > span i { font: 700 8px/1 var(--ui-font-ui); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: #f0a35a; }
+.tac-ctl[data-edited="true"] select { border-color: rgba(240, 163, 90, .4); }
+.tac select, .tac input[type="text"] {
+  width: 100%;
+  height: 27px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 236, 220, .14);
+  background: rgba(12, 8, 9, .7);
+  color: var(--mof-ink, #f6eee3);
+  font: 600 10.5px/1 var(--ui-font-ui);
+  appearance: none;
+}
+.tac select { background-image: linear-gradient(45deg, transparent 50%, rgba(246, 238, 227, .6) 50%), linear-gradient(135deg, rgba(246, 238, 227, .6) 50%, transparent 50%); background-position: calc(100% - 12px) 11px, calc(100% - 8px) 11px; background-size: 4px 4px, 4px 4px; background-repeat: no-repeat; padding-right: 22px; }
+.tac select:hover, .tac input:hover { border-color: rgba(255, 236, 220, .3); }
+.tac input::placeholder { color: rgba(156, 139, 126, .8); }
+.tac-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(228, 32, 46, .5);
+  background: linear-gradient(180deg, rgba(228, 32, 46, .9), rgba(168, 16, 26, .96));
+  color: #fff;
+  font: 700 10px/1 var(--ui-font-ui);
+  white-space: nowrap;
+}
+.tac-btn.is-quiet { border-color: rgba(255, 236, 220, .18); background: rgba(255, 236, 220, .06); color: var(--mof-ink, #f6eee3); }
+.tac-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---- strip ---- */
+.tac-strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; flex: none; }
+.tac-strip-short { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tac-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 236, 220, .09);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(29, 19, 21, .9), rgba(19, 12, 14, .93));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+  min-width: 0;
+}
+.tac-panel h3 { margin: 0; display: flex; align-items: center; gap: 5px; font: 700 9.5px/1 var(--ui-font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.tac-ctl-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+.tac-panel-note { margin: 0; font: 500 10px/1.4 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.tac-lib-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: center; grid-column: 1 / -1; }
+.tac-inst-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; overflow: auto; min-height: 0; padding-bottom: 2px; flex: 1 1 auto; align-content: stretch; }
+.tac-inst-grid .tac-panel { background: rgba(255, 236, 220, .03); box-shadow: none; }
+.tac-inst-grid .tac-ctl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ---- read panel ---- */
+.tac-read .tac-meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; align-items: baseline; }
+.tac-read .tac-meter span { font: 500 10px/1.3 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.tac-read .tac-meter b { font: 700 10.5px/1 var(--ui-font-ui); font-variant-numeric: tabular-nums; color: var(--mof-ink, #f6eee3); }
+.tac-read .tac-meter > i { grid-column: 1 / -1; display: block; height: 4px; border-radius: 3px; background: rgba(255, 236, 220, .1); overflow: hidden; }
+.tac-read .tac-meter > i > i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #8a1420, #e4202e); }
+.tac-risks { display: grid; gap: 4px; margin-top: 3px; }
+.tac-risks p { margin: 0; display: flex; gap: 6px; align-items: flex-start; padding: 5px 7px; border-radius: 7px; background: rgba(240, 163, 90, .1); border: 1px solid rgba(240, 163, 90, .22); font: 500 9.5px/1.35 var(--ui-font-ui); color: #f4d2b4; }
+.tac-risks p .tac-i { color: #f0a35a; margin-top: 1px; }
+.tac-clear { margin: 2px 0 0; display: flex; align-items: center; gap: 6px; font: 500 10px/1.35 var(--ui-font-ui); color: #cfe8a8; }
+
+/* ---- the table ---- */
+.tac-table-wrap { flex: 1 1 auto; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .22) transparent; }
+.tac-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tac-table thead th { position: sticky; top: 0; z-index: 1; padding: 6px 8px; text-align: left; font: 700 9px/1 var(--ui-font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); background: #221518; border-bottom: 1px solid rgba(255, 236, 220, .1); }
+.tac-table th[scope="row"] { font-weight: 600; }
+.tac-tr { border-bottom: 1px solid rgba(255, 236, 220, .05); cursor: pointer; }
+.tac-tr:nth-child(even) { background: rgba(255, 236, 220, .018); }
+.tac-tr:hover { background: rgba(255, 236, 220, .05); }
+.tac-tr.is-sel { background: rgba(228, 32, 46, .16); }
+.tac-tr td, .tac-tr th { padding: 6px 8px; font: 600 11px/1.25 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); text-align: left; white-space: nowrap; }
+.tac-tr td small { display: block; font: 500 9px/1.2 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.tac-tr th i { margin-right: 6px; font: 700 10px/1 var(--ui-font-ui); font-style: normal; color: var(--mof-faint, #9c8b7e); }
+.tac-tr.is-bench { opacity: .78; }
+.tac-td-stars { color: #f0c46a; letter-spacing: .06em; font-size: 10px; }
+.tac .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.tac-divider th { padding: 9px 8px 5px !important; font: 700 9px/1 var(--ui-font-ui) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e) !important; border-bottom: 1px solid rgba(255, 236, 220, .08); }
+.tac-td-state[data-state="ready"] { color: #b9dc8c; }
+.tac-td-state[data-state="warn"] { color: #f0c26a; }
+.tac-td-state[data-state="bad"] { color: #ff8b90; }
+.tac-pos { display: inline-block; min-width: 26px; padding: 2px 5px; border-radius: 4px; background: rgba(255, 236, 220, .08); font: 700 9px/1.2 var(--ui-font-ui); letter-spacing: .04em; color: var(--mof-soft, #c6b6a8); text-align: center; }
+.tac-fit { font: 700 10.5px/1 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.tac-fit[data-band="good"] { color: #b9dc8c; }
+.tac-fit[data-band="fair"] { color: #f0c26a; }
+.tac-fit[data-band="low"] { color: #ff8b90; }
+.tac-fit small { display: block; font: 500 8.5px/1.2 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+
+/* the room brings its own header */
+#homeScreen.mof-on[data-mof-page="tactics"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="tactics"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
+#homeScreen.mof-on[data-mof-page="tactics"] #clubPage .arrival-brief,
+#homeScreen.mof-on[data-mof-page="tactics"] #clubPage .desk-alert,
+#homeScreen.mof-on[data-mof-page="tactics"] #clubPage > .life-desk > footer { display: none; }
+
+/* a refused change is worth a line of its own */
+#homeScreen.mof-on[data-mof-page="tactics"] #clubPage > .life-desk > p[role="status"] {
+  margin: 0 0 8px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(240, 163, 90, .34);
+  background: rgba(180, 90, 30, .16);
+  font: 600 11px/1.35 var(--ui-font-ui);
+  color: #ffd9b8;
+}
+#homeScreen.mof-on[data-mof-page="tactics"] #clubPage > .life-desk > p[role="status"]:empty { display: none; }
+
+/* ---- stacked desks ---- */
+@media (max-width: 1240px) {
+  .tac-in { height: auto; min-height: 0; }
+  .tac-main { grid-template-columns: minmax(0, 1fr); }
+  .tac-main-wide { grid-template-columns: minmax(0, 1fr); }
+  .tac-ground { min-height: 420px; }
+  .tac-side { max-height: 520px; }
+  .tac-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  #homeScreen.mof-on[data-mof-page="tactics"] #clubPage { padding: 62px 12px 112px; }
+  .tac-head { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .tac-tabs { justify-self: start; }
+  .tac-vitals { justify-self: stretch; justify-content: space-between; }
+  .tac-vitals > div + div { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 760px) {
+  .tac-title h1 { font-size: 24px; }
+  .tac-tabs button { padding: 6px 11px; font-size: 10.5px; }
+  .tac-stage { padding: 9px 9px 7px; }
+  .tac-ground { min-height: 430px; }
+  .tac-ground.is-mini { min-height: 250px; }
+  .tac-both { grid-template-columns: minmax(0, 1fr); }
+  .tac-strip, .tac-strip-short { grid-template-columns: minmax(0, 1fr); }
+  .tac-inst-grid { grid-template-columns: minmax(0, 1fr); }
+  .tac-ctl-list { grid-template-columns: minmax(0, 1fr); }
+  .tac-hint { font-size: 9.5px; }
+  .tac-table thead th:nth-child(3), .tac-table thead th:nth-child(4),
+  .tac-tr td:nth-child(3), .tac-tr td:nth-child(4) { display: none; }
+}
+
+/* the plan at a glance, along the foot of the instruction board */
+.tac-plan-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  flex: none;
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 236, 220, .08);
+}
+.tac-plan-bar div { display: grid; gap: 3px; min-width: 0; }
+.tac-plan-bar small { font: 600 9px/1 var(--ui-font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.tac-plan-bar b { font: 600 11px/1.25 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 900px) {
+  .tac-plan-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* phones and narrow desks: the board keeps its proportions and the shirts get smaller */
+.tac-vitals small { white-space: nowrap; }
+@media (max-width: 1240px) {
+  .tac-mk { width: 58px; margin: -18px 0 0 -29px; }
+  .tac-mk-shirt { width: 34px; height: 34px; border-radius: 10px; }
+  .tac-mk-shirt b { font-size: 13px; }
+  .tac-mk-name { font-size: 9px; }
+}
+@media (max-width: 760px) {
+  .tac-shape-line { display: none; }
+  .tac-ground { height: auto; width: 100%; }
+  .tac-slot { display: block; }
+  .tac-mk { width: 52px; margin: -16px 0 0 -26px; }
+  .tac-mk-shirt { width: 30px; height: 30px; border-radius: 9px; }
+  .tac-mk-shirt b { font-size: 12px; }
+  .tac-mk-name { font-size: 8.5px; padding: 0 4px; }
+  .tac-mk-role { font-size: 7.5px; }
 }
 </style>
 </head>
@@ -27172,6 +27659,610 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
 })(typeof window === 'undefined' ? globalThis : window);
 
 ;
+/* ===== tactics-office.js ===== */
+/* The Tactics room — the shape on the board, the eleven on it, and the orders behind it.
+   Same engine as the match board: every drag, click and select is a matchBoard command. */
+(function (g) {
+  'use strict';
+
+  const U = () => g.TLClubUI || {};
+  const B = () => g.TLMatchBoard || {};
+  const Z = () => g.TLZones || {};
+  const A = () => g.TLTacticalAnalysis || {};
+  const esc = (v) => (U().esc ? U().esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+
+  const PATHS = {
+    shape: 'M3.4 6.2h17.2v11.6H3.4ZM12 6.2v11.6M3.4 12h17.2',
+    sliders: 'M4.6 8.4h14.8M4.6 15.6h14.8M9.6 8.4v-2.6M14.4 18.2v-2.6',
+    users: 'M9.4 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M2.8 19.6v-1.2a4.6 4.6 0 0 1 4.6-4.6h4a4.6 4.6 0 0 1 4.6 4.6v1.2M16.4 5.2a3.2 3.2 0 0 1 0 6.2M17.6 13.9a4.6 4.6 0 0 1 3.6 4.5v1.2',
+    ball: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 8l3.2 2.3-1.2 3.8h-4L8.8 10.3ZM12 3.8v4.2M5.2 9.4l3.6.9M18.8 9.4l-3.6.9M7.4 18.6l2.4-3.2M16.6 18.6l-2.4-3.2',
+    warn: 'M12 4.4 21 19.6H3ZM12 9.6v4.2M12 16.6h.02',
+    check: 'M5 12.6 9.6 17.2 19 7.8',
+    swap: 'M4.6 8.6h12.2l-3-3M19.4 15.4H7.2l3 3',
+    reset: 'M5.4 9.4A7 7 0 1 1 5 14.2M5.4 5.2v4.2h4.2',
+    save: 'M5.2 5.2h10.4l3.2 3.2v10.4H5.2ZM8.4 5.2v5h7.2v-5M8.4 18.8v-5.4h7.2v5.4',
+    book: 'M4.4 5.4h6.2a1.6 1.6 0 0 1 1.6 1.6v11.6a1.6 1.6 0 0 0-1.6-1.6H4.4ZM19.6 5.4h-6.2A1.6 1.6 0 0 0 11.8 7v11.6a1.6 1.6 0 0 1 1.6-1.6h6.2Z',
+    tide: 'M3.6 12.4h3.2l2-5.2 3.2 10 2.2-5.4h4.2',
+    back: 'M14.6 5.6 8.2 12l6.4 6.4',
+    close: 'M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6'
+  };
+  function ico(name, cls) {
+    return `<svg class="tac-i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${PATHS[name] || PATHS.ball}"/></svg>`;
+  }
+
+  const view = { tab: 'shape', sel: null, bench: '' };
+  const set = (patch) => Object.assign(view, patch || {});
+  const reset = () => { view.tab = 'shape'; view.sel = null; view.bench = ''; };
+
+  /* ---------- reading the career ---------- */
+  const PHASES = [['combined', 'Combined'], ['attack', 'In possession'], ['base', 'Out of possession'], ['both', 'Both']];
+  const AXES = [
+    ['passing', 'Passing directness', ['Much shorter', 'Shorter', 'Standard', 'More direct', 'Much more direct']],
+    ['tempo', 'Tempo', ['Much lower', 'Lower', 'Standard', 'Higher', 'Much higher']],
+    ['press', 'Trigger press', ['Much less often', 'Less often', 'Standard', 'More often', 'Much more often']],
+    ['width', 'Attacking width', ['Narrow', 'Fairly narrow', 'Standard', 'Fairly wide', 'Wide']],
+    ['line', 'Defensive line', ['Much lower', 'Lower', 'Standard', 'Higher', 'Much higher']]
+  ];
+  const ORDER_LABELS = {
+    build: 'Build-up approach', deliveryCross: 'Crossing style', trigger: 'Press trigger', lost: 'When possession is lost',
+    won: 'When possession is won', block: 'Line of engagement', step: 'Defensive line behaviour', duels: 'Tackling approach',
+    gk: 'Goalkeeper tempo', target: 'Goalkeeper target', delivery: 'Goalkeeper distribution'
+  };
+  const IN_POSSESSION = ['build', 'deliveryCross'];
+  const OUT_OF_POSSESSION = ['block', 'trigger', 'step', 'duels'];
+  const TRANSITIONS = ['lost', 'won'];
+  const KEEPING = ['gk', 'target', 'delivery'];
+  const IND_LABELS = { position: 'Positioning', risk: 'Passing risk', shooting: 'Shooting', dribbling: 'Dribbling', pressing: 'Pressing' };
+
+  function squadOf(s) {
+    const pool = (g.TLManagerLife && g.TLManagerLife.pool) || [];
+    return (s.roster || []).map((id) => pool.find((p) => p.id === id)).filter(Boolean);
+  }
+  function numbersFor(s) {
+    const kit = g.TLKit;
+    if (!kit || typeof kit.current !== 'function') return {};
+    let lists = [];
+    try { lists = kit.current(s).filter((r) => r.day <= s.day); } catch { lists = []; }
+    const filed = lists.find((r) => r.title === s.kitScope) || lists.find((r) => r.title === kit.league);
+    return (filed && filed.numbers) || {};
+  }
+  function defaultsFor(s) {
+    const fn = g.TLBoardRoom && g.TLBoardRoom.positionalNumbers;
+    return fn ? fn(s.tactic) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+  }
+  function read(s) {
+    const players = squadOf(s);
+    const plan = B().active(s);
+    const sheet = B().sheet(s.tactic, plan, players);
+    const readiness = g.TLDynamics.snapshot(s, players).players || {};
+    const fam = (A().familiarity && A().familiarity(sheet.slots, s.boardReps)) || { position: 0, role: 0, coordination: 0 };
+    const risks = (A().evaluate && A().evaluate(sheet.slots, plan, { reps: s.boardReps, readiness, familiarity: true })) || [];
+    const inst = (Z().settings && Z().settings(plan)) || { fine: {}, club: {} };
+    const raw = s.boardPhase || 'base';
+    return {
+      players, plan, slots: sheet.slots, bench: sheet.bench, readiness, fam, risks, inst,
+      phase: raw === 'transition' ? 'base' : raw,
+      numbers: numbersFor(s), defaults: defaultsFor(s),
+      captain: (B().captain && B().captain({ tactics: { captains: s.armband || [] }, slots: sheet.slots.filter((v) => v.player) }))?.id || ''
+    };
+  }
+
+  function pointOf(slot, mode) {
+    const base = { x: slot.x, y: slot.y };
+    if (mode === 'attack') return slot.attack || base;
+    if (mode === 'combined') { const fwd = slot.attack || base; return { x: (base.x + fwd.x) / 2, y: (base.y + fwd.y) / 2 }; }
+    return base;
+  }
+  const place = (pt) => `left:${(8 + 84 * pt.x).toFixed(2)}%;top:${(8 + 84 * pt.y).toFixed(2)}%`;
+  function jobOf(slot, attack) {
+    const job = attack ? (slot.attackJob || slot.job) : slot.job;
+    return job || ['', '', ''];
+  }
+  const SINGLE = { Goalkeeper: 'GK', Striker: 'ST', Winger: 'W', Poacher: 'PO', Trequartista: 'TQ', Enganche: 'EG', Regista: 'RG', Anchor: 'AN', Mezzala: 'MZ', Carrilero: 'CR', Libero: 'LIB', Stopper: 'STP', Raumdeuter: 'RD', 'Sweeper Keeper': 'SK', Regista2: 'RG' };
+  function abbr(job) {
+    if (!job) return '';
+    if (SINGLE[job]) return SINGLE[job];
+    return job.split(/[\s-]+/).filter(Boolean).map((w) => w[0]).join('').toUpperCase().slice(0, 4);
+  }
+  const stars = (n) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
+  const surname = (p) => (p && p.name ? p.name.split(' ').filter(Boolean).pop() : 'Open');
+
+  /* ---------- the board ---------- */
+  const LINES = `<svg class="tac-lines" viewBox="0 0 140 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".5">
+    <rect x="2" y="2" width="136" height="96"/><path d="M70 2v96"/>
+    <circle cx="70" cy="50" r="12"/><circle cx="70" cy="50" r=".7" fill="currentColor"/>
+    <path d="M2 24h26v52H2M2 38h10v24H2M138 24h-26v52h26M138 38h-10v24h10"/>
+    <circle cx="14" cy="50" r=".7" fill="currentColor"/><circle cx="126" cy="50" r=".7" fill="currentColor"/>
+    <path d="M6 2a4 4 0 0 0-4 4M6 98a4 4 0 0 1-4-4M134 2a4 4 0 0 1 4 4M134 98a4 4 0 0 0 4-4"/></g></svg>`;
+
+  function marker(slot, i, mode, ctx) {
+    const p = slot.player;
+    const attack = mode === 'attack' || mode === 'combined';
+    const job = jobOf(slot, attack);
+    const role = attack ? (slot.attackPosition || slot.position) : slot.position;
+    const n = ctx.numbers[p?.id] ?? p?.num ?? ctx.defaults[i] ?? '·';
+    const duty = (job[2] || '').slice(0, 1);
+    const label = p ? `${p.name} · ${job[0] || role}` : `Open position · ${role}`;
+    return `<button type="button" class="tac-mk${i === 0 ? ' is-keeper' : ''}${view.sel === i ? ' is-sel' : ''}${p ? '' : ' is-open'}" data-tac-mk="${i}" style="${place(pointOf(slot, mode))}" aria-pressed="${view.sel === i}" title="${esc(label)} · drag to move or swap">
+      <span class="tac-mk-shirt"><b>${esc(n)}</b></span>
+      <span class="tac-mk-name">${esc(surname(p))}</span>
+      <span class="tac-mk-role">${esc(abbr(job[0]) || role)}${duty ? ' · ' + esc(duty) : ''}</span>
+    </button>`;
+  }
+  function ground(ctx, mode, cls) {
+    const list = ctx.slots.map((slot, i) => marker(slot, i, mode, ctx)).join('');
+    return `<div class="tac-slot"><div class="tac-ground${cls ? ' ' + cls : ''}" data-tac-ground="${mode}">${LINES}${list}</div></div>`;
+  }
+  function direction(mode) {
+    return mode === 'attack' ? 'Attacking to the right' : mode === 'combined' ? 'Average of both phases' : 'Defending the left-hand goal';
+  }
+
+  function stage(s, ctx) {
+    const phase = ctx.phase;
+    const defenceLabel = Object.hasOwn((g.TLData || {}).FORMATIONS || {}, ctx.plan.defenseFormation) ? ctx.plan.defenseFormation : s.tactic;
+    const attackName = ctx.plan.attackFormation || 'Same as defensive shape';
+    const tabs = PHASES.map(([id, label]) => `<button type="button" data-tac-phase="${id}" aria-pressed="${phase === id}">${label}</button>`).join('');
+    const body = phase === 'both'
+      ? `<div class="tac-both"><section><header><b>Out of possession</b><small>${esc(defenceLabel)}</small></header>${ground(ctx, 'defense', 'is-mini')}</section>
+         <section><header><b>In possession</b><small>${esc(attackName)}</small></header>${ground(ctx, 'attack', 'is-mini')}</section></div>`
+      : ground(ctx, phase);
+    return `<section class="tac-stage" aria-label="Team shape">
+      <header class="tac-stage-head">
+        <div class="tac-phase" role="group" aria-label="Which shape to show">${tabs}</div>
+        <p class="tac-shape-line"><b>${esc(defenceLabel)}</b> out of possession<i></i><b>${esc(attackName)}</b> in possession</p>
+      </header>
+      ${body}
+      <p class="tac-hint">${ico('swap')} Drag a shirt onto another to swap them, or onto the grass to move him. Click to open him.<span class="tac-dir">${esc(direction(phase === 'both' ? 'base' : phase))}</span></p>
+    </section>`;
+  }
+
+  /* ---------- the side: team sheet or one player ---------- */
+  function sheetRow(slot, i, ctx) {
+    const p = slot.player;
+    const ready = p ? ctx.readiness[p.id] || {} : {};
+    const state = !p ? '' : ready.knock ? ['bad', 'Knock'] : (ready.fitness ?? 100) < 70 ? ['warn', 'Tired'] : 'ready';
+    const attack = jobOf(slot, true)[0] || '—';
+    const defence = jobOf(slot, false)[0] || '—';
+    const n = ctx.numbers[p?.id] ?? p?.num ?? ctx.defaults[i] ?? '·';
+    return `<button type="button" class="tac-row${view.sel === i ? ' is-sel' : ''}${p ? '' : ' is-open'}" data-tac-mk="${i}" aria-pressed="${view.sel === i}">
+      <b class="tac-row-num">${esc(n)}</b>
+      <span class="tac-row-who">${esc(p ? p.name : 'Open position')}${p && p.id === ctx.captain ? '<i class="tac-arm">C</i>' : ''}<small>${esc(defence === attack ? defence : defence + ' / ' + attack)}</small></span>
+      <i class="tac-row-state" data-state="${Array.isArray(state) ? state[0] : state}">${Array.isArray(state) ? state[1] : p ? 'Ready' : ''}</i>
+    </button>`;
+  }
+  function teamSheet(s, ctx) {
+    const xi = ctx.slots.map((slot, i) => sheetRow(slot, i, ctx)).join('');
+    const bench = ctx.bench.length
+      ? ctx.bench.map((p) => `<button type="button" class="tac-row is-bench${view.bench === p.id ? ' is-held' : ''}" data-tac-bench="${esc(p.id)}" aria-pressed="${view.bench === p.id}">
+          <b class="tac-row-num">${esc(ctx.numbers[p.id] ?? p.num ?? '·')}</b>
+          <span class="tac-row-who">${esc(p.name)}<small>${esc(p.pos)} · ${esc(g.TLScoutCentre?.names?.[p.pos] || p.pos)}</small></span>
+          <i class="tac-row-state" data-state="${(ctx.readiness[p.id]?.fitness ?? 100) < 70 ? 'warn' : 'ready'}">${ctx.readiness[p.id]?.fitness != null ? ctx.readiness[p.id].fitness + '%' : '—'}</i>
+        </button>`).join('')
+      : '<p class="tac-none">No substitutes are registered.</p>';
+    const filled = ctx.slots.filter((v) => v.player).length;
+    return `<header class="tac-side-head">
+        <h2>Team Sheet</h2><p><b>${filled}</b> of 11 picked${ctx.plan.previousXI ? ' · an earlier XI can be restored' : ''}</p>
+      </header>
+      <div class="tac-side-body">
+        <ol class="tac-sheet">${xi}</ol>
+        <h3 class="tac-side-sub">Substitutes <small>${ctx.bench.length}</small></h3>
+        <div class="tac-bench-list">${bench}</div>
+        <p class="tac-side-note">${view.bench ? 'Choose a shirt on the board to bring him on.' : 'Pick a substitute, then a shirt, to make a change.'}</p>
+      </div>
+      <footer class="tac-side-foot">
+        <button type="button" data-tac-act="bestXI">${ico('check')} Auto-pick best XI</button>
+        <button type="button" data-tac-act="rotate">${ico('reset')} Rotate</button>
+        ${ctx.plan.previousXI ? '<button type="button" data-tac-act="undoXI">Undo selection</button>' : ''}
+      </footer>`;
+  }
+
+  function roleChips(slot, i, phase) {
+    if (!slot || !slot.player) return '<p class="tac-none">No player is standing here yet.</p>';
+    const attack = phase === 'attack';
+    const pos = attack ? (slot.attackPosition || slot.position) : slot.position;
+    const current = jobOf(slot, attack)[0];
+    const options = (Z().choices ? Z().choices(pos) : []);
+    return `<div class="tac-chips">${options.map((name) => {
+      const fit = Z().fit(slot.player, pos, name, undefined);
+      const info = (Z().roleInfo && Z().roleInfo(name)) || {};
+      return `<button type="button" class="tac-chip${name === current ? ' is-on' : ''}" data-tac-role="${esc(name)}" data-tac-phase="${phase}" data-tac-slot="${i}" aria-pressed="${name === current}" title="${esc(info.description || '')}">
+        <b>${esc(name)}</b><i>${Z().fitRating(fit)}</i></button>`;
+    }).join('')}</div>`;
+  }
+
+  function candidates(slot, i, ctx) {
+    const own = slot.player?.id;
+    const list = ctx.players
+      .filter((p) => p.id !== own && !p.red && (p.pos === 'GK') === (i === 0) && !ctx.slots.some((v) => v.player?.id === p.id))
+      .map((p) => {
+        const pos = slot.position;
+        const fit = Z().fit(p, pos, jobOf(slot, false)[0], undefined);
+        return { p, fit };
+      })
+      .sort((a, b) => b.fit - a.fit)
+      .slice(0, 6);
+    if (!list.length) return '<p class="tac-none">Nobody else can cover this position.</p>';
+    return `<div class="tac-cands">${list.map(({ p, fit }) => `<button type="button" class="tac-cand" data-tac-pick="${esc(p.id)}" data-tac-slot="${i}">
+        <span>${esc(p.name)}<small>${esc(p.pos)} · ${esc(g.TLScoutCentre?.names?.[p.pos] || p.pos)}</small></span>
+        <i data-band="${fit >= 76 ? 'good' : fit >= 60 ? 'fair' : 'low'}">${Z().fitRating(fit)}</i>
+      </button>`).join('')}</div>`;
+  }
+
+  function individualSelects(slot, phase, plan) {
+    const p = slot.player;
+    if (!p) return '';
+    const chosen = ((plan.playerInstructions || {})[p.id] || {})[phase] || {};
+    const groups = ['position', 'risk', 'shooting', 'dribbling', 'pressing'].filter((k) => (Z().individualInstructionChoices ? Z().individualInstructionChoices(phase, k).length : 0));
+    if (!groups.length) return '';
+    return `<div class="tac-ind-grid">${groups.map((k) => {
+      const choices = Z().individualInstructionChoices(phase, k);
+      const value = chosen[k] || 'Team default';
+      return `<label>${IND_LABELS[k]}<select data-tac-ind="${phase}|${k}">${choices.map((c) => `<option${c === value ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>`;
+    }).join('')}</div>`;
+  }
+
+  function editor(s, ctx) {
+    const i = view.sel;
+    const slot = ctx.slots[i];
+    if (!slot) return teamSheet(s, ctx);
+    const p = slot.player;
+    const ready = p ? ctx.readiness[p.id] || {} : {};
+    return `<header class="tac-side-head">
+        <button type="button" class="tac-back" data-tac-back>${ico('back')} Team sheet</button>
+        <h2 data-tac-ed="${esc(p ? p.id : '')}">${esc(p ? p.name : 'Open position')}</h2>
+        <p>${esc(slot.position)} · shirt ${esc(ctx.numbers[p?.id] ?? p?.num ?? ctx.defaults[i] ?? '·')}${p ? ' · age ' + esc(p.age) : ''}${p && p.id === ctx.captain ? ' · captain' : ''}</p>
+      </header>
+      <div class="tac-side-body">
+        ${p ? `<div class="tac-facts">
+          <div><span>Condition</span><b>${ready.fitness ?? '—'}%</b></div>
+          <div><span>Sharpness</span><b>${ready.sharp ?? '—'}%</b></div>
+          <div><span>Morale</span><b>${ready.mood ?? '—'}%</b></div>
+          <div><span>Ability</span><b>${stars((g.TLDynamics.squadStars(ctx.players) || {})[p.id] || 0)}</b></div>
+        </div>` : ''}
+        <section class="tac-sec"><h3>Out of possession role</h3>${roleChips(slot, i, 'defense')}</section>
+        <section class="tac-sec"><h3>In possession role</h3>${roleChips(slot, i, 'attack')}</section>
+        <section class="tac-sec"><h3>Instructions</h3>
+          <p class="tac-sec-sub">Out of possession</p>${individualSelects(slot, 'defense', ctx.plan) || '<p class="tac-none">No individual orders in this phase.</p>'}
+          <p class="tac-sec-sub">In possession</p>${individualSelects(slot, 'attack', ctx.plan) || '<p class="tac-none">No individual orders in this phase.</p>'}
+        </section>
+        ${i === 0 ? '' : `<section class="tac-sec"><h3>Replace with</h3>${candidates(slot, i, ctx)}</section>
+          ${slot.player ? `<button type="button" class="tac-danger" data-tac-clear="${i}">${ico('close')} Remove from the XI</button>` : ''}`}
+      </div>`;
+  }
+
+  /* ---------- instructions ---------- */
+  function axisSelect(key, label, ctx) {
+    const [id, name, values] = AXES.find((a) => a[0] === key) || [key, label, []];
+    const current = ctx.inst.fine?.[id] ?? ctx.inst[id] ?? 1;
+    const edited = Object.hasOwn(ctx.plan.instructions || {}, id) || ctx.inst.fine?.[id] != null;
+    return `<label class="tac-ctl" data-edited="${edited}"><span>${esc(name)}${edited ? '<i>Your call</i>' : ''}</span>
+      <select data-tac-axis="${id}">${values.map((v, n) => `<option value="${n / 2}"${n / 2 === current ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`;
+  }
+  function orderSelect(key, ctx) {
+    const values = (Z().choicesTeam && Z().choicesTeam[key]) || [];
+    if (!values.length) return '';
+    const current = ctx.inst.club?.[key] || '';
+    const custom = Object.hasOwn(ctx.plan.orders || {}, key);
+    return `<label class="tac-ctl" data-edited="${custom}"><span>${esc(ORDER_LABELS[key] || key)}${custom ? '<i>Your call</i>' : ''}</span>
+      <select data-tac-order="${key}">${['System default', ...values].map((v) => {
+        const value = v === 'System default' ? '' : v;
+        return `<option value="${esc(value)}"${value === current ? ' selected' : ''}>${esc(v)}</option>`;
+      }).join('')}</select></label>`;
+  }
+  function instructionCards(s, ctx) {
+    const group = (title, keys, extra = '') => `<section class="tac-panel">
+      <h3>${title}</h3>
+      <div class="tac-ctl-list">${keys.map((k) => orderSelect(k, ctx)).filter(Boolean).join('')}${extra}</div>
+    </section>`;
+    return `<section class="tac-stage tac-stage-tall" aria-label="Team instructions">
+      <header class="tac-stage-head"><h2 class="tac-h2">Team Instructions</h2>
+        <p class="tac-shape-line"><b>${esc(ctx.plan.system || s.style || 'Balanced shape')}</b> is the system behind these orders</p>
+      </header>
+      <div class="tac-inst-grid">
+        <div class="tac-panel">
+          <h3>In possession</h3>
+          <div class="tac-ctl-list">${axisSelect('passing', '', ctx)}${axisSelect('tempo', '', ctx)}${axisSelect('width', '', ctx)}${IN_POSSESSION.map((k) => orderSelect(k, ctx)).join('')}</div>
+        </div>
+        <div class="tac-panel">
+          <h3>Out of possession</h3>
+          <div class="tac-ctl-list">${axisSelect('press', '', ctx)}${axisSelect('line', '', ctx)}${OUT_OF_POSSESSION.map((k) => orderSelect(k, ctx)).join('')}</div>
+        </div>
+        <div class="tac-panel">
+          <h3>Transitions</h3>
+          <div class="tac-ctl-list">${TRANSITIONS.map((k) => orderSelect(k, ctx)).join('')}</div>
+        </div>
+        <div class="tac-panel">
+          <h3>Goalkeeper distribution</h3>
+          <div class="tac-ctl-list">${KEEPING.map((k) => orderSelect(k, ctx)).join('')}</div>
+        </div>
+      </div>
+      ${planBar(s, ctx)}
+    </section>`;
+  }
+
+  /* ---------- the squad table ---------- */
+  function playerRow(slot, i, ctx) {
+    const p = slot.player;
+    const ready = p ? ctx.readiness[p.id] || {} : {};
+    const attack = jobOf(slot, true);
+    const defence = jobOf(slot, false);
+    const fit = p ? Z().fit(p, slot.position, defence[0], undefined) : 0;
+    const n = ctx.numbers[p?.id] ?? p?.num ?? ctx.defaults[i] ?? '·';
+    return `<tr class="tac-tr${view.sel === i ? ' is-sel' : ''}" data-tac-mk="${i}" tabindex="0" aria-pressed="${view.sel === i}">
+      <td><span class="tac-pos">${esc(slot.position)}</span></td>
+      <th scope="row"><i>${esc(n)}</i>${esc(p ? p.name : 'Open position')}</th>
+      <td>${esc(defence[0] || '—')}<small>${esc(defence[2] || '')}</small></td>
+      <td>${esc(attack[0] || '—')}<small>${esc(attack[2] || '')}</small></td>
+      <td class="tac-td-stars">${stars((g.TLDynamics.squadStars(ctx.players) || {})[p?.id] || 0)}</td>
+      <td><span class="tac-fit" data-band="${fit >= 76 ? 'good' : fit >= 60 ? 'fair' : 'low'}">${p ? Z().fitRating(fit) : '—'}</span></td>
+      <td>${ready.fitness != null ? ready.fitness + '%' : '—'}</td>
+      <td class="tac-td-state" data-state="${ready.knock ? 'bad' : (ready.fitness ?? 100) < 70 ? 'warn' : 'ready'}">${ready.knock ? 'Knock' : (ready.fitness ?? 100) < 70 ? 'Tired' : p ? 'Ready' : '—'}</td>
+    </tr>`;
+  }
+  function playersView(s, ctx) {
+    const rows = ctx.slots.map((slot, i) => playerRow(slot, i, ctx)).join('');
+    const bench = ctx.bench.map((p) => `<tr class="tac-tr is-bench" data-tac-bench="${esc(p.id)}" tabindex="0">
+      <td><span class="tac-pos">${esc(p.pos)}</span></td><th scope="row"><i>${esc(ctx.numbers[p.id] ?? p.num ?? '·')}</i>${esc(p.name)}</th>
+      <td>—</td><td>—</td><td class="tac-td-stars">${stars((g.TLDynamics.squadStars(ctx.players) || {})[p.id] || 0)}</td>
+      <td>—</td><td>${ctx.readiness[p.id]?.fitness ?? '—'}%</td><td class="tac-td-state" data-state="ready">Substitute</td></tr>`).join('');
+    return `<section class="tac-stage tac-stage-tall" aria-label="Player assignments">
+      <header class="tac-stage-head"><h2 class="tac-h2">Player Instructions</h2>
+        <p class="tac-shape-line">Open a player to set what he does in each phase</p></header>
+      <div class="tac-table-wrap"><table class="tac-table">
+        <caption class="sr-only">First team assignments</caption>
+        <thead><tr><th scope="col">Pos</th><th scope="col">Player</th><th scope="col">Out of possession</th><th scope="col">In possession</th><th scope="col">Ability</th><th scope="col">Fit</th><th scope="col">Cond</th><th scope="col">State</th></tr></thead>
+        <tbody>${rows}<tr class="tac-divider"><th colspan="8" scope="colgroup">Substitutes · ${ctx.bench.length}</th></tr>${bench}</tbody>
+      </table></div>
+    </section>`;
+  }
+
+  /* ---------- the strip ---------- */
+  function libraryCard(s) {
+    const library = (B().presetLibrary && B().presetLibrary(s)) || [];
+    return `<section class="tac-panel">
+        <h3>Tactics library</h3>
+        <div class="tac-ctl-list">
+          <label class="tac-ctl"><span>Name this shape</span><input type="text" maxlength="48" placeholder="Name this shape" data-tac-name></label>
+          <div class="tac-lib-row">
+            <button type="button" class="tac-btn" data-tac-save>${ico('save')} Save tactic</button>
+            <select data-tac-preset aria-label="Saved tactics"><option value="">${library.length ? library.length + ' saved' : 'Nothing saved yet'}</option>${library.map((x) => `<option value="${esc(x.id)}"${s.activeTacticPreset === x.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+            <button type="button" class="tac-btn is-quiet" data-tac-load="1" ${library.length ? '' : 'disabled'}>Load</button>
+          </div>
+        </div>
+      </section>`;
+  }
+  function planBar(s, ctx) {
+    const defence = Object.hasOwn((g.TLData || {}).FORMATIONS || {}, ctx.plan.defenseFormation) ? ctx.plan.defenseFormation : s.tactic;
+    const calls = Object.keys(ctx.plan.instructions || {}).length + Object.keys(ctx.plan.orders || {}).length;
+    const fact = (label, value) => `<div><small>${esc(label)}</small><b>${esc(value)}</b></div>`;
+    return `<div class="tac-plan-bar">
+      ${fact('Out of possession', defence)}
+      ${fact('In possession', ctx.plan.attackFormation || 'Same shape')}
+      ${fact('Mentality', s.mentality || 'Balanced')}
+      ${fact('Engagement', ctx.inst.club?.block || 'System default')}
+      ${fact('Your calls', calls ? calls + (calls === 1 ? ' instruction' : ' instructions') : 'None yet')}
+    </div>`;
+  }
+  function strip(s, ctx) {
+    const formations = Object.keys((g.TLData || {}).FORMATIONS || {});
+    const defence = Object.hasOwn((g.TLData || {}).FORMATIONS || {}, ctx.plan.defenseFormation) ? ctx.plan.defenseFormation : s.tactic;
+    const attackChoices = (B().phaseFormationOptions && B().phaseFormationOptions()) || ['Same as defensive shape'];
+    const attackChoice = ctx.plan.attackFormation || 'Same as defensive shape';
+    const systems = Object.keys((Z().systems) || {});
+    const mentality = s.mentality || 'Balanced';
+    const library = (B().presetLibrary && B().presetLibrary(s)) || [];
+    return `<div class="tac-strip">
+      <section class="tac-panel">
+        <h3>Shape</h3>
+        <div class="tac-ctl-list">
+          <label class="tac-ctl"><span>Out of possession</span><select data-tac-formation>${[...formations, 'Custom'].map((f) => `<option${f === defence ? ' selected' : ''}>${esc(f)}</option>`).join('')}</select></label>
+          <label class="tac-ctl"><span>In possession</span><select data-tac-attack>${attackChoices.map((f) => `<option${f === attackChoice ? ' selected' : ''}>${esc(f)}</option>`).join('')}</select></label>
+        </div>
+      </section>
+      <section class="tac-panel">
+        <h3>Approach</h3>
+        <div class="tac-ctl-list">
+          <label class="tac-ctl"><span>Mentality</span><select data-tac-mentality>${['Very Defensive', 'Defensive', 'Cautious', 'Balanced', 'Positive', 'Attacking', 'Very Attacking'].map((m) => `<option${m === mentality ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select></label>
+          <label class="tac-ctl"><span>Team system</span><select data-tac-system><option value="">${esc('Keep ' + (s.style || 'balanced shape'))}</option>${systems.map((k) => `<option value="${esc(k)}"${k === ctx.plan.system ? ' selected' : ''}>${esc(k)}</option>`).join('')}</select></label>
+        </div>
+      </section>
+      ${libraryCard(s)}
+    </div>`;
+  }
+
+  function readPanel(s, ctx) {
+    const short = [];
+    for (const w of ctx.risks) {
+      const text = String(w.text || '');
+      const fit = /^(.+?) has a (\d+)% fit for (.+?) (out of possession|in possession);/.exec(text);
+      const key = text.includes('little shared rehearsal') ? 'Little shared rehearsal across the shape'
+        : text.includes('no holding midfielder') ? 'High press with no holding midfielder'
+        : text.includes('conflicting recovery') ? 'Counter-pressing against a low block'
+        : /sustain the selected press/.test(text) && text.split(' may ')[0] ? text.split(' may ')[0] + ' may not sustain the press'
+        : fit ? `${fit[1]} · ${fit[3]} · ${fit[2]}% fit`
+        : text.slice(0, 70);
+      if (!short.includes(key)) short.push(key);
+      if (short.length === 3) break;
+    }
+    const bar = (label, value) => `<div class="tac-meter"><span>${esc(label)}</span><b>${Math.round(value)}%</b><i><i style="width:${Math.max(0, Math.min(100, Math.round(value)))}%"></i></i></div>`;
+    return `<section class="tac-panel tac-read">
+      <h3>${ico('tide')} Tactical read</h3>
+      ${bar('Familiarity', ctx.fam.position)}
+      ${bar('Role rehearsal', ctx.fam.role)}
+      ${short.length ? `<div class="tac-risks">${short.map((t) => `<p>${ico('warn')}${esc(t)}</p>`).join('')}</div>`
+        : `<p class="tac-clear">${ico('check')} Nothing to flag. The shape is coherent.</p>`}
+    </section>`;
+  }
+
+  /* ---------- the page ---------- */
+  function render(s) {
+    const ctx = read(s);
+    if (view.sel != null && !ctx.slots[view.sel]) view.sel = null;
+    if (view.bench && !ctx.bench.some((p) => p.id === view.bench)) view.bench = '';
+    const tab = view.tab;
+    const label = { shape: 'Shape', instructions: 'Instructions', players: 'Players' };
+    const tabs = ['shape', 'instructions', 'players'].map((id) => `<button type="button" data-tac-tab="${id}" aria-pressed="${tab === id}">${label[id]}</button>`).join('');
+    const main = tab === 'instructions'
+      ? `<div class="tac-main tac-main-wide">${instructionCards(s, ctx)}<aside class="tac-side">${view.sel != null ? editor(s, ctx) : readPanel(s, ctx)}</aside></div>`
+      : tab === 'players'
+        ? `<div class="tac-main tac-main-wide">${playersView(s, ctx)}<aside class="tac-side">${view.sel != null ? editor(s, ctx) : readPanel(s, ctx)}</aside></div>`
+        : `<div class="tac-main">${stage(s, ctx)}<aside class="tac-side">${view.sel != null ? editor(s, ctx) : teamSheet(s, ctx)}</aside></div>`;
+    const art = U().art ? U().art('floodlights') : '';
+    return `<section class="tac" aria-label="Tactics">
+      <div class="tac-scene" aria-hidden="true">${art}</div>
+      <div class="tac-in">
+        <header class="tac-head">
+          <div class="tac-title"><h1>Tactics</h1><p>${esc(s.club?.name || 'First team')} · <b>${esc(ctx.plan.system || s.style || 'Balanced shape')}</b></p></div>
+          <nav class="tac-tabs" aria-label="Tactical workspace">${tabs}</nav>
+          <div class="tac-vitals">
+            <div><small>Familiarity</small><b>${Math.round(ctx.fam.position)}%</b></div>
+            <div><small>Ready XI</small><b>${ctx.slots.filter((v) => v.player).length}/11</b></div>
+            <button type="button" class="tac-state" data-tone="${ctx.risks.length ? 'warn' : 'good'}" data-tac-tab="instructions" title="Open the tactical read">${ctx.risks.length ? 'Needs review · ' + ctx.risks.length : 'Shape is ready'}</button>
+          </div>
+        </header>
+        ${main}
+        ${tab === 'shape' ? strip(s, ctx) : `<div class="tac-strip tac-strip-short">
+          ${libraryCard(s)}
+          <section class="tac-panel">
+            <h3>Back to the board</h3>
+            <p class="tac-panel-note">Shape lives on the pitch. Everything set here shows up there immediately.</p>
+            <button type="button" class="tac-btn is-quiet" data-tac-tab="shape">Open the shape</button>
+          </section>
+        </div>`}
+      </div>
+    </section>`;
+  }
+
+  /* ---------- interaction ---------- */
+  let suppress = 0, drag = null;
+  function bind(root, change, draw) {
+    const act = (value) => change('matchBoard', value);
+    root.addEventListener('click', (ev) => {
+      /* a table row is a player too */
+      const row = ev.target.closest && ev.target.closest('tr[data-tac-mk], tr[data-tac-bench]');
+      if (row && !(ev.target.closest && ev.target.closest('button'))) {
+        if (performance.now() < suppress) return;
+        const d = row.dataset;
+        if (d.tacBench) {
+          if (view.sel != null) { act(`pick|${view.sel}|${d.tacBench}`); view.bench = ''; return; }
+          view.bench = view.bench === d.tacBench ? '' : d.tacBench; draw(); return;
+        }
+        const i = Number(d.tacMk);
+        if (view.bench) { act(`pick|${i}|${view.bench}`); view.bench = ''; return; }
+        view.sel = view.sel === i ? null : i; draw(); return;
+      }
+      const b = ev.target.closest && ev.target.closest('button');
+      if (!b) return;
+      const d = b.dataset;
+      if (performance.now() < suppress) return;
+      if (d.tacTab) { view.tab = d.tacTab; view.sel = null; draw(); return; }
+      if (d.tacPhase) { view.sel = null; act(`phase|0|${d.tacPhase}`); return; }
+      if (d.tacAct) { view.sel = null; act(d.tacAct); return; }
+      if (d.tacBack !== undefined) { view.sel = null; draw(); return; }
+      if (d.tacClear != null) { const i = Number(d.tacClear); view.sel = null; act(`clear|${i}`); return; }
+      if (d.tacRole) { act(`phaseJob|${d.tacPhase}|${d.tacSlot}|${d.tacRole}`); return; }
+      if (d.tacPick) { act(`pick|${d.tacSlot}|${d.tacPick}`); view.bench = ''; return; }
+      if (d.tacBench) {
+        if (view.sel != null) { act(`pick|${view.sel}|${d.tacBench}`); view.bench = ''; return; }
+        view.bench = view.bench === d.tacBench ? '' : d.tacBench; draw(); return;
+      }
+      if (d.tacSave !== undefined) {
+        const name = root.querySelector('[data-tac-name]')?.value || '';
+        act(`savePreset|0|${name}`);
+        return;
+      }
+      if (d.tacLoad !== undefined) {
+        const id = root.querySelector('[data-tac-preset]')?.value;
+        if (id) act(`loadPreset|0|${id}`);
+        return;
+      }
+      if (d.tacMk != null) {
+        const i = Number(d.tacMk);
+        if (view.bench) { act(`pick|${i}|${view.bench}`); view.bench = ''; return; }
+        view.sel = view.sel === i ? null : i;
+        draw();
+        return;
+      }
+    });
+    root.addEventListener('keydown', (ev) => {
+      const row = ev.target.closest && ev.target.closest('tr[data-tac-mk]');
+      if (!row || !['Enter', ' '].includes(ev.key)) return;
+      ev.preventDefault();
+      view.sel = Number(row.dataset.tacMk);
+      draw();
+    });
+    root.addEventListener('change', (ev) => {
+      const t = ev.target, d = t.dataset || {};
+      if (d.tacAxis) { act(`axis|0|${d.tacAxis}|${t.value}`); return; }
+      if (d.tacOrder) { if (t.value) act(`order|0|${d.tacOrder}|${t.value}`); return; }
+      if (d.tacFormation) { act(`formation|0|${t.value}`); return; }
+      if (d.tacAttack) { act(`attackFormation|0|${t.value}`); return; }
+      if (d.tacMentality) { act(`mentality|0|${t.value}`); return; }
+      if (d.tacSystem) { act(`system|0|${t.value}`); return; }
+      if (d.tacInd) {
+        const [phase, group] = d.tacInd.split('|');
+        const id = root.querySelector('[data-tac-ed]')?.dataset.tacEd;
+        if (id) act(`individual|${phase}|${id}|${group}|${t.value}`);
+        return;
+      }
+    });
+    /* drag a shirt: onto another shirt swaps them, onto the grass moves him */
+    root.addEventListener('pointerdown', (ev) => {
+      const mk = ev.target.closest && ev.target.closest('.tac-mk');
+      if (!mk || ev.button !== 0) return;
+      drag = { id: ev.pointerId, i: Number(mk.dataset.tacMk), x: ev.clientX, y: ev.clientY, el: mk, moved: false, over: null };
+    });
+    root.addEventListener('pointermove', (ev) => {
+      if (!drag || ev.pointerId !== drag.id) return;
+      if (!drag.moved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 7) return;
+      if (!drag.moved) { drag.moved = true; drag.el.classList.add('is-dragging'); }
+      const under = document.elementFromPoint(ev.clientX, ev.clientY);
+      const over = under && under.closest ? under.closest('.tac-mk') : null;
+      if (drag.over && drag.over !== over) drag.over.classList.remove('is-over');
+      if (over && over !== drag.el) { over.classList.add('is-over'); drag.over = over; } else drag.over = null;
+      const gEl = under && under.closest ? under.closest('[data-tac-ground]') : null;
+      for (const node of root.querySelectorAll('.tac-ground.is-target')) if (node !== gEl) node.classList.remove('is-target');
+      if (gEl && !over) gEl.classList.add('is-target');
+    });
+    root.addEventListener('pointerup', (ev) => {
+      if (!drag || ev.pointerId !== drag.id) return;
+      const d = drag; drag = null;
+      d.el.classList.remove('is-dragging');
+      if (d.over) d.over.classList.remove('is-over');
+      for (const node of root.querySelectorAll('.tac-ground.is-target')) node.classList.remove('is-target');
+      if (!d.moved) return;
+      suppress = performance.now() + 320;
+      const under = document.elementFromPoint(ev.clientX, ev.clientY);
+      const over = under && under.closest ? under.closest('.tac-mk') : null;
+      if (over) {
+        const j = Number(over.dataset.tacMk);
+        if (j !== d.i && (j === 0) === (d.i === 0)) act(`swap|${d.i}|${j}`);
+        return;
+      }
+      const gEl = under && under.closest ? under.closest('[data-tac-ground]') : null;
+      if (!gEl) return;
+      const r = gEl.getBoundingClientRect();
+      const x = ((ev.clientX - r.left) / r.width * 100 - 8) / 84;
+      const y = ((ev.clientY - r.top) / r.height * 100 - 8) / 84;
+      if (!(x > .03 && x < .97 && y > .03 && y < .97)) return;
+      const mode = gEl.dataset.tacGround;
+      const phase = mode === 'combined' ? 'combined' : mode === 'attack' ? 'attack' : 'defense';
+      act(`move|${d.i}|${x.toFixed(3)}|${y.toFixed(3)}|${phase}`);
+    });
+    root.addEventListener('pointercancel', () => {
+      if (!drag) return;
+      drag.el.classList.remove('is-dragging');
+      if (drag.over) drag.over.classList.remove('is-over');
+      drag = null;
+    });
+  }
+
+  const api = { render, bind, set, reset, view };
+  g.TLTacticsOffice = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+;
 /* ===== list-pager.js ===== */
 /* Long lists say how many rows exist and show them a page at a time instead of hiding the rest. */
 (function (g) {
@@ -27918,7 +29009,7 @@ function views(updates=[]){const p=s.profile,roster=s.roster.map(id=>W.pool.find
  case 'social':case 'news':return g.TLMeridianFeed.render(s,feedTab,terraceClub);
  case 'contracts':return g.TLContractQueue.render(s,roster);case 'kitOffice':return g.TLKit.render(s,W.pool);case 'squad':return g.TLManagersSquad.render(s,roster);case 'squadPlayer':return g.TLSquadRoom.render(s,roster,squadId,squadCompare,squadTab);
  case 'planner':return g.TLSquadRoom.planner(s,roster);case 'groundPass':return g.TLDistrictView.invitation(s,true);case 'transfers':return g.TLTransferCentre.render(s,transferView,updates);
- case 'tactics':return g.TLBoardRoom.render(s,roster);
+ case 'tactics':return g.TLTacticsOffice.render(s,roster);
  case 'dynamics':return g.TLDynamics.render(s,roster);
  case 'training':return g.TLTrainingRoom?.render?g.TLTrainingRoom.render(s,roster):card('Team training',roster.length?btn('train','Schedule team practice tomorrow'):'No players to train yet.');
  case 'medical':return g.TLDynamics.render(s,roster,true);
@@ -27955,7 +29046,7 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  const token=Math.random().toString(36),state=()=>({page,squadId,dossierView:{...dossierView},recruitment:{...recruitment},competition:{...competition},organiser:{...organiser},transferView:{...transferView},profileView:{...profileView},feedTab,atlasCode,atlasTown,atlasView,atlasContinent,worldClub,worldManager,worldManagerClub});let depth=0,furthest=0,previous=JSON.stringify(state());history.replaceState({careerId:s.id,token,depth,view:state()},'');
  const checkpoint=()=>{if(history.state?.token===token)try{sessionStorage.setItem('touchline.desk.place',JSON.stringify({token,view:{page},top:$('clubPage').scrollTop}));}catch{}};window.addEventListener('pagehide',checkpoint);document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint();});
  window.addEventListener('popstate',ev=>{const h=ev.state;if(h?.token!==token)return;depth=h.depth;page=h.view.page;squadId=h.view.squadId;for(const [target,source] of [[recruitment,h.view.recruitment],[competition,h.view.competition],[organiser,h.view.organiser],[transferView,h.view.transferView],[profileView,h.view.profileView],[dossierView,h.view.dossierView]]){for(const k of Object.keys(target))delete target[k];Object.assign(target,source);}({feedTab,atlasCode,atlasTown,worldClub,worldManager,worldManagerClub}=h.view);previous=JSON.stringify(state());notice='';closeMore();draw();$('clubPage').scrollTop=0;});
- let mailPlace=null;let painted='',arrivals=new Set();function draw(){const opening=painted!==page,desk=$('clubPage'),restore=!opening&&g.TLDeskScroll.remember(desk,page==='tactics'?'.shape-field':null);painted=page;const snap=state(),serial=JSON.stringify(snap);if(serial!==previous){previous=serial;furthest=++depth;history.pushState({careerId:s.id,token,depth,view:snap},'');}$('homeBack').disabled=!depth;$('homeForward').disabled=depth>=furthest;const b=nav.querySelector(`[data-hc-open="${page}"]`);for(const item of nav.querySelectorAll('button'))item.removeAttribute('aria-current');b?.setAttribute('aria-current','page');$('homeTitle').textContent=b?.querySelector('span')?.textContent||({jobs:'Job market',interviewDesk:(s.pressConferences||[]).some(c=>c.status==='invited')&&!s.interview?'Media room':'Board interview',groundPass:'Ground invitation',legacy:'Health & legacy',household:'Household',people:'People & promises',district:'District life',squadPlayer:'Player profile',profile:'Manager profile',worldManager:'Manager profile',worldClub:'Club profile',connections:'Contacts & connections',intelligence:'Football intelligence',create:'Club registration',day:'Calendar',atlas:'World atlas'}[page])||page;$('homeSection').hidden=true;const wallet=$('headerWallet');wallet.hidden=false;wallet.textContent='Wallet '+W.money(s.cash);wallet.setAttribute('aria-label','Personal wallet: '+W.money(s.cash)+'. Open accounts');root.querySelector('.tl-club-card b').textContent=s.club?.name||'Independent manager';$('homeHeaderCrest').textContent=s.club?.emblem||'◇';const iso=W.iso(s.day),date=new Date(iso+'T12:00:00Z'),hour=String(g.TLDistrictLife.state(s).hour).padStart(2,'0')+':00';$('homeDay').textContent=date.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})+' · '+hour;$('homeDate').textContent=date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});$('homeClock').dateTime=iso+'T'+hour;$('homeCalendarLink').setAttribute('aria-label',iso+' '+hour+' · Open calendar');const {counts,actions,dirty,fresh,details}=g.TLDeskAttention.badges(s,page);if(opening)arrivals.clear();for(const [id] of fresh)arrivals.add(id);const items=[...arrivals].map(id=>details.get(id)).filter(Boolean);if(dirty){try{save();}catch{notice='Read status could not be saved.';}}for(const node of nav.querySelectorAll('[data-hc-open]')){const k=node.dataset.hcOpen,badge=node.querySelector('small');badge.textContent=[counts[k]?(counts[k]+(k==='inbox'?' unread':' new')):'',actions[k]?actions[k]+' to review':''].filter(Boolean).join(' · ');badge.hidden=!badge.textContent;}for(const group of nav.querySelectorAll('details'))group.querySelector('summary').classList.toggle('desk-updated',!!group.querySelector('.desk-badge:not([hidden])'));$('homeTabs').innerHTML=(depth?'<button class="hc-tab manager-return" data-manager-back aria-label="Back to previous screen"> Back</button>':'')+[['home','home','Overview'],['day','calendar','Calendar'],['inbox','calendar','Inbox'+(counts.inbox?' · '+counts.inbox+' unread':'')],['profile','team','Profile']].map(([dest,ic,label])=>`<button class="hc-tab life-nav-tile" data-life="go" data-v="${dest}" ${page===dest?'aria-current="page"':''}>${U.icon(ic)} ${label}</button>`).join('');$('clubPage').innerHTML=`<div class="life-desk ${opening?'opening-page':''} ${page==='home'?'life-home':''}"><p role="status">${esc(notice)}</p>${Object.entries(actions).filter(([,v])=>v&&page!=='tactics').map(([k,v])=>`<button class="desk-alert" data-life="go" data-v="${k==='home'?'interviewDesk':k}">${v} to review · ${{create:'Club entry deadline',home:'Board interview',kitOffice:'Registration deadlines',bids:'Transfer talks',neighbourhood:'Community invitation'}[k]}</button>`).join('')}${page==='transfers'&&items.length?`<details open class="tc-brief"><summary>Desk briefing · ${items.length} new</summary>${g.TLDeskAttention.digest(items)}</details>`:g.TLDeskAttention.digest(items)}${views(items)}</div>`;g.TLManagersOffice?.mount?.(s,page);g.TLEntityLinks?.link(root,s);g.TLDeskAttention.mark($('clubPage'),s,page,items);g.TLTableHeadings.bind(desk,s.id,page);g.TLListPager?.apply(desk,page+'::'+s.id);g.TLWirePager?.apply(desk);if(restore)restore();else desk.scrollTop=0;}
+ let mailPlace=null;let painted='',arrivals=new Set();function draw(){const opening=painted!==page,desk=$('clubPage'),restore=!opening&&g.TLDeskScroll.remember(desk,page==='tactics'?'.tac-ground, .shape-field':null);painted=page;const snap=state(),serial=JSON.stringify(snap);if(serial!==previous){previous=serial;furthest=++depth;history.pushState({careerId:s.id,token,depth,view:snap},'');}$('homeBack').disabled=!depth;$('homeForward').disabled=depth>=furthest;const b=nav.querySelector(`[data-hc-open="${page}"]`);for(const item of nav.querySelectorAll('button'))item.removeAttribute('aria-current');b?.setAttribute('aria-current','page');$('homeTitle').textContent=b?.querySelector('span')?.textContent||({jobs:'Job market',interviewDesk:(s.pressConferences||[]).some(c=>c.status==='invited')&&!s.interview?'Media room':'Board interview',groundPass:'Ground invitation',legacy:'Health & legacy',household:'Household',people:'People & promises',district:'District life',squadPlayer:'Player profile',profile:'Manager profile',worldManager:'Manager profile',worldClub:'Club profile',connections:'Contacts & connections',intelligence:'Football intelligence',create:'Club registration',day:'Calendar',atlas:'World atlas'}[page])||page;$('homeSection').hidden=true;const wallet=$('headerWallet');wallet.hidden=false;wallet.textContent='Wallet '+W.money(s.cash);wallet.setAttribute('aria-label','Personal wallet: '+W.money(s.cash)+'. Open accounts');root.querySelector('.tl-club-card b').textContent=s.club?.name||'Independent manager';$('homeHeaderCrest').textContent=s.club?.emblem||'◇';const iso=W.iso(s.day),date=new Date(iso+'T12:00:00Z'),hour=String(g.TLDistrictLife.state(s).hour).padStart(2,'0')+':00';$('homeDay').textContent=date.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})+' · '+hour;$('homeDate').textContent=date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});$('homeClock').dateTime=iso+'T'+hour;$('homeCalendarLink').setAttribute('aria-label',iso+' '+hour+' · Open calendar');const {counts,actions,dirty,fresh,details}=g.TLDeskAttention.badges(s,page);if(opening)arrivals.clear();for(const [id] of fresh)arrivals.add(id);const items=[...arrivals].map(id=>details.get(id)).filter(Boolean);if(dirty){try{save();}catch{notice='Read status could not be saved.';}}for(const node of nav.querySelectorAll('[data-hc-open]')){const k=node.dataset.hcOpen,badge=node.querySelector('small');badge.textContent=[counts[k]?(counts[k]+(k==='inbox'?' unread':' new')):'',actions[k]?actions[k]+' to review':''].filter(Boolean).join(' · ');badge.hidden=!badge.textContent;}for(const group of nav.querySelectorAll('details'))group.querySelector('summary').classList.toggle('desk-updated',!!group.querySelector('.desk-badge:not([hidden])'));$('homeTabs').innerHTML=(depth?'<button class="hc-tab manager-return" data-manager-back aria-label="Back to previous screen"> Back</button>':'')+[['home','home','Overview'],['day','calendar','Calendar'],['inbox','calendar','Inbox'+(counts.inbox?' · '+counts.inbox+' unread':'')],['profile','team','Profile']].map(([dest,ic,label])=>`<button class="hc-tab life-nav-tile" data-life="go" data-v="${dest}" ${page===dest?'aria-current="page"':''}>${U.icon(ic)} ${label}</button>`).join('');$('clubPage').innerHTML=`<div class="life-desk ${opening?'opening-page':''} ${page==='home'?'life-home':''}"><p role="status">${esc(notice)}</p>${Object.entries(actions).filter(([,v])=>v&&page!=='tactics').map(([k,v])=>`<button class="desk-alert" data-life="go" data-v="${k==='home'?'interviewDesk':k}">${v} to review · ${{create:'Club entry deadline',home:'Board interview',kitOffice:'Registration deadlines',bids:'Transfer talks',neighbourhood:'Community invitation'}[k]}</button>`).join('')}${page==='transfers'&&items.length?`<details open class="tc-brief"><summary>Desk briefing · ${items.length} new</summary>${g.TLDeskAttention.digest(items)}</details>`:g.TLDeskAttention.digest(items)}${views(items)}</div>`;g.TLManagersOffice?.mount?.(s,page);g.TLEntityLinks?.link(root,s);g.TLDeskAttention.mark($('clubPage'),s,page,items);g.TLTableHeadings.bind(desk,s.id,page);g.TLListPager?.apply(desk,page+'::'+s.id);g.TLWirePager?.apply(desk);if(restore)restore();else desk.scrollTop=0;}
  function stageCrest(id){
   const club=g.TLHomeData?.clubs?.[id], label=club?.short||club?.name?.slice(0,3)||'FC', fill=club?.primary||'#245b82', ink=club?.secondary||'#f2d78b';
   return `<span class="ms-inline-crest" aria-label="${g.TLClubUI.esc(club?.name||label)}" style="--crest-fill:${fill};--crest-ink:${ink}"><b>${g.TLClubUI.esc(label)}</b></span>`;
@@ -27991,7 +29082,7 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  function kitFields(title){return [...root.querySelectorAll('[data-kit-id]')].filter(i=>i.dataset.kitList===title)}
  function kitBox(title){return [...root.querySelectorAll('[data-kit-box]')].find(x=>x.dataset.kitList===title)}
  function shirtChoices(el){return Object.fromEntries((Array.isArray(el)?el:[...el.querySelectorAll('[data-kit-id]')]).filter(i=>i.value&&!i.disabled).map(i=>[i.dataset.kitId,Number(i.value)]));}
- g.TLBoardRoom.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.dataset.post){organiser[e.target.dataset.post]=e.target.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
+ g.TLBoardRoom.bind(root,change,draw);g.TLTacticsOffice.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.dataset.post){organiser[e.target.dataset.post]=e.target.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
  const desk=$('clubPage'),rail=desk.querySelector('.mail-layout>aside'),readerStep=b.hasAttribute('data-read-mail'),back=b.dataset.mail==='list',fromAlert=b.hasAttribute('data-update-mail');
  const railTop=rail?.scrollTop||0,outer=desk.scrollTop;
  if(!back&&!readerStep&&!fromAlert)mailPlace={rail:railTop,outer,id:b.dataset.mail};
