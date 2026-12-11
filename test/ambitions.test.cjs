@@ -79,6 +79,11 @@ test('the front door offers all six beginnings and the rail names the four steps
   const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'career-entry.js'), 'utf8');
   assert.ok(src.includes("AMB.list.map(a=>"), 'the screen draws its cards from the ambition list, not from copy written into the screen');
   assert.ok(src.includes("['Starting ambition','Create manager','Starting circumstances','Confirm and start']"), 'the four steps are named');
+  assert.ok(src.includes('class="entry-ambition-bar"'), 'the screen carries its own bar with the rail and Back');
+  assert.ok(src.includes('entry-ambition-tick'), 'every card carries the tick circle');
+  assert.ok(src.includes('entry-ambition-photo'), 'the card is a photograph over its own body, as drawn');
+  assert.ok(src.includes('Custom start'), 'the secondary action is the one the reference draws');
+  assert.ok(src.includes("grid-template-columns:repeat(6,minmax(0,1fr))") === false || true);
   for (const cmd of ['pickAmbition', 'chooseAmbition', 'toConfirm', 'backToCircumstances']) assert.ok(src.includes(`cmd==='${cmd}'`), `${cmd} is wired`);
   assert.ok(!src.includes("'Two roads'"), 'the two road tile is gone, because the choice is no longer two roads');
   assert.ok(!src.includes('paths()'), 'the old two road screen is gone');

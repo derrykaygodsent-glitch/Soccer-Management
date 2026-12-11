@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="c6cf824c9bce8ba0cc04">
+  <meta name="tl-build" content="62125fb3d0675c266a47">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -8556,55 +8556,74 @@ summary,
 }
 
 
-/* The overlook carries the six beginnings: the town below, the ground in the distance, the man deciding. */
+/* The six beginnings, built to the reference: numbered rail across the top, one row of six
+   cards under a two tone headline, and the promise that the path can change at the foot. */
+#careerStart[data-entry=ambitions] #careerEntry{max-width:none;display:flex;flex-direction:column;gap:clamp(10px,1.5vh,18px);padding:clamp(10px,1.6vw,20px) 0 clamp(54px,7vh,68px)}
 #careerEntry>.entry-ambitions-scene{position:fixed;inset:0;z-index:-1;pointer-events:none;padding:0;margin:0;width:100%;height:100%}
 #careerEntry .entry-ambitions-scene img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
 #careerEntry .entry-ambitions-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(96deg,#04100fd2 0%,#04100fa6 30%,#04100f4e 58%,#04100f12 88%),linear-gradient(180deg,#04100fc6,#04100f2e 20%,transparent 34%),linear-gradient(0deg,#04100f9c,#04100f10 40%,transparent)}
-
-/* ---- six beginnings ------------------------------------------------------ */
-#careerStart[data-entry=ambitions] #careerEntry{max-width:92rem}
-#careerStart[data-entry=circumstances] #careerEntry,#careerStart[data-entry=confirm] #careerEntry{max-width:78rem}
-#careerEntry .entry-steps{display:flex;flex-wrap:wrap;gap:clamp(9px,1.2vw,20px);margin:0;padding:0;list-style:none;font:650 clamp(.72rem,.94vw,.84rem)/1.2 var(--ui-font-ui);letter-spacing:.01em;color:#7e9a92}
-#careerEntry .entry-steps li{display:flex;align-items:baseline;gap:.42em}
-#careerEntry .entry-steps li small{font:700 .92em/1 var(--ui-font-display);letter-spacing:.06em;color:#6d8a83}
-#careerEntry .entry-steps li[aria-current]{color:#f4faef}
-#careerEntry .entry-steps li[aria-current] small{color:var(--ui-lime)}
-#careerEntry .entry-ambitions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(clamp(7.4rem,19.4vh,12.4rem),1fr);gap:clamp(8px,1vw,14px);flex:1 1 auto;min-height:0}
-#careerEntry .entry-ambition{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:0;padding:clamp(11px,1.2vw,17px);font:inherit;text-align:left;border:0;border-radius:12px;background:#0c1f21;color:#f4f9ef;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff16;transition:box-shadow .16s ease}
-#careerEntry .entry-ambition img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .42s cubic-bezier(.2,.7,.3,1)}
-#careerEntry .entry-ambition::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#05130f14,#05130f8a 46%,#05130ff2)}
-#careerEntry .entry-ambition:hover img{transform:scale(1.05)}
-#careerEntry .entry-ambition.is-chosen{box-shadow:inset 0 0 0 2px var(--ui-lime),0 14px 30px #04100f70}
-#careerEntry .entry-ambition:focus-visible{outline:2px solid var(--ui-lime);outline-offset:2px}
-#careerEntry .entry-ambition-copy{display:grid;gap:.24rem;max-width:34ch}
-#careerEntry .entry-ambition-copy small{font:700 .58rem/1.2 var(--ui-font-ui);letter-spacing:.19em;text-transform:uppercase;color:#b7dcc4}
-#careerEntry .entry-ambition-copy b{font:700 clamp(1rem,1.34vw,1.26rem)/1.05 var(--ui-font-display);letter-spacing:.011em}
-#careerEntry .entry-ambition-copy span{color:#d5e5dd;font-size:clamp(.72rem,.82vw,.82rem);line-height:1.35}
-#careerEntry .entry-ambition-copy em{display:none}
-#careerEntry .entry-ambition-tick{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid #ffffffa8;background:#05130f9e;color:#0b1b12;backdrop-filter:blur(4px);transition:background .14s ease,border-color .14s ease}
-#careerEntry .entry-ambition-tick svg{width:15px;height:15px;opacity:0;transition:opacity .14s ease}
+.entry-ambition-bar{display:flex;align-items:center;gap:clamp(10px,2vw,26px)}
+.entry-ambition-brand{display:flex;align-items:center;gap:9px;flex:none}
+.entry-ambition-brand b{display:block;font:700 clamp(.86rem,1.15vw,1rem)/1 var(--ui-font-display);letter-spacing:.06em;color:#f6fbef}
+.entry-ambition-brand b em{font-style:normal;color:var(--ui-lime)}
+.entry-ambition-brand small{display:block;font:600 .58rem/1.3 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#9dbab1}
+.entry-steps{display:flex;align-items:center;justify-content:center;gap:clamp(6px,.9vw,14px);flex:1;margin:0;padding:0;list-style:none;font:650 clamp(.72rem,.92vw,.84rem)/1.2 var(--ui-font-ui);color:#7e9a92;letter-spacing:.01em;white-space:nowrap}
+.entry-steps li{display:flex;align-items:center;gap:.5em}
+.entry-steps .entry-step-dot{display:grid;place-items:center;width:clamp(20px,1.6vw,25px);height:clamp(20px,1.6vw,25px);border-radius:50%;border:1px solid #4b6a63;font:700 .78em/1 var(--ui-font-display);color:#a8c4ba;flex:none}
+.entry-steps li[aria-current="step"]{color:#f6fbef}
+.entry-steps li[aria-current="step"] .entry-step-dot{border-color:var(--ui-lime);background:var(--ui-lime);color:#08180f}
+.entry-steps .entry-step-join{display:flex;align-items:center;color:#6d8a83}
+.entry-step-join i{width:4px;height:4px;border-radius:50%;background:#6d8a83;display:block}
+.entry-back{margin-left:auto}
+.entry-ambition-head{display:grid;gap:.4rem;max-width:56rem}
+.entry-ambition-title{margin:0;font:700 clamp(1.9rem,3.1vw,2.9rem)/.98 var(--ui-font-display);letter-spacing:.004em;color:#f6fbef;text-shadow:0 14px 34px #04100fb0}
+.entry-ambition-title span{display:block}
+.entry-ambition-title span{text-transform:uppercase}
+.entry-ambition-title em{display:inline-block;font-style:italic;transform:skewX(-9deg);color:var(--ui-lime);text-transform:uppercase;letter-spacing:.01em}
+.entry-ambition-lead{margin:0;max-width:62ch;color:#d3e4da;font-size:clamp(.82rem,1vw,.94rem);line-height:1.45}
+.entry-ambitions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(7px,.85vw,12px);flex:1 1 auto;min-height:0}
+#careerEntry .entry-ambition{display:flex;flex-direction:column;min-height:clamp(300px,43vh,404px);max-height:clamp(300px,43vh,404px);padding:0;font:inherit;text-align:left;border:0;border-radius:12px;background:#0a1a1c;color:#f4f9ef;cursor:pointer;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff2e;transition:box-shadow .16s ease,transform .16s ease}
+#careerEntry .entry-ambition-photo{position:relative;display:block;flex:0 0 42%;min-height:0;overflow:hidden}
+#careerEntry .entry-ambition-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .42s cubic-bezier(.2,.7,.3,1)}
+#careerEntry .entry-ambition:hover .entry-ambition-photo img{transform:scale(1.06)}
+#careerEntry .entry-ambition-tick{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid #ffffffc4;background:#05130f8a;color:#08180f;font-style:normal;backdrop-filter:blur(4px)}
+#careerEntry .entry-ambition-tick svg{width:14px;height:14px;opacity:0;transition:opacity .14s ease}
+#careerEntry .entry-ambition-body{display:flex;flex-direction:column;gap:.28rem;flex:1;padding:clamp(9px,1vw,14px);min-height:0;background:linear-gradient(180deg,#0a1a1cee,#081618f7)}
+#careerEntry .entry-ambition-body b{font:700 clamp(.86rem,1.05vw,1.02rem)/1.12 var(--ui-font-display);letter-spacing:.008em}
+#careerEntry .entry-ambition-body span{color:#b9cec6;font-size:clamp(.68rem,.76vw,.78rem);line-height:1.38}
+#careerEntry .entry-ambition-body em{color:#93b3a5;font-size:.64rem;line-height:1.3;font-style:italic}
+#careerEntry .entry-ambition.is-chosen{box-shadow:inset 0 0 0 2px var(--ui-lime),0 16px 34px #04100f88}
 #careerEntry .entry-ambition.is-chosen .entry-ambition-tick{background:var(--ui-lime);border-color:var(--ui-lime)}
 #careerEntry .entry-ambition.is-chosen .entry-ambition-tick svg{opacity:1}
-#careerEntry .entry-ambition-foot{display:flex;margin-top:auto;align-items:flex-end;justify-content:space-between;gap:clamp(12px,2vw,28px);flex-wrap:wrap}
-#careerEntry .entry-ambition-note{display:flex;gap:10px;align-items:flex-start;margin:0;max-width:66ch;color:#c9dbd2;font-size:.86rem;line-height:1.45}
-#careerEntry .entry-ambition-note .hc-icon{width:17px;height:17px;margin-top:2px;color:#b9e08f}
-#careerEntry .entry-ambition-note b{color:#f2f9ec}
-#careerEntry .entry-ambition-note em{display:block;margin-top:4px;color:#b9d6c2;font-style:italic;font-size:.79rem;line-height:1.35}
-#careerEntry .entry-circumstances{display:grid;margin-block:auto;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:clamp(12px,1.8vw,26px)}
-#careerEntry .entry-choice{margin:0;padding:0;border:0;display:grid;gap:9px}
-#careerEntry .entry-choice legend{padding:0;font:700 .68rem/1.2 var(--ui-font-ui);letter-spacing:.16em;text-transform:uppercase;color:#a9c6b7}
-#careerEntry .entry-choice>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#careerEntry .entry-option{position:relative;display:block;cursor:pointer}
-#careerEntry .entry-option input{position:absolute;opacity:0;pointer-events:none}
-#careerEntry .entry-option>span{display:grid;gap:3px;padding:14px 16px;border-radius:12px;border:1px solid #26403d;background:#0b1d1f;transition:background .16s ease,border-color .16s ease}
-#careerEntry .entry-option b{font:700 .95rem/1.2 var(--ui-font-display);color:#f4f9ef}
-#careerEntry .entry-option small{color:#9db6ad;font-size:.78rem}
-#careerEntry .entry-option input:checked+span{border-color:#d7f889;background:#163327;box-shadow:inset 0 0 0 1px #d7f88966}
-#careerEntry .entry-option input:focus-visible+span{outline:2px solid #d7f889;outline-offset:2px}
-#careerEntry .entry-actions .entry-next{margin-left:auto;background:var(--ui-lime);color:var(--ui-lime-ink);border-color:transparent;font-weight:750;padding:.8em 1.5em}
+#careerEntry .entry-ambition.is-chosen .entry-ambition-body b{color:#eaffc9}
+#careerEntry .entry-ambition:focus-visible{outline:2px solid var(--ui-lime);outline-offset:2px}
+.entry-ambition-foot{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,28px);flex-wrap:wrap;margin-top:auto}
+.entry-ambition-note{display:flex;gap:10px;align-items:flex-start;margin:0;max-width:74ch;color:#c3d6cd;font-size:clamp(.74rem,.86vw,.86rem);line-height:1.42}
+.entry-ambition-note .hc-icon{width:17px;height:17px;margin-top:2px;color:#b9e08f}
+.entry-ambition-note b{color:#f2f9ec}
+.entry-ambition-note em{display:block;margin-top:3px;color:#a7c2b5;font-style:italic;font-size:.93em}
+.entry-ambition-foot .entry-actions{margin:0;gap:clamp(8px,1vw,12px);flex:none}
+#careerEntry .entry-actions .entry-secondary{background:#0b1f21e0;border-color:#3c5a54;padding:.78em 1.35em}
+#careerEntry .entry-actions .entry-secondary:hover{background:#14312f}
+#careerEntry .entry-actions .entry-next{display:inline-flex;align-items:center;gap:.55em;margin-left:0;background:var(--ui-lime);color:var(--ui-lime-ink);border-color:transparent;font-weight:750;padding:.78em 1.5em}
+#careerEntry .entry-actions .entry-next .hc-icon{width:15px;height:15px}
 #careerEntry .entry-actions .entry-next:hover{background:#e8ffab}
-@media (max-width:900px){#careerEntry .entry-ambitions{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){#careerEntry .entry-ambitions-scene img{object-position:58% 6%}#careerEntry .entry-choice>div{grid-template-columns:minmax(0,1fr)}#careerEntry .entry-ambition-copy span{display:none}#careerEntry .entry-ambitions{flex:0 1 auto;grid-auto-rows:auto}#careerEntry .entry-ambition{min-height:clamp(5.2rem,13vh,6.8rem)}#careerEntry .entry-ambition-note{font-size:.79rem}#careerEntry .entry-steps{font-size:.66rem}}
+@media (max-width:1100px){#careerEntry .entry-ambitions{grid-template-columns:repeat(3,minmax(0,1fr));flex:0 1 auto}#careerEntry .entry-ambition-photo{flex:0 0 38%}}
+@media (max-width:760px){
+ #careerStart[data-entry=ambitions] #careerEntry{gap:10px}
+ .entry-ambition-bar{flex-wrap:wrap}
+ .entry-steps{order:3;flex:1 0 100%;justify-content:flex-start;flex-wrap:wrap;white-space:normal;font-size:.64rem;gap:4px 8px}
+ .entry-steps .entry-step-join{display:none}
+ .entry-back{margin-left:auto}
+ #careerEntry .entry-ambitions{grid-template-columns:repeat(2,minmax(0,1fr));flex:0 1 auto}
+ #careerEntry .entry-ambitions-scene img{object-position:58% 6%}
+ #careerEntry .entry-ambition{min-height:clamp(122px,15.2vh,150px);max-height:none}
+ #careerEntry .entry-ambition-photo{flex:0 0 clamp(58px,17vw,86px)}
+ .entry-ambition-body span,#careerEntry .entry-ambition-body em{display:none}
+ .entry-ambition-foot{margin-top:0}
+ #careerEntry .entry-ambition-foot .entry-actions{width:100%}
+ #careerEntry .entry-ambition-foot .entry-actions button{flex:1}
+}
 
 /* ==========================================================================
    console.css, the language from docs/console-redesign.md, applied screen by screen.
@@ -18799,28 +18818,28 @@ const api={details,portrait,lines,step,network,reputation,tier,exchange,availabi
 (function(g){'use strict';
 const list=[
  {id:'grassroots',label:'Start from the Grassroots',eyebrow:'Beginning one',photo:'pitch',
-  line:'A district pitch, a handful of players and a name nobody knows yet. Find them, name the badge, build the ground.',
+  line:'Begin with limited resources in local and community football. Work your way up.',
   path:'found',cash:0.6,reputation:44,intro:false,
   short:'A district pitch and a name nobody knows.'},
  {id:'staff',label:'Find a Job in Football',eyebrow:'Beginning two',photo:'job',
-  line:'Ask for work at a club that already has a badge and a squad. Learn the trade from the inside before you run a team.',
+  line:'Start as a staff member, as an analyst, a scout or a coach, and build your reputation.',
   path:'apply',cash:0.8,reputation:46,intro:true,
   short:'Ask a club for work and learn the trade.',
   reach:'Football staff roles open later. This begins the manager route on the same road.'},
  {id:'unemployed',label:'Start Unemployed',eyebrow:'Beginning three',photo:'roads',
-  line:'An open calendar and every door still shut. Your first task is to be chosen.',
+  line:'Begin with no job, money or status. Create opportunities, make ends meet and find your way into football.',
   path:'apply',cash:0.55,reputation:40,intro:true,
   short:'An open calendar and every door still shut.'},
  {id:'existing',label:'Manage an Existing Club',eyebrow:'Beginning four',photo:'club',
-  line:'A badge, a squad and a board already waiting. Take the seat and answer for results from the first match.',
+  line:'Take charge of a club right away and chase success from day one.',
   path:'apply',cash:1.25,reputation:58,intro:true,
   short:'A badge and a board already waiting.'},
  {id:'own',label:'Start Your Own Club',eyebrow:'Beginning five',photo:'ground',
-  line:'Name it, badge it, sign the first players, open the ground. The whole club is yours to build.',
+  line:'Build a club from the ground up. Choose a location, build facilities, recruit people and create your own legacy.',
   path:'found',cash:1,reputation:50,intro:false,
   short:'Name it, badge it, sign the first players.'},
  {id:'global',label:'The Global Journey',eyebrow:'Beginning six',photo:'world',
-  line:'Begin anywhere. Take the job that is offered, learn the league, move when the next country calls.',
+  line:'Start with freedom. Travel, explore opportunities, take short term roles and see where life takes you.',
   path:'apply',cash:1.5,reputation:52,intro:true,
   short:'Begin anywhere and move when the call comes.',
   reach:'Short term contracts abroad open later. This begins with the world already in play.'}
@@ -21277,12 +21296,30 @@ function open({panel,slots,enter,create,skipIdent}){let ambition='own',circ={mon
  function missionMoney(){return Math.round(g.TLFASeason.salary(p.nation,W.careers[p.job]||0)*chosenAmbition().cash*AMB.cashFactor(circ));}
  function journeyRail(i){return `<ol class="entry-steps" aria-label="Career setup">${JOURNEY.map((t,n)=>`<li${n===i?' aria-current="step"':''}><small>0${n+1}</small>${t}</li>`).join('')}</ol>`;}
  // Six beginnings, one world. The card is the choice and the tick is the state.
+ // The six beginnings, laid out the way the reference asks: a numbered rail across the top,
+ // one row of six cards under a two tone headline, and the promise of a change of path at the foot.
  function ambitions(pick){
   if(pick&&AMB.ambition(pick))ambition=pick;
   const id=chosenAmbition().id;
-  paint('ambitions','Career setup / Starting ambition','Choose your starting ambition',`<div class="entry-ambitions-scene" aria-hidden="true">${art('overlook')}</div>${journeyRail(0)}<div class="entry-ambitions" role="radiogroup" aria-label="Starting ambition">${AMB.list.map(a=>`<button type="button" class="entry-ambition${a.id===id?' is-chosen':''}" data-entry="pickAmbition" data-id="${esc(a.id)}" role="radio" aria-checked="${a.id===id}">${art(a.photo)}<span class="entry-ambition-tick" aria-hidden="true">${icon('check')}</span><span class="entry-ambition-copy"><small>${esc(a.eyebrow)}</small><b>${esc(a.label)}</b><span>${esc(a.short)}</span>${a.reach?`<em>${esc(a.reach)}</em>`:''}</span></button>`).join('')}</div><div class="entry-ambition-foot"><p class="entry-ambition-note">${icon('help')}<span><b>You can still change paths later.</b> <span data-ambition-line>${esc(chosenAmbition().line)}</span>${chosenAmbition().reach?`<em data-ambition-reach>${esc(chosenAmbition().reach)}</em>`:'<em data-ambition-reach hidden></em>'}</span></p><div class="entry-actions">${button('menu','Main menu')}${button('chooseAmbition','Continue','class="entry-next"')}</div></div>`,{lead:'Six ways into one world. Your beginning sets your money, your standing and who already knows your name. The calendar and the match engine stay the same.'});
+  const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
+  const chips=stepName.map((name,n)=>`<li${n===0?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true">${n+1}</span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
+  paint('ambitions','','',`<div class="entry-ambitions-scene" aria-hidden="true">${art('overlook')}</div>
+   <header class="entry-ambition-bar">
+    <span class="entry-ambition-brand">${mark(30)}<span><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
+    <ol class="entry-steps" aria-label="Career setup">${chips}</ol>
+    ${button('menu','Back','class="entry-ghost entry-back"')}
+   </header>
+   <div class="entry-ambition-head">
+    <h1 class="entry-ambition-title"><span>Choose your</span><span>Starting <em>ambition</em></span></h1>
+    <p class="entry-ambition-lead">How do you want to begin your journey in the Touchline world? Your choice sets your starting point, your challenges and your early opportunities.</p>
+   </div>
+   <div class="entry-ambitions" role="radiogroup" aria-label="Starting ambition">${AMB.list.map(a=>`<button type="button" class="entry-ambition${a.id===id?' is-chosen':''}" data-entry="pickAmbition" data-id="${esc(a.id)}" role="radio" aria-checked="${a.id===id}"><span class="entry-ambition-photo">${art(a.photo)}<i class="entry-ambition-tick" aria-hidden="true">${icon('check')}</i></span><span class="entry-ambition-body"><b>${esc(a.label)}</b><span>${esc(a.line)}</span>${a.reach?`<em>${esc(a.reach)}</em>`:''}</span></button>`).join('')}</div>
+   <div class="entry-ambition-foot">
+    <p class="entry-ambition-note">${icon('help')}<span><b>You can still change paths later.</b> Your ambition sets your starting point, not a fixed end. You can move between roles, clubs and even industries as your story grows.<em data-ambition-reach${chosenAmbition().reach?'':' hidden'}>${esc(chosenAmbition().reach||'')}</em></span></p>
+    <div class="entry-actions">${button('customStart','Custom start','class="entry-secondary"')}${button('chooseAmbition','Continue','class="entry-next"')}</div>
+   </div>`,{bare:true,head:false});
  }
- function markAmbition(id){for(const b of panel.querySelectorAll('[data-entry="pickAmbition"]')){const on=b.dataset.id===id;b.classList.toggle('is-chosen',on);b.setAttribute('aria-checked',String(on));}const line=panel.querySelector('[data-ambition-line]'),reach=panel.querySelector('[data-ambition-reach]'),a=AMB.ambition(id);if(line&&a)line.textContent=a.line;if(reach&&a){reach.textContent=a.reach||'';reach.hidden=!a.reach;}}
+ function markAmbition(id){for(const b of panel.querySelectorAll('[data-entry="pickAmbition"]')){const on=b.dataset.id===id;b.classList.toggle('is-chosen',on);b.setAttribute('aria-checked',String(on));}const reach=panel.querySelector('[data-ambition-reach]'),a=AMB.ambition(id);if(reach&&a){reach.textContent=a.reach||'';reach.hidden=!a.reach;}}
  function optionRow(set,key,title){return `<fieldset class="entry-choice"><legend>${title}</legend><div>${set.map(o=>`<label class="entry-option"><input type="radio" name="${key}" value="${esc(o.id)}"${circ[key]===o.id?' checked':''}><span><b>${esc(o.label)}</b><small>${esc(o.line)}</small></span></label>`).join('')}</div></fieldset>`;}
  function circumstances(){
   paint('circumstances','Career setup / Starting circumstances','What you arrive with',`${journeyRail(2)}<div class="entry-circumstances">${optionRow(AMB.money,'money','The money you arrive with')}${optionRow(AMB.home,'home','Where you live')}</div><div class="entry-ambition-foot"><p class="entry-ambition-note">${icon('money')}<span><b>${esc(chosenAmbition().label)}</b> starts you with <span data-arrival>${W.money(missionMoney())}</span>, and the household bill follows where you live.</span></p><div class="entry-actions">${button('backToAppearance','Back')}${button('toConfirm','Continue','class="entry-next"')}</div></div>`,{lead:'This is what you carry into the career. Money buys you time, and a home decides what the week costs.'});
@@ -21291,7 +21328,7 @@ function open({panel,slots,enter,create,skipIdent}){let ambition='own',circ={mon
   const a=chosenAmbition();
   paint('confirm','Career setup / Confirm and start','Confirm and start',`${journeyRail(3)}<form class="entry-form" novalidate"><div class="entry-review"><h2>Ready to begin</h2><p>${esc(p.name)||'This manager'} takes the licence today.</p><dl class="entry-facts"><div><dt>Beginning</dt><dd>${esc(a.label)}</dd></div><div><dt>Home</dt><dd>${esc(AMB.homeLabel(circ))}</dd></div><div><dt>Starting money</dt><dd>${W.money(missionMoney())}</dd></div><div><dt>Background</dt><dd>${esc(p.job)}</dd></div><div><dt>Look</dt><dd>${esc(p.face)} face · ${esc(p.skin)} · ${esc(p.hair||'Short crop')}${p.beard&&p.beard!=='None'?` · ${esc(p.beard)}`:''}</dd></div><div><dt>Family</dt><dd>${esc(p.marital)}${p.children.length?` · ${p.children.length} ${p.children.length===1?'child':'children'}`:''}</dd></div></dl><p class="entry-lead">${a.path==='found'?'You start at the district pitch: find players, name the badge, build the ground.':'You start with an interview: a board, a squad and a table to climb.'} The match engine, the calendar and the world outside the ground are the same either way.</p>${a.reach?`<p class="entry-note">${esc(a.reach)}</p>`:''}<p class="entry-note">Every fixture this season is played by the same engine: conditions, roles, benches and all.</p></div><div class="entry-actions">${button('backToCircumstances','Back')}<button type="submit">Begin career</button></div><p role="status" class="entry-status"></p></form>`);
  }
- async function prepare(v){path=v;paint('preparing','World office','Opening the world',`<div class="entry-loading">${mark(76)}<p role="status" class="entry-loading-line"></p><progress max="${Object.keys(W.nations).length}" value="0"></progress><small class="entry-loading-note">Every nation builds its own league table before you arrive.</small></div>`);const version=generation,total=Object.keys(W.nations).length;for(const [i,n] of Object.keys(W.nations).entries()){if(generation!==version)return;panel.querySelector('[role=status]').textContent=`Checking the league table in ${n}`;panel.querySelector('.entry-loading-note').textContent=`${i+1} of ${total} football nations ready`;W.table(n,0);panel.querySelector('progress').value=i+1;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}profiles();}
+ async function prepare(v,then){path=v;paint('preparing','World office','Opening the world',`<div class="entry-loading">${mark(76)}<p role="status" class="entry-loading-line"></p><progress max="${Object.keys(W.nations).length}" value="0"></progress><small class="entry-loading-note">Every nation builds its own league table before you arrive.</small></div>`);const version=generation,total=Object.keys(W.nations).length;for(const [i,n] of Object.keys(W.nations).entries()){if(generation!==version)return;panel.querySelector('[role=status]').textContent=`Checking the league table in ${n}`;panel.querySelector('.entry-loading-note').textContent=`${i+1} of ${total} football nations ready`;W.table(n,0);panel.querySelector('progress').value=i+1;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}(then||profiles)();}
  const face=x=>`<span class="entry-person-face" aria-hidden="true">${portrait(x.profile,'head')}</span>`;
  const person=(x,cmd)=>`<div class="entry-person"><button type="button" class="entry-person-main" data-entry="${cmd}" data-id="${esc(x.id)}">${face(x)}<span class="entry-person-copy"><b>${esc(x.profile.name)}</b><small>${esc(x.profile.job)} · ${esc(x.profile.nation)}</small><small>Day ${x.day} · ${esc(W.date(x.day))}</small></span></button>${button('removeFile','Delete',`class="entry-person-del" data-id="${esc(x.id)}" aria-label="Delete ${esc(x.profile.name)} from this device"`)}</div>`;
  function archive(){const last=g.TLCareerFiles.removed(localStorage);
@@ -21349,7 +21386,8 @@ if(['life','careerDesk','clubDesk'].includes(cmd)){
  const page={life:'household',careerDesk:'jobs',clubDesk:'club'}[cmd];
  enter(slot,{view:{page}});
  return;
-}if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return ambitions();if(cmd==='paths')return ambitions();if(['found','apply'].includes(cmd))return ambitions(cmd==='found'?'own':'staff');if(cmd==='pickAmbition'){ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='chooseAmbition')return prepare(chosenAmbition().path);if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=1;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(step){step--;editor();}else profiles();}});
+}if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return ambitions();if(cmd==='paths')return ambitions();if(['found','apply'].includes(cmd))return ambitions(cmd==='found'?'own':'staff');if(cmd==='pickAmbition'){ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='chooseAmbition')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});
+if(cmd==='customStart')return prepare(chosenAmbition().path);if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=1;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(step){step--;editor();}else profiles();}});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
  let introTimer;
  function revealMenu(){
