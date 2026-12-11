@@ -594,3 +594,147 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
 #careerEntry .cv2 .cv2-job{color:#f2f6fb}
 #careerEntry .cv2 .cv2-info{display:inline-grid;place-items:center;padding:0;border:0;background:none;color:#a9b8c9;border-radius:50%}
 #careerEntry .cv2 .cv2-info:hover:not(:disabled){color:#eef3f8;background:none}
+
+/* ============================================================================
+   Starting circumstances, drawn to the reference sheet: the manager card and
+   the headline at the left, six life situations down the middle, the situation,
+   difficulty and location panels at the right, the promise bar at the foot.
+   ========================================================================== */
+#careerStart[data-entry=circumstances]{overflow:hidden}
+#careerStart[data-entry=circumstances] #careerEntry{display:block;max-width:none;gap:0;padding:0;min-height:0;height:100%}
+#careerStart[data-entry=circumstances] #careerEntry>.cv2{padding-inline:0}
+.cs2-body{flex:1;display:grid;grid-template-columns:24.5fr 41.3fr 34.1fr;gap:clamp(8px,1.05vw,18px);padding:clamp(0px,.4vh,6px) clamp(40px,4.6vw,78px) 0 var(--pad-x);min-height:0}
+.cs2-left{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;padding-bottom:clamp(3px,.7vh,8px)}
+.cs2-mid{display:flex;flex-direction:column;min-width:0;min-height:0;padding-top:clamp(2px,.7vh,8px)}
+.cs2-head{flex:none}
+#careerEntry .cs2-head h1{margin:0;font-family:var(--ui-font-display);font-weight:700;font-size:clamp(26px,min(6.05vh,3.45vw),58px);line-height:.94;letter-spacing:.002em;text-transform:uppercase;color:#fff}
+.cs2-head h1 span{display:block;white-space:nowrap;transform:skewX(-9deg);transform-origin:left bottom}
+.cs2-head h1 em{font-style:normal;color:var(--ui-lime)}
+.cs2-head .cv2-rule{width:clamp(64px,5.4vw,92px);height:6px;margin:clamp(8px,1.3vh,13px) 0 clamp(8px,1.3vh,13px)}
+.cs2-head p{margin:0;max-width:100%;font-size:max(12px,min(1.82vh,.92vw));line-height:1.42;color:#e8eff7}
+.cs2-manager{background:#0a0f17d9;border:1px solid #96a8c03d;border-radius:14px;padding:clamp(8px,1.4vh,15px) clamp(12px,1.5vw,22px);box-shadow:0 22px 55px #000000a6;backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:clamp(6px,1.1vh,11px)}
+.cs2-mtop{position:relative;display:flex;gap:10px;padding-right:clamp(52px,5vw,68px)}
+.cs2-mcopy{display:flex;flex-direction:column;gap:clamp(4px,.8vh,8px);min-width:0}
+.cs2-mcopy b{font:700 clamp(15px,2.9vh,28px)/1.12 var(--ui-font-ui);color:#fff;overflow-wrap:anywhere}
+.cs2-mcopy small{display:flex;align-items:center;gap:8px;color:#c3cfdd;font-size:clamp(11px,1.9vh,19px)}
+.cs2-mcopy small .guide-flag{flex:none;width:clamp(20px,2.2vw,34px);height:clamp(13px,1.5vw,23px);overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #ffffff26}
+.cs2-mcopy small .guide-flag svg{display:block;width:100%;height:100%}
+.cs2-mcopy small i{color:#7f8ea0;font-style:normal}
+.cs2-mshield{position:absolute;right:0;top:0;display:grid;place-items:center;color:#e4ecf5;opacity:.42}
+.cs2-mshield svg{width:clamp(44px,6vh,66px);height:auto}
+.cs2-mshield em{position:absolute;font:700 clamp(10px,1.3vh,13px)/1 var(--ui-font-ui);color:#e4ecf5;font-style:normal}
+.cs2-mbegin{display:flex;align-items:center;gap:clamp(9px,1vw,14px)}
+.cs2-mico{display:grid;place-items:center;color:#d7e4f1;flex:none}
+.cs2-mbegin span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cs2-mbegin small{color:#aebbcb;font-size:clamp(10.5px,1.5vh,15px)}
+.cs2-mbegin b{color:#f4f8fc;font-size:clamp(12px,1.9vh,19px);font-weight:600}
+.cs2-edit{flex:none;display:grid;place-items:center;width:clamp(26px,3.4vh,34px);height:clamp(26px,3.4vh,34px);border-radius:8px;color:#dfe7f0}
+#careerEntry .cv2 .cs2-edit{border:1px solid #96a8c030;background:#0a1018b8}
+
+/* six situations */
+.cs2-list{display:flex;flex-direction:column;gap:clamp(4px,.55vh,6px);min-height:0;padding-top:clamp(10px,2.4vh,24px)}
+.cs2-opt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(8px,.9vw,14px);padding:clamp(8px,1.1vh,13px) 27% clamp(8px,1.1vh,13px) clamp(9px,.8vw,13px);border:1px solid #96a8c030;border-radius:12px;background:#0a0f17cc;color:#eef3f8;text-align:left;min-height:clamp(48px,7.4vh,72px);overflow:hidden;backdrop-filter:blur(10px)}
+#careerEntry .cv2 .cs2-opt{border:1px solid #96a8c030;border-radius:12px;background:#0a0f17cc;padding:clamp(8px,1.1vh,13px) 27% clamp(8px,1.1vh,13px) clamp(9px,.8vw,13px);color:#eef3f8}
+.cs2-opt.is-on{background:linear-gradient(100deg,#d6fb84,#a9e04a 62%,#8fd23c);border-color:#e9ffb8;box-shadow:0 10px 26px #0006,0 0 0 1px #d7f88966}
+#careerEntry .cv2 .cs2-opt.is-on{background:linear-gradient(100deg,#d6fb84,#a9e04a 62%,#8fd23c);border-color:#e9ffb8}
+.cs2-opt-icon{display:grid;place-items:center;width:max(28px,min(4.8vh,3vw));height:max(28px,min(4.8vh,3vw));border-radius:9px;background:#ffffff14;color:#eef4fa;flex:none}
+.cs2-opt-icon svg{width:56%;height:56%}
+.cs2-opt.is-on .cs2-opt-icon{background:#0f1a0626;color:#0f1a08}
+.cs2-opt-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cs2-opt-copy b{font:700 clamp(13px,2.3vh,22px)/1.15 var(--ui-font-ui);color:#fff}
+.cs2-opt-copy small{color:#bcc8d6;font-size:max(9.5px,min(1.42vh,.72vw));line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cs2-opt.is-on .cs2-opt-copy b{color:#0f1a06}
+.cs2-opt.is-on .cs2-opt-copy small{color:#20330fdd}
+.cs2-opt-photo{position:absolute;top:0;right:0;bottom:0;width:27%;display:block;background:#0d131b;opacity:.95;-webkit-mask-image:linear-gradient(to left,#000 50%,transparent 100%);mask-image:linear-gradient(to left,#000 50%,transparent 100%)}
+.cs2-opt-photo img,.cs2-opt-photo .cc-art{display:block;width:100%;height:100%;object-fit:cover}
+.cs2-radio{position:absolute;right:clamp(10px,1vw,16px);top:50%;transform:translateY(-50%);display:grid;place-items:center;width:clamp(20px,2.9vh,27px);height:clamp(20px,2.9vh,27px);border-radius:50%;border:2px solid #b7c6d8;background:#050a11a8;box-shadow:0 2px 10px #00000073;flex:none;z-index:2}
+.cs2-opt.is-on .cs2-radio{border-color:#0f1a06;background:#0f1a06;box-shadow:inset 0 0 0 3px #d7f889}
+#careerEntry .cv2 .cs2-opt:hover:not(.is-on){background:#101a24e6;border-color:#b8c8dc5c}
+
+/* right hand panels */
+.cs2-right{display:flex;flex-direction:column;gap:clamp(7px,1.3vh,14px);min-width:0;min-height:0}
+.cs2-panel{position:relative;background:#0a0f17d9;border:1px solid #96a8c03d;border-radius:14px;padding:clamp(9px,1.4vh,16px) clamp(12px,1.7vw,26px);box-shadow:0 22px 55px #0000008c;backdrop-filter:blur(14px);overflow:hidden;min-width:0}
+.cs2-panel-head{display:flex;align-items:center;gap:clamp(7px,.6vw,10px);margin:0 0 clamp(7px,1.4vh,14px);font:700 clamp(14px,2.5vh,25px)/1 var(--ui-font-ui);color:#fff}
+.cs2-panel-head svg{width:clamp(18px,2.4vh,24px);height:auto}
+.cs2-info{display:inline-grid;color:#a6b4c6}
+.cs2-sit{padding-block:clamp(9px,1.75vh,19px)}
+.cs2-sit .cs2-panel-head{position:relative;z-index:2}
+.cs2-sitphoto{position:absolute;right:0;top:0;width:44%;height:100%;overflow:hidden;opacity:.95;-webkit-mask-image:linear-gradient(to left,#000 44%,transparent 100%);mask-image:linear-gradient(to left,#000 44%,transparent 100%)}
+.cs2-sitphoto img,.cs2-sitphoto .cc-art{display:block;width:100%;height:100%;object-fit:cover}
+.cs2-facts{position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(5px,1.6vh,17px)}
+.cs2-facts div{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(7px,.8vw,12px);font-size:clamp(11px,1.8vh,18px);color:#e6edf5}
+.cs2-facts svg{flex:none;width:clamp(16px,2.2vh,21px);height:auto;color:#d3e0ee}
+.cs2-facts span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs2-facts b{min-width:0;text-align:left;font-weight:600;color:#f4f8fc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs2-diffs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(3px,.3vw,4px)}
+.cs2-diff{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px,.45vh,5px);padding:clamp(4px,.85vh,9px) clamp(2px,.4vw,6px);border-radius:9px;border:1px solid #96a8c030;background:#060b12a6;text-align:center;min-width:0}
+#careerEntry .cv2 .cs2-diff{border:1px solid #96a8c030;border-radius:9px;background:#060b12a6;padding:clamp(4px,.85vh,9px) clamp(2px,.4vw,6px)}
+.cs2-diff b{font:700 clamp(11px,2vh,20px)/1.1 var(--ui-font-ui);color:#f2f6fb}
+.cs2-diff small{color:#aebbcb;font-size:max(9px,min(1.45vh,.86vw));line-height:1.25}
+.cs2-diff.is-on{background:linear-gradient(180deg,#dcff86,#b7e84c);border-color:#e9ffb8;box-shadow:0 8px 20px #0006}
+#careerEntry .cv2 .cs2-diff.is-on{background:linear-gradient(180deg,#dcff86,#b7e84c);border-color:#e9ffb8}
+.cs2-diff.is-on b{color:#101a08}
+.cs2-diff.is-on small{color:#20330fdd}
+.cs2-wphoto{position:absolute;right:0;top:0;width:30%;height:100%;overflow:hidden;opacity:.92;-webkit-mask-image:linear-gradient(to left,#000 40%,transparent 100%);mask-image:linear-gradient(to left,#000 40%,transparent 100%)}
+.cs2-wphoto img,.cs2-wphoto .cc-art{display:block;width:100%;height:100%;object-fit:cover}
+.cs2-wrows{position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(4px,.65vh,7px);padding-right:25%}
+.cs2-wrow{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);align-items:center;gap:clamp(6px,.8vw,12px);min-width:0}
+.cs2-wlabel{display:flex;align-items:center;gap:5px;color:#dbe4ee;font-size:max(11px,min(1.9vh,.98vw));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs2-wctl{flex:1;min-width:0;display:flex;align-items:center;position:relative}
+.cs2-wctl .cv2-input{height:clamp(28px,3.6vh,38px);font-size:clamp(11px,1.75vh,17px)}
+.cs2-wctl.cv2-flagsel .cv2-input{padding-left:clamp(30px,3vw,38px)}
+.cs2-wctl.cv2-flagsel .guide-flag{left:clamp(7px,.7vw,10px);width:clamp(18px,1.6vw,22px);height:clamp(12px,1.1vw,15px)}
+.cs2-foot{padding:clamp(4px,.75vh,8px) clamp(12px,1.4vw,24px);min-height:clamp(44px,5.9vh,56px);gap:clamp(12px,1.6vw,24px)}
+.cs2-foot p{font-size:clamp(12px,2vh,20px)}
+.cs2-foot .cv2-footico svg{width:clamp(20px,3.2vh,32px);height:auto}
+.cs2-go{height:clamp(36px,5.2vh,50px);min-width:clamp(150px,15.2vw,242px);justify-content:center;font-size:clamp(13px,2.1vh,21px)}
+#careerEntry .cv2 .cs2-foot .cs2-go,#careerEntry .cv2 .cs2-foot .cs2-go:hover:not(:disabled){background:linear-gradient(180deg,#dcff86,#b7e84c);color:#101a08}
+#careerEntry .cv2 .cs2-foot .cs2-go:hover:not(:disabled){filter:brightness(1.05)}
+
+@media (max-width:1500px){
+ .cs2-opt{padding-right:24%}
+ .cs2-opt-photo{width:24%}
+}
+@media (max-width:1330px){
+ .cs2-opt{padding-right:21%}
+ .cs2-opt-photo{width:21%}
+}
+@media (max-height:820px){
+ #careerEntry .cs2-head h1{font-size:clamp(24px,min(5.7vh,3.35vw),52px)}
+ .cs2-head p{font-size:clamp(11.5px,1.62vh,16px)}
+ .cs2-list{padding-top:clamp(9px,2.3vh,20px)}
+ .cs2-opt{min-height:clamp(48px,7.3vh,68px)}
+ .cs2-manager{padding:8px 12px}
+ .cs2-panel{padding:7px 12px}
+ .cs2-panel-head{font-size:clamp(13px,2.3vh,21px);margin-bottom:6px}
+ .cs2-facts{gap:clamp(4px,1.1vh,11px)}
+ .cs2-facts div{font-size:clamp(10px,1.62vh,15px)}
+ .cs2-diff small{font-size:clamp(8.5px,1.3vh,12px)}
+ .cs2-wctl .cv2-input{height:clamp(26px,3.9vh,36px)}
+}
+@media (max-width:1080px){
+ .cs2-body{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;padding-bottom:8px;gap:10px}
+ .cs2-mid{order:1;padding-top:0}
+ .cs2-left{order:2}
+ .cs2-right{order:3}
+ .cs2-head h1 span{white-space:normal}
+ .cs2-list{padding-top:10px}
+ .cs2-opt,.cs2-wrows{padding-right:clamp(10px,1vw,16px)}
+ .cs2-opt-photo{width:38%;opacity:.8}
+ #careerStart[data-entry=circumstances]{overflow:auto}
+ #careerStart[data-entry=circumstances] #careerEntry{height:auto}
+ .cv2.cs2{position:relative;min-height:100%;overflow:visible}
+ .cv2.cs2 .cs2-form{height:auto;min-height:100%}
+ .cs2-foot{flex-wrap:wrap}
+}
+@media (max-width:620px){
+ .cs2-opt-photo{display:none}
+ .cs2-opt-copy small{font-size:12px}
+ .cs2-opt-icon{width:30px;height:30px}
+ #careerEntry .cv2 .cs2-opt{padding-right:34px}
+ .cs2-wrows{padding-right:0}
+ .cs2-diffs{gap:4px}
+ .cs2-wrow{grid-template-columns:minmax(0,1fr)}
+ .cs2-wlabel{white-space:normal}
+ .cs2-go{min-width:0;width:100%}
+}

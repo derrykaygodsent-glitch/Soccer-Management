@@ -100,7 +100,7 @@ function visualChoice(key,title,values,p){const swatches=['#f0c4a3','#c18b66','#
  return `<fieldset class="look-picker"><legend>${title}</legend><div style="--n:${values.length}">${values.map((v,i)=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile">${key==='skin'?`<i class="skin-sample" style="background:${swatches[i]}"></i>`:['face','hair','beard','accessory'].includes(key)?portrait({...p,[key]:v},'head'):icon(marks[v]||'team')}<b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
 /* Text chips for short lists: no native dropdowns in the studio. */
 function chips(key,title,values,p){return `<fieldset class="look-picker look-chips"><legend>${title}</legend><div>${values.map(v=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile"><b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
-function open({panel,slots,enter,create,skipIdent}){let ambition='own',circ={money:'steady',home:'rented'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
+function open({panel,slots,enter,create,skipIdent}){let ambition='own',circ={money:'steady',home:'rented',situation:'modest',difficulty:'balanced'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
  const start=document.getElementById('careerStart');
  const buttons=document.querySelectorAll('[data-fullscreen]');
  function displayState(){for(const b of buttons){b.hidden=!document.fullscreenEnabled;b.textContent=document.fullscreenElement?'Exit full screen':'Full screen';}}
@@ -164,7 +164,7 @@ function open({panel,slots,enter,create,skipIdent}){let ambition='own',circ={mon
    </div>`,{head:false,bare:true});
  }
  function chosenAmbition(){return AMB.ambition(ambition)||AMB.list[0];}
- function missionMoney(){return Math.round(g.TLFASeason.salary(p.nation,W.careers[p.job]||0)*chosenAmbition().cash*AMB.cashFactor(circ));}
+ function missionMoney(){return Math.round(g.TLFASeason.salary(p.nation,W.careers[p.job]||0)*chosenAmbition().cash*AMB.cashFactor(circ)*AMB.difficultyFactor(circ));}
  function journeyRail(i){return `<ol class="entry-steps" aria-label="Career setup">${JOURNEY.map((t,n)=>`<li${n===i?' aria-current="step"':''}><small>0${n+1}</small>${t}</li>`).join('')}</ol>`;}
  // Six beginnings, one world. The card is the choice and the tick is the state.
  // The six beginnings, laid out the way the reference asks: a numbered rail across the top,
@@ -192,9 +192,108 @@ function open({panel,slots,enter,create,skipIdent}){let ambition='own',circ={mon
  }
  function markAmbition(id){for(const b of panel.querySelectorAll('[data-entry="pickAmbition"]')){const on=b.dataset.id===id;b.classList.toggle('is-chosen',on);b.setAttribute('aria-checked',String(on));}const reach=panel.querySelector('[data-ambition-reach]'),a=AMB.ambition(id);if(reach&&a){reach.textContent=a.reach||'';reach.hidden=!a.reach;}}
  function optionRow(set,key,title){return `<fieldset class="entry-choice"><legend>${title}</legend><div>${set.map(o=>`<label class="entry-option"><input type="radio" name="${key}" value="${esc(o.id)}"${circ[key]===o.id?' checked':''}><span><b>${esc(o.label)}</b><small>${esc(o.line)}</small></span></label>`).join('')}</div></fieldset>`;}
- function circumstances(){
-  paint('circumstances','Career setup / Starting circumstances','What you arrive with',`${journeyRail(2)}<div class="entry-circumstances">${optionRow(AMB.money,'money','The money you arrive with')}${optionRow(AMB.home,'home','Where you live')}</div><div class="entry-ambition-foot"><p class="entry-ambition-note">${icon('money')}<span><b>${esc(chosenAmbition().label)}</b> starts you with <span data-arrival>${W.money(missionMoney())}</span>, and the household bill follows where you live.</span></p><div class="entry-actions">${button('backToAppearance','Back')}${button('toConfirm','Continue','class="entry-next"')}</div></div>`,{lead:'This is what you carry into the career. Money buys you time, and a home decides what the week costs.'});
- }
+/* ---- Starting circumstances, drawn to the reference sheet ---------------- */
+const CSI={
+ home:'<path d="M4 11.2 12 4.6l8 6.6"/><path d="M6 10.4V20h12v-9.6"/><path d="M10.2 20v-4.6h3.6V20"/>',
+ cash:'<rect x="3.2" y="6.4" width="17.6" height="11.2" rx="1.8"/><circle cx="12" cy="12" r="2.6"/><path d="M6.4 9.4h.01M17.6 14.6h.01"/>',
+ family:'<circle cx="9" cy="9.6" r="3"/><path d="M3.4 19.4c.6-3.2 2.9-5 5.6-5s5 1.8 5.6 5"/><circle cx="17" cy="11" r="2.2"/><path d="M15 18.8c.4-1.9 1.7-3 3.4-3 1.2 0 2.2.6 2.8 1.7"/>',
+ shop:'<path d="M4 9.4h16l-1.4 3.2H5.4L4 9.4Z"/><path d="M5.2 12.6V20h13.6v-7.4"/><path d="M9.6 20v-4.2h4.8V20"/><path d="M4.6 9.4 6.6 4.6h10.8l2 4.8"/>',
+ star:'<path d="m12 4.4 2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8L12 4.4Z"/>',
+ alert:'<path d="M12 4.4 21 19.6H3L12 4.4Z"/><path d="M12 10v4.2"/><path d="M12 17.2h.01"/>',
+ whistle:'<path d="M13.6 7.8h6.2a1.4 1.4 0 0 1 1.4 1.4v2.2a6.4 6.4 0 1 1-6.4-6.4V8a1.4 1.4 0 0 1 1.4-1.4"/><circle cx="10.6" cy="14.4" r="2.6"/>',
+ pulse:'<path d="M3.4 12.4h3.6L9 8.2l3 8 2.2-3.8h6.2"/>',
+ case:'<rect x="3.2" y="7.6" width="17.6" height="11.6" rx="2"/><path d="M9 7.6V6a1.4 1.4 0 0 1 1.4-1.4h3.2A1.4 1.4 0 0 1 15 6v1.6"/><path d="M3.2 12.6h17.6"/>',
+ shield:'<path d="M12 3.6 18.8 6v6.1c0 3.9-2.7 6.9-6.8 8.3-4.1-1.4-6.8-4.4-6.8-8.3V6L12 3.6Z"/>'};
+function csIcon(name,size){size=size||20;return `<svg class="cv2-ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${CSI[name]||''}</svg>`;}
+const CS_ART={modest:'roads',comfortable:'club',family:'life',business:'career',expectations:'trophy',tough:'ground'};
+function csDependants(){const kids=p.children.length,partner=p.marital==='Married';
+ if(kids&&partner)return `${kids} ${kids===1?'child':'children'}, 1 partner`;
+ if(kids)return `${kids} ${kids===1?'child':'children'}`;
+ return partner?'1 partner':'None';}
+function csFacts(){
+ return `<div>${csIcon('cash',19)}<span>Starting Money</span><b data-cs-money>${W.money(missionMoney())}</b></div>
+ <div>${csIcon('home',19)}<span>Housing</span><b data-cs-home>${esc(AMB.homeLabel(circ))}</b></div>
+ <div>${csIcon('case',19)}<span>Current Job</span><b>${esc(p.job)}</b></div>
+ <div>${csIcon('family',19)}<span>Dependants</span><b>${esc(csDependants())}</b></div>
+ <div>${csIcon('pulse',19)}<span>Relationship Status</span><b>${esc(p.marital)}</b></div>
+ <div>${csIcon('whistle',19)}<span>Health</span><b>Fit</b></div>`;
+}
+function csRows(){
+ return AMB.situations.map(s=>{const on=circ.situation===s.id;
+  return `<button type="button" class="cs2-opt${on?' is-on':''}" data-entry="csPick" data-id="${s.id}" aria-pressed="${on}">
+   <i class="cs2-opt-icon" aria-hidden="true">${csIcon(s.icon,22)}</i>
+   <span class="cs2-opt-copy"><b>${esc(s.label)}</b><small>${esc(s.line)}</small></span>
+   <span class="cs2-opt-photo" aria-hidden="true">${art(CS_ART[s.id]||'roads')}</span>
+   <i class="cs2-radio" aria-hidden="true"></i>
+  </button>`;}).join('');
+}
+function csDifficulty(){
+ return `<h2 class="cs2-panel-head">${csIcon('chart',20)}Difficulty <i class="cs2-info" aria-hidden="true">${cvIcon('info',14)}</i></h2>
+ <div class="cs2-diffs">${AMB.difficulty.map(d=>{const on=circ.difficulty===d.id;
+  return `<button type="button" class="cs2-diff${on?' is-on':''}" data-entry="csDiff" data-id="${d.id}" aria-pressed="${on}"><b>${esc(d.label)}</b><small>${esc(d.line)}</small></button>`;}).join('')}</div>`;
+}
+function csWorld(){
+ const places=cvPlaces(p.nation),zone=W.atlas.countries.find(c=>c.name===p.nation)||W.atlas.countries[0];
+ const pic='world';
+ const sel=(name,label,value)=>`<div class="cs2-wrow"><span class="cs2-wlabel">${label}</span><span class="cs2-wctl"><select class="cv2-input" name="${name}" aria-label="${label}">${places.map(v=>`<option${value===v?' selected':''}>${esc(v)}</option>`).join('')}</select></span></div>`;
+ return `<h2 class="cs2-panel-head">${csIcon('home',20)}World &amp; Location</h2>
+ <div class="cs2-wphoto" aria-hidden="true">${art(pic)}</div>
+ <div class="cs2-wrows">
+  <div class="cs2-wrow"><span class="cs2-wlabel">Starting Country</span><span class="cs2-wctl cv2-flagsel">${g.TLWorldGuide.flag(zone)}<select class="cv2-input" name="csNation" aria-label="Starting country">${W.atlas.countries.map(c=>`<option value="${esc(c.name)}"${c.name===p.nation?' selected':''}>${esc(c.name)}</option>`).join('')}</select></span></div>
+  ${sel('csCity','Starting City',p.startCity)}
+  <div class="cs2-wrow"><span class="cs2-wlabel">Home District <i class="cs2-info" aria-hidden="true">${cvIcon('info',14)}</i></span><span class="cs2-wctl"><select class="cv2-input" name="csDistrict" aria-label="Home district">${places.map(v=>`<option${p.district===v?' selected':''}>${esc(v)}</option>`).join('')}</select></span></div>
+ </div>`;
+}
+function csManagerCard(){
+ const c=W.atlas.countries.find(x=>x.name===p.nation)||W.atlas.countries[0];
+ return `<article class="cs2-manager">
+  <div class="cs2-mtop"><span class="cs2-mcopy"><b data-cs-name>${esc(p.name)||'Unnamed manager'}</b><small>${g.TLWorldGuide.flag(c)} ${esc(c.name)} <i>|</i> Age ${p.age}</small></span><i class="cs2-mshield" aria-hidden="true">${cvIcon('shield',58)}<em>TL26</em></i></div>
+  <div class="cs2-mbegin"><i class="cs2-mico" aria-hidden="true">${csIcon('whistle',22)}</i><span><small>Starting Ambition</small><b>${esc(chosenAmbition().label)}</b></span><button type="button" class="cs2-edit" data-entry="editManager" aria-label="Change the manager">${cvIcon('pencil',17)}</button></div>
+ </article>`;
+}
+function csFoot(){
+ return `<footer class="cv2-foot cs2-foot"><i class="cv2-footico" aria-hidden="true">${cvIcon('info',22)}</i><p>You can still change parts of your circumstances later through your choices, progress and life events.</p><button type="submit" class="cv2-go cs2-go">Continue ${cvIcon('arrow',20)}</button></footer>`;
+}
+function circumstances(){
+ cvSeed();
+ if(!circ.situation)circ.situation=AMB.situationFor(circ).id;
+ if(!circ.difficulty)circ.difficulty='balanced';
+ p.startCity=p.startCity||p.place||cvPlaces(p.nation)[0];
+ p.district=p.district||cvPlaces(p.nation)[1]||p.startCity;
+ paint('circumstances','','',`<div class="cv2 cs2">
+  <div class="cv2-photo" aria-hidden="true">${art('overlook')}</div>
+  <div class="cv2-shade" aria-hidden="true"></div>
+  <form class="entry-form cv2-form cs2-form" novalidate>
+   ${cvBar(2)}
+   <div class="cs2-body">
+    <section class="cs2-left">${csManagerCard()}</section>
+    <section class="cs2-mid">
+     <div class="cs2-head">
+      <h1><span>Set your</span><span>Starting <em>Circumstances</em></span></h1>
+      <i class="cv2-rule" aria-hidden="true"></i>
+      <p>Choose the life situation you want to start with. This shapes your resources, responsibilities and early opportunities in the Touchline world.</p>
+     </div>
+     <div class="cs2-list" aria-label="Starting situation">${csRows()}</div>
+    </section>
+    <aside class="cs2-right">
+     <section class="cs2-panel cs2-sit"><h2 class="cs2-panel-head">Your Starting Situation</h2><div class="cs2-sitphoto" aria-hidden="true">${art('household')}</div><div class="cs2-facts" data-cs-facts>${csFacts()}</div></section>
+     <section class="cs2-panel">${csDifficulty()}</section>
+     <section class="cs2-panel cs2-world">${csWorld()}</section>
+    </aside>
+   </div>
+   ${csFoot()}
+   <p role="status" class="entry-status"></p>
+  </form>
+ </div>`,{bare:true,head:false});
+}
+function csRefresh(){
+ const list=panel.querySelector('.cs2-list');if(list)list.innerHTML=csRows();
+ const facts=panel.querySelector('[data-cs-facts]');if(facts)facts.innerHTML=csFacts();
+ const diffs=panel.querySelector('.cs2-diffs');if(diffs)diffs.innerHTML=AMB.difficulty.map(d=>{const on=circ.difficulty===d.id;return `<button type="button" class="cs2-diff${on?' is-on':''}" data-entry="csDiff" data-id="${d.id}" aria-pressed="${on}"><b>${esc(d.label)}</b><small>${esc(d.line)}</small></button>`;}).join('');
+ const world=panel.querySelector('.cs2-world');if(world)world.innerHTML=csWorld();
+ const m=panel.querySelector('[data-cs-home]');if(m)m.textContent=AMB.homeLabel(circ);
+}
+function csMoney(){const node=panel.querySelector('[data-cs-money]');if(node)node.textContent=W.money(missionMoney());}
  function confirmScreen(){
   const a=chosenAmbition();
   paint('confirm','Career setup / Confirm and start','Confirm and start',`${journeyRail(3)}<form class="entry-form" novalidate"><div class="entry-review"><h2>Ready to begin</h2><p>${esc(p.name)||'This manager'} takes the licence today.</p><dl class="entry-facts"><div><dt>Beginning</dt><dd>${esc(a.label)}</dd></div><div><dt>Home</dt><dd>${esc(AMB.homeLabel(circ))}</dd></div><div><dt>Starting money</dt><dd>${W.money(missionMoney())}</dd></div><div><dt>Background</dt><dd>${esc(p.job)}</dd></div><div><dt>Look</dt><dd>${esc(p.face)} face · ${esc(p.skin)} · ${esc(p.hair||'Short crop')}${p.beard&&p.beard!=='None'?` · ${esc(p.beard)}`:''}</dd></div><div><dt>Family</dt><dd>${esc(p.marital)}${p.children.length?` · ${p.children.length} ${p.children.length===1?'child':'children'}`:''}</dd></div></dl><p class="entry-lead">${a.path==='found'?'You start at the district pitch: find players, name the badge, build the ground.':'You start with an interview: a board, a squad and a table to climb.'} The match engine, the calendar and the world outside the ground are the same either way.</p>${a.reach?`<p class="entry-note">${esc(a.reach)}</p>`:''}<p class="entry-note">Every fixture this season is played by the same engine: conditions, roles, benches and all.</p></div><div class="entry-actions">${button('backToCircumstances','Back')}<button type="submit">Begin career</button></div><p role="status" class="entry-status"></p></form>`);
@@ -351,14 +450,16 @@ function cvSummary(){const c=cvCountry(p.nation);
  <div class="cv2-id"><span class="cv2-bust">${cvBust()}</span><div class="cv2-idcopy"><b data-cv-name>${esc(p.name)||'Unnamed manager'}</b><small>${g.TLWorldGuide.flag(c)} ${esc(c.name)} <i>|</i> Age <span data-cv-age2>${p.age}</span></small></div><span class="cv2-shield" aria-hidden="true">${cvIcon('shield',64)}<em>TL26</em></span></div>
  <div class="cv2-rows">${cvSummaryRow('cap','Qualification','None (to be earned)')}${cvSummaryRow('star','Past Experience',p.job)}${cvSummaryRow('trend','Reputation','Unknown')}${cvSummaryRow('team','Starting Status',chosenAmbition().label)}</div>`;
 }
-function cvRail(){
- const items=[['Starting Ambition','done'],['Create Manager','active'],['Starting Circumstances','next'],['Confirm &amp; Start','next']];
+function cvRail(current){
+ const items=[['Starting Ambition'],['Create Manager'],['Starting Circumstances'],['Confirm &amp; Start']].map(([t],i)=>[t,i<current?'done':i===current?'active':'next']);
  return `<ol class="cv2-rail" aria-label="Career setup">${items.map(([t,s],i)=>`<li class="cv2-step is-${s}"${s==='active'?' aria-current="step"':''}><span class="cv2-dot">${s==='done'?cvIcon('check',14):i+1}</span>${s==='active'?`<b>${t}</b>`:`<span>${t}</span>`}</li>`).join('<li class="cv2-join" aria-hidden="true"><i></i></li>')}</ol>`;
 }
-function cvBar(){
+function cvBar(current){
+ const steps=[['Starting Ambition'],['Create Manager'],['Starting Circumstances'],['Confirm &amp; Start']];
+ const items=steps.map(([t],i)=>[t,i<current?'done':i===current?'active':'next']);
  return `<header class="cv2-bar">
   <span class="cv2-brand"><span class="entry-mark" style="width:30px;height:30px;border-radius:7px"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:58%;height:58%;fill:currentColor"><use href="#tl-i-mark"/></svg></span><span class="cv2-brandtype"><b>TOUCHLINE<em>26</em></b><small>FOOTBALL &middot; LIFE &middot; LEGACY</small></span></span>
-  ${cvRail()}
+  ${cvRail(current)}
   <button type="button" class="cv2-back" data-entry="previous">${cvIcon('back',20)}Back</button>
  </header>`;
 }
@@ -372,7 +473,7 @@ function editor(){
   <div class="cv2-shade" aria-hidden="true"></div>
   <div class="cv2-figure" aria-hidden="true">${portrait(p,true)}</div>
   <form class="entry-form cv2-form" novalidate>
-   ${cvBar()}
+   ${cvBar(1)}
    <div class="cv2-body">
     <section class="cv2-intro"><h1><span>Create your</span><em>Manager</em></h1><i class="cv2-rule" aria-hidden="true"></i><p>Build the person you will become in the Touchline world. Set your identity, background and early profile.</p></section>
     <section class="cv2-look" aria-label="Appearance">${cvLookPanel()}</section>
@@ -417,6 +518,11 @@ function cvRandomise(){
  paint('countries','Manager file / World guide','Choose your home country',`<nav class="nation-zones" aria-label="Continent">${atlas.continents.map(z=>button('region',esc(z.name),`data-zone="${esc(z.name)}" aria-pressed="${region===z.name}"`)).join('')}</nav><div class="nation-layout"><nav class="nation-list" aria-label="Countries in ${esc(region)}">${sibs.map(n=>button('inspect',`${g.TLWorldGuide.flag(n)} <b>${esc(n.code)}</b> ${esc(n.name)}`,`data-nation="${esc(n.name)}" aria-pressed="${n.name===c.name}"`)).join('')}<small class="nation-count">${here+1} of ${sibs.length}</small></nav><article class="nation-dossier"><header class="sq-banner">${art(artKey)}<div><small>${esc(c.continent)} · ${esc(c.code)}</small><h2>${esc(c.name)}</h2><span>Capital · ${esc(c.capital)}</span></div></header><section class="guide-note guide-life"><h3>Life in ${esc(c.name)}</h3><p class="nation-story"><span class="hc-sr">${esc(text)}</span><span aria-hidden="true">${words.map(([w,at])=>`<span class="nation-word" style="--at:${at}ms">${esc(w)}</span>`).join(' ')}</span></p><p class="nation-capital" style="--at:${last}ms"><b>About ${esc(c.capital)}:</b> ${esc(F.identity(c.name,c.capital))}</p></section><div class="nation-facts"><section class="guide-note guide-economy"><h3>Pay and prices</h3><dl class="guide-facts"><div><dt>One regular shift</dt><dd>${W.money(wage)}</dd></div><div><dt>Your starting money (${esc(p.job)})</dt><dd>${W.money(money)}</dd></div></dl></section><section class="guide-note guide-calendar"><h3>Football calendar</h3><dl class="guide-facts"><div><dt>First weekend</dt><dd>${profile[1]} ${month}</dd></div><div><dt>Cup for this continent</dt><dd>${esc(zone.competition)}</dd></div><div><dt>Clubs</dt><dd>${c.members.length}${assoc?' · FA cap 20':''}</dd></div></dl></section></div></article></div><div class="nation-choose"><div><small>Home nation</small><b>${esc(p.nation)} now${preview!==p.nation?` · ${esc(c.name)} chosen`:''}</b></div><div class="nation-choose-acts">${button('cancelCountry','Keep '+esc(p.nation))}${button('confirmCountry','Make '+esc(c.name)+' my home')}</div></div>`);}
  panel.addEventListener('input',e=>{const n=e.target.name,v=e.target.value;if(!n)return;const status=panel.querySelector('.entry-status');if(status)status.textContent='';if(screen==='editor'){cvChange(n,v);return;}if(n==='count'){const count=Math.min(12,Math.max(0,Math.floor(+v)||0));p.children=Array.from({length:count},(_,i)=>p.children[i]||'Girl');children();}else if(n.startsWith('child'))p.children[+n.slice(5)]=v;else p[n]=['height','age'].includes(n)?+v:v;
   if(n==='marital'){const fam=panel.querySelector('[data-family]');if(fam)fam.hidden=v==='Single';if(v==='Single'){p.children=[];panel.querySelector('[name=count]').value=0;children();}}
+  if(screen==='circumstances'){
+   if(n==='csNation'){p.nation=v;p.startCity=cvPlaces(v)[0];p.district=cvPlaces(v)[1]||p.startCity;csRefresh();return;}
+   if(n==='csCity'){p.startCity=v;return;}
+   if(n==='csDistrict'){p.district=v;return;}
+  }
   if(n==='money'||n==='home'){circ[n]=v;const arrival=panel.querySelector('[data-arrival]');if(arrival)arrival.textContent=W.money(missionMoney());return;}});
  panel.addEventListener('submit',e=>{e.preventDefault();const form=e.target,status=form.querySelector('[role=status]');
   if(screen==='confirm'){try{create({...p,path:chosenAmbition().path,ambition:chosenAmbition().id,circumstances:{...circ}});}catch(err){status.textContent=err.message;}return;}
@@ -424,6 +530,7 @@ function cvRandomise(){
    if(!String(p.name||'').trim()){status.textContent='Give the manager a name.';name.focus();return;}
    if(!(p.age>=18&&p.age<=90)){status.textContent='Enter a date of birth between the ages of 18 and 90.';const y=form.querySelector('[name=dobY]');if(y)y.focus();return;}
    return circumstances();}
+  if(screen==='circumstances')return confirmScreen();
   if(step<steps.length-1){step++;editor();}else circumstances();});
  panel.addEventListener('click',async e=>{const b=e.target.closest('[data-entry]');if(!b||b===start)return;const cmd=b.dataset.entry;if(cmd==='countries'){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();return;}if(cmd==='cue'){const host=b.closest('[data-show]');if(host)host.dispatchEvent(new CustomEvent('tl-cue',{detail:b.dataset.cue}));return;}if(cmd==='region'){region=b.dataset.zone;preview=W.atlas.countries.find(c=>c.continent===region).name;countries();return;}if(cmd==='inspect'){preview=b.dataset.nation;countries();panel.querySelector('.nation-screen')?.focus({preventScroll:true});return;}if(cmd==='confirmCountry'||cmd==='cancelCountry'){if(cmd==='confirmCountry')p.nation=preview;editor();return;}if(cmd==='menu'){if(screen==='splash')revealMenu();else menu();return;}if(cmd==='archive')return archive();
 if(cmd==='profiles')return profiles();
@@ -435,7 +542,7 @@ if(['life','careerDesk','clubDesk'].includes(cmd)){
  enter(slot,{view:{page}});
  return;
 }if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return ambitions();if(cmd==='paths')return ambitions();if(['found','apply'].includes(cmd))return ambitions(cmd==='found'?'own':'staff');if(cmd==='pickAmbition'){ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='chooseAmbition')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});
-if(cmd==='customStart')return prepare(chosenAmbition().path);if(cmd==='cvTab'){cvTab=b.dataset.tab;cvLookRefresh();return;}if(cmd==='cvPick'){const k=b.dataset.key,val=b.dataset.val;if(k==='preset'){Object.assign(p,CV_PRESETS[+val],{preset:+val});}else{p[k]=val;p.preset=-1;}cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();return;}if(cmd==='cvScroll'){const strip=panel.querySelector('[data-cv-strip]');if(strip){const tile=strip.querySelector('.cv2-tile'),w=tile?tile.getBoundingClientRect().width+8:100;strip.scrollBy({left:+b.dataset.dir*w*2,behavior:'smooth'});}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
+if(cmd==='customStart')return prepare(chosenAmbition().path);if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='csDiff'){circ.difficulty=b.dataset.id;csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvTab'){cvTab=b.dataset.tab;cvLookRefresh();return;}if(cmd==='cvPick'){const k=b.dataset.key,val=b.dataset.val;if(k==='preset'){Object.assign(p,CV_PRESETS[+val],{preset:+val});}else{p[k]=val;p.preset=-1;}cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();return;}if(cmd==='cvScroll'){const strip=panel.querySelector('[data-cv-strip]');if(strip){const tile=strip.querySelector('.cv2-tile'),w=tile?tile.getBoundingClientRect().width+8:100;strip.scrollBy({left:+b.dataset.dir*w*2,behavior:'smooth'});}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
  let introTimer;
  function revealMenu(){

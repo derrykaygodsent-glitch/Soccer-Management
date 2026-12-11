@@ -10,7 +10,9 @@ const css = fs.readFileSync(path.join(root, 'src', 'entry.css'), 'utf8');
 test('create manager follows the reference sheet', () => {
   // The rail, its four steps and the back action sit across the top.
   assert.ok(entry.includes('class="cv2-bar"'), 'the page carries its own bar');
-  assert.ok(entry.includes("['Starting Ambition','done'],['Create Manager','active'],['Starting Circumstances','next'],['Confirm &amp; Start','next']"), 'the rail names the four steps and marks the second as current');
+  assert.ok(entry.includes("['Starting Ambition'],['Create Manager'],['Starting Circumstances'],['Confirm &amp; Start']"), 'the rail names the four steps in order');
+  assert.ok(entry.includes('cvBar(1)'), 'the create page marks the second step as current');
+  assert.ok(entry.includes("i<current?'done':i===current?'active':'next'"), 'the rail derives done, current and next from one index');
   assert.ok(entry.includes('data-entry="previous"'), 'Back returns to the ambitions');
 
   // Headline, lead and the lime rule under it.

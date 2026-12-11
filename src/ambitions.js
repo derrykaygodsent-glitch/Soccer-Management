@@ -39,6 +39,27 @@ const home=[
  {id:'rented',label:'Rented flat',line:'Bills of your own each week.',factor:1},
  {id:'owned',label:'Your own place',line:'A mortgage to carry each week.',factor:1.3}
 ];
+/* Six starting situations, drawn from the reference sheet. Each one is a real pair of
+   money and housing factors, so the situation panel and the household bill agree. */
+const situations=[
+ {id:'modest',label:'Modest Life',line:'A simple start with limited money and basic living.',icon:'home',money:'steady',home:'rented'},
+ {id:'comfortable',label:'Comfortable Start',line:'A stable life with a job, savings and independence.',icon:'cash',money:'comfortable',home:'rented'},
+ {id:'family',label:'Family Responsibilities',line:'Start with dependants (e.g. partner, children or parents).',icon:'family',money:'steady',home:'family'},
+ {id:'business',label:'With a Side Business',line:'Begin with a small business for extra income.',icon:'shop',money:'comfortable',home:'family'},
+ {id:'expectations',label:'High Expectations',line:'A privileged start with good finances and connections.',icon:'star',money:'comfortable',home:'owned'},
+ {id:'tough',label:'A Tough Start',line:'Face early challenges such as debt, health or a past setback.',icon:'alert',money:'thin',home:'rented'}
+];
+/* Difficulty moves the money you arrive with, and nothing else yet. */
+const difficulty=[
+ {id:'story',label:'Story',line:'More life and story freedom',factor:1.15},
+ {id:'balanced',label:'Balanced',line:'A realistic experience',factor:1},
+ {id:'hard',label:'Hard',line:'Greater challenges',factor:0.85},
+ {id:'legend',label:'Legend',line:'A demanding journey',factor:0.7}
+];
+const findSituation=id=>find(situations,id);
+const situationFor=c=>findSituation(c?.situation)||situations.find(x=>x.money===moneyOption(c?.money).id&&x.home===homeOption(c?.home).id)||situations[0];
+const difficultyOption=id=>find(difficulty,id)||find(difficulty,'balanced');
+const difficultyFactor=c=>difficultyOption(c?.difficulty).factor;
 const fallback={id:'own',path:'found',cash:1,reputation:50,intro:false};
 const find=(set,id)=>set.find(x=>x.id===id);
 const ambition=id=>find(list,id);
@@ -55,10 +76,10 @@ function conditions(id,path){
 }
 const moneyOption=id=>find(money,id)||find(money,'steady');
 const homeOption=id=>find(home,id)||find(home,'rented');
-const circumstance=c=>({money:moneyOption(c?.money).id,home:homeOption(c?.home).id});
+const circumstance=c=>({money:moneyOption(c?.money).id,home:homeOption(c?.home).id,situation:situationFor(c).id,difficulty:difficultyOption(c?.difficulty).id});
 const cashFactor=c=>moneyOption(c?.money).factor;
 const homeFactor=c=>homeOption(c?.home).factor;
 const homeLabel=c=>homeOption(c?.home).label;
 const summary=c=>`${homeOption(c?.home).label}, ${moneyOption(c?.money).label.toLowerCase()} money`;
-const api={list,money,home,ambition,conditions,moneyOption,homeOption,circumstance,cashFactor,homeFactor,homeLabel,summary};
+const api={list,money,home,situations,difficulty,ambition,conditions,moneyOption,homeOption,circumstance,cashFactor,homeFactor,homeLabel,summary,situationFor,difficultyOption,difficultyFactor};
 g.TLAmbitions=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);

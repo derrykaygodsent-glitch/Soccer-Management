@@ -213,3 +213,17 @@ Personal Details holds the sheet's fields: full name, preferred language, nation
 Two things differ from the sheet on purpose. The rail separates its steps with dots instead of dashes, because dividing lines are not allowed in this build. The summary lists its four rows without rules between them, for the same reason.
 
 The front door no longer offers two roads. Its tiles that used to promise one now open the six beginnings with the matching card already chosen: Find a job chooses Find a Job in Football, Start a club chooses Start Your Own Club, and the third tile is named Starting ambition.
+
+## Starting circumstances
+
+The circumstances page is drawn to its own reference sheet, the accent the only change: the four step rail with steps one and two ticked and step three filled, Back at the right; the headline Set your Starting Circumstances in two lines with the accent on the last word and the lime rule under it; one sentence on what the choice shapes; and then the sheet's three columns.
+
+The middle column carries the six situations under the headline: Modest Life, Comfortable Start, Family Responsibilities, With a Side Business, High Expectations and A Tough Start. Each row is a radio card with a drawn icon, a title, a single line of copy and a full height photograph at its right end that fades into the card, with the radio itself sitting over the photograph. The card that is chosen fills with lime and its radio carries the lime dot.
+
+The left column carries the manager card, pinned to the foot of the page the way the sheet draws it: the name, the flag and the age of the manager, the licence crest, the chosen starting ambition and the pencil that reopens the manager file.
+
+The right column carries three panels. Your Starting Situation lists starting money, housing, current job, dependants, relationship status and health, with the household photograph fading in from the right. Difficulty offers Story, Balanced, Hard and Legend, each with its line and its information dot. World and Location sets the starting country with its flag, the starting city and the home district, over the city photograph. Money, housing and the cities follow the chosen situation and country, so the panel and the household bill always agree.
+
+Difficulty is honest about what it does: it multiplies the money the manager arrives with, 1.15 down to 0.7, and it moves nothing else yet.
+
+Two things differ from the sheet on purpose. The step rail separates its steps with dots instead of dashes, and the rows and panels are separated by space rather than rules, because dividing lines are not allowed in this build. The row photographs are narrower than the sheet's so that every situation line stays on one line at every window size.

@@ -44,7 +44,7 @@ const BACK_TO_CENTRE = "history.replaceState({careerMenu:true},'');location.relo
 const BUILD_A_CAREER = [
   { type: { sel: 'input[name="name"]', text: 'Marco Silvestri' } },
   { click: '.entry-form button[type="submit"]', state: 'circumstances' },
-  { click: '[data-entry="toConfirm"]', state: 'confirm' },
+  { click: '.cs2-go', state: 'confirm' },
   { click: '.entry-form button[type="submit"]' },
   { run: BACK_TO_CENTRE, state: 'menu' }
 ];
