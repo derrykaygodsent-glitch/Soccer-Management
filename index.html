@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="6d22df4c88fc7d1e8802">
+  <meta name="tl-build" content="50d132d4033eca9e31c8">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -11365,6 +11365,18 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
 @media (min-width: 1181px) {
   .sqd-card { height: 100%; }
   .sqd-card-body { flex: 1 1 auto; }
+}
+
+/* a phone keeps the four columns that pick a player; the rest live in the card */
+@media (max-width: 460px) {
+  .sqd-table thead th:nth-child(7), .sqd-table td:nth-child(7) { display: none; }
+  .sqd-table td, .sqd-table tbody th { padding: 6px 5px; }
+  .sqd-table td.sqd-num, .sqd-table thead th.sqd-num { width: 20px; padding-left: 3px; }
+  .sqd-name { font-size: 11.5px; }
+  .sqd-fit { gap: 2px; }
+  .sqd-fit i { width: 4px; height: 12px; }
+  .sqd-ovr b { font-size: 12px; }
+  .sqd-face { width: 24px; height: 27px; }
 }
 </style>
 </head>
