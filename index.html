@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="7e1f175aa47a07ddbddc">
+  <meta name="tl-build" content="17e5996e0f0cacc5e8e6">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -11864,6 +11864,392 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
   .tac-mk-shirt b { font-size: 12px; }
   .tac-mk-name { font-size: 8.5px; padding: 0 4px; }
   .tac-mk-role { font-size: 7.5px; }
+}
+
+/* The Club Hub — the club's own front door. */
+
+.chb {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  color: var(--mof-ink, #f6eee3);
+  font-family: var(--ui-font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.chb *, .chb *::before, .chb *::after { box-sizing: border-box; }
+.chb :where(button) {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.chb :where(button, [tabindex]):focus-visible { outline: 2px solid var(--mof-red, #e4202e); outline-offset: 2px; }
+.chb-i { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.chb-scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #0b0709; }
+.chb-scene .cc-art { width: 100%; height: 100%; object-fit: cover; opacity: .4; }
+.chb-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 16% 0%, rgba(228, 32, 46, .1), transparent 60%),
+    linear-gradient(180deg, rgba(10, 6, 8, .8), rgba(9, 5, 7, .93) 46%, rgba(8, 5, 6, .97));
+}
+
+.chb-in { position: relative; display: flex; flex-direction: column; gap: 10px; }
+
+/* ---- header ---- */
+.chb-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 16px;
+}
+.chb-title h1 {
+  margin: 0;
+  font: italic 800 27px/1 var(--ui-font-display, var(--ui-font-ui));
+  letter-spacing: -.015em;
+  color: #fff;
+}
+.chb-title p { margin: 4px 0 0; font: 500 11.5px/1.3 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.chb-division {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: end;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 232, 122, .34);
+  background: rgba(120, 160, 60, .16);
+  font: 700 10px/1 var(--ui-font-ui);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #d3efa0;
+  white-space: nowrap;
+}
+.chb-division .chb-i { width: 12px; height: 12px; }
+.chb-tabs {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(255, 236, 220, .1);
+  border-radius: 12px;
+  background: rgba(20, 13, 15, .74);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chb-tabs::-webkit-scrollbar { display: none; }
+.chb-tabs button {
+  flex: 1 0 auto;
+  padding: 8px 14px;
+  border-radius: 9px;
+  text-align: center;
+  font: 600 11.5px/1 var(--ui-font-ui);
+  color: var(--mof-soft, #c6b6a8);
+  white-space: nowrap;
+}
+.chb-tabs button:hover { color: #fff; background: rgba(255, 236, 220, .06); }
+.chb-tabs button[aria-pressed="true"] { background: linear-gradient(180deg, #e4202e, #b4141f); color: #fff; box-shadow: 0 6px 16px rgba(180, 20, 31, .34); }
+
+/* ---- the grid ---- */
+.chb-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+.chb-grid-2 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.chb-card {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 236, 220, .09);
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(30, 20, 22, .9), rgba(20, 13, 15, .93));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+  min-width: 0;
+}
+.chb-grid-2 .chb-card { grid-column: span 6; }
+.chb-wide { grid-column: span 6; }
+.chb-grid-2 .chb-wide { grid-column: span 12; }
+.chb-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chb-card-head h3 { margin: 0; display: flex; align-items: center; gap: 7px; font: 700 12px/1.2 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.chb-card-head h3 .chb-i { color: var(--mof-red, #e4202e); }
+.chb-link { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; color: var(--mof-faint, #9c8b7e); }
+.chb-link:hover { color: #fff; background: rgba(255, 236, 220, .08); }
+.chb-link .chb-i { width: 13px; height: 13px; }
+
+/* ---- hero ---- */
+.chb-hero {
+  grid-column: span 7;
+  position: relative;
+  overflow: hidden;
+  min-height: 148px;
+  border: 1px solid rgba(255, 236, 220, .1);
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .38);
+}
+.chb-hero-art { position: absolute; inset: 0; }
+.chb-hero-art .cc-art { width: 100%; height: 100%; object-fit: cover; opacity: .78; }
+.chb-hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(12, 7, 9, .92) 24%, rgba(12, 7, 9, .6) 58%, rgba(12, 7, 9, .18));
+}
+.chb-hero-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 16px 18px;
+  flex-wrap: wrap;
+}
+.chb-crest {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 52px;
+  flex: none;
+  border-radius: 10px;
+  background: linear-gradient(165deg, var(--crest, #c81d29), #1a0f11);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .18), 0 10px 20px rgba(0, 0, 0, .45);
+}
+.chb-crest.is-lg { width: 62px; height: 70px; border-radius: 13px; }
+.chb-crest b { font: 800 24px/1 var(--ui-font-display, var(--ui-font-ui)); color: var(--crest-ink, #f6eee3); }
+.chb-crest.is-lg b { font-size: 32px; }
+.chb-hero-text { min-width: 0; }
+.chb-hero-text h2 {
+  margin: 0;
+  font: italic 800 26px/1.05 var(--ui-font-display, var(--ui-font-ui));
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .5);
+}
+.chb-hero-meta { margin: 4px 0 0; font: 600 11.5px/1.3 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.chb-hero-sub { margin: 2px 0 0; font: 500 10.5px/1.3 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.chb-hero-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+.chb-hero-chips span {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 236, 220, .16);
+  background: rgba(9, 6, 7, .6);
+  font: 600 10px/1.2 var(--ui-font-ui);
+  color: var(--mof-ink, #f6eee3);
+  white-space: nowrap;
+}
+
+.chb-conf-stack { grid-column: span 5; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 10px; }
+.chb-conf-stack .chb-card { grid-column: auto; }
+
+/* ---- confidence ---- */
+.chb-conf-row { display: flex; align-items: center; gap: 10px; }
+.chb-conf-row b { font: 800 17px/1 var(--ui-font-ui); color: #cfee92; font-variant-numeric: tabular-nums; }
+.chb-segs { display: flex; gap: 3px; flex: 1 1 auto; }
+.chb-segs i { flex: 1 1 0; height: 12px; border-radius: 3px; background: rgba(255, 240, 230, .1); }
+.chb-segs i[data-on="1"] { background: linear-gradient(180deg, #a8d95f, #7cb134); box-shadow: 0 0 8px rgba(140, 200, 80, .3); }
+.chb-conf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.chb-conf-list li { display: flex; gap: 7px; align-items: flex-start; font: 500 10.5px/1.35 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.chb-conf-list li .chb-i { width: 12px; height: 12px; margin-top: 1px; color: #9ed36a; }
+.chb-conf-list li[data-tone="warn"] .chb-i { color: #f0a35a; }
+.chb-conf-list li[data-tone="info"] .chb-i { color: var(--mof-faint, #9c8b7e); }
+
+/* ---- meeting ---- */
+.chb-meeting-when { margin: 0; font: 700 13px/1.2 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.chb-meeting-agenda { margin: 0; font: 500 10.5px/1.4 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+
+/* ---- facts ---- */
+.chb-facts { margin: 0; display: grid; gap: 3px; }
+.chb-facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 0; border-bottom: 1px solid rgba(255, 236, 220, .05); }
+.chb-facts > div:last-child { border-bottom: 0; }
+.chb-facts dt { font: 500 10.5px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.chb-facts dd { margin: 0; font: 600 10.5px/1.3 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); text-align: right; }
+.chb-form { display: flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 4px; }
+.chb-form small { margin-right: 4px; font: 600 9px/1 var(--ui-font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.chb-form i { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 4px; font: 700 8.5px/1 var(--ui-font-ui); font-style: normal; }
+.chb-form i[data-tone="w"] { background: rgba(120, 180, 60, .24); color: #d3efa0; }
+.chb-form i[data-tone="d"] { background: rgba(200, 170, 90, .2); color: #f0d79a; }
+.chb-form i[data-tone="l"] { background: rgba(200, 60, 60, .24); color: #ffb3b6; }
+
+/* ---- money ---- */
+.chb-balance { margin: 0; display: grid; gap: 2px; }
+.chb-balance small { font: 600 9px/1 var(--ui-font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.chb-balance b { font: 800 18px/1.1 var(--ui-font-ui); color: #fff; font-variant-numeric: tabular-nums; }
+.chb-balance b em { font: 600 10px/1 var(--ui-font-ui); font-style: normal; color: var(--mof-faint, #9c8b7e); margin-left: 2px; }
+.chb-split { display: flex; gap: 12px; }
+.chb-split > div { display: grid; gap: 2px; min-width: 0; }
+.chb-split small { font: 500 9px/1.2 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.chb-split b { font: 600 10.5px/1.2 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.chb-money-list { list-style: none; margin: auto 0 0; padding: 0; display: grid; gap: 5px; }
+.chb-money-list li { display: grid; grid-template-columns: 54px minmax(0, 1fr) 30px; align-items: center; gap: 7px; font: 500 10px/1.2 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.chb-money-list li b { font: 600 9.5px/1 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); text-align: right; font-variant-numeric: tabular-nums; }
+.chb-money-list li.chb-none { display: block; grid-template-columns: none; color: var(--mof-faint, #9c8b7e); }
+.chb-bar { display: block; height: 6px; border-radius: 4px; background: rgba(255, 240, 230, .1); overflow: hidden; }
+.chb-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #a5121c, #e4202e); }
+
+/* ---- objectives ---- */
+.chb-objectives-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.chb-objectives-list li { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; border-bottom: 1px solid rgba(255, 236, 220, .05); }
+.chb-objectives-list li:last-child { border-bottom: 0; }
+.chb-tick { display: grid; place-items: center; width: 17px; height: 17px; flex: none; border-radius: 5px; border: 1px solid rgba(255, 236, 220, .18); color: transparent; }
+.chb-objectives-list li[data-done="1"] .chb-tick { border-color: rgba(160, 210, 90, .6); background: rgba(120, 180, 60, .22); color: #cfee92; }
+.chb-objectives-list li[data-done="0"] .chb-tick { color: var(--mof-faint, #9c8b7e); }
+.chb-tick .chb-i { width: 11px; height: 11px; }
+.chb-obj-text { font: 600 10.5px/1.3 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.chb-obj-text small { display: block; font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+
+/* ---- identity ---- */
+.chb-shirts { display: flex; gap: 10px; justify-content: center; padding: 2px 0; }
+.chb-shirt { margin: 0; display: grid; justify-items: center; gap: 2px; }
+.chb-shirt svg { width: 54px; height: 49px; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .45)); }
+.chb-shirt figcaption { font: 600 9.5px/1 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.chb-identity-line { margin: auto 0 0; text-align: center; font: 600 10.5px/1.3 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.chb-identity-note { margin: 0; text-align: center; font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+
+/* ---- fixtures & results ---- */
+.chb-next { grid-column: span 5; }
+.chb-results { grid-column: span 4; }
+.chb-fixtures { grid-column: span 3; }
+.chb-next-comp { margin: 0; font: 600 10px/1.2 var(--ui-font-ui); letter-spacing: .04em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.chb-fixture { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 4px 0; }
+.chb-side { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+.chb-side b { font: 600 10.5px/1.25 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); text-align: center; }
+.chb-badge {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 42px;
+  border-radius: 8px 8px 10px 10px;
+  background: linear-gradient(165deg, var(--crest, #c81d29), #180d0f);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .18), 0 6px 14px rgba(0, 0, 0, .4);
+  font: 800 11px/1 var(--ui-font-ui);
+  color: #fff;
+}
+.chb-badge.is-away { background: linear-gradient(165deg, #2b2f3a, #12131a); }
+.chb-vs { font: 700 11px/1 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.chb-next-meta { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.chb-next-meta li { display: flex; align-items: center; gap: 5px; font: 500 10px/1.3 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.chb-next-meta .chb-i { width: 12px; height: 12px; color: var(--mof-faint, #9c8b7e); }
+
+.chb-result-list, .chb-fixture-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.chb-result-list li, .chb-fixture-list li { display: grid; align-items: center; gap: 7px; padding: 4px 0; border-bottom: 1px solid rgba(255, 236, 220, .05); }
+.chb-result-list li:last-child, .chb-fixture-list li:last-child { border-bottom: 0; }
+.chb-result-list li { grid-template-columns: 15px minmax(0, 1fr) auto 18px; }
+.chb-fixture-list li { grid-template-columns: 15px minmax(0, 1fr) auto; }
+.chb-ha { font: 600 9.5px/1 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.chb-opp { font: 600 10.5px/1.3 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chb-score { font: 700 11px/1 var(--ui-font-ui); color: #fff; font-variant-numeric: tabular-nums; }
+.chb-result-list i { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 4px; font: 700 8.5px/1 var(--ui-font-ui); font-style: normal; }
+.chb-result-list i[data-tone="w"] { background: rgba(120, 180, 60, .26); color: #d3efa0; }
+.chb-result-list i[data-tone="d"] { background: rgba(200, 170, 90, .2); color: #f0d79a; }
+.chb-result-list i[data-tone="l"] { background: rgba(200, 60, 60, .26); color: #ffb3b6; }
+.chb-when { display: grid; justify-items: end; font: 600 10px/1.2 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); white-space: nowrap; }
+.chb-when small { font: 500 9px/1.2 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+
+/* ---- shared bits ---- */
+.chb-none { margin: 0; font: 500 10.5px/1.4 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.chb-note { margin: 0; font: 500 10px/1.4 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.chb-copy { margin: 0; font: 500 11.5px/1.5 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.chb-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.chb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(228, 32, 46, .5);
+  background: linear-gradient(180deg, rgba(228, 32, 46, .9), rgba(168, 16, 26, .96));
+  color: #fff;
+  font: 700 10.5px/1 var(--ui-font-ui);
+  white-space: nowrap;
+}
+.chb-btn.is-quiet { border-color: rgba(255, 236, 220, .18); background: rgba(255, 236, 220, .06); color: var(--mof-ink, #f6eee3); }
+.chb-btn.is-quiet:hover { border-color: rgba(228, 32, 46, .5); }
+.chb-empty-wide { grid-column: span 12; align-items: flex-start; }
+.chb-empty-wide h3 { margin: 0; display: flex; align-items: center; gap: 8px; font: 700 14px/1.2 var(--ui-font-ui); }
+.chb-empty-wide p { margin: 0; max-width: 60ch; font: 500 11.5px/1.5 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+
+/* lists inside the secondary rooms */
+.chb-minutes, .chb-gates, .chb-directors, .chb-vacancies, .chb-honours, .chb-story { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.chb-minutes li { display: grid; gap: 2px; padding: 5px 0; border-bottom: 1px solid rgba(255, 236, 220, .05); }
+.chb-minutes small { font: 600 9px/1 var(--ui-font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.chb-minutes span { font: 500 10.5px/1.4 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.chb-minutes i { font: 600 9.5px/1.2 var(--ui-font-ui); font-style: normal; color: var(--mof-faint, #9c8b7e); }
+.chb-gates li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid rgba(255, 236, 220, .05); font: 500 10.5px/1.3 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.chb-gates li b { font-weight: 600; color: var(--mof-soft, #c6b6a8); font-variant-numeric: tabular-nums; }
+.chb-gates li em { font-style: normal; font-weight: 700; color: #cfee92; }
+.chb-directors li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid rgba(255, 236, 220, .05); font: 600 10.5px/1.3 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.chb-directors li i { font: 500 9.5px/1.3 var(--ui-font-ui); font-style: normal; color: var(--mof-faint, #9c8b7e); }
+.chb-vacancies li { font: 500 10.5px/1.35 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); padding: 3px 0; border-bottom: 1px solid rgba(255, 236, 220, .05); }
+.chb-honours li { display: grid; gap: 2px; padding: 5px 0; border-bottom: 1px solid rgba(255, 236, 220, .05); }
+.chb-honours b { font: 600 11px/1.3 var(--ui-font-ui); color: #f3d489; }
+.chb-honours span { font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.chb-story li { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 10px; padding: 5px 0; border-bottom: 1px solid rgba(255, 236, 220, .05); }
+.chb-story small { font: 600 9.5px/1.35 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.chb-story span { font: 500 10.5px/1.4 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+
+.chb-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chb-table caption { padding: 0 0 6px; text-align: left; font: 500 10px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.chb-table-slim { table-layout: fixed; }
+.chb-table-slim thead th:nth-child(1), .chb-table-slim tbody td:nth-child(1) { width: 36px; }
+.chb-table-slim thead th:nth-child(3), .chb-table-slim tbody td:nth-child(3) { width: 56px; }
+.chb-table-slim thead th:nth-child(4), .chb-table-slim tbody td:nth-child(4) { width: 64px; }
+.chb-table thead th { padding: 5px 8px; text-align: left; font: 700 8.5px/1 var(--ui-font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); border-bottom: 1px solid rgba(255, 236, 220, .1); }
+.chb-table tbody th { padding: 5px 8px; text-align: left; font: 600 10.5px/1.3 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
+.chb-table tbody td { padding: 5px 8px; font: 500 10.5px/1.3 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.chb-table tbody tr { border-bottom: 1px solid rgba(255, 236, 220, .05); }
+
+/* the room brings its own header */
+#homeScreen.mof-on[data-mof-page="club"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="club"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
+#homeScreen.mof-on[data-mof-page="club"] #clubPage .arrival-brief,
+#homeScreen.mof-on[data-mof-page="club"] #clubPage .desk-alert,
+#homeScreen.mof-on[data-mof-page="club"] #clubPage > .life-desk > footer { display: none; }
+#homeScreen.mof-on[data-mof-page="club"] #clubPage > .life-desk > p[role="status"] {
+  margin: 0 0 8px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(240, 163, 90, .34);
+  background: rgba(180, 90, 30, .16);
+  font: 600 11px/1.35 var(--ui-font-ui);
+  color: #ffd9b8;
+}
+#homeScreen.mof-on[data-mof-page="club"] #clubPage > .life-desk > p[role="status"]:empty { display: none; }
+
+/* ---- stacked desks ---- */
+@media (max-width: 1240px) {
+  .chb-hero { grid-column: span 12; }
+  .chb-conf-stack { grid-column: span 12; }
+  .chb-card, .chb-grid-2 .chb-card { grid-column: span 6; }
+  .chb-next, .chb-results, .chb-fixtures { grid-column: span 6; }
+  .chb-fixtures { grid-column: span 12; }
+  .chb-wide, .chb-grid-2 .chb-wide { grid-column: span 12; }
+}
+@media (max-width: 900px) {
+  #homeScreen.mof-on[data-mof-page="club"] #clubPage { padding: 82px 12px 112px; }
+  .chb-card, .chb-grid-2 .chb-card, .chb-next, .chb-results, .chb-fixtures { grid-column: span 12; }
+  .chb-conf-stack { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .chb-title h1 { font-size: 24px; }
+  .chb-tabs button { padding: 7px 10px; font-size: 10.5px; }
+  .chb-hero-in { padding: 12px; gap: 10px; }
+  .chb-hero-text h2 { font-size: 21px; }
+  .chb-hero-chips { width: 100%; margin-left: 0; }
+  .chb-crest.is-lg { width: 50px; height: 56px; }
+  .chb-crest.is-lg b { font-size: 26px; }
+  .chb-result-list li { grid-template-columns: 15px minmax(0, 1fr) auto 18px; }
+  .chb-table thead th:nth-child(4), .chb-table tbody td:nth-child(4) { display: none; }
 }
 </style>
 </head>
@@ -28263,6 +28649,596 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
 })(typeof window === 'undefined' ? globalThis : window);
 
 ;
+/* ===== club-hub.js ===== */
+/* The Club Hub — the club as its own front door: who it is, how it is doing,
+   what the board expects and what happens next. Everything here is read from
+   the career; nothing is stored on this page except which tab is open. */
+(function (g) {
+  'use strict';
+
+  const U = () => g.TLClubUI || {};
+  const W = () => g.TLManagerLife || {};
+  const esc = (v) => (U().esc ? U().esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+  const money = (n) => (W().money ? W().money(Number(n) || 0) : 'L' + Math.round(Number(n) || 0).toLocaleString('en-GB'));
+  const dayText = (d) => { try { return W().date(Number(d)); } catch { return String(d); } };
+  const safe = (fn, fallback) => { try { const v = fn(); return v == null ? fallback : v; } catch { return fallback; } };
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const ordinal = (n) => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+  const TABS = [['overview', 'Overview'], ['board', 'Board'], ['staff', 'Staff'], ['facilities', 'Facilities'], ['vision', 'Club Vision'], ['academy', 'Academy'], ['history', 'History']];
+
+  const PATHS = {
+    shield: 'M12 3.2 19.6 6v5.6c0 4.7-3.2 7.7-7.6 8.9-4.4-1.2-7.6-4.2-7.6-8.9V6Z',
+    fleet: 'M4.4 12.6h15.2l-1.8 6.2H6.2ZM7.6 12.6V8.4a1.8 1.8 0 0 1 1.8-1.8h5.2a1.8 1.8 0 0 1 1.8 1.8v4.2M12 3.4v3.2',
+    money: 'M3.8 7.4h13.4a2 2 0 0 1 2 2v7.2a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2ZM6.6 7.4V5.8a1.6 1.6 0 0 1 2-1.6l9 2M10.5 13.1h.02',
+    target: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 16.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4M12 13.4a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8',
+    calendar: 'M4.2 6.6h15.6v12.2a1.8 1.8 0 0 1-1.8 1.8H6a1.8 1.8 0 0 1-1.8-1.8ZM4.2 10.4h15.6M8.2 4.2v3.4M15.8 4.2v3.4',
+    clock: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 7.6V12l3 1.8',
+    pin: 'M12 20.6s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10M12 13.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2',
+    chevron: 'M9.4 5.6 15.8 12l-6.4 6.4',
+    check: 'M5 12.6 9.6 17.2 19 7.8',
+    dot: 'M12 18.4a6.4 6.4 0 1 0 0-12.8 6.4 6.4 0 0 0 0 12.8',
+    trend: 'M3.8 16.4 9 11l3.4 3.4 7.2-7.2M15.4 7.2h4.4v4.4',
+    shirt: 'M9.2 4.2 5.4 5.8 3 10.6l3.6 2 1.4-2.4-1 12q5 .9 10 0l-1-12 1.4 2.4 3.6-2-2.4-4.8-3.8-1.6q-3.4 2.6-6.8 0Z',
+    ball: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 8l3.2 2.3-1.2 3.8h-4L8.8 10.3ZM12 3.8v4.2M5.2 9.4l3.6.9M18.8 9.4l-3.6.9M7.4 18.6l2.4-3.2M16.6 18.6l-2.4-3.2',
+    globe: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M3.8 12h16.4M12 3.6c2.4 2.4 3.6 5.2 3.6 8.4s-1.2 6-3.6 8.4c-2.4-2.4-3.6-5.2-3.6-8.4s1.2-6 3.6-8.4Z',
+    users: 'M9.4 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M2.8 19.6v-1.2a4.6 4.6 0 0 1 4.6-4.6h4a4.6 4.6 0 0 1 4.6 4.6v1.2M16.4 5.2a3.2 3.2 0 0 1 0 6.2M17.6 13.9a4.6 4.6 0 0 1 3.6 4.5v1.2',
+    stair: 'M4.6 19.4V14h4.8v-4.4H14V5.2h5.4',
+    trophy: 'M8.4 4.4h7.2v3.6a3.6 3.6 0 0 1-7.2 0ZM8.4 5.6H5.6v1.6a3 3 0 0 0 2.8 3M15.6 5.6h2.8v1.6a3 3 0 0 1-2.8 3M12 12.4v4.2M8.6 19.6h6.8'
+  };
+  const ico = (name, cls) => `<svg class="chb-i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${PATHS[name] || PATHS.dot}"/></svg>`;
+
+  const view = { tab: 'overview' };
+  const set = (patch) => Object.assign(view, patch || {});
+  const reset = () => { view.tab = 'overview'; };
+
+  /* ---------- reading the career ---------- */
+  function clubNation(s) {
+    if (!s.club) return s.profile.nation;
+    if (s.club.owner) return s.club.promise?.nation || s.profile.nation;
+    const nations = W().nations || {};
+    return Object.keys(nations).find((k) => (nations[k] || []).includes(s.club.name)) || s.profile.nation;
+  }
+  function roster(s) {
+    const pool = W().pool || [];
+    return (s.roster || []).map((id) => pool.find((p) => p.id === id)).filter(Boolean);
+  }
+  function abilityOf(p) {
+    try {
+      const fn = g.TLClubProfile?.ability;
+      if (fn) return fn(p);
+    } catch {}
+    const D = g.TLData;
+    if (!D?.ROLE_WEIGHTS || !p.attrs) return 0;
+    const w = D.ROLE_WEIGHTS[p.pos === 'CB' ? 'DC' : p.pos];
+    if (!w) return 0;
+    return Math.round(100 * w(p.attrs) / w(new Proxy({}, { get: () => 20 })));
+  }
+  function tableRow(s, nation) {
+    const rows = safe(() => W().table(nation, s.day), []) || [];
+    return { rows, row: rows.find((r) => r.name === s.club?.name) || null };
+  }
+  function colours(s) {
+    const clubs = safe(() => g.TLData?.CLUBS, []) || [];
+    const found = clubs.find((c) => c.name === s.club?.name);
+    return { primary: found?.primary || '#c81d29', secondary: found?.secondary || '#f6eee3' };
+  }
+  function honours(s) {
+    const club = s.club;
+    const out = [];
+    for (const season of s.seasonBook || []) {
+      const national = season.nations?.[clubNation(s)];
+      for (const a of [...(national?.honours || []), ...(season.cupAwards || [])]) {
+        if ((a.club || a.name) === club?.name) out.push({ season: `${season.year}/${String(season.year + 1).slice(-2)}`, title: a.title, level: a.level || '' });
+      }
+    }
+    return out;
+  }
+  function ledger(s) { return safe(() => g.TLMatchesDesk?.ledger(s), { played: [], ahead: [] }) || { played: [], ahead: [] }; }
+  function result(entry, club) {
+    const own = entry.own === 0 ? entry.score[0] : entry.score[1];
+    const other = entry.own === 0 ? entry.score[1] : entry.score[0];
+    return { tone: own > other ? 'w' : own === other ? 'd' : 'l', score: `${own}–${other}`, opponent: entry.own === 0 ? entry.host : entry.team, home: entry.own === 0 };
+  }
+
+  function read(s) {
+    const club = s.club;
+    const nation = clubNation(s);
+    const { rows, row } = tableRow(s, nation);
+    const team = roster(s);
+    const contracts = Object.values(s.contracts || {});
+    const wages = contracts.reduce((n, c) => n + (c.wage || 0), 0);
+    const staff = safe(() => g.TLStaffOffice?.read(s), null);
+    const staffWages = staff ? Object.values(staff.members || {}).reduce((n, m) => n + (m.wage || 0), 0) : 0;
+    const ground = safe(() => g.TLEstate?.venue(s), null);
+    const gov = club?.governance || null;
+    const promise = club?.promise || null;
+    const reserve = promise?.reserve != null ? promise.reserve : Math.ceil((s.fund || 0) * 0.75);
+    const target = promise?.target != null ? promise.target : null;
+    const book = ledger(s);
+    const played = book.played.slice().sort((a, b) => (a.day || 0) - (b.day || 0));
+    const ahead = book.ahead.slice().sort((a, b) => (a.day || 0) - (b.day || 0));
+    const last = played.slice(-5).reverse().map((e) => ({ ...result(e, club), day: e.day, comp: e.comp }));
+    const formPoints = last.reduce((n, r) => n + (r.tone === 'w' ? 3 : r.tone === 'd' ? 1 : 0), 0);
+    const meeting = (s.plans || []).filter((p) => ['mandate', 'decision', 'foundersMeeting', 'licence'].includes(p.kind) && p.due >= s.day).sort((a, b) => a.due - b.due)[0] || null;
+    const colour = colours(s);
+    const profile = safe(() => (g.TLKit?.current ? g.TLKit.current(s) : []), []) || [];
+    return { club, nation, rows, row, team, contracts, wages, staff, staffWages, ground, gov, promise, reserve, target, played, ahead, last, formPoints, meeting, colour, lists: profile };
+  }
+
+  /* confidence is the board's reading of the season so far: position against
+     its own target, the bank against its reserve, and the run of results */
+  function confidence(ctx) {
+    const lines = [];
+    let score = 45;
+    if (ctx.row && ctx.target) {
+      const inside = ctx.row.rank <= ctx.target;
+      score += inside ? 22 : ctx.row.rank <= ctx.target + 3 ? 6 : -8;
+      lines.push({ tone: inside ? 'good' : 'warn', text: inside ? `${ordinal(ctx.row.rank)} in the league — inside the top-${ctx.target} the board asked for` : `${ordinal(ctx.row.rank)} in the league — the board asked for a top-${ctx.target} finish` });
+    } else if (ctx.row) {
+      score += 4;
+      lines.push({ tone: 'info', text: `${ordinal(ctx.row.rank)} after ${ctx.row.p} matches, with no league target on file` });
+    } else {
+      lines.push({ tone: 'info', text: 'The league campaign has not produced a table position yet' });
+    }
+    const fund = Number(ctx.fundNow || 0);
+    if (fund >= ctx.reserve) {
+      score += 12;
+      lines.push({ tone: 'good', text: `${money(fund)} in the club account — ${money(fund - ctx.reserve)} above the board's reserve` });
+    } else {
+      score -= 16;
+      lines.push({ tone: 'warn', text: `${money(fund)} in the club account — ${money(ctx.reserve - fund)} short of the board's reserve` });
+    }
+    if (ctx.last.length >= 3) {
+      const ratio = ctx.formPoints / (ctx.last.length * 3);
+      score += Math.round((ratio - 0.5) * 18);
+      lines.push({ tone: ratio >= 0.6 ? 'good' : ratio >= 0.35 ? 'info' : 'warn', text: `${ctx.formPoints} points from the last ${ctx.last.length} matches` });
+    } else if (ctx.played.length) {
+      lines.push({ tone: 'info', text: `${ctx.played.length} matches played so far` });
+    }
+    if (ctx.wages > 0) {
+      const weeks = ctx.wages ? Math.floor(fund / ctx.wages) : 0;
+      if (weeks >= 8) score += 6; else if (weeks < 4) score -= 10;
+      lines.push({ tone: weeks >= 8 ? 'good' : weeks >= 4 ? 'info' : 'warn', text: `${money(ctx.wages)} a week in wages — ${weeks} weeks covered by the current balance` });
+    }
+    score = clamp(score, 5, 96);
+    return { score, mood: score >= 70 ? 'pleased' : score >= 50 ? 'steady' : 'concerned', lines: lines.slice(0, 4) };
+  }
+
+  function objectives(ctx) {
+    const out = [];
+    const promise = ctx.promise;
+    if (promise) {
+      if (promise.answer === 'budget') out.push({ text: `Keep ${money(promise.reserve)} in the club account`, done: (ctx.fundNow || 0) >= promise.reserve, note: `Balance ${money(ctx.fundNow || 0)}` });
+      else if (promise.answer === 'academy') out.push({ text: 'Have an under-22 player in the first team', done: ctx.team.some((p) => p.age <= 21), note: `${ctx.team.filter((p) => p.age <= 21).length} in the squad` });
+      else out.push({ text: `Finish in the top ${promise.target}`, done: !!(ctx.row && ctx.row.rank <= promise.target), note: ctx.row ? `${ordinal(ctx.row.rank)} as it stands` : 'Season not started' });
+    } else if (ctx.target != null) {
+      out.push({ text: `Finish in the top ${ctx.target}`, done: !!(ctx.row && ctx.row.rank <= ctx.target), note: ctx.row ? `${ordinal(ctx.row.rank)} as it stands` : 'Season not started' });
+    }
+    out.push({ text: 'Stay inside the wage bill', done: !ctx.wages || (ctx.fundNow || 0) >= ctx.wages * 4, note: ctx.wages ? `${money(ctx.wages)} a week` : 'No wages on file' });
+    out.push({ text: 'Keep the club in the black', done: (ctx.fundNow || 0) > 0, note: (ctx.fundNow || 0) > 0 ? 'Accounts positive' : 'Attention needed' });
+    if (ctx.rows.length) out.push({ text: 'Stay in the top half', done: !!(ctx.row && ctx.row.rank <= Math.ceil(ctx.rows.length / 2)), note: ctx.row ? `${ordinal(ctx.row.rank)} of ${ctx.rows.length}` : 'No position yet' });
+    else out.push({ text: 'Enter a league', done: false, note: 'No competition entered' });
+    return out.slice(0, 4);
+  }
+
+  /* ---------- pieces ---------- */
+  function initials(name) {
+    const words = String(name || '').replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return 'FC';
+    return (words.length > 1 ? words.slice(0, 3).map((w) => w[0]) : [words[0].slice(0, 2)]).join('').toUpperCase();
+  }
+
+  function crest(s, size) {
+    const c = colours(s);
+    return `<span class="chb-crest${size === 'lg' ? ' is-lg' : ''}" style="--crest:${c.primary};--crest-ink:${c.secondary}" aria-hidden="true"><b>${esc(initials(s.club?.name))}</b></span>`;
+  }
+  function cardHead(title, icon, to) {
+    return `<header class="chb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="chb-link" data-life="go" data-v="${to}" aria-label="${esc(title)} — open">${ico('chevron')}</button>` : ''}</header>`;
+  }
+  function bar(pct, segs) {
+    if (segs) return `<span class="chb-segs" role="img" aria-label="${Math.round(pct)} percent">${Array.from({ length: 10 }, (_, i) => `<i data-on="${i < Math.round(pct / 10) ? 1 : 0}"></i>`).join('')}</span>`;
+    return `<span class="chb-bar" role="img" aria-label="${Math.round(pct)} percent"><i style="width:${clamp(pct, 0, 100)}%"></i></span>`;
+  }
+  function empty(text, action) {
+    return `<p class="chb-none">${esc(text)}</p>${action ? `<button type="button" class="chb-btn is-quiet" data-life="go" data-v="${action[0]}">${esc(action[1])}</button>` : ''}`;
+  }
+
+  /* ---------- overview cards ---------- */
+  function hero(s, ctx) {
+    const art = U().art ? U().art('quayside') : '';
+    const status = ctx.club?.owner ? 'Founder-owned club' : 'Board-run club';
+    return `<section class="chb-hero" aria-label="${esc(ctx.club?.name || 'Club')}">
+      <div class="chb-hero-art" aria-hidden="true">${art}</div>
+      <div class="chb-hero-in">
+        ${crest(s, 'lg')}
+        <div class="chb-hero-text">
+          <h2>${esc(ctx.club?.name || 'No club')}</h2>
+          <p class="chb-hero-meta">${esc(ctx.nation)}${ctx.club?.stadium ? ' · ' + esc(ctx.club.stadium) : ''}</p>
+          <p class="chb-hero-sub">${esc(ctx.club?.nick || 'The first team')} · ${ctx.club?.founded ? 'Est. ' + esc(ctx.club.founded) : status}</p>
+          <div class="chb-hero-chips">
+            <span>${esc(ctx.row ? ordinal(ctx.row.rank) + ' in the league' : 'No table position')}</span>
+            <span>${ctx.team.length} players</span>
+            <span>${money(ctx.fundNow)}</span>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function confidenceCard(ctx) {
+    const conf = ctx.conf;
+    return `<section class="chb-card chb-confidence">
+      ${cardHead('Board & Club Confidence', 'shield')}
+      <div class="chb-conf-row">${bar(conf.score, true)}<b>${conf.score}%</b></div>
+      <ul class="chb-conf-list">${conf.lines.map((l) => `<li data-tone="${l.tone}">${ico(l.tone === 'warn' ? 'dot' : 'check')}${esc(l.text)}</li>`).join('')}</ul>
+    </section>`;
+  }
+
+  function meetingCard(ctx) {
+    const m = ctx.meeting;
+    return `<section class="chb-card chb-meeting">
+      ${cardHead('Board Meeting', 'calendar', 'vision')}
+      ${m ? `<p class="chb-meeting-when">${esc(dayText(m.due))}</p>` : '<p class="chb-meeting-when">None scheduled</p>'}
+      <p class="chb-meeting-agenda">${m ? esc({ mandate: 'Agenda: league progress, the bank balance and the squad plan', decision: 'Agenda: a board decision is waiting for you', licence: 'Agenda: licensing and registration', foundersMeeting: 'Agenda: the founders meet' }[m.kind] || 'Agenda: review performance') : 'The board writes when it wants to meet. Progress the calendar and the next review will appear.'}</p>
+      <button type="button" class="chb-btn is-quiet" data-life="go" data-v="vision">Open the boardroom</button>
+    </section>`;
+  }
+
+  function detailsCard(ctx) {
+    const r = ctx.row;
+    const facts = r ? [
+      ['Division', ctx.nation],
+      ['Position', `${ordinal(r.rank)} of ${ctx.rows.length}`],
+      ['Matches played', `${r.p}`],
+      ['W / D / L', `${r.w} / ${r.d} / ${r.l}`],
+      ['Goals for', `${r.gs}`],
+      ['Goals against', `${r.gc}`],
+      ['Goal difference', `${r.gd > 0 ? '+' : ''}${r.gd}`]
+    ] : [
+      ['Division', ctx.nation],
+      ['Squad', `${ctx.team.length}`],
+      ['Wage bill', ctx.wages ? `${money(ctx.wages)}/wk` : 'No wages'],
+      ['Ground', ctx.ground?.name || ctx.club?.stadium || 'None'],
+      ['Founded', ctx.club?.founded ? String(ctx.club.founded) : '·']
+    ];
+    const form = (r?.form || []).slice(-5);
+    return `<section class="chb-card chb-details">
+      ${cardHead('Club Details', 'shield', 'league')}
+      <dl class="chb-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${form.length ? `<div class="chb-form"><small>Form (last ${form.length})</small>${form.map((f) => `<i data-tone="${f === 'W' ? 'w' : f === 'D' ? 'd' : 'l'}">${f}</i>`).join('')}</div>` : ''}
+    </section>`;
+  }
+
+  function financeCard(ctx) {
+    const fund = ctx.fundNow || 0;
+    const parts = [
+      ['Wages', ctx.wages, '#c81d29'],
+      ['Staff', ctx.staffWages, '#8a1420'],
+      ['Ground', ctx.ground && !ctx.ground.owned ? 900 : 0, '#5c3b1e']
+    ].filter(([k, v]) => v > 0);
+    const total = parts.reduce((n, p) => n + p[1], 0) || 1;
+    return `<section class="chb-card chb-finance">
+      ${cardHead('Club Finances', 'money', 'finance')}
+      <p class="chb-balance"><small>Club balance</small><b>${money(fund)}</b></p>
+      <div class="chb-split">
+        <div><small>Out each week</small><b>${total ? money(total) : 'Nothing on file'}</b></div>
+        <div><small>Board reserve</small><b>${money(ctx.reserve)}</b></div>
+      </div>
+      <ul class="chb-money-list">${parts.length ? parts.map(([label, value]) => `<li><span>${esc(label)}</span>${bar(value / total * 100)}<b>${Math.round(value / total * 100)}%</b></li>`).join('') : '<li class="chb-none">No wages or ground costs are on file yet.</li>'}</ul>
+    </section>`;
+  }
+
+  function objectivesCard(ctx) {
+    return `<section class="chb-card chb-objectives">
+      ${cardHead('Season Objectives', 'target', 'vision')}
+      <ul class="chb-objectives-list">${ctx.objectives.map((o) => `<li data-done="${o.done ? 1 : 0}"><span class="chb-tick">${ico(o.done ? 'check' : 'dot')}</span><span class="chb-obj-text">${esc(o.text)}<small>${esc(o.note)}</small></span></li>`).join('')}</ul>
+    </section>`;
+  }
+
+  function identityCard(s, ctx) {
+    const c = colours(s);
+    const shirt = (label, fill, ink) => `<figure class="chb-shirt"><svg viewBox="0 0 42 38" aria-hidden="true"><path d="m14 2-8 3-5 9 7 4 3-5-1 22q11 2 22 0l-1-22 3 5 7-4-5-9-8-3q-7 6-14 0Z" fill="${fill}" stroke="${ink}" stroke-width="1.1"/><path d="m15 2 6 6 6-6" fill="none" stroke="${ink}" stroke-width="1.1"/></svg><figcaption>${label}</figcaption></figure>`;
+    return `<section class="chb-card chb-identity">
+      ${cardHead('Kit & Identity', 'shirt', 'kitOffice')}
+      <div class="chb-shirts">${shirt('Home', c.primary, c.secondary)}${shirt('Away', c.secondary, c.primary)}</div>
+      <p class="chb-identity-line">${esc(ctx.club?.emblem || '◇')} ${esc(ctx.club?.nick || ctx.club?.name || '')}</p>
+      <p class="chb-identity-note">${ctx.lists.length ? `${ctx.lists.length} ${ctx.lists.length === 1 ? 'list' : 'lists'} filed this season` : 'No match list filed yet'}</p>
+    </section>`;
+  }
+
+  function nextMatchCard(ctx) {
+    const next = ctx.ahead[0] || null;
+    if (!next) return `<section class="chb-card chb-next">${cardHead('Next Match', 'ball', 'fixtures')}${empty('No fixture is scheduled. Enter a competition or arrange a friendly.', ['fixtures', 'Open fixtures'])}</section>`;
+    const home = next.own === 0;
+    const opponent = home ? next.host : next.team;
+    return `<section class="chb-card chb-next">
+      ${cardHead('Next Match', 'ball', 'fixtures')}
+      <p class="chb-next-comp">${esc(next.comp || 'Friendly')}${next.matchday ? ' · Matchday ' + esc(next.matchday) : ''}</p>
+      <div class="chb-fixture">
+        <div class="chb-side"><span class="chb-badge" style="--crest:${colours({ club: { name: ctx.club?.name } }).primary}">${esc((ctx.club?.name || '?').slice(0, 3).toUpperCase())}</span><b>${esc(ctx.club?.name || '')}</b></div>
+        <span class="chb-vs">v</span>
+        <div class="chb-side"><span class="chb-badge is-away">${esc(opponent.slice(0, 3).toUpperCase())}</span><b>${esc(opponent)}</b></div>
+      </div>
+      <ul class="chb-next-meta">
+        <li>${ico('calendar')}${esc(dayText(next.day))}</li>
+        <li>${ico('clock')}${esc(next.kickoff || '15:00')}</li>
+        <li>${ico('pin')}${esc(home ? (ctx.ground?.name || ctx.club?.stadium || 'Home') : 'Away at ' + opponent)}</li>
+      </ul>
+    </section>`;
+  }
+
+  function resultsCard(ctx) {
+    const rows = ctx.last.slice(0, 5);
+    return `<section class="chb-card chb-results">
+      ${cardHead('Recent Results', 'trend', 'fixtures')}
+      ${rows.length ? `<ul class="chb-result-list">${rows.map((r) => `<li><span class="chb-ha">${r.home ? 'H' : 'A'}</span><span class="chb-opp">${esc(r.opponent)}</span><b class="chb-score">${r.score}</b><i data-tone="${r.tone}">${r.tone.toUpperCase()}</i></li>`).join('')}</ul>`
+        : empty('No match has been played yet. The first result lands here.', ['fixtures', 'Open fixtures'])}
+    </section>`;
+  }
+
+  function fixturesCard(ctx) {
+    const rows = ctx.ahead.slice(1, 4);
+    return `<section class="chb-card chb-fixtures">
+      ${cardHead('Next 3 Fixtures', 'calendar', 'fixtures')}
+      ${rows.length ? `<ul class="chb-fixture-list">${rows.map((f) => `<li><span class="chb-ha">${f.own === 0 ? 'H' : 'A'}</span><span class="chb-opp">${esc(f.own === 0 ? f.host : f.team)}</span><span class="chb-when">${esc(dayText(f.day))}<small>${esc(f.kickoff || '15:00')}</small></span></li>`).join('')}</ul>`
+        : empty('No fixtures ahead. The calendar is clear.', ['fixtures', 'Open fixtures'])}
+    </section>`;
+  }
+
+  function overview(s, ctx) {
+    return `<div class="chb-grid">
+      ${hero(s, ctx)}
+      <div class="chb-conf-stack">${confidenceCard(ctx)}${meetingCard(ctx)}</div>
+      ${detailsCard(ctx)}
+      ${financeCard(ctx)}
+      ${objectivesCard(ctx)}
+      ${identityCard(s, ctx)}
+      ${nextMatchCard(ctx)}
+      ${resultsCard(ctx)}
+      ${fixturesCard(ctx)}
+    </div>`;
+  }
+
+  /* ---------- the other rooms ---------- */
+  function boardRoom(s, ctx) {
+    const minutes = ctx.gov?.minutes || [];
+    const gates = ctx.gov?.gates || [];
+    return `<div class="chb-grid chb-grid-2">
+      ${confidenceCard(ctx)}
+      <section class="chb-card">
+        ${cardHead('The mandate', 'target', 'vision')}
+        ${ctx.promise ? `<dl class="chb-facts">
+            <div><dt>Set by</dt><dd>${esc(ctx.promise.maker || 'The board')}</dd></div>
+            <div><dt>Set on</dt><dd>${esc(dayText(ctx.promise.day))}</dd></div>
+            <div><dt>Priority</dt><dd>${esc({ budget: 'Protect the budget', academy: 'Build through the academy', promotion: 'Compete for the target' }[ctx.promise.answer] || 'League progress')}</dd></div>
+            <div><dt>Reserve</dt><dd>${money(ctx.promise.reserve)}</dd></div>
+            <div><dt>League target</dt><dd>${ctx.promise.target ? 'Top ' + ctx.promise.target : 'None set'}</dd></div>
+          </dl>` : empty('No written mandate. The board reviews the club on results and the accounts.')}
+      </section>
+      <section class="chb-card">
+        ${cardHead('Board minutes', 'shield')}
+        ${minutes.length ? `<ul class="chb-minutes">${minutes.slice(0, 6).map((m) => `<li><small>${esc(dayText(m.day))}</small><span>${esc(m.text)}</span>${m.votes?.length ? `<i>${m.votes.filter((v) => v.yes).length} for · ${m.votes.filter((v) => !v.yes).length} against</i>` : ''}</li>`).join('')}</ul>` : empty('No board motion has been recorded in this career.', ['vision', 'Open the boardroom'])}
+      </section>
+      <section class="chb-card">
+        ${cardHead('Gate receipts', 'fleet')}
+        ${gates.length ? `<ul class="chb-gates">${gates.slice(0, 5).map((x) => `<li><span>${esc(x.opponent)}</span><b>${Number(x.attendance || 0).toLocaleString('en-GB')} / ${Number(x.capacity || 0).toLocaleString('en-GB')}</b><em>${money(x.net)}</em></li>`).join('')}</ul>` : empty('No home gate has been recorded yet.')}
+      </section>
+      <section class="chb-card">
+        ${cardHead('Directors', 'users', 'vision')}
+        ${ctx.gov?.members?.length ? `<ul class="chb-directors">${ctx.gov.members.map((m, i) => `<li><span>${esc(safe(() => g.TLBoardroom.person(s, m.i).name, 'Director ' + (i + 1)))}</span><i>${m.seat ? 'One vote' : 'No vote'}</i></li>`).join('')}</ul>` : empty('The register is held in the boardroom.', ['vision', 'Open the boardroom'])}
+      </section>
+    </div>`;
+  }
+
+  function staffRoom(s, ctx) {
+    const members = ctx.staff ? Object.entries(ctx.staff.members || {}) : [];
+    const specs = safe(() => g.TLStaffOffice?.specs, []) || [];
+    const vacancies = specs.map((spec, i) => ({ spec, i })).filter(({ i }) => !ctx.staff?.members?.[i]);
+    return `<div class="chb-grid chb-grid-2">
+      <section class="chb-card chb-wide">
+        ${cardHead('Backroom team', 'users', 'staff')}
+        ${members.length ? `<table class="chb-table"><thead><tr><th scope="col">Staff</th><th scope="col">Role</th><th scope="col">Responsibility</th><th scope="col">Wage</th><th scope="col">Review</th></tr></thead><tbody>
+          ${members.map(([i, m]) => {
+            const spec = specs[Number(i)] || {};
+            return `<tr><th scope="row">${esc(m.name)}</th><td>${esc(spec.name || '')}</td><td>${esc(spec.duties?.[m.duty] || spec.duties?.[0] || '')}</td><td>${money(m.wage)}/wk</td><td>${m.end ? 'Contract to ' + esc(dayText(m.end)) : 'Open'}</td></tr>`;
+          }).join('')}</tbody></table>` : empty('No backroom staff are appointed. The work still falls to you until someone is hired.', ['staff', 'Open the staff office'])}
+      </section>
+      <section class="chb-card">
+        ${cardHead('Vacancies', 'users', 'staff')}
+        ${vacancies.length ? `<ul class="chb-vacancies">${vacancies.slice(0, 8).map(({ spec }) => `<li>${esc(spec.name)}</li>`).join('')}</ul><p class="chb-note">Every vacant role is work you carry yourself.</p>` : `<p class="chb-note">Every role is filled. ${members.length} staff on the books.</p>`}
+      </section>
+      <section class="chb-card">
+        ${cardHead('Staff costs', 'money', 'finance')}
+        <p class="chb-balance"><small>Staff wages</small><b>${money(ctx.staffWages)}<em>/wk</em></b></p>
+        <p class="chb-note">${ctx.staffWages ? 'Paid from club funds each week alongside player wages.' : 'Nothing is being paid to staff yet.'}</p>
+      </section>
+    </div>`;
+  }
+
+  function facilitiesRoom(s, ctx) {
+    const ground = ctx.ground;
+    const works = ctx.gov?.works || null;
+    const lease = ctx.gov?.lease || ctx.gov?.ground || null;
+    return `<div class="chb-grid chb-grid-2">
+      <section class="chb-card">
+        ${cardHead('Ground', 'pin', 'vision')}
+        <dl class="chb-facts">
+          <div><dt>Venue</dt><dd>${esc(ground?.name || ctx.club?.stadium || 'No venue')}</dd></div>
+          <div><dt>Capacity</dt><dd>${ground?.capacity ? Number(ground.capacity).toLocaleString('en-GB') : 'Not surveyed'}</dd></div>
+          <div><dt>Agreement</dt><dd>${ground?.owned ? 'Owned by the club' : lease?.until ? 'Until ' + dayText(lease.until) : 'Matchday hire'}</dd></div>
+          <div><dt>Surface</dt><dd>Grass</dd></div>
+        </dl>
+        ${ground ? '' : `<p class="chb-note">No ground agreement is active. The board votes on a venue before the club can host.</p><button type="button" class="chb-btn is-quiet" data-life="go" data-v="vision">Ask the board</button>`}
+      </section>
+      <section class="chb-card">
+        ${cardHead('Works in progress', 'stair', 'vision')}
+        ${works ? `<dl class="chb-facts"><div><dt>Project</dt><dd>${esc(works.kind)}</dd></div><div><dt>Ready</dt><dd>${esc(dayText(works.due))}</dd></div><div><dt>Cost</dt><dd>${money(works.cost)}</dd></div></dl>` : empty('No building work is under way. Extend the ground in the boardroom.', ['vision', 'Open the boardroom'])}
+      </section>
+      <section class="chb-card">
+        ${cardHead('Gate receipts', 'fleet')}
+        ${(ctx.gov?.gates || []).length ? `<ul class="chb-gates">${ctx.gov.gates.slice(0, 5).map((x) => `<li><span>${esc(x.opponent)}</span><b>${Number(x.attendance || 0).toLocaleString('en-GB')}</b><em>${money(x.net)}</em></li>`).join('')}</ul>` : empty('No gate money recorded yet.')}
+      </section>
+      <section class="chb-card">
+        ${cardHead('Matchday')}
+        <p class="chb-note">Squad registration, shirt numbers and competition lists are filed at the kit office. A filed list is what makes a player eligible.</p>
+        <button type="button" class="chb-btn is-quiet" data-life="go" data-v="kitOffice">Open registration</button>
+      </section>
+    </div>`;
+  }
+
+  function visionRoom(s, ctx) {
+    return `<div class="chb-grid chb-grid-2">
+      <section class="chb-card">
+        ${cardHead('Season objectives', 'target')}
+        <ul class="chb-objectives-list">${ctx.objectives.map((o) => `<li data-done="${o.done ? 1 : 0}"><span class="chb-tick">${ico(o.done ? 'check' : 'dot')}</span><span class="chb-obj-text">${esc(o.text)}<small>${esc(o.note)}</small></span></li>`).join('')}</ul>
+      </section>
+      ${confidenceCard(ctx)}
+      <section class="chb-card chb-wide">
+        ${cardHead('Board report', 'shield')}
+        <p class="chb-copy">${esc(ctx.club?.report || 'The board has not written a report yet. Results, the balance sheet and the squad plan all feed its next review.')}</p>
+        <div class="chb-actions">
+          <button type="button" class="chb-btn" data-life="go" data-v="vision">Open the boardroom</button>
+          <button type="button" class="chb-btn is-quiet" data-life="go" data-v="clubPromises">Promises made</button>
+          <button type="button" class="chb-btn is-quiet" data-life="go" data-v="finance">Club account</button>
+        </div>
+      </section>
+    </div>`;
+  }
+
+  function academyRoom(s, ctx) {
+    const young = ctx.team.filter((p) => p.age <= 21).sort((a, b) => a.age - b.age || abilityOf(b) - abilityOf(a));
+    return `<div class="chb-grid chb-grid-2">
+      <section class="chb-card chb-wide">
+        ${cardHead('Under-22 players', 'users', 'development')}
+        ${young.length ? `<table class="chb-table"><thead><tr><th scope="col">Player</th><th scope="col">Pos</th><th scope="col">Age</th><th scope="col">Ability</th><th scope="col">Value</th></tr></thead><tbody>
+          ${young.map((p) => `<tr><th scope="row">${esc(p.name)}</th><td>${esc(p.pos)}</td><td>${esc(p.age)}</td><td>${abilityOf(p)}</td><td>${money(p.value)}</td></tr>`).join('')}</tbody></table>`
+          : empty('No player under 22 is registered. Recruit young players or invite local talent.', ['scouting', 'Open scouting'])}
+      </section>
+      <section class="chb-card">
+        ${cardHead('The pathway', 'stair')}
+        <dl class="chb-facts">
+          <div><dt>Under-22s</dt><dd>${young.length}</dd></div>
+          <div><dt>Youngest</dt><dd>${young.length ? esc(young[0].name) + ' · ' + young[0].age : '·'}</dd></div>
+          <div><dt>Average age</dt><dd>${ctx.team.length ? (ctx.team.reduce((n, p) => n + p.age, 0) / ctx.team.length).toFixed(1) : '·'}</dd></div>
+        </dl>
+        <p class="chb-note">Development plans, loans and training focus live in Player Development.</p>
+        <button type="button" class="chb-btn is-quiet" data-life="go" data-v="development">Open development</button>
+      </section>
+    </div>`;
+  }
+
+  function historyRoom(s, ctx) {
+    const trophies = honours(s);
+    const story = [];
+    if (ctx.club?.appointed) story.push([dayText(ctx.club.appointed), ctx.club.owner ? 'Club founded' : 'You took charge']);
+    if (s.foundingRival) story.push(['Founding', `${s.foundingRival} were licensed in the same hearing`]);
+    const entry = Object.entries(s.entries || {}).find(([, x]) => x?.name === ctx.club?.name);
+    if (entry) story.push([`${entry[0]}/${String(Number(entry[0]) + 1).slice(-2)}`, 'League entry filed']);
+    for (const m of (ctx.gov?.minutes || []).slice(0, 3)) story.push([dayText(m.day), m.text]);
+    const w = ctx.played.filter((e) => {
+      const r = result(e, ctx.club?.name);
+      return r.tone === 'w';
+    }).length;
+    return `<div class="chb-grid chb-grid-2">
+      <section class="chb-card">
+        ${cardHead('Honours', 'trophy', 'succession')}
+        ${trophies.length ? `<ul class="chb-honours">${trophies.map((t) => `<li><b>${esc(t.title)}</b><span>${esc(t.season)}${t.level ? ' · ' + esc(t.level) : ''}</span></li>`).join('')}</ul>`
+          : empty('The cabinet is empty. The first trophy has not arrived yet.')}
+      </section>
+      <section class="chb-card">
+        ${cardHead('Record', 'trend')}
+        <dl class="chb-facts">
+          <div><dt>Matches played</dt><dd>${ctx.played.length}</dd></div>
+          <div><dt>Won</dt><dd>${w}</dd></div>
+          <div><dt>Trophies</dt><dd>${trophies.length}</dd></div>
+          <div><dt>Seasons</dt><dd>${(s.seasonBook || []).length || 'First'}</dd></div>
+        </dl>
+      </section>
+      <section class="chb-card chb-wide">
+        ${cardHead('League snapshot', 'trend', 'league')}
+        ${ctx.rows.length ? `<table class="chb-table chb-table-slim"><caption>${esc(ctx.nation)} · the table around the club</caption><thead><tr><th scope="col">#</th><th scope="col">Club</th><th scope="col">P</th><th scope="col">Pts</th></tr></thead><tbody>${ctx.rows.slice(0, 8).map((r) => `<tr${r.name === ctx.club?.name ? ' style="background:rgba(228,32,46,.14)"' : ''}><td>${r.rank}</td><th scope="row">${esc(r.name)}</th><td>${r.p}</td><td>${r.pts}</td></tr>`).join('')}</tbody></table>`
+          : empty('The league table fills once fixtures start. Enter a competition from Competitions when the window opens.', ['league', 'Open competitions'])}
+      </section>
+      <section class="chb-card">
+        ${cardHead('Squad at a glance', 'users', 'squad')}
+        ${ctx.team.length ? `<dl class="chb-facts">
+          <div><dt>Players</dt><dd>${ctx.team.length}</dd></div>
+          <div><dt>Average age</dt><dd>${(ctx.team.reduce((n, p) => n + (p.age || 0), 0) / ctx.team.length).toFixed(1)}</dd></div>
+          <div><dt>Average ability</dt><dd>${Math.round(ctx.team.reduce((n, p) => n + abilityOf(p), 0) / ctx.team.length)}/100</dd></div>
+          <div><dt>Youngest</dt><dd>${esc([...ctx.team].sort((a, b) => (a.age || 0) - (b.age || 0))[0].name)}</dd></div>
+        </dl>` : empty('No players registered. Recruit in Scouting, or invite local players from the district.', ['scouting', 'Open scouting'])}
+      </section>
+      <section class="chb-card">
+        ${cardHead('The club story', 'shield')}
+        ${story.length ? `<ol class="chb-story">${story.map(([when, what]) => `<li><small>${esc(when)}</small><span>${esc(what)}</span></li>`).join('')}</ol>` : empty('The story has just begun.')}
+        <div class="chb-actions"><button type="button" class="chb-btn is-quiet" data-life="go" data-v="legacy">Career history</button><button type="button" class="chb-btn is-quiet" data-life="go" data-v="league">Competition record</button></div>
+      </section>
+    </div>`;
+  }
+
+  /* ---------- the page ---------- */
+  function render(s) {
+    if (!s.club) {
+      return `<section class="chb" aria-label="Club Hub">
+        <div class="chb-scene" aria-hidden="true"></div>
+        <div class="chb-in">
+          <header class="chb-head"><div class="chb-title"><h1>Club Hub</h1><p>No club yet</p></div></header>
+          <div class="chb-grid">
+            <section class="chb-card chb-empty-wide">
+              <h3>${ico('shield')}No club is registered</h3>
+              <p>Found a club through the National FA, or take a managerial appointment, and the club's identity, board, staff and record all open here.</p>
+              <div class="chb-actions">
+                <button type="button" class="chb-btn" data-life="go" data-v="create">Found a club</button>
+                <button type="button" class="chb-btn is-quiet" data-life="go" data-v="jobs">Job market</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>`;
+    }
+    const ctx = read(s);
+    ctx.fundNow = Number(s.fund) || 0;
+    ctx.conf = confidence(ctx);
+    ctx.objectives = objectives(ctx);
+    const body = view.tab === 'board' ? boardRoom(s, ctx)
+      : view.tab === 'staff' ? staffRoom(s, ctx)
+        : view.tab === 'facilities' ? facilitiesRoom(s, ctx)
+          : view.tab === 'vision' ? visionRoom(s, ctx)
+            : view.tab === 'academy' ? academyRoom(s, ctx)
+              : view.tab === 'history' ? historyRoom(s, ctx)
+                : overview(s, ctx);
+    const tabs = TABS.map(([id, label]) => `<button type="button" data-chb-tab="${id}" aria-pressed="${view.tab === id}" aria-current="${view.tab === id ? 'page' : 'false'}">${esc(label)}</button>`).join('');
+    return `<section class="chb" aria-label="Club Hub">
+      <div class="chb-scene">${U().art ? U().art('floodlights') : ''}</div>
+      <div class="chb-in">
+        <header class="chb-head">
+          <div class="chb-title">
+            <h1>Club Hub</h1>
+            <p>${esc(ctx.club.name)}</p>
+          </div>
+          <span class="chb-division">${ico('globe')}${esc(ctx.nation)}</span>
+          <nav class="chb-tabs" aria-label="Club sections">${tabs}</nav>
+        </header>
+        ${body}
+      </div>
+    </section>`;
+  }
+
+  function bind(root, change, draw) {
+    root.addEventListener('click', (ev) => {
+      const b = ev.target.closest && ev.target.closest('[data-chb-tab]');
+      if (!b) return;
+      view.tab = b.dataset.chbTab;
+      draw();
+    });
+  }
+
+  const api = { render, bind, set, reset, view };
+  g.TLClubHub = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+;
 /* ===== list-pager.js ===== */
 /* Long lists say how many rows exist and show them a page at a time instead of hiding the rest. */
 (function (g) {
@@ -29020,7 +29996,7 @@ function views(updates=[]){const p=s.profile,roster=s.roster.map(id=>W.pool.find
  case 'scouting':return g.TLScoutCentre.render(s,recruitment);
  case 'staff':return g.TLStaffOffice.render(s,staffTab,staffFocus,staffRole);
  case 'development':return g.TLCareerDevelopment?.render?g.TLCareerDevelopment.render(s):card('Player development','The development desk could not load. Reopen the game to reload its modules.');
- case 'club':return g.TLClubProfile?.render?g.TLClubProfile.render(s):card(clubName,club?`${esc(club.emblem)} ${esc(club.nick)}`:'No club');
+ case 'club':return g.TLClubHub?.render?g.TLClubHub.render(s):g.TLClubProfile?.render?g.TLClubProfile.render(s):card(clubName,club?`${esc(club.emblem)} ${esc(club.nick)}`:'No club');
  case 'create':return card('National FA · club founding',g.TLFAHearing.application(s))+(s.worldVersion?g.TLFAHearing.render(s):'');case 'faOffice':return card('National FA · licensing & discipline',g.TLFAOffice.render(s));
  case 'vision':return g.TLBoardroom.render(s,board)+(club?careerDesk():'');
  case 'finance':return g.TLLuma.wallet(s,{...moneyView,full:true})+g.TLEconomy.panel(s)+`<div class="finance-side">${g.TLPersonalEnterprise.render(s)}${g.TLCommercial.render(s)}</div>`;
@@ -29082,7 +30058,7 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  function kitFields(title){return [...root.querySelectorAll('[data-kit-id]')].filter(i=>i.dataset.kitList===title)}
  function kitBox(title){return [...root.querySelectorAll('[data-kit-box]')].find(x=>x.dataset.kitList===title)}
  function shirtChoices(el){return Object.fromEntries((Array.isArray(el)?el:[...el.querySelectorAll('[data-kit-id]')]).filter(i=>i.value&&!i.disabled).map(i=>[i.dataset.kitId,Number(i.value)]));}
- g.TLBoardRoom.bind(root,change,draw);g.TLTacticsOffice.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.dataset.post){organiser[e.target.dataset.post]=e.target.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
+ g.TLBoardRoom.bind(root,change,draw);g.TLTacticsOffice.bind(root,change,draw);g.TLClubHub.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.dataset.post){organiser[e.target.dataset.post]=e.target.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
  const desk=$('clubPage'),rail=desk.querySelector('.mail-layout>aside'),readerStep=b.hasAttribute('data-read-mail'),back=b.dataset.mail==='list',fromAlert=b.hasAttribute('data-update-mail');
  const railTop=rail?.scrollTop||0,outer=desk.scrollTop;
  if(!back&&!readerStep&&!fromAlert)mailPlace={rail:railTop,outer,id:b.dataset.mail};
