@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="3b50a29027c1a1f6909c">
+  <meta name="tl-build" content="6d22df4c88fc7d1e8802">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -10811,6 +10811,560 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
   .mof-frame .mof-rail-hist { padding-bottom: 5px; }
   .mof-frame .mof-rail-step { height: 28px; }
   .mof-frame .mof-rail-rule { margin: 6px 8px; }
+}
+
+/* the warm palette is shared with every room, so page modules can inherit it */
+#homeScreen.mof-on {
+  --mof-ink: #f6eee3;
+  --mof-soft: #c6b6a8;
+  --mof-faint: #9c8b7e;
+  --mof-red: #e4202e;
+  --mof-red-deep: #a8111d;
+  --mof-edge: rgba(255, 236, 220, .1);
+  --mof-line: rgba(255, 236, 220, .14);
+  --mof-panel: linear-gradient(180deg, rgba(30, 19, 21, .94), rgba(14, 9, 10, .96));
+  --mof-radius: 14px;
+}
+
+/* the rail: fixed history strip, scrolling rooms, the club at the foot */
+.mof-frame .mof-rail { display: flex; flex-direction: column; overflow: hidden; padding: 9px 9px 8px; }
+.mof-frame .mof-rail-list { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .22) transparent; }
+.mof-frame .mof-rail-hist { flex: none; }
+.mof-club-tile {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 8px 4px;
+  border-top: 1px solid rgba(255, 236, 220, .12);
+  border-radius: 0 0 11px 11px;
+  text-align: left;
+}
+.mof-club-tile:hover { background: rgba(255, 240, 230, .06); }
+.mof-club-mark { flex: none; display: grid; place-items: center; width: 34px; height: 34px; }
+.mof-club-mark svg { width: 32px; height: 36px; }
+.mof-club-mark .mof-i { width: 19px; height: 19px; color: var(--mof-soft); }
+.mof-club-text { display: grid; min-width: 0; }
+.mof-club-text b { font: 700 12.5px/1.25 var(--ui-font-ui); color: var(--mof-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mof-club-text small { font: 500 10.5px/1.35 var(--ui-font-ui); color: var(--mof-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 900px) {
+  /* phones keep the sections sheet, never the rail */
+  .mof-frame .mof-rail { display: none; }
+}
+
+/* The Squad room — roster, opened player, four facts. Warm panels over a floodlit ground. */
+
+.sqd {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  color: var(--mof-ink, #f6eee3);
+  font-family: var(--ui-font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.sqd *, .sqd *::before, .sqd *::after { box-sizing: border-box; }
+.sqd :where(button) {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.sqd :where(button, [tabindex]):focus-visible { outline: 2px solid var(--mof-red, #e4202e); outline-offset: 2px; }
+
+/* the ground behind the desk */
+.sqd-scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #0b0709; }
+.sqd-scene .cc-art { width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.sqd-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(228, 32, 46, .12), transparent 60%),
+    linear-gradient(180deg, rgba(10, 6, 8, .72), rgba(9, 5, 7, .9) 46%, rgba(8, 5, 6, .96));
+}
+
+.sqd-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+  height: calc(100dvh - 158px);
+  min-height: 560px;
+}
+
+/* ---------- head ---------- */
+.sqd-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+.sqd-title h1 {
+  margin: 0;
+  font: italic 800 30px/1 var(--ui-font-display, var(--ui-font-ui));
+  letter-spacing: -.02em;
+  color: #fff;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, .5);
+}
+.sqd-title p { margin: 5px 0 0; font: 500 12px/1.2 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.sqd-title p b { color: var(--mof-ink, #f6eee3); }
+
+.sqd-filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-width: 0; }
+.sqd-filters button {
+  padding: 9px 16px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 236, 220, .13);
+  background: rgba(14, 9, 11, .72);
+  color: var(--mof-soft, #c6b6a8);
+  font: 600 12px/1 var(--ui-font-ui);
+  text-align: center;
+  transition: background .14s ease, color .14s ease, border-color .14s ease;
+}
+.sqd-filters button:hover { color: #fff; background: rgba(255, 240, 230, .1); }
+.sqd-filters button[aria-pressed="true"] {
+  background: linear-gradient(96deg, #c81724, var(--mof-red, #e4202e) 62%, #f0313d);
+  border-color: rgba(255, 120, 120, .45);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(200, 18, 30, .32), inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+
+.sqd-vitals { display: flex; gap: 20px; justify-self: end; text-align: right; }
+.sqd-vitals div { display: grid; gap: 2px; }
+.sqd-vitals small { font: 600 10px/1 var(--ui-font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.sqd-vitals b { font: 700 15px/1.1 var(--ui-font-ui); color: #fff; white-space: nowrap; }
+.sqd-vitals div + div { padding-left: 20px; border-left: 1px solid rgba(255, 236, 220, .14); }
+
+/* ---------- roster ---------- */
+.sqd-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(320px, .84fr);
+  gap: 13px;
+  align-items: stretch;
+  min-width: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.sqd-list {
+  position: relative;
+  height: 100%;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--mof-edge, rgba(255, 236, 220, .1));
+  border-radius: var(--mof-radius, 14px);
+  background: var(--mof-panel, linear-gradient(180deg, rgba(30, 19, 21, .94), rgba(14, 9, 10, .96)));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 246, 236, .06);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 236, 220, .22) transparent;
+}
+.sqd-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.sqd-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 11px 10px;
+  background: rgba(16, 10, 12, .97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 236, 220, .13);
+  font: 700 10px/1 var(--ui-font-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--mof-faint, #9c8b7e);
+  text-align: left;
+  white-space: nowrap;
+}
+.sqd-table thead th:nth-child(n + 3) { text-align: center; }
+.sqd-table tbody tr {
+  border-bottom: 1px solid rgba(255, 236, 220, .065);
+  cursor: pointer;
+  transition: background .12s ease;
+}
+.sqd-table tbody tr:hover { background: rgba(255, 240, 230, .055); }
+.sqd-table tbody tr[aria-selected="true"] {
+  background: linear-gradient(90deg, rgba(200, 23, 36, .92), rgba(160, 18, 29, .55) 62%, rgba(120, 14, 22, .28));
+  box-shadow: inset 3px 0 0 #ff6a72;
+}
+.sqd-table td, .sqd-table tbody th {
+  padding: 7px 10px;
+  vertical-align: middle;
+  color: var(--mof-soft, #c6b6a8);
+  font-weight: 500;
+}
+.sqd-table thead th:first-child, .sqd-table td.sqd-num { text-align: center; width: 38px; color: var(--mof-faint, #9c8b7e); }
+.sqd-table tbody tr[aria-selected="true"] :is(td, th) { color: #fff; }
+
+.sqd-player { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.sqd-face { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; overflow: hidden; background: rgba(255, 240, 230, .1); }
+.sqd-face svg { width: 26px; height: 26px; }
+.sqd-name { color: var(--mof-ink, #f6eee3); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sqd-table tbody tr[aria-selected="true"] .sqd-name { color: #fff; }
+.sqd-cap {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: #f0c24a;
+  color: #241a06;
+  font: 800 9px/1 var(--ui-font-ui);
+  font-style: normal;
+  vertical-align: middle;
+}
+.sqd-hurt { margin-left: 6px; color: #ff8a8a; font-style: normal; font-weight: 800; }
+
+.sqd-pos {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 240, 230, .09);
+  font: 700 10.5px/1.4 var(--ui-font-ui);
+  color: var(--mof-ink, #f6eee3);
+}
+.sqd-pos[data-p="gk"] { background: rgba(240, 194, 74, .2); color: #f4d68a; }
+.sqd-ovr b { font: 800 13px/1 var(--ui-font-ui); color: #fff; }
+.sqd-age, .sqd-term, .sqd-value, .sqd-ovr { text-align: center; white-space: nowrap; }
+.sqd-value { color: var(--mof-ink, #f6eee3); font-weight: 600; }
+
+.sqd-fit { display: inline-flex; gap: 2px; }
+.sqd-fit i { width: 6px; height: 13px; border-radius: 2px; background: rgba(255, 240, 230, .14); }
+.sqd-fit[data-bars="1"] i:nth-child(-n+1),
+.sqd-fit[data-bars="2"] i:nth-child(-n+2),
+.sqd-fit[data-bars="3"] i:nth-child(-n+3),
+.sqd-fit[data-bars="4"] i:nth-child(-n+4),
+.sqd-fit[data-bars="5"] i:nth-child(-n+5) { background: #7fd06a; box-shadow: 0 0 6px rgba(127, 208, 106, .35); }
+
+.sqd-mood { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sqd-mood i { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+.sqd-mood i[data-m="up"] { border-bottom: 7px solid #7fd06a; }
+.sqd-mood i[data-m="down"] { border-top: 7px solid #ff7b7b; }
+.sqd-mood i[data-m="flat"] { width: 9px; height: 3px; border: 0; border-radius: 2px; background: #f0c24a; }
+.sqd-mood[data-tone="low"] { color: #ff9c9c; }
+
+/* ---------- the opened player ---------- */
+.sqd-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  border: 1px solid var(--mof-edge, rgba(255, 236, 220, .1));
+  border-radius: var(--mof-radius, 14px);
+  background: var(--mof-panel, linear-gradient(180deg, rgba(30, 19, 21, .94), rgba(14, 9, 10, .96)));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 246, 236, .06);
+  min-width: 0;
+}
+.sqd-card-art {
+  flex: none;
+  width: 76px;
+  height: 92px;
+  border-radius: 11px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(228, 32, 46, .22), rgba(30, 19, 21, .6));
+  border: 1px solid rgba(255, 236, 220, .14);
+}
+.sqd-card-art svg { width: 100%; height: 100%; display: block; }
+.sqd-card-head { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px 10px; }
+.sqd-card-name { min-width: 0; }
+.sqd-card-name h2 {
+  margin: 0;
+  font: 800 20px/1.1 var(--ui-font-ui);
+  color: #fff;
+  letter-spacing: -.015em;
+}
+.sqd-card-name p { margin: 4px 0 0; font: 500 12px/1.35 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+.sqd-card-meta { display: flex; align-items: center; gap: 6px; }
+.sqd-nation { width: 12px; height: 9px; border-radius: 2px; background: linear-gradient(180deg, #d33 0 33%, #f0c24a 33% 66%, #2f8f4e 66%); }
+.sqd-ovr-badge {
+  margin-left: auto;
+  flex: none;
+  display: grid;
+  place-items: center;
+  gap: 1px;
+  min-width: 52px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(240, 194, 74, .5);
+  background: rgba(240, 194, 74, .12);
+}
+.sqd-ovr-badge b { font: 800 21px/1 var(--ui-font-ui); color: #ffd76a; }
+.sqd-ovr-badge small { font: 700 8.5px/1 var(--ui-font-ui); letter-spacing: .12em; color: rgba(255, 215, 106, .78); }
+
+.sqd-card-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-bottom: 1px solid rgba(255, 236, 220, .12); }
+.sqd-card-tabs button {
+  padding: 9px 4px;
+  text-align: center;
+  font: 600 11.5px/1 var(--ui-font-ui);
+  color: var(--mof-faint, #9c8b7e);
+  border-bottom: 2px solid transparent;
+}
+.sqd-card-tabs button:hover { color: var(--mof-ink, #f6eee3); }
+.sqd-card-tabs button[aria-pressed="true"] { color: #fff; border-bottom-color: var(--mof-red, #e4202e); background: rgba(228, 32, 46, .12); }
+.sqd-card-body { padding: 12px 15px 14px; display: grid; gap: 12px; overflow: auto; min-height: 0; scrollbar-width: thin; }
+
+.sqd-facts { display: grid; gap: 0; margin: 0; }
+.sqd-facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid rgba(255, 236, 220, .07); }
+.sqd-facts dt { color: var(--mof-faint, #9c8b7e); font: 500 11.5px/1.3 var(--ui-font-ui); }
+.sqd-facts dd { margin: 0; color: var(--mof-ink, #f6eee3); font: 600 11.5px/1.3 var(--ui-font-ui); text-align: right; }
+
+.sqd-keys { display: grid; gap: 2px; }
+.sqd-keys > small { font: 700 9.5px/1 var(--ui-font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); margin-bottom: 3px; }
+.sqd-keys > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3px 0; }
+.sqd-keys span { color: var(--mof-soft, #c6b6a8); font: 500 11.5px/1.3 var(--ui-font-ui); }
+.sqd-keys b {
+  min-width: 28px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(127, 208, 106, .16);
+  color: #9ee08a;
+  font: 700 11.5px/1.4 var(--ui-font-ui);
+  text-align: center;
+}
+
+.sqd-note { margin: 0; padding: 9px 11px; border-left: 2px solid var(--mof-red, #e4202e); background: rgba(255, 240, 230, .05); border-radius: 0 8px 8px 0; }
+.sqd-note b { display: block; font: 700 9.5px/1 var(--ui-font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); margin-bottom: 4px; }
+.sqd-note p { margin: 0; font: 400 11.5px/1.45 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
+
+.sqd-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sqd-btn {
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 236, 220, .16);
+  background: rgba(255, 240, 230, .06);
+  color: var(--mof-ink, #f6eee3);
+  font: 600 11.5px/1 var(--ui-font-ui);
+  text-align: center;
+}
+.sqd-btn:hover { background: rgba(255, 240, 230, .13); }
+
+/* attributes tab */
+.sqd-attrs { display: grid; gap: 10px; max-height: 300px; overflow: auto; scrollbar-width: thin; }
+.sqd-attr-group { display: grid; gap: 2px; }
+.sqd-attr-group > small { font: 700 9.5px/1 var(--ui-font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); margin-bottom: 3px; }
+.sqd-attr { display: grid; grid-template-columns: minmax(0, 1fr) 24px 64px; align-items: center; gap: 8px; padding: 1.5px 0; }
+.sqd-attr span { color: var(--mof-soft, #c6b6a8); font: 500 11px/1.3 var(--ui-font-ui); }
+.sqd-attr b { color: var(--mof-ink, #f6eee3); font: 700 11px/1.3 var(--ui-font-ui); text-align: right; }
+.sqd-attr i { height: 4px; border-radius: 3px; background: rgba(255, 240, 230, .13); overflow: hidden; }
+.sqd-attr i > i { display: block; height: 100%; background: linear-gradient(90deg, #c81724, #ff6a72); }
+
+/* ---------- the four facts ---------- */
+.sqd-foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; flex: none; }
+.sqd-panel {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 13px;
+  border: 1px solid var(--mof-edge, rgba(255, 236, 220, .1));
+  border-radius: var(--mof-radius, 14px);
+  background: var(--mof-panel, linear-gradient(180deg, rgba(30, 19, 21, .94), rgba(14, 9, 10, .96)));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 246, 236, .05);
+  min-width: 0;
+}
+.sqd-panel h3 { margin: 0 0 6px; font: 700 12px/1.2 var(--ui-font-ui); color: #fff; }
+.sqd-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sqd-panel-head b { font: 700 12px/1 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
+.sqd-fact { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3.5px 0; border-bottom: 1px solid rgba(255, 236, 220, .06); }
+.sqd-fact:last-child { border-bottom: 0; }
+.sqd-fact span { display: flex; align-items: center; gap: 7px; min-width: 0; color: var(--mof-soft, #c6b6a8); font: 500 11.5px/1.3 var(--ui-font-ui); }
+.sqd-fact b { color: var(--mof-ink, #f6eee3); font: 700 12px/1.3 var(--ui-font-ui); }
+.sqd-fact b[data-tone="good"] { color: #9ee08a; }
+.sqd-fact b[data-tone="bad"] { color: #ff9c9c; }
+.sqd-i { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; color: var(--mof-faint, #9c8b7e); }
+.sqd-wdl { width: 16px; height: 16px; flex: none; display: inline-grid; place-items: center; border-radius: 4px; font: 800 8.5px/1 var(--ui-font-ui); font-style: normal; }
+.sqd-wdl[data-k="w"] { background: rgba(127, 208, 106, .2); color: #9ee08a; }
+.sqd-wdl[data-k="d"] { background: rgba(240, 194, 74, .2); color: #f0c24a; }
+.sqd-wdl[data-k="l"] { background: rgba(228, 32, 46, .24); color: #ff9c9c; }
+
+/* mini pitch */
+.sqd-pitch {
+  position: relative;
+  height: 148px;
+  margin-top: 6px;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(20, 60, 34, .85), rgba(12, 40, 22, .9)),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .035) 0 14px, transparent 14px 28px);
+  border: 1px solid rgba(140, 220, 160, .18);
+  overflow: hidden;
+}
+.sqd-pitch::before { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(220, 255, 230, .22); border-radius: 4px; }
+.sqd-pitch::after { content: ''; position: absolute; left: 50%; top: 8px; bottom: 8px; width: 1px; background: rgba(220, 255, 230, .18); }
+.sqd-pitch span { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 1px; }
+.sqd-pitch b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff2e0, #d8c6b2 70%);
+  color: #2a0d10;
+  font: 800 7px/1 var(--ui-font-ui);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+  overflow: hidden;
+  padding: 0 1px;
+  text-align: center;
+}
+.sqd-pitch small { font: 700 7.5px/1 var(--ui-font-ui); letter-spacing: .04em; color: rgba(230, 255, 236, .8); }
+
+/* next matches */
+.sqd-fixture { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 0; border-bottom: 1px solid rgba(255, 236, 220, .07); }
+.sqd-fixture:last-child { border-bottom: 0; }
+.sqd-fixture:hover { background: rgba(255, 240, 230, .05); }
+.sqd-fixture-crest { flex: none; width: 26px; height: 29px; display: grid; place-items: center; }
+.sqd-fixture-crest svg { width: 26px; height: 29px; }
+.sqd-fixture-text { display: grid; gap: 2px; min-width: 0; }
+.sqd-fixture-text b { font: 650 11.5px/1.25 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sqd-fixture-text small { font: 500 10.5px/1.25 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sqd-fixture .sqd-i-turn { margin-left: auto; width: 13px; height: 13px; color: var(--mof-faint, #9c8b7e); }
+
+/* empty states */
+.sqd-empty { display: grid; gap: 8px; justify-items: start; padding: 22px 18px; }
+.sqd-empty-wide { border: 1px solid var(--mof-edge, rgba(255, 236, 220, .1)); border-radius: var(--mof-radius, 14px); background: var(--mof-panel, rgba(20, 13, 15, .9)); }
+.sqd-empty b { font: 700 15px/1.2 var(--ui-font-ui); color: #fff; }
+.sqd-empty p { margin: 0; color: var(--mof-soft, #c6b6a8); font: 400 12.5px/1.45 var(--ui-font-ui); }
+.sqd-muted { margin: 4px 0 0; color: var(--mof-faint, #9c8b7e); font: 400 11.5px/1.4 var(--ui-font-ui); }
+
+/* ---------- narrower desks ---------- */
+@media (max-width: 1400px) {
+  .sqd-head { grid-template-columns: auto minmax(0, 1fr); }
+  .sqd-filters { justify-content: flex-start; }
+  .sqd-vitals { grid-column: 1 / -1; justify-self: stretch; justify-content: flex-end; }
+}
+@media (max-width: 1180px) {
+  /* the columns stack, so the page scrolls instead of pinning to the desk height */
+  .sqd-in { height: auto; min-height: 0; }
+  .sqd-main { grid-template-columns: minmax(0, 1fr); }
+  .sqd-list { height: auto; max-height: 360px; }
+  .sqd-list .sqd-table { flex: none; }
+  .sqd-list-foot { margin-top: 0; }
+  .sqd-card { height: auto; }
+  .sqd-card-body { max-height: none; }
+  .sqd-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .sqd-title h1 { font-size: 25px; }
+  .sqd-filters button { padding: 7px 11px; font-size: 11px; }
+  .sqd-vitals { gap: 12px; }
+  .sqd-vitals b { font-size: 13px; }
+  .sqd-foot { grid-template-columns: minmax(0, 1fr); }
+  .sqd-list { max-height: 300px; }
+  .sqd-table thead th:nth-child(4), .sqd-table td.sqd-age,
+  .sqd-table thead th:nth-child(8), .sqd-table td.sqd-term { display: none; }
+  .sqd-card-art { width: 64px; height: 78px; }
+}
+
+/* the room brings its own header: the desk digest has no place on it */
+#homeScreen.mof-on[data-mof-page="squad"] #clubPage > .life-desk {
+  display: block;
+  max-width: none;
+  min-width: 0;
+  padding: 0;
+  gap: 0;
+}
+#homeScreen.mof-on[data-mof-page="squad"] #clubPage > .life-desk > p[role="status"],
+#homeScreen.mof-on[data-mof-page="squad"] #clubPage .arrival-brief,
+#homeScreen.mof-on[data-mof-page="squad"] #clubPage .desk-alert,
+#homeScreen.mof-on[data-mof-page="squad"] #clubPage > .life-desk > footer { display: none; }
+
+/* compact the card so the whole file fits one desk */
+.sqd-card-art { width: 64px; height: 78px; }
+.sqd-card-head { padding: 11px 13px 8px; gap: 10px; }
+.sqd-card-name h2 { font-size: 18px; }
+.sqd-card-tabs button { padding: 8px 4px; }
+.sqd-card-body { padding: 10px 13px 12px; gap: 9px; }
+.sqd-facts div { padding: 3.5px 0; }
+.sqd-keys > div { padding: 2px 0; }
+.sqd-note { padding: 7px 10px; }
+.sqd-ovr-badge { min-width: 46px; padding: 5px 7px; }
+.sqd-ovr-badge b { font-size: 19px; }
+.sqd-facts div { padding: 3px 0; }
+.sqd-facts dt, .sqd-facts dd { font-size: 11px; }
+.sqd-keys > div { padding: 1.5px 0; }
+.sqd-keys span, .sqd-keys b { font-size: 11px; }
+.sqd-card-body { gap: 8px; }
+.sqd-note p { font-size: 11px; }
+#homeScreen.mof-on[data-mof-page="squad"] #clubPage { padding: 70px 18px 56px 214px; }
+.sqd-in { height: calc(100dvh - 126px); }
+.sqd-head { gap: 14px; }
+.sqd-foot { gap: 11px; }
+.sqd-fact { padding: 2.5px 0; }
+.sqd-panel { padding: 11px 12px; gap: 3px; }
+.sqd-pitch { height: 132px; }
+
+/* attribute bands: a low number is a warning, a high one is good news */
+.sqd-attr[data-band="high"] b { color: #9ee08a; }
+.sqd-attr[data-band="high"] i > i { background: linear-gradient(90deg, #4f9f42, #9ee08a); }
+.sqd-attr[data-band="mid"] b { color: var(--mof-ink, #f6eee3); }
+.sqd-attr[data-band="mid"] i > i { background: linear-gradient(90deg, #b98f3e, #f0c24a); }
+.sqd-attr[data-band="low"] b { color: #ff9c9c; }
+.sqd-attr[data-band="low"] i > i { background: linear-gradient(90deg, #a8111d, #ff6a72); }
+
+.sqd-list { display: flex; flex-direction: column; }
+.sqd-list .sqd-table { flex: 0 0 auto; }
+.sqd-list-foot {
+  margin: auto 0 0;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(255, 236, 220, .08);
+  font: 500 10.5px/1.3 var(--ui-font-ui);
+  color: var(--mof-faint, #9c8b7e);
+}
+
+/* last word on stacked desks: nothing is pinned to the viewport height */
+@media (max-width: 1180px) {
+  .sqd-in { height: auto; min-height: 0; }
+  .sqd-main { grid-template-columns: minmax(0, 1fr); flex: none; }
+  .sqd-list { height: auto; max-height: 340px; }
+  .sqd-card { height: auto; }
+  .sqd-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .sqd-list { max-height: 290px; }
+  .sqd-foot { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  #homeScreen.mof-on[data-mof-page="squad"] #clubPage { padding: 62px 12px 112px; }
+}
+@media (max-width: 760px) {
+  .sqd-head { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sqd-filters { justify-content: flex-start; }
+  .sqd-vitals { grid-column: auto; justify-content: space-between; justify-self: stretch; }
+  .sqd-vitals div + div { padding-left: 0; border-left: 0; }
+  .sqd-title h1 { font-size: 24px; }
+  .sqd-card-name h2 { font-size: 16px; }
+  .sqd-ovr-badge { min-width: 44px; }
+  .sqd-card-art { width: 56px; height: 66px; }
+}
+.sqd-list-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sqd-elsewhere { display: flex; gap: 12px; }
+.sqd-elsewhere button { color: var(--mof-soft, #c6b6a8); font: 600 10.5px/1 var(--ui-font-ui); text-decoration: underline; text-underline-offset: 2px; }
+.sqd-elsewhere button:hover { color: #fff; }
+@media (max-width: 760px) {
+  .sqd-table thead th:nth-child(9), .sqd-table td.sqd-value { display: none; }
+  .sqd-table td, .sqd-table tbody th { padding: 6px 7px; }
+  .sqd-elsewhere { gap: 9px; }
+}
+.sqd-list { overflow: hidden; }
+.sqd-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .22) transparent; }
+.sqd-list-foot { flex: none; }
+@media (max-width: 1180px) {
+  .sqd-list { max-height: 340px; }
+  .sqd-scroll { max-height: 300px; }
+}
+@media (min-width: 1181px) {
+  .sqd-card { height: 100%; }
+  .sqd-card-body { flex: 1 1 auto; }
 }
 </style>
 </head>
@@ -26039,6 +26593,29 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       <button type="button" class="mof-rail-go mof-rail-solo" data-rail-sheet aria-haspopup="dialog">${ico('menu')}<span>More</span></button>`;
   }
 
+  /* the club this manager answers to, pinned at the foot of the rail */
+  function clubTile(s) {
+    const club = s.club;
+    if (!club) {
+      return `<button type="button" class="mof-club-tile is-open" data-hc-open="jobs">
+        <span class="mof-club-mark">${ico('shield')}</span>
+        <span class="mof-club-text"><b>Unattached</b><small>Find a club</small></span>
+      </button>`;
+    }
+    let line = 'Pre-season';
+    try {
+      const nation = g.TLClubProfile?.clubNation ? g.TLClubProfile.clubNation(s) : s.profile.nation;
+      const rows = W().table(nation, s.day) || [];
+      const row = rows.find((r) => r.name === club.name);
+      const pos = row?.rank || row?.position;
+      if (pos) line = `${pos}${pos % 100 >= 11 && pos % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][pos % 10] || 'th'} in the league`;
+    } catch { /* pre-season */ }
+    return `<button type="button" class="mof-club-tile" data-hc-open="club">
+      <span class="mof-club-mark">${crest(club.name, club.emblem)}</span>
+      <span class="mof-club-text"><b>${esc(club.name)}</b><small>${esc(line)}</small></span>
+    </button>`;
+  }
+
   /* ---------- top bar ---------- */
   function topBar(s, page) {
     const p = s.profile || {};
@@ -26094,7 +26671,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     return `${topBar(s, page)}<nav class="mof-rail" data-rail-host="rail" aria-label="Rooms in the office"><div class="mof-rail-hist">
         <button type="button" class="mof-rail-step" data-shell-back aria-label="Back" title="Back">${ico('back')}</button>
         <button type="button" class="mof-rail-step" data-shell-fwd aria-label="Forward" title="Forward">${ico('chevron')}</button>
-      </div><div class="mof-rail-list" data-rail-host="list">${railInner(s, page, 'mofKids')}</div></nav>
+      </div><div class="mof-rail-list" data-rail-host="list">${railInner(s, page, 'mofKids')}</div>${clubTile(s)}</nav>
       <div class="mof-sheet" id="mofSheet" hidden>
         <div class="mof-sheet-head"><b>Sections</b><button type="button" class="mof-sheet-close" data-rail-sheet aria-label="Close sections">${ico('close')}</button></div>
         <div class="mof-sheet-inner" data-rail-host="sheet">${railInner(s, page, 'mofSheetKids')}</div>
@@ -26116,7 +26693,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     for (const host of box.querySelectorAll('[data-rail-host="list"], [data-rail-host="sheet"]')) {
       host.innerHTML = railInner(frameState, framePage, host.dataset.railHost === 'sheet' ? 'mofSheetKids' : 'mofKids');
     }
-    const railEl = box.querySelector('.mof-rail');
+    const railEl = box.querySelector('.mof-rail-list');
     const openEl = railEl?.querySelector('.mof-rail-item.is-open');
     if (railEl && openEl) {
       const bottom = openEl.offsetTop + openEl.offsetHeight;
@@ -26168,9 +26745,9 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       box.addEventListener('click', onFrame);
       screen.appendChild(box);
     }
-    const keep = box.querySelector('.mof-rail')?.scrollTop || 0;
+    const keep = box.querySelector('.mof-rail-list')?.scrollTop || 0;
     box.innerHTML = chrome(s, page);
-    const rail = box.querySelector('.mof-rail');
+    const rail = box.querySelector('.mof-rail-list');
     if (rail) rail.scrollTop = keep;
   }
 
@@ -26214,6 +26791,371 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
 
   const api = { render, mount, chrome, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture };
   g.TLManagersOffice = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+;
+/* ===== squad-office.js ===== */
+/* The Squad room — the first-team register as it looks on the manager's desk:
+   a scrollable roster with the numbers that decide selection, one player opened beside it,
+   and the four facts a manager checks before a match. */
+(function (g) {
+  'use strict';
+
+  const W = () => g.TLManagerLife;
+  const U = () => g.TLClubUI || {};
+  const esc = (v) => (U().esc ? U().esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+
+  const PATHS = {
+    users: 'M9.4 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M2.8 19.6v-1.2a4.6 4.6 0 0 1 4.6-4.6h4a4.6 4.6 0 0 1 4.6 4.6v1.2M16.4 5.2a3.2 3.2 0 0 1 0 6.2M17.6 13.9a4.6 4.6 0 0 1 3.6 4.5v1.2',
+    team: 'M8.2 10.6a3 3 0 1 0 0-6 3 3 0 0 0 0 6M2.6 19.8v-1.4a4.4 4.4 0 0 1 4.4-4.4h2.4a4.4 4.4 0 0 1 4.4 4.4v1.4M16 4.8a3 3 0 0 1 0 5.8M17 14.2a4.4 4.4 0 0 1 4.4 4.4v1.2',
+    ball: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 8l3.2 2.3-1.2 3.8h-4L8.8 10.3ZM12 3.8v4.2M5.2 9.4l3.6.9M18.8 9.4l-3.6.9M7.4 18.6l2.4-3.2M16.6 18.6l-2.4-3.2',
+    shield: 'M12 3.2 19.6 6v5.6c0 4.7-3.2 7.7-7.6 8.9-4.4-1.2-7.6-4.2-7.6-8.9V6Z',
+    calendar: 'M4.2 6.6h15.6v12.2a1.8 1.8 0 0 1-1.8 1.8H6a1.8 1.8 0 0 1-1.8-1.8ZM4.2 10.4h15.6M8.2 4.2v3.4M15.8 4.2v3.4',
+    chevron: 'M9.4 5.6 15.8 12l-6.4 6.4',
+    check: 'M5 12.6 9.6 17.2 19 7.8',
+    warn: 'M12 4.4 21 19.6H3ZM12 9.6v4.2M12 16.6h.02',
+    money: 'M3.8 7.4h13.4a2 2 0 0 1 2 2v7.2a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2ZM6.6 7.4V5.8a1.6 1.6 0 0 1 2-1.6l9 2M10.5 13.1h.02',
+    up: 'M12 19V6M6.4 11.4 12 5.6l5.6 5.8',
+    flag: 'M6 20.4V4.2h11.2l-2.4 4.2 2.4 4.2H6',
+    pulse: 'M3.6 12.4h3.2l2-5.2 3.2 10 2.2-5.4h4.2',
+    star: 'M12 4.4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 10l5.4-.8Z'
+  };
+  function ico(name, cls) {
+    return `<svg class="sqd-i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${PATHS[name] || PATHS.ball}"/></svg>`;
+  }
+
+  /* ---------- reading the career ---------- */
+  const FILTERS = [
+    ['all', 'All Players', null],
+    ['gk', 'Goalkeepers', ['GK']],
+    ['def', 'Defenders', ['DC', 'FB']],
+    ['mid', 'Midfielders', ['DM', 'CM', 'AM']],
+    ['fwd', 'Forwards', ['W', 'ST']]
+  ];
+
+  const view = { filter: 'all', pick: '', tab: 'overview' };
+  function set(patch) { Object.assign(view, patch || {}); }
+  function reset() { view.filter = 'all'; view.pick = ''; view.tab = 'overview'; }
+
+  const roster = (s) => (s.roster || []).map((id) => W().pool.find((p) => p.id === id)).filter(Boolean);
+  function dyn(s, p) { try { return (g.TLDynamics || g.TLTeamDynamics).state(s, p) || {}; } catch { return {}; } }
+  function mind(p) { try { return g.TLPlayerMind.read(p); } catch { return { ratings: {}, hidden: {}, traits: [] }; } }
+  function ovr(p) {
+    const D = g.TLData, k = p.pos === 'CB' ? 'DC' : p.pos, w = D?.ROLE_WEIGHTS?.[k];
+    if (!w) return Math.round(Object.values(p.attrs || {}).reduce((a, b) => a + b, 0) / Math.max(1, Object.keys(p.attrs || {}).length) * 5);
+    const max = new Proxy({}, { get: () => 20 });
+    return Math.max(1, Math.min(99, Math.round((100 * w(p.attrs || {})) / w(max))));
+  }
+  const contractOf = (s, p) => (s.contracts || {})[p.id] || null;
+  const wageOf = (s, p) => { const c = contractOf(s, p); return c ? Number(c.wage) || 0 : 0; };
+  function termOf(s, p) {
+    const c = contractOf(s, p);
+    if (!c || !c.end) return 'No terms';
+    const d = new Date(W().iso(c.end) + 'T12:00:00Z');
+    return Number.isNaN(d.getTime()) ? 'No terms' : d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
+  function captainOf(list) {
+    let best = null;
+    for (const p of list) {
+      const lead = mind(p).hidden?.leadership || 0;
+      if (!best || lead > best.lead || (lead === best.lead && p.age > best.p.age)) best = { p, lead };
+    }
+    return best?.p || null;
+  }
+  function morale(v) {
+    const m = Number(v?.mood);
+    if (!Number.isFinite(m)) return { tone: 'flat', label: 'Settling', mark: 'flat' };
+    if (m >= 85) return { tone: 'high', label: 'Very High', mark: 'up' };
+    if (m >= 70) return { tone: 'high', label: 'High', mark: 'up' };
+    if (m >= 55) return { tone: 'flat', label: 'Stable', mark: 'flat' };
+    if (m >= 40) return { tone: 'low', label: 'Low', mark: 'down' };
+    return { tone: 'low', label: 'Very Low', mark: 'down' };
+  }
+  const fit = (v) => Math.max(0, Math.min(5, Math.round((Number(v?.fitness) || 0) / 20)));
+  const posName = (pos) => g.TLScoutCentre?.names?.[pos] || pos;
+  const money = (n) => (Number(n) ? W().money(n) : W().money(0));
+  const slug = (v) => String(v || '').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+
+  /* ---------- the header ---------- */
+  function head(s, list) {
+    const value = list.reduce((n, p) => n + (Number(p.value) || 0), 0);
+    const bill = list.reduce((n, p) => n + wageOf(s, p), 0);
+    return `<header class="sqd-head">
+      <div class="sqd-title">
+        <h1>Squad</h1>
+        <p>First Team · <b>${list.length}</b> ${list.length === 1 ? 'Player' : 'Players'}</p>
+      </div>
+      <nav class="sqd-filters" aria-label="Filter the squad">
+        ${FILTERS.map(([id, label]) => `<button type="button" data-sqd-filter="${id}" aria-pressed="${view.filter === id}">${esc(label)}</button>`).join('')}
+      </nav>
+      <div class="sqd-vitals">
+        <div><small>Squad Value</small><b>${esc(money(value))}</b></div>
+        <div><small>Wage Bill</small><b>${bill ? esc(money(bill)) : 'No wages'}</b></div>
+      </div>
+    </header>`;
+  }
+
+  /* ---------- the roster table ---------- */
+  function rows(s, list, captain) {
+    const pick = view.pick || list[0]?.id;
+    const order = { GK: 0, DC: 1, FB: 2, DM: 3, CM: 4, AM: 5, W: 6, ST: 7 };
+    return list.slice().sort((a, b) => (a.num ?? 99) - (b.num ?? 99) || (order[a.pos] ?? 9) - (order[b.pos] ?? 9) || a.name.localeCompare(b.name)).map((p) => {
+      const v = dyn(s, p), mo = morale(v), bars = fit(v), injured = v.knock || (v.injuredUntil || 0) > s.day;
+      const on = p.id === pick;
+      return `<tr data-sqd-pick="${esc(p.id)}"${on ? ' aria-selected="true"' : ''} tabindex="0">
+        <td class="sqd-num">${p.num ?? '–'}</td>
+        <th scope="row" class="sqd-player">
+          <span class="sqd-face">${g.TLScoutCentre?.face ? g.TLScoutCentre.face(p) : ''}</span>
+          <span class="sqd-name">${esc(p.name)}${captain && captain.id === p.id ? '<i class="sqd-cap" title="Captain">C</i>' : ''}</span>
+          ${injured ? '<i class="sqd-hurt" title="In recovery">+</i>' : ''}
+        </th>
+        <td><span class="sqd-pos" data-p="${esc(slug(p.pos))}">${esc(p.pos)}</span></td>
+        <td class="sqd-age">${p.age}</td>
+        <td class="sqd-ovr"><b>${ovr(p)}</b></td>
+        <td><span class="sqd-fit" data-bars="${bars}" title="Fitness ${Math.round(Number(v.fitness) || 0)}%">${'<i></i>'.repeat(5)}</span></td>
+        <td><span class="sqd-mood" data-tone="${mo.tone}" title="Morale ${Number.isFinite(Number(v.mood)) ? Math.round(v.mood) + '%' : 'not recorded'}"><i data-m="${mo.mark}"></i>${esc(mo.label)}</span></td>
+        <td class="sqd-term">${esc(termOf(s, p))}</td>
+        <td class="sqd-value">${esc(money(p.value))}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function table(s, list, captain) {
+    if (!list.length) {
+      return `<div class="sqd-empty"><b>No players in this part of the squad.</b><p>Try another filter, or invite a player from scouting.</p>
+        <button type="button" class="sqd-btn" data-hc-open="scouting">Open scouting</button></div>`;
+    }
+    return `<div class="sqd-scroll"><table class="sqd-table">
+      <thead><tr>
+        <th scope="col" class="sqd-num">#</th><th scope="col">Player</th><th scope="col">Pos</th><th scope="col">Age</th>
+        <th scope="col">OVR</th><th scope="col">Fitness</th><th scope="col">Morale</th><th scope="col">Contract</th><th scope="col">Value</th>
+      </tr></thead>
+      <tbody>${rows(s, list, captain)}</tbody>
+    </table></div>
+    <p class="sqd-list-foot"><span>${list.length} player${list.length === 1 ? '' : 's'}${view.filter === 'all' ? ' in the first team' : ' in this part of the squad'}</span>
+      <span class="sqd-elsewhere"><button type="button" data-hc-open="dynamics">Availability</button><button type="button" data-hc-open="kitOffice">Registration</button><button type="button" data-hc-open="development">Development</button><button type="button" data-hc-open="contracts">Contracts</button></span></p>`;
+  }
+
+  /* ---------- the opened player ---------- */
+  const KEY_ATTRS = {
+    GK: ['handling', 'reflexes', 'commandOfArea', 'kicking', 'oneOnOnes', 'rushingOut'],
+    DC: ['tackling', 'marking', 'strength', 'heading', 'positioning', 'bravery'],
+    FB: ['marking', 'tackling', 'stamina', 'crossing', 'workRate', 'positioning'],
+    DM: ['positioning', 'tackling', 'concentration', 'passing', 'vision', 'workRate'],
+    CM: ['passing', 'workRate', 'stamina', 'vision', 'technique', 'teamwork'],
+    AM: ['passing', 'dribbling', 'vision', 'technique', 'finishing', 'composure'],
+    W: ['crossing', 'pace', 'dribbling', 'acceleration', 'technique', 'offTheBall'],
+    ST: ['finishing', 'offTheBall', 'acceleration', 'anticipation', 'composure', 'heading']
+  };
+  const ATTR_LABEL = {
+    workRate: 'Work Rate', offTheBall: 'Off The Ball', firstTouch: 'First Touch', longShots: 'Long Shots',
+    commandOfArea: 'Command Of Area', oneOnOnes: 'One On Ones', rushingOut: 'Rushing Out', jumpingReach: 'Jumping Reach',
+    naturalFitness: 'Natural Fitness', anticipation: 'Anticipation', concentration: 'Concentration', technique: 'Technique',
+    teamwork: 'Teamwork', vision: 'Vision', decisions: 'Decisions', positioning: 'Positioning', passing: 'Passing',
+    tackling: 'Tackling', marking: 'Marking', strength: 'Strength', heading: 'Heading', bravery: 'Bravery',
+    stamina: 'Stamina', crossing: 'Crossing', pace: 'Pace', dribbling: 'Dribbling', finishing: 'Finishing',
+    acceleration: 'Acceleration', composure: 'Composure', handling: 'Handling', reflexes: 'Reflexes', kicking: 'Kicking'
+  };
+  const label = (k) => ATTR_LABEL[k] || k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+
+  function attitude(hidden) {
+    const p = Number(hidden?.professionalism) || 10;
+    if (p >= 16) return 'Professional';
+    if (p >= 12) return 'Balanced';
+    if (p >= 8) return 'Casual';
+    return 'Unreliable';
+  }
+
+  function scoutNote(p, ratings, keys) {
+    const best = keys.slice().sort((a, b) => (ratings[b] || 0) - (ratings[a] || 0))[0];
+    const traits = mind(p).traits || [];
+    const lead = best ? `${label(best)} is the strongest part of his game.` : 'A squad player.';
+    return `${lead}${traits.length ? ' ' + traits.join(', ') + '.' : ''}`;
+  }
+
+  function panels(s, p, m) {
+    const ratings = m.ratings || {}, hidden = m.hidden || {};
+    const keys = KEY_ATTRS[p.pos] || KEY_ATTRS.CM;
+    const v = dyn(s, p), mo = morale(v);
+    const c = contractOf(s, p);
+    if (view.tab === 'attributes') {
+      const groups = g.TLPlayerMind?.groups || {};
+      return `<div class="sqd-attrs">${Object.entries(groups).map(([group, list]) => {
+        if (group === 'Goalkeeping' && p.pos !== 'GK') return '';
+        const items = list.split(' ').filter((k) => ratings[k] != null);
+        if (!items.length) return '';
+        return `<section class="sqd-attr-group"><small>${esc(group)}</small>${items.map((k) => {
+          const v = Math.round(ratings[k]), band = v >= 14 ? 'high' : v >= 9 ? 'mid' : 'low';
+          return `<div class="sqd-attr" data-band="${band}"><span>${esc(label(k))}</span><b>${v}</b><i><i style="width:${Math.round((v / 20) * 100)}%"></i></i></div>`;
+        }).join('')}</section>`;
+      }).join('')}</div>`;
+    }
+    if (view.tab === 'contract') {
+      return `<dl class="sqd-facts">
+        ${[['Weekly wage', c ? money(c.wage) : 'No agreed terms'], ['Contract expires', termOf(s, p)], ['Signing bonus', c && c.bonus ? money(c.bonus) : '—'],
+          ['Agreed term', c && c.term ? `${c.term} days` : '—'], ['In arrears', c && c.arrears ? money(c.arrears) : 'Clear'],
+          ['Status', c ? (c.arrears ? 'Payment due' : 'Paid up to date') : 'On trial terms']]
+          .map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('')}
+      </dl>
+      <div class="sqd-card-actions"><button type="button" class="sqd-btn" data-hc-open="contracts">Open contracts</button><button type="button" class="sqd-btn" data-hc-open="squadPlayer">Full player file</button></div>`;
+    }
+    if (view.tab === 'history') {
+      const practice = (s.practices || []).filter((r) => (r.xi || []).includes(p.id)).length;
+      const played = (s.practices || []).length;
+      const growth = Object.entries(p.change || {}).filter(([, v2]) => Number(v2)).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 4);
+      return `<dl class="sqd-facts">
+        ${[['Practice XIs', `${practice} of ${played}`], ['Season at the club', String(p.age ? Math.max(1, 2027 - (2027 - (p.joinedAge || p.age))) : 1)],
+          ['Attribute movement', growth.length ? growth.map(([k, n]) => `${label(k)} ${n > 0 ? '+' : ''}${n}`).join(' · ') : 'No movement recorded'],
+          ['Squad number', p.num ? `#${p.num}` : 'Not filed']].map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('')}
+      </dl>
+      <div class="sqd-card-actions"><button type="button" class="sqd-btn" data-hc-open="development">Open development</button><button type="button" class="sqd-btn" data-hc-open="squadPlayer">Full player file</button></div>`;
+    }
+    return `<dl class="sqd-facts">
+      ${[['Personality', attitude(hidden)], ['Age', String(p.age)], ['Value', money(p.value)],
+        ['Wage', c ? money(c.wage) : 'No agreed terms'], ['Contract expires', termOf(s, p)]]
+        .map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('')}
+    </dl>
+    <div class="sqd-keys">
+      <small>Key Attributes</small>
+      ${keys.slice(0, 5).map((k) => `<div><span>${esc(label(k))}</span><b data-v="${Math.round(ratings[k] || 0)}">${Math.round(ratings[k] || 0)}</b></div>`).join('')}
+    </div>
+    <blockquote class="sqd-note"><b>Scout Note</b><p>${esc(scoutNote(p, ratings, keys))}</p></blockquote>`;
+  }
+
+  function card(s, p, captain) {
+    if (!p) return '';
+    const m = mind(p), v = dyn(s, p), mo = morale(v), c = contractOf(s, p);
+    const tabs = [['overview', 'Overview'], ['attributes', 'Attributes'], ['contract', 'Contract'], ['history', 'History']];
+    return `<aside class="sqd-card" aria-label="${esc(p.name)}">
+      <header class="sqd-card-head">
+        <div class="sqd-card-art" aria-hidden="true">${g.TLScoutCentre?.face ? g.TLScoutCentre.face(p) : ''}</div>
+        <div class="sqd-card-name">
+          <h2>${esc(p.name)}${captain && captain.id === p.id ? '<i class="sqd-cap" title="Captain">C</i>' : ''}</h2>
+          <p>${esc(posName(p.pos))} (${esc(p.pos)})</p>
+          <p class="sqd-card-meta"><i class="sqd-nation" aria-hidden="true"></i>${esc(p.nation)} · Age ${p.age} · ${esc(mo.label)}</p>
+        </div>
+        <div class="sqd-ovr-badge"><b>${ovr(p)}</b><small>OVR</small></div>
+      </header>
+      <nav class="sqd-card-tabs" aria-label="Player detail">
+        ${tabs.map(([id, lab]) => `<button type="button" data-sqd-tab="${id}" aria-pressed="${view.tab === id}">${esc(lab)}</button>`).join('')}
+      </nav>
+      <div class="sqd-card-body">${panels(s, p, m)}</div>
+    </aside>`;
+  }
+
+  /* ---------- the four facts under the roster ---------- */
+  function teamPanel(list) {
+    const ratings = list.map(ovr);
+    const avg = ratings.length ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1) : '0.0';
+    const age = list.length ? (list.reduce((n, p) => n + p.age, 0) / list.length).toFixed(1) : '0.0';
+    return `<section class="sqd-panel">
+      <h3>Team Overview</h3>
+      <div class="sqd-fact"><span>${ico('star')}Average Rating</span><b data-tone="good">${avg}</b></div>
+      <div class="sqd-fact"><span>${ico('users')}Average Age</span><b>${age}</b></div>
+      <div class="sqd-fact"><span>${ico('team')}Squad Size</span><b>${list.length}</b></div>
+      <div class="sqd-fact"><span>${ico('warn')}Injured / Unavailable</span><b>${list.filter((p) => { const v = dyn(null, p); return v.knock; }).length || 0}</b></div>
+    </section>`;
+  }
+
+  function formationPanel(s, list) {
+    const shape = g.TLData?.FORMATIONS?.[s.tactic] || [];
+    let xi = [];
+    try {
+      const board = g.TLMatchBoard;
+      xi = board?.lineup ? board.lineup(s.tactic, board.active(s), list).xi || [] : [];
+    } catch { xi = []; }
+    const used = new Set();
+    const slots = shape.map((q, i) => {
+      const fromBoard = xi[i]?.player;
+      const p = fromBoard && !used.has(fromBoard.id) ? fromBoard : list.find((x) => x.pos === q.role && !used.has(x.id)) || null;
+      if (p) used.add(p.id);
+      return { role: q.role, p, x: q.x, y: q.y };
+    });
+    return `<section class="sqd-panel">
+      <header class="sqd-panel-head"><h3>Current Formation</h3><b>${esc(s.tactic || '4-4-2')}</b></header>
+      <div class="sqd-pitch">
+        ${slots.slice(0, 11).map((q) => {
+          const x = 12 + (q.y ?? .5) * 76, y = 90 - (q.x ?? .5) * 78;
+          const name = (q.p?.name || q.role || '').split(' ').at(-1).slice(0, 8);
+          return `<span style="left:${x}%;top:${y}%"><b title="${esc(q.p?.name || '')}">${esc(name)}</b><small>${esc(q.role || '')}</small></span>`;
+        }).join('')}
+      </div>
+    </section>`;
+  }
+
+  function seasonPanel(s) {
+    let rows = [];
+    try { rows = g.TLMatchesDesk.ledger(s).played || []; } catch { rows = []; }
+    let w = 0, d = 0, l = 0, gf = 0, ga = 0;
+    for (const r of rows) {
+      if (!r.score) continue;
+      const mine = r.own === 0 ? r.score[0] : r.score[1], theirs = r.own === 0 ? r.score[1] : r.score[0];
+      if (typeof mine !== 'number' || typeof theirs !== 'number') continue;
+      gf += mine; ga += theirs;
+      if (mine > theirs) w += 1; else if (mine === theirs) d += 1; else l += 1;
+    }
+    const diff = gf - ga;
+    return `<section class="sqd-panel">
+      <h3>Season Summary</h3>
+      <div class="sqd-fact"><span>${ico('calendar')}Matches Played</span><b>${rows.length}</b></div>
+      <div class="sqd-fact"><span><i class="sqd-wdl" data-k="w">W</i>Won</span><b data-tone="good">${w}</b></div>
+      <div class="sqd-fact"><span><i class="sqd-wdl" data-k="d">D</i>Drawn</span><b>${d}</b></div>
+      <div class="sqd-fact"><span><i class="sqd-wdl" data-k="l">L</i>Lost</span><b data-tone="bad">${l}</b></div>
+      <div class="sqd-fact"><span>${ico('ball')}Goals For</span><b>${gf}</b></div>
+      <div class="sqd-fact"><span>${ico('ball')}Goals Against</span><b>${ga}</b></div>
+      <div class="sqd-fact"><span>${ico('pulse')}Goal Difference</span><b data-tone="${diff >= 0 ? 'good' : 'bad'}">${diff > 0 ? '+' : ''}${diff}</b></div>
+    </section>`;
+  }
+
+  function nextPanel(s) {
+    const club = s.club;
+    let ahead = [];
+    try { ahead = (g.TLMatchesDesk.ledger(s).ahead || []).slice(0, 3); } catch { ahead = []; }
+    if (!ahead.length && s.friendly) ahead = [{ ...s.friendly, comp: 'Friendly' }];
+    return `<section class="sqd-panel">
+      <h3>Next 3 Matches</h3>
+      ${ahead.length ? ahead.map((f) => {
+        const home = f.host === club?.name;
+        const opponent = home ? f.team : (f.host || 'Opponent');
+        const when = new Date(W().iso(f.day) + 'T12:00:00Z');
+        const date = Number.isNaN(when.getTime()) ? '' : when.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+        return `<button type="button" class="sqd-fixture" data-hc-open="fixtures">
+          <span class="sqd-fixture-crest">${g.TLManagersOffice?.crest ? g.TLManagersOffice.crest(opponent) : ico('shield')}</span>
+          <span class="sqd-fixture-text"><b>${esc(opponent)} (${home ? 'H' : 'A'})</b><small>${esc(f.comp || 'Premier Division')} · ${esc(date)}${f.kickoff ? ' · ' + esc(f.kickoff) : ''}</small></span>
+          ${ico('chevron', 'sqd-i-turn')}
+        </button>`;
+      }).join('') : '<p class="sqd-muted">No fixtures in the diary yet.</p>'}
+    </section>`;
+  }
+
+  /* ---------- the page ---------- */
+  function render(s) {
+    const list = roster(s);
+    const filter = FILTERS.find(([id]) => id === view.filter)?.[2];
+    const shown = filter ? list.filter((p) => filter.includes(p.pos)) : list;
+    const captain = captainOf(list);
+    if (!view.pick || !shown.some((p) => p.id === view.pick)) view.pick = shown[0]?.id || '';
+    const picked = shown.find((p) => p.id === view.pick) || null;
+
+    const art = U().art ? U().art('floodlights') : '';
+    return `<section class="sqd" aria-label="Squad">
+      <div class="sqd-scene" aria-hidden="true">${art}</div>
+      <div class="sqd-in">
+        ${head(s, list)}
+        ${list.length ? `<div class="sqd-main">
+          <section class="sqd-list" aria-label="First team roster">${table(s, shown, captain)}</section>
+          ${card(s, picked, captain)}
+        </div>
+        <div class="sqd-foot">${teamPanel(list)}${formationPanel(s, list)}${seasonPanel(s)}${nextPanel(s)}</div>`
+          : `<div class="sqd-empty sqd-empty-wide"><b>The first shirt is still open.</b><p>Invite a player from scouting and the register will fill in here.</p>
+             <button type="button" class="sqd-btn" data-hc-open="scouting">Open scouting</button></div>`}
+      </div>
+    </section>`;
+  }
+
+  const api = { render, set, reset, view };
+  g.TLManagersSquad = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);
 
@@ -26962,7 +27904,7 @@ function views(updates=[]){const p=s.profile,roster=s.roster.map(id=>W.pool.find
  case 'profile':return g.TLManagerProfile.render(s,profileView);case 'worldManager':return g.TLManagerProfile.renderWorld(s,worldManager,worldManagerClub);case 'worldClub':return g.TLClubProfile.renderWorld(s,worldClub);
  case 'inbox':return g.TLOfficeOrganiser.inbox(s,organiser);
  case 'social':case 'news':return g.TLMeridianFeed.render(s,feedTab,terraceClub);
- case 'contracts':return g.TLContractQueue.render(s,roster);case 'kitOffice':return g.TLKit.render(s,W.pool);case 'squad':case 'squadPlayer':return g.TLSquadRoom.render(s,roster,page==='squadPlayer'?squadId:null,squadCompare,squadTab);
+ case 'contracts':return g.TLContractQueue.render(s,roster);case 'kitOffice':return g.TLKit.render(s,W.pool);case 'squad':return g.TLManagersSquad.render(s,roster);case 'squadPlayer':return g.TLSquadRoom.render(s,roster,squadId,squadCompare,squadTab);
  case 'planner':return g.TLSquadRoom.planner(s,roster);case 'groundPass':return g.TLDistrictView.invitation(s,true);case 'transfers':return g.TLTransferCentre.render(s,transferView,updates);
  case 'tactics':return g.TLBoardRoom.render(s,roster);
  case 'dynamics':return g.TLDynamics.render(s,roster);
@@ -27037,7 +27979,7 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  function kitFields(title){return [...root.querySelectorAll('[data-kit-id]')].filter(i=>i.dataset.kitList===title)}
  function kitBox(title){return [...root.querySelectorAll('[data-kit-box]')].find(x=>x.dataset.kitList===title)}
  function shirtChoices(el){return Object.fromEntries((Array.isArray(el)?el:[...el.querySelectorAll('[data-kit-id]')]).filter(i=>i.value&&!i.disabled).map(i=>[i.dataset.kitId,Number(i.value)]));}
- g.TLBoardRoom.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.dataset.post){organiser[e.target.dataset.post]=e.target.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
+ g.TLBoardRoom.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.dataset.post){organiser[e.target.dataset.post]=e.target.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
  const desk=$('clubPage'),rail=desk.querySelector('.mail-layout>aside'),readerStep=b.hasAttribute('data-read-mail'),back=b.dataset.mail==='list',fromAlert=b.hasAttribute('data-update-mail');
  const railTop=rail?.scrollTop||0,outer=desk.scrollTop;
  if(!back&&!readerStep&&!fromAlert)mailPlace={rail:railTop,outer,id:b.dataset.mail};

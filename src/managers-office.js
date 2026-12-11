@@ -428,6 +428,29 @@
       <button type="button" class="mof-rail-go mof-rail-solo" data-rail-sheet aria-haspopup="dialog">${ico('menu')}<span>More</span></button>`;
   }
 
+  /* the club this manager answers to, pinned at the foot of the rail */
+  function clubTile(s) {
+    const club = s.club;
+    if (!club) {
+      return `<button type="button" class="mof-club-tile is-open" data-hc-open="jobs">
+        <span class="mof-club-mark">${ico('shield')}</span>
+        <span class="mof-club-text"><b>Unattached</b><small>Find a club</small></span>
+      </button>`;
+    }
+    let line = 'Pre-season';
+    try {
+      const nation = g.TLClubProfile?.clubNation ? g.TLClubProfile.clubNation(s) : s.profile.nation;
+      const rows = W().table(nation, s.day) || [];
+      const row = rows.find((r) => r.name === club.name);
+      const pos = row?.rank || row?.position;
+      if (pos) line = `${pos}${pos % 100 >= 11 && pos % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][pos % 10] || 'th'} in the league`;
+    } catch { /* pre-season */ }
+    return `<button type="button" class="mof-club-tile" data-hc-open="club">
+      <span class="mof-club-mark">${crest(club.name, club.emblem)}</span>
+      <span class="mof-club-text"><b>${esc(club.name)}</b><small>${esc(line)}</small></span>
+    </button>`;
+  }
+
   /* ---------- top bar ---------- */
   function topBar(s, page) {
     const p = s.profile || {};
@@ -483,7 +506,7 @@
     return `${topBar(s, page)}<nav class="mof-rail" data-rail-host="rail" aria-label="Rooms in the office"><div class="mof-rail-hist">
         <button type="button" class="mof-rail-step" data-shell-back aria-label="Back" title="Back">${ico('back')}</button>
         <button type="button" class="mof-rail-step" data-shell-fwd aria-label="Forward" title="Forward">${ico('chevron')}</button>
-      </div><div class="mof-rail-list" data-rail-host="list">${railInner(s, page, 'mofKids')}</div></nav>
+      </div><div class="mof-rail-list" data-rail-host="list">${railInner(s, page, 'mofKids')}</div>${clubTile(s)}</nav>
       <div class="mof-sheet" id="mofSheet" hidden>
         <div class="mof-sheet-head"><b>Sections</b><button type="button" class="mof-sheet-close" data-rail-sheet aria-label="Close sections">${ico('close')}</button></div>
         <div class="mof-sheet-inner" data-rail-host="sheet">${railInner(s, page, 'mofSheetKids')}</div>
@@ -505,7 +528,7 @@
     for (const host of box.querySelectorAll('[data-rail-host="list"], [data-rail-host="sheet"]')) {
       host.innerHTML = railInner(frameState, framePage, host.dataset.railHost === 'sheet' ? 'mofSheetKids' : 'mofKids');
     }
-    const railEl = box.querySelector('.mof-rail');
+    const railEl = box.querySelector('.mof-rail-list');
     const openEl = railEl?.querySelector('.mof-rail-item.is-open');
     if (railEl && openEl) {
       const bottom = openEl.offsetTop + openEl.offsetHeight;
@@ -557,9 +580,9 @@
       box.addEventListener('click', onFrame);
       screen.appendChild(box);
     }
-    const keep = box.querySelector('.mof-rail')?.scrollTop || 0;
+    const keep = box.querySelector('.mof-rail-list')?.scrollTop || 0;
     box.innerHTML = chrome(s, page);
-    const rail = box.querySelector('.mof-rail');
+    const rail = box.querySelector('.mof-rail-list');
     if (rail) rail.scrollTop = keep;
   }
 

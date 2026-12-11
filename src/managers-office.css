@@ -972,3 +972,44 @@
   .mof-frame .mof-rail-step { height: 28px; }
   .mof-frame .mof-rail-rule { margin: 6px 8px; }
 }
+
+/* the warm palette is shared with every room, so page modules can inherit it */
+#homeScreen.mof-on {
+  --mof-ink: #f6eee3;
+  --mof-soft: #c6b6a8;
+  --mof-faint: #9c8b7e;
+  --mof-red: #e4202e;
+  --mof-red-deep: #a8111d;
+  --mof-edge: rgba(255, 236, 220, .1);
+  --mof-line: rgba(255, 236, 220, .14);
+  --mof-panel: linear-gradient(180deg, rgba(30, 19, 21, .94), rgba(14, 9, 10, .96));
+  --mof-radius: 14px;
+}
+
+/* the rail: fixed history strip, scrolling rooms, the club at the foot */
+.mof-frame .mof-rail { display: flex; flex-direction: column; overflow: hidden; padding: 9px 9px 8px; }
+.mof-frame .mof-rail-list { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .22) transparent; }
+.mof-frame .mof-rail-hist { flex: none; }
+.mof-club-tile {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 8px 4px;
+  border-top: 1px solid rgba(255, 236, 220, .12);
+  border-radius: 0 0 11px 11px;
+  text-align: left;
+}
+.mof-club-tile:hover { background: rgba(255, 240, 230, .06); }
+.mof-club-mark { flex: none; display: grid; place-items: center; width: 34px; height: 34px; }
+.mof-club-mark svg { width: 32px; height: 36px; }
+.mof-club-mark .mof-i { width: 19px; height: 19px; color: var(--mof-soft); }
+.mof-club-text { display: grid; min-width: 0; }
+.mof-club-text b { font: 700 12.5px/1.25 var(--ui-font-ui); color: var(--mof-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mof-club-text small { font: 500 10.5px/1.35 var(--ui-font-ui); color: var(--mof-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 900px) {
+  /* phones keep the sections sheet, never the rail */
+  .mof-frame .mof-rail { display: none; }
+}
