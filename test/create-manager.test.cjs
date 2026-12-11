@@ -15,9 +15,9 @@ test('create manager follows the reference sheet', () => {
   assert.ok(entry.includes("i<current?'done':i===current?'active':'next'"), 'the rail derives done, current and next from one index');
   assert.ok(entry.includes('data-entry="previous"'), 'Back returns to the ambitions');
 
-  // Headline, lead and the lime rule under it.
+  // Headline, lead and the red rule under it.
   assert.ok(entry.includes('<span>Create your</span><em>Manager</em>'), 'the headline is the two line statement from the sheet');
-  assert.ok(css.includes('.cv2-rule{'), 'the lime rule under the headline exists');
+  assert.ok(css.includes('.cv2-rule{'), 'the red rule under the headline exists');
 
   // Appearance panel: five tabs and a carousel of portraits.
   for (const tab of ['Preset', 'Face', 'Hair', 'Beard', 'Extras']) assert.ok(entry.includes(`data-tab="${tab.toLowerCase()}"`) || entry.includes(`'${tab.toLowerCase()}','${tab}'`), `${tab} is a tab`);

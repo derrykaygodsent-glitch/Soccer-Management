@@ -26,7 +26,7 @@
   --ui-edge-soft: #22303f;
   --ui-edge: #2b3a4c;
   --ui-edge-strong: #3a4c61;
-  --ui-edge-action: #55724a;
+  --ui-edge-action: #7d2a31;   /* the edge of an action: crimson, was olive */
 
   /* ---- ink -------------------------------------------------------------- */
   --ui-ink: #f1f5fb;         /* headings, primary text */
@@ -36,9 +36,21 @@
   --ui-ghost: #6b7d94;       /* disabled only, never body text */
 
   /* ---- action and identity ---------------------------------------------- */
-  --ui-lime: #d7f889;        /* the only "you can act" colour */
-  --ui-lime-ink: #101a08;    /* text on lime */
-  --ui-lime-soft: #2a3a1c;
+  /* Two colours, two jobs. Crimson is the manager speaking: actions, links,
+     emphasis, the thing you can press. Lime is the world answering back:
+     good news, form, condition, the step that comes next. */
+  --ui-accent: #ff4d57;          /* accent ink on dark surfaces */
+  --ui-accent-strong: #c81d29;   /* accent fills, rules, active bars */
+  --ui-accent-deep: #7d1119;     /* pressed, shaded, behind glass */
+  --ui-accent-ink: #fff4f1;      /* text on an accent fill */
+  --ui-accent-soft: #3a1216;     /* accent behind glass */
+  --ui-positive: #c8e87a;        /* lime kept for good news only */
+  --ui-positive-ink: #16200c;
+  --ui-positive-soft: #26331a;
+  /* legacy names follow the accent so old sheets inherit the new colour */
+  --ui-lime: var(--ui-accent);
+  --ui-lime-ink: var(--ui-accent-ink);
+  --ui-lime-soft: var(--ui-accent-soft);
   --ui-ice: #9ad2ff;
   --ui-teal: #91e2d4;
   --ui-attention: #a8bdf5;   /* cool periwinkle: replaced the old gold at the user's request */
@@ -100,7 +112,7 @@
   --ui-radius-pill: 999px;
 
   /* ---- focus, motion ---------------------------------------------------- */
-  --ui-focus: 2px solid var(--ui-lime);
+  --ui-focus: 2px solid var(--ui-accent);
   --ui-focus-offset: -2px;
   --ui-motion-fast: 120ms;
   --ui-motion: 165ms;

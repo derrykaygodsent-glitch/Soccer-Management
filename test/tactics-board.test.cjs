@@ -423,7 +423,7 @@ test('the in-possession and out-of-possession role cells open the same in-game r
   a.match(board, /function placeRoleMenu\(\)\{[\s\S]{0,900}const sel=rolePicker\.kind==='marker'[\s\S]{0,700}const cr=anchorEl\?\.getBoundingClientRect\(\)\|\|rolePicker\.anchor/, 'the sheet pins itself to the control that was clicked, marker or team-sheet cell');
   a.match(board, /if\(b\?\.hasAttribute\('data-role-picker-open'\)\)\{[\s\S]{0,700}afterPaint\(placeRoleMenu\)/, 'opening places the sheet after paint');
   a.match(board, /if\(rolePicker&&!ev\.target\.closest\?\.\('\.fm-role-menu'\)&&!ev\.target\.closest\?\.\('\[data-role-picker-open\]'\)/, 'a click outside closes the role sheet');
-  a.match(css, /\.fm-role-menu\s*\{[^}]*position:\s*fixed[^}]*background:\s*#08201a/, 'the role sheet wears the same dark green as the swap sheet');
+  a.match(css, /\.fm-role-menu\s*\{[^}]*position:\s*fixed[^}]*background:\s*#101318/, 'the role sheet wears the same dark slate as the swap sheet');
   a.match(css, /\.fm-role-menu-row\.is-current\s*\{\s*box-shadow:\s*inset 2px 0 0 #a8bdf5/, 'the current role carries the attention edge');
 });
 test('status and squad metrics are legible text, with team-instruction responsibilities wrapping cleanly', () => {

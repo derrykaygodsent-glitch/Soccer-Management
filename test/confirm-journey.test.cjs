@@ -15,10 +15,10 @@ test('confirm your journey follows the reference sheet', () => {
   assert.ok(entry.includes("i<current?'done':i===current?'active':'next'"), 'the rail derives done, current and next from one index');
   assert.ok(entry.includes('class="cf2'), 'the page carries its own scene and cards');
 
-  // Headline, lime rule and the one sentence lead.
+  // Headline, red rule and the one sentence lead.
   assert.ok(entry.includes('<h1><span>Confirm</span><span>Your <em>Journey</em></span></h1>'), 'the headline reads Confirm, then Your Journey');
   assert.ok(block.includes('Review your choices and start your story in the Touchline world.'), 'the lead is the sheet copy');
-  assert.ok(css.includes('.cf2-intro h1 em{font-style:normal;color:var(--ui-lime)}'), 'the accent word is lime');
+  assert.ok(css.includes('.cf2-intro h1 em{font-style:normal;color:var(--ui-accent)}'), 'the accent word is red');
 
   // Two columns: the headline at the left, the review at the right.
   assert.ok(css.includes('grid-template-columns:40.5fr 59.5fr'), 'the body is the two column sheet');

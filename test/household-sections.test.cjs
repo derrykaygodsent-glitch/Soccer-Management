@@ -78,6 +78,6 @@ test('the shell remembers the section and draws it', () => {
   assert.match(desk, /if\(b\.dataset\.houseTab\)\{houseView=b\.dataset\.houseTab;draw\(\);/, 'clicking a section redraws the page');
   assert.match(desk, /if\(!e\.detail\)root\.querySelector\(`\[data-house-tab="\$\{houseView\}"\]`\)\?\.focus/, 'only a keyboard click takes focus with it');
   const css = read('office.css');
-  assert.match(css, /\.house-nav button\[aria-pressed="true"\]\{color:#dafa8a;border-bottom-color:#dafa8a\}/, 'the open section is marked by colour and a rule, no ring');
+  assert.match(css, /\.house-nav button\[aria-pressed="true"\]\{color:#ff5b64;border-bottom-color:#e0242f\}/, 'the open section is marked by accent colour and a rule, no ring');
   assert.match(css, /\.house-nav button\{width:auto;min-height:44px/, 'and its targets are thumb sized');
 });

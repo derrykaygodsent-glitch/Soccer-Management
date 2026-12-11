@@ -19,7 +19,7 @@ test('starting circumstances follows the reference sheet', () => {
   // The headline is two lines, and only the last word carries the accent.
   assert.ok(block.includes('<h1><span>Set your</span><span>Starting <em>Circumstances</em></span></h1>'), 'the headline reads Set your, then Starting Circumstances');
   assert.ok(css.includes('#careerEntry .cs2-head h1{'), 'the headline rule outranks the shell heading');
-  assert.ok(css.includes('.cs2-head h1 em{font-style:normal;color:var(--ui-lime)}'), 'the accent word is lime');
+  assert.ok(css.includes('.cs2-head h1 em{font-style:normal;color:var(--ui-accent)}'), 'the accent word is red');
 
   // Three columns: the manager card, the six situations, the three panels.
   assert.ok(css.includes('grid-template-columns:24.5fr 41.3fr 34.1fr'), 'the body is the three column sheet');
@@ -60,7 +60,7 @@ test('starting circumstances follows the reference sheet', () => {
   // The promise bar and the drawn arrow on Continue.
   assert.ok(block.includes('class="cv2-foot cs2-foot"'), 'the promise bar is at the foot');
   assert.ok(block.includes('You can still change parts of your circumstances later'), 'the promise text is the sheet copy');
-  assert.ok(block.includes('class="cv2-go cs2-go"'), 'Continue is the lime button');
+  assert.ok(block.includes('class="cv2-go cs2-go"'), 'Continue is the red button');
   assert.ok(!block.includes('\u2192'), 'no arrow glyph can creep into the button');
   assert.ok(block.includes("cvIcon('arrow',20)"), 'the arrow is drawn');
 

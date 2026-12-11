@@ -486,12 +486,12 @@
 .mof-stat b { display: flex; align-items: center; gap: 5px; font: 700 14px/1.2 var(--ui-font-ui); color: #fff; }
 .mof-trend { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 4px; font-style: normal; }
 .mof-trend .mof-i { width: 12px; height: 12px; stroke-width: 2.4; }
-.mof-trend.up { color: #6ee08a; }
-.mof-trend.down { color: #ff7b7b; }
+.mof-trend.up { color: var(--ui-positive); }
+.mof-trend.down { color: var(--ui-danger); }
 .mof-trend.down .mof-i { transform: rotate(180deg); }
 .mof-meter { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; width: 100%; margin-top: 2px; }
 .mof-meter i { height: 5px; border-radius: 1.5px; background: rgba(246, 238, 227, .16); }
-.mof-meter i.on { background: #58c96f; box-shadow: 0 0 8px rgba(88, 201, 111, .35); }
+.mof-meter i.on { background: var(--ui-positive); box-shadow: 0 0 8px rgba(200, 232, 122, .3); }
 
 /* opportunity */
 .mof-open {
