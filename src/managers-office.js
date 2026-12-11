@@ -37,7 +37,9 @@
     ball: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 8l3.2 2.3-1.2 3.8h-4L8.8 10.3ZM12 3.8v4.2M5.2 9.4l3.6.9M18.8 9.4l-3.6.9M7.4 18.6l2.4-3.2M16.6 18.6l-2.4-3.2',
     pin: 'M12 20.6s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10ZM12 13.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2',
     weather: 'M12 4.6v2M6.8 6.8l1.4 1.4M17.2 6.8l-1.4 1.4M7.8 17.4h8.6a3.4 3.4 0 0 0 .2-6.8 4.8 4.8 0 0 0-9.2 1.2 2.9 2.9 0 0 0 .4 5.6Z',
-    plus: 'M12 5.6v12.8M5.6 12h12.8'
+    plus: 'M12 5.6v12.8M5.6 12h12.8',
+    menu: 'M4 7h16M4 12h16M4 17h16',
+    close: 'M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6'
   };
   function ico(name, cls) {
     const p = PATHS[name] || PATHS.ball;
@@ -354,79 +356,221 @@
     return out.filter(Boolean).slice(0, 3);
   }
 
-  /* ---------- rail ---------- */
+  /* ---------- the shell: one chrome for every room ---------- */
+  /* The old dashboard scattered its destinations across a top rail, hub menus and a phone dock.
+     The office keeps all of them and shows the way through: five hubs that open in place,
+     then the manager's own rooms. Nothing the old shell could reach is missing here. */
   const RAIL = () => {
     const hubs = g.TLScreenHead?.HUBS || [];
-    const pick = (id) => hubs.find((h) => h.id === id)?.items || [];
-    const item = (id, label, icon, extra) => ({ id, label, icon, extra: extra || [] });
+    const find = (id) => hubs.find((h) => h.id === id);
+    const grouped = (id, label, icon, primary) => {
+      const items = find(id)?.items || [];
+      return { id, label, icon, primary, items };
+    };
     return [
-      item('home', 'Today', 'home'),
-      item('squad', 'Squad', 'team', pick('squad').slice(1)),
-      item('club', 'Club', 'shield', pick('club').slice(1)),
-      item('world', 'World', 'globe', pick('world').slice(1)),
-      item('life', 'Life', 'heart', pick('life').slice(1)),
+      grouped('today', 'Today', 'home', 'home'),
+      grouped('squad', 'Squad', 'team', 'squad'),
+      grouped('club', 'Club', 'shield', 'club'),
+      grouped('world', 'World', 'globe', 'atlas'),
+      grouped('life', 'Life', 'heart', 'household'),
       { divider: true },
-      item('succession', 'Career', 'case'),
-      item('people', 'Relationships', 'users'),
-      item('finance', 'Finance', 'money'),
-      item('personal', 'Assets', 'home'),
-      item('profile', 'Settings', 'gear')
+      { id: 'career', label: 'Career', icon: 'case', primary: 'succession', items: [] },
+      { id: 'relationships', label: 'Relationships', icon: 'users', primary: 'people', items: [] },
+      { id: 'money', label: 'Finance', icon: 'money', primary: 'finance', items: [] },
+      { id: 'assets', label: 'Assets', icon: 'home', primary: 'personal', items: [] },
+      { id: 'settings', label: 'Settings', icon: 'gear', primary: 'profile', items: [] }
     ];
   };
-  function rail(s) {
-    const rows = RAIL();
-    return `<nav class="mof-rail" aria-label="Rooms in the office">${rows.map((r) => {
-      if (r.divider) return '<span class="mof-rail-rule" role="separator"></span>';
-      const primary = r.id === 'squad' ? 'squad' : r.id === 'club' ? 'club' : r.id === 'world' ? 'atlas' : r.id === 'life' ? 'household' : r.id;
-      const active = r.id === 'home' ? ' aria-current="page"' : '';
-      const extra = (r.extra || []).filter(([id]) => id !== primary).slice(0, 5);
-      return `<div class="mof-rail-item">
-        <button type="button" class="mof-rail-go" data-hc-open="${esc(primary)}"${active}>${ico(r.icon)}<span>${esc(r.label)}</span></button>
-        ${extra.length ? `<div class="mof-fly" role="group" aria-label="${esc(r.label)} rooms">${extra.map(([id, label]) => `<button type="button" data-hc-open="${esc(id)}">${esc(label)}</button>`).join('')}</div>` : ''}
+
+  /* Rows reached from inside another room still open the room they belong to. */
+  const ALIAS = {
+    squadPlayer: 'squad', kitOffice: 'squad', bids: 'club', worldClub: 'world', worldManager: 'world',
+    interviewDesk: 'today', groundPass: 'world', searchAgent: 'club', search: 'today'
+  };
+
+  function groupOf(page) {
+    for (const row of RAIL()) {
+      if (row.divider) continue;
+      if (row.primary === page) return row.id;
+      if ((row.items || []).some(([id]) => id === page)) return row.id;
+    }
+    return ALIAS[page] || null;
+  }
+
+  let railPinned = undefined;   // undefined = follow the page, '' = all folded, id = that room stays open
+  let frameState = null;
+  let framePage = 'home';
+
+  function railInner(s, page, prefix) {
+    const open = railPinned === undefined ? groupOf(page) : railPinned;
+    const unread = (() => { try { return g.TLDeskAttention.badges(s, 'home').counts.inbox || 0; } catch { return 0; } })();
+    return RAIL().map((row) => {
+      if (row.divider) return '<span class="mof-rail-rule" role="separator"></span>';
+      const current = row.primary === page ? ' aria-current="page"' : '';
+      if (!row.items || row.items.length < 2) {
+        return `<button type="button" class="mof-rail-go mof-rail-solo" data-hc-open="${esc(row.primary)}"${current}>${ico(row.icon)}<span>${esc(row.label)}</span></button>`;
+      }
+      const id = `${prefix}-${row.id}`;
+      const on = open === row.id;
+      const kids = row.items.map(([pid, label]) => {
+        const mark = pid === page ? ' aria-current="page"' : '';
+        const badge = pid === 'inbox' && unread ? `<small>${unread > 9 ? '9+' : unread}</small>` : '';
+        return `<button type="button" class="mof-rail-kid" data-hc-open="${esc(pid)}"${mark}><span>${esc(label)}</span>${badge}</button>`;
+      }).join('');
+      return `<div class="mof-rail-item${on ? ' is-open' : ''}">
+        <div class="mof-rail-row">
+          <button type="button" class="mof-rail-go" data-hc-open="${esc(row.primary)}"${current}>${ico(row.icon)}<span>${esc(row.label)}</span></button>
+          <button type="button" class="mof-rail-twist" data-rail-group="${esc(row.id)}" aria-expanded="${on ? 'true' : 'false'}" aria-controls="${esc(id)}" aria-label="${esc(row.label)} sections">${ico('chevron')}</button>
+        </div>
+        <div class="mof-rail-kids" id="${esc(id)}"${on ? '' : ' hidden'}>${kids}</div>
       </div>`;
-    }).join('')}</nav>`;
+    }).join('') + `<span class="mof-rail-rule" role="separator"></span>
+      <button type="button" class="mof-rail-go mof-rail-solo" data-rail-sheet aria-haspopup="dialog">${ico('menu')}<span>More</span></button>`;
+  }
+
+  /* ---------- top bar ---------- */
+  function topBar(s, page) {
+    const p = s.profile || {};
+    const club = s.club;
+    const unread = (() => { try { return g.TLDeskAttention.badges(s, 'home').counts.inbox || 0; } catch { return 0; } })();
+    const bell = (() => { try { return Object.values(g.TLDeskAttention.badges(s, 'home').actions || {}).filter(Boolean).length; } catch { return 0; } })();
+    const dot = (n) => (n ? `<i class="mof-dot">${n > 9 ? '9+' : n}</i>` : '');
+    const place = [p.place || club?.town, p.nation].filter(Boolean).join(', ');
+    const wallet = (() => { try { return W().money(s.cash); } catch { return ''; } })();
+    return `<header class="mof-top">
+      <button type="button" class="mof-menu" data-rail-sheet aria-expanded="false" aria-controls="mofSheet" aria-label="All sections" title="All sections">${ico('menu')}</button>
+      <button type="button" class="mof-brand" data-hc-open="home" aria-label="Touchline 26 home">
+        <span class="mof-wordmark">TOUCHLINE <em>26</em></span>
+        <small>FOOTBALL · LIFE · LEGACY</small>
+      </button>
+      <div class="mof-strip">
+        <button type="button" class="mof-stamp" data-hc-open="day">
+          ${ico('calendar')}
+          <span><b>${esc(stamp(s.day))}</b><small>Week ${weekOf(s)}, Season ${seasonOf(s)}</small></span>
+        </button>
+        <span class="mof-where">${ico('pin')}${esc(place || 'The district')}</span>
+        <span class="mof-weather">${ico('weather')}${temperature(s)}°C</span>
+        <span class="mof-tools">
+          <button type="button" class="mof-tool" data-rail-search aria-label="Find a page" title="Find a page (Ctrl K)">${ico('search')}</button>
+          <button type="button" class="mof-tool" data-hc-open="inbox" aria-label="Office mail${unread ? `, ${unread} unread` : ''}" title="Mail">${ico('mail')}${dot(unread)}</button>
+          <button type="button" class="mof-tool" data-hc-open="inbox" aria-label="Notifications${bell ? `, ${bell} to review` : ''}" title="Notifications">${ico('bell')}${dot(bell)}</button>
+        </span>
+        <button type="button" class="mof-wallet" data-hc-open="finance" title="Personal wallet, open the accounts">${ico('money')}<span>${esc(wallet)}</span></button>
+        <button type="button" class="mof-continue" data-rail-continue>Continue ${ico('chevron')}</button>
+        <button type="button" class="mof-manager" data-hc-open="profile">
+          ${avatar(p)}
+          <span><b>${esc(p.name || 'Manager')}</b><small>${esc(p.job && p.job !== 'Unemployed' ? p.job : 'Manager')}</small></span>
+          ${ico('chevron', 'mof-i-turn')}
+        </button>
+      </div>
+    </header>`;
+  }
+
+  /* ---------- the news wire ---------- */
+  function wire(s) {
+    const news = headlines(s);
+    return `<footer class="mof-wire">
+      <span class="mof-wire-mark">${ico('news')}</span>
+      <b>Touchline News</b>
+      <span class="mof-wire-rule" aria-hidden="true"></span>
+      <div class="mof-wire-lines">${news.map((n, i) => `<span>${esc(n)}</span>${i < news.length - 1 ? '<i aria-hidden="true">·</i>' : ''}`).join('')}</div>
+      <button type="button" class="mof-wire-go" data-hc-open="social" aria-label="Open the news desk">${ico('chevron')}</button>
+    </footer>`;
+  }
+
+  /* ---------- the chrome as one string, so tests and the DOM agree ---------- */
+  function chrome(s, page) {
+    return `${topBar(s, page)}<nav class="mof-rail" data-rail-host="rail" aria-label="Rooms in the office"><div class="mof-rail-hist">
+        <button type="button" class="mof-rail-step" data-shell-back aria-label="Back" title="Back">${ico('back')}</button>
+        <button type="button" class="mof-rail-step" data-shell-fwd aria-label="Forward" title="Forward">${ico('chevron')}</button>
+      </div><div class="mof-rail-list" data-rail-host="list">${railInner(s, page, 'mofKids')}</div></nav>
+      <div class="mof-sheet" id="mofSheet" hidden>
+        <div class="mof-sheet-head"><b>Sections</b><button type="button" class="mof-sheet-close" data-rail-sheet aria-label="Close sections">${ico('close')}</button></div>
+        <div class="mof-sheet-inner" data-rail-host="sheet">${railInner(s, page, 'mofSheetKids')}</div>
+        <div class="mof-sheet-foot">
+          <button type="button" data-sheet-main-menu>Main menu</button>
+          <button type="button" data-cloud>Cloud saves</button>
+          <button type="button" data-fullscreen>Full screen</button>
+        </div>
+      </div>
+      ${wire(s)}`;
+  }
+
+  /* ---------- mounting the shell ---------- */
+  function frame() { return document.getElementById('mofFrame'); }
+
+  function paintRail() {
+    const box = frame();
+    if (!box || !frameState) return;
+    for (const host of box.querySelectorAll('[data-rail-host="list"], [data-rail-host="sheet"]')) {
+      host.innerHTML = railInner(frameState, framePage, host.dataset.railHost === 'sheet' ? 'mofSheetKids' : 'mofKids');
+    }
+    const railEl = box.querySelector('.mof-rail');
+    const openEl = railEl?.querySelector('.mof-rail-item.is-open');
+    if (railEl && openEl) {
+      const bottom = openEl.offsetTop + openEl.offsetHeight;
+      if (bottom > railEl.clientHeight + railEl.scrollTop) railEl.scrollTop = bottom - railEl.clientHeight + 12;
+      else if (openEl.offsetTop < railEl.scrollTop) railEl.scrollTop = Math.max(0, openEl.offsetTop - 8);
+    }
+  }
+
+  function toggleSheet(force) {
+    const box = frame();
+    if (!box) return;
+    const sheet = box.querySelector('#mofSheet');
+    const button = box.querySelector('[data-rail-sheet]');
+    if (!sheet) return;
+    const open = typeof force === 'boolean' ? force : sheet.hidden;
+    sheet.hidden = !open;
+    if (button) button.setAttribute('aria-expanded', String(open));
+  }
+
+  function onFrame(event) {
+    const twist = event.target.closest('[data-rail-group]');
+    if (twist) {
+      const id = twist.dataset.railGroup;
+      railPinned = railPinned === id ? '' : id;
+      paintRail();
+      return;
+    }
+    if (event.target.closest('[data-rail-sheet]')) { toggleSheet(); return; }
+    if (event.target.closest('[data-rail-search]')) { g.TLShellNav?.openPalette?.(); return; }
+    if (event.target.closest('[data-rail-continue]')) { document.getElementById('homeContinue')?.click(); return; }
+    if (event.target.closest('[data-shell-back]')) { document.getElementById('homeBack')?.click(); return; }
+    if (event.target.closest('[data-shell-fwd]')) { document.getElementById('homeForward')?.click(); return; }
+    if (event.target.closest('[data-sheet-main-menu]')) { toggleSheet(false); document.getElementById('newManager')?.click(); return; }
+    if (event.target.closest('.mof-sheet [data-hc-open]')) toggleSheet(false);
+  }
+
+  function mount(s, page) {
+    const screen = document.getElementById('homeScreen');
+    if (!screen || !s) return;
+    frameState = s;
+    framePage = page;
+    screen.classList.add('mof-on');
+    screen.dataset.mofPage = page;
+    let box = frame();
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'mofFrame';
+      box.className = 'mof-frame mof-skin';
+      box.addEventListener('click', onFrame);
+      screen.appendChild(box);
+    }
+    const keep = box.querySelector('.mof-rail')?.scrollTop || 0;
+    box.innerHTML = chrome(s, page);
+    const rail = box.querySelector('.mof-rail');
+    if (rail) rail.scrollTop = keep;
   }
 
   /* ---------- the page ---------- */
   function render(s) {
     const p = s.profile || {};
     const club = s.club;
-    const unread = (() => { try { return g.TLDeskAttention.badges(s, 'home').counts.inbox || 0; } catch { return 0; } })();
-    const bell = (() => { try { const a = g.TLDeskAttention.badges(s, 'home').actions || {}; return Object.values(a).filter(Boolean).length; } catch { return 0; } })();
-    const dot = (n) => (n ? `<i class="mof-dot">${n > 9 ? '9+' : n}</i>` : '');
-    const todos = toDo(s), life = lifeRows(s), news = headlines(s);
-    const place = [p.place || club?.town, p.nation].filter(Boolean).join(', ');
+    const todos = toDo(s), life = lifeRows(s);
 
-    return `<section class="mof" aria-label="Manager's Office">
+    return `<section class="mof mof-home" aria-label="Manager's Office">
       <div class="mof-scene" aria-hidden="true">${U().art ? U().art('officeDusk') : ''}</div>
-
-      <header class="mof-top">
-        <button type="button" class="mof-brand" data-hc-open="home" aria-label="Touchline 26 home">
-          <span class="mof-wordmark">TOUCHLINE <em>26</em></span>
-          <small>FOOTBALL · LIFE · LEGACY</small>
-        </button>
-        <div class="mof-strip">
-          <button type="button" class="mof-stamp" data-hc-open="day">
-            ${ico('calendar')}
-            <span><b>${esc(stamp(s.day))}</b><small>Week ${weekOf(s)}, Season ${seasonOf(s)}</small></span>
-          </button>
-          <span class="mof-where">${ico('pin')}${esc(place || 'The district')}</span>
-          <span class="mof-weather">${ico('weather')}${temperature(s)}°C</span>
-          <span class="mof-tools">
-            <button type="button" class="mof-tool" data-hc-open="search" aria-label="Search the office" title="Search">${ico('search')}</button>
-            <button type="button" class="mof-tool" data-hc-open="inbox" aria-label="Office mail${unread ? `, ${unread} unread` : ''}" title="Mail">${ico('mail')}${dot(unread)}</button>
-            <button type="button" class="mof-tool" data-hc-open="inbox" aria-label="Notifications${bell ? `, ${bell} to review` : ''}" title="Notifications">${ico('bell')}${dot(bell)}</button>
-          </span>
-          <button type="button" class="mof-manager" data-hc-open="profile">
-            ${avatar(p)}
-            <span><b>${esc(p.name || 'Manager')}</b><small>${esc(p.job && p.job !== 'Unemployed' ? p.job : 'Manager')}</small></span>
-            ${ico('chevron', 'mof-i-turn')}
-          </button>
-        </div>
-      </header>
-
-      ${rail(s)}
-
       <div class="mof-body">
         <div class="mof-hero">
           <p class="mof-kicker">Manager's Office</p>
@@ -454,18 +598,10 @@
           ${opportunity(s)}
         </div>
       </div>
-
-      <footer class="mof-wire">
-        <span class="mof-wire-mark">${ico('news')}</span>
-        <b>Touchline News</b>
-        <span class="mof-wire-rule" aria-hidden="true"></span>
-        <div class="mof-wire-lines">${news.map((n, i) => `<span>${esc(n)}</span>${i < news.length - 1 ? '<i aria-hidden="true">·</i>' : ''}`).join('')}</div>
-        <button type="button" class="mof-wire-go" data-hc-open="social" aria-label="Open the news desk">${ico('chevron')}</button>
-      </footer>
     </section>`;
   }
 
-  const api = { render, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture };
+  const api = { render, mount, chrome, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture };
   g.TLManagersOffice = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);

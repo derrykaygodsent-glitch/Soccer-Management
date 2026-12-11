@@ -1,16 +1,21 @@
 /* The Manager's Office — home page. Warm dark panels over a lit office at dusk. */
 
-#homeScreen:has(.mof) .hc-header { display: none !important; }
-#homeScreen:has(.mof) .hc-main { height: 100%; }
-#homeScreen:has(.mof) #clubPage {
+/* ---------- the shell: one chrome for every page ----------
+   The office is no longer a page with its own border; it is the frame the whole game runs in. */
+#homeScreen.mof-on { background: #100a0c; }
+#homeScreen.mof-on .hc-header { display: none !important; }
+#homeScreen.mof-on .hc-main { height: 100%; }
+#homeScreen.mof-on #homeMain { display: none !important; }
+#homeScreen.mof-on #clubPage {
   flex: 1 1 auto;
   height: auto;
   min-height: 0;
-  padding: 0;
-  overflow: hidden;
-  display: block;
+  padding: 80px 20px 76px 220px;
+  overflow: auto;
 }
-#homeScreen:has(.mof) #clubPage > .life-desk {
+/* the overview owns the whole canvas: its own body scrolls, the scene sits still behind it */
+#homeScreen.mof-on #clubPage:has(.mof-home) { padding: 0; overflow: hidden; display: block; }
+#homeScreen.mof-on #clubPage:has(.mof-home) > .life-desk {
   display: block;
   height: 100%;
   max-width: none;
@@ -19,12 +24,13 @@
   gap: 0;
   grid-template-columns: none;
 }
-#homeScreen:has(.mof) #clubPage .desk-alert,
-#homeScreen:has(.mof) #clubPage .arrival-brief,
-#homeScreen:has(.mof) #clubPage > .life-desk > p[role="status"],
-#homeScreen:has(.mof) #clubPage > .life-desk > footer { display: none; }
+#homeScreen.mof-on #clubPage:has(.mof-home) .desk-alert,
+#homeScreen.mof-on #clubPage:has(.mof-home) .arrival-brief,
+#homeScreen.mof-on #clubPage:has(.mof-home) > .life-desk > p[role="status"],
+#homeScreen.mof-on #clubPage:has(.mof-home) > .life-desk > footer { display: none; }
 
-.mof {
+.mof,
+.mof-skin {
   --mof-ink: #f6eee3;
   --mof-soft: #c6b6a8;
   --mof-faint: #9c8b7e;
@@ -36,8 +42,8 @@
   --mof-radius: 14px;
   position: relative;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-areas: "top" "body" "wire";
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "body";
   height: 100%;
   min-height: 0;
   overflow: hidden;
@@ -49,8 +55,8 @@
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
-.mof *, .mof *::before, .mof *::after { box-sizing: border-box; }
-.mof :where(button) {
+:is(.mof, .mof-skin) *, :is(.mof, .mof-skin) *::before, :is(.mof, .mof-skin) *::after { box-sizing: border-box; }
+:is(.mof, .mof-skin) :where(button) {
   appearance: none;
   margin: 0;
   padding: 0;
@@ -686,5 +692,283 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mof *, .mof *::after { transition: none !important; animation: none !important; }
+  :is(.mof, .mof-skin) *, :is(.mof, .mof-skin) *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- the frame: chrome that stays put while rooms change ---------- */
+.mof-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: none;
+  isolation: auto;
+  pointer-events: none;
+  color: var(--mof-ink);
+  font-family: var(--ui-font-ui);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+.mof-frame .mof-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  padding: 10px 18px 0 24px;
+  pointer-events: auto;
+  background: linear-gradient(180deg, rgba(9, 5, 6, .95), rgba(9, 5, 6, .66) 58%, rgba(9, 5, 6, 0));
+}
+.mof-frame .mof-rail {
+  position: absolute;
+  top: 84px;
+  left: 22px;
+  bottom: 76px;
+  width: 182px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 236, 220, .22) transparent;
+}
+.mof-frame .mof-wire {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  margin: 0;
+  pointer-events: auto;
+}
+
+/* rail rows: the room, and the rooms inside it */
+.mof-rail-row { display: grid; grid-template-columns: minmax(0, 1fr) 26px; align-items: center; border-radius: 11px; }
+.mof-rail-twist {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 36px;
+  border-radius: 8px;
+  color: rgba(246, 238, 227, .55);
+}
+.mof-rail-twist .mof-i { width: 14px; height: 14px; transform: rotate(90deg); transition: transform .16s ease; }
+.mof-rail-item.is-open .mof-rail-twist .mof-i { transform: rotate(-90deg); }
+.mof-rail-twist:hover, .mof-rail-twist:focus-visible { color: #fff; background: rgba(255, 240, 230, .1); }
+.mof-rail-kids {
+  display: grid;
+  gap: 1px;
+  margin: 1px 0 5px 15px;
+  padding: 2px 0 2px 9px;
+  border-left: 1px solid rgba(255, 236, 220, .16);
+}
+.mof-rail-kid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 8px;
+  text-align: left;
+  font: 500 12.5px/1.15 var(--ui-font-ui);
+  color: var(--mof-soft);
+  transition: background .14s ease, color .14s ease;
+}
+.mof-rail-kid span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mof-rail-kid:hover, .mof-rail-kid:focus-visible { background: rgba(255, 240, 230, .08); color: var(--mof-ink); }
+.mof-rail-kid[aria-current="page"] { color: #fff; background: rgba(228, 32, 46, .22); box-shadow: inset 2px 0 0 var(--mof-red); }
+.mof-rail-kid small {
+  margin-left: auto;
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 9px;
+  background: var(--mof-red);
+  color: #fff;
+  font: 700 10px/1.5 var(--ui-font-ui);
+}
+.mof-rail-solo { width: 100%; }
+
+/* top bar extras: the wallet, the way out of the week, the sections sheet */
+.mof-menu {
+  display: none;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 236, 220, .14);
+  background: rgba(11, 7, 9, .6);
+  color: var(--mof-ink);
+}
+.mof-menu .mof-i { width: 18px; height: 18px; }
+.mof-wallet {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  margin-right: 8px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 236, 220, .14);
+  background: rgba(11, 7, 9, .5);
+  color: var(--mof-ink);
+  font: 650 12.5px/1 var(--ui-font-ui);
+  white-space: nowrap;
+}
+.mof-wallet .mof-i { width: 15px; height: 15px; color: rgba(246, 238, 227, .7); }
+.mof-wallet:hover { background: rgba(255, 240, 230, .09); }
+.mof-continue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  margin-right: 10px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: linear-gradient(96deg, var(--mof-red-deep), var(--mof-red) 56%, #f0313d);
+  color: #fff;
+  font: 700 13px/1 var(--ui-font-ui);
+  white-space: nowrap;
+  box-shadow: 0 10px 22px rgba(200, 18, 30, .3), inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+.mof-continue .mof-i { width: 13px; height: 13px; }
+.mof-continue:hover { filter: brightness(1.08); }
+
+.mof-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: auto;
+  padding: 70px 16px 40px;
+  background: rgba(9, 5, 7, .97);
+  backdrop-filter: blur(16px);
+  pointer-events: auto;
+}
+.mof-sheet[hidden] { display: none; }
+.mof-sheet-inner { display: grid; gap: 2px; max-width: 460px; margin: 0 auto; }
+.mof-sheet-inner .mof-rail-kids { margin-left: 12px; }
+
+/* the overview section sits under the fixed bar */
+.mof-home { padding-top: 70px; }
+@media (max-height: 810px) { .mof-home { padding-top: 62px; } }
+@media (max-width: 1240px) { .mof-frame .mof-rail { width: 162px; } }
+
+@media (max-width: 900px) {
+  .mof-frame .mof-top { height: 58px; padding: 8px 10px 0; gap: 8px; }
+  .mof-frame .mof-rail { display: none; }
+  .mof-frame .mof-menu { display: grid; }
+  .mof-frame .mof-wire { display: none; }
+  .mof-frame .mof-wallet span { display: none; }
+  .mof-frame .mof-wallet { padding: 0 9px; margin-right: 4px; }
+  .mof-frame .mof-continue { margin-right: 6px; padding: 0 10px; height: 34px; }
+  #homeScreen.mof-on #clubPage { padding: 66px 12px 118px; }
+  #homeScreen.mof-on #clubPage:has(.mof-home) { padding: 0; }
+  .mof.mof-home { grid-template-rows: minmax(0, 1fr); grid-template-areas: "body"; padding-top: 58px; }
+  .mof-sheet { padding-top: 62px; }
+}
+@media (max-width: 620px) {
+  .mof-frame .mof-brand .mof-wordmark { font-size: 20px; }
+  .mof-frame .mof-brand small { display: none; }
+  .mof-frame .mof-continue { font-size: 12px; }
+}
+
+/* focus rooms: the tactics board keeps its canvas, inside the frame */
+#homeScreen.mof-on:has(.fm-tactics-workspace) #clubPage {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+  padding: 62px 14px 64px 206px !important;
+}
+#homeScreen.mof-on:has(.fm-tactics-workspace) .fm-tactics-workspace:before { content: none; }
+@media (max-width: 900px) {
+  #homeScreen.mof-on:has(.fm-tactics-workspace) #clubPage { padding: 60px 8px 108px !important; }
+}
+#homeScreen.mof-on:has(.fm-tactics-workspace) #clubPage .arrival-brief,
+#homeScreen.mof-on:has(.fm-tactics-workspace) #clubPage .desk-alert { display: none; }
+@media (max-width: 620px) {
+  .mof-frame .mof-continue,
+  .mof-frame .mof-wallet { display: none; }
+  .mof-frame .mof-strip .mof-weather,
+  .mof-frame .mof-strip .mof-where { display: none; }
+  .mof-frame .mof-stamp span small { display: none; }
+  .mof-frame .mof-manager { display: flex; }
+}
+@media (max-width: 420px) {
+  .mof-frame .mof-brand .mof-wordmark { font-size: 17px; }
+  .mof-frame .mof-stamp b { font-size: 11px; }
+  .mof-frame .mof-tools .mof-tool { width: 30px; height: 30px; }
+}
+.mof-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 460px;
+  margin: 0 auto 10px;
+  padding: 0 4px;
+}
+.mof-sheet-head b { font: 700 13px/1 var(--ui-font-ui); letter-spacing: .16em; text-transform: uppercase; color: rgba(246, 238, 227, .6); }
+.mof-sheet-close { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--mof-ink); }
+.mof-sheet-close .mof-i { width: 16px; height: 16px; }
+.mof-sheet-close:hover { background: rgba(255, 240, 230, .1); }
+.mof-frame .mof-manager b,
+.mof-frame .mof-manager small { white-space: nowrap; }
+.mof-frame .mof-rail { bottom: 88px; }
+@media (max-width: 1240px) {
+  .mof-frame .mof-strip .mof-weather { display: none; }
+  .mof-frame .mof-rail { width: 156px; }
+  .mof-frame .mof-rail-kid { padding: 6px 8px; font-size: 12px; }
+  .mof-frame .mof-rail-go { height: 46px; font-size: 13.5px; }
+}
+@media (max-height: 860px) {
+  .mof-frame .mof-rail { top: 76px; }
+  .mof-frame .mof-rail-go { height: 42px; }
+  .mof-frame .mof-rail-kid { padding: 5px 8px; }
+  .mof-frame .mof-rail-kids { margin-bottom: 3px; }
+}
+
+/* history and the way to the main menu live in the rail, not the top bar */
+.mof-rail-hist { display: flex; gap: 6px; padding: 0 3px 7px; }
+.mof-rail-step {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 236, 220, .12);
+  color: rgba(246, 238, 227, .78);
+}
+.mof-rail-step .mof-i { width: 14px; height: 14px; }
+.mof-rail-step:hover { color: #fff; background: rgba(255, 240, 230, .1); }
+.mof-rail-list { display: flex; flex-direction: column; gap: 1px; }
+.mof-sheet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 460px;
+  margin: 18px auto 0;
+  padding: 14px 4px 0;
+  border-top: 1px solid rgba(255, 236, 220, .14);
+}
+.mof-sheet-foot button {
+  flex: 1 1 auto;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 236, 220, .16);
+  color: var(--mof-ink);
+  font: 600 12.5px/1 var(--ui-font-ui);
+}
+.mof-sheet-foot button:hover { background: rgba(255, 240, 230, .1); }
+.mof-frame .mof-rail-go { height: 44px; font-size: 13.5px; }
+.mof-frame .mof-rail-kid { padding: 6px 9px; }
+.mof-frame .mof-rail-list { padding-bottom: 2px; }
+.mof-frame .mof-rail { scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .3) transparent; }
+@media (min-height: 900px) {
+  .mof-frame .mof-rail-go { height: 50px; font-size: 14.5px; }
+  .mof-frame .mof-rail-kid { padding: 7px 9px; }
+}
+@media (max-height: 940px) {
+  .mof-frame .mof-rail-go { height: 42px; font-size: 13.5px; }
+  .mof-frame .mof-rail-kid { padding: 5px 9px; font-size: 12.5px; }
+  .mof-frame .mof-rail-hist { padding-bottom: 5px; }
+  .mof-frame .mof-rail-step { height: 28px; }
+  .mof-frame .mof-rail-rule { margin: 6px 8px; }
 }

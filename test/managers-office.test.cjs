@@ -28,7 +28,7 @@ global.TLDeskAttention = { badges: () => ({ counts: { inbox: 2 }, actions: { bid
 global.TLGuide = { decision: () => ['match', 'Matchday', 'Continue to enter your match.', 'day'] };
 global.TLHousehold = { read: () => ({ partner: { name: 'Ama Soro' }, billDay: 199 }) };
 global.TLClubProfile = { clubNation: () => 'Gana' };
-global.TLScreenHead = { HUBS: [{ id: 'squad', items: [['squad', 'First team'], ['tactics', 'Tactics']] }] };
+global.TLScreenHead = require('../src/screen-head.js');   /* the rail is built from the real hub map */
 
 const office = require('../src/managers-office.js');
 
@@ -59,9 +59,18 @@ test('the office names the day, the fixture and the rooms', () => {
   assert.match(html, /Away/);
   assert.match(html, /Your To-Do/);
   assert.match(html, /Life &amp; Personal/);
-  assert.match(html, /Touchline News/);
+  /* the rooms live in the frame the whole game runs inside, not in the page body */
+  const frame = office.chrome(career(), 'home');
+  assert.match(frame, /TOUCHLINE <em>26<\/em>/);
+  assert.match(frame, /Touchline News/);
   for (const room of ['Today', 'Squad', 'Club', 'World', 'Life', 'Career', 'Relationships', 'Finance', 'Assets', 'Settings']) {
-    assert.match(html, new RegExp(`>${room}<`), `rail is missing ${room}`);
+    assert.match(frame, new RegExp(`>${room}<`), `rail is missing ${room}`);
+  }
+  /* every destination the old dashboard could reach is in the rail it replaces */
+  for (const id of ['home', 'inbox', 'day', 'jobs', 'squad', 'tactics', 'training', 'planner', 'dynamics', 'medical', 'development', 'kitOffice', 'contracts', 'staff',
+    'fixtures', 'league', 'vision', 'finance', 'club', 'transfers', 'bids', 'scouting', 'intelligence', 'clubPromises', 'faOffice', 'create', 'succession',
+    'district', 'neighbourhood', 'people', 'social', 'atlas', 'household', 'personal', 'profile', 'legacy']) {
+    assert.match(frame, new RegExp(`data-hc-open="${id}"`), `the rail cannot reach ${id}`);
   }
 });
 
@@ -114,7 +123,7 @@ test('crests carry initials, never a picture of a real badge', () => {
 
 test('the page sheet and the builder both carry the office', () => {
   const sheet = read('src', 'managers-office.css');
-  assert.match(sheet, /#homeScreen:has\(\.mof\) \.hc-header \{ display: none/);
+  assert.match(sheet, /#homeScreen\.mof-on \.hc-header \{ display: none/);
   assert.match(sheet, /\.mof-scene/);
   const build = read('.', 'build.cjs');
   assert.match(build, /managers-office\.css/);

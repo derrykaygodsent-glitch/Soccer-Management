@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="9ddcceb3f6bbceefa0c8">
+  <meta name="tl-build" content="3b50a29027c1a1f6909c">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -9840,17 +9840,22 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
 
 /* The Manager's Office — home page. Warm dark panels over a lit office at dusk. */
 
-#homeScreen:has(.mof) .hc-header { display: none !important; }
-#homeScreen:has(.mof) .hc-main { height: 100%; }
-#homeScreen:has(.mof) #clubPage {
+/* ---------- the shell: one chrome for every page ----------
+   The office is no longer a page with its own border; it is the frame the whole game runs in. */
+#homeScreen.mof-on { background: #100a0c; }
+#homeScreen.mof-on .hc-header { display: none !important; }
+#homeScreen.mof-on .hc-main { height: 100%; }
+#homeScreen.mof-on #homeMain { display: none !important; }
+#homeScreen.mof-on #clubPage {
   flex: 1 1 auto;
   height: auto;
   min-height: 0;
-  padding: 0;
-  overflow: hidden;
-  display: block;
+  padding: 80px 20px 76px 220px;
+  overflow: auto;
 }
-#homeScreen:has(.mof) #clubPage > .life-desk {
+/* the overview owns the whole canvas: its own body scrolls, the scene sits still behind it */
+#homeScreen.mof-on #clubPage:has(.mof-home) { padding: 0; overflow: hidden; display: block; }
+#homeScreen.mof-on #clubPage:has(.mof-home) > .life-desk {
   display: block;
   height: 100%;
   max-width: none;
@@ -9859,12 +9864,13 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
   gap: 0;
   grid-template-columns: none;
 }
-#homeScreen:has(.mof) #clubPage .desk-alert,
-#homeScreen:has(.mof) #clubPage .arrival-brief,
-#homeScreen:has(.mof) #clubPage > .life-desk > p[role="status"],
-#homeScreen:has(.mof) #clubPage > .life-desk > footer { display: none; }
+#homeScreen.mof-on #clubPage:has(.mof-home) .desk-alert,
+#homeScreen.mof-on #clubPage:has(.mof-home) .arrival-brief,
+#homeScreen.mof-on #clubPage:has(.mof-home) > .life-desk > p[role="status"],
+#homeScreen.mof-on #clubPage:has(.mof-home) > .life-desk > footer { display: none; }
 
-.mof {
+.mof,
+.mof-skin {
   --mof-ink: #f6eee3;
   --mof-soft: #c6b6a8;
   --mof-faint: #9c8b7e;
@@ -9876,8 +9882,8 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
   --mof-radius: 14px;
   position: relative;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-areas: "top" "body" "wire";
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "body";
   height: 100%;
   min-height: 0;
   overflow: hidden;
@@ -9889,8 +9895,8 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
-.mof *, .mof *::before, .mof *::after { box-sizing: border-box; }
-.mof :where(button) {
+:is(.mof, .mof-skin) *, :is(.mof, .mof-skin) *::before, :is(.mof, .mof-skin) *::after { box-sizing: border-box; }
+:is(.mof, .mof-skin) :where(button) {
   appearance: none;
   margin: 0;
   padding: 0;
@@ -10526,7 +10532,285 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mof *, .mof *::after { transition: none !important; animation: none !important; }
+  :is(.mof, .mof-skin) *, :is(.mof, .mof-skin) *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- the frame: chrome that stays put while rooms change ---------- */
+.mof-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: none;
+  isolation: auto;
+  pointer-events: none;
+  color: var(--mof-ink);
+  font-family: var(--ui-font-ui);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+.mof-frame .mof-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  padding: 10px 18px 0 24px;
+  pointer-events: auto;
+  background: linear-gradient(180deg, rgba(9, 5, 6, .95), rgba(9, 5, 6, .66) 58%, rgba(9, 5, 6, 0));
+}
+.mof-frame .mof-rail {
+  position: absolute;
+  top: 84px;
+  left: 22px;
+  bottom: 76px;
+  width: 182px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 236, 220, .22) transparent;
+}
+.mof-frame .mof-wire {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  margin: 0;
+  pointer-events: auto;
+}
+
+/* rail rows: the room, and the rooms inside it */
+.mof-rail-row { display: grid; grid-template-columns: minmax(0, 1fr) 26px; align-items: center; border-radius: 11px; }
+.mof-rail-twist {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 36px;
+  border-radius: 8px;
+  color: rgba(246, 238, 227, .55);
+}
+.mof-rail-twist .mof-i { width: 14px; height: 14px; transform: rotate(90deg); transition: transform .16s ease; }
+.mof-rail-item.is-open .mof-rail-twist .mof-i { transform: rotate(-90deg); }
+.mof-rail-twist:hover, .mof-rail-twist:focus-visible { color: #fff; background: rgba(255, 240, 230, .1); }
+.mof-rail-kids {
+  display: grid;
+  gap: 1px;
+  margin: 1px 0 5px 15px;
+  padding: 2px 0 2px 9px;
+  border-left: 1px solid rgba(255, 236, 220, .16);
+}
+.mof-rail-kid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 8px;
+  text-align: left;
+  font: 500 12.5px/1.15 var(--ui-font-ui);
+  color: var(--mof-soft);
+  transition: background .14s ease, color .14s ease;
+}
+.mof-rail-kid span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mof-rail-kid:hover, .mof-rail-kid:focus-visible { background: rgba(255, 240, 230, .08); color: var(--mof-ink); }
+.mof-rail-kid[aria-current="page"] { color: #fff; background: rgba(228, 32, 46, .22); box-shadow: inset 2px 0 0 var(--mof-red); }
+.mof-rail-kid small {
+  margin-left: auto;
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 9px;
+  background: var(--mof-red);
+  color: #fff;
+  font: 700 10px/1.5 var(--ui-font-ui);
+}
+.mof-rail-solo { width: 100%; }
+
+/* top bar extras: the wallet, the way out of the week, the sections sheet */
+.mof-menu {
+  display: none;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 236, 220, .14);
+  background: rgba(11, 7, 9, .6);
+  color: var(--mof-ink);
+}
+.mof-menu .mof-i { width: 18px; height: 18px; }
+.mof-wallet {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  margin-right: 8px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 236, 220, .14);
+  background: rgba(11, 7, 9, .5);
+  color: var(--mof-ink);
+  font: 650 12.5px/1 var(--ui-font-ui);
+  white-space: nowrap;
+}
+.mof-wallet .mof-i { width: 15px; height: 15px; color: rgba(246, 238, 227, .7); }
+.mof-wallet:hover { background: rgba(255, 240, 230, .09); }
+.mof-continue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  margin-right: 10px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: linear-gradient(96deg, var(--mof-red-deep), var(--mof-red) 56%, #f0313d);
+  color: #fff;
+  font: 700 13px/1 var(--ui-font-ui);
+  white-space: nowrap;
+  box-shadow: 0 10px 22px rgba(200, 18, 30, .3), inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+.mof-continue .mof-i { width: 13px; height: 13px; }
+.mof-continue:hover { filter: brightness(1.08); }
+
+.mof-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: auto;
+  padding: 70px 16px 40px;
+  background: rgba(9, 5, 7, .97);
+  backdrop-filter: blur(16px);
+  pointer-events: auto;
+}
+.mof-sheet[hidden] { display: none; }
+.mof-sheet-inner { display: grid; gap: 2px; max-width: 460px; margin: 0 auto; }
+.mof-sheet-inner .mof-rail-kids { margin-left: 12px; }
+
+/* the overview section sits under the fixed bar */
+.mof-home { padding-top: 70px; }
+@media (max-height: 810px) { .mof-home { padding-top: 62px; } }
+@media (max-width: 1240px) { .mof-frame .mof-rail { width: 162px; } }
+
+@media (max-width: 900px) {
+  .mof-frame .mof-top { height: 58px; padding: 8px 10px 0; gap: 8px; }
+  .mof-frame .mof-rail { display: none; }
+  .mof-frame .mof-menu { display: grid; }
+  .mof-frame .mof-wire { display: none; }
+  .mof-frame .mof-wallet span { display: none; }
+  .mof-frame .mof-wallet { padding: 0 9px; margin-right: 4px; }
+  .mof-frame .mof-continue { margin-right: 6px; padding: 0 10px; height: 34px; }
+  #homeScreen.mof-on #clubPage { padding: 66px 12px 118px; }
+  #homeScreen.mof-on #clubPage:has(.mof-home) { padding: 0; }
+  .mof.mof-home { grid-template-rows: minmax(0, 1fr); grid-template-areas: "body"; padding-top: 58px; }
+  .mof-sheet { padding-top: 62px; }
+}
+@media (max-width: 620px) {
+  .mof-frame .mof-brand .mof-wordmark { font-size: 20px; }
+  .mof-frame .mof-brand small { display: none; }
+  .mof-frame .mof-continue { font-size: 12px; }
+}
+
+/* focus rooms: the tactics board keeps its canvas, inside the frame */
+#homeScreen.mof-on:has(.fm-tactics-workspace) #clubPage {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+  padding: 62px 14px 64px 206px !important;
+}
+#homeScreen.mof-on:has(.fm-tactics-workspace) .fm-tactics-workspace:before { content: none; }
+@media (max-width: 900px) {
+  #homeScreen.mof-on:has(.fm-tactics-workspace) #clubPage { padding: 60px 8px 108px !important; }
+}
+#homeScreen.mof-on:has(.fm-tactics-workspace) #clubPage .arrival-brief,
+#homeScreen.mof-on:has(.fm-tactics-workspace) #clubPage .desk-alert { display: none; }
+@media (max-width: 620px) {
+  .mof-frame .mof-continue,
+  .mof-frame .mof-wallet { display: none; }
+  .mof-frame .mof-strip .mof-weather,
+  .mof-frame .mof-strip .mof-where { display: none; }
+  .mof-frame .mof-stamp span small { display: none; }
+  .mof-frame .mof-manager { display: flex; }
+}
+@media (max-width: 420px) {
+  .mof-frame .mof-brand .mof-wordmark { font-size: 17px; }
+  .mof-frame .mof-stamp b { font-size: 11px; }
+  .mof-frame .mof-tools .mof-tool { width: 30px; height: 30px; }
+}
+.mof-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 460px;
+  margin: 0 auto 10px;
+  padding: 0 4px;
+}
+.mof-sheet-head b { font: 700 13px/1 var(--ui-font-ui); letter-spacing: .16em; text-transform: uppercase; color: rgba(246, 238, 227, .6); }
+.mof-sheet-close { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--mof-ink); }
+.mof-sheet-close .mof-i { width: 16px; height: 16px; }
+.mof-sheet-close:hover { background: rgba(255, 240, 230, .1); }
+.mof-frame .mof-manager b,
+.mof-frame .mof-manager small { white-space: nowrap; }
+.mof-frame .mof-rail { bottom: 88px; }
+@media (max-width: 1240px) {
+  .mof-frame .mof-strip .mof-weather { display: none; }
+  .mof-frame .mof-rail { width: 156px; }
+  .mof-frame .mof-rail-kid { padding: 6px 8px; font-size: 12px; }
+  .mof-frame .mof-rail-go { height: 46px; font-size: 13.5px; }
+}
+@media (max-height: 860px) {
+  .mof-frame .mof-rail { top: 76px; }
+  .mof-frame .mof-rail-go { height: 42px; }
+  .mof-frame .mof-rail-kid { padding: 5px 8px; }
+  .mof-frame .mof-rail-kids { margin-bottom: 3px; }
+}
+
+/* history and the way to the main menu live in the rail, not the top bar */
+.mof-rail-hist { display: flex; gap: 6px; padding: 0 3px 7px; }
+.mof-rail-step {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 236, 220, .12);
+  color: rgba(246, 238, 227, .78);
+}
+.mof-rail-step .mof-i { width: 14px; height: 14px; }
+.mof-rail-step:hover { color: #fff; background: rgba(255, 240, 230, .1); }
+.mof-rail-list { display: flex; flex-direction: column; gap: 1px; }
+.mof-sheet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 460px;
+  margin: 18px auto 0;
+  padding: 14px 4px 0;
+  border-top: 1px solid rgba(255, 236, 220, .14);
+}
+.mof-sheet-foot button {
+  flex: 1 1 auto;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 236, 220, .16);
+  color: var(--mof-ink);
+  font: 600 12.5px/1 var(--ui-font-ui);
+}
+.mof-sheet-foot button:hover { background: rgba(255, 240, 230, .1); }
+.mof-frame .mof-rail-go { height: 44px; font-size: 13.5px; }
+.mof-frame .mof-rail-kid { padding: 6px 9px; }
+.mof-frame .mof-rail-list { padding-bottom: 2px; }
+.mof-frame .mof-rail { scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .3) transparent; }
+@media (min-height: 900px) {
+  .mof-frame .mof-rail-go { height: 50px; font-size: 14.5px; }
+  .mof-frame .mof-rail-kid { padding: 7px 9px; }
+}
+@media (max-height: 940px) {
+  .mof-frame .mof-rail-go { height: 42px; font-size: 13.5px; }
+  .mof-frame .mof-rail-kid { padding: 5px 9px; font-size: 12.5px; }
+  .mof-frame .mof-rail-hist { padding-bottom: 5px; }
+  .mof-frame .mof-rail-step { height: 28px; }
+  .mof-frame .mof-rail-rule { margin: 6px 8px; }
 }
 </style>
 </head>
@@ -25364,7 +25648,9 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     ball: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 8l3.2 2.3-1.2 3.8h-4L8.8 10.3ZM12 3.8v4.2M5.2 9.4l3.6.9M18.8 9.4l-3.6.9M7.4 18.6l2.4-3.2M16.6 18.6l-2.4-3.2',
     pin: 'M12 20.6s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10ZM12 13.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2',
     weather: 'M12 4.6v2M6.8 6.8l1.4 1.4M17.2 6.8l-1.4 1.4M7.8 17.4h8.6a3.4 3.4 0 0 0 .2-6.8 4.8 4.8 0 0 0-9.2 1.2 2.9 2.9 0 0 0 .4 5.6Z',
-    plus: 'M12 5.6v12.8M5.6 12h12.8'
+    plus: 'M12 5.6v12.8M5.6 12h12.8',
+    menu: 'M4 7h16M4 12h16M4 17h16',
+    close: 'M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6'
   };
   function ico(name, cls) {
     const p = PATHS[name] || PATHS.ball;
@@ -25681,79 +25967,221 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     return out.filter(Boolean).slice(0, 3);
   }
 
-  /* ---------- rail ---------- */
+  /* ---------- the shell: one chrome for every room ---------- */
+  /* The old dashboard scattered its destinations across a top rail, hub menus and a phone dock.
+     The office keeps all of them and shows the way through: five hubs that open in place,
+     then the manager's own rooms. Nothing the old shell could reach is missing here. */
   const RAIL = () => {
     const hubs = g.TLScreenHead?.HUBS || [];
-    const pick = (id) => hubs.find((h) => h.id === id)?.items || [];
-    const item = (id, label, icon, extra) => ({ id, label, icon, extra: extra || [] });
+    const find = (id) => hubs.find((h) => h.id === id);
+    const grouped = (id, label, icon, primary) => {
+      const items = find(id)?.items || [];
+      return { id, label, icon, primary, items };
+    };
     return [
-      item('home', 'Today', 'home'),
-      item('squad', 'Squad', 'team', pick('squad').slice(1)),
-      item('club', 'Club', 'shield', pick('club').slice(1)),
-      item('world', 'World', 'globe', pick('world').slice(1)),
-      item('life', 'Life', 'heart', pick('life').slice(1)),
+      grouped('today', 'Today', 'home', 'home'),
+      grouped('squad', 'Squad', 'team', 'squad'),
+      grouped('club', 'Club', 'shield', 'club'),
+      grouped('world', 'World', 'globe', 'atlas'),
+      grouped('life', 'Life', 'heart', 'household'),
       { divider: true },
-      item('succession', 'Career', 'case'),
-      item('people', 'Relationships', 'users'),
-      item('finance', 'Finance', 'money'),
-      item('personal', 'Assets', 'home'),
-      item('profile', 'Settings', 'gear')
+      { id: 'career', label: 'Career', icon: 'case', primary: 'succession', items: [] },
+      { id: 'relationships', label: 'Relationships', icon: 'users', primary: 'people', items: [] },
+      { id: 'money', label: 'Finance', icon: 'money', primary: 'finance', items: [] },
+      { id: 'assets', label: 'Assets', icon: 'home', primary: 'personal', items: [] },
+      { id: 'settings', label: 'Settings', icon: 'gear', primary: 'profile', items: [] }
     ];
   };
-  function rail(s) {
-    const rows = RAIL();
-    return `<nav class="mof-rail" aria-label="Rooms in the office">${rows.map((r) => {
-      if (r.divider) return '<span class="mof-rail-rule" role="separator"></span>';
-      const primary = r.id === 'squad' ? 'squad' : r.id === 'club' ? 'club' : r.id === 'world' ? 'atlas' : r.id === 'life' ? 'household' : r.id;
-      const active = r.id === 'home' ? ' aria-current="page"' : '';
-      const extra = (r.extra || []).filter(([id]) => id !== primary).slice(0, 5);
-      return `<div class="mof-rail-item">
-        <button type="button" class="mof-rail-go" data-hc-open="${esc(primary)}"${active}>${ico(r.icon)}<span>${esc(r.label)}</span></button>
-        ${extra.length ? `<div class="mof-fly" role="group" aria-label="${esc(r.label)} rooms">${extra.map(([id, label]) => `<button type="button" data-hc-open="${esc(id)}">${esc(label)}</button>`).join('')}</div>` : ''}
+
+  /* Rows reached from inside another room still open the room they belong to. */
+  const ALIAS = {
+    squadPlayer: 'squad', kitOffice: 'squad', bids: 'club', worldClub: 'world', worldManager: 'world',
+    interviewDesk: 'today', groundPass: 'world', searchAgent: 'club', search: 'today'
+  };
+
+  function groupOf(page) {
+    for (const row of RAIL()) {
+      if (row.divider) continue;
+      if (row.primary === page) return row.id;
+      if ((row.items || []).some(([id]) => id === page)) return row.id;
+    }
+    return ALIAS[page] || null;
+  }
+
+  let railPinned = undefined;   // undefined = follow the page, '' = all folded, id = that room stays open
+  let frameState = null;
+  let framePage = 'home';
+
+  function railInner(s, page, prefix) {
+    const open = railPinned === undefined ? groupOf(page) : railPinned;
+    const unread = (() => { try { return g.TLDeskAttention.badges(s, 'home').counts.inbox || 0; } catch { return 0; } })();
+    return RAIL().map((row) => {
+      if (row.divider) return '<span class="mof-rail-rule" role="separator"></span>';
+      const current = row.primary === page ? ' aria-current="page"' : '';
+      if (!row.items || row.items.length < 2) {
+        return `<button type="button" class="mof-rail-go mof-rail-solo" data-hc-open="${esc(row.primary)}"${current}>${ico(row.icon)}<span>${esc(row.label)}</span></button>`;
+      }
+      const id = `${prefix}-${row.id}`;
+      const on = open === row.id;
+      const kids = row.items.map(([pid, label]) => {
+        const mark = pid === page ? ' aria-current="page"' : '';
+        const badge = pid === 'inbox' && unread ? `<small>${unread > 9 ? '9+' : unread}</small>` : '';
+        return `<button type="button" class="mof-rail-kid" data-hc-open="${esc(pid)}"${mark}><span>${esc(label)}</span>${badge}</button>`;
+      }).join('');
+      return `<div class="mof-rail-item${on ? ' is-open' : ''}">
+        <div class="mof-rail-row">
+          <button type="button" class="mof-rail-go" data-hc-open="${esc(row.primary)}"${current}>${ico(row.icon)}<span>${esc(row.label)}</span></button>
+          <button type="button" class="mof-rail-twist" data-rail-group="${esc(row.id)}" aria-expanded="${on ? 'true' : 'false'}" aria-controls="${esc(id)}" aria-label="${esc(row.label)} sections">${ico('chevron')}</button>
+        </div>
+        <div class="mof-rail-kids" id="${esc(id)}"${on ? '' : ' hidden'}>${kids}</div>
       </div>`;
-    }).join('')}</nav>`;
+    }).join('') + `<span class="mof-rail-rule" role="separator"></span>
+      <button type="button" class="mof-rail-go mof-rail-solo" data-rail-sheet aria-haspopup="dialog">${ico('menu')}<span>More</span></button>`;
+  }
+
+  /* ---------- top bar ---------- */
+  function topBar(s, page) {
+    const p = s.profile || {};
+    const club = s.club;
+    const unread = (() => { try { return g.TLDeskAttention.badges(s, 'home').counts.inbox || 0; } catch { return 0; } })();
+    const bell = (() => { try { return Object.values(g.TLDeskAttention.badges(s, 'home').actions || {}).filter(Boolean).length; } catch { return 0; } })();
+    const dot = (n) => (n ? `<i class="mof-dot">${n > 9 ? '9+' : n}</i>` : '');
+    const place = [p.place || club?.town, p.nation].filter(Boolean).join(', ');
+    const wallet = (() => { try { return W().money(s.cash); } catch { return ''; } })();
+    return `<header class="mof-top">
+      <button type="button" class="mof-menu" data-rail-sheet aria-expanded="false" aria-controls="mofSheet" aria-label="All sections" title="All sections">${ico('menu')}</button>
+      <button type="button" class="mof-brand" data-hc-open="home" aria-label="Touchline 26 home">
+        <span class="mof-wordmark">TOUCHLINE <em>26</em></span>
+        <small>FOOTBALL · LIFE · LEGACY</small>
+      </button>
+      <div class="mof-strip">
+        <button type="button" class="mof-stamp" data-hc-open="day">
+          ${ico('calendar')}
+          <span><b>${esc(stamp(s.day))}</b><small>Week ${weekOf(s)}, Season ${seasonOf(s)}</small></span>
+        </button>
+        <span class="mof-where">${ico('pin')}${esc(place || 'The district')}</span>
+        <span class="mof-weather">${ico('weather')}${temperature(s)}°C</span>
+        <span class="mof-tools">
+          <button type="button" class="mof-tool" data-rail-search aria-label="Find a page" title="Find a page (Ctrl K)">${ico('search')}</button>
+          <button type="button" class="mof-tool" data-hc-open="inbox" aria-label="Office mail${unread ? `, ${unread} unread` : ''}" title="Mail">${ico('mail')}${dot(unread)}</button>
+          <button type="button" class="mof-tool" data-hc-open="inbox" aria-label="Notifications${bell ? `, ${bell} to review` : ''}" title="Notifications">${ico('bell')}${dot(bell)}</button>
+        </span>
+        <button type="button" class="mof-wallet" data-hc-open="finance" title="Personal wallet, open the accounts">${ico('money')}<span>${esc(wallet)}</span></button>
+        <button type="button" class="mof-continue" data-rail-continue>Continue ${ico('chevron')}</button>
+        <button type="button" class="mof-manager" data-hc-open="profile">
+          ${avatar(p)}
+          <span><b>${esc(p.name || 'Manager')}</b><small>${esc(p.job && p.job !== 'Unemployed' ? p.job : 'Manager')}</small></span>
+          ${ico('chevron', 'mof-i-turn')}
+        </button>
+      </div>
+    </header>`;
+  }
+
+  /* ---------- the news wire ---------- */
+  function wire(s) {
+    const news = headlines(s);
+    return `<footer class="mof-wire">
+      <span class="mof-wire-mark">${ico('news')}</span>
+      <b>Touchline News</b>
+      <span class="mof-wire-rule" aria-hidden="true"></span>
+      <div class="mof-wire-lines">${news.map((n, i) => `<span>${esc(n)}</span>${i < news.length - 1 ? '<i aria-hidden="true">·</i>' : ''}`).join('')}</div>
+      <button type="button" class="mof-wire-go" data-hc-open="social" aria-label="Open the news desk">${ico('chevron')}</button>
+    </footer>`;
+  }
+
+  /* ---------- the chrome as one string, so tests and the DOM agree ---------- */
+  function chrome(s, page) {
+    return `${topBar(s, page)}<nav class="mof-rail" data-rail-host="rail" aria-label="Rooms in the office"><div class="mof-rail-hist">
+        <button type="button" class="mof-rail-step" data-shell-back aria-label="Back" title="Back">${ico('back')}</button>
+        <button type="button" class="mof-rail-step" data-shell-fwd aria-label="Forward" title="Forward">${ico('chevron')}</button>
+      </div><div class="mof-rail-list" data-rail-host="list">${railInner(s, page, 'mofKids')}</div></nav>
+      <div class="mof-sheet" id="mofSheet" hidden>
+        <div class="mof-sheet-head"><b>Sections</b><button type="button" class="mof-sheet-close" data-rail-sheet aria-label="Close sections">${ico('close')}</button></div>
+        <div class="mof-sheet-inner" data-rail-host="sheet">${railInner(s, page, 'mofSheetKids')}</div>
+        <div class="mof-sheet-foot">
+          <button type="button" data-sheet-main-menu>Main menu</button>
+          <button type="button" data-cloud>Cloud saves</button>
+          <button type="button" data-fullscreen>Full screen</button>
+        </div>
+      </div>
+      ${wire(s)}`;
+  }
+
+  /* ---------- mounting the shell ---------- */
+  function frame() { return document.getElementById('mofFrame'); }
+
+  function paintRail() {
+    const box = frame();
+    if (!box || !frameState) return;
+    for (const host of box.querySelectorAll('[data-rail-host="list"], [data-rail-host="sheet"]')) {
+      host.innerHTML = railInner(frameState, framePage, host.dataset.railHost === 'sheet' ? 'mofSheetKids' : 'mofKids');
+    }
+    const railEl = box.querySelector('.mof-rail');
+    const openEl = railEl?.querySelector('.mof-rail-item.is-open');
+    if (railEl && openEl) {
+      const bottom = openEl.offsetTop + openEl.offsetHeight;
+      if (bottom > railEl.clientHeight + railEl.scrollTop) railEl.scrollTop = bottom - railEl.clientHeight + 12;
+      else if (openEl.offsetTop < railEl.scrollTop) railEl.scrollTop = Math.max(0, openEl.offsetTop - 8);
+    }
+  }
+
+  function toggleSheet(force) {
+    const box = frame();
+    if (!box) return;
+    const sheet = box.querySelector('#mofSheet');
+    const button = box.querySelector('[data-rail-sheet]');
+    if (!sheet) return;
+    const open = typeof force === 'boolean' ? force : sheet.hidden;
+    sheet.hidden = !open;
+    if (button) button.setAttribute('aria-expanded', String(open));
+  }
+
+  function onFrame(event) {
+    const twist = event.target.closest('[data-rail-group]');
+    if (twist) {
+      const id = twist.dataset.railGroup;
+      railPinned = railPinned === id ? '' : id;
+      paintRail();
+      return;
+    }
+    if (event.target.closest('[data-rail-sheet]')) { toggleSheet(); return; }
+    if (event.target.closest('[data-rail-search]')) { g.TLShellNav?.openPalette?.(); return; }
+    if (event.target.closest('[data-rail-continue]')) { document.getElementById('homeContinue')?.click(); return; }
+    if (event.target.closest('[data-shell-back]')) { document.getElementById('homeBack')?.click(); return; }
+    if (event.target.closest('[data-shell-fwd]')) { document.getElementById('homeForward')?.click(); return; }
+    if (event.target.closest('[data-sheet-main-menu]')) { toggleSheet(false); document.getElementById('newManager')?.click(); return; }
+    if (event.target.closest('.mof-sheet [data-hc-open]')) toggleSheet(false);
+  }
+
+  function mount(s, page) {
+    const screen = document.getElementById('homeScreen');
+    if (!screen || !s) return;
+    frameState = s;
+    framePage = page;
+    screen.classList.add('mof-on');
+    screen.dataset.mofPage = page;
+    let box = frame();
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'mofFrame';
+      box.className = 'mof-frame mof-skin';
+      box.addEventListener('click', onFrame);
+      screen.appendChild(box);
+    }
+    const keep = box.querySelector('.mof-rail')?.scrollTop || 0;
+    box.innerHTML = chrome(s, page);
+    const rail = box.querySelector('.mof-rail');
+    if (rail) rail.scrollTop = keep;
   }
 
   /* ---------- the page ---------- */
   function render(s) {
     const p = s.profile || {};
     const club = s.club;
-    const unread = (() => { try { return g.TLDeskAttention.badges(s, 'home').counts.inbox || 0; } catch { return 0; } })();
-    const bell = (() => { try { const a = g.TLDeskAttention.badges(s, 'home').actions || {}; return Object.values(a).filter(Boolean).length; } catch { return 0; } })();
-    const dot = (n) => (n ? `<i class="mof-dot">${n > 9 ? '9+' : n}</i>` : '');
-    const todos = toDo(s), life = lifeRows(s), news = headlines(s);
-    const place = [p.place || club?.town, p.nation].filter(Boolean).join(', ');
+    const todos = toDo(s), life = lifeRows(s);
 
-    return `<section class="mof" aria-label="Manager's Office">
+    return `<section class="mof mof-home" aria-label="Manager's Office">
       <div class="mof-scene" aria-hidden="true">${U().art ? U().art('officeDusk') : ''}</div>
-
-      <header class="mof-top">
-        <button type="button" class="mof-brand" data-hc-open="home" aria-label="Touchline 26 home">
-          <span class="mof-wordmark">TOUCHLINE <em>26</em></span>
-          <small>FOOTBALL · LIFE · LEGACY</small>
-        </button>
-        <div class="mof-strip">
-          <button type="button" class="mof-stamp" data-hc-open="day">
-            ${ico('calendar')}
-            <span><b>${esc(stamp(s.day))}</b><small>Week ${weekOf(s)}, Season ${seasonOf(s)}</small></span>
-          </button>
-          <span class="mof-where">${ico('pin')}${esc(place || 'The district')}</span>
-          <span class="mof-weather">${ico('weather')}${temperature(s)}°C</span>
-          <span class="mof-tools">
-            <button type="button" class="mof-tool" data-hc-open="search" aria-label="Search the office" title="Search">${ico('search')}</button>
-            <button type="button" class="mof-tool" data-hc-open="inbox" aria-label="Office mail${unread ? `, ${unread} unread` : ''}" title="Mail">${ico('mail')}${dot(unread)}</button>
-            <button type="button" class="mof-tool" data-hc-open="inbox" aria-label="Notifications${bell ? `, ${bell} to review` : ''}" title="Notifications">${ico('bell')}${dot(bell)}</button>
-          </span>
-          <button type="button" class="mof-manager" data-hc-open="profile">
-            ${avatar(p)}
-            <span><b>${esc(p.name || 'Manager')}</b><small>${esc(p.job && p.job !== 'Unemployed' ? p.job : 'Manager')}</small></span>
-            ${ico('chevron', 'mof-i-turn')}
-          </button>
-        </div>
-      </header>
-
-      ${rail(s)}
-
       <div class="mof-body">
         <div class="mof-hero">
           <p class="mof-kicker">Manager's Office</p>
@@ -25781,18 +26209,10 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
           ${opportunity(s)}
         </div>
       </div>
-
-      <footer class="mof-wire">
-        <span class="mof-wire-mark">${ico('news')}</span>
-        <b>Touchline News</b>
-        <span class="mof-wire-rule" aria-hidden="true"></span>
-        <div class="mof-wire-lines">${news.map((n, i) => `<span>${esc(n)}</span>${i < news.length - 1 ? '<i aria-hidden="true">·</i>' : ''}`).join('')}</div>
-        <button type="button" class="mof-wire-go" data-hc-open="social" aria-label="Open the news desk">${ico('chevron')}</button>
-      </footer>
     </section>`;
   }
 
-  const api = { render, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture };
+  const api = { render, mount, chrome, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture };
   g.TLManagersOffice = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);
@@ -26581,7 +27001,7 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  const token=Math.random().toString(36),state=()=>({page,squadId,dossierView:{...dossierView},recruitment:{...recruitment},competition:{...competition},organiser:{...organiser},transferView:{...transferView},profileView:{...profileView},feedTab,atlasCode,atlasTown,atlasView,atlasContinent,worldClub,worldManager,worldManagerClub});let depth=0,furthest=0,previous=JSON.stringify(state());history.replaceState({careerId:s.id,token,depth,view:state()},'');
  const checkpoint=()=>{if(history.state?.token===token)try{sessionStorage.setItem('touchline.desk.place',JSON.stringify({token,view:{page},top:$('clubPage').scrollTop}));}catch{}};window.addEventListener('pagehide',checkpoint);document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint();});
  window.addEventListener('popstate',ev=>{const h=ev.state;if(h?.token!==token)return;depth=h.depth;page=h.view.page;squadId=h.view.squadId;for(const [target,source] of [[recruitment,h.view.recruitment],[competition,h.view.competition],[organiser,h.view.organiser],[transferView,h.view.transferView],[profileView,h.view.profileView],[dossierView,h.view.dossierView]]){for(const k of Object.keys(target))delete target[k];Object.assign(target,source);}({feedTab,atlasCode,atlasTown,worldClub,worldManager,worldManagerClub}=h.view);previous=JSON.stringify(state());notice='';closeMore();draw();$('clubPage').scrollTop=0;});
- let mailPlace=null;let painted='',arrivals=new Set();function draw(){const opening=painted!==page,desk=$('clubPage'),restore=!opening&&g.TLDeskScroll.remember(desk,page==='tactics'?'.shape-field':null);painted=page;const snap=state(),serial=JSON.stringify(snap);if(serial!==previous){previous=serial;furthest=++depth;history.pushState({careerId:s.id,token,depth,view:snap},'');}$('homeBack').disabled=!depth;$('homeForward').disabled=depth>=furthest;const b=nav.querySelector(`[data-hc-open="${page}"]`);for(const item of nav.querySelectorAll('button'))item.removeAttribute('aria-current');b?.setAttribute('aria-current','page');$('homeTitle').textContent=b?.querySelector('span')?.textContent||({jobs:'Job market',interviewDesk:(s.pressConferences||[]).some(c=>c.status==='invited')&&!s.interview?'Media room':'Board interview',groundPass:'Ground invitation',legacy:'Health & legacy',household:'Household',people:'People & promises',district:'District life',squadPlayer:'Player profile',profile:'Manager profile',worldManager:'Manager profile',worldClub:'Club profile',connections:'Contacts & connections',intelligence:'Football intelligence',create:'Club registration',day:'Calendar',atlas:'World atlas'}[page])||page;$('homeSection').hidden=true;const wallet=$('headerWallet');wallet.hidden=false;wallet.textContent='Wallet '+W.money(s.cash);wallet.setAttribute('aria-label','Personal wallet: '+W.money(s.cash)+'. Open accounts');root.querySelector('.tl-club-card b').textContent=s.club?.name||'Independent manager';$('homeHeaderCrest').textContent=s.club?.emblem||'◇';const iso=W.iso(s.day),date=new Date(iso+'T12:00:00Z'),hour=String(g.TLDistrictLife.state(s).hour).padStart(2,'0')+':00';$('homeDay').textContent=date.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})+' · '+hour;$('homeDate').textContent=date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});$('homeClock').dateTime=iso+'T'+hour;$('homeCalendarLink').setAttribute('aria-label',iso+' '+hour+' · Open calendar');const {counts,actions,dirty,fresh,details}=g.TLDeskAttention.badges(s,page);if(opening)arrivals.clear();for(const [id] of fresh)arrivals.add(id);const items=[...arrivals].map(id=>details.get(id)).filter(Boolean);if(dirty){try{save();}catch{notice='Read status could not be saved.';}}for(const node of nav.querySelectorAll('[data-hc-open]')){const k=node.dataset.hcOpen,badge=node.querySelector('small');badge.textContent=[counts[k]?(counts[k]+(k==='inbox'?' unread':' new')):'',actions[k]?actions[k]+' to review':''].filter(Boolean).join(' · ');badge.hidden=!badge.textContent;}for(const group of nav.querySelectorAll('details'))group.querySelector('summary').classList.toggle('desk-updated',!!group.querySelector('.desk-badge:not([hidden])'));$('homeTabs').innerHTML=(depth?'<button class="hc-tab manager-return" data-manager-back aria-label="Back to previous screen"> Back</button>':'')+[['home','home','Overview'],['day','calendar','Calendar'],['inbox','calendar','Inbox'+(counts.inbox?' · '+counts.inbox+' unread':'')],['profile','team','Profile']].map(([dest,ic,label])=>`<button class="hc-tab life-nav-tile" data-life="go" data-v="${dest}" ${page===dest?'aria-current="page"':''}>${U.icon(ic)} ${label}</button>`).join('');$('clubPage').innerHTML=`<div class="life-desk ${opening?'opening-page':''} ${page==='home'?'life-home':''}"><p role="status">${esc(notice)}</p>${Object.entries(actions).filter(([,v])=>v&&page!=='tactics').map(([k,v])=>`<button class="desk-alert" data-life="go" data-v="${k==='home'?'interviewDesk':k}">${v} to review · ${{create:'Club entry deadline',home:'Board interview',kitOffice:'Registration deadlines',bids:'Transfer talks',neighbourhood:'Community invitation'}[k]}</button>`).join('')}${page==='transfers'&&items.length?`<details open class="tc-brief"><summary>Desk briefing · ${items.length} new</summary>${g.TLDeskAttention.digest(items)}</details>`:g.TLDeskAttention.digest(items)}${views(items)}</div>`;g.TLEntityLinks?.link(root,s);g.TLDeskAttention.mark($('clubPage'),s,page,items);g.TLTableHeadings.bind(desk,s.id,page);g.TLListPager?.apply(desk,page+'::'+s.id);g.TLWirePager?.apply(desk);if(restore)restore();else desk.scrollTop=0;}
+ let mailPlace=null;let painted='',arrivals=new Set();function draw(){const opening=painted!==page,desk=$('clubPage'),restore=!opening&&g.TLDeskScroll.remember(desk,page==='tactics'?'.shape-field':null);painted=page;const snap=state(),serial=JSON.stringify(snap);if(serial!==previous){previous=serial;furthest=++depth;history.pushState({careerId:s.id,token,depth,view:snap},'');}$('homeBack').disabled=!depth;$('homeForward').disabled=depth>=furthest;const b=nav.querySelector(`[data-hc-open="${page}"]`);for(const item of nav.querySelectorAll('button'))item.removeAttribute('aria-current');b?.setAttribute('aria-current','page');$('homeTitle').textContent=b?.querySelector('span')?.textContent||({jobs:'Job market',interviewDesk:(s.pressConferences||[]).some(c=>c.status==='invited')&&!s.interview?'Media room':'Board interview',groundPass:'Ground invitation',legacy:'Health & legacy',household:'Household',people:'People & promises',district:'District life',squadPlayer:'Player profile',profile:'Manager profile',worldManager:'Manager profile',worldClub:'Club profile',connections:'Contacts & connections',intelligence:'Football intelligence',create:'Club registration',day:'Calendar',atlas:'World atlas'}[page])||page;$('homeSection').hidden=true;const wallet=$('headerWallet');wallet.hidden=false;wallet.textContent='Wallet '+W.money(s.cash);wallet.setAttribute('aria-label','Personal wallet: '+W.money(s.cash)+'. Open accounts');root.querySelector('.tl-club-card b').textContent=s.club?.name||'Independent manager';$('homeHeaderCrest').textContent=s.club?.emblem||'◇';const iso=W.iso(s.day),date=new Date(iso+'T12:00:00Z'),hour=String(g.TLDistrictLife.state(s).hour).padStart(2,'0')+':00';$('homeDay').textContent=date.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})+' · '+hour;$('homeDate').textContent=date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});$('homeClock').dateTime=iso+'T'+hour;$('homeCalendarLink').setAttribute('aria-label',iso+' '+hour+' · Open calendar');const {counts,actions,dirty,fresh,details}=g.TLDeskAttention.badges(s,page);if(opening)arrivals.clear();for(const [id] of fresh)arrivals.add(id);const items=[...arrivals].map(id=>details.get(id)).filter(Boolean);if(dirty){try{save();}catch{notice='Read status could not be saved.';}}for(const node of nav.querySelectorAll('[data-hc-open]')){const k=node.dataset.hcOpen,badge=node.querySelector('small');badge.textContent=[counts[k]?(counts[k]+(k==='inbox'?' unread':' new')):'',actions[k]?actions[k]+' to review':''].filter(Boolean).join(' · ');badge.hidden=!badge.textContent;}for(const group of nav.querySelectorAll('details'))group.querySelector('summary').classList.toggle('desk-updated',!!group.querySelector('.desk-badge:not([hidden])'));$('homeTabs').innerHTML=(depth?'<button class="hc-tab manager-return" data-manager-back aria-label="Back to previous screen"> Back</button>':'')+[['home','home','Overview'],['day','calendar','Calendar'],['inbox','calendar','Inbox'+(counts.inbox?' · '+counts.inbox+' unread':'')],['profile','team','Profile']].map(([dest,ic,label])=>`<button class="hc-tab life-nav-tile" data-life="go" data-v="${dest}" ${page===dest?'aria-current="page"':''}>${U.icon(ic)} ${label}</button>`).join('');$('clubPage').innerHTML=`<div class="life-desk ${opening?'opening-page':''} ${page==='home'?'life-home':''}"><p role="status">${esc(notice)}</p>${Object.entries(actions).filter(([,v])=>v&&page!=='tactics').map(([k,v])=>`<button class="desk-alert" data-life="go" data-v="${k==='home'?'interviewDesk':k}">${v} to review · ${{create:'Club entry deadline',home:'Board interview',kitOffice:'Registration deadlines',bids:'Transfer talks',neighbourhood:'Community invitation'}[k]}</button>`).join('')}${page==='transfers'&&items.length?`<details open class="tc-brief"><summary>Desk briefing · ${items.length} new</summary>${g.TLDeskAttention.digest(items)}</details>`:g.TLDeskAttention.digest(items)}${views(items)}</div>`;g.TLManagersOffice?.mount?.(s,page);g.TLEntityLinks?.link(root,s);g.TLDeskAttention.mark($('clubPage'),s,page,items);g.TLTableHeadings.bind(desk,s.id,page);g.TLListPager?.apply(desk,page+'::'+s.id);g.TLWirePager?.apply(desk);if(restore)restore();else desk.scrollTop=0;}
  function stageCrest(id){
   const club=g.TLHomeData?.clubs?.[id], label=club?.short||club?.name?.slice(0,3)||'FC', fill=club?.primary||'#245b82', ink=club?.secondary||'#f2d78b';
   return `<span class="ms-inline-crest" aria-label="${g.TLClubUI.esc(club?.name||label)}" style="--crest-fill:${fill};--crest-ink:${ink}"><b>${g.TLClubUI.esc(label)}</b></span>`;
