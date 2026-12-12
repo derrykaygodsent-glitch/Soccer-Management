@@ -106,3 +106,4 @@
  .inbox-newsroom .press-response-actions{width:100%}
  .inbox-newsroom .press-response-actions button{flex:1 1 120px}
 }
+@media(max-width:620px){.inbox-newsroom .inbox-reader .mail-close{display:inline-flex;align-items:center;gap:6px}.inbox-newsroom .inbox-reader .mail-close:before{content:'‹';font-size:18px;line-height:1}}
