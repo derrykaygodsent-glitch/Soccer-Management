@@ -603,6 +603,16 @@
 .nws-team .mail-shield { display: block; flex: none; width: 30px; height: 35px; }
 .nws-team .mail-shield svg { display: block; width: 100%; height: 100%; }
 .nws-team:last-child { flex-direction: row-reverse; text-align: right; }
+.nws-room .nws .nws-team em {
+  display: block;
+  margin-top: 3px;
+  color: var(--nws-dim);
+  font-size: var(--ui-text-micro);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
 .nws-score { text-align: center; }
 .nws-score b { display: block; font: 700 42px/1 var(--ui-font-display); letter-spacing: .02em; color: #fbf2e9; }
 .nws-score small { color: var(--nws-dim); font-size: var(--ui-text-micro); letter-spacing: .18em; text-transform: uppercase; }
@@ -1036,6 +1046,175 @@
 .nws-room .mail-layout .nws-feed .nws-row--ed strong { font-size: 15px; line-height: 1.28; }
 .nws-room .mail-layout .nws-feed .nws-row--ed .nws-row-meta b { letter-spacing: .1em; }
 .nws-room .mail-layout .nws-feed .nws-row.is-due { border-left-color: var(--nws-rule-2); }
+
+/* ---- the story the engine filed ------------------------------------------- */
+/* One coding rule for colour in this stretch of the reader: accent marks the
+   manager's own voice (a quote from his dressing room), red marks a sending
+   off, and everything else is ink. */
+.nws-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* comparison: clubs in the header, statistic down the middle */
+.nws-cmp,
+.nws-rates { width: 100%; border-collapse: collapse; font-size: var(--ui-text-s); }
+.nws-cmp thead th,
+.nws-rates thead th {
+  padding: 0 0 7px;
+  color: #8e7c6e;
+  font-size: var(--ui-text-micro);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.nws-cmp thead th:first-child { text-align: left; }
+.nws-cmp thead th:last-child { text-align: right; }
+.nws-cmp tbody th,
+.nws-cmp tbody td,
+.nws-rates tbody th,
+.nws-rates tbody td {
+  padding: 5px 0;
+  border-bottom: 1px solid rgb(236 214 193 / 9%);
+}
+.nws-cmp tbody th {
+  color: #9c8b7e;
+  font-weight: 400;
+  text-align: center;
+}
+.nws-cmp tbody td {
+  color: #eddfd2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.nws-cmp tbody td:first-child { text-align: left; }
+.nws-cmp tbody td:last-child { text-align: right; }
+.nws-cmp tbody tr:last-child > *,
+.nws-rates tbody tr:last-child > * { border-bottom: 0; }
+
+/* the minutes that decided it */
+.nws-moments ol { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.nws-moments li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 0;
+  border-bottom: 1px solid rgb(236 214 193 / 9%);
+  font-size: var(--ui-text-s);
+}
+.nws-moments li:last-child { border-bottom: 0; }
+.nws-moments time {
+  color: #8e7c6e;
+  font-size: var(--ui-text-micro);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.nws-moments li span { color: #ddcdbe; line-height: 1.35; }
+.nws-moments li[data-k="goal"] time { color: var(--nws-accent); }
+.nws-moments li[data-k="goal"] span,
+.nws-moments li[data-k="pen"] span { color: #f2e5d8; }
+.nws-moments li[data-k="red"] span { color: #d99893; }
+.nws-moments li[data-k="own"] span { color: #c9827f; }
+.nws-moments li em {
+  margin-left: 6px;
+  color: var(--nws-dim);
+  font-size: var(--ui-text-micro);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* ratings: a dot for the club, the figure on the right */
+.nws-rates thead th { text-align: left; }
+.nws-rates thead th.nws-rt,
+.nws-rates td.nws-rt { text-align: right; }
+.nws-rates tbody th {
+  color: #e3d4c6;
+  font-weight: 500;
+  text-align: left;
+}
+.nws-rates tbody th i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #b09a8b;
+  vertical-align: middle;
+}
+.nws-rates tbody tr[data-side="away"] th i { background: #6f6459; }
+.nws-rates tbody th small {
+  display: block;
+  margin: 1px 0 0 11px;
+  overflow: hidden;
+  color: var(--nws-dim);
+  font-size: var(--ui-text-micro);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nws-rates td.nws-rt {
+  color: #fbf2e9;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* a line from the dressing room */
+.nws-quote {
+  margin: 22px 0 24px;
+  padding: 3px 0 3px 18px;
+  border-left: 2px solid var(--nws-accent);
+}
+.nws-quote blockquote {
+  margin: 0;
+  color: #f2e5d8;
+  font: 500 17px/1.5 var(--ui-font-display);
+  letter-spacing: .01em;
+}
+.nws-quote figcaption {
+  margin-top: 8px;
+  color: #8e7c6e;
+  font-size: var(--ui-text-micro);
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* where to read on: every button names the desk it opens */
+.nws-room .nws .nws-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin: 24px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--nws-rule);
+}
+.nws-room .nws .nws-links .nws-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border: 1px solid var(--nws-rule-2);
+  border-radius: 999px;
+  background: transparent;
+  color: #ddcdbe;
+  font: 500 var(--ui-text-s)/1 var(--ui-font-ui);
+  letter-spacing: .01em;
+  cursor: pointer;
+}
+.nws-room .nws .nws-links .nws-link:hover {
+  border-color: rgb(236 214 193 / 38%);
+  background: rgb(255 240 228 / 7%);
+  color: var(--nws-ink);
+}
 
 /* ---- responsive ----------------------------------------------------------- */
 @media (max-width: 1180px) {

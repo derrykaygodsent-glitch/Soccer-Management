@@ -187,3 +187,109 @@ test('a missing player does not break the player file', () => {
   a.ok(!html.includes('nws-player'), 'no panel is drawn for a player who is not there');
   a.ok(!/undefined|NaN/.test(html));
 });
+
+/* The full match report: the blocks the letter is made of, in the places the
+   reader expects them, and nothing printed that the match did not record. */
+const story = {
+  v: 1,
+  competition: 'Espanya District',
+  venue: 'Dock Road',
+  line: 'Port 1 · 2 Bay',
+  deck: 'Port led; Bay answered and took it late.',
+  paragraphs: [
+    'Bay took the points at Dock Road after coming from behind.',
+    'Yannick Weiss put Port ahead on 11 minutes.',
+    'Dani Lombardi scored the goal that decided it on 76 minutes.',
+    'Port had 9 attempts to 8, 4 of them on target and still lost the match.',
+    'Joel Lindgren was sent off on 71 minutes, and Port played the rest with ten.',
+    'Dani Lombardi finished with the best rating on the pitch, 9.2, with 2 goals.',
+    'Bay take three points; Port leave with nothing.'
+  ],
+  moments: [
+    { minute: 11, side: 0, kind: 'goal', text: 'Yannick Weiss' },
+    { minute: 34, side: 1, kind: 'pen', text: 'Dani Lombardi (pen)' },
+    { minute: 71, side: 0, kind: 'red', text: 'Joel Lindgren sent off' },
+    { minute: 76, side: 1, kind: 'goal', text: 'Dani Lombardi' }
+  ],
+  numbers: [['Attempts', 9, 8], ['On target', 4, 4], ['Expected goals', '1.05', '1.62'], ['Possession', '48%', '52%'], ['Pass accuracy', '72%', '73%']],
+  ratings: [
+    { name: 'Dani Lombardi', pos: 'MC', side: 1, rating: 9.2, goals: 2, assists: 0, club: 'Bay' },
+    { name: 'Yannick Weiss', pos: 'FW', side: 0, rating: 7.8, goals: 1, assists: 0, club: 'Port' }
+  ],
+  star: { name: 'Dani Lombardi', rating: 9.2, goals: 2, assists: 0, side: 1 },
+  quote: { by: 'Port manager', text: 'We had the better of the chances and nothing to show for it.' },
+  half: [2, 1],
+  leadChanges: 0,
+  winner: 'Bay'
+};
+const resultMail = {
+  from: 'League office', day: 39, opened: true,
+  text: 'Full time: Port 1·2 Bay. Result entered in the district table.',
+  report: {
+    title: 'Port 1·2 Bay',
+    score: { home: 'Port', away: 'Bay', line: '1-2' },
+    facts: [['Competition', 'Espanya District'], ['Venue', 'Dock Road'], ['Final score', '1-2']],
+    body: ['Bay take three points.'],
+    star: { id: 'p1', name: 'Dani Lombardi', rating: 9.2 },
+    story
+  }
+};
+
+test('a result letter is a full report, not a scoreline and a sentence', () => {
+  const g = boot();
+  const html = run(g, resultMail, ['', '', 'Matchday']);
+  a.ok(html.includes('nws-scoreline'), 'the scoreline still leads');
+  a.ok(html.includes('Bay took the points at Dock Road after coming from behind.'), 'the report opens with what happened');
+  for (const para of story.paragraphs) a.ok(html.includes(para.slice(0, 30)), 'every paragraph is printed');
+  a.ok(html.includes('nws-quote'), 'the dressing room is quoted in its own block');
+  a.ok(html.includes('nws-deck') || html.includes('nws-standfirst'), 'the standfirst sits under the score');
+});
+
+test('the rail carries the numbers, the minutes and the ratings', () => {
+  const g = boot();
+  const html = run(g, resultMail, ['', '', 'Matchday']);
+  const rail = html.split('class="nws-rail"')[1].split('</aside>')[0];
+  a.ok(rail.includes('nws-cmp'), 'a comparison table');
+  a.ok(/<th scope="col">Port<\/th>/.test(rail) && /<th scope="col">Bay<\/th>/.test(rail), 'both clubs head the table');
+  a.ok(/<th scope="row">Attempts<\/th>/.test(rail), 'every row is labelled');
+  a.ok(rail.includes('nws-moments'), 'the minutes are listed');
+  a.ok(rail.includes('11\'') && rail.includes('76\''), 'with their minutes');
+  a.ok(rail.includes('nws-rates'), 'the ratings table');
+  a.ok(rail.includes('Dani Lombardi') && rail.includes('9.2'), 'with the figures');
+});
+
+test('the report offers ways on that name a real desk', () => {
+  const g = boot();
+  const html = run(g, resultMail, ['', '', 'Matchday']);
+  const links = html.split('class="nws-links"')[1].split('</nav>')[0];
+  a.ok(links, 'a cross-link row');
+  a.ok(links.includes('data-league-player="p1"'), 'the star man opens his file');
+  a.match(links, /data-v="league"[^>]*>The table/, 'the table names its desk');
+  a.match(links, /data-v="fixtures"/, 'so do the fixtures');
+  a.ok(!/Highlights/i.test(html), 'no link to a screen the game does not have');
+  a.ok(!/›/.test(links), 'no chevron stands in for a destination');
+});
+
+test('a report filed before the story engine still renders', () => {
+  const g = boot();
+  const old = { ...resultMail, report: { ...resultMail.report, story: undefined } };
+  const html = run(g, old, ['', '', 'Matchday']);
+  a.ok(html.includes('nws--match'));
+  a.ok(!html.includes('nws-cmp'), 'no empty comparison table');
+  a.ok(!html.includes('nws-moments'), 'no empty minute list');
+  a.ok(html.includes('nws-scoreline'), 'the scoreline is still there');
+  a.ok(!/undefined|NaN/.test(html));
+});
+
+test('a report with a story but no optional blocks stays clean', () => {
+  const g = boot();
+  const thin = {
+    ...resultMail,
+    report: { ...resultMail.report, story: { v: 1, paragraphs: ['Bay won it late.'], moments: [], numbers: [], ratings: [], quote: null, deck: '' } }
+  };
+  const html = run(g, thin, ['', '', 'Matchday']);
+  a.ok(html.includes('Bay won it late.'));
+  a.ok(!html.includes('nws-quote'), 'no empty quote');
+  a.ok(!html.includes('nws-links') || html.includes('data-life="go"'));
+  a.ok(!/undefined|NaN/.test(html));
+});

@@ -193,6 +193,75 @@
     }).join('')}</ul></section>`;
   }
 
+  /* Where the result leaves the club in the table — the consequence a manager
+     reads for, printed from the live rows and nothing else. */
+  const ORDINAL = n => (n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : `${n}th`);
+  function tableNote(s, H) {
+    let ctx = null;
+    try { ctx = H.standings(s); } catch { ctx = null; }
+    const rows = ctx?.rows || [];
+    const own = clubName(s);
+    const row = rows.find(r => r.name === own);
+    if (!row || !Number.isFinite(row.pts)) return '';
+    const above = rows.find(r => r.rank === row.rank - 1) || null;
+    const below = rows.find(r => r.rank === row.rank + 1) || null;
+    const gap = other => (other && Number.isFinite(other.pts) ? row.pts - other.pts : null);
+    if (row.rank === 1) {
+      const lead = gap(below);
+      return `${own} lead the ${ctx.nation} table on ${row.pts} points${lead ? `, ${lead} clear of ${below.name}` : ''}.`;
+    }
+    const behind = gap(above);
+    const cover = gap(below);
+    const chase = behind != null ? `${Math.abs(behind)} behind ${above.name}` : `on ${row.pts} points`;
+    const cushion = cover != null && cover > 0 ? `, ${cover} clear of ${below.name}` : '';
+    return `${own} sit ${ORDINAL(row.rank)} on ${row.pts} points, ${chase}${cushion}.`;
+  }
+
+  /* ---------- the story the engine filed ----------------------------------- */
+
+  /* Two clubs, two columns: a comparison needs a header or it is just numbers. */
+  function numbersPanel(story, score) {
+    if (!story || !story.numbers?.length) return '';
+    return `<section class="nws-panel nws-numbers"><h2>By the numbers</h2>
+      <table class="nws-cmp">
+        <thead><tr><th scope="col">${esc(score.home)}</th><th scope="col"><span class="nws-sr">Statistic</span></th><th scope="col">${esc(score.away)}</th></tr></thead>
+        <tbody>${story.numbers.map(([label, a, b]) => `<tr><td>${esc(String(a))}</td><th scope="row">${esc(label)}</th><td>${esc(String(b))}</td></tr>`).join('')}</tbody>
+      </table></section>`;
+  }
+
+  const SIDE = ['home', 'away'];
+  function momentsPanel(story, score) {
+    if (!story || !story.moments?.length) return '';
+    const club = i => (i === 0 ? score.home : i === 1 ? score.away : '');
+    return `<section class="nws-panel nws-moments"><h2>The match, minute by minute</h2>
+      <ol>${story.moments.map(x => `<li data-k="${esc(x.kind)}"${x.side >= 0 ? ` data-side="${SIDE[x.side]}"` : ''}>
+        <time>${esc(String(x.minute))}'</time><span>${esc(x.text)}${x.side >= 0 ? `<em>${esc(club(x.side))}</em>` : ''}</span></li>`).join('')}</ol></section>`;
+  }
+
+  function ratingsPanel(story, score) {
+    if (!story || !story.ratings?.length) return '';
+    const club = i => (i === 0 ? score.home : i === 1 ? score.away : '');
+    return `<section class="nws-panel nws-ratings"><h2>Player ratings</h2>
+      <table class="nws-rates">
+        <thead><tr><th scope="col">Player</th><th scope="col" class="nws-rt"><span class="nws-sr">Rating</span></th></tr></thead>
+        <tbody>${story.ratings.map(r => `<tr data-side="${SIDE[r.side] || 'home'}"><th scope="row"><i aria-hidden="true"></i>${esc(r.name)}<small>${esc(club(r.side))}${r.goals ? ` · ${r.goals}G` : ''}${r.assists ? ` · ${r.assists}A` : ''}</small></th><td class="nws-rt">${esc(String(r.rating))}</td></tr>`).join('')}</tbody>
+      </table></section>`;
+  }
+
+  function quoteBlock(story) {
+    if (!story?.quote?.text) return '';
+    return `<figure class="nws-quote"><blockquote>${esc(story.quote.text)}</blockquote><figcaption>${esc(story.quote.by)}</figcaption></figure>`;
+  }
+
+  /* Cross-links name the desk they open; nothing here goes nowhere. */
+  function links(list) {
+    const kept = (list || []).filter(l => l && (l.desk || l.player));
+    if (!kept.length) return '';
+    return `<nav class="nws-links" aria-label="Where to read on">${kept.map(l => (l.player
+      ? `<button type="button" class="nws-link" data-league-player="${esc(l.player)}">${esc(l.label)}</button>`
+      : `<button type="button" class="nws-link" data-life="go" data-v="${esc(l.desk)}">${esc(l.label)}</button>`)).join('')}</nav>`;
+  }
+
   function deskBlocks(s, m, kind) {
     try { return g.TLInboxArticles?.blocks(s, m, kind) || { sections: [] }; } catch { return { sections: [] }; }
   }
@@ -272,30 +341,62 @@
   }
 
   function matchReport(s, it, H) {
-    const { m, c } = it, report = H.report(m), title = cleanHead(report.title || H.headline(m, c));
+    const { m, c } = it, report = H.report(m), story = report.story || null;
+    const title = cleanHead(report.title || H.headline(m, c));
     const score = report.score;
-    const notes = bodyOf(m.text, title);
+    /* What the office wrote on the letter itself is a note, not the article:
+       with a story in hand, the scoreline line only repeats the scoreline. */
+    const notes = bodyOf(m.text, title).filter(t => !/^(full time|final score)\s*[:—]/i.test(t));
     const extra = deskBlocks(s, m, 'match');
     const pub = publication(m, clubName(s), c[2]);
     const section = sectionOf(m, 'match', c);
+    /* Both clubs' places in the table, when the table knows them. */
+    let ranks = {};
+    try {
+      const rows = H.standings(s)?.rows || [];
+      for (const name of [score?.home, score?.away]) {
+        const row = rows.find(r => r.name === name);
+        if (row) ranks[name] = row.rank;
+      }
+    } catch { ranks = {}; }
+    const side = (name, away) => `<span class="nws-team${away ? ' nws-team--away' : ''}">${H.shield(name)}<span>${esc(name)}${ranks[name] ? `<em>${ORDINAL(ranks[name])} in the table</em>` : ''}</span></span>`;
     const head = score
       ? `<h1 class="nws-scoreline" aria-label="${esc(`${score.home} ${score.line} ${score.away}`)}">
-          <span class="nws-team">${H.shield(score.home)}<span>${esc(score.home)}</span></span>
+          ${side(score.home, false)}
           <span class="nws-score"><b>${esc(score.line)}</b><small>Full time</small></span>
-          <span class="nws-team">${H.shield(score.away)}<span>${esc(score.away)}</span></span>
+          ${side(score.away, true)}
         </h1>`
       : `${fixtureStrip(s, m, H)}<h1 class="nws-head">${esc(title)}</h1>`;
     const caption = score
       ? (report.facts || []).filter(([k]) => /competition|venue/i.test(k)).map(([, v]) => v).join(' · ')
       : '';
+    const paras = story && story.paragraphs?.length
+      ? [...story.paragraphs]
+      : (score ? [...(report.body || [])] : notes.slice(1));
+    const tail = story && story.paragraphs?.length ? notes : [];
+    const place = score ? tableNote(s, H) : '';
+    if (place && !paras.some(p => p.startsWith(place.slice(0, 24)))) paras.push(place);
+    const mid = Math.min(3, Math.max(0, paras.length - 1));
+    const star = report.star;
+    const readOn = [
+      star?.id ? { label: `${star.name}'s file`, player: star.id } : null,
+      { label: 'The table', desk: 'league' },
+      { label: 'Fixtures', desk: 'fixtures' },
+      { label: 'Squad', desk: 'squad' }
+    ];
     return `${brand({ pub, section, date: dayText(m, H), pager: it.pager, kind: 'match' })}
       ${head}
+      ${story?.deck ? `<p class="nws-standfirst">${esc(story.deck)}</p>` : ''}
       ${photo('floodlights', title, caption, H)}
       <div class="nws-body"><div class="nws-prose">
-        ${prose(score ? [...(report.body || []), ...notes] : notes.slice(1), H)}
-        ${report.star ? `<div class="nws-star">${H.face(report.star.id || report.star.name)}<div><small>Player of the match</small><strong>${esc(report.star.name)}</strong><span>${esc(report.star.rating)} match rating</span></div></div>` : ''}
+        ${prose(paras.slice(0, mid), H)}
+        ${quoteBlock(story)}
+        ${prose(paras.slice(mid), H)}
+        ${tail.length ? `<p class="nws-note">${esc(tail.join(' '))}</p>` : ''}
+        ${star ? `<div class="nws-star">${H.face(star.id || star.name)}<div><small>Player of the match</small><strong>${esc(star.name)}</strong><span>${esc(star.rating)} match rating</span></div></div>` : ''}
         ${article(extra.sections, H)}
-      </div><aside class="nws-rail">${factList(report.facts, H, score ? 'Match facts' : 'Before kick-off')}${standingsPanel(s, H)}</aside></div>
+      </div><aside class="nws-rail">${numbersPanel(story, score || {})}${momentsPanel(story, score || {})}${ratingsPanel(story, score || {})}${factList(report.facts, H, score ? 'Match facts' : 'Before kick-off')}${standingsPanel(s, H)}</aside></div>
+      ${links(readOn)}
       ${actions(it)}${relatedPanel(it, H)}`;
   }
 

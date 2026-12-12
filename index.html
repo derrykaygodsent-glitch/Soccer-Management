@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="9deefa3119aa9e8a0c14">
+  <meta name="tl-build" content="8218c816b56137175eb0">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -16215,6 +16215,16 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .nws-team .mail-shield { display: block; flex: none; width: 30px; height: 35px; }
 .nws-team .mail-shield svg { display: block; width: 100%; height: 100%; }
 .nws-team:last-child { flex-direction: row-reverse; text-align: right; }
+.nws-room .nws .nws-team em {
+  display: block;
+  margin-top: 3px;
+  color: var(--nws-dim);
+  font-size: var(--ui-text-micro);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
 .nws-score { text-align: center; }
 .nws-score b { display: block; font: 700 42px/1 var(--ui-font-display); letter-spacing: .02em; color: #fbf2e9; }
 .nws-score small { color: var(--nws-dim); font-size: var(--ui-text-micro); letter-spacing: .18em; text-transform: uppercase; }
@@ -16648,6 +16658,175 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .nws-room .mail-layout .nws-feed .nws-row--ed strong { font-size: 15px; line-height: 1.28; }
 .nws-room .mail-layout .nws-feed .nws-row--ed .nws-row-meta b { letter-spacing: .1em; }
 .nws-room .mail-layout .nws-feed .nws-row.is-due { border-left-color: var(--nws-rule-2); }
+
+/* ---- the story the engine filed ------------------------------------------- */
+/* One coding rule for colour in this stretch of the reader: accent marks the
+   manager's own voice (a quote from his dressing room), red marks a sending
+   off, and everything else is ink. */
+.nws-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* comparison: clubs in the header, statistic down the middle */
+.nws-cmp,
+.nws-rates { width: 100%; border-collapse: collapse; font-size: var(--ui-text-s); }
+.nws-cmp thead th,
+.nws-rates thead th {
+  padding: 0 0 7px;
+  color: #8e7c6e;
+  font-size: var(--ui-text-micro);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.nws-cmp thead th:first-child { text-align: left; }
+.nws-cmp thead th:last-child { text-align: right; }
+.nws-cmp tbody th,
+.nws-cmp tbody td,
+.nws-rates tbody th,
+.nws-rates tbody td {
+  padding: 5px 0;
+  border-bottom: 1px solid rgb(236 214 193 / 9%);
+}
+.nws-cmp tbody th {
+  color: #9c8b7e;
+  font-weight: 400;
+  text-align: center;
+}
+.nws-cmp tbody td {
+  color: #eddfd2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.nws-cmp tbody td:first-child { text-align: left; }
+.nws-cmp tbody td:last-child { text-align: right; }
+.nws-cmp tbody tr:last-child > *,
+.nws-rates tbody tr:last-child > * { border-bottom: 0; }
+
+/* the minutes that decided it */
+.nws-moments ol { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.nws-moments li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 0;
+  border-bottom: 1px solid rgb(236 214 193 / 9%);
+  font-size: var(--ui-text-s);
+}
+.nws-moments li:last-child { border-bottom: 0; }
+.nws-moments time {
+  color: #8e7c6e;
+  font-size: var(--ui-text-micro);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.nws-moments li span { color: #ddcdbe; line-height: 1.35; }
+.nws-moments li[data-k="goal"] time { color: var(--nws-accent); }
+.nws-moments li[data-k="goal"] span,
+.nws-moments li[data-k="pen"] span { color: #f2e5d8; }
+.nws-moments li[data-k="red"] span { color: #d99893; }
+.nws-moments li[data-k="own"] span { color: #c9827f; }
+.nws-moments li em {
+  margin-left: 6px;
+  color: var(--nws-dim);
+  font-size: var(--ui-text-micro);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* ratings: a dot for the club, the figure on the right */
+.nws-rates thead th { text-align: left; }
+.nws-rates thead th.nws-rt,
+.nws-rates td.nws-rt { text-align: right; }
+.nws-rates tbody th {
+  color: #e3d4c6;
+  font-weight: 500;
+  text-align: left;
+}
+.nws-rates tbody th i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #b09a8b;
+  vertical-align: middle;
+}
+.nws-rates tbody tr[data-side="away"] th i { background: #6f6459; }
+.nws-rates tbody th small {
+  display: block;
+  margin: 1px 0 0 11px;
+  overflow: hidden;
+  color: var(--nws-dim);
+  font-size: var(--ui-text-micro);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nws-rates td.nws-rt {
+  color: #fbf2e9;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* a line from the dressing room */
+.nws-quote {
+  margin: 22px 0 24px;
+  padding: 3px 0 3px 18px;
+  border-left: 2px solid var(--nws-accent);
+}
+.nws-quote blockquote {
+  margin: 0;
+  color: #f2e5d8;
+  font: 500 17px/1.5 var(--ui-font-display);
+  letter-spacing: .01em;
+}
+.nws-quote figcaption {
+  margin-top: 8px;
+  color: #8e7c6e;
+  font-size: var(--ui-text-micro);
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* where to read on: every button names the desk it opens */
+.nws-room .nws .nws-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin: 24px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--nws-rule);
+}
+.nws-room .nws .nws-links .nws-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border: 1px solid var(--nws-rule-2);
+  border-radius: 999px;
+  background: transparent;
+  color: #ddcdbe;
+  font: 500 var(--ui-text-s)/1 var(--ui-font-ui);
+  letter-spacing: .01em;
+  cursor: pointer;
+}
+.nws-room .nws .nws-links .nws-link:hover {
+  border-color: rgb(236 214 193 / 38%);
+  background: rgb(255 240 228 / 7%);
+  color: var(--nws-ink);
+}
 
 /* ---- responsive ----------------------------------------------------------- */
 @media (max-width: 1180px) {
@@ -28698,10 +28877,358 @@ function render(s, pool) {
 const api={editList,remember,refreshNumbers,playerHistory,defaultLoss,current,poolAt,matchNumbers,league,at,contests,draft,windowOpen,file,remind,seal,explain,render};g.TLKit=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
 
 ;
+/* ===== match-story.js ===== */
+/* Touchline 26 — the match report, written at the whistle.
+
+   Everything here is derived from what the engine recorded: the score, the
+   events with their minutes, the team and player stats. No sentence invents a
+   fact, and the same fixture always reads the same way: the wording is chosen
+   by a hash of the fixture key, not by Math.random. */
+(function(g) {
+  'use strict';
+
+  const GOAL = new Set(['goal', 'og', 'penscore']);
+  const EVENT_MINUTES = new Set(['goal', 'og', 'penscore', 'pen', 'yellow', 'red', 'sub']);
+
+  function hash(text) {
+    let h = 2166136261;
+    const s = String(text || '');
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  const pick = (list, seed) => list[seed % list.length];
+  const cap = t => String(t || '').charAt(0).toUpperCase() + String(t || '').slice(1);
+  const num = n => (Number.isFinite(n) ? n : null);
+  const one = n => (Number.isFinite(n) ? Math.round(n * 10) / 10 : null);
+  const two = n => (Number.isFinite(n) ? Math.round(n * 100) / 100 : null);
+  const pct = (a, b) => (a + b > 0 ? Math.round((100 * a) / (a + b)) : null);
+
+  /* Events carry either a team index or a team object, a player object or a
+     name. Normalise once, then forget about it. */
+  function sideOf(value, m) {
+    if (typeof value === 'number' && value >= 0 && value < m.teams.length) return value;
+    if (!value || typeof value !== 'object') return -1;
+    const i = m.teams.findIndex(t => t === value
+      || t === value.team
+      || (t.club && value.club && t.club === value.club)
+      || (t.club && value.club && t.club.name && t.club.name === value.club.name)
+      || (t.idx != null && t.idx === value.idx)
+      || (t.club && typeof value.name === 'string' && t.club.name === value.name));
+    return i;
+  }
+  const nameOf = value => (typeof value === 'string' ? value : (value && value.name) || '');
+
+  function readEvents(m) {
+    return (m.events || [])
+      .filter(e => e && EVENT_MINUTES.has(e.type))
+      .map(e => ({
+        type: e.type,
+        minute: Number.isFinite(e.minute) ? e.minute : null,
+        side: sideOf(e.team, m),
+        player: nameOf(e.player) || '',
+        on: nameOf(e.on),
+        off: nameOf(e.off)
+      }))
+      .filter(e => e.minute != null)
+      .sort((a, b) => a.minute - b.minute || (a.type === 'pen' ? -1 : 0));
+  }
+
+  function teamStats(m, i, other) {
+    const st = m.teams[i]?.stats || {};
+    const poss = Array.isArray(m.possTime) && m.possTime[other] + m.possTime[i] > 0
+      ? pct(m.possTime[i], m.possTime[other])
+      : (Number.isFinite(st.possession) && st.possession > 0 ? Math.round(st.possession) : null);
+    return {
+      shots: num(st.shots), onTarget: num(st.onTarget), xg: num(st.xG), saves: num(st.saves),
+      corners: num(st.corners), fouls: num(st.fouls), offsides: num(st.offsides),
+      yellow: num(st.yellow), red: num(st.red), passes: num(st.passes), passWon: num(st.passWon),
+      possession: poss
+    };
+  }
+
+  const keeperOf = (m, i) => {
+    const players = m.teams[i]?.players || [];
+    const keeper = players.find(p => p && p.pos === 'GK' && (p.appeared || p.onPitch));
+    return keeper ? { name: keeper.name, saves: num(keeper.stats?.saves) } : null;
+  };
+
+  function ratingsList(m) {
+    return (m.teams || []).flatMap((team, side) => (team.players || [])
+      .filter(p => p && (p.appeared || p.onPitch) && Number.isFinite(p.rating))
+      .map(p => ({
+        name: p.name,
+        pos: p.pos || '',
+        side,
+        rating: one(p.rating),
+        goals: p.stats?.goals || 0,
+        assists: p.stats?.assists || 0
+      })))
+      .sort((a, b) => b.rating - a.rating);
+  }
+
+  function write(f, m, opts) {
+    try { return compose(f, m, opts || {}); } catch (err) { return null; }
+  }
+
+  function compose(f, m, opts) {
+    if (!m || !Array.isArray(m.teams) || m.teams.length !== 2) return null;
+    /* A pair of empty team objects is a match the engine never recorded. */
+    const recorded = m.teams.some(t => t && t.stats && Object.keys(t.stats).length) || (m.events || []).length > 0;
+    if (!recorded) return null;
+
+    const names = [String(f.team || m.teams[0].club?.name || 'Home'), String(f.host || m.teams[1].club?.name || 'Away')];
+    const score = m.teams.map(t => Number(t.score) || 0);
+    const st = [teamStats(m, 0, 1), teamStats(m, 1, 0)];
+    const events = readEvents(m);
+    const goals = events.filter(e => GOAL.has(e.type) && e.side >= 0);
+    const winners = score[0] === score[1] ? null : (score[0] > score[1] ? 0 : 1);
+    const loser = winners == null ? null : 1 - winners;
+    const seed = hash(f.key || `${names.join('|')}:${f.day || 0}`);
+    const own = Number.isInteger(f.own) ? f.own : null;
+    /* Only a ground somebody confirmed. Guessing would put the wrong stadium
+       in a permanent report. */
+    const rawVenue = String(opts.venue || f.venue || '').trim();
+    const venue = /^(home ground|the ground|a ground)$/i.test(rawVenue) ? '' : rawVenue;
+    const at = venue ? ` at ${venue}` : '';
+    const draw = winners == null;
+
+    /* Who led, and when. A lead lost is the story of most matches. */
+    const run = [0, 0];
+    let winnerTrailed = false, leadChanges = 0, held = null;
+    for (const goal of goals) {
+      const before = [...run];
+      run[goal.side] += 1;
+      const lead = run[0] === run[1] ? null : (run[0] > run[1] ? 0 : 1);
+      if (winners != null && goal.side === winners && before[winners] < before[loser]) winnerTrailed = true;
+      if (lead != null && held != null && lead !== held) leadChanges += 1;
+      if (lead != null) held = lead;
+    }
+    const lastGoal = goals[goals.length - 1] || null;
+    const late = !!lastGoal && lastGoal.minute >= 84;
+    const beforeBreak = goals.filter(e => e.minute <= 45).length;
+    const afterBreak = goals.length - beforeBreak;
+    const margin = Math.abs(score[0] - score[1]);
+    const cleanSheet = score[0] === 0 ? 1 : (score[1] === 0 ? 0 : null);
+    const reds = events.filter(e => e.type === 'red');
+    const decisive = winners == null ? null : [...goals].reverse().find(e => e.side === winners) || null;
+    const answered = winners != null && decisive ? goals.some(g => g.side === loser && g.minute > decisive.minute) : false;
+    const heldOn = winners != null && answered && margin === 1;
+    const attempts = [st[0].shots, st[1].shots];
+    const busiest = attempts.every(Number.isFinite) && attempts[0] !== attempts[1]
+      ? (attempts[1] > attempts[0] ? 1 : 0)
+      : null;
+
+    /* Drafts carry a weight: when a match produces more than seven beats, the
+       quiet ones step out instead of the ones that decide the story. */
+    const drafts = [];
+    const add = (weight, text) => { if (text) drafts.push({ weight, text }); };
+
+    /* 1. What the result is, and how it was taken. */
+    if (draw) {
+      add(10, pick([
+        `${cap(names[0])} and ${names[1]} took a point each${late ? ', the last word arriving in the closing minutes' : ''}.`,
+        late && goals[0].minute >= 70 ? `Nothing separated ${names[0]} and ${names[1]} until the closing minutes.` : `It finished level${at}.`,
+        `A share of the points${at}${score[0] === 0 ? ', and no goals to show for the afternoon' : ''}.`
+      ], seed));
+    } else {
+      const swing = leadChanges >= 2 ? ', the lead changing hands more than once' : '';
+      add(10, `${cap(names[winners])} took the points${at}`
+        + (winnerTrailed ? ' after coming from behind' : '')
+        + (late && !winnerTrailed ? ', the winning goal arriving in the closing minutes' : '')
+        + (heldOn ? ', and had to hold on at the end' : '')
+        + (swing || '')
+        + '.');
+    }
+
+    /* 2. How it started. */
+    if (goals.length) {
+      const first = goals[0];
+      const club = names[first.side] || 'the visitors';
+      add(9, pick([
+        `${first.player} put ${club} ahead on ${first.minute} minutes.`,
+        `The opening goal came on ${first.minute} minutes, ${first.player} finishing for ${club}.`,
+        `${cap(club)} struck first, ${first.player} on ${first.minute} minutes.`
+      ], seed >>> 3));
+    } else if (f.friendly) {
+      add(9, 'Neither side found a finish; the workout was in the legs and the shape rather than the scoreboard.');
+    } else {
+      add(9, 'There was no goal to separate the work of the two sides.');
+    }
+
+    /* 3. The turning point, when there was one. */
+    if (!draw && decisive && decisive !== goals[0]) {
+      add(8, `${decisive.player} scored the goal that decided it on ${decisive.minute} minutes`
+        + (answered
+          ? `; the reply came on ${goals.filter(g => g.side === loser && g.minute > decisive.minute)[0].minute} minutes but no more followed.`
+          : (leadChanges >= 2 ? ', after the lead had already changed hands.' : ', and the answer never came.')));
+    } else if (goals.length > 1 && beforeBreak && afterBreak) {
+      add(2, `The goals were split across the two halves: ${beforeBreak} before the break, ${afterBreak} after it.`);
+    } else if (goals.length > 1 && !afterBreak) {
+      add(2, `All ${goals.length} goals arrived in the first half.`);
+    }
+
+    /* 4. The shape of the match, in recorded numbers. */
+    if (busiest != null) {
+      const quiet = 1 - busiest;
+      const onTarget = [st[0].onTarget, st[1].onTarget];
+      const target = onTarget.every(Number.isFinite) && onTarget[busiest] + onTarget[quiet] > 0
+        ? `, ${onTarget[busiest]} of them on target` : '';
+      const framing = winners != null && winners === quiet
+        ? ' and still lost the match'
+        : (draw ? ' and neither side could make the count tell' : '');
+      add(7, `${names[busiest]} had ${attempts[busiest]} attempts to ${attempts[quiet]}${target}${framing}.`);
+    }
+    const possession = [st[0].possession, st[1].possession];
+    if (possession[0] != null && possession[1] != null) {
+      add(3, pick([
+        `Possession finished ${possession[0]}-${possession[1]}${possession[0] === possession[1] ? '' : ` in ${names[possession[0] > possession[1] ? 0 : 1]}'s favour`}.`,
+        `${cap(names[0])} saw ${possession[0]} per cent of the ball, ${names[1]} ${possession[1]}.`
+      ], seed >>> 5));
+    }
+
+    /* 5. The other end: a clean sheet, or the busier keeper. */
+    if (cleanSheet != null && score[0] === 0 && score[1] === 0) {
+      const keeper = keeperOf(m, 0);
+      add(5, `Neither side conceded${keeper && keeper.saves ? `; ${keeper.name} made ${keeper.saves} save${keeper.saves === 1 ? '' : 's'} at one end` : ''}.`);
+    } else if (cleanSheet != null) {
+      const keeper = keeperOf(m, cleanSheet);
+      add(5, `${cap(names[cleanSheet])} kept the clean sheet`
+        + `${keeper && keeper.saves ? `, ${keeper.name} making ${keeper.saves} save${keeper.saves === 1 ? '' : 's'}` : ''}.`);
+    } else if (st[0].saves != null && st[1].saves != null && st[0].saves !== st[1].saves) {
+      const busy = st[0].saves > st[1].saves ? 0 : 1;
+      const keeper = keeperOf(m, busy);
+      add(4, `${keeper?.name || 'The keeper'} was the busier keeper, making ${st[busy].saves} save${st[busy].saves === 1 ? '' : 's'} for ${names[busy]}.`);
+    }
+    const ownGoal = events.find(e => e.type === 'og');
+    if (ownGoal) add(4, `An own goal from ${ownGoal.player} counted towards ${names[ownGoal.side]}.`);
+
+    /* 6. Discipline, when it mattered. */
+    const yellows = (st[0].yellow || 0) + (st[1].yellow || 0);
+    if (reds.length) {
+      const r = reds[0];
+      add(6, `${r.player} was sent off on ${r.minute} minutes, and ${names[r.side] || 'his side'} played the rest with ${reds.filter(x => x.side === r.side).length > 1 ? 'nine' : 'ten'}.`);
+    } else if (yellows >= 4) {
+      add(3, `The match produced ${yellows} yellow cards, ${st[0].yellow || 0} of them for ${names[0]}.`);
+    }
+
+    /* 7. The figure who decided it. */
+    const board = ratingsList(m);
+    const star = board[0];
+    if (star) {
+      const record = [
+        star.goals ? (star.goals === 1 ? 'a goal' : `${star.goals} goals`) : '',
+        star.assists ? (star.assists === 1 ? 'an assist' : `${star.assists} assists`) : ''
+      ].filter(Boolean).join(' and ');
+      add(6, `${star.name} finished with the best rating on the pitch, ${star.rating}${record ? `, with ${record}` : ''}.`);
+    }
+
+    /* 8. What it means. */
+    if (draw) {
+      add(10, `One point each${f.cup ? '; the tie goes on' : ''}. The next selection starts with the same question: who keeps the shirt.`);
+    } else {
+      add(10, `${cap(names[winners])} take ${f.cup ? 'their place in the next round' : 'three points'}${f.friendly ? '' : `; ${names[loser]} leave with nothing`}.`);
+    }
+
+    /* A line from the manager's own dressing room, tied to what happened to him. */
+    const mine = own != null ? own : (winners != null ? loser : 0);
+    const againstMe = reds.some(r => r.side === mine);
+    const myAttemptsMore = winners != null && own != null && attempts[own] > attempts[1 - own];
+    const quote = {
+      by: own != null ? `${names[own]} manager` : `${names[mine]} dressing room`,
+      text: againstMe
+        ? pick(['Ten men for that long is a long afternoon.', 'The sending off changed the shape of the game and we never got it back.'], seed >>> 7)
+        : draw
+          ? pick(['A point, and neither dressing room will be happy with it.', 'We had our moments. So did they.'], seed >>> 7)
+          : (winners === mine)
+            ? pick(['We took the moments that mattered.', 'The players stayed in the game and the goal came.'], seed >>> 7)
+            : myAttemptsMore
+              ? pick(['We had the better of the chances and nothing to show for it.', 'We made the running. We lost the match.'], seed >>> 7)
+              : pick(['They took their chances. We did not take ours.'], seed >>> 7)
+    };
+
+    /* The sentence under the headline: the turning point, not the score. */
+    let deck;
+    const scoreline = `${cap(names[winners ?? 0])} ${score[0]}-${score[1]} ${names[1]}`;
+    if (!goals.length) {
+      deck = `No goals${at}${attempts[0] ? `, ${attempts[0] + attempts[1]} attempts and nothing to show for them` : ''}.`;
+    } else if (draw) {
+      deck = `${goals.length} goal${goals.length === 1 ? '' : 's'}, the last of them on ${lastGoal.minute} minutes, and still no winner.`;
+    } else if (margin >= 2) {
+      deck = `${cap(names[winners])} ${score[winners]}-${score[loser]} ${names[loser]}${cleanSheet != null ? ', a clean sheet' : ''}.`;
+    } else if (winnerTrailed) {
+      deck = `${cap(names[loser])} led${leadChanges >= 2 ? ' twice' : ''}; ${names[winners]} answered and took it${late ? ' late' : ''}.`;
+    } else if (decisive) {
+      deck = `${cap(names[winners])} ${score[winners]}-${score[loser]} ${names[loser]}`
+        + `${cleanSheet != null ? ', a clean sheet' : ''}`
+        + (decisive.minute >= 60 ? `, settled on ${decisive.minute} minutes.` : `, the winner arriving on ${decisive.minute} minutes.`);
+    } else {
+      deck = `${scoreline}.`;
+    }
+
+    /* The timeline: goals and reds. A penalty that was scored is one moment,
+       not two, and a quiet match still shows its first booking. */
+    const scoredAt = new Set(goals.map(e => `${e.minute}:${e.side}`));
+    const moments = events
+      .filter(e => (GOAL.has(e.type) || e.type === 'red' || (e.type === 'pen' && !scoredAt.has(`${e.minute}:${e.side}`))))
+      .map(e => ({
+        minute: e.minute,
+        side: e.side,
+        kind: e.type === 'red' ? 'red' : (e.type === 'pen' ? 'pen' : e.type === 'og' ? 'own' : (e.type === 'penscore' ? 'pen' : 'goal')),
+        text: e.type === 'red' ? `${e.player} sent off`
+          : e.type === 'pen' ? `${e.player} penalty awarded`
+            : `${e.player}${e.type === 'penscore' ? ' (pen)' : e.type === 'og' ? ' (own goal)' : ''}`
+      }))
+      .slice(-8);
+    if (!moments.length) {
+      const card = events.find(e => e.type === 'yellow');
+      if (card) moments.push({ minute: card.minute, side: card.side, kind: 'yellow', text: `${card.player} booked` });
+    }
+
+    const numbers = [
+      ['Attempts', st[0].shots, st[1].shots],
+      ['On target', st[0].onTarget, st[1].onTarget],
+      ['Expected goals', st[0].xg != null ? st[0].xg.toFixed(2) : null, st[1].xg != null ? st[1].xg.toFixed(2) : null],
+      ['Possession', st[0].possession != null ? `${st[0].possession}%` : null, st[1].possession != null ? `${st[1].possession}%` : null],
+      ['Corners', st[0].corners, st[1].corners],
+      ['Fouls', st[0].fouls, st[1].fouls],
+      ['Offsides', st[0].offsides, st[1].offsides],
+      ['Saves', st[0].saves, st[1].saves],
+      ['Pass accuracy', st[0].passes ? `${Math.round((100 * st[0].passWon) / st[0].passes)}%` : null, st[1].passes ? `${Math.round((100 * st[1].passWon) / st[1].passes)}%` : null]
+    ].filter(([, a, b]) => a != null && b != null && a !== '' && b !== '');
+
+    return {
+      v: 1,
+      competition: f.cup || f.competition || (f.friendly ? 'Friendly' : 'League'),
+      venue,
+      line: `${names[0]} ${score[0]} · ${score[1]} ${names[1]}`,
+      deck,
+      paragraphs: drafts
+        .map((d, i) => ({ ...d, i }))
+        .sort((a, b) => b.weight - a.weight || a.i - b.i)
+        .slice(0, 7)
+        .sort((a, b) => a.i - b.i)
+        .map(d => d.text),
+      moments,
+      numbers,
+      ratings: board.slice(0, 6).map(r => ({ ...r, club: names[r.side] || '' })),
+      star: star ? { name: star.name, rating: star.rating, goals: star.goals, assists: star.assists, side: star.side } : null,
+      quote,
+      half: beforeBreak || afterBreak ? [beforeBreak, afterBreak] : null,
+      leadChanges,
+      winner: winners == null ? null : names[winners]
+    };
+  }
+
+  const api = { write, hash };
+  g.TLMatchStory = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+;
 /* ===== office-reports.js ===== */
 /* Capture the evidence at the whistle: reopening last season's post must not rewrite it. */
 (function(g){'use strict';
-function match(f,m,result){const scores=m.teams.map(t=>t.score),names=[f.team,f.host],line=names[0]+' '+scores.join('·')+' '+names[1],winner=scores[0]===scores[1]?null:names[Number(scores[1]>scores[0])];const body=[],facts=[['Competition',f.cup|| (f.friendly?'Preseason friendly':f.competition||'District league')],['Final score',scores.join('-')]];const shots=m.teams.map(t=>t.stats?.shots);if(shots.every(Number.isFinite)){facts.push(['Shots',shots.join('-')]);const busy=shots[1]>shots[0]?1:0;body.push(shots[0]===shots[1]?`Neither side had more attempts: both finished with ${shots[0]}.`:`${names[busy]} took ${shots[busy]} of the ${shots[0]+shots[1]} attempts. ${winner===names[1-busy]?'The side with fewer chances still took the win.':winner===null?'That extra pressure did not break the deadlock by full time.':'The shot count puts the scoreline in context.'}`);}const scorers=m.teams.flatMap(t=>t.players.filter(p=>p.stats?.goals).map(p=>`${p.name} (${p.stats.goals})`));if(scorers.length)body.push('On the scoresheet: '+scorers.join(', ')+'.');if(result?.pens){facts.push(['Penalties',result.pens.join('-')]);body.push(`${result.winner} settled the tie from the spot after the teams finished level.`);}else if(f.friendly)body.push('The result stays in the friendly record. For the manager, the decision is who keeps a place when league points are on the line.');else if(!f.cup)body.push(winner?`${winner} take three points. The next selection starts with a choice: keep faith with this side or change the balance.`:'One point each. The table records a draw; the selection meeting is where the two managers can respond.');const xg=m.teams.map(t=>t.stats?.xG);if(xg.every(Number.isFinite))facts.push(['Expected goals',xg.map(v=>v.toFixed(2)).join('-')]);const poss=m.possTime||m.teams.map(t=>t.stats?.possession);if(poss[0]+poss[1]>0){const pct=Math.round(100*poss[0]/(poss[0]+poss[1]));facts.push(['Possession',pct+'%, '+(100-pct)+'%']);}const best=m.teams.flatMap(t=>t.players).filter(p=>(p.appeared||p.onPitch)&&Number.isFinite(p.rating)).sort((a,b)=>b.rating-a.rating)[0];return {title:line,facts,body,score:{home:names[0],away:names[1],line:scores.join('-')},star:best?{id:best.id,name:best.name,rating:best.rating.toFixed(1)}:null};}
+function match(f,m,result,meta){const scores=m.teams.map(t=>t.score),names=[f.team,f.host],line=names[0]+' '+scores.join('·')+' '+names[1],winner=scores[0]===scores[1]?null:names[Number(scores[1]>scores[0])];const body=[],facts=[['Competition',f.cup|| (f.friendly?'Preseason friendly':f.competition||'District league')],...((meta&&meta.venue&&!/^home ground$/i.test(meta.venue))?[['Venue',meta.venue]]:[]),['Final score',scores.join('-')]];const shots=m.teams.map(t=>t.stats?.shots);if(shots.every(Number.isFinite)){facts.push(['Shots',shots.join('-')]);const busy=shots[1]>shots[0]?1:0;body.push(shots[0]===shots[1]?`Neither side had more attempts: both finished with ${shots[0]}.`:`${names[busy]} took ${shots[busy]} of the ${shots[0]+shots[1]} attempts. ${winner===names[1-busy]?'The side with fewer chances still took the win.':winner===null?'That extra pressure did not break the deadlock by full time.':'The shot count puts the scoreline in context.'}`);}const scorers=m.teams.flatMap(t=>t.players.filter(p=>p.stats?.goals).map(p=>`${p.name} (${p.stats.goals})`));if(scorers.length)body.push('On the scoresheet: '+scorers.join(', ')+'.');if(result?.pens){facts.push(['Penalties',result.pens.join('-')]);body.push(`${result.winner} settled the tie from the spot after the teams finished level.`);}else if(f.friendly)body.push('The result stays in the friendly record. For the manager, the decision is who keeps a place when league points are on the line.');else if(!f.cup)body.push(winner?`${winner} take three points. The next selection starts with a choice: keep faith with this side or change the balance.`:'One point each. The table records a draw; the selection meeting is where the two managers can respond.');const xg=m.teams.map(t=>t.stats?.xG);if(xg.every(Number.isFinite))facts.push(['Expected goals',xg.map(v=>v.toFixed(2)).join('-')]);const poss=m.possTime||m.teams.map(t=>t.stats?.possession);if(poss[0]+poss[1]>0){const pct=Math.round(100*poss[0]/(poss[0]+poss[1]));facts.push(['Possession',pct+'%, '+(100-pct)+'%']);}const best=m.teams.flatMap(t=>t.players).filter(p=>(p.appeared||p.onPitch)&&Number.isFinite(p.rating)).sort((a,b)=>b.rating-a.rating)[0];const story=(g.TLMatchStory||require('./match-story')).write({...f,team:names[0],host:names[1]},m,meta||{});return {title:line,facts,body,story,score:{home:names[0],away:names[1],line:scores.join('-')},star:best?{id:best.id,name:best.name,rating:best.rating.toFixed(1)}:null};}
 function training(s,players){const ready=players.filter(p=>!(s.dressing?.people?.[p.id]?.injuredUntil>s.day)),rested=players.filter(p=>!ready.includes(p));return {title:'Training ground · '+ready.length+' available for practice',facts:[['Squad',String(players.length)],['Available',String(ready.length)],['Recovering',String(rested.length)]],body:[ready.length?`On the training sheet: ${ready.slice(0,4).map(p=>p.name).join(', ')}${ready.length>4?' and the rest of the available group':''}. The session adds sharpness, but the work also takes energy out of the players’ legs.`:'No one was available for the full session.',rested.length?'On the recovery list: '+rested.map(p=>p.name).join(', ')+'. Check their condition before naming the side.':'The manager can now compare sharpness and condition before picking the next side.']};}
 function preview(s,f,rows,pool){if(!f||s.mail.some(m=>m.preview===f.key&&m.day===s.day))return;const a=rows.find(r=>r.name===f.team),b=rows.find(r=>r.name===f.host);if(!a||!b)return;const gap=Math.abs(a.pts-b.pts),lead=a.pts>b.pts?a:b,trail=lead===a?b:a;const facts=[[a.name,`${a.pts} pts · ${a.form.slice(-5).join(' ')||'No games'}`],[b.name,`${b.pts} pts · ${b.form.slice(-5).join(' ')||'No games'}`]];const body=[!a.p&&!b.p?'Neither side has put a point on the board yet. Tomorrow sets the first mark for the rest of the campaign.':!gap?`The clubs come into this fixture level on points. A win would put daylight between them; a draw leaves the argument for another week.`:`${lead.name} start ${gap} point${gap===1?'':'s'} ahead. ${gap<3?'A win would take '+trail.name+' past them on points.':gap===3?'Victory for '+trail.name+' would bring them level on points.':trail.name+' can cut the gap, but cannot erase it in one afternoon.'}`];for(const r of [a,b])if(r.p)body.push(`${r.name} have scored ${r.gs} and conceded ${r.gc} in ${r.p} league games. Their last outing ended in ${({W:'a win',L:'defeat',D:'a draw'})[r.form.at(-1)]}.`);const injured=pool.filter(p=>s.roster.includes(p.id)&&s.dressing?.people?.[p.id]?.injuredUntil>f.day);if(injured.length)body.push('Team news: '+injured.map(p=>p.name).join(', ')+' will still be recovering at kick-off.');s.mail.unshift({day:s.day,preview:f.key,from:'Match correspondent',text:`Tomorrow: ${a.name} against ${b.name}. Here is the picture before the team sheets go in.`,report:{title:!gap?`${a.name} and ${b.name}: nothing between them on points`:`${trail.name} chase ${lead.name} into matchday`,facts,body}});}
 const api={match,training,preview};g.TLOfficeReports=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
@@ -30286,7 +30813,7 @@ if(y<(s.atlasLeagueFrom??Infinity))draw('World Club Championship','World',seeds,
  const cup=draw(title,'World',qualified.length===16?qualified:[],worldStart+13,8);cup.groups=groups;cup.start=worldStart;cup.entries=seeds.filter(Boolean);cup.rounds=[...rounds.filter(r=>r.length),...cup.rounds];}
 draw('Global Super Cup','World',champions,start+201,6);draw('Intercontinental Cup','World',[champions[(y-2026)%5],champions[(y-2025)%5]],start+222,1);if((y-2026)%4===0)draw('International Nations Cup','World',A.countries.map(c=>c.name),start+218,6,true);return all;}
 function find(s,key){if(s.leagueSession)return s.leagueSession.key===key?s.leagueSession:null;const W=g.TLManagerLife||require('./manager-life'),f=circuit(s,W.pool).flatMap(c=>c.rounds.flat()).find(x=>x.key===key);if(!f||f.day!==s.day||!f.team||!f.host||f.result)return null;const own=f.national||s.legacy?.exit||s.legacy?.until>s.day?-1:[f.team,f.host].indexOf(s.club?.name),tactics=[f.team,f.host].map((c,i)=>{if(i===own)return {...D.defaultTactics({'Win it high':'press','Keep the ball':'possession','Break into space':'counter'}[s.style]),formation:s.tactic,mentality:(g.TLZones||require('./tactical-zones')).mentality(s.mentality)};const country=A.countries.find(k=>k.members.some(m=>m.name===c));return D.defaultTactics(country?(g.TLTechnical||require('./technical-area')).office(s,c,country.name,W.nations[country.name]).coach?.style:'balanced');});return {...f,numbers:own>=0?(g.TLKit||require('./squad-registration')).matchNumbers(s,W.pool,Y.season(s.day),f.cup,s.day):null,board:(g.TLMatchBoard||require('./match-board')).freeze(s,W.pool.filter(p=>s.roster.includes(p.id))),own,tactics,formation:tactics[Math.max(0,own)].formation};}
-function finish(s,f,m){if(m.phase!=='fulltime'||s.cupScores?.[f.key])return s;const result=settle(f,m.teams.map(t=>t.score)),next={...s,dressing:(g.TLDynamics||require('./team-dynamics')).finish(s,m.teams[f.own],false,(m.teams[f.own]?.score||0)-(m.teams[1-f.own]?.score||0)),boardReps:(g.TLMatchBoard||require('./match-board')).learnMatch(s.boardReps,m.teams[f.own]),leagueSession:null,cupScores:{...s.cupScores,[f.key]:result},mail:[{day:s.day,from:'Cup office',report:(g.TLOfficeReports||require('./office-reports')).match(f,m,result),text:`${f.cup}: ${f.team} ${result.score.join('·')} ${f.host}${result.pens?' (pens '+result.pens.join('·')+')':''}. ${f.group?'Group '+f.group+' standings updated.':result.winner+' advance or lift the trophy.'}`},...s.mail]};(g.TLFAOffice||require('./fa-office')).recordMatch(next,f,m);return next;}
+function finish(s,f,m){if(m.phase!=='fulltime'||s.cupScores?.[f.key])return s;const result=settle(f,m.teams.map(t=>t.score)),next={...s,dressing:(g.TLDynamics||require('./team-dynamics')).finish(s,m.teams[f.own],false,(m.teams[f.own]?.score||0)-(m.teams[1-f.own]?.score||0)),boardReps:(g.TLMatchBoard||require('./match-board')).learnMatch(s.boardReps,m.teams[f.own]),leagueSession:null,cupScores:{...s.cupScores,[f.key]:result},mail:[{day:s.day,from:'Cup office',report:(g.TLOfficeReports||require('./office-reports')).match(f,m,result,{manager:s.profile?.name,venue:(f.own?`${f.team} Stadium`:(s.club?.stadium||g.TLEstate?.venue?.(s)?.name||'Home ground'))}),text:`${f.cup}: ${f.team} ${result.score.join('·')} ${f.host}${result.pens?' (pens '+result.pens.join('·')+')':''}. ${f.group?'Group '+f.group+' standings updated.':result.winner+' advance or lift the trophy.'}`},...s.mail]};(g.TLFAOffice||require('./fa-office')).recordMatch(next,f,m);return next;}
 function render(s, n) {
   const W = g.TLManagerLife, { esc: e, art } = g.TLClubUI;
   const dayText = iso => { const d = new Date(String(iso) + 'T12:00:00Z'); return Number.isNaN(d.getTime()) ? String(iso) : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
@@ -30318,7 +30845,7 @@ function fixture(s){if(s.legacy?.exit)return null;if(s.leagueSession)return s.le
 function friendly(s){if(s.leagueSession)return s.leagueSession.friendly?s.leagueSession:null;if(!(g.TLFieldwork||require('./scouting-travel')).match(s))return null;const {team,host,day}=s.friendly,key=['friendly',team,host,day].join('|'),style={'Win it high':'press','Keep the ball':'possession','Break into space':'counter'}[s.style];return {key,team,host,day,friendly:true,own:0,formation:s.tactic,seed:D.seedFor(s.id+key),ticks:0,board:(g.TLMatchBoard||require('./match-board')).freeze(s,W.pool.filter(p=>s.roster.includes(p.id))),tactics:[{...D.defaultTactics(style),formation:s.tactic,mentality:(g.TLZones||require('./tactical-zones')).mentality(s.mentality)},D.defaultTactics()]};}
 function replay(f,s){const names=[f.team,f.host],clubs=names.map((name,i)=>({...D.CLUBS[i],id:name,name,short:name,stadium:(name===s.club?.name&&(g.TLEstate||require('./club-estate')).venue(s)?.name)||name+' Ground'})),squads=names.map((name,i)=>f.national?Object.keys(D.ROLE_WEIGHTS).flatMap(pos=>W.pool.filter(p=>p.nation===name&&p.pos===pos).sort((a,b)=>D.ROLE_WEIGHTS[pos](b.attrs)-D.ROLE_WEIGHTS[pos](a.attrs)).slice(0,pos==='GK'?3:4)):W.pool.filter(p=>i===f.own?s.roster.includes(p.id)&&(!f.numbers||f.numbers[p.id])&&!(g.TLFAOffice?.suspended?.(s,p.id,name,f.key)||false):p.club===name));const lineups=[];if(f.board&&f.own>=0)lineups[f.own]=(g.TLMatchBoard||require('./match-board')).lineup(f.formation,f.board,squads[f.own]);if(lineups[f.own]&&!f.cup&&!f.board.ids){const l=lineups[f.own];l.xi=(g.TLFootballMemory||require('./football-memory')).pick(s,names[f.own],squads[f.own],l.xi);l.bench=squads[f.own].filter(p=>!l.xi.some(v=>v.player.id===p.id));}if(lineups[f.own]&&f.numbers)lineups[f.own].numbers=f.numbers;const m=new E.Match(...clubs,{playerIntelligence:true,seed:f.seed,squads,lineups,selectStarters:f.cup?null:(club,team,xi)=>(g.TLFootballMemory||require('./football-memory')).pick(s,club,team,xi),homeTactics:{...f.tactics[0],...(f.own===0&&f.board?{...(g.TLZones||require('./tactical-zones')).settings(f.board),captains:f.board.captains}:{})},awayTactics:{...f.tactics[1],...(f.own===1&&f.board?{...(g.TLZones||require('./tactical-zones')).settings(f.board),captains:f.board.captains}:{})}});m.begin();for(let i=0;i<=(f.ticks||0);i++){for(const sub of f.changes||[])if(sub.tick===i){if(sub.type==='second'){if(m.phase==='halftime')m.continueSecondHalf();}else if(f.own>=0){if(sub.type==='tactic')m.setTactics(f.own,sub.change);else m.substitute(f.own,sub.out,sub.in??sub.into);}}if(i<f.ticks)step(m);}return m;}
 function step(m){if(m.phase==='halftime')m.continueSecondHalf();m.step(1/40);}
-function settle(s,f,m){if(f.friendly){if(m.phase!=='fulltime'||s.friendly?.result)return s;const score=m.teams.map(t=>t.score),result={day:f.day,team:f.team,host:f.host,result:score};return {...s,leagueSession:null,friendly:result,friendlyHistory:[...(s.friendlyHistory||[]),result],dressing:(g.TLDynamics||require('./team-dynamics')).finish(s,m.teams[0],true),boardReps:(g.TLMatchBoard||require('./match-board')).learnMatch(s.boardReps,m.teams[0]),mail:[{day:s.day,from:'Preseason',report:(g.TLOfficeReports||require('./office-reports')).match(f,m),text:`${f.team} ${score.join(' : ')} ${f.host}. Friendly complete; no league points awarded.`},...s.mail]};}if(f.cup)return (g.TLCups||require('./cup-circuit')).finish(s,f,m);if(m.phase!=='fulltime'||s.leagueScores?.[f.key])return s;const stats=m.teams.flatMap(t=>t.players.filter(p=>p.stats.goals||p.stats.assists||(!m.teams[1-t.idx].score&&p===m.gk(t))).map(p=>[p.id,p.name,t.club.name,p.pos,p.stats.goals,p.stats.assists,Number(!m.teams[1-t.idx].score&&p===m.gk(t))]));const score=m.teams.map(t=>t.score),next={...s,dressing:(g.TLDynamics||require('./team-dynamics')).finish(s,m.teams[f.own],false,(m.teams[f.own]?.score||0)-(m.teams[1-f.own]?.score||0)),boardReps:(g.TLMatchBoard||require('./match-board')).learnMatch(s.boardReps,m.teams[f.own]),leagueSession:null,leagueScores:{...s.leagueScores,[f.key]:{score,stats,starters:m.teams.map(t=>t.starterIds||[])}},mail:[{day:s.day,from:'League office',report:(g.TLOfficeReports||require('./office-reports')).match(f,m),text:`Full time: ${f.team} ${score.join('·')} ${f.host}. Result entered in the district table.`},...s.mail]};(g.TLFAOffice||require('./fa-office')).recordMatch(next,f,m);return next;}
+function settle(s,f,m){if(f.friendly){if(m.phase!=='fulltime'||s.friendly?.result)return s;const score=m.teams.map(t=>t.score),result={day:f.day,team:f.team,host:f.host,result:score};return {...s,leagueSession:null,friendly:result,friendlyHistory:[...(s.friendlyHistory||[]),result],dressing:(g.TLDynamics||require('./team-dynamics')).finish(s,m.teams[0],true),boardReps:(g.TLMatchBoard||require('./match-board')).learnMatch(s.boardReps,m.teams[0]),mail:[{day:s.day,from:'Preseason',report:(g.TLOfficeReports||require('./office-reports')).match(f,m,null,{manager:s.profile?.name,venue:(f.own?`${f.team} Stadium`:(s.club?.stadium||g.TLEstate?.venue?.(s)?.name||''))}),text:`${f.team} ${score.join(' : ')} ${f.host}. Friendly complete; no league points awarded.`},...s.mail]};}if(f.cup)return (g.TLCups||require('./cup-circuit')).finish(s,f,m);if(m.phase!=='fulltime'||s.leagueScores?.[f.key])return s;const stats=m.teams.flatMap(t=>t.players.filter(p=>p.stats.goals||p.stats.assists||(!m.teams[1-t.idx].score&&p===m.gk(t))).map(p=>[p.id,p.name,t.club.name,p.pos,p.stats.goals,p.stats.assists,Number(!m.teams[1-t.idx].score&&p===m.gk(t))]));const score=m.teams.map(t=>t.score),next={...s,dressing:(g.TLDynamics||require('./team-dynamics')).finish(s,m.teams[f.own],false,(m.teams[f.own]?.score||0)-(m.teams[1-f.own]?.score||0)),boardReps:(g.TLMatchBoard||require('./match-board')).learnMatch(s.boardReps,m.teams[f.own]),leagueSession:null,leagueScores:{...s.leagueScores,[f.key]:{score,stats,starters:m.teams.map(t=>t.starterIds||[])}},mail:[{day:s.day,from:'League office',report:(g.TLOfficeReports||require('./office-reports')).match(f,m,null,{manager:s.profile?.name,venue:(f.own?`${f.team} Stadium`:(s.club?.stadium||g.TLEstate?.venue?.(s)?.name||''))}),text:`Full time: ${f.team} ${score.join('·')} ${f.host}. Result entered in the district table.`},...s.mail]};(g.TLFAOffice||require('./fa-office')).recordMatch(next,f,m);return next;}
 function finish(s,f,m){const next=settle(s,f,m);if(next!==s&&m.phase==='fulltime'){next.terraceClubs=JSON.parse(JSON.stringify(s.terraceClubs||{}));(g.TLTerraceWorld||require('./terrace-world')).result(next,{...f,key:f.key||'friendly:'+f.day+f.team+f.host},m.teams.map(t=>t.score));}return next;}
 function card(s){if(s.leagueSession?.cup){const f=s.leagueSession,e=g.TLClubUI.esc;return `<article class="org-agenda"><small>${e(f.cup)}</small><h3>${e(f.team)} v ${e(f.host)}</h3><button class="cc-btn" data-cup-match="${e(f.key)}">Resume cup match </button></article>`;}const f=fixture(s);if(!f)return '';const {esc:e}=g.TLClubUI,banned=g.TLFAOffice?.suspendedPlayers?.(s,s.club?.name,f.key)||[];return `<article class="org-agenda"><small>${e(f.competition||'District league')}　 /　 CLASSIC 2D</small><h3>${e(f.team)} v ${e(f.host)}</h3><p>${new Date(W.iso(f.day)+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}${g.TLFASeason.kickoff(f)} · ${f.own?'Away':'Home'}</p>${banned.length?`<p>FA suspension applies: ${banned.map(e).join(', ')} unavailable for this league fixture.</p>`:''}${f.day===s.day?`<button class="cc-btn" data-life="leagueMatch">${f.ticks?'Resume':'Enter matchday'} </button><small> Play this fixture before advancing.</small>`:'Available on matchday.'}</article>`;}
 const api={fixture,friendly,replay,step,finish,card};g.TLLeagueMatchday=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
@@ -30835,6 +31362,75 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds};
     }).join('')}</ul></section>`;
   }
 
+  /* Where the result leaves the club in the table — the consequence a manager
+     reads for, printed from the live rows and nothing else. */
+  const ORDINAL = n => (n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : `${n}th`);
+  function tableNote(s, H) {
+    let ctx = null;
+    try { ctx = H.standings(s); } catch { ctx = null; }
+    const rows = ctx?.rows || [];
+    const own = clubName(s);
+    const row = rows.find(r => r.name === own);
+    if (!row || !Number.isFinite(row.pts)) return '';
+    const above = rows.find(r => r.rank === row.rank - 1) || null;
+    const below = rows.find(r => r.rank === row.rank + 1) || null;
+    const gap = other => (other && Number.isFinite(other.pts) ? row.pts - other.pts : null);
+    if (row.rank === 1) {
+      const lead = gap(below);
+      return `${own} lead the ${ctx.nation} table on ${row.pts} points${lead ? `, ${lead} clear of ${below.name}` : ''}.`;
+    }
+    const behind = gap(above);
+    const cover = gap(below);
+    const chase = behind != null ? `${Math.abs(behind)} behind ${above.name}` : `on ${row.pts} points`;
+    const cushion = cover != null && cover > 0 ? `, ${cover} clear of ${below.name}` : '';
+    return `${own} sit ${ORDINAL(row.rank)} on ${row.pts} points, ${chase}${cushion}.`;
+  }
+
+  /* ---------- the story the engine filed ----------------------------------- */
+
+  /* Two clubs, two columns: a comparison needs a header or it is just numbers. */
+  function numbersPanel(story, score) {
+    if (!story || !story.numbers?.length) return '';
+    return `<section class="nws-panel nws-numbers"><h2>By the numbers</h2>
+      <table class="nws-cmp">
+        <thead><tr><th scope="col">${esc(score.home)}</th><th scope="col"><span class="nws-sr">Statistic</span></th><th scope="col">${esc(score.away)}</th></tr></thead>
+        <tbody>${story.numbers.map(([label, a, b]) => `<tr><td>${esc(String(a))}</td><th scope="row">${esc(label)}</th><td>${esc(String(b))}</td></tr>`).join('')}</tbody>
+      </table></section>`;
+  }
+
+  const SIDE = ['home', 'away'];
+  function momentsPanel(story, score) {
+    if (!story || !story.moments?.length) return '';
+    const club = i => (i === 0 ? score.home : i === 1 ? score.away : '');
+    return `<section class="nws-panel nws-moments"><h2>The match, minute by minute</h2>
+      <ol>${story.moments.map(x => `<li data-k="${esc(x.kind)}"${x.side >= 0 ? ` data-side="${SIDE[x.side]}"` : ''}>
+        <time>${esc(String(x.minute))}'</time><span>${esc(x.text)}${x.side >= 0 ? `<em>${esc(club(x.side))}</em>` : ''}</span></li>`).join('')}</ol></section>`;
+  }
+
+  function ratingsPanel(story, score) {
+    if (!story || !story.ratings?.length) return '';
+    const club = i => (i === 0 ? score.home : i === 1 ? score.away : '');
+    return `<section class="nws-panel nws-ratings"><h2>Player ratings</h2>
+      <table class="nws-rates">
+        <thead><tr><th scope="col">Player</th><th scope="col" class="nws-rt"><span class="nws-sr">Rating</span></th></tr></thead>
+        <tbody>${story.ratings.map(r => `<tr data-side="${SIDE[r.side] || 'home'}"><th scope="row"><i aria-hidden="true"></i>${esc(r.name)}<small>${esc(club(r.side))}${r.goals ? ` · ${r.goals}G` : ''}${r.assists ? ` · ${r.assists}A` : ''}</small></th><td class="nws-rt">${esc(String(r.rating))}</td></tr>`).join('')}</tbody>
+      </table></section>`;
+  }
+
+  function quoteBlock(story) {
+    if (!story?.quote?.text) return '';
+    return `<figure class="nws-quote"><blockquote>${esc(story.quote.text)}</blockquote><figcaption>${esc(story.quote.by)}</figcaption></figure>`;
+  }
+
+  /* Cross-links name the desk they open; nothing here goes nowhere. */
+  function links(list) {
+    const kept = (list || []).filter(l => l && (l.desk || l.player));
+    if (!kept.length) return '';
+    return `<nav class="nws-links" aria-label="Where to read on">${kept.map(l => (l.player
+      ? `<button type="button" class="nws-link" data-league-player="${esc(l.player)}">${esc(l.label)}</button>`
+      : `<button type="button" class="nws-link" data-life="go" data-v="${esc(l.desk)}">${esc(l.label)}</button>`)).join('')}</nav>`;
+  }
+
   function deskBlocks(s, m, kind) {
     try { return g.TLInboxArticles?.blocks(s, m, kind) || { sections: [] }; } catch { return { sections: [] }; }
   }
@@ -30914,30 +31510,62 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds};
   }
 
   function matchReport(s, it, H) {
-    const { m, c } = it, report = H.report(m), title = cleanHead(report.title || H.headline(m, c));
+    const { m, c } = it, report = H.report(m), story = report.story || null;
+    const title = cleanHead(report.title || H.headline(m, c));
     const score = report.score;
-    const notes = bodyOf(m.text, title);
+    /* What the office wrote on the letter itself is a note, not the article:
+       with a story in hand, the scoreline line only repeats the scoreline. */
+    const notes = bodyOf(m.text, title).filter(t => !/^(full time|final score)\s*[:—]/i.test(t));
     const extra = deskBlocks(s, m, 'match');
     const pub = publication(m, clubName(s), c[2]);
     const section = sectionOf(m, 'match', c);
+    /* Both clubs' places in the table, when the table knows them. */
+    let ranks = {};
+    try {
+      const rows = H.standings(s)?.rows || [];
+      for (const name of [score?.home, score?.away]) {
+        const row = rows.find(r => r.name === name);
+        if (row) ranks[name] = row.rank;
+      }
+    } catch { ranks = {}; }
+    const side = (name, away) => `<span class="nws-team${away ? ' nws-team--away' : ''}">${H.shield(name)}<span>${esc(name)}${ranks[name] ? `<em>${ORDINAL(ranks[name])} in the table</em>` : ''}</span></span>`;
     const head = score
       ? `<h1 class="nws-scoreline" aria-label="${esc(`${score.home} ${score.line} ${score.away}`)}">
-          <span class="nws-team">${H.shield(score.home)}<span>${esc(score.home)}</span></span>
+          ${side(score.home, false)}
           <span class="nws-score"><b>${esc(score.line)}</b><small>Full time</small></span>
-          <span class="nws-team">${H.shield(score.away)}<span>${esc(score.away)}</span></span>
+          ${side(score.away, true)}
         </h1>`
       : `${fixtureStrip(s, m, H)}<h1 class="nws-head">${esc(title)}</h1>`;
     const caption = score
       ? (report.facts || []).filter(([k]) => /competition|venue/i.test(k)).map(([, v]) => v).join(' · ')
       : '';
+    const paras = story && story.paragraphs?.length
+      ? [...story.paragraphs]
+      : (score ? [...(report.body || [])] : notes.slice(1));
+    const tail = story && story.paragraphs?.length ? notes : [];
+    const place = score ? tableNote(s, H) : '';
+    if (place && !paras.some(p => p.startsWith(place.slice(0, 24)))) paras.push(place);
+    const mid = Math.min(3, Math.max(0, paras.length - 1));
+    const star = report.star;
+    const readOn = [
+      star?.id ? { label: `${star.name}'s file`, player: star.id } : null,
+      { label: 'The table', desk: 'league' },
+      { label: 'Fixtures', desk: 'fixtures' },
+      { label: 'Squad', desk: 'squad' }
+    ];
     return `${brand({ pub, section, date: dayText(m, H), pager: it.pager, kind: 'match' })}
       ${head}
+      ${story?.deck ? `<p class="nws-standfirst">${esc(story.deck)}</p>` : ''}
       ${photo('floodlights', title, caption, H)}
       <div class="nws-body"><div class="nws-prose">
-        ${prose(score ? [...(report.body || []), ...notes] : notes.slice(1), H)}
-        ${report.star ? `<div class="nws-star">${H.face(report.star.id || report.star.name)}<div><small>Player of the match</small><strong>${esc(report.star.name)}</strong><span>${esc(report.star.rating)} match rating</span></div></div>` : ''}
+        ${prose(paras.slice(0, mid), H)}
+        ${quoteBlock(story)}
+        ${prose(paras.slice(mid), H)}
+        ${tail.length ? `<p class="nws-note">${esc(tail.join(' '))}</p>` : ''}
+        ${star ? `<div class="nws-star">${H.face(star.id || star.name)}<div><small>Player of the match</small><strong>${esc(star.name)}</strong><span>${esc(star.rating)} match rating</span></div></div>` : ''}
         ${article(extra.sections, H)}
-      </div><aside class="nws-rail">${factList(report.facts, H, score ? 'Match facts' : 'Before kick-off')}${standingsPanel(s, H)}</aside></div>
+      </div><aside class="nws-rail">${numbersPanel(story, score || {})}${momentsPanel(story, score || {})}${ratingsPanel(story, score || {})}${factList(report.facts, H, score ? 'Match facts' : 'Before kick-off')}${standingsPanel(s, H)}</aside></div>
+      ${links(readOn)}
       ${actions(it)}${relatedPanel(it, H)}`;
   }
 

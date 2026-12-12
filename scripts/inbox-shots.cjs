@@ -24,6 +24,24 @@ const local = require(path.join(ROOT, 'scripts/browser.cjs')).ensure();
 const { chromium } = require(path.join(local.modules, 'playwright-core'));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+/* The match letter is not a caption: it is a real match, played by the engine
+   in this process, reported by the same office code the game uses at full
+   time. Only the two club names are taken from the save. */
+function realReport(team, host, venue) {
+  const { Match } = require(path.join(ROOT, 'src/engine.js'));
+  const D = require(path.join(ROOT, 'src/data.js'));
+  const Reports = require(path.join(ROOT, 'src/office-reports.js'));
+  const m = new Match(D.CLUBS[0], D.CLUBS[1], { seed: 31 });
+  m.begin();
+  let i = 0;
+  while (m.phase !== 'fulltime' && i < 40 * 60 * 110) {
+    m.step(1 / 40);
+    if (m.phase === 'halftime') m.continueSecondHalf();
+    i++;
+  }
+  return Reports.match({ team, host, key: 'shots-matchday', day: 12, own: 0, competition: 'District league' }, m, null, { manager: 'Marco Silvestri', venue });
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const server = spawn(process.execPath, [path.join(ROOT, 'preview.cjs')], {
@@ -60,6 +78,27 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await sleep(600);
   };
 
+  /* The app shell clips the reader to one screen, so a whole letter is only
+     visible if the clamp is lifted for the one capture. */
+  const tallShot = async (name) => {
+    await page.addStyleTag({ content: `
+      html, body, .hc-shell, .hc-main, main.hc-content, .life-desk, .inbox, .mail-layout, .nws-reader {
+        height: auto !important; max-height: none !important; overflow: visible !important;
+      }
+      .hc-shell, .hc-main { display: block !important; }
+      .hc-content { scrollbar-width: none; }` });
+    await sleep(500);
+    await shot(name, { fullPage: true });
+    await page.reload({ waitUntil: 'load' });
+    await sleep(2200);
+    await page.evaluate(() => document.querySelector('[data-life="go"][data-v="inbox"]')?.click());
+    await sleep(700);
+    await page.$eval('.nws-tab[value="All mail"]', el => el.click());
+    await sleep(500);
+    await page.$eval('.nws-row[data-kind="match"]', el => el.click());
+    await sleep(500);
+  };
+
   await page.goto(BASE + '/', { waitUntil: 'load' });
   await page.waitForSelector('#careerEntry [data-entry]');
   await click('[data-entry="menu"]');
@@ -75,7 +114,18 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await sleep(900);
 
   if (!FRESH) {
-    const bag = await page.evaluate(() => {
+    const who = await page.evaluate(() => {
+      const arr = JSON.parse(localStorage.getItem('touchline.careers.v2') || '[]');
+      const s = arr[arr.length - 1];
+      let table = [];
+      try { table = (Object.values((window.W && W.district) || {})[0] || []).map(r => r.name || r.club).filter(Boolean).slice(0, 4); } catch {}
+      return { club: s.club?.name || '', stadium: s.club?.stadium || '', table };
+    });
+    const names = ['Madrida', 'Espanya', 'Valencza', 'Porto'];
+    const table = (who.table.length ? who.table : names).concat(names).slice(0, 4);
+    const report = realReport(who.club || table[1], table[0], who.stadium || '');
+    console.log('match letter:', report.title, '|', report.story?.paragraphs?.length, 'paragraphs');
+    const bag = await page.evaluate(({ report }) => {
       const K = 'touchline.careers.v2';
       const arr = JSON.parse(localStorage.getItem(K) || '[]');
       const s = arr[arr.length - 1];
@@ -93,15 +143,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
           text: `District trial: ${table[2]} · winger at ${B}; ${table[3]} · forward at ${A}. Open the player file for the report.` },
         { from: 'Meridian Wire', day: day - 3, opened: true,
           text: `${A} sit top of the district table with ${B} two points behind. The wire reports a quiet week in the market.` },
-        { from: 'Match correspondent', day: day - 4, opened: true, subject: `${club || B} 2 · 1 ${A}`,
-          text: `Full time at ${s.club?.stadium || 'the ground'}.`,
-          report: {
-            title: `${club || B} edge ${A} at the close`,
-            score: { home: club || B, away: A, line: '2 · 1' },
-            facts: [['Competition', 'District league'], ['Venue', s.club?.stadium || 'Home ground'], ['Attendance', '1,240'], ['Your gate', 'L18,400']],
-            star: { name: 'Ari Soro', rating: '8.4' },
-            body: [`Two goals inside the first half hour settled it before ${A} pulled one back from the spot.`]
-          } },
+        { from: 'League office', day: day - 4, opened: true, subject: `Full time: ${report.score.home} ${report.score.line} ${report.score.away}`,
+          text: `Full time: ${report.score.home} ${report.score.line} ${report.score.away}. Result entered in the district table.`,
+          report },
         { from: 'Vale United', day: day - 5, opened: false, offerClub: 'Vale',
           text: 'Vale want you as their next manager. The board has approved a two-year plan and a transfer budget for the coming window.',
           report: { facts: [['Offered by', 'Vale United'], ['Length', 'Two seasons'], ['Wage', 'L2,400 / week'], ['Budget', 'L120,000']] } },
@@ -113,7 +157,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       ];
       localStorage.setItem(K, JSON.stringify(arr));
       return `${s.mail.length} letters`;
-    });
+    }, { report });
     console.log('fixture bag:', bag);
     await page.evaluate(() => location.reload());
     await sleep(2600);
@@ -140,6 +184,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await press('.nws-tab[value="All mail"]');
   await press('.nws-row[data-kind="match"]');
   await shot('desktop-match');
+  await tallShot('desktop-match-full');
 
   await press('.nws-back');
   await page.setViewportSize({ width: 390, height: 844 });
