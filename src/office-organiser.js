@@ -59,9 +59,17 @@ function inbox(s,u){
   const rowKind=x=>{try{return g.TLInboxNewsroom?.kind?g.TLInboxNewsroom.kind(x.m,x.c,{isTrial}):''}catch{return ''}};
   const rowHead=x=>{const t=headline(x.m,x.c);try{return g.TLInboxNewsroom?.head?g.TLInboxNewsroom.head(t):t}catch{return t}};
   const rowSec=(x,k)=>g.TLInboxNewsroom?.section?g.TLInboxNewsroom.section(x.m,k||x.c[2]&&rowKind(x),x.c):x.c[2];
-  const mailRow=x=>{const k=rowKind(x),snip=mailSnippet(x.m,x.c),on=x.id===preview?.id,due=pending(s,x.m);
-    return `<button class="nws-row${x.m.opened?'':' is-new'}${due?' is-due':''}${on?' is-on':''}" data-mail="${e(x.id)}" data-kind="${e(k)}" aria-pressed="${on}"><span class="nws-dot" aria-hidden="true"></span>${senderImage(s,x.m,x.c)}<span class="nws-row-body"><span class="nws-row-meta"><b>${e(x.m.from)}</b>${x.c[2]==='Manager’s office'||String(x.m.from||'').toLowerCase().includes(String(x.c[2]||'').toLowerCase())?'':`<span class="nws-tag">${e(rowSec(x,k))}</span>`}<time datetime="${W.iso(x.m.day)}" title="${W.date(x.m.day)}">${W.date(x.m.day).replace(/\s\d{4}$/,'')}</time></span><strong>${e(rowHead(x))}</strong><small>${e(snip)}${snip.length>=110?'…':''}</small></span></button>`};
-  const lane=(title,list,state)=>list.length?`<h4 class="nws-lane" data-lane="${state}"><span>${title}</span><b>${list.length}</b></h4>${list.map(mailRow).join('')}`:'';
+  /* One row, one rhythm: coded desk line, headline, one line of copy, date.
+     No portraits and no dots — the colour of the desk is the mark. */
+  const mailRow=(x,inDueLane)=>{const k=rowKind(x),snip=mailSnippet(x.m,x.c),on=x.id===preview?.id,due=pending(s,x.m);
+    /* A compound sender ("Terrace · Trial requests") is already a sender and a
+       shelf, so it is not printed twice. */
+    const parts=String(x.m.from||"").split("·").map(v=>v.trim()).filter(Boolean);
+    const from=parts[0]||"The club",shelf=parts[1]||rowSec(x,k);
+    /* Inside the "Needs a reply" lane the lane already says it. */
+    const tag=due&&!inDueLane?"Needs a reply":shelf;
+    return `<button class="nws-row${x.m.opened?"":" is-new"}${due?" is-due":""}${on?" is-on":""}" data-mail="${e(x.id)}" data-kind="${e(k)}" data-desk="${e(deskOf(k))}" aria-pressed="${on}"><span class="nws-kick"><b>${e(from)}</b>${tag?`<span>${e(tag)}</span>`:""}</span><time datetime="${W.iso(x.m.day)}" title="${W.date(x.m.day)}">${W.date(x.m.day).replace(/\s\d{4}$/,"")}</time><strong>${e(rowHead(x))}</strong><small>${e(snip)}${snip.length>=110?"…":""}</small></button>`};
+  const lane=(title,list,state)=>list.length?`<h4 class="nws-lane" data-lane="${state}"><span>${title}</span><b>${list.length}</b></h4>${list.map(x=>mailRow(x,state==='due')).join('')}`:'';
   const laneNeed=messages.filter(x=>pending(s,x.m)),laneNew=messages.filter(x=>!pending(s,x.m)&&!x.m.opened),laneRest=messages.filter(x=>!pending(s,x.m)&&x.m.opened);
   /* Choosing a sort order is a request for one ordered list, so lanes step aside. */
   const useLanes=order==='Newest first';
@@ -74,7 +82,7 @@ function inbox(s,u){
   /* The next unread letter is one click away, not a hunt down the list. */
   const unread=all.filter(x=>!x.m.opened);
   const nextUnread=unread.length?unread.find(x=>!preview||x.seq>preview.seq)||unread[0]:null;
-  const bar=`<div class="nws-reader-bar"><button type="button" class="nws-back" data-mail="list">Back to the list</button>${preview?`<span class="nws-readbar-state${pending(s,preview.m)?' is-due':''}">${e(pending(s,preview.m)?'Needs a reply':preview.c[0])}</span><span class="nws-readbar-tools">${nextUnread?`<button type="button" class="nws-next" data-read-mail="${e(nextUnread.id)}">Next unread</button>`:''}${mailPager(messages,preview,order)}</span>`:'<span class="nws-readbar-state">Nothing open</span>'}</div>`;
+  const bar=`<div class="nws-reader-bar"><button type="button" class="nws-back" data-mail="list">Back to the list</button>${preview?`<span class="nws-readbar-state${pending(s,preview.m)?' is-due':''}">${e(pending(s,preview.m)?'Needs a reply':preview.m.opened?'Read':'Unread')}</span><span class="nws-readbar-tools">${nextUnread?`<button type="button" class="nws-next" data-read-mail="${e(nextUnread.id)}">Next unread</button>`:''}${mailPager(messages,preview,order)}</span>`:'<span class="nws-readbar-state">Nothing open</span>'}</div>`;
   let reader='<div class="nws-empty tall"><b>Nothing to read</b><p>Pick a post from the feed.</p></div>';
   if(preview){
     const others=all.filter(x=>x.id!==preview.id).slice(0,24).map(x=>({id:x.id,m:x.m,c:x.c,from:x.m.from,day:x.m.day,headline:headline(x.m,x.c)}));
@@ -156,6 +164,10 @@ function contextRail(s){
     const rows=[['Cash',money(s.cash)],['Home',home?home.charAt(0).toUpperCase()+home.slice(1):''],['District',district],['Today',W.date(s.day)]].filter(r=>r[1]!==''&&r[1]!=null);
     if(rows.length)panels.push(`<section><h3>Your footing</h3><dl>${rows.map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></section>`);
   }
+  /* What the game says to do next, straight from the career guide. */
+  let task=null;
+  try{task=g.TLGuide&&g.TLGuide.decision?g.TLGuide.decision(s,g.TLCareerClock&&g.TLCareerClock.matchday):null;}catch(err){task=null;}
+  if(task&&task[1])panels.push(`<section><h3>Next step</h3><div class="nws-side-step"><b>${e(task[1])}</b><span>${e(task[2]||"")}</span></div></section>`);
   const fx=club?nextFixture(s):null;
   if(fx){
     const home=fx.host===club,opp=home?fx.team:fx.host,gap=Number(fx.day)-s.day;

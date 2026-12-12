@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="8af84b00fb3d438bdf81">
+  <meta name="tl-build" content="de718932c15b6160173b">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -17041,11 +17041,12 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 }
 
 @media (min-width: 1360px) {
-  /* The third track only exists when there is something real to put in it. */
+  /* The third track only exists when the save has something to put in it,
+     and it keeps the letter at a readable width rather than a full spread. */
   .nws-room .mail-layout:has(> .nws-context) {
-    grid-template-columns: minmax(292px, 344px) minmax(0, 1fr) 248px !important;
+    grid-template-columns: minmax(292px, 344px) minmax(0, 1fr) 244px !important;
   }
-  .nws-room .mail-layout aside.nws-context { display: block; }
+  .nws-room .mail-layout:has(> .nws-context) > .nws-context { display: block; }
 }
 
 @media (max-width: 720px) {
@@ -17059,6 +17060,332 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   .nws-room .nws-body { grid-template-columns: minmax(0, 1fr) !important; gap: 20px; }
   .nws-room .mail-layout aside.nws-rail,
   .nws-room .nws-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---- the neatness pass ---------------------------------------------------
+   One edge, one rhythm, one mark per job. The feed is set like an index:
+   a coded desk line, a headline, a single line of copy, and the date, all on
+   the same left edge. Colour is information, never decoration: it appears
+   only on the desk that owns a post. */
+
+/* The feed rows ---------------------------------------------------------- */
+.nws-room .mail-layout .nws-feed .nws-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 4px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 18px 13px 16px;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid rgb(236 214 193 / 9%);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.nws-room .mail-layout .nws-feed .nws-row:hover { background: rgb(255 240 228 / 4%); }
+.nws-room .mail-layout .nws-feed .nws-row.is-on {
+  background: #211719;
+  border-left-color: var(--nws-accent);
+  box-shadow: none;
+}
+/* Nothing from the old row survives: no dot, no portrait. */
+.nws-room .mail-layout .nws-feed .nws-row .nws-dot,
+.nws-room .mail-layout .nws-feed .nws-row .mail-shield,
+.nws-room .mail-layout .nws-feed .nws-row .mail-face,
+.nws-room .mail-layout .nws-feed .nws-row .mail-photo,
+.nws-room .mail-layout .nws-feed .nws-row .nws-row-meta { display: none !important; }
+
+.nws-room .mail-layout .nws-feed .nws-row > .nws-kick {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+  min-width: 0;
+  overflow: hidden;
+}
+.nws-room .mail-layout .nws-feed .nws-row > .nws-kick > b {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--desk-office);
+  font: 600 9.5px/1 var(--ui-font-numeric);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nws-room .mail-layout .nws-feed .nws-row > .nws-kick > span {
+  flex: none;
+  color: #7a6a5f;
+  font: 600 9.5px/1 var(--ui-font-numeric);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nws-room .mail-layout .nws-feed .nws-row > .nws-kick > span::before {
+  content: "·";
+  margin-right: 7px;
+  color: #5a4c44;
+}
+.nws-room .mail-layout .nws-feed .nws-row[data-desk="media"] > .nws-kick > b { color: var(--desk-media); }
+.nws-room .mail-layout .nws-feed .nws-row[data-desk="recruitment"] > .nws-kick > b { color: var(--desk-recruitment); }
+.nws-room .mail-layout .nws-feed .nws-row[data-desk="career"] > .nws-kick > b { color: var(--desk-career); }
+.nws-room .mail-layout .nws-feed .nws-row[data-desk="matchday"] > .nws-kick > b { color: var(--desk-matchday); }
+.nws-room .mail-layout .nws-feed .nws-row.is-due > .nws-kick > span { color: var(--nws-accent); }
+
+.nws-room .mail-layout .nws-feed .nws-row > time {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  color: #6f6057;
+  font: 600 9.5px/1 var(--ui-font-numeric);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nws-room .mail-layout .nws-feed .nws-row > strong {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: -webkit-box;
+  overflow: hidden;
+  color: #d9c7b7;
+  font: 600 14.5px/1.3 var(--ui-font-ui);
+  letter-spacing: -.002em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.nws-room .mail-layout .nws-feed .nws-row.is-new > strong { color: #fdf4ea; }
+.nws-room .mail-layout .nws-feed .nws-row.is-on > strong,
+.nws-room .mail-layout .nws-feed .nws-row.is-on.is-new > strong { color: #fff8f0; }
+.nws-room .mail-layout .nws-feed .nws-row > small {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: block;
+  overflow: hidden;
+  color: #8b796c;
+  font: 400 12.5px/1.35 var(--ui-font-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Lane labels step back to a quiet rule and a count. */
+.nws-room .mail-layout .nws-feed .nws-lane {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 15px 18px 5px 16px;
+  border: 0;
+  background: none;
+  color: #7a6a5f;
+  font: 600 9px/1 var(--ui-font-numeric);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.nws-room .mail-layout .nws-feed .nws-lane[data-lane="due"] { color: #cf8b90; }
+.nws-room .mail-layout .nws-feed .nws-lane > b {
+  margin-left: auto;
+  color: #5f5148;
+  font-weight: 600;
+}
+.nws-room .mail-layout .nws-feed .nws-lane[data-lane="due"] > b { color: #8e5b60; }
+
+/* The letter ------------------------------------------------------------- */
+/* The masthead is an eyebrow now: who wrote, from which desk, on one line. */
+.nws-room .nws-reader .nws-mast {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 13px;
+  padding: 0 0 11px;
+  border-bottom: 1px solid var(--nws-rule);
+  background: none;
+}
+.nws-room .nws-reader .nws-mast .nws-brand-text { gap: 8px; }
+.nws-room .nws-reader .nws-mast .nws-pub {
+  color: #c8ae92;
+  font: 600 9.5px/1 var(--ui-font-numeric);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.nws-room .nws-reader .nws-mast .nws-cat {
+  color: #7a6a5f;
+  font: 600 9.5px/1 var(--ui-font-numeric);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.nws-room .nws-reader .nws-mast .nws-mast-date {
+  color: #6f6057;
+  font: 600 9.5px/1 var(--ui-font-numeric);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* A slip already prints the date it arrived; the letterhead need not. */
+.nws-room .nws-reader:has(.nws-docket) .nws-mast-date { display: none; }
+
+.nws-room .nws h1 {
+  max-width: 30ch;
+  margin: 0 0 11px;
+  color: #fdf6ee;
+  font: 700 clamp(26px, 2.2vw, 36px)/1.1 var(--ui-font-display);
+  letter-spacing: -.012em;
+}
+.nws-room .nws .nws-standfirst {
+  max-width: 58ch;
+  margin: 0 0 18px;
+  color: #c8b6a6;
+  font: 400 15px/1.55 var(--ui-font-ui);
+}
+
+/* The slip sits on the article's own left edge, coded along its top. */
+.nws-room .nws-reader .nws-docket {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: 22px;
+  padding: 12px 22px 13px;
+  border: 0;
+  border-top: 2px solid var(--desk-office);
+  border-bottom: 1px solid var(--nws-rule);
+  background: transparent;
+}
+.nws-room .nws-reader .nws-docket[data-desk="media"] { border-top-color: var(--desk-media); }
+.nws-room .nws-reader .nws-docket[data-desk="recruitment"] { border-top-color: var(--desk-recruitment); }
+.nws-room .nws-reader .nws-docket[data-desk="career"] { border-top-color: var(--desk-career); }
+.nws-room .nws-reader .nws-docket[data-desk="matchday"] { border-top-color: var(--desk-matchday); }
+.nws-room .nws-reader .nws-docket > div { gap: 4px; }
+.nws-room .nws-reader .nws-docket span {
+  color: #7a6a5f;
+  font: 600 9px/1 var(--ui-font-numeric);
+  letter-spacing: .18em;
+}
+.nws-room .nws-reader .nws-docket b {
+  color: #f2e6da;
+  font: 600 12.5px/1.3 var(--ui-font-ui);
+}
+.nws-room .nws-reader .nws-docket small {
+  color: #7a6a5f;
+  font: 600 9.5px/1.3 var(--ui-font-numeric);
+  letter-spacing: .08em;
+}
+
+.nws-room .nws-figure figcaption {
+  margin-top: 8px;
+  color: #7a6a5f;
+  font: 600 9px/1.4 var(--ui-font-numeric);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+/* The reading bar: a switch back, what state the post is in, the pager. */
+.nws-room .nws-reader-bar {
+  padding: 8px 22px;
+  border-bottom: 1px solid var(--nws-rule);
+  background: rgb(20 15 16 / 96%);
+}
+.nws-room .nws-reader-bar .nws-back,
+.nws-room .nws-reader-bar .nws-next,
+.nws-room .nws-reader-bar .nws-readbar-state {
+  font: 600 9.5px/1 var(--ui-font-numeric);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.nws-room .nws-reader-bar .nws-readback,
+.nws-room .nws-reader-bar .nws-back { color: #a08d7e; }
+.nws-room .nws-reader-bar .mail-pager { font: 600 9.5px/1 var(--ui-font-numeric); letter-spacing: .12em; }
+
+/* The side column speaks the same language as the eyebrow. */
+.nws-room .mail-layout aside.nws-context h3 {
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--nws-rule);
+  color: #7a6a5f;
+  font: 600 9px/1 var(--ui-font-numeric);
+  letter-spacing: .18em;
+}
+.nws-room .mail-layout aside.nws-context dt {
+  color: #7a6a5f;
+  font: 600 9.5px/1.2 var(--ui-font-numeric);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.nws-room .mail-layout aside.nws-context dd {
+  color: #f2e6da;
+  font: 600 12px/1.2 var(--ui-font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+.nws-room .mail-layout aside.nws-context ol li,
+.nws-room .mail-layout aside.nws-context ol li > b { font-variant-numeric: tabular-nums; }
+
+/* Panels are sections of a page, not cards on it: a rule, a small-caps title,
+   then the facts. Nothing in the letter is boxed, rounded or filled. */
+.nws-room .nws .nws-panel,
+.nws-room .nws .nws-clubcard,
+.nws-room .nws .nws-memo {
+  margin: 22px 0 0;
+  padding: 15px 0 0;
+  border: 0;
+  border-top: 1px solid var(--nws-rule);
+  border-radius: 0;
+  background: none;
+}
+.nws-room .nws .nws-rail .nws-panel,
+.nws-room .nws .nws-rail .nws-clubcard {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+}
+.nws-room .nws .nws-clubcard { gap: 11px; padding-bottom: 14px; }
+.nws-room .nws .nws-clubcard .mail-shield { width: 26px; height: 31px; }
+.nws-room .nws .nws-clubcard .mail-face { display: block; flex: none; width: 34px; height: 38px; overflow: hidden; }
+.nws-room .nws .nws-clubcard .mail-face svg,
+.nws-room .nws .nws-clubcard .mail-face img { display: block; width: 100%; height: 100%; }
+.nws-room .nws .nws-clubcard small {
+  display: block;
+  margin-bottom: 2px;
+  color: #7a6a5f;
+  font: 600 9px/1 var(--ui-font-numeric);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.nws-room .nws .nws-clubcard strong { font: 700 16px/1.15 var(--ui-font-display); letter-spacing: .01em; }
+.nws-room .nws .nws-panel > h2,
+.nws-room .nws .nws-panel > h3,
+.nws-room .nws .nws-rail > h2 {
+  margin: 0 0 10px;
+  color: #7a6a5f;
+  font: 600 9px/1 var(--ui-font-numeric);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.nws-room .nws .nws-memo { display: grid; gap: 6px; }
+.nws-room .nws .nws-memo > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.nws-room .nws .nws-memo dt {
+  color: #7a6a5f;
+  font: 600 9px/1.3 var(--ui-font-numeric);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.nws-room .nws .nws-memo dd { margin: 0; color: #e9dbcd; font: 500 12.5px/1.35 var(--ui-font-ui); }
+
+/* One rhythm for the letter: every block opens on the same space. */
+.nws-room .nws .nws-prose > p { margin: 0 0 14px; }
+.nws-room .nws .nws-prose > *:first-child { margin-top: 0; }
+.nws-room .nws .nws-figure { margin: 18px 0 20px; }
+.nws-room .nws .nws-figure img { display: block; width: 100%; }
+.nws-room .nws .nws-standfirst + .nws-figure { margin-top: 16px; }
+.nws-room .mail-layout aside.nws-context .nws-side-step { display: grid; gap: 3px; }
+.nws-room .mail-layout aside.nws-context .nws-side-step > b {
+  color: #f4e8dc;
+  font: 600 13px/1.3 var(--ui-font-ui);
+}
+.nws-room .mail-layout aside.nws-context .nws-side-step > span {
+  color: #a08d7e;
+  font: 400 12px/1.4 var(--ui-font-ui);
 }
 
 /* ---------------------------------------------------------------------------
@@ -31380,9 +31707,17 @@ function inbox(s,u){
   const rowKind=x=>{try{return g.TLInboxNewsroom?.kind?g.TLInboxNewsroom.kind(x.m,x.c,{isTrial}):''}catch{return ''}};
   const rowHead=x=>{const t=headline(x.m,x.c);try{return g.TLInboxNewsroom?.head?g.TLInboxNewsroom.head(t):t}catch{return t}};
   const rowSec=(x,k)=>g.TLInboxNewsroom?.section?g.TLInboxNewsroom.section(x.m,k||x.c[2]&&rowKind(x),x.c):x.c[2];
-  const mailRow=x=>{const k=rowKind(x),snip=mailSnippet(x.m,x.c),on=x.id===preview?.id,due=pending(s,x.m);
-    return `<button class="nws-row${x.m.opened?'':' is-new'}${due?' is-due':''}${on?' is-on':''}" data-mail="${e(x.id)}" data-kind="${e(k)}" aria-pressed="${on}"><span class="nws-dot" aria-hidden="true"></span>${senderImage(s,x.m,x.c)}<span class="nws-row-body"><span class="nws-row-meta"><b>${e(x.m.from)}</b>${x.c[2]==='Manager’s office'||String(x.m.from||'').toLowerCase().includes(String(x.c[2]||'').toLowerCase())?'':`<span class="nws-tag">${e(rowSec(x,k))}</span>`}<time datetime="${W.iso(x.m.day)}" title="${W.date(x.m.day)}">${W.date(x.m.day).replace(/\s\d{4}$/,'')}</time></span><strong>${e(rowHead(x))}</strong><small>${e(snip)}${snip.length>=110?'…':''}</small></span></button>`};
-  const lane=(title,list,state)=>list.length?`<h4 class="nws-lane" data-lane="${state}"><span>${title}</span><b>${list.length}</b></h4>${list.map(mailRow).join('')}`:'';
+  /* One row, one rhythm: coded desk line, headline, one line of copy, date.
+     No portraits and no dots — the colour of the desk is the mark. */
+  const mailRow=(x,inDueLane)=>{const k=rowKind(x),snip=mailSnippet(x.m,x.c),on=x.id===preview?.id,due=pending(s,x.m);
+    /* A compound sender ("Terrace · Trial requests") is already a sender and a
+       shelf, so it is not printed twice. */
+    const parts=String(x.m.from||"").split("·").map(v=>v.trim()).filter(Boolean);
+    const from=parts[0]||"The club",shelf=parts[1]||rowSec(x,k);
+    /* Inside the "Needs a reply" lane the lane already says it. */
+    const tag=due&&!inDueLane?"Needs a reply":shelf;
+    return `<button class="nws-row${x.m.opened?"":" is-new"}${due?" is-due":""}${on?" is-on":""}" data-mail="${e(x.id)}" data-kind="${e(k)}" data-desk="${e(deskOf(k))}" aria-pressed="${on}"><span class="nws-kick"><b>${e(from)}</b>${tag?`<span>${e(tag)}</span>`:""}</span><time datetime="${W.iso(x.m.day)}" title="${W.date(x.m.day)}">${W.date(x.m.day).replace(/\s\d{4}$/,"")}</time><strong>${e(rowHead(x))}</strong><small>${e(snip)}${snip.length>=110?"…":""}</small></button>`};
+  const lane=(title,list,state)=>list.length?`<h4 class="nws-lane" data-lane="${state}"><span>${title}</span><b>${list.length}</b></h4>${list.map(x=>mailRow(x,state==='due')).join('')}`:'';
   const laneNeed=messages.filter(x=>pending(s,x.m)),laneNew=messages.filter(x=>!pending(s,x.m)&&!x.m.opened),laneRest=messages.filter(x=>!pending(s,x.m)&&x.m.opened);
   /* Choosing a sort order is a request for one ordered list, so lanes step aside. */
   const useLanes=order==='Newest first';
@@ -31395,7 +31730,7 @@ function inbox(s,u){
   /* The next unread letter is one click away, not a hunt down the list. */
   const unread=all.filter(x=>!x.m.opened);
   const nextUnread=unread.length?unread.find(x=>!preview||x.seq>preview.seq)||unread[0]:null;
-  const bar=`<div class="nws-reader-bar"><button type="button" class="nws-back" data-mail="list">Back to the list</button>${preview?`<span class="nws-readbar-state${pending(s,preview.m)?' is-due':''}">${e(pending(s,preview.m)?'Needs a reply':preview.c[0])}</span><span class="nws-readbar-tools">${nextUnread?`<button type="button" class="nws-next" data-read-mail="${e(nextUnread.id)}">Next unread</button>`:''}${mailPager(messages,preview,order)}</span>`:'<span class="nws-readbar-state">Nothing open</span>'}</div>`;
+  const bar=`<div class="nws-reader-bar"><button type="button" class="nws-back" data-mail="list">Back to the list</button>${preview?`<span class="nws-readbar-state${pending(s,preview.m)?' is-due':''}">${e(pending(s,preview.m)?'Needs a reply':preview.m.opened?'Read':'Unread')}</span><span class="nws-readbar-tools">${nextUnread?`<button type="button" class="nws-next" data-read-mail="${e(nextUnread.id)}">Next unread</button>`:''}${mailPager(messages,preview,order)}</span>`:'<span class="nws-readbar-state">Nothing open</span>'}</div>`;
   let reader='<div class="nws-empty tall"><b>Nothing to read</b><p>Pick a post from the feed.</p></div>';
   if(preview){
     const others=all.filter(x=>x.id!==preview.id).slice(0,24).map(x=>({id:x.id,m:x.m,c:x.c,from:x.m.from,day:x.m.day,headline:headline(x.m,x.c)}));
@@ -31477,6 +31812,10 @@ function contextRail(s){
     const rows=[['Cash',money(s.cash)],['Home',home?home.charAt(0).toUpperCase()+home.slice(1):''],['District',district],['Today',W.date(s.day)]].filter(r=>r[1]!==''&&r[1]!=null);
     if(rows.length)panels.push(`<section><h3>Your footing</h3><dl>${rows.map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></section>`);
   }
+  /* What the game says to do next, straight from the career guide. */
+  let task=null;
+  try{task=g.TLGuide&&g.TLGuide.decision?g.TLGuide.decision(s,g.TLCareerClock&&g.TLCareerClock.matchday):null;}catch(err){task=null;}
+  if(task&&task[1])panels.push(`<section><h3>Next step</h3><div class="nws-side-step"><b>${e(task[1])}</b><span>${e(task[2]||"")}</span></div></section>`);
   const fx=club?nextFixture(s):null;
   if(fx){
     const home=fx.host===club,opp=home?fx.team:fx.host,gap=Number(fx.day)-s.day;
