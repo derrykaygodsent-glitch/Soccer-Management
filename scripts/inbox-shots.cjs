@@ -86,7 +86,11 @@ function realReport(team, host, venue) {
         height: auto !important; max-height: none !important; overflow: visible !important;
       }
       .hc-shell, .hc-main { display: block !important; }
-      .hc-content { scrollbar-width: none; }` });
+      .hc-content { scrollbar-width: none; }
+      /* One column for the capture: the letter, whole and unwrapped. */
+      .nws-room .mail-layout { display: block !important; }
+      .nws-room .nws-context, .nws-room .nws-feed { display: none !important; }
+      .nws-room .nws-reader { max-width: 760px !important; margin: 0 auto !important; }` });
     await sleep(500);
     await shot(name, { fullPage: true });
     await page.reload({ waitUntil: 'load' });

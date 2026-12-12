@@ -83,13 +83,101 @@ function inbox(s,u){
     reader=g.TLInboxNewsroom?g.TLInboxNewsroom.render(s,payload,helpers):letter(s,preview);
   }
   const empty=all.length?`<div class="nws-empty"><b>Nothing in the bag</b><p>No posts match this queue.</p>${filtering?'<button type="button" data-post-reset>Clear the filter</button>':''}</div>`:'<div class="nws-empty"><b>No posts yet</b><p>The club writes to you as the week moves.</p></div>';
-  return `<section class="org inbox nws-room${item?' reading':''}"><header class="nws-bar"><div class="nws-bar-id"><h2>Inbox</h2><p>${e(W.date(s.day))}${filtering?` · ${messages.length} of ${all.length} shown`:''}</p></div><div class="nws-bar-tools"><label class="nws-search"><input type="search" data-post="query" value="${e(u.query||'')}" placeholder="Search mail" aria-label="Search mail"></label><label class="nws-pick"><select data-post="order" aria-label="Sort mail">${options(['Newest first','Oldest first','Sender A, Z'],order)}</select></label></div></header>${queue}<div class="mail-layout"><aside class="inbox-message-column nws-feed"><div class="nws-feed-list inbox-message-list" data-tl-list data-tl-page-size="60">${listHtml||empty}</div></aside><article class="inbox-reader nws-reader">${bar}${reader}</article></div></section>`;}
+  return `<section class="org inbox nws-room${item?' reading':''}"><header class="nws-bar"><div class="nws-bar-id"><h2>Inbox</h2><p>${e(W.date(s.day))}${filtering?` · ${messages.length} of ${all.length} shown`:''}</p></div><div class="nws-bar-tools"><label class="nws-search"><input type="search" data-post="query" value="${e(u.query||'')}" placeholder="Search mail" aria-label="Search mail"></label><label class="nws-pick"><select data-post="order" aria-label="Sort mail">${options(['Newest first','Oldest first','Sender A, Z'],order)}</select></label></div></header>${queue}<div class="mail-layout"><aside class="inbox-message-column nws-feed"><div class="nws-feed-list inbox-message-list" data-tl-list data-tl-page-size="60">${listHtml||empty}</div></aside><article class="inbox-reader nws-reader">${bar}${preview&&!memoKind(rowKind(preview))?docket(s,preview.m,preview.c,rowKind(preview)):""}${reader}</article>${contextRail(s)}</div></section>`;}
 
 const moneyText=v=>g.TLLuma?.inText(v)??v;
 function trimHead(v){const t=String(v||'').trim();if(t.length<=96)return t;const cut=t.slice(0,96);const at=cut.lastIndexOf(' ');return (at>40?cut.slice(0,at):cut).replace(/[,;:.]$/,'')+'…';}
 function headline(m,c){return moneyText(m.subject||(isTrial(m)?'Trial request · '+m.text.split(' replied to your ')[0]:null)||m.report?.title||trimHead(m.text.split(/(?<=[.!?])\s/)[0])||c[0]);}
 function dossier(m){if(m.report)return m.report;if(m.kit||m.entry)return {facts:[['Club',m.club],['File by',W.date(m.end)]],body:[m.kit?'The list decides who can play in this competition. Compare your preferred side with the filed names, then check the players left out. A shirt change or an omission may need a personal conversation.':'League entry admits the club, not the individual players. Check the squad meets the entry requirements before submitting the application.']};return {facts:[],body:[]};}
 function pressBriefing(s,m){const c=conferenceFor(s,m);if(!c)return '';const journalists=(c.questions||[]).map(q=>g.TLMediaConference?.byId?.[q.journalistId]).filter(Boolean),ctx=c.context||{};return `<section class="press-briefing"><header><div><span class="fm-kicker">PRESS ROOM · ${e(c.type||'PRE-MATCH')}</span><h3>Press conference briefing</h3><p>${e(c.title||'Media conference')} · ${journalists.length} journalists invited</p></div><span class="press-status">${pending(s,m)?'RESPONSE REQUIRED':'COMPLETED'}</span></header><div class="press-brief-grid"><div><span class="fm-kicker">LIKELY TALKING POINTS</span><ul>${(c.questions||[]).slice(0,3).map(q=>`<li>${e(q.prompt)}</li>`).join('')}</ul></div><div><span class="fm-kicker">JOURNALISTS IN ATTENDANCE</span><div class="press-journalists">${journalists.slice(0,4).map(j=>`<div><span class="journalist-avatar">${e(j.name.split(' ').map(x=>x[0]).join(''))}</span><span><b>${e(j.name)}</b><small>${e(j.publication)}</small></span></div>`).join('')}</div></div><div class="press-match-context"><span class="fm-kicker">MATCH PREVIEW</span><b>${e(ctx.opponent||ctx.upcoming||'Upcoming fixture')}</b><small>${ctx.score?`Last result ${e(ctx.score.join('·'))}`:'Preparation and selection remain under review.'}</small></div></div>${pending(s,m)?`<footer class="press-response-footer"><div><strong>Response Required</strong><small>Choose who represents the club at this press conference.</small></div><div class="press-response-actions"><button data-life="mediaMode">Attend Press Conference</button><button data-life="mediaDelegate" data-v="${e(c.id)}">Send Assistant</button><button data-life="mediaDelegate" data-v="${e(c.id)}">Delegate</button></div></footer>`:''}</section>`;}
+/* ---- the routing slip and the side column -------------------------------
+   Every post arrives as paperwork: who sent it, who it is for, when it landed,
+   and which desk owns it. The desk code is the same one the feed uses, so a
+   colour means one thing in the list and on the page. */
+const DESK_OF={match:'matchday',news:'media',press:'media',scouting:'recruitment',transfer:'recruitment',trial:'recruitment',career:'career',contract:'office',board:'office',registration:'office',document:'office',staff:'office'};
+const deskOf=k=>DESK_OF[k]||'office';
+const esc0=v=>String(v??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+/* A memo or a staff letter prints its own routing inside the paper, so the
+   slip above it would say the same thing twice. */
+const memoKind=k=>k==="document"||k==="staff";
+function docket(s,m,c,k){
+  const to=String(s.profile?.name||'').trim()||'The manager';
+  const week=Math.floor((Number(m.day??s.day)||0)/7)+1;
+  return `<div class="nws-docket" data-desk="${deskOf(k)}"><div><span>From</span><b>${e(m.from)}</b></div><div><span>To</span><b>${e(to)}</b></div><div><span>Received</span><b>${e(W.date(m.day))}</b><small>Week ${week}</small></div></div>`;
+}
+/* The next match is the one fact a manager wants while reading his post, so it
+   travels with the reading room instead of living on another page. */
+let fixtureMemo={key:'',value:null};
+function nextFixture(s){
+  try{
+    const club=s.club?.name;if(!club)return null;
+    const key=`${s.id||''}|${s.day}|${club}`;if(fixtureMemo.key===key)return fixtureMemo.value;
+    const F=g.TLFASeason;if(!F||!F.fixtures)return null;
+    const known=W.nations||{};
+    const nation=Object.keys(known).find(k=>(known[k]||[]).includes(club));if(!nation)return null;
+    const year=g.TLTurnover&&g.TLTurnover.season?g.TLTurnover.season(s.day):null;
+    let found=null;
+    for(const y of [year,year+1]){
+      if(!y)continue;
+      const list=(F.fixtures(s,nation,y)||[]).filter(f=>Number(f.day)>=s.day&&(f.team===club||f.host===club)).sort((a,b)=>a.day-b.day);
+      if(list.length){found=list[0];break;}
+    }
+    fixtureMemo={key,value:found};
+    return found;
+  }catch(err){return null;}
+}
+/* The next few dated things in the save, read from the calendar desk so the
+   rail cannot invent an appointment the game does not hold. */
+let agendaMemo={key:'',value:null};
+function comingUp(s){
+  try{
+    const key=`${s.id||''}|${s.day}|${(s.mail||[]).length}`;
+    if(agendaMemo.key===key)return agendaMemo.value;
+    const D=g.TLCalendarDesk;if(!D||!D.events)return [];
+    const list=(D.events(s)||[]).filter(e=>Number(e.day)>Number(s.day)).sort((a,b)=>a.day-b.day).slice(0,2);
+    const out=list.map(e=>{
+      const gap=Number(e.day)-Number(s.day);
+      const when=`${gap<=1?'tomorrow':`in ${gap} days`} · ${W.date(e.day)}`;
+      return {title:String(e.title||e.cat||'Diary'),when,cat:e.cat};
+    });
+    agendaMemo={key,value:out};
+    return out;
+  }catch(err){return [];}
+}
+function contextRail(s){
+  const club=s.club?.name,panels=[];
+  const money=v=>{try{return g.TLManagerLife&&g.TLManagerLife.money?g.TLManagerLife.money(Number(v)||0):moneyText(v);}catch(err){return moneyText(v);}};
+  const count=v=>Array.isArray(v)?v.length:Object.keys(v||{}).length;
+  if(club){
+    panels.push(`<section><h3>The club</h3><div class="nws-side-club">${shield(club)}<b>${e(club)}</b></div><dl><div><dt>Funds</dt><dd>${e(money(s.fund))}</dd></div><div><dt>Squad</dt><dd>${(s.roster||[]).length} players</dd></div><div><dt>Today</dt><dd>${e(W.date(s.day))}</dd></div></dl></section>`);
+  }else{
+    const home=String(s.profile?.circumstances?.home||'').trim();
+    const district=String(s.profile?.district||s.profile?.place||'').trim();
+    const rows=[['Cash',money(s.cash)],['Home',home?home.charAt(0).toUpperCase()+home.slice(1):''],['District',district],['Today',W.date(s.day)]].filter(r=>r[1]!==''&&r[1]!=null);
+    if(rows.length)panels.push(`<section><h3>Your footing</h3><dl>${rows.map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></section>`);
+  }
+  const fx=club?nextFixture(s):null;
+  if(fx){
+    const home=fx.host===club,opp=home?fx.team:fx.host,gap=Number(fx.day)-s.day;
+    panels.push(`<section><h3>Next fixture</h3><div class="nws-side-fixture"><small>${home?'Home':'Away'}</small><b>${e(opp)}</b><span>${e(W.date(fx.day))} · ${gap<=0?'today':gap===1?'tomorrow':`in ${gap} days`}</i></div></section>`);
+  }
+  const lg=club?leagueRows(s):null;
+  if(lg){
+    const rowsShown=lg.rows.filter(r=>r.name===club||lg.rows.indexOf(r)<2).slice(0,3);
+    panels.push(`<section><h3>League table</h3><ol>${rowsShown.map(r=>`<li${r.name===club?' class="is-own"':''}><span>${esc0(r.rank)}</span><b>${e(r.name)}</b><em>${esc0(r.pts)}</em></li>`).join('')}</ol></section>`);
+  }else if(!club){
+    const sent=count(s.jobApplications)+count(s.applications),talks=(s.interviewQueue||[]).length,offers=count(s.approached);
+    panels.push(sent||talks||offers
+      ?`<section><h3>Job search</h3><dl><div><dt>Applied</dt><dd>${sent}</dd></div><div><dt>Interviews</dt><dd>${talks}</dd></div><div><dt>Offers</dt><dd>${offers}</dd></div></dl></section>`
+      :`<section><h3>Job search</h3><p class="nws-side-note">Nothing sent yet. Vacancies appear on the Career desk.</p></section>`);
+  }
+  const ahead=comingUp(s);
+  if(ahead.length){
+    panels.push(`<section><h3>Coming up</h3><ol class="nws-side-agenda">${ahead.map(x=>`<li><b>${e(x.title)}</b><span>${e(x.when)}</span></li>`).join('')}</ol></section>`);
+  }
+  if(!panels.length)return '';
+  return `<aside class="nws-context" aria-label="Your club at a glance">${panels.join('')}</aside>`;
+}
 function mailActions(s,m,c,target){return `${m.offerClub&&pending(s,m)?`<button data-life="acceptJobOffer" data-v="${e(m.offerClub)}">Accept job offer</button><button data-life="declineJobOffer" data-v="${e(m.offerClub)}">Decline offer</button>`:''}${m.pressConferenceId&&pending(s,m)?['interested','measured','no-comment'].map((answer,i)=>`<button data-life="pressAnswer" data-v="${e(m.pressConferenceId)}|${answer}">${['Confirm interest','Give a measured reply','Decline to comment'][i]}</button>`).join(''):''}${m.playerId?`<button data-league-player="${e(m.playerId)}">Open player file</button>`:''}${m.kit&&s.club?.name===m.club?`<button data-kit-jump="${e(m.kit)}">Review ${e(m.kit)} list</button>`:c[0]==='Board interview'&&pending(s,m)?['budget','academy','promotion'].map(x=>`<button data-life="answer" data-v="${x}">Prioritise ${x}</button>`).join(''):c[3]==='social'?`<button data-mail-terrace="${e(target?.post.id||'')}" data-mail-applicant="${e(target?.app.id||'')}">${target?'Review '+e(target.app.name)+' on Terrace':'Open Terrace'}</button>`:c[3]&&!m.offerClub&&!m.pressConferenceId?go(c[3],c[4]):''}`;}
 function letter(s,{m,c}){const report=dossier(m),target=isTrial(m)?trialTarget(s,m):null;return `<button class="mail-close" data-mail="list">All messages</button><header class="sender-bar">${senderImage(s,m,c)}<div><small>${e(c[2])}</small><strong>${e(m.from)}</strong></div><time>${W.date(m.day)}</time></header><div class="dispatch-paper"><small class="dispatch-slug">${e(c[2])}　/　 MANAGER’S COPY</small><h2>${e(headline(m,c))}</h2><div class="dispatch-columns"><div class="dispatch-story">${(m.report||m.preview)&&art(c[1])?`<figure class="dispatch-photo">${art(c[1])}</figure>`:''}<p>${e(moneyText(m.text))}</p>${(report.body||[]).map(text=>`<p>${e(moneyText(text))}</p>`).join('')}${m.pressConferenceId?pressBriefing(s,m):''}</div><aside class="dispatch-rail">${report.score?`<div class="report-score"><span>${shield(report.score.home)}${e(report.score.home)}</span><b>${e(report.score.line)}</b><span>${shield(report.score.away)}${e(report.score.away)}</span></div>`:''}<dl>${(report.facts?.length?report.facts:[['Desk',c[2]],['Received',W.date(m.day)],['Status',pending(s,m)?'Needs response':m.opened?'Read':'Unread']]).map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(moneyText(v))}</dd></div>`).join('')}</dl>${report.star?`<small>PLAYER OF THE MATCH</small>${face(report.star.id||report.star.name)}<p><b>${e(report.star.name)}</b><br>${e(report.star.rating)} match rating</p>`:''}</aside></div></div><div class="dispatch-actions org-actions">${mailActions(s,m,c,target)}</div>`;}
 g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds};})(window);

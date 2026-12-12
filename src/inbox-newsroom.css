@@ -434,8 +434,8 @@
   max-width: 32ch;
   margin: 0 0 11px;
   color: #fbf2e9;
-  font: 700 clamp(23px, 1.9vw, 29px)/1.14 var(--ui-font-display);
-  letter-spacing: -.004em;
+  font: 700 clamp(24px, 2.05vw, 33px)/1.12 var(--ui-font-display);
+  letter-spacing: -.008em;
 }
 .nws-standfirst {
   max-width: 60ch;
@@ -1270,4 +1270,181 @@
   .nws-room .nws .press-brief-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .nws-actions { gap: 6px; }
   .nws-actions button { flex: 1 1 auto; }
+}
+
+/* ---- the routing slip, the desk code, the side column --------------------
+   Stitch's composition, our paperwork. A post states who sent it, who it is
+   for and when it landed before you read a word of it; the desk that owns it
+   is coded once, in the feed and on the slip, from tokens we already have. */
+.nws-room {
+  --desk-office: #ecdccd;
+  --desk-media: var(--ui-ice);
+  --desk-recruitment: var(--ui-positive);
+  --desk-career: var(--ui-accent);
+  --desk-matchday: var(--ui-attention);
+}
+
+.nws-docket {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  gap: 20px;
+  margin: 0;
+  padding: 13px 24px 14px;
+  border-bottom: 1px solid var(--nws-rule);
+  border-left: 2px solid var(--desk-office);
+  background: #180f11;
+}
+.nws-docket[data-desk="media"] { border-left-color: var(--desk-media); }
+.nws-docket[data-desk="recruitment"] { border-left-color: var(--desk-recruitment); }
+.nws-docket[data-desk="career"] { border-left-color: var(--desk-career); }
+.nws-docket[data-desk="matchday"] { border-left-color: var(--desk-matchday); }
+.nws-docket > div { display: grid; gap: 3px; align-content: start; min-width: 0; }
+.nws-docket span {
+  color: #8c7a6c;
+  font: 600 var(--ui-text-micro)/1 var(--ui-font-numeric);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.nws-docket b {
+  overflow-wrap: anywhere;
+  color: #f4e8dc;
+  font: 600 13px/1.32 var(--ui-font-ui);
+}
+.nws-docket small {
+  color: #8c7a6c;
+  font: 400 var(--ui-text-meta)/1.2 var(--ui-font-ui);
+}
+
+/* The feed speaks the same colour language, and only where it matters: an
+   ordinary club letter stays quiet so the coded desks stand out. */
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="news"] .nws-row-meta .nws-tag,
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="press"] .nws-row-meta .nws-tag { color: var(--desk-media); }
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="scouting"] .nws-row-meta .nws-tag,
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="transfer"] .nws-row-meta .nws-tag,
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="trial"] .nws-row-meta .nws-tag { color: var(--desk-recruitment); }
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="career"] .nws-row-meta .nws-tag { color: var(--desk-career); }
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="match"] .nws-row-meta .nws-tag { color: var(--desk-matchday); }
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="news"] .nws-dot,
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="press"] .nws-dot { background: var(--desk-media); }
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="scouting"] .nws-dot,
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="transfer"] .nws-dot,
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="trial"] .nws-dot { background: var(--desk-recruitment); }
+.nws-room .mail-layout .nws-feed .nws-row[data-kind="match"] .nws-dot { background: var(--desk-matchday); }
+
+/* Three levels of button: the one thing to do, the other thing, then text. */
+.nws-room .nws .nws-actions.org-actions button:nth-of-type(2) {
+  border-color: color-mix(in srgb, var(--ui-accent) 62%, transparent);
+  background: transparent;
+  color: color-mix(in srgb, var(--ui-accent) 82%, #f9f0e8);
+}
+.nws-room .nws .nws-actions.org-actions button:nth-of-type(2):hover {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent-ink);
+}
+.nws-room .nws .nws-actions.org-actions button:nth-of-type(n + 3) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ui-ink-2);
+}
+.nws-room .nws .nws-actions.org-actions button:nth-of-type(n + 3):hover {
+  border-color: var(--ui-edge);
+  background: #24181a;
+  color: var(--ui-ink);
+}
+
+/* The side column: three small panels, not a dashboard. It exists only where
+   there is room for it, only when the save has something real to say, and it
+   never scrolls inside itself — the page is the only thing that moves. */
+.nws-room .mail-layout aside.nws-context {
+  min-width: 0;
+  padding: 18px 16px 22px;
+  border: 0;
+  border-left: 1px solid var(--nws-rule);
+  border-radius: 0;
+  background: #140f10;
+  overflow: visible;
+  display: none;
+}
+.nws-room .mail-layout aside.nws-context section + section {
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid var(--nws-rule);
+}
+.nws-room .mail-layout aside.nws-context h3 {
+  display: block;
+  margin: 0 0 9px;
+  color: #a08d7e;
+  font: 600 var(--ui-text-micro)/1 var(--ui-font-numeric);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.nws-room .mail-layout aside.nws-context dl { display: grid; gap: 6px; margin: 0; }
+.nws-room .mail-layout aside.nws-context dl > div { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: baseline; }
+.nws-room .mail-layout aside.nws-context dt { color: #8c7a6c; font: 400 var(--ui-text-meta)/1.2 var(--ui-font-ui); }
+.nws-room .mail-layout aside.nws-context dd { margin: 0; color: #f2e6da; font: 600 12px/1.2 var(--ui-font-numeric); }
+.nws-context .nws-side-club { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.nws-context .nws-side-club svg { flex: none; width: 24px; height: 29px; }
+.nws-context .nws-side-club b { color: #fbf2e9; font: 700 16px/1.16 var(--ui-font-display); letter-spacing: .01em; }
+.nws-context .nws-side-fixture { display: grid; gap: 3px; }
+.nws-context .nws-side-fixture small {
+  color: #8c7a6c;
+  font: 600 var(--ui-text-micro)/1 var(--ui-font-numeric);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.nws-context .nws-side-fixture b { color: #fbf2e9; font: 700 17px/1.16 var(--ui-font-display); letter-spacing: .01em; }
+.nws-context .nws-side-fixture span { color: #a08d7e; font: 400 var(--ui-text-meta)/1.3 var(--ui-font-ui); }
+.nws-context .nws-side-note { margin: 0; color: #a08d7e; font: 400 var(--ui-text-meta)/1.45 var(--ui-font-ui); }
+.nws-room .mail-layout aside.nws-context ol { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.nws-room .mail-layout aside.nws-context ol li {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: baseline;
+  color: #b7a698;
+  font: 400 var(--ui-text-meta)/1.3 var(--ui-font-ui);
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.nws-context ol li > span { color: #7d6d62; font-family: var(--ui-font-numeric); }
+.nws-context ol li > b { overflow-wrap: anywhere; font-weight: 400; }
+.nws-context ol li > em { color: #8c7a6c; font: 600 var(--ui-text-meta)/1.3 var(--ui-font-numeric); font-style: normal; }
+.nws-context ol li.is-own { color: #fbf2e9; }
+.nws-context ol li.is-own > b { font-weight: 700; }
+.nws-context ol li.is-own > em,
+.nws-context ol li.is-own > span { color: var(--ui-ink); }
+.nws-room .mail-layout aside.nws-context ol.nws-side-agenda { gap: 7px; }
+.nws-room .mail-layout aside.nws-context ol.nws-side-agenda li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  color: #ece0d4;
+}
+.nws-context ol.nws-side-agenda li > b { font: 600 12px/1.3 var(--ui-font-ui); }
+.nws-context ol.nws-side-agenda li > span {
+  color: #8c7a6c;
+  font: 400 var(--ui-text-micro)/1.3 var(--ui-font-numeric);
+  letter-spacing: .04em;
+}
+
+@media (min-width: 1360px) {
+  /* The third track only exists when there is something real to put in it. */
+  .nws-room .mail-layout:has(> .nws-context) {
+    grid-template-columns: minmax(292px, 344px) minmax(0, 1fr) 248px !important;
+  }
+  .nws-room .mail-layout aside.nws-context { display: block; }
+}
+
+@media (max-width: 720px) {
+  .nws-docket { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; padding: 11px 16px 12px; }
+  .nws-docket > div:first-child { grid-column: 1 / -1; }
+}
+
+/* With the side column in place the letter is narrower, so its own statistics
+   rail stacks under the copy instead of squeezing it. Wide monitors keep both. */
+@media (min-width: 1360px) and (max-width: 1559px) {
+  .nws-room .nws-body { grid-template-columns: minmax(0, 1fr) !important; gap: 20px; }
+  .nws-room .mail-layout aside.nws-rail,
+  .nws-room .nws-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
