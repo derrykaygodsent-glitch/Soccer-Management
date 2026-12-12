@@ -26,7 +26,8 @@
     { id: 'relationships', label: 'Relationships', items: [
       ['relationships', 'Overview'], ['people', 'People & promises'], ['connections', 'Notebook']] },
     { id: 'finance', label: 'Finance', items: [['finance', 'Overview']] },
-    { id: 'assets', label: 'Assets', items: [['assets', 'Overview']] }
+    { id: 'assets', label: 'Assets', items: [['assets', 'Overview']] },
+    { id: 'settings', label: 'Settings', items: [['settings', 'Overview']] }
   ];
 
   /* The one dominant next decision on each screen.
@@ -55,6 +56,7 @@
     vision: { go: 'club', label: 'Open the club profile' },
     finance: { go: 'personal', label: 'Personal accounts' },
     assets: { go: 'personal', label: 'Personal accounts' },
+    settings: { go: 'profile', label: 'Manager profile' },
     club: { go: 'finance', label: 'Open the account' },
     transfers: { go: 'bids', label: 'Open transfer talks' },
     bids: { go: 'transfers', label: 'Open transfers' },

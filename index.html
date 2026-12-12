@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="b430e1d5169ac554c206">
+  <meta name="tl-build" content="de2130849bef6a7051ea">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -14619,6 +14619,397 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
   .ast-asset { grid-template-columns: 72px minmax(0, 1fr); }
   .ast-money-row { align-items: flex-start; }
 }
+
+/* Settings — device preferences, simulation ledger and career files. */
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-scenes="off"] .fnh-scene .cc-art,
+html[data-scenes="off"] .ast-scene .cc-art,
+html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
+
+.sth {
+  --sth-green: #3ddc84;
+  --sth-red: #ff5d61;
+  --sth-amber: #f2bd58;
+  --sth-ink: #f7f0e8;
+  --sth-soft: #c3b3a6;
+  --sth-mute: #93847a;
+  --sth-line: rgba(255, 235, 219, .1);
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  color: var(--sth-ink);
+  font-family: var(--ui-font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.sth *, .sth *::before, .sth *::after { box-sizing: border-box; }
+.sth :where(button) {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.sth :where(button):focus-visible, .sth input:focus-visible, .sth .sth-file:focus-within { outline: 2px solid var(--mof-red, #e4202e); outline-offset: 2px; }
+.sth-i { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.sth-scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #090607; }
+.sth-scene .cc-art { width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+.sth-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 16% 0%, rgba(228, 32, 46, .1), transparent 56%),
+    radial-gradient(70% 60% at 96% 4%, rgba(219, 150, 78, .12), transparent 60%),
+    linear-gradient(180deg, rgba(9, 6, 7, .74), rgba(8, 5, 6, .92) 44%, rgba(7, 4, 5, .97));
+}
+.sth-in { position: relative; display: flex; flex-direction: column; gap: 10px; }
+
+/* ---- header ---- */
+.sth-page-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 16px; }
+.sth-title h1 { margin: 0; font: italic 800 27px/1 var(--ui-font-display, var(--ui-font-ui)); letter-spacing: -.015em; color: #fff; }
+.sth-title p { margin: 4px 0 0; font: 500 11.5px/1.3 var(--ui-font-ui); color: var(--sth-soft); }
+.sth-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.sth-chips > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 236, 220, .14);
+  background: rgba(20, 13, 15, .7);
+  font: 600 10px/1.2 var(--ui-font-ui);
+  color: var(--sth-soft);
+  white-space: nowrap;
+}
+.sth-chips .sth-i { width: 12px; height: 12px; }
+.sth-tabs {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--sth-line);
+  background: rgba(18, 12, 14, .74);
+}
+.sth-tabs button {
+  flex: 1 1 0;
+  padding: 8px 10px;
+  border-radius: 7px;
+  text-align: center;
+  font: 600 12px/1.2 var(--ui-font-ui);
+  color: var(--sth-soft);
+  transition: background .16s, color .16s;
+  white-space: nowrap;
+}
+.sth-tabs button:hover { background: rgba(255, 236, 220, .06); color: #fff; }
+.sth-tabs button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #f02a38, #c8121f);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(200, 18, 31, .3), inset 0 1px rgba(255, 255, 255, .18);
+}
+.sth-status { margin: 0; padding: 7px 12px; border-radius: 9px; border: 1px solid rgba(61, 220, 132, .28); background: rgba(61, 220, 132, .09); font: 600 11px/1.3 var(--ui-font-ui); color: #9df0bd; }
+
+/* ---- cards ---- */
+.sth-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 0 10px;
+  border-radius: 14px;
+  border: 1px solid var(--sth-line);
+  background: linear-gradient(180deg, rgba(24, 18, 20, .9), rgba(14, 10, 12, .93));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .035), 0 18px 34px rgba(0, 0, 0, .34);
+  overflow: hidden;
+}
+.sth-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 13px;
+  border-bottom: 1px solid rgba(255, 235, 219, .07);
+  background: linear-gradient(180deg, rgba(255, 236, 220, .045), transparent);
+}
+.sth-head h3 { display: flex; align-items: center; gap: 7px; margin: 0; min-width: 0; font: 650 12.5px/1.2 var(--ui-font-ui); color: #fff; }
+.sth-head .sth-i { width: 14px; height: 14px; color: var(--sth-soft); }
+.sth-tag { font: 600 9px/1.2 var(--ui-font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--sth-mute); }
+.sth-head .sth-btn { padding: 3px 6px 3px 8px; font-size: 10px; }
+
+.sth-none { margin: 0; padding: 10px 13px; font: 500 11px/1.5 var(--ui-font-ui); color: var(--sth-mute); }
+.sth-note { margin: 6px 13px 0; font: 500 10px/1.4 var(--ui-font-ui); color: var(--sth-mute); }
+.sth-copy { margin: 9px 13px 0; font: 500 11.5px/1.55 var(--ui-font-ui); color: var(--sth-soft); }
+
+.sth-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 236, 220, .16);
+  background: linear-gradient(180deg, #f02a38, #c8121f);
+  color: #fff;
+  font: 650 10.5px/1.2 var(--ui-font-ui);
+  box-shadow: 0 8px 16px rgba(200, 18, 31, .22);
+  white-space: nowrap;
+}
+.sth-btn:hover { filter: brightness(1.06); }
+.sth-btn.is-quiet { background: rgba(255, 236, 220, .06); border-color: rgba(255, 236, 220, .16); box-shadow: none; color: var(--sth-ink); }
+.sth-btn.is-quiet:hover { background: rgba(255, 236, 220, .12); }
+.sth-btn.is-danger { background: rgba(255, 93, 97, .12); border-color: rgba(255, 93, 97, .4); color: #ffb0b2; box-shadow: none; }
+.sth-btn.is-danger:hover { background: rgba(255, 93, 97, .2); }
+.sth-btn.is-small { padding: 4px 8px; font-size: 9.5px; }
+.sth-head .sth-btn .sth-i, .sth-btn .sth-i { width: 11px; height: 11px; }
+.sth-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 13px 0; margin-top: auto; }
+
+.sth-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 236, 220, .14);
+  background: rgba(255, 236, 220, .06);
+  font: 650 9px/1.2 var(--ui-font-ui);
+  color: var(--sth-soft);
+  white-space: nowrap;
+}
+.sth-chip[data-tone="on"] { color: #9df0bd; border-color: rgba(61, 220, 132, .28); background: rgba(61, 220, 132, .09); }
+.sth-chip[data-tone="good"] { color: #9df0bd; border-color: rgba(61, 220, 132, .28); background: rgba(61, 220, 132, .09); }
+
+/* ---- rows ---- */
+.sth-lines { display: flex; flex-direction: column; margin: 3px 0 0; padding: 0 13px; }
+.sth-line { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid rgba(255, 235, 219, .06); min-height: 30px; }
+.sth-line:first-child { border-top: 0; }
+.sth-line-ico { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: rgba(255, 236, 220, .06); color: var(--sth-soft); }
+.sth-line-ico .sth-i { width: 12px; height: 12px; }
+.sth-line-label { display: flex; flex-direction: column; min-width: 0; font: 550 11px/1.3 var(--ui-font-ui); color: var(--sth-ink); }
+.sth-line-label small { font: 500 9.5px/1.35 var(--ui-font-ui); color: var(--sth-mute); }
+.sth-line-ctl { display: flex; align-items: center; gap: 7px; font: 600 10.5px/1.2 var(--ui-font-ui); color: var(--sth-soft); font-variant-numeric: tabular-nums; }
+.sth-line-ctl b { font-weight: 650; color: #fff; }
+.sth-line-ctl .sth-btn { padding: 4px 8px; font-size: 9.5px; }
+
+/* ---- switch ---- */
+.sth-switch {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 19px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 236, 220, .2);
+  background: rgba(255, 236, 220, .1);
+  transition: background .16s, border-color .16s;
+}
+.sth-switch > span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #cebeb2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+  transition: transform .16s, background .16s;
+}
+.sth-switch[aria-checked="true"] { background: linear-gradient(180deg, #48e391, #22b866); border-color: rgba(61, 220, 132, .55); }
+.sth-switch[aria-checked="true"] > span { transform: translateX(15px); background: #fff; }
+
+/* ---- top row ---- */
+.sth-top { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .92fr) minmax(0, 1fr); gap: 12px; }
+.sth-hero { min-height: 246px; }
+.sth-hero-art { position: absolute; inset: 0; }
+.sth-hero-art .cc-art { width: 100%; height: 100%; object-fit: cover; object-position: 64% 38%; }
+.sth-hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 7, 8, .96) 6%, rgba(11, 8, 9, .82) 46%, rgba(11, 8, 9, .16) 82%, rgba(11, 8, 9, .05)),
+    linear-gradient(0deg, rgba(10, 7, 8, .88), transparent 52%);
+}
+.sth-hero-copy { position: relative; display: flex; flex-direction: column; gap: 5px; padding: 14px 18px 12px; max-width: 76%; min-height: 246px; }
+.sth-hero-copy small { font: 700 9.5px/1.2 var(--ui-font-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--sth-amber); }
+.sth-hero-copy small span { opacity: .55; }
+.sth-hero-copy h2 { margin: 0; font: italic 800 29px/1.02 var(--ui-font-display, var(--ui-font-ui)); letter-spacing: -.02em; color: #fff; text-shadow: 0 6px 22px rgba(0, 0, 0, .5); }
+.sth-hero-copy h2::after { content: ''; display: block; width: 46px; height: 3px; margin-top: 7px; border-radius: 2px; background: linear-gradient(90deg, #f02a38, #a80f1a); }
+.sth-hero-copy p { margin: 2px 0 0; font: 500 11.5px/1.5 var(--ui-font-ui); color: var(--sth-soft); }
+.sth-hero-copy .sth-actions { padding: 7px 0 0; }
+
+.sth-sim { display: flex; flex-direction: column; margin: 0; padding: 4px 13px 0; list-style: none; }
+.sth-sim li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 3px 0; border-top: 1px solid rgba(255, 235, 219, .06); }
+.sth-sim li:first-child { border-top: 0; }
+.sth-sim-ico { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(255, 236, 220, .06); color: var(--sth-soft); }
+.sth-sim-ico .sth-i { width: 12px; height: 12px; }
+.sth-sim-label { display: flex; flex-direction: column; min-width: 0; font: 550 11px/1.3 var(--ui-font-ui); color: var(--sth-ink); }
+.sth-sim-label small { font: 500 9px/1.25 var(--ui-font-ui); color: var(--sth-mute); }
+
+/* ---- mid row ---- */
+.sth-mid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr) minmax(0, .94fr); gap: 12px; }
+.sth-media { position: relative; height: 48px; margin: 8px 13px 0; border-radius: 9px; overflow: hidden; border: 1px solid rgba(255, 235, 219, .08); }
+.sth-media.is-tall { height: 120px; }
+.sth-media .cc-art { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+.sth-media span { position: absolute; left: 8px; bottom: 6px; padding: 2px 6px; border-radius: 5px; background: rgba(8, 5, 6, .72); font: 650 9px/1.2 var(--ui-font-ui); letter-spacing: .04em; color: #fff; }
+.sth-audio-body { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 9px 13px 0; }
+.sth-audio-art { height: 74px; border-radius: 9px; overflow: hidden; border: 1px solid rgba(255, 235, 219, .08); }
+.sth-audio-art .cc-art, .sth-audio-hero .cc-art { width: 100%; height: 100%; object-fit: cover; }
+.sth-audio-hero { height: 108px; margin: 9px 13px 0; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255, 235, 219, .08); }
+.sth-audio-sliders { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.sth-audio-sliders.is-wide { padding: 10px 13px 0; gap: 12px; }
+.sth-slider { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sth-slider-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font: 550 10px/1.25 var(--ui-font-ui); color: var(--sth-soft); }
+.sth-slider-top b { font: 650 10px/1.2 var(--ui-font-ui); color: #fff; font-variant-numeric: tabular-nums; }
+.sth-slider small { font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--sth-mute); }
+.sth-slider input[type="range"] {
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3ddc84 var(--p, 50%), rgba(255, 236, 220, .14) var(--p, 50%));
+  accent-color: #3ddc84;
+  cursor: pointer;
+}
+.sth-slider input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid #22b866;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+}
+.sth-slider input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid #22b866; border-radius: 999px; background: #fff; }
+
+.sth-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; padding: 9px 13px 0; }
+.sth-keys > div { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.sth-keys kbd, .sth-shortcut kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 3px 5px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 236, 220, .22);
+  border-bottom-width: 2px;
+  background: rgba(255, 236, 220, .07);
+  font: 650 9.5px/1.1 var(--ui-font-ui);
+  color: #fff;
+  white-space: nowrap;
+}
+.sth-keys span { font: 500 10px/1.2 var(--ui-font-ui); color: var(--sth-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- bottom row ---- */
+.sth-bottom { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sth-topics { display: flex; flex-direction: column; margin: 4px 0 0; padding: 0 13px; }
+.sth-topic { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid rgba(255, 235, 219, .06); font: 550 10.5px/1.3 var(--ui-font-ui); color: var(--sth-soft); }
+.sth-topics .sth-topic:first-child { border-top: 0; }
+.sth-exp { display: flex; flex-direction: column; gap: 5px; padding: 8px 13px 0; }
+.sth-exp-card {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  grid-template-areas: "icon title" "icon tag" "icon note";
+  align-items: center;
+  gap: 0 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 235, 219, .09);
+  background: rgba(255, 236, 220, .03);
+  min-width: 0;
+}
+.sth-exp-card:hover { border-color: rgba(240, 42, 56, .5); background: rgba(240, 42, 56, .08); }
+.sth-exp-ico { grid-area: icon; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: rgba(255, 236, 220, .07); color: var(--sth-soft); }
+.sth-exp-card:hover .sth-exp-ico { color: #ffb0b2; }
+.sth-exp-card b { grid-area: title; font: 650 10.5px/1.2 var(--ui-font-ui); color: #fff; }
+.sth-exp-card small { grid-area: tag; font: 500 9px/1.2 var(--ui-font-ui); color: var(--sth-amber); }
+.sth-exp-card em { grid-area: note; font: 500 8.5px/1.2 var(--ui-font-ui); color: var(--sth-mute); font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- rooms ---- */
+.sth-room { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.sth-room-main, .sth-room-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sth-mid-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 10px 13px 0; }
+.sth-mid-grid h4 { margin: 0 0 3px; font: 650 11px/1.25 var(--ui-font-ui); color: #fff; }
+.sth-mid-grid p { margin: 0; font: 500 10px/1.45 var(--ui-font-ui); color: var(--sth-mute); }
+.sth-ledger { display: flex; flex-direction: column; margin: 6px 0 0; padding: 0 13px; list-style: none; }
+.sth-ledger li { display: grid; grid-template-columns: 24px minmax(0, 1fr) 96px auto; align-items: center; gap: 9px; padding: 7px 0; border-top: 1px solid rgba(255, 235, 219, .07); }
+.sth-ledger li:first-child { border-top: 0; }
+.sth-ledger-cadence { font: 600 9.5px/1.3 var(--ui-font-ui); color: var(--sth-mute); text-align: right; }
+.sth-topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 9px 13px 0; }
+.sth-topic.is-card { align-items: center; padding: 7px 9px; border: 1px solid rgba(255, 235, 219, .09); border-radius: 9px; background: rgba(255, 236, 220, .03); }
+.sth-topic-name { display: flex; flex-direction: column; font: 600 10.5px/1.25 var(--ui-font-ui); color: var(--sth-ink); }
+.sth-topic-name small { font: 500 9px/1.3 var(--ui-font-ui); color: var(--sth-mute); }
+.sth-hidden { display: flex; flex-direction: column; margin: 6px 0 0; padding: 0 13px; list-style: none; }
+.sth-hidden li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(255, 235, 219, .07); font: 500 10.5px/1.35 var(--ui-font-ui); color: var(--sth-soft); }
+.sth-hidden li:first-child { border-top: 0; }
+.sth-careers { display: flex; flex-direction: column; margin: 6px 0 0; padding: 0 13px; list-style: none; }
+.sth-careers li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; align-items: center; gap: 9px; padding: 7px 0; border-top: 1px solid rgba(255, 235, 219, .07); }
+.sth-careers li:first-child { border-top: 0; }
+.sth-file { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.sth-file input { position: absolute; inset: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.sth-file span { display: inline-flex; padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255, 236, 220, .18); background: rgba(255, 236, 220, .06); font: 650 9.5px/1.2 var(--ui-font-ui); color: var(--sth-ink); }
+.sth-file:hover span { background: rgba(255, 236, 220, .12); }
+.sth-shortcuts { display: flex; flex-direction: column; margin: 3px 0 0; padding: 0 13px; }
+.sth-shortcut { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(255, 235, 219, .06); }
+.sth-shortcut:first-child { border-top: 0; }
+.sth-shortcut kbd { justify-self: start; min-width: 0; padding: 4px 7px; font-size: 10px; }
+.sth-shortcut span { display: flex; flex-direction: column; min-width: 0; font: 550 11px/1.3 var(--ui-font-ui); color: var(--sth-ink); }
+.sth-shortcut small { font: 500 9.5px/1.35 var(--ui-font-ui); color: var(--sth-mute); }
+.sth-card.is-danger-card { border-color: rgba(255, 93, 97, .26); }
+.sth-card.is-danger-card .sth-head { background: linear-gradient(180deg, rgba(255, 93, 97, .09), transparent); }
+
+/* ---- responsive ---- */
+@media (max-width: 1180px) {
+  .sth-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sth-hero { grid-column: 1 / -1; min-height: 210px; }
+  .sth-hero-copy { min-height: 210px; max-width: 66%; }
+  .sth-mid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sth-controls { grid-column: 1 / -1; }
+  .sth-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sth-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sth-mid-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .sth-page-head { grid-template-columns: minmax(0, 1fr); }
+  .sth-chips { justify-content: flex-start; }
+  .sth-tabs { overflow-x: auto; scrollbar-width: thin; }
+  .sth-tabs button { flex: 1 0 auto; }
+  .sth-top, .sth-mid, .sth-bottom, .sth-room { grid-template-columns: minmax(0, 1fr); }
+  .sth-hero { grid-column: auto; }
+  .sth-hero-copy { max-width: 100%; min-height: 0; }
+  .sth-hero { min-height: 0; }
+  .sth-controls { grid-column: auto; }
+  .sth-mid-grid { grid-template-columns: minmax(0, 1fr); }
+  .sth-topic-grid { grid-template-columns: minmax(0, 1fr); }
+  .sth-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sth-shortcut { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .sth-room-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+@media (max-width: 520px) {
+  .sth-audio-body { grid-template-columns: minmax(0, 1fr); }
+  .sth-audio-art { height: 96px; }
+  .sth-room-side { grid-template-columns: minmax(0, 1fr); }
+  .sth-line { grid-template-columns: 18px minmax(0, 1fr) auto; gap: 7px; }
+  .sth-line-ctl { grid-column: 3; justify-content: flex-end; }
+  .sth-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; overflow: visible; }
+  .sth-tabs button { padding: 7px 8px; font-size: 10px; }
+  .sth-page-head { gap: 8px; }
+  .sth-ledger li { grid-template-columns: 24px minmax(0, 1fr) auto; }
+  .sth-ledger-cadence { display: none; }
+  .sth-careers li { grid-template-columns: 24px minmax(0, 1fr) auto; }
+  .sth-careers li .sth-btn { grid-column: 2 / -1; justify-self: start; }
+}
 </style>
 </head>
 <body>
@@ -19463,20 +19854,79 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
+/* ===== preferences.js ===== */
+/* Device preferences for the desk. Stored apart from careers so a new save
+   inherits how you like the game, not who you managed. */
+(function (g) {
+  'use strict';
+  const KEY = 'touchline.prefs.v1';
+  const DEFAULTS = { master: 90, crowd: 75, motion: 'full', scenes: 'on' };
+
+  function all() {
+    let raw = {};
+    try { raw = JSON.parse(g.localStorage.getItem(KEY) || '{}') || {}; } catch { raw = {}; }
+    const out = { ...DEFAULTS };
+    for (const key of Object.keys(DEFAULTS)) {
+      const value = raw[key];
+      if (key === 'master' || key === 'crowd') {
+        const n = Number(value);
+        if (Number.isFinite(n)) out[key] = Math.max(0, Math.min(100, Math.round(n)));
+      } else if (typeof value === 'string' && value) out[key] = value;
+      else if (typeof value === 'boolean') out[key] = value;
+    }
+    return out;
+  }
+
+  const get = (key) => all()[key];
+
+  function set(key, value) {
+    const next = { ...all(), [key]: value };
+    try { g.localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
+    apply();
+    return next;
+  }
+
+  function reset() {
+    try { g.localStorage.removeItem(KEY); } catch { /* storage blocked */ }
+    apply();
+    return all();
+  }
+
+  function apply() {
+    if (!g.document) return;
+    const p = all();
+    const root = g.document.documentElement;
+    if (!root || !root.dataset) return;
+    root.dataset.motion = p.motion === 'reduced' ? 'reduced' : '';
+    root.dataset.scenes = p.scenes === 'off' ? 'off' : '';
+    if (g.TLAudio) {
+      if (g.TLAudio.setVolume) g.TLAudio.setVolume(p.master);
+      if (g.TLAudio.setCrowd) g.TLAudio.setCrowd(p.crowd);
+    }
+  }
+
+  apply();
+
+  g.TLPrefs = { KEY, DEFAULTS, all, get, set, reset, apply };
+})(window);
+
+;
 /* ===== audio.js ===== */
 /* TOUCHLINE 26 - procedural WebAudio (crowd / whistle / kick). No assets. */
 (function (global) {
   'use strict';
   const Audio = {
-    ctx: null, master: null, crowdGain: null, crowdFilter: null, muted: false, ready: false,
+    ctx: null, master: null, crowdGain: null, crowdLevel: null, crowdFilter: null, muted: false, ready: false, volume: 0.9, crowd: 1,
     init() {
       if (this.ready) return;
       try {
         const AC = global.AudioContext || global.webkitAudioContext;
         if (!AC) return;
         this.ctx = new AC();
+        const saved = global.TLPrefs ? global.TLPrefs.all() : null;
+        if (saved) { this.volume = Math.max(0, Math.min(1, saved.master / 100)); this.crowd = Math.max(0, Math.min(1, saved.crowd / 100)); }
         this.master = this.ctx.createGain();
-        this.master.gain.value = 0.9;
+        this.master.gain.value = this.muted ? 0 : this.volume;
         this.master.connect(this.ctx.destination);
         // crowd: looping brown noise -> lowpass -> gain
         const len = this.ctx.sampleRate * 3;
@@ -19493,7 +19943,8 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
         this.crowdFilter = this.ctx.createBiquadFilter();
         this.crowdFilter.type = 'lowpass'; this.crowdFilter.frequency.value = 650; this.crowdFilter.Q.value = 0.4;
         this.crowdGain = this.ctx.createGain(); this.crowdGain.gain.value = 0.05;
-        src.connect(this.crowdFilter); this.crowdFilter.connect(this.crowdGain); this.crowdGain.connect(this.master);
+        this.crowdLevel = this.ctx.createGain(); this.crowdLevel.gain.value = this.crowd;
+        src.connect(this.crowdFilter); this.crowdFilter.connect(this.crowdGain); this.crowdGain.connect(this.crowdLevel); this.crowdLevel.connect(this.master);
         src.start();
         // slow swell LFO
         const lfo = this.ctx.createOscillator(); lfo.frequency.value = 0.07;
@@ -19505,7 +19956,19 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     resume() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
     setMuted(m) {
       this.muted = m;
-      if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 0.9, this.ctx.currentTime, 0.05);
+      if (this.master) this.master.gain.setTargetAtTime(m ? 0 : this.volume, this.ctx.currentTime, 0.05);
+    },
+    setVolume(percent) {
+      const n = Number(percent);
+      if (!Number.isFinite(n)) return;
+      this.volume = Math.max(0, Math.min(1, n / 100));
+      if (this.master && !this.muted) this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.05);
+    },
+    setCrowd(percent) {
+      const n = Number(percent);
+      if (!Number.isFinite(n)) return;
+      this.crowd = Math.max(0, Math.min(1, n / 100));
+      if (this.crowdLevel) this.crowdLevel.gain.setTargetAtTime(this.crowd, this.ctx.currentTime, 0.08);
     },
     excitement(v, dur = 2.5) {
       if (!this.ready || this.muted) return;
@@ -23061,7 +23524,7 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
 /* Optional manual handoff. No network access until a manager signs in. */
 (function(global){
   'use strict';
-  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"af315c647c7df5e90f2140b75944d870c609018cbffad9f154e1b159196205bb"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
+  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"5138945b531146447cf993ed7252e497bbff914d1de7a3e4fc4cce7abb83eb88"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
   const sessionKey='touchline.manager.cloud.tab';
   function init(game){
     let token,user,link;function currentLink(){try{return JSON.parse(localStorage.getItem(linkKey)||'{}')[game.current()?.id]||null;}catch{return null;}}
@@ -29263,7 +29726,8 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     { id: 'relationships', label: 'Relationships', items: [
       ['relationships', 'Overview'], ['people', 'People & promises'], ['connections', 'Notebook']] },
     { id: 'finance', label: 'Finance', items: [['finance', 'Overview']] },
-    { id: 'assets', label: 'Assets', items: [['assets', 'Overview']] }
+    { id: 'assets', label: 'Assets', items: [['assets', 'Overview']] },
+    { id: 'settings', label: 'Settings', items: [['settings', 'Overview']] }
   ];
 
   /* The one dominant next decision on each screen.
@@ -29292,6 +29756,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     vision: { go: 'club', label: 'Open the club profile' },
     finance: { go: 'personal', label: 'Personal accounts' },
     assets: { go: 'personal', label: 'Personal accounts' },
+    settings: { go: 'profile', label: 'Manager profile' },
     club: { go: 'finance', label: 'Open the account' },
     transfers: { go: 'bids', label: 'Open transfer talks' },
     bids: { go: 'transfers', label: 'Open transfers' },
@@ -29804,7 +30269,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       { divider: true },
       { id: 'money', label: 'Finance', icon: 'money', primary: 'finance', items: [] },
       { id: 'assets', label: 'Assets', icon: 'home', primary: 'assets', items: [] },
-      { id: 'settings', label: 'Settings', icon: 'gear', primary: 'profile', items: [] }
+      { id: 'settings', label: 'Settings', icon: 'gear', primary: 'settings', items: [] }
     ];
   };
 
@@ -35108,6 +35573,696 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
 })(window);
 
 ;
+/* ===== settings-hub.js ===== */
+/* Settings — the device preferences, the simulation ledger and the career
+   files. Every switch here does something: audio levels reach the stadium
+   engine, motion and artwork are applied to the document, news topics mute
+   real feed entries, and the account actions move real career files. */
+(function (g) {
+  'use strict';
+
+  const U = () => g.TLClubUI || {};
+  const W = () => g.TLManagerLife || {};
+  const esc = (v) => (U().esc ? U().esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+  const safe = (fn, fallback) => { try { const v = fn(); return v == null ? fallback : v; } catch { return fallback; } };
+  const art = (name, alt = '') => (U().art ? U().art(name, alt) : '');
+  const money = (n) => safe(() => W().money(Math.round(Number(n) || 0)), 'L' + Math.round(Number(n) || 0));
+  const prefs = () => safe(() => g.TLPrefs.all(), { master: 90, crowd: 75, motion: 'full', scenes: 'on' });
+  const FILES = 'touchline.careers.v2';
+
+  const TABS = [
+    ['general', 'General'],
+    ['sim', 'Game & Simulation'],
+    ['display', 'Display & Graphics'],
+    ['audio', 'Audio'],
+    ['controls', 'Controls'],
+    ['notifications', 'Notifications'],
+    ['account', 'Account & Data']
+  ];
+
+  const PATHS = {
+    gear: 'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M19.4 13.6a7.6 7.6 0 0 0 0-3.2l2-1.5-2-3.4-2.4 1a7.6 7.6 0 0 0-2.8-1.6L13.8 2h-3.6l-.4 2.9a7.6 7.6 0 0 0-2.8 1.6l-2.4-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3.2l-2 1.5 2 3.4 2.4-1a7.6 7.6 0 0 0 2.8 1.6l.4 2.9h3.6l.4-2.9a7.6 7.6 0 0 0 2.8-1.6l2.4 1 2-3.4Z',
+    monitor: 'M3.6 5.2h16.8v10.4H3.6ZM9 20.4h6M12 15.6v4.8',
+    speaker: 'M4.4 9.8h3.2L12 6.2v11.6l-4.4-3.6H4.4ZM15.6 9.2a4.4 4.4 0 0 1 0 5.6M18 6.8a8 8 0 0 1 0 10.4',
+    gamepad: 'M7.4 8.4h9.2a4 4 0 0 1 3.9 5.2l-.6 2.6a1.8 1.8 0 0 1-3 .8l-1.5-1.4H8.6l-1.5 1.4a1.8 1.8 0 0 1-3-.8l-.6-2.6a4 4 0 0 1 3.9-5.2M8.6 11.4v2.4M7.4 12.6h2.4M15.4 11.6h.02M17 13.4h.02',
+    bell: 'M6.4 16.4V11a5.6 5.6 0 0 1 11.2 0v5.4l1.6 2H4.8ZM10 19.6a2.2 2.2 0 0 0 4 0',
+    user: 'M12 11.6a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6M4.6 20.4v-1a5.6 5.6 0 0 1 5.6-5.6h3.6a5.6 5.6 0 0 1 5.6 5.6v1',
+    star: 'm12 3.8 2.6 5.2 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8Z',
+    save: 'M5 4.4h11.2L19.6 8v11.6H5ZM8.2 4.4v5.2h7V4.4M8.2 19.6v-5.2h7.6v5.2',
+    download: 'M12 4.4v10.4M8 10.8l4 4 4-4M5 19.6h14',
+    upload: 'M12 15.2V4.8M8 8.8l4-4 4 4M5 19.6h14',
+    cloud: 'M7 18.4a4 4 0 0 1-.4-8 5.6 5.6 0 0 1 10.8-1.2A3.8 3.8 0 0 1 17.4 18.4ZM12 12.4v5.2M9.8 15l2.2-2.2 2.2 2.2',
+    shield: 'M12 3.8 19.4 6v5.6c0 4.4-3 7.4-7.4 8.6-4.4-1.2-7.4-4.2-7.4-8.6V6Z',
+    lock: 'M6.6 10.4h10.8v8H6.6ZM8.8 10.4V8a3.2 3.2 0 0 1 6.4 0v2.4',
+    info: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 11v5.2M12 8.2v.02',
+    check: 'M5 12.6 9.6 17.2 19 7.8',
+    chevron: 'M9.4 5.6 15.8 12l-6.4 6.4',
+    sliders: 'M5 7.2h14M5 12h14M5 16.8h14M9 5.2v4M15.4 10v4M8 14.8v4',
+    motion: 'M4.8 9.4h8.4l-1.8-1.8M19.2 14.6h-8.4l1.8 1.8M13.6 6.2l1.4-1.4M6.4 19.2l1.4-1.4',
+    brush: 'M6.2 17.8c1-2.8 2-3.6 3.6-3.2M14.8 4.6l4.6 4.6-7.4 7.4-4.6-4.6ZM7.8 16.4a2.6 2.6 0 0 1-2.6 2.6c-.8 0-1.4-.4-1.8-1 1.4-.2 2-1 2.2-2.2Z',
+    keyboard: 'M3.4 7.6h17.2v8.8H3.4ZM6.6 10.4h.02M9.8 10.4h.02M13 10.4h.02M16.2 10.4h.02M6.6 13.4h.02M9.8 13.4h.02M13 13.4h.02M16.2 13.4h.02M8.6 15.6h6.8',
+    trash: 'M4.8 7.2h14.4M9.4 7.2V4.8h5.2v2.4M6.6 7.2l.9 12.4h9l.9-12.4M10.4 11v5.2M13.6 11v5.2',
+    refresh: 'M19 12a7 7 0 1 1-2.2-5.1M19 4.8v4.4h-4.4',
+    external: 'M13.4 4.6h6v6M19.4 4.6 11 13M17 15v4.4H4.6V7h4.4',
+    search: 'M11 17.6a6.6 6.6 0 1 0 0-13.2 6.6 6.6 0 0 0 0 13.2M15.8 15.8 20 20',
+    film: 'M3.8 5.4h16.4v13.2H3.8ZM8 5.4v13.2M16 5.4v13.2M3.8 9.6h4.2M15.8 9.6h4.4M3.8 14.4h4.2M15.8 14.4h4.4',
+    trophy: 'M8.2 4.6h7.6v4.2a3.8 3.8 0 0 1-7.6 0ZM8.2 6.2H5.6v1.6a2.6 2.6 0 0 0 2.6 2.6M15.8 6.2h2.6v1.6a2.6 2.6 0 0 1-2.6 2.6M12 12.6v3.4M8.6 19.4h6.8l-.8-2.6H9.4Z',
+    home: 'M4 10.8 12 4l8 6.8V19a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 19ZM9.4 20.4v-6h5.2v6',
+    heart: 'M12 19.6S4.4 15.4 4.4 9.9A4 4 0 0 1 12 7.8a4 4 0 0 1 7.6 2.1c0 5.5-7.6 9.7-7.6 9.7',
+    chart: 'M4.6 19.4V4.6M4.6 19.4h15M8.2 16V11.4M12 16V7.6M15.8 16v-3.2',
+    spark: 'M12 4.4l1.8 4.6 4.8 1.8-4.8 1.8L12 17.2l-1.8-4.6L5.4 10.8l4.8-1.8ZM18.4 15.6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z'
+  };
+  const ico = (name, cls) => `<svg class="sth-i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${PATHS[name] || PATHS.info}"/></svg>`;
+
+  const view = { tab: 'general', notice: '' };
+  let current = null;
+  const set = (patch) => Object.assign(view, patch || {});
+  const reset = () => { view.tab = 'general'; view.notice = ''; };
+
+  function read(s) {
+    current = s;
+    const p = prefs();
+    const slots = safe(() => JSON.parse(g.localStorage.getItem(FILES) || '[]'), []);
+    const removed = safe(() => g.TLCareerFiles.removed(g.localStorage), null);
+    const news = safe(() => g.TLWorldService.prefs(s), { muted: [], hidden: [] });
+    const topics = safe(() => g.TLWorldService.topics, []);
+    const careers = (Array.isArray(slots) ? slots : []).map((c) => ({
+      id: c.id,
+      name: (c.profile && c.profile.name) || 'Manager',
+      club: (c.club && c.club.name) || 'Unattached',
+      day: Number(c.day) || 0,
+      job: (c.profile && c.profile.job) || 'Manager',
+      current: c.id === s.id
+    }));
+    const full = safe(() => !!g.document.fullscreenElement, false);
+    const screen = {
+      w: safe(() => g.innerWidth, 0),
+      h: safe(() => g.innerHeight, 0),
+      dpr: safe(() => Math.round((g.devicePixelRatio || 1) * 100) / 100, 1),
+      full,
+      fullAvailable: safe(() => !!g.document.fullscreenEnabled, false)
+    };
+    return {
+      prefs: p, careers, removed: removed ? { id: removed.id, name: (removed.profile && removed.profile.name) || 'Manager', club: (removed.club && removed.club.name) || 'Unattached', day: Number(removed.day) || 0 } : null,
+      topics, muted: Array.isArray(news.muted) ? news.muted : [], hidden: Array.isArray(news.hidden) ? news.hidden : [],
+      soundMuted: safe(() => !!g.TLAudio.muted, false),
+      screen, name: (s.profile && s.profile.name) || 'Manager', job: (s.profile && s.profile.job) || 'Manager',
+      club: (s.club && s.club.name) || 'Unattached', day: Number(s.day) || 0,
+      cash: Number(s.cash) || 0, fund: Number(s.fund) || 0
+    };
+  }
+
+  /* ---------- pieces ---------- */
+  const head = (title, icon, extra) => `<header class="sth-head"><h3>${ico(icon)}${esc(title)}</h3>${extra || ''}</header>`;
+  const chip = (text, tone) => `<span class="sth-chip"${tone ? ` data-tone="${tone}"` : ''}>${esc(text)}</span>`;
+  const sw = (on, pref, onValue, offValue, label) => `<button type="button" class="sth-switch" role="switch" aria-checked="${on ? 'true' : 'false'}" aria-label="${esc(label)}" data-sth-pref="${pref}" data-sth-value="${on ? esc(offValue) : esc(onValue)}"><span aria-hidden="true"></span></button>`;
+  const btn = (act, label, cls) => `<button type="button" class="sth-btn${cls ? ' ' + cls : ''}" data-sth-act="${act}">${esc(label)}</button>`;
+  const line = (icon, label, control, note) => `<div class="sth-line">
+    <span class="sth-line-ico">${ico(icon)}</span>
+    <span class="sth-line-label">${esc(label)}${note ? `<small>${esc(note)}</small>` : ''}</span>
+    <span class="sth-line-ctl">${control}</span>
+  </div>`;
+  const tabBtn = (id, label, extra) => `<button type="button" class="${extra || 'sth-btn is-quiet'}" data-sth-tab="${id}">${esc(label)}${ico('chevron')}</button>`;
+
+  function slider(key, label, value, note) {
+    return `<label class="sth-slider">
+      <span class="sth-slider-top"><span>${esc(label)}</span><b data-sth-out="${key}">${value}%</b></span>
+      <input type="range" min="0" max="100" step="5" value="${value}" style="--p:${value}%" data-sth-range="${key}" aria-label="${esc(label)}">
+      ${note ? `<small>${esc(note)}</small>` : ''}
+    </label>`;
+  }
+
+  /* ---------- General ---------- */
+  function general(s, ctx) {
+    const p = ctx.prefs;
+    const simRows = [
+      ['shield', 'Injuries & recovery', 'Simulated', 'Squad and medical report'],
+      ['heart', 'Player morale & form', 'Daily', 'Dynamics and team talks'],
+      ['chart', 'Transfers & other clubs', 'Daily', 'Transfer centre and news'],
+      ['speaker', 'Media & supporters', 'Around fixtures', 'Inbox, press and social'],
+      ['cloud', 'World and district', 'Daily', 'World, district and radio']
+    ];
+    const prefTopics = ['Football', 'Transfers', 'Rivalries', 'Community', 'Economy'].filter((t) => ctx.topics.includes(t));
+    const silence = prefTopics.map((topic) => {
+      const on = !ctx.muted.includes(topic);
+      return `<div class="sth-topic">
+        <span>${esc(topic)}</span>
+        <button type="button" class="sth-switch" role="switch" aria-checked="${on ? 'true' : 'false'}" aria-label="${esc(topic)} stories" data-news-topic="${esc(topic)}"><span aria-hidden="true"></span></button>
+      </div>`;
+    }).join('');
+    const exp = [
+      ['career', 'Career', 'football first', 'Jobs and boards', 'career', 'trophy'],
+      ['life', 'Life & Legacy', 'the fuller life', 'Family and home', 'life', 'heart'],
+      ['club', 'Club', 'week to week', 'Squad and ground', 'club', 'shield']
+    ];
+    return `<div class="sth-top">
+      <article class="sth-card sth-hero">
+        <div class="sth-hero-art" aria-hidden="true">${art('overlook')}</div>
+        <div class="sth-hero-copy">
+          <small>Settings <span>·</span> Touchline 26</small>
+          <h2>Game<br>Settings</h2>
+          <p>Personalise your Touchline 26 experience to match the way you want to play. Everything here is stored on this device.</p>
+          <div class="sth-actions">${tabBtn('account', 'Career files')}${btn('fullscreen', ctx.screen.full ? 'Leave full screen' : 'Full screen', 'is-quiet')}</div>
+        </div>
+      </article>
+      <article class="sth-card">
+        ${head('Game Preferences', 'sliders', '<span class="sth-tag">This device</span>')}
+        <div class="sth-lines">
+          ${line('speaker', 'Audio levels', `<b>${p.master}%</b>`, 'Master and crowd')}
+          ${line('motion', 'Reduce motion', sw(p.motion === 'reduced', 'motion', 'reduced', 'full', 'Reduce motion'), 'Stops animation and parallax')}
+          ${line('brush', 'Background artwork', sw(p.scenes === 'on', 'scenes', 'on', 'off', 'Background artwork'), 'Scene photographs behind the desk')}
+          ${line('monitor', 'Full screen', `<b>${ctx.screen.full ? 'On' : 'Off'}</b>${btn('fullscreen', ctx.screen.full ? 'Exit' : 'Enter')}`, 'Uses the whole display')}
+        </div>
+        <p class="sth-note">Preferences apply immediately and survive a new career. Matchday sound still has its own control on the touchline.</p>
+      </article>
+      <article class="sth-card">
+        ${head('Simulation Options', 'shield')}
+        <ul class="sth-sim">${simRows.map(([icon, label, status, note]) => `<li>
+          <span class="sth-sim-ico">${ico(icon)}</span>
+          <span class="sth-sim-label">${esc(label)}<small>${esc(note)}</small></span>
+          ${chip(status, 'on')}
+        </li>`).join('')}</ul>
+        <p class="sth-note">One simulation model, always running. This build has no difficulty or injury switches; the world moves the same way for every manager.</p>
+      </article>
+    </div>
+    <div class="sth-mid">
+      <article class="sth-card sth-display">
+        ${head('Display & Graphics', 'monitor', tabBtn('display', 'Open'))}
+        <div class="sth-media" aria-hidden="true">${art('pitch')}<span>${ctx.screen.w} × ${ctx.screen.h}</span></div>
+        <div class="sth-lines">
+          ${line('monitor', 'Screen', `<b>${ctx.screen.w} × ${ctx.screen.h}</b>`)}
+          ${line('spark', 'Pixel ratio', `<b>${ctx.screen.dpr.toFixed(2)}</b>`)}
+          ${line('monitor', 'Display mode', `<b>${ctx.screen.full ? 'Full screen' : 'Windowed'}</b>${btn('fullscreen', ctx.screen.full ? 'Exit' : 'Enter')}`)}
+          ${line('motion', 'Motion', `<b>${p.motion === 'reduced' ? 'Reduced' : 'Full'}</b>`)}
+        </div>
+      </article>
+      <article class="sth-card sth-audio">
+        ${head('Audio', 'speaker', tabBtn('audio', 'Open'))}
+        <div class="sth-audio-body">
+          <div class="sth-audio-art" aria-hidden="true">${art('supporters')}</div>
+          <div class="sth-audio-sliders">
+            ${slider('master', 'Master volume', p.master)}
+            ${slider('crowd', 'Crowd atmosphere', p.crowd)}
+          </div>
+        </div>
+        <div class="sth-actions">${btn('test-sound', 'Test sound', 'is-quiet')}${btn('mute', ctx.soundMuted ? 'Unmute' : 'Mute', 'is-quiet')}</div>
+        <p class="sth-note">Procedural stadium sound. There is no music track in this build.</p>
+      </article>
+      <article class="sth-card sth-controls">
+        ${head('Controls', 'gamepad', tabBtn('controls', 'Open'))}
+        <div class="sth-keys">${[['Esc', 'Close'], ['Up / Down', 'Move'], ['Enter', 'Open'], ['Tab', 'Focus']].map(([key, action]) => `<div><kbd>${esc(key)}</kbd><span>${esc(action)}</span></div>`).join('')}</div>
+        <div class="sth-actions">${btn('search', 'Search the world')}${btn('fullscreen', 'Full screen', 'is-quiet')}</div>
+        <p class="sth-note">Pointer and touch work everywhere; the desk also answers to the keyboard.</p>
+      </article>
+    </div>
+    <div class="sth-bottom">
+      <article class="sth-card">
+        ${head('Notifications', 'bell', tabBtn('notifications', 'Open'))}
+        <div class="sth-topics">${silence}</div>
+        <p class="sth-note">Muted topics stop appearing in World news. Mail in the inbox is never filtered.</p>
+      </article>
+      <article class="sth-card">
+        ${head('Save & Load', 'save')}
+        <div class="sth-lines">
+          ${line('check', 'Auto-save', chip('On', 'good'), 'After every action')}
+          ${line('save', 'Local careers', `<b>${ctx.careers.length}</b>`, 'In this browser')}
+          ${line('cloud', 'Cloud locker', `<b>Optional</b>`, 'Needs a sign-in')}
+        </div>
+        <div class="sth-actions"><button type="button" class="sth-btn" data-cloud>Cloud locker</button>${btn('export', 'Export file', 'is-quiet')}</div>
+      </article>
+      <article class="sth-card">
+        ${head('Account & Data', 'user', tabBtn('account', 'Open'))}
+        <div class="sth-lines">
+          ${line('user', ctx.name, `<b>${esc(ctx.job)}</b>`)}
+          ${line('home', ctx.club, `<b>Day ${ctx.day}</b>`)}
+          ${line('lock', 'Recovery slot', `<b>${ctx.removed ? '1 career' : 'Empty'}</b>`)}
+        </div>
+        <div class="sth-actions">${btn('export-all', 'Back up now', 'is-quiet')}${btn('reset', 'Reset data', 'is-danger')}</div>
+      </article>
+      <article class="sth-card">
+        ${head('Experience', 'star')}
+        <div class="sth-exp">${exp.map(([id, title, tag, note, page, icon]) => `<button type="button" class="sth-exp-card" data-life="go" data-v="${page}">
+          <span class="sth-exp-ico">${ico(icon)}</span>
+          <b>${esc(title)}</b>
+          <small>${esc(tag)}</small>
+          <em>${esc(note)}</em>
+        </button>`).join('')}</div>
+      </article>
+    </div>`;
+  }
+
+  /* ---------- Simulation ---------- */
+  function simRoom(s, ctx) {
+    const ledger = [
+      ['matchday', 'Matchday', 'Every fixture', 'Event-by-event engine, referee and highlights', 'film'],
+      ['training', 'Training & development', 'Daily', 'Workload, sharpness and youth progress', 'trophy'],
+      ['transfers', 'Transfer market', 'Every morning', 'Other clubs bid, negotiate and settle', 'chart'],
+      ['morale', 'Morale & form', 'Daily', 'Dressing room, talks and results', 'heart'],
+      ['finance', 'Finance & wages', 'Weekly and monthly', 'Wages, bills, gate receipts and budgets', 'save'],
+      ['world', 'World & district', 'Daily', 'Radio, politics, community and weather', 'cloud']
+    ];
+    return `<div class="sth-room">
+      <div class="sth-room-main">
+        <article class="sth-card">
+          ${head('Simulation ledger', 'shield')}
+          <p class="sth-copy">Touchline 26 runs one model. These systems are simulated whether or not you open their screens, and nothing pauses when you close the desk.</p>
+          <ul class="sth-ledger">${ledger.map(([id, label, cadence, note, icon]) => `<li>
+            <span class="sth-sim-ico">${ico(icon)}</span>
+            <span class="sth-sim-label">${esc(label)}<small>${esc(note)}</small></span>
+            <span class="sth-ledger-cadence">${esc(cadence)}</span>
+            ${chip('Always on', 'on')}
+          </li>`).join('')}</ul>
+          <p class="sth-note">The ledger is read-only. It describes what the engine does, not what it could do.</p>
+        </article>
+        <article class="sth-card">
+          ${head('Matchday model', 'film')}
+          <div class="sth-mid-grid">
+            <div><h4>Event by event</h4><p>Every pass, shot and foul is simulated. Highlights are chosen on the touchline before kick-off.</p></div>
+            <div><h4>One referee</h4><p>Cards, penalties and VAR reviews come from the same official model across every competition.</p></div>
+            <div><h4>Consequences</h4><p>Injuries, suspensions and fitness carry into the next fixture and the morning after.</p></div>
+          </div>
+        </article>
+      </div>
+      <aside class="sth-room-side">
+        <article class="sth-card">
+          ${head('Not in this build', 'info')}
+          <p class="sth-copy">No difficulty switch. No injury or transfer sliders. No custom match length. The world is the same for everyone, so a career means the same thing in every save.</p>
+          <div class="sth-actions">${tabBtn('display', 'Display options')}</div>
+        </article>
+        <article class="sth-card">
+          ${head('Where it surfaces', 'search')}
+          <div class="sth-lines">
+            ${line('home', 'Today', '<b>The desk</b>', 'Morning report and due decisions')}
+            ${line('cloud', 'World', '<b>Radio and news</b>', 'Politics, food and city life')}
+            ${line('chart', 'Finance', '<b>Ledger</b>', 'Every payment that moved')}
+          </div>
+          <div class="sth-actions">${tabBtn('general', 'Back to general')}</div>
+        </article>
+      </aside>
+    </div>`;
+  }
+
+  /* ---------- Display ---------- */
+  function displayRoom(s, ctx) {
+    const p = ctx.prefs;
+    return `<div class="sth-room">
+      <div class="sth-room-main">
+        <article class="sth-card">
+          ${head('Display & Graphics', 'monitor')}
+          <div class="sth-media is-tall" aria-hidden="true">${art('pitch')}<span>${ctx.screen.w} × ${ctx.screen.h} · ${ctx.screen.dpr.toFixed(2)}×</span></div>
+          <div class="sth-lines">
+            ${line('monitor', 'Screen resolution', `<b>${ctx.screen.w} × ${ctx.screen.h}</b>`, 'The browser window, not a fixed setting')}
+            ${line('spark', 'Pixel ratio', `<b>${ctx.screen.dpr.toFixed(2)}</b>`, 'Sharpness of the display')}
+            ${line('monitor', 'Display mode', `<b>${ctx.screen.full ? 'Full screen' : 'Windowed'}</b>${btn('fullscreen', ctx.screen.full ? 'Exit' : 'Enter')}`, ctx.screen.fullAvailable ? 'Full screen is available' : 'This browser blocks full screen')}
+            ${line('motion', 'Reduce motion', sw(p.motion === 'reduced', 'motion', 'reduced', 'full', 'Reduce motion'), 'Stops transitions and animation')}
+            ${line('brush', 'Background artwork', sw(p.scenes === 'on', 'scenes', 'on', 'off', 'Background artwork'), 'Scene photographs behind the desk')}
+          </div>
+        </article>
+        <article class="sth-card">
+          ${head('What changes what', 'info')}
+          <div class="sth-mid-grid">
+            <div><h4>Resolution</h4><p>The desk fills the window at every size. At 860px wide the hub cards stack into one column.</p></div>
+            <div><h4>Motion</h4><p>Reduced motion removes transitions on this device. It does not change the match simulation.</p></div>
+            <div><h4>Artwork</h4><p>Turning artwork off leaves a plain dark desk with the same information and contrast.</p></div>
+          </div>
+        </article>
+      </div>
+      <aside class="sth-room-side">
+        <article class="sth-card">
+          ${head('Screen facts', 'search')}
+          <div class="sth-lines">
+            ${line('monitor', 'Viewport', `<b>${ctx.screen.w}px</b>`)}
+            ${line('spark', 'Device pixel ratio', `<b>${ctx.screen.dpr.toFixed(2)}</b>`)}
+            ${line('gamepad', 'Input', `<b>${safe(() => (g.matchMedia('(pointer: coarse)').matches ? 'Touch' : 'Pointer'), 'Pointer')}</b>`)}
+          </div>
+        </article>
+        <article class="sth-card">
+          ${head('Reset to defaults', 'refresh')}
+          <p class="sth-copy">Motion and artwork return to full on a fresh device. Reset everything in Account &amp; Data.</p>
+          <div class="sth-actions">${tabBtn('account', 'Account & data')}</div>
+        </article>
+      </aside>
+    </div>`;
+  }
+
+  /* ---------- Audio ---------- */
+  function audioRoom(s, ctx) {
+    const p = ctx.prefs;
+    return `<div class="sth-room">
+      <div class="sth-room-main">
+        <article class="sth-card">
+          ${head('Audio', 'speaker')}
+          <div class="sth-audio-hero" aria-hidden="true">${art('supporters')}</div>
+          <div class="sth-audio-sliders is-wide">
+            ${slider('master', 'Master volume', p.master, 'Everything the stadium engine plays')}
+            ${slider('crowd', 'Crowd atmosphere', p.crowd, 'The crowd bed under whistles and goals')}
+          </div>
+          <div class="sth-actions">${btn('test-sound', 'Test the whistle')}${btn('mute', ctx.soundMuted ? 'Unmute' : 'Mute now', 'is-quiet')}</div>
+          <p class="sth-note">Sound is generated live in the browser, never streamed. It starts after your first click, as browsers require.</p>
+        </article>
+        <article class="sth-card">
+          ${head('What you hear', 'film')}
+          <div class="sth-mid-grid">
+            <div><h4>Crowd</h4><p>Brown noise through a low-pass filter, with a slow swell and a lift on danger.</p></div>
+            <div><h4>Whistle</h4><p>Kick-off, half time, full time and fouls are synthesised with a short tremolo.</p></div>
+            <div><h4>No music</h4><p>This build has no soundtrack or menu music. The matchday page has its own mute button.</p></div>
+          </div>
+        </article>
+      </div>
+      <aside class="sth-room-side">
+        <article class="sth-card">
+          ${head('Levels', 'sliders')}
+          <div class="sth-lines">
+            ${line('speaker', 'Master', `<b>${p.master}%</b>`)}
+            ${line('cloud', 'Crowd', `<b>${p.crowd}%</b>`)}
+            ${line('film', 'Music', '<b>None</b>')}
+          </div>
+          <p class="sth-note">Levels apply the next time the engine starts. Muting on the touchline does not change these values.</p>
+        </article>
+        <article class="sth-card">
+          ${head('A quiet desk', 'info')}
+          <p class="sth-copy">Set master to zero for a silent desk. The crowd slider alone only removes the ambience, not the whistle.</p>
+          <div class="sth-actions">${tabBtn('general', 'Back to general')}</div>
+        </article>
+      </aside>
+    </div>`;
+  }
+
+  /* ---------- Controls ---------- */
+  function controlsRoom(s, ctx) {
+    const shortcuts = [
+      ['Escape', 'Close a menu, dialog or search', 'Works on every screen'],
+      ['Arrow up / down', 'Move through search results and the navigation palette', 'Focus must be inside the list'],
+      ['Enter', 'Open the focused result or confirm the focused control', 'Same as a click'],
+      ['Space', 'Activate a focused control or pick an atlas country', 'Standard browser behaviour'],
+      ['Tab / Shift+Tab', 'Move focus forward or back', 'Every control is reachable'],
+    ];
+    return `<div class="sth-room">
+      <div class="sth-room-main">
+        <article class="sth-card">
+          ${head('Keyboard & Mouse', 'keyboard')}
+          <div class="sth-shortcuts">${shortcuts.map(([key, what, note]) => `<div class="sth-shortcut">
+            <kbd>${esc(key)}</kbd>
+            <span><b>${esc(what)}</b><small>${esc(note)}</small></span>
+          </div>`).join('')}</div>
+          <p class="sth-note">The desk does not rebind keys. These are the bindings the whole game shares.</p>
+        </article>
+        <article class="sth-card">
+          ${head('Pointer and touch', 'gamepad')}
+          <div class="sth-mid-grid">
+            <div><h4>Click</h4><p>Every card, tab and toggle is a real button with a visible focus ring.</p></div>
+            <div><h4>Scroll</h4><p>Long rooms scroll inside the desk frame; the top bar and rail stay put.</p></div>
+            <div><h4>Touch</h4><p>At 860px the layout stacks, tabs scroll sideways and targets stay at least 44px tall.</p></div>
+          </div>
+          <div class="sth-actions">${btn('search', 'Try the search')}${btn('fullscreen', 'Full screen', 'is-quiet')}</div>
+        </article>
+      </div>
+      <aside class="sth-room-side">
+        <article class="sth-card">
+          ${head('Quick actions', 'spark')}
+          <div class="sth-lines">
+            ${line('search', 'Search', btn('search', 'Open'))}
+            ${line('monitor', 'Full screen', btn('fullscreen', ctx.screen.full ? 'Exit' : 'Enter'))}
+            ${line('gear', 'Settings', `<b>This page</b>`)}
+          </div>
+        </article>
+        <article class="sth-card">
+          ${head('A note on the shell', 'info')}
+          <p class="sth-copy">The rail, top bar and news ticker are fixed parts of the desk. There is no controller mapping or touch layout editor in this build.</p>
+        </article>
+      </aside>
+    </div>`;
+  }
+
+  /* ---------- Notifications ---------- */
+  function notificationsRoom(s, ctx) {
+    return `<div class="sth-room">
+      <div class="sth-room-main">
+        <article class="sth-card">
+          ${head('World news topics', 'bell')}
+          <p class="sth-copy">Muted topics disappear from the radio feed in World. The stories are still simulated; you simply stop being shown them.</p>
+          <div class="sth-topic-grid">${ctx.topics.map((topic) => {
+            const on = !ctx.muted.includes(topic);
+            return `<div class="sth-topic is-card">
+              <span class="sth-topic-name">${esc(topic)}<small>${on ? 'Shown in the feed' : 'Muted on this career'}</small></span>
+              <button type="button" class="sth-switch" role="switch" aria-checked="${on ? 'true' : 'false'}" aria-label="${esc(topic)} stories" data-news-topic="${esc(topic)}"><span aria-hidden="true"></span></button>
+            </div>`;
+          }).join('')}</div>
+          <p class="sth-note">Topic choices belong to this career, not to the device. A new manager starts with everything on.</p>
+        </article>
+        <article class="sth-card">
+          ${head('Hidden stories', 'film')}
+          ${ctx.hidden.length ? `<ul class="sth-hidden">${ctx.hidden.map((story) => `<li>
+            <span>${esc(story.label || story.title || 'Story')}</span>
+            <button type="button" class="sth-btn is-quiet" data-show-story="${esc(story.id)}" data-story-label="${esc(story.label || story.title || '')}">Show again</button>
+          </li>`).join('')}</ul>` : `<p class="sth-none">No story has been hidden. Use Hide on a story in World news to keep it out of the feed.</p>`}
+          <div class="sth-actions">${btn('go-social', 'Open world news')}</div>
+        </article>
+      </div>
+      <aside class="sth-room-side">
+        <article class="sth-card">
+          ${head('What cannot be switched off', 'info')}
+          <p class="sth-copy">Club mail, board decisions and contract notices always arrive in the inbox. They are decisions, not a feed, so there is no filter for them.</p>
+        </article>
+        <article class="sth-card">
+          ${head('Feed now', 'spark')}
+          <div class="sth-lines">
+            ${line('bell', 'Topics muted', `<b>${ctx.muted.length} of ${ctx.topics.length}</b>`)}
+            ${line('film', 'Stories hidden', `<b>${ctx.hidden.length}</b>`)}
+          </div>
+          <div class="sth-actions">${tabBtn('general', 'Back to general')}</div>
+        </article>
+      </aside>
+    </div>`;
+  }
+
+  /* ---------- Account ---------- */
+  function accountRoom(s, ctx) {
+    return `<div class="sth-room">
+      <div class="sth-room-main">
+        <article class="sth-card">
+          ${head('Career files on this device', 'save')}
+          <p class="sth-copy">Every career is stored in this browser. Cloud saves are optional and never replace the local file unless you ask.</p>
+          <ul class="sth-careers">${ctx.careers.length ? ctx.careers.map((c) => `<li>
+            <span class="sth-sim-ico">${ico('user')}</span>
+            <span class="sth-sim-label">${esc(c.name)}<small>${esc(c.club)} · day ${c.day}</small></span>
+            ${c.current ? chip('Playing', 'good') : ''}
+            <button type="button" class="sth-btn is-danger is-small" data-sth-act="remove" data-sth-id="${esc(c.id)}">Delete</button>
+          </li>`).join('') : '<li class="sth-none">No career file is stored here.</li>'}</ul>
+          <div class="sth-actions">${btn('export-all', 'Back up all files')}${btn('main-menu', 'Main menu', 'is-quiet')}</div>
+        </article>
+        <article class="sth-card">
+          ${head('Save & load', 'download')}
+          <div class="sth-lines">
+            ${line('download', 'Export', btn('export', 'This career'), 'A JSON file you can keep')}
+            ${line('upload', 'Import', '<label class="sth-file"><span>Choose file</span><input type="file" accept="application/json,.json" data-sth-import></label>', 'Merges careers by id')}
+            ${line('refresh', 'Recovery slot', ctx.removed ? `${esc(ctx.removed.name)} ${btn('restore', 'Restore')}` : '<b>Empty</b>', 'One deleted career can come back')}
+          </div>
+          <p class="sth-note">Importing replaces a career only when the file has the same id. Nothing is uploaded.</p>
+        </article>
+        <article class="sth-card">
+          ${head('Cloud and account', 'cloud')}
+          <div class="sth-lines">
+            ${line('cloud', 'Cloud locker', '<button type="button" class="sth-btn" data-cloud>Open</button>', 'Sign in to upload or continue elsewhere')}
+            ${line('user', 'Manager', `<b>${esc(ctx.name)}</b>`, `${esc(ctx.job)} · ${esc(ctx.club)}`)}
+            ${line('lock', 'Local data', `<b>${ctx.careers.length} ${ctx.careers.length === 1 ? 'career' : 'careers'}</b>`, 'Preferences are separate')}
+          </div>
+          <div class="sth-actions">${btn('main-menu', 'Return to main menu', 'is-quiet')}</div>
+        </article>
+      </div>
+      <aside class="sth-room-side">
+        <article class="sth-card is-danger-card">
+          ${head('Reset game data', 'trash')}
+          <p class="sth-copy">Removes every career in this browser, the recovery slot and the device preferences. Cloud saves are untouched. This cannot be undone.</p>
+          <div class="sth-actions">${btn('reset', 'Reset this device', 'is-danger')}${btn('export-all', 'Back up first', 'is-quiet')}</div>
+        </article>
+        <article class="sth-card">
+          ${head('Current career', 'chart')}
+          <div class="sth-lines">
+            ${line('home', 'Club', `<b>${esc(ctx.club)}</b>`)}
+            ${line('save', 'Day', `<b>${ctx.day}</b>`)}
+            ${line('speaker', 'Wallet', `<b>${money(ctx.cash)}</b>`, 'Personal cash')}
+            ${line('shield', 'Treasury', `<b>${money(ctx.fund)}</b>`, 'Club funds')}
+          </div>
+        </article>
+      </aside>
+    </div>`;
+  }
+
+  function render(s) {
+    const ctx = read(s);
+    const body = view.tab === 'sim' ? simRoom(s, ctx)
+      : view.tab === 'display' ? displayRoom(s, ctx)
+        : view.tab === 'audio' ? audioRoom(s, ctx)
+          : view.tab === 'controls' ? controlsRoom(s, ctx)
+            : view.tab === 'notifications' ? notificationsRoom(s, ctx)
+              : view.tab === 'account' ? accountRoom(s, ctx)
+                : general(s, ctx);
+    const tabs = TABS.map(([id, label]) => `<button type="button" data-sth-tab="${id}" aria-pressed="${view.tab === id}" aria-current="${view.tab === id ? 'page' : 'false'}">${esc(label)}</button>`).join('');
+    const chips = [
+      `${ico('speaker')}${ctx.prefs.master}% audio`,
+      `${ico('save')}${ctx.careers.length} ${ctx.careers.length === 1 ? 'career' : 'careers'}`,
+      `${ico('monitor')}${ctx.screen.full ? 'Full screen' : `${ctx.screen.w} px`}`
+    ].join('');
+    return `<section class="sth" aria-label="Settings">
+      <div class="sth-scene" aria-hidden="true">${art('hero')}</div>
+      <div class="sth-in">
+        <header class="sth-page-head">
+          <div class="sth-title"><h1>Settings</h1><p>Game Preferences · Save &amp; Load · Experience · Display · Audio · Controls</p></div>
+          <div class="sth-chips">${chips}</div>
+          <nav class="sth-tabs" aria-label="Settings sections">${tabs}</nav>
+        </header>
+        ${view.notice ? `<p class="sth-status" role="status">${esc(view.notice)}</p>` : ''}
+        ${body}
+      </div>
+    </section>`;
+  }
+
+  /* ---------- actions ---------- */
+  function download(name, text) {
+    const blob = new Blob([text], { type: 'application/json' });
+    const a = g.document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.rel = 'noopener';
+    g.document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+  const stamp = () => new Date().toISOString().slice(0, 10);
+
+  function exportCareer(s) {
+    download(`touchline-${(s.profile.name || 'manager').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${stamp()}.json`, JSON.stringify({ format: 2, kind: 'touchline-manager', exported: new Date().toISOString(), career: s }, null, 2));
+  }
+  function exportAll() {
+    const slots = safe(() => JSON.parse(g.localStorage.getItem(FILES) || '[]'), []);
+    download(`touchline-careers-${stamp()}.json`, JSON.stringify({ format: 2, kind: 'touchline-careers', exported: new Date().toISOString(), careers: slots }, null, 2));
+  }
+  function importCareers(text) {
+    const data = JSON.parse(text);
+    const raw = Array.isArray(data) ? data
+      : data && data.kind === 'touchline-careers' ? data.careers
+        : data && data.kind === 'touchline-manager' ? [data.career]
+          : data && data.career ? [data.career]
+            : data && data.id ? [data] : [];
+    const list = (Array.isArray(raw) ? raw : []).filter((c) => c && typeof c === 'object' && typeof c.id === 'string' && c.profile && typeof c.day === 'number');
+    if (!list.length) throw Error('That file does not contain a Touchline 26 career.');
+    const slots = safe(() => JSON.parse(g.localStorage.getItem(FILES) || '[]'), []);
+    const byId = new Map((Array.isArray(slots) ? slots : []).map((c) => [c.id, c]));
+    for (const career of list) byId.set(career.id, career);
+    g.localStorage.setItem(FILES, JSON.stringify([...byId.values()]));
+    return list.length;
+  }
+
+  async function confirmAction(message, title, accept) {
+    if (g.TLCareerFiles && g.TLCareerFiles.confirm) return g.TLCareerFiles.confirm(message, title, accept);
+    return g.confirm(message);
+  }
+
+  function bind(root, change, draw) {
+    root.addEventListener('click', async (ev) => {
+      const tab = ev.target.closest && ev.target.closest('[data-sth-tab]');
+      if (tab) { view.tab = tab.dataset.sthTab; view.notice = ''; draw(); return; }
+
+      const pref = ev.target.closest && ev.target.closest('[data-sth-pref]');
+      if (pref) {
+        const key = pref.dataset.sthPref;
+        const value = pref.dataset.sthValue;
+        safe(() => g.TLPrefs.set(key, key === 'master' || key === 'crowd' ? Number(value) : value));
+        draw();
+        return;
+      }
+
+      const act = ev.target.closest && ev.target.closest('[data-sth-act]');
+      if (!act) return;
+      const action = act.dataset.sthAct;
+
+      if (action === 'fullscreen') {
+        try {
+          if (g.document.fullscreenElement) await g.document.exitFullscreen();
+          else if (g.document.fullscreenEnabled) await g.document.documentElement.requestFullscreen();
+        } catch { view.notice = 'This browser did not allow full screen.'; }
+        setTimeout(draw, 120);
+        return;
+      }
+      if (action === 'test-sound') {
+        safe(() => { g.TLAudio.init(); g.TLAudio.resume(); g.TLAudio.whistle(false); });
+        view.notice = 'Whistle played at the current levels.';
+        draw();
+        return;
+      }
+      if (action === 'mute') {
+        const wasMuted = safe(() => !!g.TLAudio.muted, false);
+        safe(() => { g.TLAudio.init(); g.TLAudio.setMuted(!wasMuted); });
+        view.notice = wasMuted ? 'Stadium sound is back on.' : 'Stadium sound muted. The matchday speaker turns it back on too.';
+        draw();
+        return;
+      }
+      if (action === 'search') {
+        const blob = g.document.querySelector('.hc-global-search');
+        const button = blob && blob.querySelector('button');
+        if (button) button.click();
+        else safe(() => g.document.getElementById('globalEntitySearch').focus());
+        return;
+      }
+      if (action === 'export') { if (current) { exportCareer(current); view.notice = 'Career file exported as JSON.'; draw(); } return; }
+      if (action === 'export-all') { exportAll(); view.notice = 'Career files exported as JSON.'; draw(); return; }
+      if (action === 'main-menu') { const b = g.document.getElementById('newManager'); if (b) b.click(); else g.location.reload(); return; }
+      if (action === 'go-social') { const b = g.document.querySelector('[data-life="go"][data-v="social"]'); if (b) b.click(); return; }
+      if (action === 'reset') {
+        if (!await confirmAction('Delete every local career, the recovery slot and the device preferences? Cloud saves stay. This cannot be undone.', 'Reset game data', 'Delete everything')) return;
+        safe(() => { g.localStorage.removeItem(FILES); g.localStorage.removeItem('touchline.careers.removed.v1'); g.localStorage.removeItem('touchline.recent.v2'); g.localStorage.removeItem('touchline.prefs.v1'); });
+        g.location.reload(); return;
+      }
+      if (action === 'remove') {
+        const id = act.dataset.sthId;
+        if (!await confirmAction('Delete this career from this browser? Cloud saves stay. It is kept in the recovery slot until another career is deleted.', 'Delete career', 'Delete')) return;
+        try { g.TLCareerFiles.remove(g.localStorage, id); g.location.reload(); } catch (err) { view.notice = err.message; draw(); }
+        return;
+      }
+      if (action === 'restore') {
+        if (!ctxRemoved()) return;
+        const removed = safe(() => g.TLCareerFiles.removed(g.localStorage), null);
+        if (!await confirmAction(`Restore ${(removed && removed.profile && removed.profile.name) || 'the deleted career'} to this device?`, 'Restore career', 'Restore')) return;
+        try { g.TLCareerFiles.restore(g.localStorage, removed.id); g.location.reload(); } catch (err) { view.notice = err.message; draw(); }
+        return;
+      }
+    });
+
+    function ctxRemoved() { return !!safe(() => g.TLCareerFiles.removed(g.localStorage), null); }
+
+    root.addEventListener('input', (ev) => {
+      const range = ev.target.closest && ev.target.closest('[data-sth-range]');
+      if (!range) return;
+      const key = range.dataset.sthRange;
+      const value = Math.max(0, Math.min(100, Number(range.value) || 0));
+      safe(() => g.TLPrefs.set(key, value));
+      range.style.setProperty('--p', value + '%');
+      const out = root.querySelector(`[data-sth-out="${key}"]`);
+      if (out) out.textContent = value + '%';
+    });
+
+    root.addEventListener('change', async (ev) => {
+      if (!ev.target.matches || !ev.target.matches('[data-sth-import]')) return;
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const count = importCareers(text);
+        view.notice = `Imported ${count} ${count === 1 ? 'career' : 'careers'}. It is in the career list now.`;
+        draw();
+      } catch (err) {
+        view.notice = 'Import failed: ' + err.message;
+        draw();
+      }
+    });
+  }
+
+  g.TLSettingsHub = { render, bind, set, reset, view, read };
+})(window);
+
+;
 /* ===== list-pager.js ===== */
 /* Long lists say how many rows exist and show them a page at a time instead of hiding the rest. */
 (function (g) {
@@ -35872,7 +37027,7 @@ function views(updates=[]){const p=s.profile,roster=s.roster.map(id=>W.pool.find
  case 'club':return g.TLClubHub?.render?g.TLClubHub.render(s):g.TLClubProfile?.render?g.TLClubProfile.render(s):card(clubName,club?`${esc(club.emblem)} ${esc(club.nick)}`:'No club');
  case 'create':return card('National FA · club founding',g.TLFAHearing.application(s))+(s.worldVersion?g.TLFAHearing.render(s):'');case 'faOffice':return card('National FA · licensing & discipline',g.TLFAOffice.render(s));
  case 'vision':return g.TLBoardroom.render(s,board)+(club?careerDesk():'');
- case 'finance':return g.TLFinanceHub.render(s);case 'assets':return g.TLAssetsHub.render(s);
+ case 'finance':return g.TLFinanceHub.render(s);case 'assets':return g.TLAssetsHub.render(s);case 'settings':return g.TLSettingsHub.render(s);
  default:return card('Manager’s Office',btn('go','Home','home'));}}
 function player(x){return `<details open><summary>${esc(x.name)} · ${x.pos} · age ${x.age}</summary><p>${x.nation} · estimated value ${x.value}</p><p>${Object.entries(x.attrs).map(([a,v])=>`${esc(a)} ${v}`).join(' · ')}</p></details>`;}
 function mountGlobalSearch(root){const old=root.querySelector('.hc-search');if(old?.tagName==='BUTTON')old.outerHTML='<div class="hc-tool hc-search hc-global-search"><svg class="hc-icon" aria-hidden="true"><use href="#hc-i-search"/></svg><input id="globalEntitySearch" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="globalSearchResults" aria-haspopup="dialog" autocomplete="off" placeholder="Search game…" aria-label="Search players, clubs, managers, agents, nations and competitions"><div id="globalSearchResults" class="hc-global-results" role="dialog" aria-label="Search results" hidden></div></div>';}
@@ -35931,7 +37086,7 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  function kitFields(title){return [...root.querySelectorAll('[data-kit-id]')].filter(i=>i.dataset.kitList===title)}
  function kitBox(title){return [...root.querySelectorAll('[data-kit-box]')].find(x=>x.dataset.kitList===title)}
  function shirtChoices(el){return Object.fromEntries((Array.isArray(el)?el:[...el.querySelectorAll('[data-kit-id]')]).filter(i=>i.value&&!i.disabled).map(i=>[i.dataset.kitId,Number(i.value)]));}
- g.TLBoardRoom.bind(root,change,draw);g.TLTacticsOffice.bind(root,change,draw);g.TLClubHub.bind(root,change,draw);g.TLWorldHub.bind(root,change,draw);g.TLLifeHub.bind(root,change,draw);g.TLCareerHub.bind(root,change,draw);g.TLRelationshipsHub.bind(root,change,draw);g.TLFinanceHub.bind(root,change,draw);g.TLAssetsHub.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.dataset.post){organiser[e.target.dataset.post]=e.target.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
+ g.TLBoardRoom.bind(root,change,draw);g.TLTacticsOffice.bind(root,change,draw);g.TLClubHub.bind(root,change,draw);g.TLWorldHub.bind(root,change,draw);g.TLLifeHub.bind(root,change,draw);g.TLCareerHub.bind(root,change,draw);g.TLRelationshipsHub.bind(root,change,draw);g.TLFinanceHub.bind(root,change,draw);g.TLAssetsHub.bind(root,change,draw);g.TLSettingsHub.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.dataset.post){organiser[e.target.dataset.post]=e.target.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
  const desk=$('clubPage'),rail=desk.querySelector('.mail-layout>aside'),readerStep=b.hasAttribute('data-read-mail'),back=b.dataset.mail==='list',fromAlert=b.hasAttribute('data-update-mail');
  const railTop=rail?.scrollTop||0,outer=desk.scrollTop;
  if(!back&&!readerStep&&!fromAlert)mailPlace={rail:railTop,outer,id:b.dataset.mail};
