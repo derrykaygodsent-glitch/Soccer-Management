@@ -1,0 +1,598 @@
+/* ---------------------------------------------------------------------------
+   The desk skin: every room that predates the hub design inherits one surface.
+   Scoped to .ds-legacy, which only the older rooms receive. Hub screens
+   (Assets, Settings, Club, World, Life, Career, Relationships, Finance, squad,
+   tactics, the manager's office) keep their own sheets untouched.
+   --------------------------------------------------------------------------- */
+
+.ds-legacy {
+  --ds-ink: #f7f0e8;
+  --ds-soft: #c9b8aa;
+  --ds-mute: #9d8c80;
+  --ds-line: rgba(255, 236, 220, .1);
+  --ds-line-2: rgba(255, 236, 220, .18);
+  --ds-card: linear-gradient(180deg, rgba(35, 24, 27, .9), rgba(19, 13, 15, .94));
+  --ds-solid: #1c1417;
+  --ds-inset: #120d0f;
+  --ds-red: #e4202e;
+  color: var(--ds-ink);
+  font-size: 13px;
+}
+.ds-legacy :is(h1, h2, h3, h4) { color: var(--ds-ink); letter-spacing: -.012em; }
+.ds-legacy :is(p, li, dd, dt, td) { color: var(--ds-soft); }
+.ds-legacy :is(small, time, .fm-kicker, .tl-label, .cp-muted) { color: var(--ds-mute); }
+.ds-legacy a { color: var(--ds-ink); }
+.ds-legacy :is(button, [tabindex]):focus-visible { outline: 2px solid var(--ds-red); outline-offset: 2px; }
+
+/* ---- the shared page head for rooms that never had one ------------------- */
+.ds-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px 16px;
+  padding: 2px 2px 0;
+}
+.ds-head small {
+  display: block;
+  font: 700 10px/1.2 var(--ui-font-ui);
+  letter-spacing: var(--ui-tracking-label, .09em);
+  text-transform: uppercase;
+  color: var(--ui-accent);
+}
+.ds-head h1 {
+  margin: 4px 0 0;
+  font: italic 800 27px/1 var(--ui-font-display, var(--ui-font-ui));
+  letter-spacing: -.015em;
+  color: #fff;
+}
+.ds-head p { margin: 4px 0 0; font: 500 11.5px/1.35 var(--ui-font-ui); color: var(--ds-soft); }
+.ds-head-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.ds-head-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 236, 220, .15);
+  border-radius: 999px;
+  background: rgba(255, 236, 220, .04);
+  font: 600 10.5px/1.2 var(--ui-font-ui);
+  color: var(--ds-soft);
+  white-space: nowrap;
+}
+
+/* ---- heroes become the same band as the hubs ----------------------------- */
+.ds-legacy :is(.org-cover, .comp-band, .tc-hero, .pulse-mast, .atlas-head,
+  .legacy-hero, .history-hero, .mp-hero, .rec-banner, .kit-band, .work-band,
+  .luma-cover, .tl-match-hero, .tl-social-cover) {
+  border: 1px solid var(--ds-line);
+  border-radius: 18px;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, .3);
+  background-color: #171012;
+}
+.ds-legacy :is(.org-cover, .comp-band, .tc-hero, .pulse-mast, .atlas-head,
+  .legacy-hero, .history-hero, .mp-hero, .rec-banner, .kit-band, .work-band,
+  .luma-cover) h1,
+.ds-legacy :is(.org-cover, .comp-band, .tc-hero, .pulse-mast, .atlas-head,
+  .legacy-hero, .history-hero, .mp-hero, .rec-banner, .kit-band, .work-band,
+  .luma-cover) h2 {
+  font-family: var(--ui-font-display, var(--ui-font-ui));
+  font-style: italic;
+  letter-spacing: -.01em;
+  color: #fff;
+}
+.ds-legacy :is(.org-cover, .comp-band, .tc-hero, .pulse-mast, .atlas-head,
+  .legacy-hero, .history-hero, .mp-hero, .rec-banner, .kit-band, .work-band,
+  .luma-cover) small { color: rgba(255, 236, 220, .72); }
+.ds-legacy :is(.org-cover, .comp-band, .tc-hero, .pulse-mast, .atlas-head,
+  .legacy-hero, .history-hero, .mp-hero, .rec-banner, .kit-band, .work-band,
+  .luma-cover) :is(h1, h2, p, strong, b) { text-shadow: 0 2px 18px rgba(0, 0, 0, .35); }
+
+/* ---- one card language --------------------------------------------------- */
+.ds-legacy :is(article, .org-agenda, .mail-body, .mail-layout > aside, .inbox-context-card,
+  .mp-card, .legacy-card, .history-card, .dv-card, .shift-card, .rec-box, .comp-board,
+  .people-summary, .tc-empty, .job-offer-card, .planner-card, .press-briefing,
+  .staff-report-empty, .dossier-results, .dossier-result, .cal, .appointment-book) {
+  border-radius: 16px;
+  border: 1px solid var(--ds-line);
+  background: var(--ds-card);
+}
+.ds-legacy > .cc-card { border: 0; background: none; padding: 0; }
+.ds-legacy :is(.cp-kpis > *, .tc-business > *, .venture-kpis > *, .mp-facts > *) { border-radius: 14px; }
+
+/* Nested cards inside a card lose the second frame. */
+.ds-legacy :is(article, .org-agenda) :is(article, .org-agenda) {
+  background: rgba(255, 236, 220, .03);
+  box-shadow: none;
+}
+
+/* ---- section heads inside rooms ----------------------------------------- */
+.ds-legacy :is(.org-agenda > h3, .org h3, .cp-kpis + h3) { letter-spacing: -.015em; }
+.ds-legacy :is(.org-cover h2, .org h2) { font-size: clamp(24px, 3vw, 34px); margin: 4px 0 6px; }
+.ds-legacy :is(.org h3) { font-size: 15.5px; }
+
+/* ---- buttons ------------------------------------------------------------ */
+.ds-legacy :is(.cc-btn, .rec-btn, .guide-jump, .inbox-icon-button, .reader-nav-button,
+  .org-actions button, .org-agenda > button, .mail-tools button, .cal-tools button,
+  .cp-next, .history-chip, .work-line button) {
+  min-height: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--ds-line-2);
+  border-radius: 10px;
+  background: rgba(255, 236, 220, .05);
+  color: var(--ds-ink);
+  font: 600 12px/1.2 var(--ui-font-ui);
+  box-shadow: none;
+}
+.ds-legacy :is(.cc-btn, .rec-btn, .guide-jump, .inbox-icon-button, .reader-nav-button,
+  .org-actions button, .org-agenda > button, .cal-tools button, .cp-next):hover {
+  background: rgba(255, 236, 220, .11);
+  border-color: rgba(255, 236, 220, .26);
+}
+.ds-legacy :is(.cc-btn-outline) { background: transparent; }
+.ds-legacy :is(.cc-btn.is-primary, .cc-btn-primary, .is-primary, .cc-btn[aria-pressed="true"]) {
+  background: linear-gradient(96deg, #a8111d, var(--ds-red) 62%, #f0313d);
+  border-color: transparent;
+  color: #fff4f1;
+}
+.ds-legacy .org-actions button:first-child {
+  background: linear-gradient(96deg, #a8111d, var(--ds-red) 62%, #f0313d);
+  border-color: transparent;
+  color: #fff4f1;
+}
+.ds-legacy .inbox-icon-button, .ds-legacy .reader-nav-button { width: 32px; height: 32px; padding: 0; }
+
+/* ---- inputs ------------------------------------------------------------- */
+.ds-legacy :is(input, select, textarea) {
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--ds-line-2);
+  border-radius: 9px;
+  background: var(--ds-inset);
+  color: var(--ds-ink);
+  font: 500 12px/1.3 var(--ui-font-ui);
+}
+.ds-legacy :is(input, select, textarea):focus-visible { outline: 2px solid var(--ds-red); outline-offset: 1px; }
+.ds-legacy :is(input, textarea)::placeholder { color: #8a7a6f; }
+
+/* ---- tabs and chips ----------------------------------------------------- */
+.ds-legacy :is(.comp-tab, .dossier-tab, .tc-tabs button, .fm-inbox-tabs button,
+  .mp-tabs button, .comp-tabs button) {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ds-soft);
+  font: 600 11.5px/1.2 var(--ui-font-ui);
+  padding: 6px 12px;
+}
+.ds-legacy :is(.comp-tab, .dossier-tab, .tc-tabs button, .fm-inbox-tabs button,
+  .mp-tabs button, .comp-tabs button):hover { background: rgba(255, 236, 220, .07); color: var(--ds-ink); }
+.ds-legacy :is(.comp-tab, .dossier-tab, .tc-tabs button, .fm-inbox-tabs button,
+  .mp-tabs button, .comp-tabs button)[aria-pressed="true"],
+.ds-legacy :is(.comp-tab, .dossier-tab, .tc-tabs button, .fm-inbox-tabs button,
+  .mp-tabs button, .comp-tabs button)[aria-current="page"] {
+  background: rgba(228, 32, 46, .16);
+  border-color: rgba(228, 32, 46, .5);
+  color: #ffd9d4;
+}
+.ds-legacy :is(.cc-tag, .dv-tag, .history-chip, .comp-code, .attention-tag, .tl-status) {
+  border-radius: 999px;
+  border: 1px solid var(--ds-line-2);
+  background: rgba(255, 236, 220, .05);
+  color: var(--ds-soft);
+  font: 700 9.5px/1.1 var(--ui-font-ui);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ---- tables ------------------------------------------------------------- */
+.ds-legacy :is(table) { font-size: 12px; }
+.ds-legacy :is(th) {
+  color: var(--ds-mute);
+  font: 700 10px/1.2 var(--ui-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.ds-legacy :is(td) { color: var(--ds-soft); }
+.ds-legacy :is(th, td) { border-color: rgba(255, 236, 220, .07); }
+.ds-legacy :is(.directory-scroll, .comp-scroll, .rec-board, .player-directory) {
+  border: 1px solid var(--ds-line);
+  border-radius: 14px;
+  overflow: auto;
+}
+.ds-legacy :is(.directory-scroll, .comp-scroll) > table { border-collapse: separate; border-spacing: 0; }
+.ds-legacy :is(.directory-scroll, .comp-scroll) :is(tbody tr:hover) { background: rgba(255, 236, 220, .04); }
+
+/* ---- the desk briefing becomes one calm strip --------------------------- */
+.ds-legacy .arrival-brief {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--ds-line);
+  border-radius: 14px;
+  background: rgba(255, 236, 220, .035);
+}
+.ds-legacy .arrival-brief > small { font: 700 9.5px/1 var(--ui-font-ui); letter-spacing: .1em; }
+.ds-legacy .arrival-brief > h3 { margin: 0; font: 600 12px/1.2 var(--ui-font-ui); color: var(--ds-ink); }
+.ds-legacy .arrival-brief ul { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.ds-legacy .arrival-brief li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 4px 9px;
+  border: 1px solid var(--ds-line);
+  border-radius: 999px;
+  background: rgba(255, 236, 220, .04);
+  color: var(--ds-soft);
+  font-size: 11px;
+}
+.ds-legacy .arrival-brief li button { padding: 0; border: 0; background: none; color: var(--ds-ink); font: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.ds-legacy .arrival-more {
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--ds-line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ds-soft);
+  font: 600 11px/1.2 var(--ui-font-ui);
+}
+.ds-legacy .arrival-more:hover { background: rgba(255, 236, 220, .08); color: var(--ds-ink); }
+.ds-legacy .arrival-brief details > summary { padding: 2px 0; color: var(--ds-mute); font-size: 11px; }
+.ds-legacy .arrival-brief details > ul { margin-top: 6px; }
+
+/* ---- the mail room fills the desk --------------------------------------- */
+.ds-legacy .inbox {
+  min-height: calc(100dvh - 178px);
+  grid-template-rows: auto minmax(0, 1fr);
+  border: 1px solid var(--ds-line);
+  border-radius: 18px;
+  background: #140e10;
+}
+.ds-legacy .inbox .mail-layout { height: 100%; }
+.ds-legacy .inbox .inbox-message-column,
+.ds-legacy .inbox .inbox-reader { max-height: none; }
+.ds-legacy .inbox .mail-layout { background: rgba(255, 236, 220, .08); }
+.ds-legacy .inbox-titlebar { background: linear-gradient(110deg, #201619, #171113 72%); }
+.ds-legacy .inbox-titlebar h2 { font-family: var(--ui-font-display, var(--ui-font-ui)); font-style: italic; }
+.ds-legacy .fm-inbox-tabs button[aria-pressed="true"] { background: rgba(228, 32, 46, .18); color: #ffd9d4; box-shadow: inset 0 -2px var(--ds-red); }
+.ds-legacy .inbox .inbox-message-list > [data-mail][aria-pressed="true"] { border-left-color: var(--ds-red); background: #251a1d; box-shadow: none; }
+.ds-legacy .inbox .inbox-message-list > [data-mail][aria-pressed="true"]::before { background: var(--ds-red); }
+.ds-legacy .inbox-context-rail { background: #171012; }
+.ds-legacy .stage-track i.done { background: #7fd6a8; }
+.ds-legacy .stage-track i.active { background: var(--ds-red); }
+.ds-legacy .inbox-context-card { border-radius: 14px; background: linear-gradient(150deg, rgba(40, 27, 30, .92), rgba(24, 17, 19, .95)); }
+.ds-legacy .dispatch-paper { background: #1a1214; }
+.ds-legacy .dispatch-rail { background: #201619 !important; border-color: var(--ds-line) !important; }
+
+/* ---- calendar ----------------------------------------------------------- */
+.ds-legacy .cal-grid {
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--ds-line);
+  border-radius: 16px;
+  background: #140e10;
+}
+.ds-legacy .cal-grid button {
+  min-height: 46px;
+  border: 1px solid rgba(255, 236, 220, .06);
+  border-radius: 10px;
+  background: #1b1315;
+  color: var(--ds-soft);
+}
+.ds-legacy .cal-grid button:hover { background: #251a1d; color: var(--ds-ink); }
+.ds-legacy .cal-grid button[aria-pressed="true"] {
+  background: linear-gradient(96deg, #a8111d, var(--ds-red));
+  border-color: transparent;
+  color: #fff;
+}
+.ds-legacy .cal-grid button[aria-current="date"] { border-color: rgba(228, 32, 46, .75); }
+.ds-legacy .cal-grid > b { color: var(--ds-mute); font: 700 10px/1 var(--ui-font-ui); letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---- day / diary -------------------------------------------------------- */
+.ds-legacy .tl-daybar { border-radius: 14px; border: 1px solid var(--ds-line); background: var(--ds-card); }
+.ds-legacy .appointment-book { padding: 14px; }
+
+/* ---- job market --------------------------------------------------------- */
+.ds-legacy .shift-grid { grid-template-columns: repeat(auto-fit, minmax(238px, 1fr)); gap: 10px; }
+.ds-legacy .shift-card { padding: 14px; }
+.ds-legacy .shift-card h3 { font-size: 15px; }
+.ds-legacy .shift-card :is(p, small) { font-size: 11.5px; }
+
+/* ---- atlas, pulse, dossier lists --------------------------------------- */
+.ds-legacy .atlas-row { border-radius: 11px; border: 1px solid transparent; }
+.ds-legacy .atlas-row:hover { background: rgba(255, 236, 220, .05); border-color: var(--ds-line); }
+.ds-legacy .atlas-index { border: 1px solid var(--ds-line); border-radius: 16px; background: var(--ds-card); }
+.ds-legacy .pulse-post { border-radius: 16px; }
+.ds-legacy .dossier-result { border-radius: 12px; }
+
+/* ---- people, contracts, development rows ------------------------------- */
+.ds-legacy .people-actions, .ds-legacy .org-actions { gap: 8px; }
+.ds-legacy .cp-kpis { gap: 10px; }
+
+/* ---- empty states ------------------------------------------------------- */
+.ds-legacy :is(.cc-empty, .staff-report-empty, .tc-empty, .history-empty, .legacy-empty, .recq-empty) {
+  border: 1px dashed rgba(255, 236, 220, .16);
+  border-radius: 14px;
+  background: rgba(255, 236, 220, .02);
+  color: var(--ds-mute);
+}
+
+/* ---- the rail: keep every room reachable on a short screen -------------- */
+@media (min-width: 861px) {
+  .mof-rail { max-height: calc(100dvh - 120px); }
+  .mof-rail-list { overflow-y: auto; overflow-x: hidden; min-height: 0; scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .2) transparent; padding-right: 1px; }
+  .mof-rail-list::-webkit-scrollbar { width: 5px; }
+  .mof-rail-list::-webkit-scrollbar-thumb { background: rgba(255, 236, 220, .18); border-radius: 3px; }
+  .mof-rail .mof-rail-go { height: 41px; font-size: 13.5px; }
+  .mof-rail .mof-rail-kid { padding: 4px 9px; font-size: 12px; }
+  .mof-rail .mof-rail-kids { margin-bottom: 3px; }
+  .mof-rail-rule { margin: 6px 8px; }
+  .mof-rail-hist { margin-bottom: 4px; }
+}
+
+/* ---- atlas --------------------------------------------------------------- */
+.ds-legacy .atlas-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--ds-line);
+  border-radius: 18px;
+  background: var(--ds-card);
+}
+.ds-legacy .atlas-head small {
+  display: block;
+  font: 700 10px/1.2 var(--ui-font-ui);
+  letter-spacing: var(--ui-tracking-label, .09em);
+  text-transform: uppercase;
+  color: var(--ui-accent);
+}
+.ds-legacy .atlas-head h2 {
+  margin: 4px 0 4px;
+  font: italic 800 27px/1 var(--ui-font-display, var(--ui-font-ui));
+  color: #fff;
+}
+.ds-legacy .atlas-head p { margin: 0; font: 500 11.5px/1.35 var(--ui-font-ui); color: var(--ds-soft); }
+.ds-legacy .atlas-view { display: flex; gap: 5px; }
+.ds-legacy .atlas-view button {
+  padding: 6px 12px;
+  border: 1px solid var(--ds-line-2);
+  border-radius: 999px;
+  background: rgba(255, 236, 220, .04);
+  color: var(--ds-soft);
+  font: 600 11.5px/1.2 var(--ui-font-ui);
+}
+.ds-legacy .atlas-view button[aria-pressed="true"] {
+  background: rgba(228, 32, 46, .18);
+  border-color: rgba(228, 32, 46, .5);
+  color: #ffd9d4;
+}
+.ds-legacy .atlas-group > h3, .ds-legacy .atlas-group > header {
+  font-family: var(--ui-font-display, var(--ui-font-ui));
+  font-style: italic;
+  letter-spacing: -.01em;
+}
+.ds-legacy .atlas-row { padding-inline: 8px; }
+
+
+@media (max-width: 860px) {
+  .ds-head { grid-template-columns: minmax(0, 1fr); }
+  .ds-head-chips { justify-content: flex-start; }
+  .ds-legacy .shift-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .ds-head h1 { font-size: 23px; }
+  .ds-legacy .inbox { min-height: 0; }
+}
+
+/* ---- account tabs, match tabs and the feed --------------------------------- */
+.ds-legacy .account-nav button,
+.ds-legacy .match-nav button {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 6px 12px;
+  color: var(--ds-soft);
+  font: 600 11.5px/1.2 var(--ui-font-ui);
+}
+.ds-legacy .account-nav button[aria-pressed="true"],
+.ds-legacy .account-nav button[aria-current="page"],
+.ds-legacy .match-nav button[aria-pressed="true"],
+.ds-legacy .match-nav button[aria-current="page"] {
+  background: rgba(228, 32, 46, .16);
+  border-color: rgba(228, 32, 46, .5);
+  color: #ffd9d4;
+}
+.ds-legacy .news-dateline {
+  background: rgba(255, 236, 220, .05) !important;
+  border-bottom: 1px solid var(--ds-line);
+  color: var(--ds-soft);
+}
+.ds-legacy .news-dateline b { color: var(--ds-ink); }
+.ds-legacy .pulse-post { background: var(--ds-card); border: 1px solid var(--ds-line); overflow: hidden; }
+.ds-legacy .pulse-post footer { border-top: 1px solid var(--ds-line); background: rgba(255, 236, 220, .02); }
+.ds-legacy .pulse-post footer button { border-radius: 8px; color: var(--ds-soft); }
+.ds-legacy .pulse-post footer button:hover { background: rgba(255, 236, 220, .07); color: var(--ds-ink); }
+.ds-legacy .wire-table { border: 1px solid var(--ds-line); border-radius: 14px; overflow: hidden; }
+.ds-legacy .wire-standings { border-radius: 14px; }
+.ds-legacy .wire-aside, .ds-legacy .wire-tool { border-color: var(--ds-line); }
+
+/* form badges in tables */
+.ds-legacy :is(.form-W, .form-D, .form-L) {
+  border-radius: 5px;
+  background: rgba(255, 236, 220, .08);
+  color: var(--ds-soft);
+  font-weight: 700;
+}
+.ds-legacy .form-W { background: rgba(127, 214, 168, .17); color: #b6f0cf; }
+.ds-legacy .form-L { background: rgba(255, 122, 130, .14); color: #ffc1c4; }
+
+/* section headings that sit between cards */
+.ds-legacy > :is(h2, h3):not(:first-child),
+.ds-legacy .org > :is(h2, h3):not(:first-child) { margin-top: 6px; }
+
+/* the inbox's own stage strip is decorative; the card speaks for itself */
+.ds-legacy .inbox-stages .stage-track { display: none; }
+
+/* ---- a readable floor, without shrinking the display type ---------------- */
+.ds-legacy :is(p, li, dd) { font-size: 12.5px; line-height: 1.5; }
+.ds-legacy :is(small, time) { font-size: 10.5px; }
+.ds-legacy :is(label, .fm-kicker) { font-size: 10.5px; }
+
+/* ---- table toolbars become one pill row --------------------------------- */
+.ds-legacy :is(.tl-col-views, .tl-table-sort) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--ds-line);
+  border-radius: 12px;
+  background: rgba(255, 236, 220, .03);
+}
+.ds-legacy :is(.tl-col-views, .tl-table-sort) :is(button, select, .tl-col-btn) {
+  min-height: 28px;
+  padding: 4px 9px;
+  border: 1px solid var(--ds-line);
+  border-radius: 8px;
+  background: rgba(255, 236, 220, .04);
+  color: var(--ds-soft);
+  font: 600 11px/1.2 var(--ui-font-ui);
+}
+.ds-legacy :is(.tl-col-views, .tl-table-sort) :is(button, select):hover { background: rgba(255, 236, 220, .1); color: var(--ds-ink); }
+.ds-legacy .tl-col-views-label { font: 700 9.5px/1.2 var(--ui-font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ds-mute); }
+.ds-legacy :is(.tl-range, .lead-pager, .mail-pager, .wire-page-nav) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ds-mute);
+  font-size: 11px;
+}
+.ds-legacy :is(.tl-range button, .lead-pager button, .mail-pager button, .wire-page-nav button) {
+  padding: 5px 10px;
+  border: 1px solid var(--ds-line-2);
+  border-radius: 9px;
+  background: rgba(255, 236, 220, .04);
+  color: var(--ds-soft);
+  font: 600 11px/1.2 var(--ui-font-ui);
+}
+.ds-legacy :is(.tl-range button, .lead-pager button, .mail-pager button, .wire-page-nav button):disabled { opacity: .4; }
+
+/* ---- scouting: the two columns read as cards, not a gap ----------------- */
+.ds-legacy .rec-banner { margin-bottom: 0; }
+.ds-legacy .staff-destination-reports, .ds-legacy .rec-box, .ds-legacy .rec-filters { border-radius: 16px; }
+.ds-legacy .recq-chips button, .ds-legacy .rec-switch button { border-radius: 999px; }
+
+/* ---- mail lanes and narrow inboxes -------------------------------------- */
+.ds-legacy .mail-lane {
+  background: rgba(255, 236, 220, .04);
+  border: 1px solid var(--ds-line);
+  border-radius: 8px;
+  color: var(--ds-mute);
+}
+.ds-legacy .mail-lane b { color: var(--ds-soft); }
+.ds-legacy .mail-lane[data-lane="new"] {
+  background: rgba(127, 214, 168, .1);
+  border-color: rgba(127, 214, 168, .28);
+  color: #b9e8cd;
+}
+@media (max-width: 1180px) {
+  .ds-legacy .fm-inbox-tabs { flex-wrap: wrap; }
+  .ds-legacy .fm-inbox-tabs button { padding: 5px 9px; }
+}
+@media (max-width: 860px) {
+  .ds-legacy .inbox { min-height: 0; }
+}
+
+/* ---- manager dossier and reading rooms ---------------------------------- */
+.ds-legacy .mp-hero { background: #1a1113; border-color: rgba(255, 236, 220, .18); }
+.ds-legacy .mp-hero > .cc-art { opacity: .26; filter: grayscale(.35) sepia(.35) saturate(.9); }
+.ds-legacy .mp-hero::before { background: linear-gradient(85deg, #1b1012f2, #2a1518bf 55%, rgba(228, 32, 46, .12)); }
+.ds-legacy :is(.mp-tabs, .dossier-tabs, .comp-tabs) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: max-content;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--ds-line);
+  border-radius: 999px;
+  background: rgba(255, 236, 220, .03);
+}
+.ds-legacy :is(.mp-tabs, .dossier-tabs, .comp-tabs) button {
+  min-height: 30px;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ds-soft);
+  font: 600 12px/1.2 var(--ui-font-ui);
+}
+.ds-legacy :is(.mp-tabs, .dossier-tabs, .comp-tabs) button:hover { background: rgba(255, 236, 220, .08); color: var(--ds-ink); }
+.ds-legacy :is(.mp-tabs, .dossier-tabs, .comp-tabs) :is(button[aria-selected="true"], button[aria-pressed="true"], .on, [aria-current="page"]) {
+  background: var(--ds-red);
+  color: #fff;
+}
+
+/* ---- bulletin pages: keep measure readable, not stranded ----------------- */
+.ds-legacy :is(.cc-card, .org-agenda) { max-width: 1060px; }
+.ds-legacy .org-agenda > :is(p, ul, ol, .org-line) { max-width: 78ch; }
+.ds-legacy :is(.life-desk > .org-agenda, .cc-card .org-agenda) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 10px 16px;
+  align-items: start;
+}
+.ds-legacy :is(.life-desk > .org-agenda, .cc-card .org-agenda) > :is(small, h2, h3, header) { grid-column: 1 / -1; }
+.ds-legacy :is(.life-desk > .org-agenda, .cc-card .org-agenda) > :is(p, ul, ol) { max-width: none; }
+.ds-legacy .org-agenda :is(h2, h3) { max-width: 34ch; }
+
+/* ---- cold leftovers from the old KPI strips ------------------------------ */
+.ds-legacy { color-scheme: dark; }
+.ds-legacy .cp-kpis > div {
+  background: rgba(255, 236, 220, .05);
+  border: 1px solid var(--ds-line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.ds-legacy .cp-kpis > div small { color: var(--ds-mute); }
+.ds-legacy .cp-kpis > div b { color: var(--ds-ink); }
+.ds-legacy .cp-kpis > div em { color: var(--ds-soft); }
+.ds-legacy :is(.cp-muted, .dv-muted, .tc-muted) { color: var(--ds-mute); }
+.ds-legacy :is(.tl-col-views, .tl-table-sort) { width: max-content; max-width: 100%; }
+.ds-legacy :is(.tl-col-views, .tl-table-sort) select {
+  appearance: none;
+  background-image: none;
+  padding-right: 12px;
+}
+
+/* ---- development + reading surfaces that stayed cool --------------------- */
+.ds-legacy .dv-card { background: #221518; border: 1px solid var(--ds-line); border-radius: 16px; }
+.ds-legacy .dv-advice { background: rgba(255, 236, 220, .04); border: 1px solid var(--ds-line); border-radius: 12px; color: var(--ds-soft); }
+.ds-legacy .dv-meta { color: var(--ds-soft); }
+.ds-legacy .dv-seg { background: rgba(255, 236, 220, .12); }
+.ds-legacy .dv-seg.empty { background: rgba(255, 236, 220, .2); }
+.ds-legacy .dv-tag.good { background: rgba(127, 214, 168, .16); color: #bcead1; }
+.ds-legacy .dv-tag.warn { background: rgba(240, 190, 120, .16); color: #f4d5a6; }
+.ds-legacy .dv-tag.bad { background: rgba(228, 32, 46, .18); color: #ffb3b9; }
+.ds-legacy .dv-tag.info { background: rgba(255, 236, 220, .1); color: var(--ds-soft); }
+.ds-legacy :is(.mp-card, .mp-facts, .dossier-card, .dossier-result, .history-card, .legacy-card) {
+  background: var(--ds-card);
+  border-color: var(--ds-line);
+  border-radius: 16px;
+}
+
+/* ---- buttons and counters that still carried the steel-blue accent ------ */
+.ds-legacy .cc-btn-outline { border: 1px solid var(--ds-line-2); color: var(--ds-soft); background: rgba(255, 236, 220, .03); }
+.ds-legacy .cc-btn-outline:hover { border-color: rgba(255, 236, 220, .4); color: var(--ds-ink); background: rgba(255, 236, 220, .09); }
+.ds-legacy .cc-btn[aria-pressed="true"] { border-color: rgba(228, 32, 46, .55); background: rgba(228, 32, 46, .16); color: #fff; }
+.ds-legacy .people-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.ds-legacy .people-summary > div {
+  padding: 14px 16px;
+  border: 1px solid var(--ds-line);
+  border-radius: 14px;
+  background: var(--ds-card);
+}
+.ds-legacy .people-summary :is(b, strong) { font-size: 20px; }

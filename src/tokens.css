@@ -14,26 +14,26 @@
 
 :root {
   /* ---- surfaces: four tiers, darkest to lightest ------------------------- */
-  --ui-surface-0: #0a111b;   /* app backdrop, behind everything */
-  --ui-surface-1: #0d141e;   /* page */
-  --ui-surface-2: #111925;   /* rail, header, sticky bars */
-  --ui-surface-3: #172230;   /* cards, panels */
-  --ui-surface-4: #202e3d;   /* raised: hover, selected, inputs */
-  --ui-surface-inset: #0b121a; /* wells, code, table stripes */
-  --ui-scrim: #050a12d9;      /* drawer and dialog backdrop */
+  --ui-surface-0: #080506;   /* app backdrop, behind everything */
+  --ui-surface-1: #0e0a0b;   /* page */
+  --ui-surface-2: #160f12;   /* rail, header, sticky bars */
+  --ui-surface-3: #1d1518;   /* cards, panels */
+  --ui-surface-4: #281c1f;   /* raised: hover, selected, inputs */
+  --ui-surface-inset: #120c0e; /* wells, code, table stripes */
+  --ui-scrim: #080506e6;      /* drawer and dialog backdrop */
 
   /* ---- edges ------------------------------------------------------------ */
-  --ui-edge-soft: #22303f;
-  --ui-edge: #2b3a4c;
-  --ui-edge-strong: #3a4c61;
+  --ui-edge-soft: #2b2023;
+  --ui-edge: #3a2a2e;
+  --ui-edge-strong: #4d3a3e;
   --ui-edge-action: #7d2a31;   /* the edge of an action: crimson, was olive */
 
   /* ---- ink -------------------------------------------------------------- */
-  --ui-ink: #f1f5fb;         /* headings, primary text */
-  --ui-ink-2: #d3deea;       /* strong body */
-  --ui-muted: #a6b3c5;       /* body, secondary (7.0:1 on surface-3) */
-  --ui-dim: #8193ab;         /* metadata, captions (4.6:1 on surface-3) */
-  --ui-ghost: #6b7d94;       /* disabled only, never body text */
+  --ui-ink: #f9f0e8;         /* headings, primary text */
+  --ui-ink-2: #ecdccd;       /* strong body */
+  --ui-muted: #c3b3a6;       /* body, secondary (7.0:1 on surface-3) */
+  --ui-dim: #9c8b7e;         /* metadata, captions (4.6:1 on surface-3) */
+  --ui-ghost: #7d6d62;       /* disabled only, never body text */
 
   /* ---- action and identity ---------------------------------------------- */
   /* Two colours, two jobs. Crimson is the manager speaking: actions, links,
