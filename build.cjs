@@ -5,7 +5,7 @@ const { join } = require('node:path');
 const src = join(__dirname, 'src');
 const read = name => readFileSync(join(src, name), 'utf8');
 const base64 = name => readFileSync(join(src, name)).toString('base64');
-const css = [read('tokens.css'), read('style.css'), read('home.css'), read('club.css'), read('matchday.css'), read('season.css'), read('office.css'), read('reading.css'), read('tactics-desk.css'), read('entry.css'), read('console.css'), read('managers-office.css'), read('squad-office.css'), read('tactics-office.css'), read('club-hub.css'), read('world-hub.css'), read('life-hub.css'), read('career-hub.css'), read('relationships-hub.css'), read('finance-hub.css'), read('assets-hub.css'), read('settings-hub.css'), read('desk-skin.css')].join('\n')
+const css = [read('tokens.css'), read('style.css'), read('home.css'), read('club.css'), read('matchday.css'), read('season.css'), read('office.css'), read('reading.css'), read('tactics-desk.css'), read('entry.css'), read('console.css'), read('managers-office.css'), read('squad-office.css'), read('tactics-office.css'), read('club-hub.css'), read('world-hub.css'), read('life-hub.css'), read('career-hub.css'), read('relationships-hub.css'), read('finance-hub.css'), read('assets-hub.css'), read('settings-hub.css'), read('desk-skin.css'), read('inbox-desk.css')].join('\n')
   .replaceAll('{{FAMILY_STREET}}', () => base64('media/family-street.jpg'))
   .replaceAll('{{LOCAL_REPORTER}}', () => base64('media/local-reporter.webp'))
   .replaceAll('{{LOCAL_FOUNDER}}', () => base64('media/local-founder.webp'))

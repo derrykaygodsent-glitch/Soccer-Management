@@ -121,7 +121,7 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  if(fromAlert){page='inbox';mailPlace=null;Object.assign(organiser,{filter:'All mail',query:''});}
  organiser.mail=back?undefined:String(b.dataset.updateMail??b.dataset.readMail??b.dataset.mail);
  if(organiser.mail!=null){const message=s.mail.find(m=>m.mailId===organiser.mail);if(message)message.opened=true;try{save();}catch{notice='Read status could not be saved.';}}
- draw();const list=desk.querySelector('.mail-layout>aside'),article=desk.querySelector('.mail-layout>article');
+ draw();const list=desk.querySelector('.mail-layout>aside'),article=desk.querySelector('.mail-layout article');
  if(list)list.scrollTop=back?(mailPlace?.rail??railTop):railTop;
  desk.scrollTop=back?(mailPlace?.outer??outer):outer;
  if(back){list?.querySelector(`[data-mail="${mailPlace?.id}"]`)?.focus({preventScroll:true});}
