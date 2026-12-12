@@ -5,7 +5,9 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
   const icon = name => `<svg class="hc-icon" aria-hidden="true"><use href="#${name.startsWith('i-')?name:'hc-i-'+name}"/></svg>`;
   const media = /* @CLUB_MEDIA@ */ {};
-  const art = (name, alt = '') => `<img class="cc-art" src="${media[name]}" alt="${esc(alt)}" width="640" height="360">`;
+  /* A key with no picture renders nothing: a broken frame is worse than white space. */
+  const art = (name, alt = '') => media[name] ? `<img class="cc-art" src="${media[name]}" alt="${esc(alt)}" width="640" height="360">` : '';
+  const hasArt = name => !!media[name];
   const attr = (name, value) => value == null || value === '' ? '' : ` ${name}="${esc(value)}"`;
   const btn = (caption, cmd, val, options = {}) => `<button type="button" class="cc-btn${options.kind?' cc-btn-'+options.kind:''}" data-c-do="${esc(cmd)}"${attr('data-c-val',val)}${attr('aria-label',options.label)}${options.pressed==null?'':` aria-pressed="${!!options.pressed}"`}${options.disabled?' disabled':''}>${options.icon?icon(options.icon):''}${esc(caption)}${options.arrow?icon('chevron'):''}</button>`;
   const link = (page, label, tab, key, kind = 'outline', arrow = true) => `<button type="button" class="cc-btn${kind?' cc-btn-'+kind:''}" data-c-go="${esc(page)}"${attr('data-c-tab',tab)}${attr('data-c-id',key)}>${esc(label)}${arrow?icon('chevron'):''}</button>`;
@@ -61,6 +63,6 @@
   const lookup = (rows,id) => rows.find(x=>x.id===id);
   const textMatch = (q,...values) => !q||values.some(v=>String(v||'').toLocaleLowerCase('en-GB').includes(q.trim().toLocaleLowerCase('en-GB')));
   const tabs = (...entries) => options(entries);
-  global.TLClubUI = { views:{}, H,C,art,esc,icon,btn,link,card,empty,values,tag,result,resultColor,form,initials,select,search,check,
+  global.TLClubUI = { views:{}, H,C,art,hasArt,esc,icon,btn,link,card,empty,values,tag,result,resultColor,form,initials,select,search,check,
     formSelect,formField,editForm,stars,grade,avatar,rank,num,compact,stamp,month,week,nation,scroll,table,tr,meter,spark,clubName,standings,score,resource,breakdown,chart,lookup,textMatch,optionTags,tabs };
 })(window);
