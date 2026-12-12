@@ -16,13 +16,15 @@
       ['intelligence', 'Football intelligence'], ['clubPromises', 'Club promises'],
       ['faOffice', 'Licensing & discipline'], ['create', 'Club founding']] },
     { id: 'world', label: 'World', items: [
-      ['world', 'Overview'], ['district', 'Explore district'], ['neighbourhood', 'Community'], ['people', 'People'],
+      ['world', 'Overview'], ['district', 'Explore district'], ['neighbourhood', 'Community'],
       ['social', 'News & social'], ['atlas', 'Atlas']] },
     { id: 'life', label: 'Life', items: [
       ['life', 'Overview'], ['household', 'Household'], ['personal', 'Personal accounts'], ['profile', 'Manager profile'],
       ['legacy', 'Health & legacy']] },
     { id: 'career', label: 'Career', items: [
-      ['career', 'Overview'], ['jobs', 'Job market'], ['succession', 'Career history']] }
+      ['career', 'Overview'], ['jobs', 'Job market'], ['succession', 'Career history']] },
+    { id: 'relationships', label: 'Relationships', items: [
+      ['relationships', 'Overview'], ['people', 'People & promises'], ['connections', 'Notebook']] }
   ];
 
   /* The one dominant next decision on each screen.

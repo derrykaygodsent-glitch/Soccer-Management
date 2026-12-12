@@ -374,8 +374,8 @@
       grouped('world', 'World', 'globe', 'world'),
       grouped('life', 'Life', 'heart', 'life'),
       grouped('career', 'Career', 'case', 'career'),
+      grouped('relationships', 'Relationships', 'users', 'relationships'),
       { divider: true },
-      { id: 'relationships', label: 'Relationships', icon: 'users', primary: 'people', items: [] },
       { id: 'money', label: 'Finance', icon: 'money', primary: 'finance', items: [] },
       { id: 'assets', label: 'Assets', icon: 'home', primary: 'personal', items: [] },
       { id: 'settings', label: 'Settings', icon: 'gear', primary: 'profile', items: [] }
