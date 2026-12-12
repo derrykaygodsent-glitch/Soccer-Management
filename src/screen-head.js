@@ -5,7 +5,7 @@
   /* 5 hubs · 35 destinations · every id in the old three-group rail is here exactly once. */
   const HUBS = [
     { id: 'today', label: 'Today', items: [
-      ['home', 'Overview'], ['inbox', 'Inbox'], ['day', 'Calendar'], ['jobs', 'Job market']] },
+      ['home', 'Overview'], ['inbox', 'Inbox'], ['day', 'Calendar']] },
     { id: 'squad', label: 'Squad', items: [
       ['squad', 'First team'], ['tactics', 'Tactics'], ['training', 'Training'], ['planner', 'Squad planner'],
       ['dynamics', 'Squad dynamics'], ['medical', 'Medical'], ['development', 'Player development'],
@@ -14,13 +14,15 @@
       ['fixtures', 'Matches'], ['league', 'Competitions'], ['vision', 'Boardroom'], ['finance', 'Club account'],
       ['club', 'Club profile'], ['transfers', 'Transfers'], ['bids', 'Transfer talks'], ['scouting', 'Scouting'],
       ['intelligence', 'Football intelligence'], ['clubPromises', 'Club promises'],
-      ['faOffice', 'Licensing & discipline'], ['create', 'Club founding'], ['succession', 'Career history']] },
+      ['faOffice', 'Licensing & discipline'], ['create', 'Club founding']] },
     { id: 'world', label: 'World', items: [
       ['world', 'Overview'], ['district', 'Explore district'], ['neighbourhood', 'Community'], ['people', 'People'],
       ['social', 'News & social'], ['atlas', 'Atlas']] },
     { id: 'life', label: 'Life', items: [
       ['life', 'Overview'], ['household', 'Household'], ['personal', 'Personal accounts'], ['profile', 'Manager profile'],
-      ['legacy', 'Health & legacy']] }
+      ['legacy', 'Health & legacy']] },
+    { id: 'career', label: 'Career', items: [
+      ['career', 'Overview'], ['jobs', 'Job market'], ['succession', 'Career history']] }
   ];
 
   /* The one dominant next decision on each screen.
