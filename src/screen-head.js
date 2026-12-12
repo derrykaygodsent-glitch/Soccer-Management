@@ -16,7 +16,7 @@
       ['intelligence', 'Football intelligence'], ['clubPromises', 'Club promises'],
       ['faOffice', 'Licensing & discipline'], ['create', 'Club founding'], ['succession', 'Career history']] },
     { id: 'world', label: 'World', items: [
-      ['district', 'Explore district'], ['neighbourhood', 'Community'], ['people', 'People'],
+      ['world', 'Overview'], ['district', 'Explore district'], ['neighbourhood', 'Community'], ['people', 'People'],
       ['social', 'News & social'], ['atlas', 'Atlas']] },
     { id: 'life', label: 'Life', items: [
       ['household', 'Household'], ['personal', 'Personal accounts'], ['profile', 'Manager profile'],

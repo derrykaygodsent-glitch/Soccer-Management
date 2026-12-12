@@ -371,7 +371,7 @@
       grouped('today', 'Today', 'home', 'home'),
       grouped('squad', 'Squad', 'team', 'squad'),
       grouped('club', 'Club', 'shield', 'club'),
-      grouped('world', 'World', 'globe', 'atlas'),
+      grouped('world', 'World', 'globe', 'world'),
       grouped('life', 'Life', 'heart', 'household'),
       { divider: true },
       { id: 'career', label: 'Career', icon: 'case', primary: 'succession', items: [] },
