@@ -112,28 +112,18 @@
 
   /* ---------- shared blocks ------------------------------------------------ */
 
+  /* Who wrote in, filed where, and when — one quiet line, no masthead fiction. */
   function brand(opts) {
-    const { pub, section, date, pager, accent } = opts;
+    const { pub, section, date, pager } = opts;
     return `<header class="nws-mast" data-tier="${esc(tierOf(pub, opts.kind))}">
-      <div class="nws-brand">
-        <span class="nws-mark" aria-hidden="true">${esc(initials(pub))}</span>
-        <span class="nws-brand-text"><b class="nws-pub">${esc(pub)}</b>${section ? `<small class="nws-cat">${esc(section)}</small>` : ''}</span>
-        <span class="nws-mast-meta">${accent ? `<em class="nws-kicker">${esc(accent)}</em>` : ''}${date ? `<time class="nws-mast-date">${esc(date)}</time>` : ''}${pager || ''}</span>
-      </div>
+      <span class="nws-brand-text"><b class="nws-pub">${esc(pub)}</b>${section ? `<small class="nws-cat">${esc(section)}</small>` : ''}</span>
+      <span class="nws-mast-meta">${date ? `<time class="nws-mast-date">${esc(date)}</time>` : ''}${pager || ''}</span>
     </header>`;
   }
 
   function headlineBlock(opts) {
-    const { title, standfirst, byline } = opts;
-    return `<h1 class="nws-head">${esc(title)}</h1>${standfirst ? `<p class="nws-standfirst">${esc(standfirst)}</p>` : ''}${byline ? `<p class="nws-byline">${byline}</p>` : ''}`;
-  }
-
-  function bylineOf(m, pub) {
-    const from = String(m.from || '');
-    const who = /desk$|office$|secretary$|committee$|panel$|members$|directors$/i.test(from) ? `the ${from}`
-      : /Wire$|Post$|Times$|Guardian$|Herald$/.test(from) ? `the ${from} newsroom` : from;
-    const when = m?.day == null ? '' : W().date?.(m.day) || '';
-    return join([`By ${esc(who)}`, esc(when)]);
+    const { title, standfirst } = opts;
+    return `<h1 class="nws-head">${esc(title)}</h1>${standfirst ? `<p class="nws-standfirst">${esc(standfirst)}</p>` : ''}`;
   }
 
   function figure(key, alt, caption, H) {
@@ -225,14 +215,15 @@
     const picks = (sameSender.length ? sameSender : sameKind.length ? sameKind : sameCat.length ? sameCat : EDITORIAL.has(it.kind) ? rest : []).slice(0, 3);
     if (!picks.length) return '';
     const head = sameSender.length ? `More from ${it.m.from}`
-      : sameKind.length ? 'Also on the desk'
+      : sameKind.length ? 'Also in the bag'
         : sameCat.length ? `More in ${sectionOf(it.m, it.kind, it.c)}`
           : 'Elsewhere in the post bag';
     return `<section class="nws-related"><h2>${esc(head)}</h2><ul>${picks.map(r => `<li><button type="button" data-read-mail="${esc(r.id)}"><small>${esc(r.from)} · ${esc(dayText(r, H))}</small><span>${esc(r.headline)}</span></button></li>`).join('')}</ul></section>`;
   }
 
   function actions(it) {
-    return `<footer class="nws-actions org-actions">${it.actions || ''}</footer>`;
+    if (!it.actions) return '';
+    return `<footer class="nws-actions org-actions">${it.awaits ? '<span class="nws-actions-wait">Needs your reply</span>' : ''}${it.actions}</footer>`;
   }
 
   function venueFor(s, home, opponent) {
@@ -256,13 +247,13 @@
     const trophy = /cup|trophy|honours|champions|lift/i.test(`${title} ${c[0]}`);
     const photoKey = trophy ? 'silverware' : '';
     return `${brand({ pub, section, date: dayText(m, H), pager: it.pager, accent: trophy ? 'Honours' : '', kind })}
-      ${headlineBlock({ title, standfirst, byline: bylineOf(m, pub) })}
+      ${headlineBlock({ title, standfirst })}
       ${photo(photoKey, title, '', H) || (extra.club ? clubCard(extra.club, /appoint|takes charge/i.test(m.text) ? 'Appointment' : 'Vacancy', H) : '')}
       <div class="nws-body"><div class="nws-prose">
         ${prose([lead, ...rest, ...reportBody], H)}
         ${article(extra.sections, H)}
       </div><aside class="nws-rail">${factList(report.facts, H, 'The detail')}${standingsPanel(s, H)}</aside></div>
-      ${relatedPanel(it, H)}${actions(it)}`;
+      ${actions(it)}${relatedPanel(it, H)}`;
   }
 
   function fixtureStrip(s, m, H) {
@@ -305,7 +296,7 @@
         ${report.star ? `<div class="nws-star">${H.face(report.star.id || report.star.name)}<div><small>Player of the match</small><strong>${esc(report.star.name)}</strong><span>${esc(report.star.rating)} match rating</span></div></div>` : ''}
         ${article(extra.sections, H)}
       </div><aside class="nws-rail">${factList(report.facts, H, score ? 'Match facts' : 'Before kick-off')}${standingsPanel(s, H)}</aside></div>
-      ${relatedPanel(it, H)}${actions(it)}`;
+      ${actions(it)}${relatedPanel(it, H)}`;
   }
 
   function board(s, it, H) {
@@ -336,14 +327,14 @@
     const standfirst = extra.standfirst || (rest.length > 1 ? rest.shift() : '');
     const pub = publication(m, clubName(s), c[2]);
     return `${brand({ pub, section: opts.section, date: dayText(m, H), pager: it.pager, accent: opts.accent, kind: opts.tier || kind })}
-      ${headlineBlock({ title, standfirst, byline: bylineOf(m, pub) })}
+      ${headlineBlock({ title, standfirst })}
       <div class="nws-body"><div class="nws-prose">
         ${m.players?.length > 1 ? runPanel(m.players, H, opts.runLabel) : p ? playerPanel(p, H, opts.panel) : ''}
         ${kind === 'scouting' && extra.verdict ? `<div class="nws-verdict"><b>${esc(extra.verdict.grade)}</b><div><small>Scout’s verdict</small><span>${esc(extra.verdict.note)}</span></div></div>` : ''}
         ${prose(rest, H)}
         ${article(extra.sections, H)}
       </div><aside class="nws-rail">${factList(report.facts, H, opts.factsLabel)}${opts.after || ''}</aside></div>
-      ${relatedPanel(it, H)}${actions(it)}`;
+      ${actions(it)}${relatedPanel(it, H)}`;
   }
 
   function transfer(s, it, H) {
@@ -398,7 +389,7 @@
     const rest = bodyOf(m.text, title);
     const pub = publication(m, clubName(s), c[2]);
     return `${brand({ pub, section: 'Scouting dossier', date: dayText(m, H), pager: it.pager, accent: 'Confidential · internal', kind: 'scouting' })}
-      ${headlineBlock({ title, byline: bylineOf(m, pub) })}
+      ${headlineBlock({ title })}
       <div class="nws-body"><div class="nws-prose">
         ${p ? playerPanel(p, H, { read: true, attrs: ['positioning', 'tackling', 'passing', 'pace', 'stamina', 'workRate'] }) : ''}
         ${extra.verdict ? `<div class="nws-verdict"><b>${esc(extra.verdict.grade)}</b><div><small>Scout’s verdict</small><span>${esc(extra.verdict.note)}</span></div></div>` : ''}
@@ -406,7 +397,7 @@
         ${prose(rest, H)}
         ${article(extra.sections, H)}
       </div><aside class="nws-rail">${factList(report.facts, H, 'Observation')}</aside></div>
-      ${relatedPanel(it, H)}${actions(it)}`;
+      ${actions(it)}${relatedPanel(it, H)}`;
   }
 
   function staff(s, it, H) {
@@ -416,7 +407,7 @@
     return `${brand({ pub: publication(m, clubName(s), c[2]), section: 'Internal memo', date: dayText(m, H), pager: it.pager, accent: 'Not for publication', kind: 'document' })}
       ${headlineBlock({ title })}
       <div class="nws-body"><div class="nws-prose"><dl class="nws-memo"><div><dt>From</dt><dd>${esc(m.from)}</dd></div><div><dt>To</dt><dd>${esc(s.profile?.name || 'The manager')}</dd></div><div><dt>Matter</dt><dd>${esc(c[0])}</dd></div></dl>${prose(body, H)}${article(extra.sections, H)}</div><aside class="nws-rail">${factList(report.facts, H)}</aside></div>
-      ${relatedPanel(it, H)}${actions(it)}`;
+      ${actions(it)}${relatedPanel(it, H)}`;
   }
 
   function career(s, it, H) {
@@ -429,11 +420,10 @@
     return `<div class="nws-vacancy">
       ${brand({ pub: 'The Touchline', section: 'Career · Manager market', date: dayText(m, H), pager: it.pager, accent: 'Recruitment notice', kind: 'career' })}
       <div class="nws-clubmark nws-clubmark--post">${H.shield(club)}<div><small>Vacancy</small><strong>${esc(club)}</strong></div><span class="nws-post-mark">${esc(status.toUpperCase())}</span></div>
-      ${headlineBlock({ title, standfirst: extra.standfirst || '', byline: bylineOf(m, 'The Touchline') })}
-      ${photo('job', title, '', H)}
+      ${headlineBlock({ title, standfirst: extra.standfirst || '' })}
       <div class="nws-body"><div class="nws-prose">${prose(body, H)}${article(extra.sections, H)}</div>
       <aside class="nws-rail">${report.facts?.length ? factList(report.facts, H, 'The post') : `<section class="nws-panel"><h2>The offer</h2><dl class="nws-facts"><div><dt>Offered by</dt><dd>${esc(club)}</dd></div><div><dt>For</dt><dd>${esc(s.profile?.name || 'The manager')}</dd></div><div><dt>Received</dt><dd>${esc(dayText(m, H))}</dd></div></dl></section>`}</aside></div>
-      ${relatedPanel(it, H)}${actions(it)}</div>`;
+      ${actions(it)}${relatedPanel(it, H)}</div>`;
   }
 
   function press(s, it, H) {
@@ -441,9 +431,9 @@
     const body = bodyOf(m.text, title);
     const pub = publication(m, clubName(s), c[2]);
     return `${brand({ pub, section: 'Media request', date: dayText(m, H), pager: it.pager, accent: 'Press office', kind: 'press' })}
-      ${headlineBlock({ title, standfirst: body[0] || '', byline: bylineOf(m, pub) })}
+      ${headlineBlock({ title, standfirst: body[0] || '' })}
       <div class="nws-body"><div class="nws-prose">${prose(body.slice(1), H)}${H.briefing(m)}</div></div>
-      ${relatedPanel(it, H)}${actions(it)}`;
+      ${actions(it)}${relatedPanel(it, H)}`;
   }
 
   function registration(s, it, H) {
@@ -468,7 +458,7 @@
     return `${brand({ pub: publication(m, clubName(s), c[2]), section: 'Trial request', date: dayText(m, H), pager: it.pager, accent: 'Terrace intake', kind: 'document' })}
       ${headlineBlock({ title, standfirst: body[0] || '' })}
       <div class="nws-body"><div class="nws-prose">${face ? `<div class="nws-clubmark">${H.face(face)}<div><small>Trialist</small><strong>${esc(who)}</strong></div></div>` : ''}${prose(body.slice(1), H)}</div><aside class="nws-rail"><section class="nws-panel"><h2>Trial places</h2><p class="nws-note">Invite the players whose role you actually need.</p></section></aside></div>
-      ${relatedPanel(it, H)}${actions(it)}`;
+      ${actions(it)}${relatedPanel(it, H)}`;
   }
 
   function document(s, it, H) {
@@ -479,7 +469,7 @@
     return `${brand({ pub, section: sectionOf(m, 'document', c), date: dayText(m, H), pager: it.pager, accent: 'Manager’s copy', kind: 'document' })}
       ${headlineBlock({ title })}
       <div class="nws-body"><div class="nws-prose"><dl class="nws-memo"><div><dt>From</dt><dd>${esc(m.from)}</dd></div><div><dt>To</dt><dd>${esc(s.profile?.name || 'The manager')}</dd></div><div><dt>Received</dt><dd>${esc(dayText(m, H))}</dd></div></dl>${prose(body.length ? body : extra.sections.length ? [] : sentences(m.text), H)}${article(extra.sections, H)}</div><aside class="nws-rail">${factList(report.facts, H)}</aside></div>
-      ${relatedPanel(it, H)}${actions(it)}`;
+      ${actions(it)}${relatedPanel(it, H)}`;
   }
 
   const RENDER = { news, match: matchReport, board, transfer, contract, scouting, staff, career, press, registration, trial, document };
