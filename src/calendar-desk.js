@@ -26,6 +26,132 @@
   const money = n => W.money(n);
   const hourOf = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || '')); return m ? Number(m[1]) : null; };
 
+  /* ---------- what sort of appointment is this ---------------------------------------
+     The category says which part of the manager's life an entry belongs to; the type says
+     what kind of day it asks for. A matchday, a practice, a registration deadline and a
+     board review all reach the same diary, so the type has to read at a glance. */
+  const KIND_LABEL = {
+    fixture: 'Matchday', deadline: 'Deadline', booking: 'Booking', bid: 'Transfer',
+    press: 'Media', interview: 'Interview', invite: 'Community', trip: 'Scouting',
+    practice: 'Practice', enterprise: 'Money', travel: 'Travel', decision: 'Needs you'
+  };
+  const PLAN_TAG = {
+    'Team practice': 'Training',
+    'Playing-time review': 'Squad',
+    'Press conference': 'Media',
+    'Reporter follow-up': 'Media',
+    'Application review': 'Career',
+    'Board decision': 'Board',
+    'Board progress review': 'Board',
+    'Founders’ meeting': 'Board',
+    'Director negotiation reply': 'Board',
+    'FA founding review': 'Registration',
+    'FA squad-list deadline': 'Registration',
+    'League entry opens': 'Registration',
+    'Transfer registration': 'Registration',
+    'Contract decision': 'Contracts',
+    'Contract expires': 'Contracts',
+    'Ground lease ends': 'Ground',
+    'Stadium handover': 'Ground',
+    'Promise deadline': 'Promise',
+    'Personal loan payment': 'Money',
+    'Bank deposit matures': 'Money',
+    'Venture payout': 'Money',
+    'Stall takings': 'Money',
+    'Rent renewal': 'Home',
+    'Household essentials': 'Home',
+    'Family arrival': 'Home',
+    'House handover': 'Home',
+    'Date night': 'Home',
+    'Family time': 'Home',
+    'Paid shift': 'Shift',
+    'Scouting reply': 'Scouting',
+    'Contact follow-up': 'Scouting',
+    'Scouting trip begins': 'Scouting',
+    'Return flight': 'Travel',
+    'Preseason friendly': 'Friendly'
+  };
+  function tagOf(e) {
+    if (e.kind === 'plan') return PLAN_TAG[e.title] || catName(e.cat);
+    if (e.kind === 'booking') return String(e.appt?.id || '').startsWith('shift:') ? 'Shift' : 'Desk';
+    return KIND_LABEL[e.kind] || catName(e.cat);
+  }
+
+  const needsYou = e => e.status === 'pending';
+  const rank = e => (IMPORTANCE[e.status] ?? 20);
+  const order = list => list.slice().sort((a, b) => rank(b) - rank(a) || (a.start ?? 24) - (b.start ?? 24) || String(a.title).localeCompare(String(b.title)));
+
+  const endOf = r => (Number.isFinite(r.end) ? r.end : r.start + (r.dur || 1));
+
+  /* The agenda reads down the clock: all-day commitments first, then the day in order. */
+  const agendaOrder = list => list.slice().sort((a, b) => {
+    const x = Number.isFinite(a.start) ? a.start : -1, y = Number.isFinite(b.start) ? b.start : -1;
+    return x - y || rank(b) - rank(a) || String(a.title).localeCompare(String(b.title));
+  });
+
+  /* Two appointments in the same hour, or a journey that someone forgot to leave room for. */
+  function conflicts(rows) {
+    const timed = rows.filter(r => Number.isFinite(r.start)).sort((a, b) => a.start - b.start);
+    const hits = [];
+    for (let i = 0; i < timed.length; i++) {
+      for (let j = i + 1; j < timed.length; j++) {
+        const a = timed[i], b = timed[j];
+        if (b.start >= endOf(a)) break;
+        if (b.start < endOf(a)) hits.push([a, b]);
+      }
+    }
+    return hits;
+  }
+
+  /* Side-by-side tracks for anything that overlaps, so two appointments stay visible. */
+  function lanes(rows) {
+    const sorted = rows.slice().sort((a, b) => a.start - b.start || endOf(b) - endOf(a));
+    let group = [], groupEnd = -1;
+    const flush = () => {
+      const ends = [];
+      for (const b of group) {
+        let lane = ends.findIndex(end => end <= b.start);
+        if (lane < 0) { lane = ends.length; ends.push(0); }
+        ends[lane] = endOf(b);
+        b.lane = lane;
+      }
+      for (const b of group) b.lanes = Math.max(1, ends.length);
+      group = []; groupEnd = -1;
+    };
+    for (const b of sorted) {
+      if (group.length && b.start >= groupEnd) flush();
+      group.push(b); groupEnd = Math.max(groupEnd, endOf(b));
+    }
+    if (group.length) flush();
+    for (const [a, b] of conflicts(sorted)) { a.clash = true; b.clash = true; }
+    return sorted;
+  }
+
+  /* Time spent, counted once: two things at ten o'clock are still one hour of the day. */
+  function busyHours(rows) {
+    const spans = rows.filter(r => Number.isFinite(r.start)).map(r => [Math.max(DAY_START, r.start), Math.min(DAY_END, endOf(r))]).filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);
+    let total = 0, cursor = DAY_START;
+    for (const [a, b] of spans) { const from = Math.max(a, cursor); if (b > from) total += b - from; cursor = Math.max(cursor, b); }
+    return total;
+  }
+
+  /* The open stretches of a day, in order, so nothing looks booked when it is not. */
+  function freeRuns(rows) {
+    const spans = rows.filter(r => Number.isFinite(r.start)).map(r => [Math.max(DAY_START, r.start), Math.min(DAY_END, endOf(r))]).filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);
+    const out = [];
+    let cursor = DAY_START;
+    for (const [a, b] of spans) {
+      if (a > cursor) out.push([cursor, a]);
+      cursor = Math.max(cursor, b);
+    }
+    if (cursor < DAY_END) out.push([cursor, DAY_END]);
+    return out.filter(([a, b]) => b - a >= 1);
+  }
+
+  const laneStyle = r => (r.lanes > 1
+    ? ` style="margin-left:${((r.lane * 100) / r.lanes).toFixed(1)}%;margin-right:${(((r.lanes - 1 - r.lane) * 100) / r.lanes).toFixed(1)}%"`
+    : '');
+
   /* ---------- categories ------------------------------------------------------------- */
   const CATS = [
     ['football', 'Football'], ['club', 'Club'], ['transfers', 'Transfers'], ['scouting', 'Scouting'],
@@ -260,17 +386,15 @@
       rows.push({ ...e, end: e.end || e.start + dur, dur });
       if (e.kind === 'booking') {
         const t = bookingTravel(s, e.appt);
-        if (t) rows.push({ day, cat: 'travel', kind: 'travel', title: `Travel to ${e.place || 'the venue'}`, start: t.depart, end: e.start, dur: t.hours, sub: `${t.hours}h · ${t.fare ? money(t.fare) : 'free'} · ${t.energy} energy`, travel: t });
+        if (t) rows.push({
+          id: `travel:${day}:${t.depart}:${e.place || 'venue'}`, day, cat: 'travel', kind: 'travel',
+          title: `Travel to ${e.place || 'the venue'}`, start: t.depart, end: e.start, dur: t.hours,
+          place: e.place || null, sub: `${t.fare ? money(t.fare) : 'no fare'} · ${t.energy} energy`, travel: t
+        });
       }
     }
     rows.sort((a, b) => a.start - b.start);
     return rows;
-  }
-
-  function occupancy(rows) {
-    const busy = new Map();
-    for (const r of rows) for (let h = Math.max(DAY_START, r.start); h < Math.min(DAY_END, r.end || r.start + 1); h++) busy.set(h, (busy.get(h) || 0) + 1);
-    return busy;
   }
 
   /* ---------- small pieces ------------------------------------------------------------ */
@@ -280,13 +404,18 @@
   const isOpen = e => e.status !== 'played';
 
   function eventRow(e, s, opts = {}) {
-    const time = Number.isFinite(e.start) ? clock(e.start) : '—';
     const dur = e.dur || (e.kind === 'fixture' ? 2 : 1);
-    return `<li class="cd-row" data-cat="${esc(e.cat)}" data-status="${esc(e.status)}">
-      <time class="cd-row-time">${Number.isFinite(e.start) ? esc(time) : '<span class="cd-row-any">All day</span>'}</time>
+    const when = Number.isFinite(e.start)
+      ? `${clock(e.start)}–${clock(endOf({ ...e, dur }))} · ${dur}h`
+      : 'All day';
+    const travel = e.kind === 'booking' && e.appt ? bookingTravel(s, e.appt) : null;
+    return `<li class="cd-row" data-cat="${esc(e.cat)}" data-status="${esc(e.status)}" data-kind="${esc(e.kind)}">
+      <time class="cd-row-time">${Number.isFinite(e.start) ? esc(clock(e.start)) : '<span class="cd-row-any">All day</span>'}</time>
       <button type="button" class="cd-row-main" data-cal-event="${esc(e.id)}" aria-pressed="${opts.selected === e.id}">
-        <span class="cd-row-title">${dot(e.cat)}<b>${esc(e.title)}</b></span>
-        <span class="cd-row-sub">${esc(catName(e.cat))}${e.sub ? ' · ' + esc(e.sub) : ''}${Number.isFinite(e.start) ? ' · ' + dur + 'h' : ''}</span>
+        <span class="cd-row-title">${dot(e.cat)}${tagOf(e) === statusWord(e.status) ? '' : `<i class="cd-tag">${esc(tagOf(e))}</i>`}<b>${esc(e.title)}</b></span>
+        <span class="cd-row-sub">${esc(when)}${e.sub ? ' · ' + esc(e.sub) : ''}</span>
+        ${travel ? `<span class="cd-row-travel">Journey ${clock(travel.depart)} · ${travel.hours}h${travel.fare ? ' · ' + money(travel.fare) : ''} · ${travel.energy} energy</span>` : ''}
+        ${e.clash ? '<span class="cd-row-clash">Clashes with another appointment</span>' : ''}
         ${e.status === 'pending' || e.status === 'deadline' ? `<span class="cd-flag" data-flag="${esc(e.status)}">${statusWord(e.status)}</span>` : ''}
       </button>
       ${opts.tail || ''}
@@ -353,72 +482,157 @@
     const start = first - dow(first), end = last + (6 - dow(last));
     const cells = [];
     for (let d = start; d <= end; d++) {
-      const list = tidy((map.get(d) || []).filter(isOpen));
-      const pending = list.some(e => e.status === 'pending');
-      const labels = list.slice(0, 2);
-      cells.push(`<button type="button" class="cd-cell${d < first || d > last ? ' is-out' : ''}${d === s.day ? ' is-today' : ''}${d === sel ? ' is-sel' : ''}${pending ? ' has-pending' : ''}" data-cal="${d}" aria-pressed="${d === sel}" aria-label="${esc(long(d))}, ${list.length} ${list.length === 1 ? 'entry' : 'entries'}"${d === s.day ? ' aria-current="date"' : ''}>
-        <span class="cd-num">${at(d).getUTCDate()}</span>
+      const list = order(tidy((map.get(d) || []).filter(isOpen)));
+      const pending = list.some(needsYou);
+      const matchday = list.find(e => e.kind === 'fixture' && e.status !== 'played') || null;
+      const deadline = list.some(e => e.status === 'deadline');
+      const labels = list.slice(0, 3);
+      const rest = list.length - labels.length;
+      const label = (e) => `<span class="cd-label" data-cat="${esc(e.cat)}" data-kind="${esc(e.kind)}" data-status="${esc(e.status)}"${Number.isFinite(e.start) ? '' : ' data-any="1"'}>
+          ${Number.isFinite(e.start) ? `<i class="cd-time">${clock(e.start)}</i>` : ''}<span class="cd-name">${esc(e.title)}</span>
+        </span>`;
+      const say = [`${long(d)}`, `${list.length} ${list.length === 1 ? 'entry' : 'entries'}`, pending ? 'needs you' : '', matchday ? `matchday ${matchday.title}` : '', deadline ? 'deadline' : ''].filter(Boolean).join(', ');
+      cells.push(`<button type="button" class="cd-cell${d < first || d > last ? ' is-out' : ''}${d === s.day ? ' is-today' : ''}${d === sel ? ' is-sel' : ''}${pending ? ' has-pending' : ''}${matchday ? ' has-match' : ''}" data-cal="${d}" aria-pressed="${d === sel}" aria-label="${esc(say)}"${d === s.day ? ' aria-current="date"' : ''}>
+        <span class="cd-cell-head"><span class="cd-num">${at(d).getUTCDate()}</span>${list.length > 1 ? `<span class="cd-count">${list.length}</span>` : ''}</span>
         <span class="cd-dots">${list.slice(0, 4).map(e => dot(e.cat)).join('')}</span>
-        <span class="cd-labels">${labels.map(e => `<span class="cd-label" data-cat="${esc(e.cat)}">${esc(e.title)}</span>`).join('')}${list.length > 2 ? `<span class="cd-more">+${list.length - 2}</span>` : ''}</span>
+        <span class="cd-labels">${labels.map(label).join('')}${rest ? `<span class="cd-more">+${rest} more</span>` : ''}</span>
       </button>`);
     }
     return `<section class="cd-month">
       <div class="cd-weekdays">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<b>${w}</b>`).join('')}</div>
       <div class="cd-grid">${cells.join('')}</div>
-      <p class="cd-month-foot">${ui.calCat ? `Showing <b>${catName(ui.calCat)}</b> only · <button type="button" class="cd-link" data-cal-cat="">show every category</button>` : `Every booking, deadline and fixture in ${MONTHS[at(sel).getUTCMonth()]}.`}</p>
+      <p class="cd-month-foot">${ui.calCat ? `Showing <b>${catName(ui.calCat)}</b> only · <button type="button" class="cd-link" data-cal-cat="">show every category</button>` : `Matchdays, deadlines, bookings and commitments in ${MONTHS[at(sel).getUTCMonth()]} · select a date to read its agenda.`}</p>
     </section>`;
+  }
+
+  /* One week block. Height is the duration; a clash keeps both appointments side by side. */
+  function weekBlock(s, d, r) {
+    const dur = Math.max(1, Math.round((endOf(r) - r.start) * 10) / 10);
+    const when = `${clock(r.start)} · ${dur}h`;
+    const pickable = r.kind === 'travel' ? '' : ` data-cal-event="${esc(r.id)}"`;
+    const meta = r.kind === 'travel' ? `${when} · journey`
+      : r.kind === 'fixture' ? `${when} · ${r.detail?.home ? 'home' : 'away'}`
+      : `${when} · ${tagOf(r)}${r.place ? ' · ' + r.place : ''}`;
+    return `<button type="button" class="cd-wblk" data-cat="${esc(r.cat)}" data-kind="${esc(r.kind || 'plan')}" data-status="${esc(r.status || '')}"${r.clash ? ' data-clash="1"' : ''} data-span="${Math.max(1, Math.ceil(endOf(r)) - Math.floor(r.start))}"${pickable} data-cal="${d}"${laneStyle(r)} aria-label="${esc(`${when} ${tagOf(r)} ${r.title}`)}">
+      <b>${esc(r.title)}</b>
+      <span>${esc(meta)}</span>
+    </button>`;
   }
 
   /* ---------- week -------------------------------------------------------------------- */
   function weekBoard(s, sel, map, ui) {
     const start = monday(sel);
-    const cols = [];
+    const days = [];
     for (let i = 0; i < 7; i++) {
-      const d = start + i, list = tidy((map.get(d) || []).filter(isOpen));
-      const bookings = list.filter(e => e.kind === 'booking');
-      const booked = bookings.reduce((n, e) => n + (e.dur || 1), 0);
-      cols.push(`<section class="cd-wcol${d === s.day ? ' is-today' : ''}${d === sel ? ' is-sel' : ''}">
-        <button type="button" class="cd-whead" data-cal="${d}" aria-pressed="${d === sel}"><b>${SHORT[at(d).getUTCDay()]}</b><span>${at(d).getUTCDate()}</span><small>${booked ? booked + 'h booked' : 'free'}</small></button>
-        <div class="cd-wbody">${list.length ? list.map(e => `<button type="button" class="cd-chip" data-cal-event="${esc(e.id)}" data-cal="${d}" data-cat="${esc(e.cat)}" data-status="${esc(e.status)}"><time>${Number.isFinite(e.start) ? clock(e.start) : 'All day'}</time><span>${esc(e.title)}</span></button>`).join('') : `<p class="cd-wfree">Nothing booked</p>`}</div>
-      </section>`);
+      const d = start + i;
+      const list = tidy((map.get(d) || []).filter(isOpen));
+      const rows = timeline(s, d, list.filter(e => Number.isFinite(e.start)));
+      const allDay = order(list.filter(e => !Number.isFinite(e.start)));
+      const busy = busyHours(rows);
+      const clashes = conflicts(rows);
+      days.push({ d, list, rows: lanes(rows), allDay, busy, clashes, free: Math.max(0, (DAY_END - DAY_START) - busy) });
     }
-    return `<section class="cd-week">${cols.join('')}</section>`;
+    const hourRows = [];
+    for (let h = DAY_START; h < DAY_END; h++) hourRows.push(`<span class="cd-wline" style="grid-column:2 / -1;grid-row:${h - DAY_START + 3}" aria-hidden="true"></span><span class="cd-whour" style="grid-column:1;grid-row:${h - DAY_START + 3}" aria-hidden="true">${clock(h)}</span>`);
+    const tracks = days.map((c, i) => `<span class="cd-wcol${c.d === s.day ? ' is-today' : ''}${c.d === sel ? ' is-sel' : ''}" style="grid-column:${i + 2};grid-row:3 / -1" aria-hidden="true"></span>`).join('');
+    const heads = days.map((c, i) => `<button type="button" class="cd-whead${c.d === s.day ? ' is-today' : ''}${c.d === sel ? ' is-sel' : ''}" data-cal="${c.d}" style="grid-column:${i + 2};grid-row:1" aria-pressed="${c.d === sel}">
+        <span class="cd-whead-day">${SHORT[at(c.d).getUTCDay()]} ${at(c.d).getUTCDate()}</span>
+        <span class="cd-whead-load">${c.busy ? `${c.busy}h booked` : 'Free'}</span>
+        ${c.clashes.length ? `<span class="cd-whead-clash">${c.clashes.length} clash${c.clashes.length === 1 ? '' : 'es'}</span>` : (c.busy ? `<span class="cd-whead-free">${c.free}h free</span>` : '')}
+      </button>`).join('');
+    const lane = days.map((c, i) => `<div class="cd-wlane" style="grid-column:${i + 2};grid-row:2">
+        ${c.allDay.length ? c.allDay.map(e => `<button type="button" class="cd-chip" data-cal-event="${esc(e.id)}" data-cal="${c.d}" data-cat="${esc(e.cat)}" data-kind="${esc(e.kind)}" data-status="${esc(e.status)}"><i>${esc(tagOf(e))}</i><b>${esc(e.title)}</b></button>`).join('') : ''}
+      </div>`).join('');
+    const blocks = days.map((c, i) => c.rows.map(r => `<span class="cd-wcell" style="grid-column:${i + 2};grid-row:${Math.max(1, Math.floor(r.start) - DAY_START + 3)} / span ${Math.max(1, Math.min(DAY_END - DAY_START, Math.ceil(endOf(r)) - Math.floor(r.start)))}">${weekBlock(s, c.d, r)}</span>`).join('')).join('');
+    const catalog = days.map((c, i) => `<span class="cd-wcol-foot" style="grid-column:${i + 2};grid-row:${DAY_END - DAY_START + 3}">${c.list.length ? `${c.list.length} ${c.list.length === 1 ? 'entry' : 'entries'}` : 'Nothing booked'}</span>`).join('');
+    return `<section class="cd-week">
+      <div class="cd-wk" style="grid-template-rows:auto auto repeat(${DAY_END - DAY_START}, var(--cd-wrow, 26px)) auto">
+        <div class="cd-wcorner" style="grid-column:1;grid-row:1"><small>WEEK ${Math.floor(sel / 7) + 1}</small></div>
+        ${heads}
+        <div class="cd-wanylabel" style="grid-column:1;grid-row:2">All day</div>
+        ${lane}
+        ${hourRows.join('')}
+        ${tracks}
+        ${blocks}
+        ${catalog}
+      </div>
+      <p class="cd-week-foot">${days.reduce((n, c) => n + c.busy, 0)}h committed across the week${ui.calCat ? ` · <i class="cd-filtered">filtered to ${esc(catName(ui.calCat))}</i>` : ''}${days.some(c => c.clashes.length) ? (() => { const n = days.reduce((k, c) => k + c.clashes.length, 0); return ` · <b>${n} ${n === 1 ? 'appointment overlaps' : 'appointments overlap'}</b>`; })() : ''} · bar height is the time an appointment takes, dashed bars are journeys.</p>
+    </section>`;
   }
 
   /* ---------- day --------------------------------------------------------------------- */
   function dayBoard(s, sel, map, ui) {
     const list = (map.get(sel) || []).filter(isOpen);
-    const rows = timeline(s, sel, list);
-    const busy = occupancy(rows);
+    const rows = lanes(timeline(s, sel, list.filter(e => Number.isFinite(e.start))));
+    const busy = busyHours(rows);
     const now = sel === s.day ? g.TLDistrictLife.state(s).hour : null;
-    const untimed = list.filter(e => !Number.isFinite(e.start));
-    const freeRun = h => { let n = 0; for (let x = h; x < DAY_END && !busy.get(x); x++) n++; return n; };
-    const hours = [];
+    const untimed = order(list.filter(e => !Number.isFinite(e.start)));
+    const clashes = conflicts(rows);
+    const free = freeRuns(rows);
+    const travel = rows.filter(r => r.kind === 'travel').reduce((n, r) => n + (endOf(r) - r.start), 0);
+
+    const hourLines = [];
     for (let h = DAY_START; h < DAY_END; h++) {
-      const starting = rows.filter(r => r.start === h);
-      const covered = rows.filter(r => r.start < h && (r.end || r.start + 1) > h);
-      hours.push(`<div class="cd-hour${busy.get(h) ? ' is-busy' : ' is-free'}${now === h ? ' is-now' : ''}">
-        <b>${clock(h)}</b>
-        <div class="cd-hour-body">
-          ${starting.map(r => `<article class="cd-block" data-cat="${esc(r.cat)}" data-status="${esc(r.status || '')}">
-            <span class="cd-block-cat">${esc(catName(r.cat))}${r.dur ? ' · ' + r.dur + 'h' : ''}${r.place ? ' · ' + esc(r.place) : ''}</span>
-            <b>${esc(r.title)}</b>${r.sub ? `<small>${esc(r.sub)}</small>` : ''}
-          </article>`).join('') || (covered.length ? `<p class="cd-cont">${covered.map(r => esc(r.title)).join(' · ')} <span>continues</span></p>` : (busy.get(h) ? '' : (() => { if (h > DAY_START && busy.get(h - 1)) { /* first free hour after an entry */ } else if (h > DAY_START) return ''; const n = freeRun(h); return n ? `<p class="cd-emptyslot">Free${n > 1 ? ` · ${n}h` : ''}</p>` : ''; })()))}
-        </div>
-      </div>`);
+      hourLines.push(`<span class="cd-dline" style="grid-row:${h - DAY_START + 1}" aria-hidden="true"></span><b class="cd-dhour${now === h ? ' is-now' : ''}" style="grid-row:${h - DAY_START + 1}">${clock(h)}</b>`);
     }
+    const gaps = free.map(([a, b]) => `<span class="cd-gap" style="grid-row:${a - DAY_START + 1} / span ${Math.max(1, b - a)}"><i>Free</i>${b - a}h <span>${clock(a)}–${clock(b)}</span></span>`).join('');
+    const blocks = rows.map(r => `<span class="cd-dslot" style="grid-row:${Math.max(1, Math.floor(r.start) - DAY_START + 1)} / span ${Math.max(1, Math.min(DAY_END - DAY_START, Math.ceil(endOf(r)) - Math.floor(r.start)))}">${dayBlock(s, sel, r)}</span>`).join('');
+    const nowLine = now !== null && now >= DAY_START && now < DAY_END
+      ? `<span class="cd-nowline" style="grid-row:${now - DAY_START + 1}" aria-hidden="true"><i>now ${clock(now)}</i></span>` : '';
     return `<section class="cd-day">
-      ${untimed.length ? `<div class="cd-allday"><small>ALL DAY</small>${untimed.map(e => `<button type="button" class="cd-flag-row" data-cal-event="${esc(e.id)}" data-cat="${esc(e.cat)}">${dot(e.cat)}${esc(e.title)}</button>`).join('')}</div>` : ''}
-      <div class="cd-hours">${hours.join('')}</div>
+      <p class="cd-day-strip"><b>${busy}h</b> committed${travel ? ` (${travel}h of it travelling)` : ''}<span>·</span><b>${Math.max(0, (DAY_END - DAY_START) - busy)}h</b> free${clashes.length ? `<span>·</span><em>${clashes.length} overlap${clashes.length === 1 ? '' : 's'}</em>` : ''}${ui.calCat ? `<span>·</span><i class="cd-filtered">filtered to ${esc(catName(ui.calCat))}</i>` : ''}</p>
+      ${untimed.length ? `<div class="cd-allday"><small>ALL DAY</small>${untimed.map(e => `<button type="button" class="cd-flag-row" data-cat="${esc(e.cat)}" data-kind="${esc(e.kind)}" data-cal-event="${esc(e.id)}">${dot(e.cat)}<i>${esc(tagOf(e))}</i>${esc(e.title)}</button>`).join('')}</div>` : ''}
+      <div class="cd-tl">${hourLines.join('')}${gaps}${blocks}${nowLine}</div>
     </section>`;
   }
 
+  function dayBlock(s, sel, r) {
+    const dur = Math.max(1, Math.round((endOf(r) - r.start) * 10) / 10);
+    const span = Math.max(1, Math.min(DAY_END - DAY_START, Math.ceil(endOf(r)) - Math.floor(r.start)));
+    const travelRow = r.kind === 'travel';
+    if (travelRow) {
+      return `<button type="button" class="cd-block" data-cat="travel" data-kind="travel" data-span="${span}" data-cal="${sel}"${laneStyle(r)}>
+        <span class="cd-block-cat">Journey${r.sub ? ' · ' + esc(r.sub) : ''}</span>
+        <b>${esc(r.title)}</b>
+      </button>`;
+    }
+    const meta = r.kind === 'fixture'
+      ? `${clock(r.start)}–${clock(endOf(r))} · ${dur}h · ${r.detail?.home ? 'Home' : 'Away'}`
+      : [clock(r.start) + '–' + clock(endOf(r)), `${dur}h`, r.place || ''].filter(Boolean).join(' · ');
+    const prep = r.kind === 'fixture' && r.status !== 'played' ? '<small class="cd-block-prep">Team sheet and tactics before kick-off</small>' : '';
+    const pickable = r.kind === 'travel' ? '' : ` data-cal-event="${esc(r.id)}"`;
+    return `<button type="button" class="cd-block" data-cat="${esc(r.cat)}" data-kind="${esc(r.kind || 'plan')}" data-status="${esc(r.status || '')}"${r.clash ? ' data-clash="1"' : ''} data-span="${span}"${pickable} data-cal="${sel}"${laneStyle(r)}>
+      <span class="cd-block-cat">${esc(tagOf(r))}${travelRow && r.sub ? ' · ' + esc(r.sub) : ''}</span>
+      <b>${esc(r.title)}</b>
+      <span class="cd-block-meta">${esc(meta)}</span>${prep}
+    </button>`;
+  }
+
   /* ---------- rail -------------------------------------------------------------------- */
+  /* The FA's own calendar: two dates every manager has to hit, whatever else is in the diary. */
+  function faFacts(s) {
+    if (!s.club?.name || s.legacy?.exit) return [];
+    const nation = s.club.owner ? s.profile?.nation
+      : Object.keys(W.nations || {}).find(n => (W.nations[n] || []).includes(s.club.name)) || s.profile?.nation;
+    if (!nation) return [];
+    try {
+      const info = g.TLFASeason.windowInfo(s, nation);
+      const out = [];
+      if (info.open >= s.day) out.push(['League entry opens', info.open, 'File the application before the squad list is due']);
+      if (info.lock >= s.day) out.push(['Squad list due', info.lock, 'One goalkeeper and ten outfield players']);
+      if (info.opening >= s.day) out.push(['Season opens', info.opening, `${g.TLFASeason.leagueName(s, nation, info.year)} starts`]);
+      return out;
+    } catch { return []; }
+  }
+
   function clockRail(s, evs, sel, decision) {
     const season = g.TLTurnover.season(s.day);
+    const facts = faFacts(s);
+    const held = new Set(facts.map(f => f[0]));
     const seen = new Set(), stops = [];
     for (const e of evs.filter(x => x.day >= s.day && ['fixture', 'deadline', 'pending', 'booked'].includes(x.status))
-      .sort((a, b) => a.day - b.day || (IMPORTANCE[b.status] || 0) - (IMPORTANCE[a.status] || 0))) {
+      .filter(x => !held.has(x.title))
+      .sort((a, b) => a.day - b.day || rank(b) - rank(a))) {
       const key = e.title;
       if (seen.has(key)) continue;
       seen.add(key); stops.push(e);
@@ -429,7 +643,10 @@
       <header><small>SEASON CLOCK</small><b>Week ${Math.floor(s.day / 7) + 1}</b></header>
       <p class="cd-clock-day"><strong>${esc(WEEKDAY[d.getUTCDay()])}</strong><span>${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}</span></p>
       <p class="cd-clock-season">Season ${season}/${String(season + 1).slice(-2)} · matchday ${clock(g.TLDistrictLife.state(s).hour)} · energy ${g.TLDistrictLife.state(s).energy}<span>/100</span></p>
-      ${stops.length ? `<ol class="cd-stops">${stops.map(e => `<li data-cat="${esc(e.cat)}"><button type="button" data-cal="${e.day}"><span>${esc(shortDate(e.day))}</span><b>${esc(e.title)}</b><small>${esc(rel(e.day - s.day))}</small></button></li>`).join('')}</ol>` : '<p class="cd-clock-quiet">Nothing scheduled ahead.</p>'}
+      ${stops.length ? `<ol class="cd-stops">${stops.map(e => `<li data-cat="${esc(e.cat)}" data-kind="${esc(e.kind)}"><button type="button" data-cal="${e.day}">
+        <span>${esc(shortDate(e.day))} · ${esc(tagOf(e))}</span><b>${esc(e.title)}</b><small>${esc(rel(e.day - s.day))}${e.sub ? ' · ' + esc(e.sub) : ''}</small>
+      </button></li>`).join('')}</ol>` : '<p class="cd-clock-quiet">Nothing scheduled ahead.</p>'}
+      ${facts.length ? `<div class="cd-facts-block"><small>REGISTRATION &amp; SEASON</small><ul>${facts.map(([name, day, note]) => `<li><button type="button" data-cal="${day}"><span>${esc(shortDate(day))}</span><b>${esc(name)}</b><small>${esc(note)}</small></button></li>`).join('')}</ul></div>` : ''}
       <div class="cd-clock-foot">
         ${decision ? (decision[0] === 'match'
           ? `<button type="button" class="cd-decision" data-life="leagueMatch">Complete the match</button>`
@@ -440,58 +657,128 @@
   }
 
   function upcoming(evs, s, ui) {
-    const list = evs.filter(e => e.day >= s.day && isOpen(e) && e.status !== 'scheduled')
-      .map(e => ({ ...e, score: (IMPORTANCE[e.status] || 20) - Math.max(0, e.day - s.day) * 0.8 }))
-      .sort((a, b) => b.score - a.score).slice(0, 6);
-    const later = evs.filter(e => e.day >= s.day && isOpen(e) && e.status === 'scheduled')
-      .sort((a, b) => a.day - b.day).slice(0, 2);
-    const rows = [...list, ...later.filter(x => !list.some(y => y.id === x.id))].sort((a, b) => a.day - b.day || (IMPORTANCE[b.status] || 0) - (IMPORTANCE[a.status] || 0)).slice(0, 7);
+    const ahead = evs.filter(e => e.day >= s.day && isOpen(e));
+    const scored = ahead.map(e => ({ ...e, score: rank(e) - Math.max(0, e.day - s.day) * 0.9 })).sort((a, b) => b.score - a.score);
+    const picked = [], seen = new Set();
+    for (const e of scored) {
+      const key = `${e.day}:${e.title}`;
+      if (seen.has(key)) continue;
+      seen.add(key); picked.push(e);
+      if (picked.length === 8) break;
+    }
+    const rows = picked.sort((a, b) => a.day - b.day || rank(b) - rank(a));
+    const urgent = rows.filter(needsYou).length, due = rows.filter(e => e.status === 'deadline').length;
     return `<section class="cd-upcoming">
-      <header><small>UPCOMING</small><b>${rows.length}</b></header>
-      ${rows.length ? `<ol>${rows.map(e => `<li data-cat="${esc(e.cat)}" data-status="${esc(e.status)}"><button type="button" data-cal="${e.day}">
+      <header><small>UPCOMING</small><b>${urgent ? `${urgent} ${urgent === 1 ? 'needs' : 'need'} you` : due ? `${due} deadline${due === 1 ? '' : 's'}` : `${rows.length} ahead`}</b></header>
+      ${rows.length ? `<ol>${rows.map(e => `<li data-cat="${esc(e.cat)}" data-status="${esc(e.status)}" data-kind="${esc(e.kind)}"><button type="button" data-cal="${e.day}">
         <span class="cd-up-date">${at(e.day).getUTCDate()}<small>${MONTH3[at(e.day).getUTCMonth()]}</small></span>
-        <span class="cd-up-body"><b>${esc(e.title)}</b><small>${esc(rel(e.day - s.day))}${e.sub ? ' · ' + esc(e.sub) : ''}</small></span>
+        <span class="cd-up-body"><b>${esc(e.title)}</b><small><i>${esc(rel(e.day - s.day))}</i> · ${esc(tagOf(e))}${e.sub ? ' · ' + esc(e.sub) : ''}</small></span>
         ${e.status === 'pending' || e.status === 'deadline' ? `<span class="cd-up-flag">${statusWord(e.status)}</span>` : ''}
-      </button></li>`).join('')}</ol>` : '<p class="cd-quiet">Nothing on the horizon.</p>'}
+      </button></li>`).join('')}</ol>` : '<p class="cd-quiet">Nothing ahead in the diary yet.</p>'}
+      ${rows.length ? `<p class="cd-upcoming-foot">${rows.filter(e => e.kind === 'fixture').length} matchday${rows.filter(e => e.kind === 'fixture').length === 1 ? '' : 's'} in the list · ordered by what matters first, then by date.</p>` : ''}
     </section>`;
   }
 
   /* ---------- agenda ------------------------------------------------------------------ */
+  const DEADLINE_DESK = {
+    'FA squad-list deadline': ['squad', 'Squad list'],
+    'League entry opens': ['create', 'Registration'],
+    'Contract expires': ['contracts', 'Contracts'],
+    'Contract decision': ['contracts', 'Contracts'],
+    'Transfer registration': ['transfers', 'Transfers'],
+    'Ground lease ends': ['legacy', 'Ground'],
+    'Personal loan payment': ['finance', 'Accounts'],
+    'Bank deposit matures': ['finance', 'Accounts'],
+    'Shares mature': ['finance', 'Accounts'],
+    'Rent renewal': ['household', 'Household'],
+    'Household essentials': ['household', 'Household'],
+    'Promise deadline': ['clubPromises', 'Promises']
+  };
+  const cap = w => String(w || '').replace(/^./, c => c.toUpperCase());
+
   function detailCard(e, s) {
     if (!e) return '';
     const rows = [];
-    const add = (k, v) => { if (v) rows.push(`<div><dt>${k}</dt><dd>${v}</dd></div>`); };
-    add('Category', esc(catName(e.cat)));
-    add('Date', esc(long(e.day)));
-    if (Number.isFinite(e.start)) add(e.kind === 'fixture' ? 'Kick-off' : 'Starts', `${clock(e.start)}${e.dur ? ` · ${e.dur}h` : ''}`);
-    if (Number.isFinite(e.start) && e.end) add('Ends', clock(e.end));
-    if (e.place) add('Location', esc(e.place));
-    if (e.detail) {
-      add('Competition', esc(e.detail.competition));
-      add('Venue', esc(e.detail.venue));
-      add('Status', e.detail.played ? `Played${e.detail.score ? ` · ${e.detail.score.join('–')}` : ''}` : (e.day === s.day ? 'Awaiting kick-off' : 'To be played'));
-    } else {
-      add('Status', esc(statusWord(e.status)));
-    }
-    if (e.sub) add('Detail', esc(e.sub));
-    const travel = e.kind === 'booking' && e.appt ? bookingTravel(s, e.appt) : null;
-    if (travel) add('Travel', `Leave ${clock(travel.depart)} · ${travel.hours}h · ${travel.fare ? money(travel.fare) + ' fare' : 'no fare'} · ${travel.energy} energy`);
+    const seen = new Set();
+    const add = (k, v, key) => {
+      if (!v) return;
+      const sig = String(v).replace(/<[^>]+>/g, '');
+      if (seen.has(sig)) return;
+      seen.add(sig);
+      rows.push(`<div><dt>${k}</dt><dd>${v}</dd></div>`);
+    };
+    const dur = e.dur || (e.kind === 'fixture' ? 2 : 1);
+    add('Type', `${esc(tagOf(e))} · ${esc(catName(e.cat))}`);
+    add('Date', `${esc(long(e.day))} · ${esc(rel(e.day - s.day))}`);
     const actions = [];
-    if (e.kind === 'booking') {
+
+    if (e.kind === 'fixture' && e.detail) {
+      const opp = String(e.title).split(' v ').find(x => x !== s.club?.name) || '';
+      add('Kick-off', Number.isFinite(e.start) ? `${clock(e.start)} · ${dur}h` : null);
+      add('Competition', esc(e.detail.competition));
+      add('Opponent', `${esc(opp)}${e.detail.home ? ' · at home' : ' · away'}`);
+      add('Venue', esc(e.detail.venue));
+      add('Status', e.detail.played
+        ? `Played${e.detail.score ? ` · ${e.detail.score.join('–')}` : ''}`
+        : e.day === s.day ? 'Awaiting kick-off today' : 'To be played');
+      if (!e.detail.played) add('Preparation', 'Team sheet and tactics in the fixture desk · the squad is locked at kick-off');
+      if (e.detail.played) actions.push('<button type="button" data-life="go" data-v="fixtures">Match report</button>');
+      else if (e.day === s.day) actions.push('<button type="button" class="cd-detail-primary" data-life="leagueMatch">Complete the match</button>');
+      actions.push('<button type="button" data-life="go" data-v="fixtures">Match preparation</button>');
+    } else if (e.kind === 'booking' && e.appt) {
       const o = g.TLOfficePlanner.option(e.appt.id);
+      const shift = String(e.appt.id).startsWith('shift:');
+      const job = shift ? g.TLDistrictLife.jobs[String(e.appt.id).slice(6)] : null;
+      add('Booked', `${clock(e.appt.hour)}–${clock(e.appt.hour + (o?.duration || dur))} · ${o?.duration || dur}h`);
+      add('Place', o?.place ? esc(g.TLDistrictLife.places[o.place][0]) : 'Your desk');
+      if (shift && job) add('Wage', `${money(g.TLFASeason.rate(s, s.profile.nation, job[2], 'wages'))} for the shift · ${job[4]} energy`);
+      const t = bookingTravel(s, e.appt);
+      add('Journey', t
+        ? `Leave ${clock(t.depart)} · ${t.hours}h${t.fare ? ` · ${money(t.fare)} fare` : ' · no fare'} · ${t.energy} energy`
+        : 'No journey from where the day leaves you');
+      if (e.sub) add('Detail', esc(e.sub));
       actions.push(`<button type="button" data-unbook="${e.appt.hour}">Remove booking</button>`);
       if (e.day === s.day && g.TLDistrictLife.state(s).hour >= e.appt.hour) actions.push(`<button type="button" data-attend="${e.appt.hour}">${o?.place ? 'Take shift' : 'Open desk'}</button>`);
+    } else {
+      if (Number.isFinite(e.start)) add(e.kind === 'travel' ? 'Leaves' : 'Starts', `${clock(e.start)}–${clock(endOf({ ...e, dur }))} · ${dur}h`);
+      if (e.place) add('Location', esc(e.place));
+      add('Status', esc(statusWord(e.status)));
+      add('Detail', esc(e.sub));
+      if (e.kind === 'deadline' || e.status === 'deadline') {
+        add('Due', e.day < s.day ? 'Overdue' : rel(e.day - s.day));
+        if (e.title === 'FA squad-list deadline') add('Requirement', 'One goalkeeper and ten outfield players on the list');
+        if (e.title === 'League entry opens') add('Requirement', 'File the league application for the new season');
+      }
+      const career = e.kind === 'interview' || e.kind === 'press'
+        || (e.kind === 'decision' && e.page === 'interviewDesk')
+        || e.title === 'Application review' || e.title === 'Board decision';
+      if (career) {
+        const org = e.kind === 'interview' ? s.interview : String(e.sub || '').split(' · ')[0];
+        const app = org ? (s.jobApplications || []).find(a => a.club === org) : null;
+        add('Organisation', esc(org || 'The club'));
+        if (app) {
+          add('Applied', W.date(app.appliedDay));
+          add('Application', `${cap(app.status)} · the board answers ${app.status === 'offer' ? 'in the inbox' : `on ${W.date(e.day)}`}`);
+        } else if (e.kind === 'press') {
+          add('Media', 'Answer the room in the interview desk');
+        }
+      }
+      if (e.kind === 'plan' && e.title === 'Team practice') add('Preparation', 'Squad session at the training ground · pick the group in the training desk');
+      if (e.kind === 'plan' && /contract/i.test(e.title)) add('Contract', 'Renew or release in the contracts desk');
     }
-    if (e.kind === 'fixture' && !e.detail?.played && e.day === s.day) actions.push(`<button type="button" class="cd-detail-primary" data-life="leagueMatch">Complete the match</button>`);
-    if (e.kind === 'fixture') actions.push(`<button type="button" data-life="go" data-v="fixtures">Match preparation</button>`);
-    if (e.kind === 'fixture' && e.detail?.played) actions.push(`<button type="button" data-life="go" data-v="fixtures">Match report</button>`);
-    if (e.kind === 'deadline') actions.push(`<button type="button" data-life="go" data-v="${e.title.includes('squad-list') || e.title.includes('League entry') ? 'create' : 'contracts'}">Open the desk</button>`);
-    if (e.kind === 'bid') actions.push(`<button type="button" data-life="go" data-v="bids">Open negotiation table</button>`);
-    if (e.kind === 'press' || e.kind === 'interview' || e.kind === 'decision' && e.page === 'interviewDesk') actions.push(`<button type="button" data-life="go" data-v="${esc(e.page || 'interviewDesk')}">Open the media room</button>`);
-    if (e.kind === 'plan') actions.push(`<button type="button" data-life="go" data-v="inbox">Read the correspondence</button>`);
-    if (e.kind === 'invite') actions.push(`<button type="button" data-life="go" data-v="neighbourhood">Community desk</button>`);
-    return `<article class="cd-detail" data-cat="${esc(e.cat)}">
-      <header><div>${dot(e.cat)}<small>${esc(catName(e.cat))} · ${esc(statusWord(e.status))}</small><h4>${esc(e.title)}</h4></div><button type="button" class="cd-detail-close" data-cal-event="${esc(e.id)}" aria-label="Close the detail">Close</button></header>
+
+    if (e.kind === 'deadline') {
+      const [desk, name] = DEADLINE_DESK[e.title] || ['inbox', 'Correspondence'];
+      actions.push(`<button type="button" data-life="go" data-v="${esc(desk)}">Open ${esc(name.toLowerCase())}</button>`);
+    }
+    if (e.kind === 'bid') actions.push('<button type="button" data-life="go" data-v="bids">Open negotiation table</button>');
+    if (e.kind === 'press' || e.kind === 'interview') actions.push(`<button type="button" data-life="go" data-v="interviewDesk">Open the media room</button>`);
+    if (e.title === 'Application review' || e.title === 'Board decision') actions.push('<button type="button" data-life="go" data-v="jobs">Job applications</button>');
+    if (e.kind === 'invite') actions.push('<button type="button" data-life="go" data-v="neighbourhood">Community desk</button>');
+    if (e.kind === 'plan' && !actions.length) actions.push('<button type="button" data-life="go" data-v="inbox">Read the correspondence</button>');
+    if (e.kind === 'decision' && !actions.length) actions.push(`<button type="button" class="cd-detail-primary" data-life="go" data-v="${esc(e.page || 'day')}">Deal with it</button>`);
+    return `<article class="cd-detail" data-cat="${esc(e.cat)}" data-kind="${esc(e.kind)}">
+      <header><div><small>${esc(statusWord(e.status))} · ${esc(tagOf(e))}</small><h4>${esc(e.title)}</h4></div><button type="button" class="cd-detail-close" data-cal-event="${esc(e.id)}" aria-label="Close the detail">Close</button></header>
       <dl>${rows.join('')}</dl>
       ${actions.length ? `<div class="cd-detail-actions">${actions.join('')}</div>` : ''}
     </article>`;
@@ -501,17 +788,18 @@
     const everything = (map.get(sel) || []).slice();
     const rows = everything.filter(isOpen);
     const hidden = ui.calCat ? everything.filter(e => e.cat !== ui.calCat && isOpen(e)).length : 0;
-    const shown = ui.calCat ? rows.filter(e => e.cat === ui.calCat) : rows;
-    const bookings = shown.filter(e => e.kind === 'booking');
-    const booked = bookings.reduce((n, e) => n + (e.dur || 1), 0);
+    const shown = agendaOrder(ui.calCat ? rows.filter(e => e.cat === ui.calCat) : rows);
+    for (const [a, b] of conflicts(shown)) { a.clash = true; b.clash = true; }
+    const timed = timeline(s, sel, shown);
+    const booked = busyHours(timed);
     const free = Math.max(0, (DAY_END - DAY_START) - booked);
-    const selected = ui.ev && shown.concat(rows).find(e => e.id === ui.ev);
+    const selected = ui.ev && rows.find(e => e.id === ui.ev);
     const isFuture = sel > s.day;
-    const pending = shown.find(e => e.status === 'pending');
+    const pending = shown.find(needsYou);
     return `<section class="cd-agenda" id="calendar-agenda">
       <header class="cd-agenda-head">
         <div><small>DAY AGENDA</small><h3>${esc(long(sel))}</h3>
-          <p>${shown.length ? `${shown.length} ${shown.length === 1 ? 'entry' : 'entries'} · ${booked}h booked · ${free}h free` : 'Nothing booked'}</p></div>
+          <p>${shown.length ? `${shown.length} ${shown.length === 1 ? 'entry' : 'entries'} · ${booked}h committed · ${free}h free` : 'Nothing booked'}</p></div>
         <div class="cd-agenda-tools">
           ${pending ? `<button type="button" class="cd-flag-btn" data-life="go" data-v="${esc(pending.page || (pending.kind === 'bid' ? 'bids' : pending.kind === 'press' || pending.kind === 'interview' ? 'interviewDesk' : 'day'))}">Resolve: ${esc(pending.title)}</button>` : ''}
           ${isFuture ? `<button type="button" data-book="family">Family time</button><button type="button" data-book="date">Date night · L20</button>` : ''}
@@ -592,7 +880,7 @@
     return out;
   }
 
-  function planner(s, sel, ui) {
+  function planner(s, sel, ui, load = 0) {
     const past = sel < s.day;
     const group = ui.planCat || 'work';
     const choices = g.TLOfficePlanner.choices();
@@ -610,16 +898,30 @@
       ? g.TLDistrictLife.route(s, pick.place) : null;
     const wallet = s.cash;
 
-    /* chosen activity brief */
-    let brief = '<p class="cd-quiet">Pick an activity to see its hours, travel and cost.</p>';
+    /* chosen activity brief: what it is, where it lands, what it costs and what it earns */
+    let brief = '<p class="cd-quiet">Pick an activity to see what it involves, what it costs and how it fits the day.</p>';
     if (pick) {
+      const shift = String(pick.id).startsWith('shift:');
+      const job = shift ? g.TLDistrictLife.jobs[pick.id.slice(6)] : null;
+      const groupName = (GROUPS.find(x => x[0] === groupOf(pick.id)) || [, 'Diary'])[1];
+      const wage = job ? g.TLFASeason.rate(s, s.profile.nation, job[2], 'wages') : 0;
       const facts = activityFacts(s, pick);
       brief = `<article class="cd-brief" data-kind="${esc(group)}">
-        <small>SELECTED ACTIVITY</small>
+        <small>SELECTED ACTIVITY · ${esc(groupName)}</small>
         <h4>${esc(pick.label)}</h4>
         <ul class="cd-facts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-        ${travelFor ? `<p class="cd-travel-note">${travelFor.hours ? `Travel ${travelFor.hours}h from where you are now · ${travelFor.fare ? money(travelFor.fare) + ' fare' : 'free'} · ${travelFor.energy} energy` : 'No journey needed from where you are now'}.</p>` : '<p class="cd-travel-note">No travel: the desk comes to you.</p>'}
-        <p class="cd-energy">Energy ${state.energy}<span>/100</span>${String(pick.id).startsWith('shift:') ? ` · the shift itself needs ${g.TLDistrictLife.jobs[pick.id.slice(6)]?.[4] ?? 0}` : ''}</p>
+        <dl class="cd-brief-rows">
+          <div><dt>What it is</dt><dd>${shift && job
+            ? `A ${pick.duration}h shift at ${esc(g.TLDistrictLife.places[job[1]][0])}, starting between ${clock(pick.start)} and ${clock(pick.end)}`
+            : `One hour at your desk opening the ${esc(groupName.toLowerCase())} work, starting between ${clock(pick.start)} and ${clock(pick.end)}`}</dd></div>
+          <div><dt>Why it is here</dt><dd>${shift && job
+            ? `${money(wage)} for the shift · wallet ${money(wallet)} · the shift itself spends ${job[4]} energy`
+            : `Desk time is charged to the day, not the wallet · wallet ${money(wallet)}`}</dd></div>
+          <div><dt>Journey</dt><dd>${travelFor
+            ? (travelFor.hours ? `${travelFor.hours}h from where you are now · ${travelFor.fare ? money(travelFor.fare) + ' fare' : 'no fare'} · ${travelFor.energy} energy` : 'No journey needed from where you are now')
+            : 'No journey: a desk can be used where you are'}</dd></div>
+          <div><dt>The day</dt><dd>${pick.duration}h${travelFor?.hours ? ` plus ${travelFor.hours}h travel` : ''} of the ${DAY_END - DAY_START}h day · energy ${state.energy}/100 before you set out</dd></div>
+        </dl>
       </article>`;
     }
 
@@ -644,7 +946,7 @@
           <div><dt>Date</dt><dd>${esc(shortDate(sel))}</dd></div>
           <div><dt>Time</dt><dd>${span(chosen.hour, chosen.end)} · ${pick.duration}h</dd></div>
           <div><dt>Journey</dt><dd>${chosen.trip?.hours ? `Leave ${clock(chosen.depart)} · ${chosen.trip.hours}h · ${chosen.trip.energy} energy` : 'No travel needed'}</dd></div>
-          <div><dt>Fare</dt><dd>${fare ? money(fare) + ` of ${money(wallet)} in your wallet` : 'Free'}</dd></div>
+          <div><dt>Fare</dt><dd>${fare ? money(fare) + ` of ${money(wallet)} in your wallet` : 'No fare'}</dd></div>
           <div><dt>Energy</dt><dd>${state.energy} now, ${Math.max(0, state.energy - (chosen.trip?.energy || 0))} after the journey</dd></div>
         </dl>
         <form data-appointment>
@@ -661,7 +963,7 @@
     return `<section class="cd-planner" id="calendar-planner">
       <header class="cd-planner-head">
         <div><small>BOOK TIME</small><h3>${esc(past ? shortDate(sel) : 'Plan ' + shortDate(sel))}</h3>
-          <p>${past ? 'This date has passed. Booking is closed.' : `${Math.max(0, (DAY_END - DAY_START) - (s.appointments || []).filter(a => a.day === sel).reduce((n, a) => n + ((g.TLOfficePlanner.option(a.id)?.duration) || 1), 0))} free hours · wallet ${money(wallet)} · energy ${state.energy}`}</p></div>
+          <p>${past ? 'This date has passed. Booking is closed.' : `${Math.max(0, (DAY_END - DAY_START) - load)} free hours · wallet ${money(wallet)} · energy ${state.energy}`}</p></div>
         <span class="cd-planner-day">${esc(rel(sel - s.day))}</span>
       </header>
       ${booked ? `<div class="cd-booked" role="status"><b>${esc(bookedOpt?.label || 'Booking')} booked</b><span>${esc(shortDate(sel))} · ${span(booked.hour, booked.hour + (bookedOpt?.duration || 1))}${bookedOpt?.place ? ' · ' + esc(g.TLDistrictLife.places[bookedOpt.place][0]) : ''}</span><button type="button" data-cal-booked-clear>Book another</button></div>` : ''}
@@ -679,9 +981,14 @@
 
   /* ---------- render ------------------------------------------------------------------ */
   function render(s, ui = {}) {
-    const sel = Number.isInteger(ui.day) ? ui.day : s.day;
-    const view = ['month', 'week', 'day'].includes(ui.calView) ? ui.calView : 'month';
     const all = events(s);
+    let sel = Number.isInteger(ui.day) ? ui.day : s.day;
+    /* Opening an entry from another day's column brings that day's agenda with it. */
+    if (ui.ev) {
+      const hit = all.find(e => e.id === ui.ev);
+      if (hit && hit.day !== sel) sel = hit.day;
+    }
+    const view = ['month', 'week', 'day'].includes(ui.calView) ? ui.calView : 'month';
     const map = byDay(all);
     const scopeDays = view === 'month' ? [monthStart(sel), monthEnd(sel)] : view === 'week' ? [monday(sel), monday(sel) + 6] : [sel, sel];
     const scope = all.filter(e => e.day >= scopeDays[0] && e.day <= scopeDays[1]);
@@ -690,6 +997,7 @@
     const filteredMap = ui.calCat ? byDay(filtered) : map;
     let decision = null;
     try { decision = g.TLGuide?.decision?.(s, g.TLCareerClock?.matchday) || null; } catch { decision = null; }
+    const dayLoad = busyHours(timeline(s, sel, tidy((map.get(sel) || []).filter(isOpen)).filter(e => Number.isFinite(e.start))));
     const board = view === 'month' ? monthBoard(s, sel, filteredMap, ui)
       : view === 'week' ? weekBoard(s, sel, filteredMap, ui)
         : dayBoard(s, sel, filteredMap, ui);
@@ -700,7 +1008,7 @@
         <div class="cdesk-board">${board}</div>
         <aside class="cdesk-rail">${clockRail(s, all, sel, decision)}${upcoming(all, s, ui)}</aside>
         ${agenda(s, sel, map, ui, all)}
-        ${planner(s, sel, ui)}
+        ${planner(s, sel, ui, dayLoad)}
       </div>
     </section>`;
   }
