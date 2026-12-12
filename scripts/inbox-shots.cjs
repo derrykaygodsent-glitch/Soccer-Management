@@ -153,7 +153,11 @@ function realReport(team, host, venue) {
           text: 'The board has reviewed the quarterly accounts. Reserves are healthy and the household is up to date.',
           report: { facts: [['Club fund', 'L' + Number(s.fund || 0).toLocaleString('en-GB')], ['Reference', 'BR-14']] } },
         { from: 'Registration office', day: day - 7, opened: true, kit: 'League', club, start: day - 12, end: day - 2,
-          text: 'League: the amendment window closes today. Review your list and shirt numbers.' }
+          text: 'League: the amendment window closes today. Review your list and shirt numbers.' },
+        { from: 'League office', day: day - 80, opened: true,
+          text: 'Sweep test A: this read letter is eighty days old and should be cleared.' },
+        { from: 'League office', day: day - 80, opened: false,
+          text: 'Sweep test B: this unread letter is eighty days old and must be kept.' }
       ];
       localStorage.setItem(K, JSON.stringify(arr));
       return `${s.mail.length} letters`;
@@ -166,6 +170,21 @@ function realReport(team, host, venue) {
   await page.evaluate(() => document.querySelector('[data-life="go"][data-v="inbox"]')?.click());
   await sleep(900);
   console.log('queues:', await page.evaluate(() => [...document.querySelectorAll('.nws-tab')].map(t => t.textContent.trim()).join(' | ')));
+  console.log('sweep:', await page.evaluate(() => {
+    const text = [...document.querySelectorAll('.nws-row')].map(r => r.textContent).join(' ');
+    return `read 80d ${/Sweep test A/.test(text) ? 'KEPT (wrong)' : 'cleared'} · unread 80d ${/Sweep test B/.test(text) ? 'kept' : 'CLEARED (wrong)'}`;
+  }));
+  /* the two sweep letters have done their job: take them out of the fixture so
+     the screenshots show a real post bag */
+  await page.evaluate(() => {
+    const arr = JSON.parse(localStorage.getItem('touchline.careers.v2') || '[]');
+    for (const c of arr) if (Array.isArray(c.mail)) c.mail = c.mail.filter(m => !/^Sweep test/.test(String(m.text || '')));
+    localStorage.setItem('touchline.careers.v2', JSON.stringify(arr));
+    location.reload();
+  });
+  await sleep(2600);
+  await page.evaluate(() => document.querySelector('[data-life="go"][data-v="inbox"]')?.click());
+  await sleep(900);
 
   if (FRESH) {
     await shot('fresh-inbox');
