@@ -25,7 +25,8 @@
       ['career', 'Overview'], ['jobs', 'Job market'], ['succession', 'Career history']] },
     { id: 'relationships', label: 'Relationships', items: [
       ['relationships', 'Overview'], ['people', 'People & promises'], ['connections', 'Notebook']] },
-    { id: 'finance', label: 'Finance', items: [['finance', 'Overview']] }
+    { id: 'finance', label: 'Finance', items: [['finance', 'Overview']] },
+    { id: 'assets', label: 'Assets', items: [['assets', 'Overview']] }
   ];
 
   /* The one dominant next decision on each screen.
@@ -53,6 +54,7 @@
     league: { go: 'fixtures', label: 'Open matches' },
     vision: { go: 'club', label: 'Open the club profile' },
     finance: { go: 'personal', label: 'Personal accounts' },
+    assets: { go: 'personal', label: 'Personal accounts' },
     club: { go: 'finance', label: 'Open the account' },
     transfers: { go: 'bids', label: 'Open transfer talks' },
     bids: { go: 'transfers', label: 'Open transfers' },

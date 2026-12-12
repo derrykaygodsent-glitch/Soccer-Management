@@ -377,7 +377,7 @@
       grouped('relationships', 'Relationships', 'users', 'relationships'),
       { divider: true },
       { id: 'money', label: 'Finance', icon: 'money', primary: 'finance', items: [] },
-      { id: 'assets', label: 'Assets', icon: 'home', primary: 'personal', items: [] },
+      { id: 'assets', label: 'Assets', icon: 'home', primary: 'assets', items: [] },
       { id: 'settings', label: 'Settings', icon: 'gear', primary: 'profile', items: [] }
     ];
   };
