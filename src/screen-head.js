@@ -19,7 +19,7 @@
       ['world', 'Overview'], ['district', 'Explore district'], ['neighbourhood', 'Community'], ['people', 'People'],
       ['social', 'News & social'], ['atlas', 'Atlas']] },
     { id: 'life', label: 'Life', items: [
-      ['household', 'Household'], ['personal', 'Personal accounts'], ['profile', 'Manager profile'],
+      ['life', 'Overview'], ['household', 'Household'], ['personal', 'Personal accounts'], ['profile', 'Manager profile'],
       ['legacy', 'Health & legacy']] }
   ];
 

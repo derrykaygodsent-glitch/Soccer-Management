@@ -372,7 +372,7 @@
       grouped('squad', 'Squad', 'team', 'squad'),
       grouped('club', 'Club', 'shield', 'club'),
       grouped('world', 'World', 'globe', 'world'),
-      grouped('life', 'Life', 'heart', 'household'),
+      grouped('life', 'Life', 'heart', 'life'),
       { divider: true },
       { id: 'career', label: 'Career', icon: 'case', primary: 'succession', items: [] },
       { id: 'relationships', label: 'Relationships', icon: 'users', primary: 'people', items: [] },
