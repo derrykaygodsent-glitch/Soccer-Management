@@ -130,7 +130,7 @@ test('the shell gives Matches its own desk and leaves the diary on the calendar 
   const desk = read('src', 'manager-desk.js');
   assert.match(desk, /let matchView='next'/, 'the section a manager was reading survives a redraw');
   assert.match(desk, /case 'fixtures':return g\.TLMatchesDesk\.render\(s,matchView\);/);
-  assert.match(desk, /case 'day':return btn\('advance','Advance one day'\)\+g\.TLOfficeOrganiser\.calendar\(s,organiser\);/);
+  assert.match(desk, /case 'day':return g\.TLCalendarDesk\.render\(s,organiser\);/);
   assert.doesNotMatch(desk, /case 'fixtures':case 'day':/, 'the two pages are no longer the same page');
   assert.match(desk, /if\(b\.dataset\.matchTab\)\{matchView=b\.dataset\.matchTab;draw\(\);/, 'a section click redraws');
   assert.match(desk, /if\(!e\.detail\)root\.querySelector\(`\[data-match-tab=/, 'only a keyboard click moves focus');

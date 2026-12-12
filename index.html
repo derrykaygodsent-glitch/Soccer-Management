@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="4fd6da61c5eb0c88fc57">
+  <meta name="tl-build" content="4c06c069e9bbd5eb7fe0">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -16448,6 +16448,714 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   .nws-actions { gap: 6px; }
   .nws-actions button { flex: 1 1 auto; }
 }
+
+/* ---------------------------------------------------------------------------
+   The calendar desk: one diary for the football, the career and the home.
+   Board on the left, the clock and the horizon on the right, then the day's
+   agenda beside the booking desk. Scoped to .cdesk so no legacy room moves.
+   --------------------------------------------------------------------------- */
+
+.cdesk {
+  --cd-line: rgba(255, 236, 220, .1);
+  --cd-line-2: rgba(255, 236, 220, .17);
+  --cd-sign: #ff4d57;
+  --cd-panel: #171011;
+  --cd-panel-2: #1d1518;
+  --cd-inset: #120c0e;
+  --cd-ink: #f7efe6;
+  --cd-soft: #c6b6a8;
+  --cd-mute: #9a8879;
+
+  --cd-football: #7bc79a;
+  --cd-club: #cf9f68;
+  --cd-transfers: #8aa9e8;
+  --cd-scouting: #77c9c1;
+  --cd-career: #c69ce0;
+  --cd-personal: #e79aa4;
+  --cd-work: #a9bf86;
+  --cd-finance: #dcbe74;
+  --cd-social: #d79ab8;
+  --cd-community: #b3a894;
+  --cd-travel: #8d7d71;
+
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  color: var(--cd-soft);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.cdesk :is(h2, h3, h4, b, strong) { color: var(--cd-ink); }
+.cdesk small { color: var(--cd-mute); }
+.cdesk p { margin: 0; }
+.cdesk :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  min-height: 0;
+}
+.cdesk :is(button, [tabindex]):focus-visible { outline: 2px solid var(--cd-sign); outline-offset: 2px; }
+.cdesk .cd-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--cd-community);
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+.cdesk [data-cat="football"] { --cd-tone: var(--cd-football); }
+.cdesk [data-cat="club"] { --cd-tone: var(--cd-club); }
+.cdesk [data-cat="transfers"] { --cd-tone: var(--cd-transfers); }
+.cdesk [data-cat="scouting"] { --cd-tone: var(--cd-scouting); }
+.cdesk [data-cat="career"] { --cd-tone: var(--cd-career); }
+.cdesk [data-cat="personal"] { --cd-tone: var(--cd-personal); }
+.cdesk [data-cat="work"] { --cd-tone: var(--cd-work); }
+.cdesk [data-cat="finance"] { --cd-tone: var(--cd-finance); }
+.cdesk [data-cat="social"] { --cd-tone: var(--cd-social); }
+.cdesk [data-cat="community"] { --cd-tone: var(--cd-community); }
+.cdesk [data-cat="travel"] { --cd-tone: var(--cd-travel); }
+.cdesk .cd-dot[data-cat] { background: var(--cd-tone, var(--cd-community)); }
+
+/* ---- head ----------------------------------------------------------------- */
+.cd-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px 18px;
+  padding: 2px 2px 0;
+}
+.cd-title small {
+  display: block;
+  font: 700 10px/1.2 var(--ui-font-ui);
+  letter-spacing: var(--ui-tracking-label);
+  text-transform: uppercase;
+  color: var(--cd-sign);
+}
+.cd-title h2 {
+  margin: 5px 0 2px;
+  font: italic 800 clamp(25px, 3vw, 33px)/1 var(--ui-font-display, var(--ui-font-ui));
+  letter-spacing: -.02em;
+}
+.cd-title p { color: var(--cd-soft); font-size: 12px; }
+.cd-title p b { color: var(--cd-ink); }
+
+.cd-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; }
+.cd-views { display: inline-flex; border: 1px solid var(--cd-line-2); border-radius: 6px; overflow: hidden; }
+.cd-views button {
+  padding: 7px 13px;
+  font: 700 11px/1 var(--ui-font-ui);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--cd-soft);
+  border-right: 1px solid var(--cd-line);
+}
+.cd-views button:last-child { border-right: 0; }
+.cd-views button[aria-pressed="true"] { background: #2a1d20; color: var(--cd-ink); box-shadow: inset 0 -2px 0 var(--cd-sign); }
+.cd-nav { display: inline-flex; gap: 5px; }
+.cd-nav button,
+.cd-views button { min-height: 34px; }
+.cd-nav button {
+  padding: 7px 11px;
+  border: 1px solid var(--cd-line-2);
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .03em;
+}
+.cd-nav button:hover { border-color: #6d5457; color: var(--cd-ink); }
+.cd-continue {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 6px;
+  background: var(--cd-sign);
+  color: #1a0f11 !important;
+  font: 800 12px/1 var(--ui-font-ui);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.cd-continue small { color: #40181c; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.cd-continue:hover { background: #ff5f68; }
+
+/* ---- filters -------------------------------------------------------------- */
+.cd-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 7px 8px;
+  border: 1px solid var(--cd-line);
+  border-radius: 8px;
+  background: var(--cd-panel);
+}
+.cd-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  color: var(--cd-soft);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cd-filters button b {
+  font: 700 10px/1 var(--ui-font-numeric, monospace);
+  color: var(--cd-mute);
+  padding-left: 2px;
+}
+.cd-filters button:hover { border-color: var(--cd-line-2); }
+.cd-filters button[aria-pressed="true"] { background: #291d20; border-color: #5d4548; color: var(--cd-ink); }
+.cd-filters button[aria-pressed="true"] b { color: var(--cd-ink); }
+.cd-filters button[data-empty="true"] { opacity: .55; }
+
+/* ---- main split ----------------------------------------------------------- */
+.cdesk-main { display: grid; grid-template-columns: minmax(0, 1fr) 286px; grid-template-areas: "board rail" "agenda rail" "planner planner"; gap: 12px; align-items: start; }
+.cdesk-board { grid-area: board; min-width: 0; }
+/* In the week, the seven days are the hero: the clock and the horizon sit under them
+   instead of stretching the board's row into empty space. */
+.cdesk[data-view="week"] .cdesk-main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "rail" "agenda" "planner"; }
+.cdesk[data-view="week"] .cdesk-rail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.cdesk-rail { grid-area: rail; display: grid; gap: 10px; min-width: 0; }
+.cdesk-main > .cd-agenda { grid-area: agenda; }
+.cdesk-main > .cd-planner { grid-area: planner; }
+
+/* ---- month ---------------------------------------------------------------- */
+.cd-month { border: 1px solid var(--cd-line); border-radius: 10px; background: var(--cd-panel); padding: 8px; }
+.cd-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 2px 0 6px; }
+.cd-weekdays b {
+  font: 700 9.5px/1 var(--ui-font-ui);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--cd-mute);
+  padding-left: 6px;
+}
+.cd-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cd-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 96px;
+  min-width: 0;
+  padding: 6px 7px;
+  border: 1px solid var(--cd-line);
+  border-radius: 6px;
+  background: #150e10;
+  overflow: hidden;
+  transition: border-color .12s, background .12s;
+}
+.cd-cell:hover { background: #1c1316; border-color: var(--cd-line-2); }
+.cd-cell.is-out { opacity: .38; }
+.cd-num { font: 700 12px/1 var(--ui-font-numeric, monospace); color: var(--cd-soft); }
+.cd-cell.is-today .cd-num { color: #1a0f11; background: var(--cd-sign); border-radius: 3px; padding: 2px 5px; align-self: flex-start; }
+.cd-cell.is-sel { border-color: #b8a294; background: #1f1518; }
+.cd-cell.is-sel::after { content: ""; position: absolute; inset: 3px 3px auto auto; width: 5px; height: 5px; border-radius: 50%; background: var(--cd-sign); }
+.cd-cell.has-pending { box-shadow: inset 3px 0 0 rgba(255, 77, 87, .55); }
+
+.cd-dots { display: none; gap: 3px; flex-wrap: wrap; }
+.cd-labels { display: flex; flex-direction: column; gap: 2px; min-width: 0; width: 100%; overflow: hidden; }
+.cd-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--cd-soft);
+  padding-left: 6px;
+  border-left: 2px solid var(--cd-tone, var(--cd-community));
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.cd-more { font-size: 10px; color: var(--cd-mute); padding-left: 8px; }
+.cd-month-foot { padding: 9px 3px 2px; font-size: 11px; color: var(--cd-mute); }
+.cd-link { color: #ff8b92; text-decoration: underline; text-underline-offset: 2px; font-size: inherit; }
+
+/* ---- week ----------------------------------------------------------------- */
+.cd-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.cd-wcol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 288px;
+  padding: 7px;
+  border: 1px solid var(--cd-line);
+  border-radius: 8px;
+  background: var(--cd-panel);
+}
+.cd-wcol.is-sel { border-color: #b8a294; }
+.cd-whead { display: grid; gap: 1px; padding: 2px 3px 6px; border-bottom: 1px solid var(--cd-line); }
+.cd-whead b { font: 700 9.5px/1 var(--ui-font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--cd-mute); }
+.cd-whead span { font: 700 18px/1.05 var(--ui-font-numeric, monospace); color: var(--cd-ink); }
+.cd-wcol.is-today .cd-whead span { color: var(--cd-sign); }
+.cd-whead small { font-size: 9.5px; color: var(--cd-mute); }
+.cd-wbody { display: flex; flex-direction: column; gap: 4px; }
+.cd-chip {
+  display: grid;
+  gap: 1px;
+  padding: 4px 6px;
+  border-left: 2px solid var(--cd-tone, var(--cd-community));
+  background: #1e1518;
+  border-radius: 0 4px 4px 0;
+  min-width: 0;
+}
+.cd-chip:hover { background: #271b1f; }
+.cd-chip time { font: 700 9.5px/1.2 var(--ui-font-numeric, monospace); color: var(--cd-mute); }
+.cd-chip span {
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--cd-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cd-chip[data-status="pending"] { background: #2b1a1d; }
+.cd-chip[data-status="played"] { opacity: .5; }
+.cd-wfree { font-size: 10px; color: #6f5f55; padding: 3px 6px; }
+
+/* ---- day ------------------------------------------------------------------ */
+.cd-day { border: 1px solid var(--cd-line); border-radius: 10px; background: var(--cd-panel); overflow: hidden; }
+.cd-allday {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--cd-panel-2);
+  border-bottom: 1px solid var(--cd-line);
+}
+.cd-allday small { font: 700 9px/1 var(--ui-font-ui); letter-spacing: .12em; text-transform: uppercase; margin-right: 4px; }
+.cd-flag-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #241a1d;
+  font-size: 11px;
+  color: var(--cd-ink);
+}
+.cd-flag-row:hover { background: #2d2024; }
+.cd-hours { display: grid; }
+.cd-hour { display: grid; grid-template-columns: 58px minmax(0, 1fr); border-top: 1px solid rgba(255, 236, 220, .055); }
+.cd-hour:first-child { border-top: 0; }
+.cd-hour > b {
+  font: 700 10.5px/1 var(--ui-font-numeric, monospace);
+  color: var(--cd-mute);
+  padding: 11px 0 0 11px;
+  text-align: left;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.cd-hour-body { display: grid; gap: 4px; padding: 6px 9px 6px 0; min-height: 40px; align-content: start; }
+.cd-hour.is-free .cd-hour-body { padding-block: 8px; }
+.cd-emptyslot { font-size: 10.5px; color: #5f5249; }
+.cd-cont { font-size: 10.5px; color: var(--cd-mute); }
+.cd-cont span { color: #6f5f55; }
+.cd-hour.is-now { background: rgba(255, 77, 87, .05); box-shadow: inset 0 1px 0 rgba(255, 77, 87, .4); }
+.cd-hour.is-now > b { color: var(--cd-sign); }
+.cd-block {
+  display: grid;
+  gap: 1px;
+  padding: 6px 9px;
+  border-left: 3px solid var(--cd-tone, var(--cd-community));
+  background: #231a1d;
+  border-radius: 0 5px 5px 0;
+}
+.cd-block[data-cat="travel"] { background: #1a1416; border-left-style: dashed; }
+.cd-block-cat { font: 700 9px/1.2 var(--ui-font-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--cd-tone, var(--cd-mute)); }
+.cd-block b { font-size: 12px; line-height: 1.3; }
+.cd-block small { font-size: 10.5px; }
+
+/* ---- rail ----------------------------------------------------------------- */
+.cd-clock, .cd-upcoming { border: 1px solid var(--cd-line); border-radius: 10px; background: var(--cd-panel); padding: 11px 12px; }
+.cd-clock > header, .cd-upcoming > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--cd-line);
+}
+.cd-clock > header small, .cd-upcoming > header small {
+  font: 700 9px/1 var(--ui-font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--cd-sign);
+}
+.cd-clock > header b, .cd-upcoming > header b { font: 700 10px/1 var(--ui-font-numeric, monospace); color: var(--cd-soft); }
+.cd-clock-day { display: grid; gap: 1px; padding: 9px 0 3px; }
+.cd-clock-day strong { font: italic 800 21px/1 var(--ui-font-display, var(--ui-font-ui)); letter-spacing: -.01em; color: #fff; }
+.cd-clock-day span { font-size: 11.5px; color: var(--cd-soft); }
+.cd-clock-season { font-size: 10.5px; color: var(--cd-mute); padding-bottom: 9px; border-bottom: 1px solid var(--cd-line); }
+.cd-clock-season span { color: #6f5f55; }
+.cd-stops { list-style: none; margin: 0; padding: 8px 0 0; display: grid; gap: 2px; }
+.cd-stops li { border-left: 2px solid var(--cd-tone, var(--cd-community)); }
+.cd-stops button { display: grid; gap: 1px; padding: 5px 0 5px 8px; width: 100%; }
+.cd-stops button:hover { background: #211719; }
+.cd-stops span { font: 700 9.5px/1.2 var(--ui-font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--cd-tone, var(--cd-mute)); }
+.cd-stops b { font-size: 11.5px; line-height: 1.3; }
+.cd-stops small { font-size: 10px; }
+.cd-clock-quiet { padding: 10px 0; font-size: 11px; }
+.cd-clock-foot { padding-top: 9px; margin-top: 8px; border-top: 1px solid var(--cd-line); display: grid; gap: 7px; }
+.cd-clock-foot p { font-size: 10px; line-height: 1.4; color: var(--cd-mute); }
+.cd-decision {
+  padding: 7px 9px;
+  border-radius: 5px;
+  background: #33181c;
+  border: 1px solid #6e2c33;
+  color: #ffd9db;
+  font-weight: 700;
+  font-size: 11px;
+  text-align: center;
+}
+.cd-decision:hover { background: #3f1d22; }
+
+.cd-upcoming ol { list-style: none; margin: 0; padding: 7px 0 0; display: grid; gap: 1px; }
+.cd-upcoming li { border-left: 2px solid transparent; }
+.cd-upcoming li[data-cat] { border-left-color: var(--cd-tone); }
+.cd-upcoming button { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; padding: 6px 0 6px 7px; }
+.cd-upcoming button:hover { background: #211719; }
+.cd-up-date { font: 700 13px/1 var(--ui-font-numeric, monospace); color: var(--cd-ink); display: grid; gap: 2px; text-align: center; }
+.cd-up-date small { font: 700 8.5px/1 var(--ui-font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--cd-mute); }
+.cd-up-body { display: grid; gap: 1px; min-width: 0; }
+.cd-up-body b { font-size: 11.5px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-up-body small { font-size: 10px; color: var(--cd-mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-up-flag {
+  font: 700 8.5px/1 var(--ui-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #ffb3b6;
+  background: #33181c;
+  border-radius: 3px;
+  padding: 3px 5px;
+  white-space: nowrap;
+}
+.cd-quiet { padding: 12px 0; color: var(--cd-mute); font-size: 11px; }
+
+/* ---- lower: agenda + planner ---------------------------------------------- */
+.cd-planner { width: 100%; }
+.cd-agenda, .cd-planner { scroll-margin-top: 58px; }
+.cd-agenda, .cd-planner { border: 1px solid var(--cd-line); border-radius: 10px; background: var(--cd-panel); padding: 12px 13px; min-width: 0; }
+.cd-agenda-head, .cd-planner-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--cd-line);
+}
+.cd-agenda-head small, .cd-planner-head small {
+  font: 700 9px/1 var(--ui-font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--cd-sign);
+}
+.cd-agenda-head h3, .cd-planner-head h3 { margin: 4px 0 2px; font-size: 17px; letter-spacing: -.01em; }
+.cd-agenda-head p, .cd-planner-head p { font-size: 11px; color: var(--cd-mute); }
+.cd-agenda-tools { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.cd-agenda-tools button {
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid var(--cd-line-2);
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cd-soft);
+}
+.cd-agenda-tools button:hover { border-color: #6d5457; color: var(--cd-ink); }
+.cd-agenda-tools .cd-flag-btn { background: #33181c; border-color: #6e2c33; color: #ffd9db; }
+
+.cd-rows { list-style: none; margin: 0; padding: 4px 0 0; display: grid; }
+.cd-row { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 2px; align-items: start; border-bottom: 1px solid rgba(255, 236, 220, .055); }
+.cd-row:last-child { border-bottom: 0; }
+.cd-row-time { font: 700 11px/1 var(--ui-font-numeric, monospace); color: var(--cd-soft); padding: 11px 0 0 2px; }
+.cd-row-any { font: 700 8.5px/1 var(--ui-font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--cd-mute); }
+.cd-row-main {
+  display: grid;
+  gap: 2px;
+  padding: 9px 8px 9px 9px;
+  border-left: 2px solid var(--cd-tone, var(--cd-community));
+  border-radius: 0 5px 5px 0;
+  min-width: 0;
+}
+.cd-row-main:hover { background: #211719; }
+.cd-row-main[aria-pressed="true"] { background: #261a1e; }
+.cd-row-title { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.cd-row-title b { font-size: 12.5px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-row-sub { font-size: 10.5px; color: var(--cd-mute); }
+.cd-row[data-status="played"] .cd-row-main { opacity: .55; }
+.cd-flag {
+  justify-self: start;
+  margin-top: 2px;
+  font: 700 8.5px/1 var(--ui-font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #ffb3b6;
+  background: #33181c;
+  border-radius: 3px;
+  padding: 3px 5px;
+}
+.cd-flag[data-flag="deadline"] { color: #ffe0b5; background: #33260f; }
+
+.cd-free { display: grid; gap: 6px; padding: 14px 4px 6px; }
+.cd-free b { font-size: 13px; }
+.cd-free p { font-size: 11.5px; color: var(--cd-soft); max-width: 60ch; }
+.cd-free-actions { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 3px; }
+.cd-free-actions button {
+  min-height: 31px;
+  padding: 5px 11px;
+  border: 1px solid var(--cd-line-2);
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cd-ink);
+}
+.cd-free-actions button:hover { border-color: #6d5457; background: #24191c; }
+.cd-hidden-note { padding: 8px 2px 0; font-size: 10.5px; color: var(--cd-mute); }
+
+.cd-detail {
+  margin-top: 12px;
+  border: 1px solid var(--cd-line-2);
+  border-left: 3px solid var(--cd-tone, var(--cd-community));
+  border-radius: 7px;
+  background: var(--cd-panel-2);
+  padding: 11px 12px;
+  display: grid;
+  gap: 9px;
+}
+.cd-detail > header { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+.cd-detail > header small { display: block; font: 700 9px/1.2 var(--ui-font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--cd-tone, var(--cd-mute)); margin-bottom: 3px; }
+.cd-detail h4 { margin: 0; font-size: 15px; line-height: 1.25; }
+.cd-detail-close { font-size: 10.5px; color: var(--cd-mute); border-bottom: 1px solid var(--cd-line-2); padding: 0 0 1px; }
+.cd-detail-close:hover { color: var(--cd-ink); }
+.cd-detail dl { display: grid; gap: 0; margin: 0; }
+.cd-detail dl > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; padding: 5px 0; border-top: 1px solid rgba(255, 236, 220, .06); }
+.cd-detail dl > div:first-child { border-top: 0; }
+.cd-detail dt { font-size: 10.5px; color: var(--cd-mute); }
+.cd-detail dd { margin: 0; font-size: 11.5px; color: var(--cd-ink); overflow-wrap: anywhere; }
+.cd-detail-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.cd-detail-actions button {
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid var(--cd-line-2);
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cd-ink);
+}
+.cd-detail-actions button:first-child { background: #2b1f22; }
+.cd-detail-actions button:hover { border-color: #6d5457; }
+
+/* ---- planner -------------------------------------------------------------- */
+.cd-planner-day {
+  font: 700 9.5px/1 var(--ui-font-ui);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--cd-mute);
+  border: 1px solid var(--cd-line);
+  border-radius: 3px;
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+.cd-groups { display: flex; flex-wrap: wrap; gap: 4px; padding: 9px 0; border-bottom: 1px solid var(--cd-line); }
+.cd-groups button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-height: 27px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--cd-soft);
+  white-space: nowrap;
+}
+.cd-groups button b { font: 700 9px/1 var(--ui-font-numeric, monospace); color: var(--cd-mute); }
+.cd-groups button:hover { border-color: var(--cd-line-2); }
+.cd-groups button[aria-pressed="true"] { background: #291d20; border-color: #5d4548; color: var(--cd-ink); }
+.cd-groups button[aria-pressed="true"] b { color: var(--cd-ink); }
+.cd-groups button[data-empty="true"] { opacity: .5; }
+
+.cd-planner-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.05fr) minmax(0, 1.05fr); gap: 10px; padding-top: 10px; min-width: 0; }
+.cd-acts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; align-content: start; max-height: 322px; overflow: auto; scrollbar-width: thin; padding-right: 2px; }
+.cd-acts button {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  padding: 7px 9px;
+  border-left: 2px solid transparent;
+  border-radius: 0 4px 4px 0;
+}
+.cd-acts button:hover { background: #211719; }
+.cd-acts button[aria-pressed="true"] { background: #2a1d20; border-left-color: var(--cd-sign); }
+.cd-act-name { font-size: 12px; font-weight: 600; color: var(--cd-ink); }
+.cd-act-meta { font-size: 10px; color: var(--cd-mute); }
+
+.cd-pick, .cd-review-wrap { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.cd-brief {
+  border: 1px solid var(--cd-line);
+  border-radius: 6px;
+  background: var(--cd-panel-2);
+  padding: 9px 10px;
+  display: grid;
+  gap: 5px;
+}
+.cd-brief > small { font: 700 8.5px/1 var(--ui-font-ui); letter-spacing: .13em; text-transform: uppercase; color: var(--cd-sign); }
+.cd-brief h4 { margin: 0; font-size: 13.5px; line-height: 1.3; }
+.cd-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.cd-facts li {
+  font-size: 10px;
+  color: var(--cd-soft);
+  background: #241a1d;
+  border-radius: 3px;
+  padding: 3px 6px;
+}
+.cd-travel-note { font-size: 10.5px; color: var(--cd-mute); }
+.cd-energy { font: 700 10px/1 var(--ui-font-numeric, monospace); color: var(--cd-soft); }
+.cd-energy span { color: #6f5f55; }
+
+.cd-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px; }
+.cd-slot {
+  display: grid;
+  gap: 1px;
+  padding: 6px 7px;
+  border: 1px solid var(--cd-line);
+  border-radius: 5px;
+  background: #170f11;
+}
+.cd-slot:hover { border-color: var(--cd-line-2); background: #1f1619; }
+.cd-slot[aria-pressed="true"] { border-color: var(--cd-sign); background: #2b1a1d; }
+.cd-slot b { font: 700 11.5px/1 var(--ui-font-numeric, monospace); color: var(--cd-ink); }
+.cd-slot span { font-size: 9.5px; color: var(--cd-mute); }
+.cd-slot small { font-size: 9px; color: #7f6d61; }
+.cd-slot-empty { font-size: 10.5px; color: var(--cd-mute); padding: 4px 1px; }
+
+.cd-booked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 9px;
+  padding: 8px 11px;
+  border: 1px solid #3f6b4d;
+  border-left: 3px solid #7bc79a;
+  border-radius: 5px;
+  background: #16231a;
+}
+.cd-booked b { font-size: 12px; color: #d8f5e2; }
+.cd-booked span { font-size: 10.5px; color: #a9c9b4; }
+.cd-booked button { margin-left: auto; font-size: 10.5px; color: #cfe9d8; text-decoration: underline; text-underline-offset: 2px; }
+
+.cd-review {
+  border: 1px solid #4d3a3e;
+  border-radius: 6px;
+  background: #1d1417;
+  padding: 9px 10px;
+  display: grid;
+  gap: 6px;
+}
+.cd-review > small { font: 700 8.5px/1 var(--ui-font-ui); letter-spacing: .13em; text-transform: uppercase; color: var(--cd-sign); }
+.cd-review h4 { margin: 0; font-size: 13px; }
+.cd-review dl { display: grid; gap: 0; margin: 0; }
+.cd-review dl > div { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 6px; padding: 3px 0; }
+.cd-review dt { font-size: 10px; color: var(--cd-mute); }
+.cd-review dd { margin: 0; font-size: 10.5px; color: var(--cd-ink); }
+.cd-review form { display: grid; }
+.cd-confirm {
+  width: 100%;
+  min-height: 34px;
+  padding: 8px 12px;
+  background: var(--cd-sign);
+  color: #1a0f11;
+  border-radius: 5px;
+  font: 800 11.5px/1 var(--ui-font-ui);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.cd-confirm:hover { background: #ff5f68; }
+.cd-review-note { font-size: 9.5px; line-height: 1.4; color: var(--cd-mute); }
+
+/* ---- responsive ----------------------------------------------------------- */
+@media (max-width: 1399px) {
+  .cdesk-main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "agenda" "planner" "rail"; }
+  .cdesk-rail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 1180px) {
+  .cd-cell { min-height: 84px; }
+  .cd-planner-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .cd-review-wrap { grid-column: 1 / -1; }
+  .cd-review-wrap .cd-review { max-width: 560px; }
+}
+@media (max-width: 900px) {
+  .cd-head { grid-template-columns: minmax(0, 1fr); }
+  .cd-tools { justify-content: flex-start; }
+  .cd-week { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(168px, 1fr); overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .cd-wcol { min-height: 200px; }
+  .cd-labels { display: none; }
+  .cd-dots { display: flex; }
+  .cd-cell { min-height: 62px; padding: 5px; }
+  .cd-row { grid-template-columns: 54px minmax(0, 1fr); }
+  .cd-planner-body { grid-template-columns: minmax(0, 1fr); }
+  .cd-review-wrap { grid-column: auto; }
+  .cd-acts { max-height: 260px; }
+  .cd-detail dl > div { grid-template-columns: 78px minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .cdesk { font-size: 12px; gap: 10px; }
+  .cd-title h2 { font-size: clamp(22px, 7vw, 28px); }
+  .cd-title p { font-size: 11px; }
+  .cd-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; width: 100%; }
+  .cd-views { grid-column: 1 / -1; }
+  .cd-views button { flex: 1; text-align: center; }
+  .cd-nav { grid-column: 1; }
+  .cd-nav button { flex: 1; text-align: center; }
+  .cd-continue { grid-column: 2; width: 100%; justify-content: center; }
+  .cd-filters { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; padding: 6px; }
+  .cd-filters::-webkit-scrollbar { display: none; }
+  .cdesk-rail { grid-template-columns: minmax(0, 1fr); }
+  .cd-weekdays b { font-size: 8.5px; letter-spacing: .04em; padding-left: 3px; }
+  .cd-cell { min-height: 54px; padding: 4px; border-radius: 5px; }
+  .cd-num { font-size: 10.5px; }
+  .cd-dots { gap: 2px; }
+  .cd-dot { width: 5px; height: 5px; }
+  .cd-month { padding: 5px; }
+  .cd-grid { gap: 3px; }
+  .cd-hour { grid-template-columns: 44px minmax(0, 1fr); }
+  .cd-hour > b { font-size: 9.5px; padding: 10px 0 0 6px; }
+  .cd-agenda, .cd-planner { padding: 10px; }
+  .cd-agenda-head, .cd-planner-head { flex-direction: column; }
+  .cd-agenda-tools { justify-content: flex-start; }
+  .cd-agenda-tools button { flex: 1 1 auto; text-align: center; }
+  .cd-row { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 2px 0; }
+  .cd-row-time { padding: 7px 0 0 9px; font-size: 10px; color: var(--cd-tone, var(--cd-mute)); }
+  .cd-row-main { padding: 4px 8px 9px 9px; }
+  .cd-planner-head h3 { font-size: 16px; }
+  .cd-planner-day { display: none; }
+  .cd-groups { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .cd-groups::-webkit-scrollbar { display: none; }
+  .cd-slot-grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); max-height: none; }
+  .cd-upcoming button { grid-template-columns: 32px minmax(0, 1fr); }
+  .cd-up-flag { display: none; }
+  .cd-detail dl > div { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+}
 </style>
 </head>
 <body>
@@ -29754,6 +30462,720 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds};
 })(window);
 
 ;
+/* ===== calendar-desk.js ===== */
+/* Touchline 26 · the manager's calendar: one diary for the football, the career and the home.
+   Every entry is read from the save that already owns it. The planner books through
+   TLOfficePlanner, so travel, fares, energy and conflicts stay exactly where they were. */
+(function (g) {
+  'use strict';
+  const W = g.TLManagerLife, U = g.TLClubUI;
+  const esc = U.esc;
+  const MS = 864e5, EPOCH = Date.UTC(2026, 9, 26);
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const MONTH3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const DAY_START = 6, DAY_END = 22;
+
+  const clock = h => String(h).padStart(2, '0') + ':00';
+  const at = n => new Date(W.iso(n) + 'T00:00:00Z');
+  const idx = d => Math.round((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - EPOCH) / MS);
+  const dow = n => (at(n).getUTCDay() + 6) % 7;                 // Monday = 0
+  const monday = n => n - dow(n);
+  const monthStart = n => { const d = at(n); return idx(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1))); };
+  const monthEnd = n => { const d = at(n); return idx(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0))); };
+  const long = n => `${WEEKDAY[at(n).getUTCDay()]} ${at(n).getUTCDate()} ${MONTHS[at(n).getUTCMonth()]} ${at(n).getUTCFullYear()}`;
+  const shortDate = n => `${SHORT[at(n).getUTCDay()]} ${at(n).getUTCDate()} ${MONTH3[at(n).getUTCMonth()]}`;
+  const rel = n => n < 0 ? `${-n} days ago` : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`;
+  const span = (a, b) => `${clock(a)}–${clock(b)}`;
+  const money = n => W.money(n);
+  const hourOf = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || '')); return m ? Number(m[1]) : null; };
+
+  /* ---------- categories ------------------------------------------------------------- */
+  const CATS = [
+    ['football', 'Football'], ['club', 'Club'], ['transfers', 'Transfers'], ['scouting', 'Scouting'],
+    ['career', 'Career'], ['personal', 'Personal'], ['work', 'Work'], ['finance', 'Finance'],
+    ['social', 'Social'], ['community', 'Community']
+  ];
+  const CATLABEL = Object.fromEntries(CATS);
+
+  const DESK_CAT = {
+    training: 'football', tactics: 'football', squad: 'football', planner: 'football', dynamics: 'football',
+    medical: 'football', development: 'football', fixtures: 'football',
+    vision: 'club', staff: 'club', kitOffice: 'club', clubPromises: 'club', club: 'club', league: 'club',
+    scouting: 'scouting', atlas: 'scouting',
+    transfers: 'transfers', bids: 'transfers',
+    interviewDesk: 'career', jobs: 'career', succession: 'career', profile: 'career', create: 'career',
+    household: 'personal', legacy: 'personal', people: 'personal',
+    finance: 'finance',
+    social: 'social', neighbourhood: 'community', district: 'community',
+    inbox: 'club'
+  };
+
+  const PLAN = {
+    training: ['football', 'Team practice', 'Squad session', 'scheduled'],
+    footballReview: ['football', 'Playing-time review', 'A player wants to talk about minutes', 'scheduled'],
+    stadiumWorks: ['club', 'Stadium handover', 'Ground works complete', 'scheduled'],
+    stadiumLease: ['club', 'Ground lease ends', 'The lease on your ground runs out', 'deadline'],
+    pressReview: ['career', 'Reporter follow-up', 'A journalist expects a line from you', 'scheduled'],
+    loanBill: ['finance', 'Personal loan payment', 'A repayment leaves your wallet', 'deadline'],
+    marketDeal: ['transfers', 'Transfer registration', 'The signing is registered today', 'deadline'],
+    loanReturn: ['transfers', 'Loan return', 'A loan spell ends', 'scheduled'],
+    contractTalk: ['transfers', 'Contract decision', 'A player answers your offer', 'deadline'],
+    familyArrival: ['personal', 'Family arrival', 'A change at home', 'scheduled'],
+    homeRent: ['finance', 'Rent renewal', 'The next rent period falls due', 'deadline'],
+    homeBuild: ['personal', 'House handover', 'The builders finish', 'scheduled'],
+    houseBill: ['finance', 'Household essentials', 'The household bills fall due', 'deadline'],
+    promise: ['club', 'Promise deadline', 'A promise you made comes due', 'deadline'],
+    contactReview: ['scouting', 'Contact follow-up', 'Someone you met expects a call', 'scheduled'],
+    reply: ['scouting', 'Scouting reply', 'A player answers your approach', 'scheduled'],
+    application: ['career', 'Application review', 'A board reviews your application', 'scheduled'],
+    decision: ['career', 'Board decision', 'A board announces its choice', 'deadline'],
+    director: ['club', 'Director negotiation reply', 'The board answers your request', 'scheduled'],
+    mandate: ['club', 'Board progress review', 'The board measures your season', 'scheduled'],
+    foundersMeeting: ['club', 'Founders’ meeting', 'The founders panel sits', 'scheduled'],
+    licence: ['club', 'FA founding review', 'The association reviews your club', 'scheduled'],
+    founding: ['club', 'FA founding review', 'The association reviews your club', 'scheduled'],
+    pressConference: ['career', 'Press conference', 'The media room expects you', 'scheduled'],
+    flightHome: ['scouting', 'Return flight', 'You fly home from the scouting trip', 'scheduled'],
+    friendlyReply: ['football', 'Friendly reply', 'A club answers your friendly request', 'scheduled']
+  };
+
+  const IMPORTANCE = { pending: 95, fixture: 90, deadline: 80, booked: 60, scheduled: 35, played: 0 };
+
+  function planMeta(s, p) {
+    if (p.kind === 'diary') {
+      const id = String(p.id);
+      if (id === 'shift') return ['work', 'Paid shift', 'A full day of paid work', 'booked'];
+      if (id === 'family') return ['personal', 'Family time', 'A day set aside for family and friends', 'booked'];
+      if (id === 'date') return ['personal', 'Date night', 'An evening out · the L20 is already paid', 'booked'];
+      return ['personal', 'Diary booking', id, 'booked'];
+    }
+    const base = PLAN[p.kind];
+    if (!base) return ['personal', String(p.kind).replace(/([A-Z])/g, ' $1').trim(), 'Scheduled activity', 'scheduled'];
+    let sub = base[2];
+    const who = p.id && (s.people?.[p.id]?.name || W.pool.find(x => x.id === p.id)?.name);
+    if (who) sub = who;
+    else if (['application', 'decision', 'founding', 'licence', 'mandate', 'foundersMeeting', 'director'].includes(p.kind))
+      sub = String(p.id || '').split('|')[0] || sub;
+    else if (p.kind === 'flightHome' && p.id) sub = `Back from ${p.id}`;
+    return [base[0], base[1], sub, base[3]];
+  }
+
+  /* ---------- the diary -------------------------------------------------------------- */
+  function events(s) {
+    const out = [];
+    const push = e => {
+      if (!Number.isFinite(e.day)) return;
+      const item = { dur: null, start: null, end: null, status: 'scheduled', sub: '', kind: 'plan', ...e };
+      item.id = [item.day, item.kind, item.cat, String(item.title).replace(/\s+/g, '_')].join(':');
+      out.push(item);
+    };
+    let task = null;
+    try { task = g.TLGuide?.decision?.(s, g.TLCareerClock?.matchday) || null; } catch { task = null; }
+    const taskKind = task ? String(task[0]) : '';
+    const club = s.club?.name;
+    const nation = club
+      ? (s.club.owner ? s.profile.nation : Object.keys(W.nations || {}).find(n => (W.nations[n] || []).includes(club)) || s.profile.nation)
+      : s.profile?.nation;
+
+    for (const p of s.plans || []) {
+      const m = planMeta(s, p);
+      if (m) push({ day: p.due, cat: m[0], title: m[1], sub: m[2], status: m[3], kind: 'plan' });
+    }
+
+    for (const a of s.appointments || []) {
+      const o = g.TLOfficePlanner.option(a.id);
+      if (!o) continue;
+      const shift = String(a.id).startsWith('shift:');
+      push({
+        day: a.day, start: a.hour, end: a.hour + o.duration, dur: o.duration,
+        cat: shift ? 'work' : (DESK_CAT[a.id] || 'club'), title: o.label,
+        sub: shift ? `${g.TLDistrictLife.places[o.place][0]} · ${clock(o.start)}–${clock(o.end)} start window` : 'Desk visit · one hour',
+        place: o.place ? g.TLDistrictLife.places[o.place][0] : null,
+        status: 'booked', kind: 'booking', appt: a
+      });
+    }
+
+    if (club && !s.legacy?.exit) {
+      const season = g.TLTurnover.season(s.day);
+      for (const y of [season, season + 1]) {
+        for (const f of g.TLFASeason.fixtures(s, nation, y)) {
+          if (![f.team, f.host].includes(club)) continue;
+          if (f.day < s.day - 21) continue;
+          const played = !!s.leagueScores?.[f.key];
+          const home = f.host === club;
+          push({
+            day: f.day, cat: 'football',
+            title: `${f.team} v ${f.host}`,
+            sub: `${g.TLFASeason.leagueName(s, nation, y)} · ${home ? 'Home' : 'Away'}`,
+            start: hourOf(f.kickoff), status: played ? 'played' : 'fixture', kind: 'fixture',
+            detail: {
+              competition: g.TLFASeason.leagueName(s, nation, y), venue: venueFor(s, home, home ? f.team : f.host),
+              home, kickoff: f.kickoff || null, played, score: played ? s.leagueScores[f.key] : null
+            }
+          });
+        }
+      }
+      for (const c of g.TLCups.circuit(s, W.pool)) {
+        for (const round of c.rounds) {
+          for (const f of round) {
+            if (!f.team || !f.host || ![f.team, f.host].includes(club)) continue;
+            if (f.day < s.day - 21) continue;
+            const played = !!f.result;
+            const home = f.host === club;
+            push({
+              day: f.day, cat: 'football', title: `${f.team} v ${f.host}`, sub: `${c.title} · ${home ? 'Home' : 'Away'}`,
+              start: hourOf(f.kickoff), status: played ? 'played' : 'fixture', kind: 'fixture', cupKey: f.key,
+              detail: { competition: c.title, venue: venueFor(s, home, home ? f.team : f.host), home, kickoff: f.kickoff || null, played, score: played ? f.result.score : null }
+            });
+          }
+        }
+      }
+      if (s.friendly?.day && [s.friendly.team, s.friendly.host].includes(club)) {
+        push({
+          day: s.friendly.day, cat: 'football', title: `${s.friendly.team} v ${s.friendly.host}`, sub: 'Preseason friendly',
+          start: hourOf(s.friendly.kickoff), status: 'fixture', kind: 'fixture',
+          detail: { competition: 'Preseason friendly', venue: venueFor(s, s.friendly.host === club, s.friendly.host === club ? s.friendly.team : s.friendly.host), home: s.friendly.host === club, kickoff: s.friendly.kickoff || null, played: false }
+        });
+      }
+      if (nation) {
+        const info = g.TLFASeason.windowInfo(s, nation);
+        if (info.lock >= s.day) push({ day: info.lock, cat: 'club', title: 'FA squad-list deadline', sub: 'One goalkeeper and ten outfield players', status: 'deadline', kind: 'deadline' });
+        if (info.open >= s.day) push({ day: info.open, cat: 'transfers', title: 'League entry opens', sub: 'File your application before the squad-list deadline', status: 'deadline', kind: 'deadline' });
+      }
+      for (const c of Object.values(s.contracts || {})) {
+        if (!Number.isFinite(c?.end) || c.end < s.day) continue;
+        push({ day: c.end, cat: 'club', title: 'Contract expires', sub: `${c.name} · renewal needed`, status: 'deadline', kind: 'deadline' });
+      }
+    }
+
+    for (const r of s.practices || []) {
+      push({ day: r.day, cat: 'football', title: 'District practice', sub: `${r.home} ${(r.goals || []).join('·')} ${r.away}`, status: 'played', kind: 'practice' });
+    }
+
+    if (s.trip && Number.isFinite(s.trip.start)) {
+      push({ day: s.trip.start, cat: 'scouting', title: 'Scouting trip begins', sub: `${s.trip.n} · back ${W.date(s.trip.end)}`, status: 'scheduled', kind: 'trip' });
+      push({ day: s.trip.end, cat: 'scouting', title: 'Return flight', sub: `Home from ${s.trip.n}`, status: 'scheduled', kind: 'trip' });
+    }
+
+    if (!taskKind.startsWith('bid:')) for (const b of Object.values(s.bids || {})) {
+      if (b.status !== 'open' || !b.name) continue;
+      push({ day: s.day, cat: 'transfers', title: `Transfer offer · ${b.name}`, sub: `${b.to || 'A club'} is waiting for your reply`, status: 'pending', kind: 'bid' });
+    }
+    if (!taskKind.startsWith('press:')) for (const c of s.pressConferences || []) {
+      if (c.status !== 'invited') continue;
+      push({ day: s.day, cat: 'career', title: 'Press conference request', sub: `${c.outlet || 'A reporter'} · ${c.title || 'Media request'}`, status: 'pending', kind: 'press' });
+    }
+    if (s.interview && taskKind !== 'interview') push({ day: s.day, cat: 'career', title: 'Board interview', sub: `${s.interview} · answer the board`, status: 'pending', kind: 'interview' });
+    if (s.neighbourhood?.invite && !s.neighbourhood.invite.choice) {
+      push({ day: s.neighbourhood.invite.due, cat: 'community', title: 'Community event', sub: s.neighbourhood.invite.cause || 'A local event needs a host', status: 'pending', kind: 'invite' });
+    }
+    const p = s.enterprise || {};
+    if (p.deposit?.due >= s.day) push({ day: p.deposit.due, cat: 'finance', title: 'Bank deposit matures', sub: `${money(p.deposit.principal)} returns to your wallet`, status: 'scheduled', kind: 'enterprise' });
+    if (p.shares?.due >= s.day) push({ day: p.shares.due, cat: 'finance', title: 'Shares mature', sub: `${money(p.shares.principal)} invested`, status: 'scheduled', kind: 'enterprise' });
+    if (p.venture?.next >= s.day) push({ day: p.venture.next, cat: 'finance', title: 'Venture payout', sub: 'Weekly takings from your local venture', status: 'scheduled', kind: 'enterprise' });
+    if (p.stall?.next >= s.day) push({ day: p.stall.next, cat: 'finance', title: 'Stall takings', sub: 'Weekly net takings from the kit stall', status: 'scheduled', kind: 'enterprise' });
+
+    if (task && taskKind === 'match') {
+      /* the fixture is already on the diary: mark it as the thing that needs you */
+      for (const e of out) if (e.day === s.day && e.kind === 'fixture' && e.status === 'fixture') { e.status = 'pending'; e.page = task[3]; }
+    } else if (task) {
+      push({ day: s.day, cat: taskKind === 'practice' ? 'football' : 'career', title: task[1], sub: task[2], status: 'pending', kind: 'decision', page: task[3] });
+    }
+
+    out.sort((a, b) => a.day - b.day || (a.start ?? 24) - (b.start ?? 24) || (IMPORTANCE[b.status] || 0) - (IMPORTANCE[a.status] || 0));
+    return out;
+  }
+
+  function byDay(list) {
+    const map = new Map();
+    for (const e of list) { if (!map.has(e.day)) map.set(e.day, []); map.get(e.day).push(e); }
+    return map;
+  }
+
+  /* Ground for a fixture, following the same naming the rest of the club uses. */
+  function venueFor(s, home, opponent) {
+    if (!home) return `${opponent} Stadium`;
+    try { const v = g.TLEstate?.venue?.(s); if (v?.name) return v.name; } catch { /* no ground yet */ }
+    return s.club?.stadium || 'Home ground';
+  }
+
+  /* Travel already attached to a booking. The planner validated the journey when the
+     booking was made, so this only reads the same route from the place the day leaves you in. */
+  function bookingTravel(s, a) {
+    const o = g.TLOfficePlanner.option(a?.id);
+    if (!o || !o.place || a.day < s.day) return null;
+    const earlier = (s.appointments || []).filter(p => p.day === a.day && p.hour < a.hour)
+      .sort((x, y) => y.hour - x.hour)[0];
+    const place = earlier ? (g.TLOfficePlanner.option(earlier.id)?.place || 'home')
+      : (a.day === s.day ? g.TLDistrictLife.state(s).place : 'home');
+    if (place === o.place) return null;
+    try {
+      const trip = g.TLDistrictLife.route({ ...s, day: a.day, districtLife: { ...g.TLDistrictLife.state(s), place } }, o.place);
+      return trip.hours ? { ...trip, depart: a.hour - trip.hours } : null;
+    } catch { return null; }
+  }
+
+  function timeline(s, day, evs) {
+    const rows = [];
+    for (const e of evs) {
+      if (!Number.isFinite(e.start)) continue;
+      const dur = e.dur || (e.kind === 'fixture' ? 2 : e.end ? e.end - e.start : 1);
+      rows.push({ ...e, end: e.end || e.start + dur, dur });
+      if (e.kind === 'booking') {
+        const t = bookingTravel(s, e.appt);
+        if (t) rows.push({ day, cat: 'travel', kind: 'travel', title: `Travel to ${e.place || 'the venue'}`, start: t.depart, end: e.start, dur: t.hours, sub: `${t.hours}h · ${t.fare ? money(t.fare) : 'free'} · ${t.energy} energy`, travel: t });
+      }
+    }
+    rows.sort((a, b) => a.start - b.start);
+    return rows;
+  }
+
+  function occupancy(rows) {
+    const busy = new Map();
+    for (const r of rows) for (let h = Math.max(DAY_START, r.start); h < Math.min(DAY_END, r.end || r.start + 1); h++) busy.set(h, (busy.get(h) || 0) + 1);
+    return busy;
+  }
+
+  /* ---------- small pieces ------------------------------------------------------------ */
+  const dot = cat => `<i class="cd-dot" data-cat="${esc(cat)}" aria-hidden="true"></i>`;
+  const catName = cat => CATLABEL[cat] || (cat === 'travel' ? 'Travel' : 'Diary');
+  const statusWord = st => ({ fixture: 'Fixture', booked: 'Confirmed', deadline: 'Deadline', pending: 'Needs you', scheduled: 'Scheduled', played: 'Played' }[st] || 'Scheduled');
+  const isOpen = e => e.status !== 'played';
+
+  function eventRow(e, s, opts = {}) {
+    const time = Number.isFinite(e.start) ? clock(e.start) : '—';
+    const dur = e.dur || (e.kind === 'fixture' ? 2 : 1);
+    return `<li class="cd-row" data-cat="${esc(e.cat)}" data-status="${esc(e.status)}">
+      <time class="cd-row-time">${Number.isFinite(e.start) ? esc(time) : '<span class="cd-row-any">All day</span>'}</time>
+      <button type="button" class="cd-row-main" data-cal-event="${esc(e.id)}" aria-pressed="${opts.selected === e.id}">
+        <span class="cd-row-title">${dot(e.cat)}<b>${esc(e.title)}</b></span>
+        <span class="cd-row-sub">${esc(catName(e.cat))}${e.sub ? ' · ' + esc(e.sub) : ''}${Number.isFinite(e.start) ? ' · ' + dur + 'h' : ''}</span>
+        ${e.status === 'pending' || e.status === 'deadline' ? `<span class="cd-flag" data-flag="${esc(e.status)}">${statusWord(e.status)}</span>` : ''}
+      </button>
+      ${opts.tail || ''}
+    </li>`;
+  }
+
+  /* ---------- head -------------------------------------------------------------------- */
+  function head(s, ui, sel, view, scope) {
+    const d = at(sel);
+    const title = view === 'month' ? `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`
+      : view === 'week' ? weekRange(sel) : `${WEEKDAY[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+    const step = view === 'month'
+      ? (delta => idx(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + delta, 1))))
+      : (delta => sel + delta * (view === 'week' ? 7 : 1));
+    const season = g.TLTurnover.season(s.day);
+    const pending = scope.filter(e => e.status === 'pending').length;
+    const next = scope.find(e => e.day >= s.day && ['fixture', 'deadline', 'pending'].includes(e.status));
+    const views = [['month', 'Month'], ['week', 'Week'], ['day', 'Day']]
+      .map(([id, label]) => `<button type="button" data-cal-view="${id}" aria-pressed="${view === id}">${label}</button>`).join('');
+    return `<header class="cd-head">
+      <div class="cd-title">
+        <small>CALENDAR　/　SEASON ${season}/${String(season + 1).slice(-2)}　·　WEEK ${Math.floor(s.day / 7) + 1}</small>
+        <h2>${esc(title)}</h2>
+        <p>${scope.filter(isOpen).length} ${scope.filter(isOpen).length === 1 ? 'entry' : 'entries'} in view${pending ? ` · <b>${pending} need${pending === 1 ? 's' : ''} you</b>` : ''}${next ? ` · next: ${esc(next.title)} ${esc(rel(next.day - s.day).toLowerCase())}` : ''}</p>
+      </div>
+      <div class="cd-tools">
+        <div class="cd-views" role="group" aria-label="Calendar view">${views}</div>
+        <div class="cd-nav"><button type="button" data-cal="${step(-1)}" aria-label="Previous ${view}">Previous</button><button type="button" data-cal="today">Today</button><button type="button" data-cal="${step(1)}" aria-label="Next ${view}">Next</button></div>
+        <button type="button" class="cd-continue" data-tl-do="continue">Continue</button>
+      </div>
+    </header>`;
+  }
+
+  function weekRange(sel) {
+    const a = monday(sel), b = a + 6;
+    const A = at(a), B = at(b);
+    if (A.getUTCMonth() === B.getUTCMonth()) return `${A.getUTCDate()}–${B.getUTCDate()} ${MONTHS[A.getUTCMonth()]} ${A.getUTCFullYear()}`;
+    return `${A.getUTCDate()} ${MONTH3[A.getUTCMonth()]} – ${B.getUTCDate()} ${MONTH3[B.getUTCMonth()]} ${B.getUTCFullYear()}`;
+  }
+
+  function filters(ui, scope) {
+    const counts = new Map();
+    for (const e of scope) counts.set(e.cat, (counts.get(e.cat) || 0) + 1);
+    const active = ui.calCat || '';
+    return `<nav class="cd-filters" aria-label="Filter by category">
+      <button type="button" data-cal-cat="" aria-pressed="${!active}">All<b>${scope.filter(isOpen).length}</b></button>
+      ${CATS.map(([id, label]) => `<button type="button" data-cal-cat="${id}" aria-pressed="${active === id}"${counts.get(id) ? '' : ' data-empty="true"'}>${dot(id)}${label}<b>${counts.get(id) || 0}</b></button>`).join('')}
+    </nav>`;
+  }
+
+  /* One chip per thing: two contracts expiring on a date read as one line, not two. */
+  function tidy(list) {
+    const seen = new Set();
+    return list.filter(e => {
+      const key = `${e.title}|${Number.isFinite(e.start) ? e.start : 'all'}`;
+      if (seen.has(key)) return false;
+      seen.add(key); return true;
+    });
+  }
+
+  /* ---------- month ------------------------------------------------------------------- */
+  function monthBoard(s, sel, map, ui, weekday) {
+    const first = monthStart(sel), last = monthEnd(sel);
+    const start = first - dow(first), end = last + (6 - dow(last));
+    const cells = [];
+    for (let d = start; d <= end; d++) {
+      const list = tidy((map.get(d) || []).filter(isOpen));
+      const pending = list.some(e => e.status === 'pending');
+      const labels = list.slice(0, 2);
+      cells.push(`<button type="button" class="cd-cell${d < first || d > last ? ' is-out' : ''}${d === s.day ? ' is-today' : ''}${d === sel ? ' is-sel' : ''}${pending ? ' has-pending' : ''}" data-cal="${d}" aria-pressed="${d === sel}" aria-label="${esc(long(d))}, ${list.length} ${list.length === 1 ? 'entry' : 'entries'}"${d === s.day ? ' aria-current="date"' : ''}>
+        <span class="cd-num">${at(d).getUTCDate()}</span>
+        <span class="cd-dots">${list.slice(0, 4).map(e => dot(e.cat)).join('')}</span>
+        <span class="cd-labels">${labels.map(e => `<span class="cd-label" data-cat="${esc(e.cat)}">${esc(e.title)}</span>`).join('')}${list.length > 2 ? `<span class="cd-more">+${list.length - 2}</span>` : ''}</span>
+      </button>`);
+    }
+    return `<section class="cd-month">
+      <div class="cd-weekdays">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<b>${w}</b>`).join('')}</div>
+      <div class="cd-grid">${cells.join('')}</div>
+      <p class="cd-month-foot">${ui.calCat ? `Showing <b>${catName(ui.calCat)}</b> only · <button type="button" class="cd-link" data-cal-cat="">show every category</button>` : `Every booking, deadline and fixture in ${MONTHS[at(sel).getUTCMonth()]}.`}</p>
+    </section>`;
+  }
+
+  /* ---------- week -------------------------------------------------------------------- */
+  function weekBoard(s, sel, map, ui) {
+    const start = monday(sel);
+    const cols = [];
+    for (let i = 0; i < 7; i++) {
+      const d = start + i, list = tidy((map.get(d) || []).filter(isOpen));
+      const bookings = list.filter(e => e.kind === 'booking');
+      const booked = bookings.reduce((n, e) => n + (e.dur || 1), 0);
+      cols.push(`<section class="cd-wcol${d === s.day ? ' is-today' : ''}${d === sel ? ' is-sel' : ''}">
+        <button type="button" class="cd-whead" data-cal="${d}" aria-pressed="${d === sel}"><b>${SHORT[at(d).getUTCDay()]}</b><span>${at(d).getUTCDate()}</span><small>${booked ? booked + 'h booked' : 'free'}</small></button>
+        <div class="cd-wbody">${list.length ? list.map(e => `<button type="button" class="cd-chip" data-cal-event="${esc(e.id)}" data-cal="${d}" data-cat="${esc(e.cat)}" data-status="${esc(e.status)}"><time>${Number.isFinite(e.start) ? clock(e.start) : 'All day'}</time><span>${esc(e.title)}</span></button>`).join('') : `<p class="cd-wfree">Nothing booked</p>`}</div>
+      </section>`);
+    }
+    return `<section class="cd-week">${cols.join('')}</section>`;
+  }
+
+  /* ---------- day --------------------------------------------------------------------- */
+  function dayBoard(s, sel, map, ui) {
+    const list = (map.get(sel) || []).filter(isOpen);
+    const rows = timeline(s, sel, list);
+    const busy = occupancy(rows);
+    const now = sel === s.day ? g.TLDistrictLife.state(s).hour : null;
+    const untimed = list.filter(e => !Number.isFinite(e.start));
+    const freeRun = h => { let n = 0; for (let x = h; x < DAY_END && !busy.get(x); x++) n++; return n; };
+    const hours = [];
+    for (let h = DAY_START; h < DAY_END; h++) {
+      const starting = rows.filter(r => r.start === h);
+      const covered = rows.filter(r => r.start < h && (r.end || r.start + 1) > h);
+      hours.push(`<div class="cd-hour${busy.get(h) ? ' is-busy' : ' is-free'}${now === h ? ' is-now' : ''}">
+        <b>${clock(h)}</b>
+        <div class="cd-hour-body">
+          ${starting.map(r => `<article class="cd-block" data-cat="${esc(r.cat)}" data-status="${esc(r.status || '')}">
+            <span class="cd-block-cat">${esc(catName(r.cat))}${r.dur ? ' · ' + r.dur + 'h' : ''}${r.place ? ' · ' + esc(r.place) : ''}</span>
+            <b>${esc(r.title)}</b>${r.sub ? `<small>${esc(r.sub)}</small>` : ''}
+          </article>`).join('') || (covered.length ? `<p class="cd-cont">${covered.map(r => esc(r.title)).join(' · ')} <span>continues</span></p>` : (busy.get(h) ? '' : (() => { if (h > DAY_START && busy.get(h - 1)) { /* first free hour after an entry */ } else if (h > DAY_START) return ''; const n = freeRun(h); return n ? `<p class="cd-emptyslot">Free${n > 1 ? ` · ${n}h` : ''}</p>` : ''; })()))}
+        </div>
+      </div>`);
+    }
+    return `<section class="cd-day">
+      ${untimed.length ? `<div class="cd-allday"><small>ALL DAY</small>${untimed.map(e => `<button type="button" class="cd-flag-row" data-cal-event="${esc(e.id)}" data-cat="${esc(e.cat)}">${dot(e.cat)}${esc(e.title)}</button>`).join('')}</div>` : ''}
+      <div class="cd-hours">${hours.join('')}</div>
+    </section>`;
+  }
+
+  /* ---------- rail -------------------------------------------------------------------- */
+  function clockRail(s, evs, sel, decision) {
+    const season = g.TLTurnover.season(s.day);
+    const seen = new Set(), stops = [];
+    for (const e of evs.filter(x => x.day >= s.day && ['fixture', 'deadline', 'pending', 'booked'].includes(x.status))
+      .sort((a, b) => a.day - b.day || (IMPORTANCE[b.status] || 0) - (IMPORTANCE[a.status] || 0))) {
+      const key = e.title;
+      if (seen.has(key)) continue;
+      seen.add(key); stops.push(e);
+      if (stops.length === 4) break;
+    }
+    const d = at(s.day);
+    return `<section class="cd-clock">
+      <header><small>SEASON CLOCK</small><b>Week ${Math.floor(s.day / 7) + 1}</b></header>
+      <p class="cd-clock-day"><strong>${esc(WEEKDAY[d.getUTCDay()])}</strong><span>${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}</span></p>
+      <p class="cd-clock-season">Season ${season}/${String(season + 1).slice(-2)} · matchday ${clock(g.TLDistrictLife.state(s).hour)} · energy ${g.TLDistrictLife.state(s).energy}<span>/100</span></p>
+      ${stops.length ? `<ol class="cd-stops">${stops.map(e => `<li data-cat="${esc(e.cat)}"><button type="button" data-cal="${e.day}"><span>${esc(shortDate(e.day))}</span><b>${esc(e.title)}</b><small>${esc(rel(e.day - s.day))}</small></button></li>`).join('')}</ol>` : '<p class="cd-clock-quiet">Nothing scheduled ahead.</p>'}
+      <div class="cd-clock-foot">
+        ${decision ? (decision[0] === 'match'
+          ? `<button type="button" class="cd-decision" data-life="leagueMatch">Complete the match</button>`
+          : `<button type="button" class="cd-decision" data-life="go" data-v="${esc(decision[3])}">${esc(decision[1])}</button>`) : ''}
+        <p>Continue stops on matchdays, bookings, deadlines and decisions. It will not skip them.</p>
+      </div>
+    </section>`;
+  }
+
+  function upcoming(evs, s, ui) {
+    const list = evs.filter(e => e.day >= s.day && isOpen(e) && e.status !== 'scheduled')
+      .map(e => ({ ...e, score: (IMPORTANCE[e.status] || 20) - Math.max(0, e.day - s.day) * 0.8 }))
+      .sort((a, b) => b.score - a.score).slice(0, 6);
+    const later = evs.filter(e => e.day >= s.day && isOpen(e) && e.status === 'scheduled')
+      .sort((a, b) => a.day - b.day).slice(0, 2);
+    const rows = [...list, ...later.filter(x => !list.some(y => y.id === x.id))].sort((a, b) => a.day - b.day || (IMPORTANCE[b.status] || 0) - (IMPORTANCE[a.status] || 0)).slice(0, 7);
+    return `<section class="cd-upcoming">
+      <header><small>UPCOMING</small><b>${rows.length}</b></header>
+      ${rows.length ? `<ol>${rows.map(e => `<li data-cat="${esc(e.cat)}" data-status="${esc(e.status)}"><button type="button" data-cal="${e.day}">
+        <span class="cd-up-date">${at(e.day).getUTCDate()}<small>${MONTH3[at(e.day).getUTCMonth()]}</small></span>
+        <span class="cd-up-body"><b>${esc(e.title)}</b><small>${esc(rel(e.day - s.day))}${e.sub ? ' · ' + esc(e.sub) : ''}</small></span>
+        ${e.status === 'pending' || e.status === 'deadline' ? `<span class="cd-up-flag">${statusWord(e.status)}</span>` : ''}
+      </button></li>`).join('')}</ol>` : '<p class="cd-quiet">Nothing on the horizon.</p>'}
+    </section>`;
+  }
+
+  /* ---------- agenda ------------------------------------------------------------------ */
+  function detailCard(e, s) {
+    if (!e) return '';
+    const rows = [];
+    const add = (k, v) => { if (v) rows.push(`<div><dt>${k}</dt><dd>${v}</dd></div>`); };
+    add('Category', esc(catName(e.cat)));
+    add('Date', esc(long(e.day)));
+    if (Number.isFinite(e.start)) add(e.kind === 'fixture' ? 'Kick-off' : 'Starts', `${clock(e.start)}${e.dur ? ` · ${e.dur}h` : ''}`);
+    if (Number.isFinite(e.start) && e.end) add('Ends', clock(e.end));
+    if (e.place) add('Location', esc(e.place));
+    if (e.detail) {
+      add('Competition', esc(e.detail.competition));
+      add('Venue', esc(e.detail.venue));
+      add('Status', e.detail.played ? `Played${e.detail.score ? ` · ${e.detail.score.join('–')}` : ''}` : (e.day === s.day ? 'Awaiting kick-off' : 'To be played'));
+    } else {
+      add('Status', esc(statusWord(e.status)));
+    }
+    if (e.sub) add('Detail', esc(e.sub));
+    const travel = e.kind === 'booking' && e.appt ? bookingTravel(s, e.appt) : null;
+    if (travel) add('Travel', `Leave ${clock(travel.depart)} · ${travel.hours}h · ${travel.fare ? money(travel.fare) + ' fare' : 'no fare'} · ${travel.energy} energy`);
+    const actions = [];
+    if (e.kind === 'booking') {
+      const o = g.TLOfficePlanner.option(e.appt.id);
+      actions.push(`<button type="button" data-unbook="${e.appt.hour}">Remove booking</button>`);
+      if (e.day === s.day && g.TLDistrictLife.state(s).hour >= e.appt.hour) actions.push(`<button type="button" data-attend="${e.appt.hour}">${o?.place ? 'Take shift' : 'Open desk'}</button>`);
+    }
+    if (e.kind === 'fixture' && !e.detail?.played && e.day === s.day) actions.push(`<button type="button" class="cd-detail-primary" data-life="leagueMatch">Complete the match</button>`);
+    if (e.kind === 'fixture') actions.push(`<button type="button" data-life="go" data-v="fixtures">Match preparation</button>`);
+    if (e.kind === 'fixture' && e.detail?.played) actions.push(`<button type="button" data-life="go" data-v="fixtures">Match report</button>`);
+    if (e.kind === 'deadline') actions.push(`<button type="button" data-life="go" data-v="${e.title.includes('squad-list') || e.title.includes('League entry') ? 'create' : 'contracts'}">Open the desk</button>`);
+    if (e.kind === 'bid') actions.push(`<button type="button" data-life="go" data-v="bids">Open negotiation table</button>`);
+    if (e.kind === 'press' || e.kind === 'interview' || e.kind === 'decision' && e.page === 'interviewDesk') actions.push(`<button type="button" data-life="go" data-v="${esc(e.page || 'interviewDesk')}">Open the media room</button>`);
+    if (e.kind === 'plan') actions.push(`<button type="button" data-life="go" data-v="inbox">Read the correspondence</button>`);
+    if (e.kind === 'invite') actions.push(`<button type="button" data-life="go" data-v="neighbourhood">Community desk</button>`);
+    return `<article class="cd-detail" data-cat="${esc(e.cat)}">
+      <header><div>${dot(e.cat)}<small>${esc(catName(e.cat))} · ${esc(statusWord(e.status))}</small><h4>${esc(e.title)}</h4></div><button type="button" class="cd-detail-close" data-cal-event="${esc(e.id)}" aria-label="Close the detail">Close</button></header>
+      <dl>${rows.join('')}</dl>
+      ${actions.length ? `<div class="cd-detail-actions">${actions.join('')}</div>` : ''}
+    </article>`;
+  }
+
+  function agenda(s, sel, map, ui, allEvs) {
+    const everything = (map.get(sel) || []).slice();
+    const rows = everything.filter(isOpen);
+    const hidden = ui.calCat ? everything.filter(e => e.cat !== ui.calCat && isOpen(e)).length : 0;
+    const shown = ui.calCat ? rows.filter(e => e.cat === ui.calCat) : rows;
+    const bookings = shown.filter(e => e.kind === 'booking');
+    const booked = bookings.reduce((n, e) => n + (e.dur || 1), 0);
+    const free = Math.max(0, (DAY_END - DAY_START) - booked);
+    const selected = ui.ev && shown.concat(rows).find(e => e.id === ui.ev);
+    const isFuture = sel > s.day;
+    const pending = shown.find(e => e.status === 'pending');
+    return `<section class="cd-agenda" id="calendar-agenda">
+      <header class="cd-agenda-head">
+        <div><small>DAY AGENDA</small><h3>${esc(long(sel))}</h3>
+          <p>${shown.length ? `${shown.length} ${shown.length === 1 ? 'entry' : 'entries'} · ${booked}h booked · ${free}h free` : 'Nothing booked'}</p></div>
+        <div class="cd-agenda-tools">
+          ${pending ? `<button type="button" class="cd-flag-btn" data-life="go" data-v="${esc(pending.page || (pending.kind === 'bid' ? 'bids' : pending.kind === 'press' || pending.kind === 'interview' ? 'interviewDesk' : 'day'))}">Resolve: ${esc(pending.title)}</button>` : ''}
+          ${isFuture ? `<button type="button" data-book="family">Family time</button><button type="button" data-book="date">Date night · L20</button>` : ''}
+          <button type="button" data-life="advance">Advance one day</button>
+        </div>
+      </header>
+      ${shown.length ? `<ol class="cd-rows">${shown.map(e => eventRow(e, s, { selected: ui.ev })).join('')}</ol>` : `<div class="cd-free">
+        <b>${ui.calCat ? `No ${catName(ui.calCat).toLowerCase()} entries` : 'The day is free'}</b>
+        <p>${ui.calCat ? `${hidden} other ${hidden === 1 ? 'entry is' : 'entries are'} hidden by the filter. <button type="button" class="cd-link" data-cal-cat="">Show every category</button>` : 'Nothing is booked. Fill the day with work, a desk visit or time at home.'}</p>
+        ${ui.calCat ? '' : `<div class="cd-free-actions">
+          <button type="button" data-cal-pick="shift:porter">Book a shift</button>
+          <button type="button" data-cal-pick="scouting">Scout players</button>
+          <button type="button" data-cal-pick="tactics">Tactics session</button>
+          <button type="button" data-cal-pick="household">Household plans</button>
+          <button type="button" data-cal-pick="finance">Review accounts</button>
+        </div>`}
+      </div>`}
+      ${hidden && shown.length ? `<p class="cd-hidden-note">${hidden} more ${hidden === 1 ? 'entry' : 'entries'} hidden by the category filter · <button type="button" class="cd-link" data-cal-cat="">show all</button></p>` : ''}
+      ${detailCard(selected, s)}
+    </section>`;
+  }
+
+  /* ---------- planner ---------------------------------------------------------------- */
+  const GROUPS = [
+    ['work', 'Work opportunities'],
+    ['football', 'Football & club'],
+    ['club', 'Club & board'],
+    ['transfers', 'Scouting & transfers'],
+    ['career', 'Career & job market'],
+    ['personal', 'Personal life'],
+    ['finance', 'Finance'],
+    ['social', 'Social & community'],
+    ['admin', 'Administration']
+  ];
+  const GROUP_OF = {};
+  GROUPS.forEach(([group]) => { GROUP_OF[group] = group; });
+  Object.assign(GROUP_OF, {
+    training: 'football', tactics: 'football', squad: 'football', planner: 'football', dynamics: 'football',
+    medical: 'football', development: 'football', fixtures: 'football',
+    vision: 'club', staff: 'club', clubPromises: 'club', club: 'club', league: 'club',
+    scouting: 'transfers', transfers: 'transfers', bids: 'transfers', atlas: 'transfers',
+    interviewDesk: 'career', jobs: 'career', succession: 'career', profile: 'career', create: 'career',
+    household: 'personal', legacy: 'personal', people: 'personal',
+    finance: 'finance',
+    social: 'social', neighbourhood: 'social', district: 'social',
+    inbox: 'admin', kitOffice: 'admin'
+  });
+
+  function groupOf(id) {
+    if (String(id).startsWith('shift:')) return 'work';
+    return GROUP_OF[id] || 'club';
+  }
+
+  function rowFacts(s, o) {
+    if (String(o.id).startsWith('shift:')) {
+      const job = g.TLDistrictLife.jobs[o.id.slice(6)];
+      if (job) return [`${job[3]}h`, g.TLDistrictLife.places[job[1]][0], money(g.TLFASeason.rate(s, s.profile.nation, job[2], 'wages')), `${job[4]} energy`];
+      return [`${o.duration}h`];
+    }
+    return [`${o.duration}h`, 'At your desk', `${clock(o.start)}–${clock(o.end)}`];
+  }
+
+  function activityFacts(s, o) {
+    const out = [];
+    if (String(o.id).startsWith('shift:')) {
+      const key = o.id.slice(6), job = g.TLDistrictLife.jobs[key];
+      if (job) {
+        const [, place, base, hours, energy] = job;
+        out.push(`${hours}h`);
+        out.push(`${clock(o.start)}–${clock(o.end)} start window`);
+        out.push(g.TLDistrictLife.places[place][0]);
+        out.push(`${energy} energy`);
+        out.push(`${money(g.TLFASeason.rate(s, s.profile.nation, base, 'wages'))} wage`);
+      }
+    } else {
+      out.push(`${o.duration}h`, 'At your desk', `${clock(o.start)}–${clock(o.end)}`);
+    }
+    return out;
+  }
+
+  function planner(s, sel, ui) {
+    const past = sel < s.day;
+    const group = ui.planCat || 'work';
+    const choices = g.TLOfficePlanner.choices();
+    const counts = new Map();
+    for (const c of choices) {
+      const k = groupOf(c.id);
+      counts.set(k, (counts.get(k) || 0) + 1);
+    }
+    const items = choices.filter(c => groupOf(c.id) === group);
+    const pick = ui.pick ? g.TLOfficePlanner.option(ui.pick) : null;
+    const slots = pick && !past ? g.TLOfficePlanner.slots(s, sel, pick.id) : [];
+    const chosen = pick && Number.isInteger(ui.slot) ? slots.find(x => x.hour === ui.slot) : null;
+    const state = g.TLDistrictLife.state(s);
+    const travelFor = pick && String(pick.id).startsWith('shift:') && pick.place
+      ? g.TLDistrictLife.route(s, pick.place) : null;
+    const wallet = s.cash;
+
+    /* chosen activity brief */
+    let brief = '<p class="cd-quiet">Pick an activity to see its hours, travel and cost.</p>';
+    if (pick) {
+      const facts = activityFacts(s, pick);
+      brief = `<article class="cd-brief" data-kind="${esc(group)}">
+        <small>SELECTED ACTIVITY</small>
+        <h4>${esc(pick.label)}</h4>
+        <ul class="cd-facts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+        ${travelFor ? `<p class="cd-travel-note">${travelFor.hours ? `Travel ${travelFor.hours}h from where you are now · ${travelFor.fare ? money(travelFor.fare) + ' fare' : 'free'} · ${travelFor.energy} energy` : 'No journey needed from where you are now'}.</p>` : '<p class="cd-travel-note">No travel: the desk comes to you.</p>'}
+        <p class="cd-energy">Energy ${state.energy}<span>/100</span>${String(pick.id).startsWith('shift:') ? ` · the shift itself needs ${g.TLDistrictLife.jobs[pick.id.slice(6)]?.[4] ?? 0}` : ''}</p>
+      </article>`;
+    }
+
+    /* slots */
+    let slotBlock = '';
+    if (pick) {
+      if (past) slotBlock = `<p class="cd-slot-empty">That date has passed. Choose today or a later day to book.</p>`;
+      else if (!slots.length) slotBlock = `<p class="cd-slot-empty">No reachable slot on ${esc(shortDate(sel))}. Every hour is taken, or the journey does not fit. Try another day.</p>`;
+      else slotBlock = `<div class="cd-slot-grid" role="group" aria-label="Available start times">${slots.map(x => `<button type="button" class="cd-slot" data-cal-slot="${x.hour}" aria-pressed="${ui.slot === x.hour}">
+        <b>${clock(x.hour)}</b><span>to ${clock(x.end)}</span>${x.trip?.hours ? `<small>Leave ${clock(x.depart)} · ${x.trip.hours}h${x.trip.fare ? ' · ' + money(x.trip.fare) : ''}</small>` : '<small>No travel</small>'}
+      </button>`).join('')}</div>`;
+    }
+
+    /* review + confirm */
+    let review = '<p class="cd-quiet">Choose a start time to review the booking.</p>';
+    if (pick && chosen) {
+      const fare = chosen.trip?.fare || 0;
+      review = `<article class="cd-review">
+        <small>BOOKING REVIEW</small>
+        <h4>${esc(pick.label)}</h4>
+        <dl>
+          <div><dt>Date</dt><dd>${esc(shortDate(sel))}</dd></div>
+          <div><dt>Time</dt><dd>${span(chosen.hour, chosen.end)} · ${pick.duration}h</dd></div>
+          <div><dt>Journey</dt><dd>${chosen.trip?.hours ? `Leave ${clock(chosen.depart)} · ${chosen.trip.hours}h · ${chosen.trip.energy} energy` : 'No travel needed'}</dd></div>
+          <div><dt>Fare</dt><dd>${fare ? money(fare) + ` of ${money(wallet)} in your wallet` : 'Free'}</dd></div>
+          <div><dt>Energy</dt><dd>${state.energy} now, ${Math.max(0, state.energy - (chosen.trip?.energy || 0))} after the journey</dd></div>
+        </dl>
+        <form data-appointment>
+          <input type="hidden" name="id" value="${esc(pick.id)}">
+          <input type="hidden" name="hour" value="${chosen.hour}">
+          <button type="submit" class="cd-confirm">Confirm booking</button>
+        </form>
+        <p class="cd-review-note">Continue performs the journey, pays the fare and deducts the energy. A clash is refused before it is saved.</p>
+      </article>`;
+    }
+
+    const booked = ui.booked && (s.appointments || []).find(a => a.day === sel && a.hour === ui.booked.hour && a.id === ui.booked.id);
+    const bookedOpt = booked ? g.TLOfficePlanner.option(booked.id) : null;
+    return `<section class="cd-planner" id="calendar-planner">
+      <header class="cd-planner-head">
+        <div><small>BOOK TIME</small><h3>${esc(past ? shortDate(sel) : 'Plan ' + shortDate(sel))}</h3>
+          <p>${past ? 'This date has passed. Booking is closed.' : `${Math.max(0, (DAY_END - DAY_START) - (s.appointments || []).filter(a => a.day === sel).reduce((n, a) => n + ((g.TLOfficePlanner.option(a.id)?.duration) || 1), 0))} free hours · wallet ${money(wallet)} · energy ${state.energy}`}</p></div>
+        <span class="cd-planner-day">${esc(rel(sel - s.day))}</span>
+      </header>
+      ${booked ? `<div class="cd-booked" role="status"><b>${esc(bookedOpt?.label || 'Booking')} booked</b><span>${esc(shortDate(sel))} · ${span(booked.hour, booked.hour + (bookedOpt?.duration || 1))}${bookedOpt?.place ? ' · ' + esc(g.TLDistrictLife.places[bookedOpt.place][0]) : ''}</span><button type="button" data-cal-booked-clear>Book another</button></div>` : ''}
+      <nav class="cd-groups" aria-label="Activity categories">${GROUPS.map(([id, label]) => `<button type="button" data-cal-plan-cat="${id}" aria-pressed="${group === id}"${counts.get(id) ? '' : ' data-empty="true"'}>${label}<b>${counts.get(id) || 0}</b></button>`).join('')}</nav>
+      <div class="cd-planner-body">
+        <ul class="cd-acts">${items.map(o => `<li><button type="button" data-cal-pick="${esc(o.id)}" aria-pressed="${ui.pick === o.id}">
+          <span class="cd-act-name">${esc(o.label)}</span>
+          <span class="cd-act-meta">${rowFacts(s, o).map(esc).join(' · ')}</span>
+        </button></li>`).join('')}</ul>
+        <div class="cd-pick">${brief}<div class="cd-slots">${slotBlock}</div></div>
+        <div class="cd-review-wrap">${review}</div>
+      </div>
+    </section>`;
+  }
+
+  /* ---------- render ------------------------------------------------------------------ */
+  function render(s, ui = {}) {
+    const sel = Number.isInteger(ui.day) ? ui.day : s.day;
+    const view = ['month', 'week', 'day'].includes(ui.calView) ? ui.calView : 'month';
+    const all = events(s);
+    const map = byDay(all);
+    const scopeDays = view === 'month' ? [monthStart(sel), monthEnd(sel)] : view === 'week' ? [monday(sel), monday(sel) + 6] : [sel, sel];
+    const scope = all.filter(e => e.day >= scopeDays[0] && e.day <= scopeDays[1]);
+    if (ui.calCat && !CATLABEL[ui.calCat]) ui.calCat = '';
+    const filtered = ui.calCat ? scope.filter(e => e.cat === ui.calCat) : scope;
+    const filteredMap = ui.calCat ? byDay(filtered) : map;
+    let decision = null;
+    try { decision = g.TLGuide?.decision?.(s, g.TLCareerClock?.matchday) || null; } catch { decision = null; }
+    const board = view === 'month' ? monthBoard(s, sel, filteredMap, ui)
+      : view === 'week' ? weekBoard(s, sel, filteredMap, ui)
+        : dayBoard(s, sel, filteredMap, ui);
+    return `<section class="cdesk" data-view="${view}" data-club="${s.club ? 'yes' : 'no'}">
+      ${head(s, ui, sel, view, scope)}
+      ${filters(ui, scope)}
+      <div class="cdesk-main">
+        <div class="cdesk-board">${board}</div>
+        <aside class="cdesk-rail">${clockRail(s, all, sel, decision)}${upcoming(all, s, ui)}</aside>
+        ${agenda(s, sel, map, ui, all)}
+        ${planner(s, sel, ui)}
+      </div>
+    </section>`;
+  }
+
+  const api = { render, events, categories: CATS, groupOf, groups: GROUPS, planMeta };
+  g.TLCalendarDesk = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+;
 /* ===== career-clock.js ===== */
 /* One Continue runs ordinary daily reducers, never jumps the calendar. */
 (function(g){'use strict';const F=g.TLFASeason||require('./fa-season'),Y=g.TLTurnover||require('./season-turnover');
@@ -38818,7 +40240,7 @@ function views(updates=[]){const p=s.profile,roster=s.roster.map(id=>W.pool.find
  case 'training':return g.TLTrainingRoom?.render?g.TLTrainingRoom.render(s,roster):card('Team training',roster.length?btn('train','Schedule team practice tomorrow'):'No players to train yet.');
  case 'medical':return g.TLDynamics.render(s,roster,true);
  case 'fixtures':return g.TLMatchesDesk.render(s,matchView);
- case 'day':return btn('advance','Advance one day')+g.TLOfficeOrganiser.calendar(s,organiser);
+ case 'day':return g.TLCalendarDesk.render(s,organiser);
  case 'world':return g.TLWorldHub?.render?g.TLWorldHub.render(s):g.TLWorldGuide.atlas(s,{view:atlasView,code:atlasCode,town:atlasTown});
  case 'life':return g.TLLifeHub?.render?g.TLLifeHub.render(s):g.TLHousehold.render(s,houseView);
  case 'career':return g.TLCareerHub.render(s);
@@ -38890,7 +40312,8 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  function kitFields(title){return [...root.querySelectorAll('[data-kit-id]')].filter(i=>i.dataset.kitList===title)}
  function kitBox(title){return [...root.querySelectorAll('[data-kit-box]')].find(x=>x.dataset.kitList===title)}
  function shirtChoices(el){return Object.fromEntries((Array.isArray(el)?el:[...el.querySelectorAll('[data-kit-id]')]).filter(i=>i.value&&!i.disabled).map(i=>[i.dataset.kitId,Number(i.value)]));}
- g.TLBoardRoom.bind(root,change,draw);g.TLTacticsOffice.bind(root,change,draw);g.TLClubHub.bind(root,change,draw);g.TLWorldHub.bind(root,change,draw);g.TLLifeHub.bind(root,change,draw);g.TLCareerHub.bind(root,change,draw);g.TLRelationshipsHub.bind(root,change,draw);g.TLFinanceHub.bind(root,change,draw);g.TLAssetsHub.bind(root,change,draw);g.TLSettingsHub.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.dataset.post){organiser[e.target.dataset.post]=e.target.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
+ g.TLBoardRoom.bind(root,change,draw);g.TLTacticsOffice.bind(root,change,draw);g.TLClubHub.bind(root,change,draw);g.TLWorldHub.bind(root,change,draw);g.TLLifeHub.bind(root,change,draw);g.TLCareerHub.bind(root,change,draw);g.TLRelationshipsHub.bind(root,change,draw);g.TLFinanceHub.bind(root,change,draw);g.TLAssetsHub.bind(root,change,draw);g.TLSettingsHub.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.dataset.post){organiser[e.target.dataset.post]=e.target.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal-booked-clear')){organiser.booked=null;draw();return;}
+if(b.hasAttribute('data-cal-view')||b.hasAttribute('data-cal-cat')||b.hasAttribute('data-cal-plan-cat')||b.hasAttribute('data-cal-pick')||b.hasAttribute('data-cal-slot')||b.hasAttribute('data-cal-event')){if(b.dataset.calView)organiser.calView=b.dataset.calView;else if(b.hasAttribute('data-cal-cat'))organiser.calCat=b.dataset.calCat;else if(b.hasAttribute('data-cal-plan-cat')){organiser.planCat=b.dataset.calPlanCat;organiser.pick=null;organiser.slot=null;}else if(b.hasAttribute('data-cal-pick')){organiser.pick=b.dataset.calPick;organiser.planCat=g.TLCalendarDesk.groupOf(b.dataset.calPick);organiser.slot=null;organiser.booked=null;}else if(b.hasAttribute('data-cal-slot'))organiser.slot=Number(b.dataset.calSlot);else if(b.hasAttribute('data-cal-event')){organiser.ev=organiser.ev===b.dataset.calEvent?null:b.dataset.calEvent;}draw();return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);organiser.ev=null;organiser.slot=null;organiser.booked=null;draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
  const desk=$('clubPage'),rail=desk.querySelector('.mail-layout>aside'),readerStep=b.hasAttribute('data-read-mail'),back=b.dataset.mail==='list',fromAlert=b.hasAttribute('data-update-mail');
  const railTop=rail?.scrollTop||0,outer=desk.scrollTop;
  if(!back&&!readerStep&&!fromAlert)mailPlace={rail:railTop,outer,id:b.dataset.mail};
@@ -38914,7 +40337,7 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  if(cmd==='recViewForget'){const n=Number(b.dataset.v),list=g.TLScoutCentre.views(s),gone=list[n];g.TLScoutCentre.setViews(s,list.filter((_,i)=>i!==n));msg=gone?'View forgotten · '+gone.name:'View forgotten.';}
  if(cmd==='recViewSave'){const input=root.querySelector('[data-rec-view-save] input'),name=(input?(input.value||'').trim():'').slice(0,28)||((recruitment.nation||s.profile.nation)+' · '+({GK:'Goalkeeper',DC:'Centre-back',FB:'Full-back',DM:'Holding midfielder',CM:'Central midfielder',AM:'Attacking midfielder',W:'Winger',ST:'Striker'}[recruitment.pos]||'All positions'));g.TLScoutCentre.setViews(s,[...g.TLScoutCentre.views(s).filter(v=>v.name!==name),{name,nation:recruitment.nation||s.profile.nation,age:recruitment.age,source:recruitment.source,query:recruitment.query,pos:recruitment.pos||'',order:recruitment.order,category:recruitment.category,only:!!recruitment.only}]);msg='View saved · '+name;}
  notice=msg;draw();if(cmd==='recOpen'||cmd==='recBack')$('clubPage').scrollTop=0;return;}if(b.id==='homeMore')return;const dest=b.dataset.hcOpen||(b.dataset.life==='go'?b.dataset.v:b.id==='homeCalendarLink'?'day':null);if(dest){page=dest;notice='';closeMore();draw();$('clubPage').scrollTop=0;}else if(b.id==='homeContinue')continueCareer();else if(b.dataset.tlDo==='continue')continueCareer();else if(b.dataset.life)change(b.dataset.life,b.dataset.v);});function worksheet(form){const v=Object.fromEntries(new FormData(form));s.faWorksheet=v;const issues=g.TLFAHearing.blockers(s,v,W.emblems);form.querySelector('#faStatus').textContent=issues.join(' ')||'Ready to submit.';try{save();}catch{form.querySelector('#faStatus').textContent+=' Draft kept in this session only.';}return issues;}
- root.addEventListener('input',e=>{if(e.target.form?.id==='faForm')worksheet(e.target.form);if(e.target.hasAttribute?.('data-board-search')){const q=e.target.value.trim().toLowerCase();board.query=e.target.value;const table=root.querySelector('[data-board-table="holders"]'),count=root.querySelector('[data-board-count]');if(table){const rows=[...table.tBodies[0].rows];let shown=0;for(const tr of rows){const hit=!q||tr.textContent.toLowerCase().includes(q);tr.hidden=!hit;if(hit)shown+=1;}const none=root.querySelector('.br-none');if(none)none.hidden=!!shown;if(count)count.textContent=q?`Showing ${shown} of ${rows.length} holders`:`${rows.length} ${rows.length===1?'holder':'holders'}`;}}});root.addEventListener('submit',e=>{if(e.target.matches('[data-dossier-search-form]')){e.preventDefault();dossierView.query=e.target.querySelector('[data-dossier-search]').value;dossierView.selected='';delete dossierView.limit;draw();return;}if(e.target.matches('[data-board-interview]')){e.preventDefault();const f=e.target;change('answer',{priority:f.elements.priority.value,motivation:f.elements.motivation.value});return;}if(e.target.matches('[data-staff-cap]')){e.preventDefault();change('staffBudget',new FormData(e.target).get('cap'));return;}if(e.target.matches('[data-appointment]')){e.preventDefault();const f=new FormData(e.target);change('bookTime',{day:organiser.day??s.day,hour:+f.get('hour'),id:f.get('id')});return;}if(e.target.matches('[data-network-post]')){e.preventDefault();const f=e.target,text=f.elements.text.value,role=g.TLTerraceTrials.suggest(text),fields=f.querySelector('[data-trial-fields]');if(role||!fields.hidden){if(fields.hidden)f.elements.role.value=role;fields.hidden=false;f.elements.role.focus({preventScroll:true});}else change('networkPost',text);return;}if(e.target.matches('[data-network-join],[data-network-reply]')){e.preventDefault();const f=e.target,v=new FormData(f);if(f.hasAttribute('data-network-join'))change('networkJoin',v.get('handle'));else change('networkReply',{id:f.dataset.networkReply,text:v.get('text')});return;}if(e.target.matches('[data-fa-appeal]')){e.preventDefault();const f=e.target;change('faAppeal',{id:f.dataset.faAppeal,grounds:f.elements.grounds.value});return;}if(e.target.id==='faForm'){e.preventDefault();if(worksheet(e.target).length){e.target.querySelector('#faStatus').focus();return;}change('register',s.faWorksheet);}});draw();showEncounter();return true;}
+ root.addEventListener('input',e=>{if(e.target.form?.id==='faForm')worksheet(e.target.form);if(e.target.hasAttribute?.('data-board-search')){const q=e.target.value.trim().toLowerCase();board.query=e.target.value;const table=root.querySelector('[data-board-table="holders"]'),count=root.querySelector('[data-board-count]');if(table){const rows=[...table.tBodies[0].rows];let shown=0;for(const tr of rows){const hit=!q||tr.textContent.toLowerCase().includes(q);tr.hidden=!hit;if(hit)shown+=1;}const none=root.querySelector('.br-none');if(none)none.hidden=!!shown;if(count)count.textContent=q?`Showing ${shown} of ${rows.length} holders`:`${rows.length} ${rows.length===1?'holder':'holders'}`;}}});root.addEventListener('submit',e=>{if(e.target.matches('[data-dossier-search-form]')){e.preventDefault();dossierView.query=e.target.querySelector('[data-dossier-search]').value;dossierView.selected='';delete dossierView.limit;draw();return;}if(e.target.matches('[data-board-interview]')){e.preventDefault();const f=e.target;change('answer',{priority:f.elements.priority.value,motivation:f.elements.motivation.value});return;}if(e.target.matches('[data-staff-cap]')){e.preventDefault();change('staffBudget',new FormData(e.target).get('cap'));return;}if(e.target.matches('[data-appointment]')){e.preventDefault();const f=new FormData(e.target);const booking={id:f.get('id'),hour:+f.get('hour')};organiser.pick=null;organiser.slot=null;organiser.booked=booking;change('bookTime',{day:organiser.day??s.day,hour:booking.hour,id:booking.id});return;}if(e.target.matches('[data-network-post]')){e.preventDefault();const f=e.target,text=f.elements.text.value,role=g.TLTerraceTrials.suggest(text),fields=f.querySelector('[data-trial-fields]');if(role||!fields.hidden){if(fields.hidden)f.elements.role.value=role;fields.hidden=false;f.elements.role.focus({preventScroll:true});}else change('networkPost',text);return;}if(e.target.matches('[data-network-join],[data-network-reply]')){e.preventDefault();const f=e.target,v=new FormData(f);if(f.hasAttribute('data-network-join'))change('networkJoin',v.get('handle'));else change('networkReply',{id:f.dataset.networkReply,text:v.get('text')});return;}if(e.target.matches('[data-fa-appeal]')){e.preventDefault();const f=e.target;change('faAppeal',{id:f.dataset.faAppeal,grounds:f.elements.grounds.value});return;}if(e.target.id==='faForm'){e.preventDefault();if(worksheet(e.target).length){e.target.querySelector('#faStatus').focus();return;}change('register',s.faWorksheet);}});draw();showEncounter();return true;}
 g.TLManagerDesk={install,start};})(window);
 
 ;
