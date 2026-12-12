@@ -11,7 +11,7 @@
       ['dynamics', 'Squad dynamics'], ['medical', 'Medical'], ['development', 'Player development'],
       ['kitOffice', 'Registration & numbers'], ['contracts', 'Contracts'], ['staff', 'Staff']] },
     { id: 'club', label: 'Club', items: [
-      ['fixtures', 'Matches'], ['league', 'Competitions'], ['vision', 'Boardroom'], ['finance', 'Club account'],
+      ['fixtures', 'Matches'], ['league', 'Competitions'], ['vision', 'Boardroom'],
       ['club', 'Club profile'], ['transfers', 'Transfers'], ['bids', 'Transfer talks'], ['scouting', 'Scouting'],
       ['intelligence', 'Football intelligence'], ['clubPromises', 'Club promises'],
       ['faOffice', 'Licensing & discipline'], ['create', 'Club founding']] },
@@ -24,7 +24,8 @@
     { id: 'career', label: 'Career', items: [
       ['career', 'Overview'], ['jobs', 'Job market'], ['succession', 'Career history']] },
     { id: 'relationships', label: 'Relationships', items: [
-      ['relationships', 'Overview'], ['people', 'People & promises'], ['connections', 'Notebook']] }
+      ['relationships', 'Overview'], ['people', 'People & promises'], ['connections', 'Notebook']] },
+    { id: 'finance', label: 'Finance', items: [['finance', 'Overview']] }
   ];
 
   /* The one dominant next decision on each screen.
@@ -51,7 +52,7 @@
     fixtures: { go: 'tactics', label: 'Pick the team' },
     league: { go: 'fixtures', label: 'Open matches' },
     vision: { go: 'club', label: 'Open the club profile' },
-    finance: { go: 'transfers', label: 'Open transfers' },
+    finance: { go: 'personal', label: 'Personal accounts' },
     club: { go: 'finance', label: 'Open the account' },
     transfers: { go: 'bids', label: 'Open transfer talks' },
     bids: { go: 'transfers', label: 'Open transfers' },
@@ -152,7 +153,8 @@
     const hub = hubOf(page) || (alias && HUBS.find(h => h.id === alias.hub));
     const title = RAIL_LABEL[page] || (alias && alias.label) || TITLES.get(page) || String(page || '');
     const next = NEXT[page];
-    const crumbs = hub
+    const walkable = hub && (hub.items.length > 1 || (alias && alias.go));
+    const crumbs = walkable
       ? `<button type="button" class="tl-crumb-link" data-hc-open="${esc((alias && alias.go) || hub.items[0][0])}">${esc(hub.label)}</button><span class="tl-crumb-sep" aria-hidden="true"></span><span class="tl-crumb-here" aria-current="page">${esc(title)}</span>`
       : `<span class="tl-crumb-here" aria-current="page">${esc(title)}</span>`;
     const action = next

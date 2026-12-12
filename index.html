@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="9c3ae4ecf3edece9e989">
+  <meta name="tl-build" content="8946407ff5957cfc22df">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -13767,6 +13767,440 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#c3d0e0 
   .rlh-friend-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rlh-kid { grid-template-columns: auto minmax(0, 1fr); }
   .rlh-kid-actions { grid-column: 1 / -1; justify-content: flex-start; }
+}
+
+/* Finance — the wallet and the club treasury on one dark desk. */
+
+.fnh {
+  --fnh-green: #3ddc84;
+  --fnh-red: #ff5d61;
+  --fnh-amber: #f2bd58;
+  --fnh-blue: #5b9bff;
+  --fnh-ink: #f7f0e8;
+  --fnh-soft: #c3b3a6;
+  --fnh-mute: #93847a;
+  --fnh-line: rgba(255, 235, 219, .1);
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  color: var(--fnh-ink);
+  font-family: var(--ui-font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.fnh *, .fnh *::before, .fnh *::after { box-sizing: border-box; }
+.fnh :where(button) {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.fnh :where(button):focus-visible { outline: 2px solid var(--mof-red, #e4202e); outline-offset: 2px; }
+.fnh-i { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.fnh-scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #090607; }
+.fnh-scene .cc-art { width: 100%; height: 100%; object-fit: cover; opacity: .3; }
+.fnh-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(228, 32, 46, .1), transparent 56%),
+    radial-gradient(70% 60% at 96% 4%, rgba(219, 150, 78, .12), transparent 60%),
+    linear-gradient(180deg, rgba(9, 6, 7, .8), rgba(8, 5, 6, .93) 44%, rgba(7, 4, 5, .97));
+}
+.fnh-in { position: relative; display: flex; flex-direction: column; gap: 10px; }
+
+/* ---- header ---- */
+.fnh-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 16px; }
+.fnh-title h1 { margin: 0; font: italic 800 27px/1 var(--ui-font-display, var(--ui-font-ui)); letter-spacing: -.015em; color: #fff; }
+.fnh-title p { margin: 4px 0 0; font: 500 11.5px/1.3 var(--ui-font-ui); color: var(--fnh-soft); }
+.fnh-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.fnh-chips > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 236, 220, .14);
+  background: rgba(20, 13, 15, .7);
+  font: 600 10px/1.2 var(--ui-font-ui);
+  color: var(--fnh-soft);
+  white-space: nowrap;
+}
+.fnh-chips .fnh-i { width: 12px; height: 12px; }
+.fnh-tabs {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--fnh-line);
+  background: rgba(18, 12, 14, .74);
+}
+.fnh-tabs button {
+  flex: 1 1 0;
+  padding: 8px 10px;
+  border-radius: 7px;
+  text-align: center;
+  font: 600 12px/1.2 var(--ui-font-ui);
+  color: var(--fnh-soft);
+  transition: background .16s, color .16s;
+}
+.fnh-tabs button:hover { background: rgba(255, 236, 220, .06); color: #fff; }
+.fnh-tabs button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #f02a38, #c8121f);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(200, 18, 31, .3), inset 0 1px rgba(255, 255, 255, .18);
+}
+
+/* ---- cards ---- */
+.fnh-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 0 10px;
+  border-radius: 14px;
+  border: 1px solid var(--fnh-line);
+  background: linear-gradient(180deg, rgba(24, 18, 20, .88), rgba(14, 10, 12, .92));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .035), 0 18px 34px rgba(0, 0, 0, .34);
+  overflow: hidden;
+}
+.fnh-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(255, 235, 219, .07);
+  background: linear-gradient(180deg, rgba(255, 236, 220, .045), transparent);
+}
+.fnh-card-head h3 { display: flex; align-items: center; gap: 8px; margin: 0; font: 650 12.5px/1.2 var(--ui-font-ui); color: #fff; }
+.fnh-card-head .fnh-i { width: 14px; height: 14px; color: var(--fnh-soft); }
+.fnh-more { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; color: var(--fnh-mute); }
+.fnh-more:hover { background: rgba(255, 236, 220, .08); color: #fff; }
+
+.fnh-none { margin: 0; padding: 12px 14px; font: 500 11.5px/1.5 var(--ui-font-ui); color: var(--fnh-mute); }
+.fnh-note { margin: 8px 14px 0; font: 500 10.5px/1.45 var(--ui-font-ui); color: var(--fnh-mute); }
+.fnh-copy { margin: 10px 14px 0; font: 500 11.5px/1.55 var(--ui-font-ui); color: var(--fnh-soft); }
+.fnh-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 0; margin-top: auto; }
+.fnh-btn {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 236, 220, .16);
+  background: linear-gradient(180deg, #f02a38, #c8121f);
+  color: #fff;
+  font: 650 11px/1.2 var(--ui-font-ui);
+  box-shadow: 0 8px 16px rgba(200, 18, 31, .26);
+}
+.fnh-btn:hover { filter: brightness(1.06); }
+.fnh-btn.is-quiet { background: rgba(255, 236, 220, .06); border-color: rgba(255, 236, 220, .16); box-shadow: none; color: var(--fnh-ink); }
+.fnh-btn.is-quiet:hover { background: rgba(255, 236, 220, .12); }
+.fnh-btn:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; }
+
+.fnh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 236, 220, .14);
+  background: rgba(255, 236, 220, .06);
+  font: 650 9.5px/1.2 var(--ui-font-ui);
+  color: var(--fnh-soft);
+  white-space: nowrap;
+}
+.fnh-chip em { font-style: normal; font-weight: 500; color: var(--fnh-mute); }
+.fnh-chip[data-tone="good"] { color: #9df0bd; border-color: rgba(61, 220, 132, .32); background: rgba(61, 220, 132, .1); }
+.fnh-chip[data-tone="bad"] { color: #ffb0b2; border-color: rgba(255, 93, 97, .32); background: rgba(255, 93, 97, .1); }
+.fnh-chip .fnh-i { width: 11px; height: 11px; }
+
+/* ---- top row ---- */
+.fnh-top { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .84fr) minmax(0, 1fr); gap: 12px; }
+.fnh-hero { position: relative; min-height: 244px; padding: 0; }
+.fnh-hero-art { position: absolute; inset: 0; }
+.fnh-hero-art .cc-art { width: 100%; height: 100%; object-fit: cover; }
+.fnh-hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 7, 8, .95) 6%, rgba(11, 8, 9, .82) 44%, rgba(11, 8, 9, .2) 78%, rgba(11, 8, 9, .05)),
+    linear-gradient(0deg, rgba(10, 7, 8, .8), transparent 46%);
+}
+.fnh-hero-copy { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 18px 18px 15px; max-width: 74%; min-height: 244px; }
+.fnh-hero-copy small { font: 700 9.5px/1.2 var(--ui-font-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--fnh-amber); }
+.fnh-hero-copy small span { opacity: .55; }
+.fnh-hero-copy h2 {
+  margin: 0;
+  font: italic 800 30px/1.02 var(--ui-font-display, var(--ui-font-ui));
+  letter-spacing: -.02em;
+  color: #fff;
+  text-shadow: 0 6px 22px rgba(0, 0, 0, .5);
+}
+.fnh-hero-copy p { margin: 2px 0 0; max-width: 30ch; font: 500 11.5px/1.55 var(--ui-font-ui); color: #e3d6c9; }
+.fnh-hero-copy .fnh-actions { margin-top: auto; padding: 0; }
+
+.fnh-balance { min-height: 244px; }
+.fnh-band { position: absolute; top: 0; right: 0; width: 56%; height: 74%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+.fnh-band .cc-art { width: 100%; height: 100%; object-fit: cover; opacity: .92; }
+.fnh-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16, 11, 13, .96) 2%, rgba(16, 11, 13, .34) 40%, rgba(16, 11, 13, .04)), linear-gradient(0deg, rgba(16, 11, 13, .98), rgba(16, 11, 13, .06) 62%);
+}
+.fnh-balance-head { position: relative; display: flex; align-items: center; gap: 9px; padding: 12px 14px 0; }
+.fnh-mark { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(255, 93, 97, .34); background: rgba(228, 32, 46, .18); color: #ff9a9d; }
+.fnh-mark .fnh-i { width: 14px; height: 14px; }
+.fnh-balance-head h3 { margin: 0; font: 650 12.5px/1.25 var(--ui-font-ui); color: #fff; }
+.fnh-balance-head h3 em { font-style: normal; color: var(--fnh-soft); font-weight: 600; }
+.fnh-balance-main { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 14px 16px 0; }
+.fnh-huge { display: block; font: 700 31px/1 var(--ui-font-display, var(--ui-font-ui)); letter-spacing: -.02em; color: #fff; }
+.fnh-balance-main small { display: block; margin-top: 5px; font: 600 10px/1.2 var(--ui-font-ui); letter-spacing: .02em; color: var(--fnh-mute); }
+.fnh-watermark { color: rgba(255, 240, 226, .1); }
+.fnh-watermark .fnh-i { width: 64px; height: 64px; stroke-width: 1.1; }
+.fnh-delta { position: relative; margin: 9px 16px 0; }
+.fnh-flows { display: flex; flex-direction: column; gap: 1px; margin: 10px 0 0; padding: 0 10px; list-style: none; }
+.fnh-flows.is-two { flex-direction: row; gap: 8px; }
+.fnh-flows.is-two li { flex: 1 1 0; }
+.fnh-flows li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 4px; border-radius: 8px; }
+.fnh-flows li + li { border-top: 1px solid rgba(255, 236, 220, .07); }
+.fnh-flows.is-two li + li { border-top: 0; }
+.fnh-flows li span:nth-child(2) { font: 600 11px/1.2 var(--ui-font-ui); color: var(--fnh-soft); }
+.fnh-flows li b { font: 650 12px/1.2 var(--ui-font-ui); color: #fff; }
+.fnh-flow-ico { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; }
+.fnh-flow-ico .fnh-i { width: 11px; height: 11px; }
+.fnh-flow-ico[data-tone="good"] { color: #7ff0a8; background: rgba(61, 220, 132, .16); border: 1px solid rgba(61, 220, 132, .26); }
+.fnh-flow-ico[data-tone="bad"] { color: #ff9b9d; background: rgba(255, 93, 97, .14); border: 1px solid rgba(255, 93, 97, .28); }
+
+/* ---- middle row ---- */
+.fnh-mid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.1fr) minmax(0, .78fr); gap: 12px; }
+.fnh-budget-body { display: grid; grid-template-columns: 138px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 14px 0; }
+.fnh-donut { position: relative; width: 132px; height: 132px; }
+.fnh-donut svg { width: 100%; height: 100%; display: block; }
+.fnh-donut-centre { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 2px; }
+.fnh-donut-centre b { font: 700 18px/1 var(--ui-font-ui); color: #fff; }
+.fnh-donut-centre small { font: 600 9px/1.2 var(--ui-font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--fnh-mute); }
+.fnh-budget-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.fnh-budget-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 32px; align-items: center; gap: 7px; padding: 5px 2px; }
+.fnh-budget-list li + li { border-top: 1px solid rgba(255, 236, 220, .06); }
+.fnh-budget-ico { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: rgba(255, 236, 220, .06); color: var(--fnh-soft); }
+.fnh-budget-ico .fnh-i { width: 11px; height: 11px; }
+.fnh-budget-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 11px/1.2 var(--ui-font-ui); color: var(--fnh-soft); }
+.fnh-budget-list b { font: 650 11.5px/1.2 var(--ui-font-ui); color: #fff; white-space: nowrap; }
+.fnh-budget-pct { text-align: right; font: 600 10px/1.2 var(--ui-font-ui); color: var(--fnh-mute); }
+
+.fnh-gauge-list { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 10px 14px 0; list-style: none; }
+.fnh-gauge-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 8px; align-items: center; }
+.fnh-gauge-name { display: flex; align-items: center; gap: 7px; font: 600 11px/1.2 var(--ui-font-ui); color: var(--fnh-soft); }
+.fnh-gauge-name .fnh-i { width: 13px; height: 13px; color: var(--fnh-mute); }
+.fnh-gauge-list b { font: 650 11.5px/1.2 var(--ui-font-ui); color: #fff; }
+.fnh-gauge-bar { position: relative; height: 5px; border-radius: 999px; background: rgba(255, 236, 220, .1); overflow: hidden; }
+.fnh-gauge-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--fnh-green); }
+.fnh-gauge-bar[data-tone="staff"] i { background: #f2bd58; }
+.fnh-gauge-bar[data-tone="ground"] i { background: #5b9bff; }
+.fnh-gauge-bar[data-tone="transfers"] i { background: #b477ff; }
+.fnh-gauge-bar[data-tone="other"] i { background: #7e8b96; }
+.fnh-gauge-pct { grid-column: 2; text-align: right; font: 600 10px/1.2 var(--ui-font-ui); color: var(--fnh-mute); }
+
+.fnh-checks { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 8px 14px 0; list-style: none; }
+.fnh-checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 9px; align-items: start; padding: 6px 0; }
+.fnh-checks li + li { border-top: 1px solid rgba(255, 236, 220, .07); }
+.fnh-check {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  margin-top: 1px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 236, 220, .2);
+  background: rgba(255, 236, 220, .05);
+  color: #0d1512;
+}
+.fnh-checks li[data-ok="true"] .fnh-check { background: #3ddc84; border-color: #3ddc84; }
+.fnh-check .fnh-i { width: 12px; height: 12px; stroke-width: 2.6; }
+.fnh-checks b { display: block; font: 600 11px/1.35 var(--ui-font-ui); color: var(--fnh-ink); }
+.fnh-checks small { display: block; margin-top: 2px; font: 500 10px/1.35 var(--ui-font-ui); color: var(--fnh-mute); }
+
+/* ---- bottom row ---- */
+.fnh-bottom { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .8fr) minmax(0, 1.12fr); gap: 12px; }
+.fnh-ledger-list { display: flex; flex-direction: column; margin: 0; padding: 4px 8px 0; list-style: none; }
+.fnh-ledger-list li { display: grid; grid-template-columns: 54px 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 6px; border-radius: 8px; }
+.fnh-ledger-list li + li { border-top: 1px solid rgba(255, 236, 220, .06); }
+.fnh-ledger-list time { font: 600 10px/1.2 var(--ui-font-ui); color: var(--fnh-mute); }
+.fnh-tx-ico { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: rgba(255, 236, 220, .06); color: var(--fnh-soft); }
+.fnh-tx-ico .fnh-i { width: 12px; height: 12px; }
+.fnh-tx-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 11.5px/1.3 var(--ui-font-ui); color: var(--fnh-ink); }
+.fnh-tx-amount { font: 650 11.5px/1.2 var(--ui-font-ui); white-space: nowrap; }
+.fnh-tx-amount[data-tone="good"] { color: #6fe89c; }
+.fnh-tx-amount[data-tone="bad"] { color: #ff8588; }
+
+.fnh-source-list { display: flex; flex-direction: column; margin: 0; padding: 6px 12px 0; list-style: none; }
+.fnh-source-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 2px; }
+.fnh-source-list li + li { border-top: 1px solid rgba(255, 236, 220, .07); }
+.fnh-source-list.is-full li { grid-template-columns: 26px minmax(0, 1fr) minmax(60px, 1.1fr) auto; }
+.fnh-source-ico { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: rgba(255, 236, 220, .06); color: var(--fnh-soft); }
+.fnh-source-ico .fnh-i { width: 13px; height: 13px; }
+.fnh-source-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 11px/1.3 var(--ui-font-ui); color: var(--fnh-ink); }
+.fnh-source-label small { display: block; overflow: hidden; text-overflow: ellipsis; font: 500 9.5px/1.25 var(--ui-font-ui); color: var(--fnh-mute); }
+.fnh-source-list b { font: 650 11.5px/1.2 var(--ui-font-ui); color: #fff; white-space: nowrap; }
+
+.fnh-bar { position: relative; display: block; height: 5px; border-radius: 999px; background: rgba(255, 236, 220, .1); overflow: hidden; }
+.fnh-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--fnh-green); }
+.fnh-bar[data-tone="club"] i { background: var(--fnh-blue); }
+.fnh-bar[data-tone="warn"] i { background: var(--fnh-amber); }
+
+.fnh-decisions .fnh-decision-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px 10px 0; }
+.fnh-decision { display: flex; flex-direction: column; min-width: 0; border-radius: 10px; border: 1px solid rgba(255, 236, 220, .09); background: rgba(255, 236, 220, .035); overflow: hidden; }
+.fnh-decision-art { height: 56px; overflow: hidden; }
+.fnh-decision-art .cc-art { width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+.fnh-decision-body { display: flex; flex-direction: column; gap: 5px; flex: 1; padding: 8px 9px 9px; }
+.fnh-decision h4 { margin: 0; font: 650 11px/1.28 var(--ui-font-ui); color: #fff; }
+.fnh-decision p { margin: 0; font: 500 9.5px/1.35 var(--ui-font-ui); color: var(--fnh-mute); }
+.fnh-price {
+  margin-top: auto;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #2fbf6b, #1a9c51);
+  color: #04140a;
+  text-align: center;
+  font: 700 10.5px/1.2 var(--ui-font-ui);
+  border: 1px solid rgba(74, 255, 152, .28);
+  box-shadow: 0 6px 14px rgba(24, 156, 81, .24);
+}
+.fnh-price:hover { filter: brightness(1.06); }
+.fnh-price.is-off, .fnh-price:disabled { background: rgba(255, 236, 220, .07); color: var(--fnh-mute); border-color: rgba(255, 236, 220, .12); box-shadow: none; cursor: not-allowed; }
+.fnh-off { font: 500 9px/1.3 var(--ui-font-ui); color: #c08f6d; }
+
+/* ---- rooms ---- */
+.fnh-room { display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(0, .86fr); gap: 12px; }
+.fnh-room-main, .fnh-room-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.fnh-money-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 14px 16px 0; }
+.fnh-money-top > div > b { display: block; font: 700 26px/1 var(--ui-font-display, var(--ui-font-ui)); letter-spacing: -.02em; color: #fff; }
+.fnh-money-top small { display: block; margin-top: 5px; font: 600 10px/1.2 var(--ui-font-ui); color: var(--fnh-mute); }
+.fnh-facts { display: flex; flex-direction: column; gap: 1px; margin: 10px 14px 0; }
+.fnh-facts.is-wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin-top: 12px; }
+.fnh-facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 0; }
+.fnh-facts div + div { border-top: 1px solid rgba(255, 236, 220, .07); }
+.fnh-facts dt { font: 600 10.5px/1.3 var(--ui-font-ui); color: var(--fnh-mute); }
+.fnh-facts dd { margin: 0; font: 650 11.5px/1.3 var(--ui-font-ui); color: #fff; text-align: right; }
+.fnh-facts.is-wide div { flex-direction: column; align-items: flex-start; gap: 3px; }
+.fnh-facts.is-wide dd { text-align: left; }
+
+.fnh-contribute { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 10px 14px 0; }
+.fnh-contribute .fnh-btn { text-align: center; }
+
+.fnh-table { width: 100%; border-collapse: collapse; margin: 6px 0 0; }
+.fnh-table th, .fnh-table td { padding: 7px 14px; text-align: left; font: 600 11px/1.3 var(--ui-font-ui); color: var(--fnh-ink); border-top: 1px solid rgba(255, 236, 220, .07); }
+.fnh-table thead th { border-top: 0; font: 650 9.5px/1.2 var(--ui-font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--fnh-mute); }
+.fnh-table tbody th { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.fnh-table tbody th .fnh-i { width: 12px; height: 12px; color: var(--fnh-mute); }
+.fnh-table td { color: var(--fnh-soft); }
+.fnh-table td.fnh-neg { color: #ff9b9d; }
+
+.fnh-debt-list { display: flex; flex-direction: column; margin: 6px 8px 0; padding: 0; list-style: none; }
+.fnh-debt-list li { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 7px 6px; }
+.fnh-debt-list li + li { border-top: 1px solid rgba(255, 236, 220, .07); }
+.fnh-debt-list span { font: 600 11px/1.3 var(--ui-font-ui); color: var(--fnh-ink); }
+.fnh-debt-list small { display: block; margin-top: 2px; font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--fnh-mute); }
+.fnh-debt-list b { font: 650 11.5px/1.2 var(--ui-font-ui); color: #ff9b9d; white-space: nowrap; }
+
+.fnh-ticks { display: flex; flex-direction: column; gap: 6px; margin: 8px 14px 0; padding: 0; list-style: none; }
+.fnh-ticks li { display: flex; align-items: flex-start; gap: 7px; font: 500 10.5px/1.4 var(--ui-font-ui); color: var(--fnh-soft); }
+.fnh-ticks .fnh-i { width: 12px; height: 12px; margin-top: 2px; color: #6fe89c; }
+
+.fnh-holdings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; padding: 10px 12px 0; }
+.fnh-holding { display: flex; flex-direction: column; min-width: 0; border-radius: 10px; border: 1px solid rgba(255, 236, 220, .09); background: rgba(255, 236, 220, .035); overflow: hidden; }
+.fnh-holding-art { height: 62px; overflow: hidden; }
+.fnh-holding-art .cc-art { width: 100%; height: 100%; object-fit: cover; opacity: .8; }
+.fnh-holding-body { display: flex; flex-direction: column; gap: 5px; flex: 1; padding: 8px 9px 9px; }
+.fnh-holding h4 { margin: 0; font: 650 11px/1.25 var(--ui-font-ui); color: #fff; }
+.fnh-holding p { margin: 0; font: 500 9.5px/1.35 var(--ui-font-ui); color: var(--fnh-mute); }
+.fnh-holding .fnh-price { width: 100%; }
+.fnh-holding .fnh-chip { align-self: flex-start; }
+.fnh-holding.is-owned { border-color: rgba(61, 220, 132, .28); }
+
+/* ---- page mount ---- */
+#homeScreen.mof-on[data-mof-page="finance"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="finance"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
+#homeScreen.mof-on[data-mof-page="finance"] #clubPage .arrival-brief,
+#homeScreen.mof-on[data-mof-page="finance"] #clubPage .desk-alert,
+#homeScreen.mof-on[data-mof-page="finance"] #clubPage > .life-desk > footer { display: none; }
+#homeScreen.mof-on[data-mof-page="finance"] #clubPage > .life-desk > p[role="status"] {
+  margin: 0 0 8px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(240, 163, 90, .34);
+  background: rgba(180, 90, 30, .16);
+  font: 600 11px/1.35 var(--ui-font-ui);
+  color: #ffd9b8;
+}
+#homeScreen.mof-on[data-mof-page="finance"] #clubPage > .life-desk > p[role="status"]:empty { display: none; }
+
+/* ---- breakpoints ---- */
+@media (max-width: 1360px) {
+  .fnh-top { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1fr); }
+  .fnh-hero-copy { max-width: 82%; padding: 18px 16px 16px; }
+  .fnh-hero-copy h2 { font-size: 30px; }
+  .fnh-budget-body { grid-template-columns: 118px minmax(0, 1fr); }
+  .fnh-donut { width: 112px; height: 112px; }
+  .fnh-decisions .fnh-decision-grid { gap: 7px; }
+  .fnh-decisions .fnh-decision p { display: none; }
+}
+@media (max-width: 1180px) {
+  .fnh-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .fnh-hero { grid-column: 1 / -1; min-height: 220px; }
+  .fnh-hero-copy { min-height: 220px; max-width: 62%; }
+  .fnh-mid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .fnh-health { grid-column: 1 / -1; }
+  .fnh-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+  .fnh-checks li + li { border-top: 0; }
+  .fnh-checks li:nth-child(n+3) { border-top: 1px solid rgba(255, 236, 220, .07); }
+  .fnh-bottom { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .fnh-decisions { grid-column: 1 / -1; }
+  .fnh-decisions .fnh-decision p { display: block; }
+}
+@media (max-width: 1000px) {
+  #homeScreen.mof-on[data-mof-page="finance"] #clubPage { padding: 82px 12px 112px; }
+  .fnh-top, .fnh-mid, .fnh-bottom { grid-template-columns: minmax(0, 1fr); }
+  .fnh-hero, .fnh-health, .fnh-decisions { grid-column: auto; }
+  .fnh-checks { display: flex; }
+  .fnh-checks li:nth-child(n+3) { border-top: 0; }
+  .fnh-checks li + li { border-top: 1px solid rgba(255, 236, 220, .07); }
+  .fnh-room { grid-template-columns: minmax(0, 1fr); }
+  .fnh-hero-copy { max-width: 78%; }
+}
+@media (max-width: 760px) {
+  .fnh-head { grid-template-columns: minmax(0, 1fr); }
+  .fnh-title h1 { font-size: 22px; line-height: 1.1; }
+  .fnh-title p { font-size: 10.5px; }
+  .fnh-chips { justify-content: flex-start; }
+  .fnh-tabs { overflow-x: auto; scrollbar-width: none; }
+  .fnh-tabs::-webkit-scrollbar { display: none; }
+  .fnh-tabs button { flex: 0 0 auto; padding: 7px 11px; font-size: 10.5px; }
+  .fnh-hero { min-height: 200px; }
+  .fnh-hero-copy { min-height: 200px; max-width: 100%; padding: 16px 14px; }
+  .fnh-hero-copy h2 { font-size: 26px; }
+  .fnh-hero-art::after { background: linear-gradient(0deg, rgba(10, 7, 8, .94) 12%, rgba(10, 7, 8, .6) 62%, rgba(10, 7, 8, .3)); }
+  .fnh-balance, .fnh-hero { min-height: 0; }
+  .fnh-budget-body { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .fnh-budget-list { width: 100%; }
+  .fnh-decisions .fnh-decision-grid { grid-template-columns: minmax(0, 1fr); }
+  .fnh-decisions .fnh-decision { flex-direction: row; }
+  .fnh-decision-art { width: 96px; height: auto; flex: none; }
+  .fnh-holdings { grid-template-columns: minmax(0, 1fr); }
+  .fnh-holding { flex-direction: row; }
+  .fnh-holding-art { width: 96px; height: auto; flex: none; }
+  .fnh-flows.is-two { flex-direction: column; }
+  .fnh-facts.is-wide { grid-template-columns: minmax(0, 1fr); }
+  .fnh-table th, .fnh-table td { padding: 6px 10px; font-size: 10.5px; }
 }
 </style>
 </head>
@@ -28397,7 +28831,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       ['dynamics', 'Squad dynamics'], ['medical', 'Medical'], ['development', 'Player development'],
       ['kitOffice', 'Registration & numbers'], ['contracts', 'Contracts'], ['staff', 'Staff']] },
     { id: 'club', label: 'Club', items: [
-      ['fixtures', 'Matches'], ['league', 'Competitions'], ['vision', 'Boardroom'], ['finance', 'Club account'],
+      ['fixtures', 'Matches'], ['league', 'Competitions'], ['vision', 'Boardroom'],
       ['club', 'Club profile'], ['transfers', 'Transfers'], ['bids', 'Transfer talks'], ['scouting', 'Scouting'],
       ['intelligence', 'Football intelligence'], ['clubPromises', 'Club promises'],
       ['faOffice', 'Licensing & discipline'], ['create', 'Club founding']] },
@@ -28410,7 +28844,8 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     { id: 'career', label: 'Career', items: [
       ['career', 'Overview'], ['jobs', 'Job market'], ['succession', 'Career history']] },
     { id: 'relationships', label: 'Relationships', items: [
-      ['relationships', 'Overview'], ['people', 'People & promises'], ['connections', 'Notebook']] }
+      ['relationships', 'Overview'], ['people', 'People & promises'], ['connections', 'Notebook']] },
+    { id: 'finance', label: 'Finance', items: [['finance', 'Overview']] }
   ];
 
   /* The one dominant next decision on each screen.
@@ -28437,7 +28872,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     fixtures: { go: 'tactics', label: 'Pick the team' },
     league: { go: 'fixtures', label: 'Open matches' },
     vision: { go: 'club', label: 'Open the club profile' },
-    finance: { go: 'transfers', label: 'Open transfers' },
+    finance: { go: 'personal', label: 'Personal accounts' },
     club: { go: 'finance', label: 'Open the account' },
     transfers: { go: 'bids', label: 'Open transfer talks' },
     bids: { go: 'transfers', label: 'Open transfers' },
@@ -28538,7 +28973,8 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     const hub = hubOf(page) || (alias && HUBS.find(h => h.id === alias.hub));
     const title = RAIL_LABEL[page] || (alias && alias.label) || TITLES.get(page) || String(page || '');
     const next = NEXT[page];
-    const crumbs = hub
+    const walkable = hub && (hub.items.length > 1 || (alias && alias.go));
+    const crumbs = walkable
       ? `<button type="button" class="tl-crumb-link" data-hc-open="${esc((alias && alias.go) || hub.items[0][0])}">${esc(hub.label)}</button><span class="tl-crumb-sep" aria-hidden="true"></span><span class="tl-crumb-here" aria-current="page">${esc(title)}</span>`
       : `<span class="tl-crumb-here" aria-current="page">${esc(title)}</span>`;
     const action = next
@@ -32877,6 +33313,753 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
 })(window);
 
 ;
+/* ===== finance-hub.js ===== */
+/* Finance — one desk for the two ledgers a manager keeps: the wallet at home
+   and the treasury at the club. Every figure is read from the career save:
+   the luma journal, player contracts, the staff office, the household
+   account, the personal holdings and the commercial book. The page stores
+   only its open tab. */
+(function (g) {
+  'use strict';
+
+  const U = () => g.TLClubUI || {};
+  const W = () => g.TLManagerLife || {};
+  const esc = (v) => (U().esc ? U().esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+  const safe = (fn, fallback) => { try { const v = fn(); return v == null ? fallback : v; } catch { return fallback; } };
+  const art = (name, alt = '') => (U().art ? U().art(name, alt) : '');
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Number(v) || 0));
+  const money = (n) => safe(() => W().money(Math.round(Number(n) || 0)), 'L' + Math.round(Number(n) || 0));
+  const num = (n) => new Intl.NumberFormat('en-GB').format(Math.round(Number(n) || 0));
+  const shortDate = (day) => {
+    const iso = safe(() => W().iso(Number(day)), null);
+    if (!iso) return String(day == null ? '' : day);
+    try { return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }); } catch { return iso; }
+  };
+  const TABS = [['overview', 'Overview'], ['personal', 'Personal'], ['club', 'Club'], ['income', 'Income'], ['expenses', 'Expenses'], ['budget', 'Budget'], ['investments', 'Investments']];
+  const ACCENTS = ['#3b82f6', '#22c55e', '#ef4444', '#f0b95a', '#a855f7', '#14b8a6'];
+
+  const PATHS = {
+    wallet: 'M3.6 7.6h16.8v9.4a1.8 1.8 0 0 1-1.8 1.8H5.4a1.8 1.8 0 0 1-1.8-1.8ZM3.6 10.8h16.8M15.4 14.4h5M3.6 7.6l12-2.8a1.6 1.6 0 0 1 2 1.5v1.3',
+    money: 'M3.8 6.8h16.4v10.4H3.8ZM12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M6.6 10.2v.02M17.4 13.8v.02',
+    shield: 'M12 3.8 19.4 6v5.6c0 4.4-3 7.4-7.4 8.6-4.4-1.2-7.4-4.2-7.4-8.6V6Z',
+    chart: 'M4.6 19.4V4.6M4.6 19.4h15M8.2 16V11.4M12 16V7.6M15.8 16v-3.2',
+    home: 'M4 10.8 12 4l8 6.8V19a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 19ZM9.4 20.4v-6h5.2v6',
+    pin: 'M12 20.6s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10M12 13.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2',
+    heart: 'M12 20.2C7.6 17.4 3.4 14 3.4 9.9A4.5 4.5 0 0 1 12 7.6a4.5 4.5 0 0 1 8.6 2.3c0 4.1-4.2 7.5-8.6 10.3Z',
+    check: 'M5 12.6 9.6 17.2 19 7.8',
+    up: 'M4.8 15.8 10 10.6l3.2 3.2 6-6M14.6 7.8h4.8v4.8',
+    down: 'M4.8 8.6 10 13.8l3.2-3.2 6 6M14.6 16.6h4.8v-4.8',
+    trend: 'M4.8 17.4 10 12.2l3 3 5.6-5.6M19 9.6v4.4M19 9.6h-4.4',
+    case: 'M4 8.4h16v10a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.4ZM9 8.4V6.6A1.8 1.8 0 0 1 10.8 4.8h2.4A1.8 1.8 0 0 1 15 6.6v1.8M4 13.2h16',
+    users: 'M9.4 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M2.8 19.6v-1.2a4.6 4.6 0 0 1 4.6-4.6h4a4.6 4.6 0 0 1 4.6 4.6v1.2M16.4 5.2a3.2 3.2 0 0 1 0 6.2M17.6 13.9a4.6 4.6 0 0 1 3.6 4.5v1.2',
+    ball: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 7.4l3.4 2.4-1.3 4h-4.2l-1.3-4ZM4.2 10.2l2.6 1.8M19.8 10.2l-2.6 1.8M8.2 19.2l1.7-3.4M15.8 19.2l-1.7-3.4',
+    clock: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 7.2V12l3.2 2',
+    chevron: 'M9.4 5.6 15.8 12l-6.4 6.4',
+    calendar: 'M4.2 6.6h15.6v12.2a1.8 1.8 0 0 1-1.8 1.8H6a1.8 1.8 0 0 1-1.8-1.8ZM4.2 10.4h15.6M8.2 4.2v3.4M15.8 4.2v3.4',
+    lock: 'M6.6 10.4h10.8v8H6.6ZM8.8 10.4V8a3.2 3.2 0 0 1 6.4 0v2.4',
+    spark: 'M12 4.4l1.8 4.6 4.8 1.8-4.8 1.8L12 17.2l-1.8-4.6L5.4 10.8l4.8-1.8ZM18.4 15.6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z',
+    building: 'M5 20.4V6.2L12 3.6l7 2.6v14.2M9 9.4h1.6M13.4 9.4H15M9 13h1.6M13.4 13H15M9 16.6h1.6M13.4 16.6H15M4 20.4h16',
+    info: 'M12 20.4a8.4 8.4 0 1 0 0-16.8 8.4 8.4 0 0 0 0 16.8M12 11v5.2M12 8.2v.02',
+    trophy: 'M8.2 4.6h7.6v4.2a3.8 3.8 0 0 1-7.6 0ZM8.2 6.2H5.6v1.6a2.6 2.6 0 0 0 2.6 2.6M15.8 6.2h2.6v1.6a2.6 2.6 0 0 1-2.6 2.6M12 12.6v3.4M8.6 19.4h6.8l-.8-2.6H9.4Z'
+  };
+  const ico = (name, cls) => `<svg class="fnh-i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${PATHS[name] || PATHS.info}"/></svg>`;
+
+  const view = { tab: 'overview' };
+  const set = (patch) => Object.assign(view, patch || {});
+  const reset = () => { view.tab = 'overview'; };
+
+  /* ---------- the ledger ---------- */
+  const journal = (s) => (Array.isArray(s.lumaJournal) ? s.lumaJournal : []).filter((r) => r && Number.isFinite(Number(r.day)));
+  const within = (s, rows, days) => rows.filter((r) => Number(r.day) > (Number(s.day) || 0) - days);
+  const total = (rows, key, dir) => rows.reduce((a, r) => {
+    const v = Number(r[key]) || 0;
+    return a + (dir === 'in' ? Math.max(0, v) : dir === 'out' ? -Math.min(0, v) : v);
+  }, 0);
+
+  const PERSONAL_CATS = [
+    ['household', 'Household', /household|rent|home or/i, 'home', ACCENTS[0]],
+    ['travel', 'Travel', /travel|scout|flight|fare|trip|transport/i, 'pin', ACCENTS[1]],
+    ['family', 'Family', /date|family|child|gift|support/i, 'heart', ACCENTS[2]],
+    ['club', 'The club', /contribution|founding/i, 'shield', ACCENTS[3]],
+    ['invest', 'Investments', /invest|property|deposit|shares|stall|venture|loan/i, 'trend', ACCENTS[4]]
+  ];
+  const CLUB_CATS = [
+    ['ground', 'Ground and matchday', /ground|estate|stadium|upkeep|maintenance|gate/i, 'building', ACCENTS[0]],
+    ['staff', 'Staff', /staff|appointment|hire/i, 'users', ACCENTS[3]],
+    ['transfers', 'Transfers and contracts', /transfer|signing|bonus|market|contract/i, 'case', ACCENTS[1]],
+    ['sponsor', 'Commercial', /sponsor|commercial/i, 'spark', ACCENTS[4]]
+  ];
+  const iconFor = (label) => {
+    const t = String(label || '');
+    if (/gate|matchday|ticket/i.test(t)) return 'building';
+    if (/sponsor|commercial/i.test(t)) return 'spark';
+    if (/wage|salary|contract|signing/i.test(t)) return 'users';
+    if (/travel|scout|flight|trip/i.test(t)) return 'pin';
+    if (/household|rent|home/i.test(t)) return 'home';
+    if (/date|family|child|gift/i.test(t)) return 'heart';
+    if (/invest|property|deposit|shares/i.test(t)) return 'trend';
+    if (/ground|estate|stadium/i.test(t)) return 'building';
+    return 'money';
+  };
+
+  function weeklyBill(s) {
+    return safe(() => {
+      const F = g.TLFASeason, A = g.TLAmbitions;
+      const base = F.rate(s, s.profile.nation, 25 + 5 * ((s.profile.children || []).length));
+      const factor = A && A.homeFactor ? A.homeFactor(s.profile.circumstances) : 1;
+      return Math.round(base * factor);
+    }, 0);
+  }
+  function wageBill(s) {
+    const players = Object.values(s.contracts || {}).reduce((a, c) => a + (Number(c.wage) || 0), 0);
+    const members = s.club && s.club.staffOffice ? Object.values(s.club.staffOffice.members || {}) : [];
+    const staff = members.reduce((a, m) => a + (Number(m.wage) || 0), 0);
+    return { players, staff, week: players + staff };
+  }
+  function obligations(s) {
+    const out = [];
+    for (const c of Object.values(s.contracts || {})) if ((Number(c.arrears) || 0) > 0) out.push({ label: c.name || 'Player wages', amount: Number(c.arrears), note: 'unpaid player wages' });
+    for (const d of s.wageDebts || []) if ((Number(d.amount) || 0) > 0) out.push({ label: d.name || 'Former player', amount: Number(d.amount), note: 'wages owed after a contract ended' });
+    const office = s.club && s.club.staffOffice;
+    if (office) {
+      for (const m of Object.values(office.members || {})) if ((Number(m.arrears) || 0) > 0) out.push({ label: m.name || 'Staff member', amount: Number(m.arrears), note: 'unpaid staff wages' });
+      for (const d of office.debts || []) if ((Number(d.amount) || 0) > 0) out.push({ label: d.name || 'Staff debt', amount: Number(d.amount), note: 'staff settlement' });
+    }
+    return { rows: out, sum: out.reduce((a, x) => a + x.amount, 0) };
+  }
+  function holdings(s) {
+    const p = s.enterprise || {};
+    return [
+      { id: 'deposit', label: 'Fixed-term deposit', art: 'officeDusk', owned: !!p.deposit, detail: p.deposit ? `${money(p.deposit.principal)} locked until ${shortDate(p.deposit.due)}` : 'Lock savings for 28 days and take the interest.', cost: 1000, v: '1000', action: 'personalInvest' },
+      { id: 'shares', label: 'Investment fund', art: 'overlook', owned: !!p.shares, detail: p.shares ? `${money(p.shares.principal)} invested, maturing ${shortDate(p.shares.due)}` : 'Twenty-eight days in the market, principal plus profit returned.', cost: 20000, v: 'shares', action: 'personalInvest' },
+      { id: 'property', label: 'A place of your own', art: 'household', owned: !!p.property, detail: p.property ? `Bought on ${shortDate(p.property.acquired)}. Yours whatever happens at the club.` : 'A home adds to your net worth and is never touched by club business.', cost: 45000, v: 'property', action: 'personalInvest' },
+      { id: 'venture', label: 'Local venture', art: 'quayside', owned: !!p.venture, detail: p.venture ? `${p.venture.weeks} trading weeks · ${money(p.venture.paid)} returned so far` : 'Start a business in the district. It creates jobs and pays weekly takings.', cost: 15000, v: 'venture', action: 'personalInvest' },
+      { id: 'stall', label: 'Kit-printing stall', art: 'ground', owned: !!p.stall, detail: p.stall ? `${p.stall.weeks} trading weeks · ${money(p.stall.paid)} returned so far` : 'Equipment bought once; takings vary from nothing to a good week.', cost: 5000, v: 'stall', action: 'personalInvest' }
+    ];
+  }
+
+  function read(s) {
+    const day = Number(s.day) || 0;
+    const all = journal(s);
+    const month = within(s, all, 28);
+    const wages = wageBill(s);
+    const debts = obligations(s);
+    const clubName = (s.club && s.club.name) || 'No club yet';
+    const personalIn = total(month, 'personal', 'in');
+    const personalOut = total(month, 'personal', 'out');
+    const clubIn = total(month, 'club', 'in');
+    const clubOut = total(month, 'club', 'out');
+    const bill = weeklyBill(s);
+    const household = s.household || {};
+    const loan = (s.support && s.support.loan) || null;
+    const sponsor = s.club && s.commercial ? s.commercial['club:' + s.club.name] || null : null;
+    const equity = safe(() => g.TLLuma.personalWealth(s), { rows: [], total: 0 });
+
+    /* personal budget: recorded spending this month, plus the weekly household bill */
+    const peopleRows = month.filter((r) => Number(r.personal) < 0);
+    const reserveRows = peopleRows.filter((r) => /reserve/i.test(r.label || ''));
+    const spendRows = peopleRows.filter((r) => !/reserve/i.test(r.label || ''));
+    const cats = PERSONAL_CATS.map(([id, label, re, icon, colour]) => ({
+      id, label, icon, colour,
+      amount: spendRows.reduce((a, r) => a + (/|/.test('') && re.test(r.label || '') ? -Number(r.personal) : 0), 0)
+    }));
+    const used = new Set();
+    for (const cat of cats) {
+      const re = (PERSONAL_CATS.find((c) => c[0] === cat.id) || [])[2];
+      cat.amount = spendRows.reduce((a, r) => {
+        if (!re || !re.test(r.label || '')) return a;
+        used.add(r);
+        return a + -Number(r.personal);
+      }, 0);
+    }
+    const otherRows = spendRows.filter((r) => !used.has(r));
+    const otherAmount = otherRows.reduce((a, r) => a + -Number(r.personal), 0);
+    if (household.billDay != null && bill > 0) {
+      const hh = cats.find((c) => c.id === 'household');
+      if (hh) hh.amount += bill * 4;
+    }
+    const budgetRows = cats.filter((c) => c.amount > 0);
+    if (otherAmount > 0) budgetRows.push({ id: 'other', label: 'Other', icon: 'money', colour: ACCENTS[5], amount: otherAmount });
+    budgetRows.sort((a, b) => b.amount - a.amount);
+    const personalSpend = budgetRows.reduce((a, c) => a + c.amount, 0);
+    for (const row of budgetRows) row.pct = personalSpend ? Math.round(row.amount / personalSpend * 100) : 0;
+    const reserveTotal = reserveRows.reduce((a, r) => a + -Number(r.personal), 0);
+
+    /* club budget: committed wages plus recorded costs */
+    const clubCostRows = month.filter((r) => Number(r.club) < 0);
+    const monthly = (weekly) => Math.round(weekly * 4.34);
+    const clubBudget = [
+      { id: 'players', label: 'Player wages', icon: 'users', amount: monthly(wages.players), note: `${money(wages.players)} a week` },
+      { id: 'staff', label: 'Staff wages', icon: 'case', amount: monthly(wages.staff), note: `${money(wages.staff)} a week` },
+      { id: 'ground', label: 'Ground and matchday', icon: 'building', amount: clubCostRows.filter((r) => /ground|estate|stadium|upkeep|maintenance|gate/i.test(r.label || '')).reduce((a, r) => a + -Number(r.club), 0), note: 'Recorded this month' },
+      { id: 'transfers', label: 'Transfers and contracts', icon: 'trend', amount: clubCostRows.filter((r) => /transfer|signing|bonus|contract/i.test(r.label || '')).reduce((a, r) => a + -Number(r.club), 0), note: 'Recorded this month' },
+      { id: 'other', label: 'Other club costs', icon: 'money', amount: clubCostRows.filter((r) => !/ground|estate|stadium|upkeep|maintenance|gate|transfer|signing|bonus|contract/i.test(r.label || '')).reduce((a, r) => a + -Number(r.club), 0), note: 'Recorded this month' }
+    ].filter((r) => r.amount > 0);
+    const clubTotal = clubBudget.reduce((a, r) => a + r.amount, 0);
+    for (const row of clubBudget) row.pct = clubTotal ? Math.round(row.amount / clubTotal * 100) : 0;
+
+    /* income sources */
+    const clubCredits = month.filter((r) => Number(r.club) > 0);
+    const source = (re) => clubCredits.filter((r) => re.test(r.label || '')).reduce((a, r) => a + Number(r.club), 0);
+    const income = [
+      { id: 'gate', label: 'Matchday gate receipts', icon: 'building', amount: source(/gate|matchday|ticket/i), note: 'Home fixtures, after costs' },
+      { id: 'sponsor', label: 'Sponsorship and commercial', icon: 'spark', amount: source(/sponsor|commercial/i), note: 'Appearance instalments' },
+      { id: 'transfers', label: 'Player trading', icon: 'case', amount: source(/transfer|sale|bid/i), note: 'Fees received' },
+      { id: 'personal', label: 'Personal earnings', icon: 'wallet', amount: personalIn, note: 'Shifts, diary work and dividends' }
+    ];
+    const listedClub = income.filter((r) => r.id !== 'personal').reduce((a, r) => a + r.amount, 0);
+    const otherClub = Math.max(0, clubIn - listedClub);
+    if (otherClub > 0) income.push({ id: 'otherClub', label: 'Other club income', icon: 'money', amount: otherClub, note: 'Contributions and one-off receipts' });
+    const incomeTotal = income.reduce((a, r) => a + r.amount, 0);
+    for (const row of income) row.pct = incomeTotal ? Math.round(row.amount / incomeTotal * 100) : 0;
+
+    /* the checklist */
+    const runway = wages.week > 0 ? s.fund / wages.week : null;
+    const wageMonth = monthly(wages.week);
+    const health = [
+      { label: 'Club is in a stable financial position', ok: (Number(s.fund) || 0) > 0, note: (Number(s.fund) || 0) > 0 ? `${money(s.fund)} in the treasury` : 'The treasury is empty' },
+      { label: 'Wages are covered by the treasury', ok: runway == null || runway >= 4, note: runway == null ? 'No wage bill on file' : `${Math.floor(runway)} weeks of wages in the bank` },
+      { label: 'No outstanding debts', ok: debts.sum === 0, note: debts.sum ? `${money(debts.sum)} owed` : 'Every wage and staff bill is paid' },
+      { label: 'Commercial revenue growing', ok: !!(sponsor && day < sponsor.end), note: sponsor ? `${sponsor.count} appearances delivered · term ${day < sponsor.end ? 'running' : 'ended'}` : 'No commercial partner yet' }
+    ];
+
+    const ledger = all.filter((r) => (Number(r.personal) || Number(r.club))).sort((a, b) => Number(b.day) - Number(a.day)).slice(0, 26);
+    const sponsorFee = safe(() => g.TLFASeason.rate(s, s.profile.nation, 3500), 3500);
+    const decisions = [
+      { id: 'club', title: 'Put money in the club', note: 'From your wallet into the club treasury.', art: 'quayside', cost: 1000, cmd: 'deposit', v: '1000', off: (s.cash || 0) < 1000, why: 'Not enough in your wallet' },
+      { id: 'sponsor', title: 'Sign a kit sponsor', note: 'Production cost comes out of club funds first.', art: 'floodlights', cost: sponsorFee, cmd: 'sponsorSign', v: 'local', off: (sponsor && day < sponsor.renew) || (s.roster || []).length < 11, why: sponsor && day < sponsor.renew ? 'A partner already holds the rights' : 'Build the squad to eleven first' },
+      { id: 'home', title: 'Buy a place of your own', note: 'Personal property, never paid from club money.', art: 'overlook', cost: 45000, cmd: 'personalInvest', v: 'property', off: (s.cash || 0) < 45000 || !!(s.enterprise && s.enterprise.property), why: s.enterprise && s.enterprise.property ? 'You already own a home' : 'Not enough in your wallet' }
+    ];
+
+    return {
+      day, cash: Number(s.cash) || 0, fund: Number(s.fund) || 0,
+      personalIn, personalOut, personalNet: personalIn - personalOut,
+      clubIn, clubOut, clubNet: clubIn - clubOut,
+      household: { reserve: Number(household.reserve) || 0, bill, on: household.billDay != null, partner: !!household.partner },
+      loan, wages, debts, sponsor, sponsorFee, equity,
+      budget: { rows: budgetRows, total: personalSpend, reserveTotal },
+      clubBudget: { rows: clubBudget, total: clubTotal, wageMonth },
+      income: { rows: income, total: incomeTotal },
+      ledger, health, decisions, holdings: holdings(s), clubName,
+      contracts: Object.entries(s.contracts || {}).map(([id, c]) => ({ id, name: c.name || 'Player', wage: Number(c.wage) || 0, end: c.end })).sort((a, b) => b.wage - a.wage)
+    };
+  }
+
+  /* ---------- small pieces ---------- */
+  const bar = (pct, tone) => `<span class="fnh-bar" data-tone="${tone || 'club'}"><i style="width:${clamp(pct, 2, 100)}%"></i></span>`;
+  const chip = (html, tone) => `<span class="fnh-chip"${tone ? ` data-tone="${tone}"` : ''}>${html}</span>`;
+
+  function donut(rows, centerLabel, centerValue) {
+    const size = 132, r = 54, c = 2 * Math.PI * r;
+    let offset = 0;
+    const arcs = rows.map((row) => {
+      const len = rows.reduce((a, x) => a + x.amount, 0) ? (row.amount / rows.reduce((a, x) => a + x.amount, 0)) * c : 0;
+      const seg = `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${row.colour}" stroke-width="17" stroke-dasharray="${Math.max(0, len - 3)} ${c - Math.max(0, len - 3)}" stroke-dashoffset="${-offset}" stroke-linecap="butt"></circle>`;
+      offset += len;
+      return seg;
+    }).join('');
+    return `<div class="fnh-donut" role="img" aria-label="${esc(centerLabel)} ${esc(money(centerValue))} across ${rows.length} categories">
+      <svg viewBox="0 0 ${size} ${size}" aria-hidden="true">
+        <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(255,236,220,.08)" stroke-width="17"></circle>
+        <g transform="rotate(-90 ${size / 2} ${size / 2})">${arcs}</g>
+      </svg>
+      <div class="fnh-donut-centre"><b>${money(centerValue)}</b><small>${esc(centerLabel)}</small></div>
+    </div>`;
+  }
+
+  const cardHead = (title, icon, tab) => `<header class="fnh-card-head">
+    <h3>${ico(icon)}${esc(title)}</h3>
+    ${tab ? `<button type="button" class="fnh-more" data-fnh-tab="${tab}" aria-label="Open ${esc(title)}">${ico('chevron')}</button>` : ''}
+  </header>`;
+
+  /* ---------- overview ---------- */
+  function balanceCard(ctx, kind) {
+    const club = kind === 'club';
+    const balance = club ? ctx.fund : ctx.cash;
+    const net = club ? ctx.clubNet : ctx.personalNet;
+    const income = club ? ctx.clubIn : ctx.personalIn;
+    const out = club ? ctx.clubOut : ctx.personalOut;
+    return `<article class="fnh-card fnh-balance is-${kind}">
+      ${club ? `<div class="fnh-band" aria-hidden="true">${art('floodlights')}</div>` : ''}
+      <header class="fnh-balance-head">
+        <span class="fnh-mark">${ico(club ? 'shield' : 'wallet')}</span>
+        <h3>${club ? `Club Finance <em>— ${esc(ctx.clubName)}</em>` : 'Personal Finance'}</h3>
+      </header>
+      <div class="fnh-balance-main">
+        <div>
+          <b class="fnh-huge">${money(balance)}</b>
+          <small>${club ? 'Club balance' : 'Personal balance'}</small>
+        </div>
+        ${club ? '' : `<span class="fnh-watermark" aria-hidden="true">${ico('wallet')}</span>`}
+      </div>
+      <p class="fnh-delta">${chip(`${ico(net >= 0 ? 'up' : 'down')}${net >= 0 ? '+' : '−'}${money(Math.abs(net))} <em>this month</em>`, net >= 0 ? 'good' : 'bad')}</p>
+      <ul class="fnh-flows">
+        <li><span class="fnh-flow-ico" data-tone="good">${ico('up')}</span><span>Monthly income</span><b>${money(income)}</b></li>
+        <li><span class="fnh-flow-ico" data-tone="bad">${ico('down')}</span><span>Monthly expenses</span><b>${money(out)}</b></li>
+      </ul>
+    </article>`;
+  }
+  function budgetList(rows, total) {
+    if (!rows.length) return `<p class="fnh-none">No spending is on record for this month yet.</p>`;
+    return `<ul class="fnh-budget-list">${rows.map((row) => `<li>
+      <span class="fnh-budget-ico" aria-hidden="true">${ico(row.icon)}</span>
+      <span class="fnh-budget-label">${esc(row.label)}</span>
+      <b>${money(row.amount)}</b>
+      <span class="fnh-budget-pct">${row.pct}%</span>
+    </li>`).join('')}</ul>`;
+  }
+  function personalBudgetCard(ctx) {
+    return `<article class="fnh-card fnh-budget">
+      ${cardHead('Personal budget (monthly)', 'chart', 'budget')}
+      <div class="fnh-budget-body">
+        ${donut(ctx.budget.rows, 'Expenses', ctx.budget.total)}
+        ${budgetList(ctx.budget.rows, ctx.budget.total)}
+      </div>
+      <p class="fnh-note">${ctx.budget.rows.length ? `${ctx.budget.rows.length} categories this month${ctx.household.on ? `, including four weeks of household essentials at ${money(ctx.household.bill)} a week` : ''}.` : 'Nothing has left your wallet in the last 28 days.'}${ctx.budget.reserveTotal ? ` ${money(ctx.budget.reserveTotal)} moved into the household reserve, which is savings rather than spending.` : ''}</p>
+    </article>`;
+  }
+  function clubBudgetCard(ctx) {
+    return `<article class="fnh-card fnh-club-budget">
+      ${cardHead('Club budget each month', 'money', 'club')}
+      ${ctx.clubBudget.rows.length ? `<ul class="fnh-gauge-list">${ctx.clubBudget.rows.map((row) => `<li>
+        <span class="fnh-gauge-name">${ico(row.icon)}${esc(row.label)}</span>
+        <b>${money(row.amount)}</b>
+        <span class="fnh-gauge-bar" data-tone="${row.id}"><i style="width:${clamp(row.pct, 3, 100)}%"></i></span>
+        <span class="fnh-gauge-pct">${row.pct}%</span>
+      </li>`).join('')}</ul>` : `<p class="fnh-none">No club costs on file yet. Sign a player or appoint staff and the monthly budget fills in.</p>`}
+      <p class="fnh-note">Wages are the weekly bill times four, plus everything the journal recorded as spent.</p>
+    </article>`;
+  }
+  function healthCard(ctx) {
+    return `<article class="fnh-card fnh-health">
+      ${cardHead('Financial health', 'shield')}
+      <ul class="fnh-checks">${ctx.health.map((row) => `<li data-ok="${row.ok}">
+        <span class="fnh-check" aria-hidden="true">${row.ok ? ico('check') : ''}</span>
+        <span><b>${esc(row.label)}</b><small>${esc(row.note)}</small></span>
+      </li>`).join('')}</ul>
+    </article>`;
+  }
+  function ledgerCard(ctx) {
+    return `<article class="fnh-card fnh-ledger">
+      ${cardHead('Recent transactions', 'calendar', 'personal')}
+      ${ctx.ledger.length ? `<ul class="fnh-ledger-list">${ctx.ledger.slice(0, 5).map((row) => {
+        const value = Number(row.personal) || Number(row.club) || 0;
+        return `<li>
+          <time datetime="${esc(safe(() => W().iso(Number(row.day)), ''))}">${esc(shortDate(row.day))}</time>
+          <span class="fnh-tx-ico" aria-hidden="true">${ico(iconFor(row.label))}</span>
+          <span class="fnh-tx-label">${esc(row.label || 'Career transaction')}</span>
+          <b class="fnh-tx-amount" data-tone="${value >= 0 ? 'good' : 'bad'}">${value >= 0 ? '+' : '−'} ${money(Math.abs(value))}</b>
+        </li>`;
+      }).join('')}</ul>` : `<p class="fnh-none">No money has moved yet. Shifts, gate receipts and transfers are written here.</p>`}
+    </article>`;
+  }
+  function incomeCard(ctx) {
+    const rows = ctx.income.rows.filter((r) => r.amount > 0).slice(0, 4);
+    return `<article class="fnh-card fnh-income">
+      ${cardHead('Income sources', 'trend', 'income')}
+      ${rows.length ? `<ul class="fnh-source-list">${rows.map((row) => `<li>
+        <span class="fnh-source-ico" aria-hidden="true">${ico(row.icon)}</span>
+        <span class="fnh-source-label">${esc(row.label)}<small>${esc(row.note)}</small></span>
+        <b>${money(row.amount)}</b>
+      </li>`).join('')}</ul>` : `<p class="fnh-none">No income recorded this month. Gate receipts arrive on home matchdays; sponsors and personal shifts add the rest.</p>`}
+      <div class="fnh-actions"><button type="button" class="fnh-btn is-quiet" data-fnh-tab="income">Open income</button></div>
+    </article>`;
+  }
+  function decisionsCard(ctx) {
+    return `<article class="fnh-card fnh-decisions">
+      ${cardHead('Financial decisions', 'spark')}
+      <div class="fnh-decision-grid">${ctx.decisions.map((d) => `<article class="fnh-decision">
+        <div class="fnh-decision-art" aria-hidden="true">${art(d.art)}</div>
+        <div class="fnh-decision-body">
+          <h4>${esc(d.title)}</h4>
+          <p>${esc(d.note)}</p>
+          <button type="button" class="fnh-price${d.off ? ' is-off' : ''}" data-life="${esc(d.cmd)}"${d.v ? ` data-v="${esc(d.v)}"` : ''}${d.off ? ` disabled title="${esc(d.why)}"` : ''}>${money(d.cost)}</button>
+          ${d.off ? `<small class="fnh-off">${esc(d.why)}</small>` : ''}
+        </div>
+      </article>`).join('')}</div>
+    </article>`;
+  }
+
+  function overview(s, ctx) {
+    return `<div class="fnh-top">
+      <article class="fnh-card fnh-hero">
+        <div class="fnh-hero-art" aria-hidden="true">${art('officeDusk')}</div>
+        <div class="fnh-hero-copy">
+          <small>Finance <span>·</span> the month</small>
+          <h2>Manage<br>Your Money</h2>
+          <p>Keep the household steady, run the club well and put something aside for the years after football.</p>
+          <div class="fnh-actions">
+            <button type="button" class="fnh-btn" data-fnh-tab="budget">Open the budget</button>
+            <button type="button" class="fnh-btn is-quiet" data-fnh-tab="personal">Personal accounts</button>
+          </div>
+        </div>
+      </article>
+      ${balanceCard(ctx, 'personal')}
+      ${balanceCard(ctx, 'club')}
+    </div>
+    <div class="fnh-mid">
+      ${personalBudgetCard(ctx)}
+      ${clubBudgetCard(ctx)}
+      ${healthCard(ctx)}
+    </div>
+    <div class="fnh-bottom">
+      ${ledgerCard(ctx)}
+      ${incomeCard(ctx)}
+      ${decisionsCard(ctx)}
+    </div>`;
+  }
+
+  /* ---------- personal room ---------- */
+  function personalRoom(s, ctx) {
+    const movements = ctx.ledger.filter((r) => Number(r.personal));
+    return `<div class="fnh-room">
+      <div class="fnh-room-main">
+        <article class="fnh-card fnh-money">
+          ${cardHead('Your wallet', 'wallet')}
+          <div class="fnh-money-top">
+            <div><b class="fnh-huge">${money(ctx.cash)}</b><small>Spendable today</small></div>
+            <div><b>${money(ctx.equity.total)}</b><small>Net worth</small></div>
+          </div>
+          <ul class="fnh-flows is-two">
+            <li><span class="fnh-flow-ico" data-tone="good">${ico('up')}</span><span>Money in · 28 days</span><b>${money(ctx.personalIn)}</b></li>
+            <li><span class="fnh-flow-ico" data-tone="bad">${ico('down')}</span><span>Money out · 28 days</span><b>${money(ctx.personalOut)}</b></li>
+          </ul>
+          <p class="fnh-note">Club money never sits in this account. ${ctx.household.reserve ? `The household reserve holds ${money(ctx.household.reserve)} more.` : 'The household reserve is empty.'}</p>
+        </article>
+        ${personalBudgetCard(ctx)}
+        <article class="fnh-card fnh-ledger">
+          ${cardHead('Wallet activity', 'calendar')}
+          ${movements.length ? `<ul class="fnh-ledger-list">${movements.slice(0, 10).map((row) => {
+            const v = Number(row.personal) || 0;
+            return `<li><time>${esc(shortDate(row.day))}</time>
+              <span class="fnh-tx-ico" aria-hidden="true">${ico(iconFor(row.label))}</span>
+              <span class="fnh-tx-label">${esc(row.label || 'Personal movement')}</span>
+              <b class="fnh-tx-amount" data-tone="${v >= 0 ? 'good' : 'bad'}">${v >= 0 ? '+' : '−'} ${money(Math.abs(v))}</b></li>`;
+          }).join('')}</ul>` : `<p class="fnh-none">Nothing has moved in your wallet yet. A shift at the market is the fastest way to start.</p>`}
+          <div class="fnh-actions"><button type="button" class="fnh-btn is-quiet" data-life="go" data-v="personal">Open personal accounts</button></div>
+        </article>
+      </div>
+      <aside class="fnh-room-side">
+        <article class="fnh-card">
+          ${cardHead('Move money to the club', 'shield')}
+          <p class="fnh-copy">Your wallet and the club treasury are separate accounts. A contribution leaves your wallet and arrives in the club's books.</p>
+          <div class="fnh-contribute">${[100, 1000, 5000, 25000].map((v) => `<button type="button" class="fnh-btn is-quiet" data-life="deposit" data-v="${v}"${ctx.cash < v ? ' disabled' : ''}>${money(v)}</button>`).join('')}</div>
+          <p class="fnh-note">${ctx.cash ? `${money(ctx.cash)} is available to move today.` : 'Nothing is available to move today.'}</p>
+        </article>
+        <article class="fnh-card">
+          ${cardHead('Household account', 'home', 'household')}
+          <dl class="fnh-facts">
+            <div><dt>Reserve</dt><dd>${money(ctx.household.reserve)}</dd></div>
+            <div><dt>Weekly essentials</dt><dd>${money(ctx.household.bill)}</dd></div>
+            <div><dt>Payments</dt><dd>${ctx.household.on ? 'Running' : 'Paused'}</dd></div>
+          </dl>
+          <div class="fnh-actions">
+            <button type="button" class="fnh-btn is-quiet" data-life="houseDeposit" data-v="100"${ctx.cash < 100 ? ' disabled' : ''}>Set aside ${money(100)}</button>
+            <button type="button" class="fnh-btn is-quiet" data-life="houseBudget">${ctx.household.on ? 'Pause essentials' : 'Start essentials'}</button>
+          </div>
+        </article>
+        <article class="fnh-card">
+          ${cardHead('Personal loan', 'case')}
+          ${ctx.loan ? `<dl class="fnh-facts"><div><dt>Outstanding</dt><dd>${money(ctx.loan.balance)}</dd></div><div><dt>Payment</dt><dd>${money(ctx.loan.payment)} every 28 days</dd></div></dl><p class="fnh-note">Unpaid instalments stay due. Club funds are never taken for this loan.</p>` : `<p class="fnh-copy">No personal loan is open. The job market page can borrow against future wages; it costs ten per cent extra in total.</p><div class="fnh-actions"><button type="button" class="fnh-btn is-quiet" data-life="go" data-v="jobs">Open the job market</button></div>`}
+        </article>
+      </aside>
+    </div>`;
+  }
+
+  /* ---------- club room ---------- */
+  function clubRoom(s, ctx) {
+    const weeks = ctx.wages.week > 0 ? Math.floor(ctx.fund / ctx.wages.week) : null;
+    return `<div class="fnh-room">
+      <div class="fnh-room-main">
+        <article class="fnh-card fnh-money">
+          ${cardHead('The club treasury', 'shield')}
+          <div class="fnh-money-top">
+            <div><b class="fnh-huge">${money(ctx.fund)}</b><small>${esc(ctx.clubName)}</small></div>
+            <div><b>${weeks == null ? 'No wages' : weeks + ' weeks'}</b><small>Covered by the balance</small></div>
+          </div>
+          <ul class="fnh-flows is-two">
+            <li><span class="fnh-flow-ico" data-tone="good">${ico('up')}</span><span>Club money in · 28 days</span><b>${money(ctx.clubIn)}</b></li>
+            <li><span class="fnh-flow-ico" data-tone="bad">${ico('down')}</span><span>Club money out · 28 days</span><b>${money(ctx.clubOut)}</b></li>
+          </ul>
+          <p class="fnh-note">Player wages ${money(ctx.wages.players)} a week · staff wages ${money(ctx.wages.staff)} a week.</p>
+        </article>
+        ${clubBudgetCard(ctx)}
+        <article class="fnh-card">
+          ${cardHead('The wage bill', 'users')}
+          ${ctx.contracts.length ? `<table class="fnh-table"><thead><tr><th scope="col">Player</th><th scope="col">Wage</th><th scope="col">Contract to</th></tr></thead><tbody>
+            ${ctx.contracts.slice(0, 8).map((p) => `<tr><th scope="row">${esc(p.name)}</th><td>${money(p.wage)}/wk</td><td>${esc(shortDate(p.end))}</td></tr>`).join('')}
+          </tbody></table>` : `<p class="fnh-none">No player contracts are on file. Agree terms with a player and the weekly wage bill appears here.</p>`}
+          <div class="fnh-actions"><button type="button" class="fnh-btn is-quiet" data-life="go" data-v="contracts">Open contracts</button></div>
+        </article>
+      </div>
+      <aside class="fnh-room-side">
+        <article class="fnh-card">
+          ${cardHead('Money owed', 'info')}
+          ${ctx.debts.rows.length ? `<ul class="fnh-debt-list">${ctx.debts.rows.map((d) => `<li><span>${esc(d.label)}<small>${esc(d.note)}</small></span><b>${money(d.amount)}</b></li>`).join('')}</ul><p class="fnh-note">Debts are paid from the treasury before anything else.</p>` : `<p class="fnh-copy">Nothing is owed. Wages, staff bills and ground costs are all settled.</p>`}
+        </article>
+        <article class="fnh-card">
+          ${cardHead('Commercial partner', 'spark')}
+          ${ctx.sponsor ? `<dl class="fnh-facts">
+            <div><dt>Agreement</dt><dd>${esc(ctx.sponsor.key === 'local' ? 'Local kit partner' : ctx.sponsor.key === 'regional' ? 'Regional campaign' : 'National broadcast partner')}</dd></div>
+            <div><dt>Appearances</dt><dd>${ctx.sponsor.count} delivered</dd></div>
+            <div><dt>Paid so far</dt><dd>${money(ctx.sponsor.revenue)}</dd></div>
+            <div><dt>Term</dt><dd>${shortDate(ctx.sponsor.start)} to ${shortDate(ctx.sponsor.end)}</dd></div>
+          </dl>` : `<p class="fnh-copy">No commercial partner is signed. A partner pays production costs first, then instalments for each appearance at the ground.</p>
+          <div class="fnh-actions"><button type="button" class="fnh-btn is-quiet" data-life="sponsorSign" data-v="local"${(s.roster || []).length < 11 ? ' disabled' : ''}>Sign for ${money(ctx.sponsorFee)}</button></div>`}
+        </article>
+        <article class="fnh-card">
+          ${cardHead('Club accounts', 'chevron')}
+          <p class="fnh-copy">Transfers, the boardroom and the club profile each hold part of the money story.</p>
+          <div class="fnh-actions">
+            <button type="button" class="fnh-btn is-quiet" data-life="go" data-v="transfers">Transfers</button>
+            <button type="button" class="fnh-btn is-quiet" data-life="go" data-v="vision">Boardroom</button>
+            <button type="button" class="fnh-btn is-quiet" data-life="go" data-v="club">Club profile</button>
+          </div>
+        </article>
+      </aside>
+    </div>`;
+  }
+
+  /* ---------- income room ---------- */
+  function incomeRoom(s, ctx) {
+    return `<div class="fnh-room">
+      <div class="fnh-room-main">
+        <article class="fnh-card fnh-money">
+          ${cardHead('Money coming in', 'trend')}
+          <div class="fnh-money-top">
+            <div><b class="fnh-huge">${money(ctx.income.total)}</b><small>Recorded in 28 days</small></div>
+            <div><b>${money(ctx.clubIn)}</b><small>Received by the club</small></div>
+          </div>
+          <ul class="fnh-source-list is-full">${ctx.income.rows.map((row) => `<li>
+            <span class="fnh-source-ico" aria-hidden="true">${ico(row.icon)}</span>
+            <span class="fnh-source-label">${esc(row.label)}<small>${esc(row.note)}</small></span>
+            ${bar(row.pct, 'good')}
+            <b>${money(row.amount)}</b>
+          </li>`).join('')}</ul>
+          <p class="fnh-note">Gate receipts arrive after home fixtures, sponsorship in instalments, and personal earnings whenever you work a shift.</p>
+        </article>
+        <article class="fnh-card">
+          ${cardHead('Personal earnings', 'wallet', 'personal')}
+          ${ctx.income.rows.find((r) => r.id === 'personal').amount ? `<p class="fnh-copy">${money(ctx.income.rows.find((r) => r.id === 'personal').amount)} came into your wallet in the last 28 days. Shifts, booked diary work and shareholder dividends all arrive here.</p>` : `<p class="fnh-copy">No personal earnings recorded this month. A shift at the market pays cash the same day.</p>`}
+          <div class="fnh-actions"><button type="button" class="fnh-btn is-quiet" data-life="go" data-v="jobs">Find work</button><button type="button" class="fnh-btn is-quiet" data-life="go" data-v="personal">Personal accounts</button></div>
+        </article>
+      </div>
+      <aside class="fnh-room-side">
+        <article class="fnh-card">
+          ${cardHead('Sponsorship', 'spark')}
+          ${ctx.sponsor ? `<dl class="fnh-facts"><div><dt>Earned</dt><dd>${money(ctx.sponsor.revenue)}</dd></div><div><dt>Appearances</dt><dd>${ctx.sponsor.count} booked in</dd></div><div><dt>New pitches</dt><dd>From ${shortDate(ctx.sponsor.renew)}</dd></div></dl>` : `<p class="fnh-copy">The club has no commercial partner. Production costs are paid from the treasury before the first instalment arrives.</p><div class="fnh-actions"><button type="button" class="fnh-btn is-quiet" data-life="sponsorSign" data-v="local"${(s.roster || []).length < 11 ? ' disabled' : ''}>Sign for ${money(ctx.sponsorFee)}</button></div>`}
+        </article>
+        <article class="fnh-card">
+          ${cardHead('Where income is booked', 'info')}
+          <p class="fnh-copy">The journal books club income against the club and personal income against the wallet, so the two accounts never mix.</p>
+          <dl class="fnh-facts"><div><dt>Club income · 28 days</dt><dd>${money(ctx.clubIn)}</dd></div><div><dt>Personal income · 28 days</dt><dd>${money(ctx.personalIn)}</dd></div></dl>
+        </article>
+      </aside>
+    </div>`;
+  }
+
+  /* ---------- expenses room ---------- */
+  function expensesRoom(s, ctx) {
+    const clubGroups = ctx.clubBudget.rows;
+    return `<div class="fnh-room">
+      <div class="fnh-room-main">
+        <article class="fnh-card fnh-money">
+          ${cardHead('Money going out', 'down')}
+          <div class="fnh-money-top">
+            <div><b class="fnh-huge">${money(ctx.clubOut)}</b><small>Recorded club spending · 28 days</small></div>
+            <div><b>${money(ctx.clubBudget.wageMonth)}</b><small>Committed wages each month</small></div>
+          </div>
+          <ul class="fnh-gauge-list">${clubGroups.map((row) => `<li>
+            <span class="fnh-gauge-name">${ico(row.icon)}${esc(row.label)}</span>
+            <b>${money(row.amount)}</b>
+            <span class="fnh-gauge-bar" data-tone="${row.id}"><i style="width:${clamp(row.pct, 3, 100)}%"></i></span>
+            <span class="fnh-gauge-pct">${row.pct}%</span>
+          </li>`).join('')}</ul>
+          ${clubGroups.length ? '' : '<p class="fnh-none">No club spending recorded yet this month.</p>'}
+        </article>
+        <article class="fnh-card">
+          ${cardHead('Committed every week', 'clock')}
+          <dl class="fnh-facts is-wide">
+            <div><dt>Player wages</dt><dd>${money(ctx.wages.players)}</dd></div>
+            <div><dt>Staff wages</dt><dd>${money(ctx.wages.staff)}</dd></div>
+            <div><dt>Household essentials</dt><dd>${money(ctx.household.bill)}</dd></div>
+            <div><dt>Personal loan</dt><dd>${ctx.loan ? money(ctx.loan.payment) + ' each 28 days' : 'None'}</dd></div>
+          </dl>
+          <p class="fnh-note">Wages are paid from the club treasury. Household essentials and the personal loan come from your own money.</p>
+        </article>
+        <article class="fnh-card fnh-ledger">
+          ${cardHead('Where the club money went', 'calendar')}
+          ${ctx.ledger.filter((r) => Number(r.club) < 0).length ? `<ul class="fnh-ledger-list">${ctx.ledger.filter((r) => Number(r.club) < 0).slice(0, 8).map((row) => `<li>
+            <time>${esc(shortDate(row.day))}</time>
+            <span class="fnh-tx-ico" aria-hidden="true">${ico(iconFor(row.label))}</span>
+            <span class="fnh-tx-label">${esc(row.label)}</span>
+            <b class="fnh-tx-amount" data-tone="bad">− ${money(Math.abs(Number(row.club)))}</b>
+          </li>`).join('')}</ul>` : `<p class="fnh-none">No club payments recorded in the journal yet.</p>`}
+        </article>
+      </div>
+      <aside class="fnh-room-side">
+        <article class="fnh-card">
+          ${cardHead('Obligations', 'info')}
+          ${ctx.debts.rows.length ? `<ul class="fnh-debt-list">${ctx.debts.rows.map((d) => `<li><span>${esc(d.label)}<small>${esc(d.note)}</small></span><b>${money(d.amount)}</b></li>`).join('')}</ul>` : `<p class="fnh-copy">Nothing is owed to players or staff.</p>`}
+          <div class="fnh-actions"><button type="button" class="fnh-btn is-quiet" data-life="go" data-v="contracts">Open contracts</button></div>
+        </article>
+        <article class="fnh-card">
+          ${cardHead('Household costs', 'home', 'household')}
+          <dl class="fnh-facts">
+            <div><dt>Weekly essentials</dt><dd>${money(ctx.household.bill)}</dd></div>
+            <div><dt>Reserve</dt><dd>${money(ctx.household.reserve)}</dd></div>
+            <div><dt>Paid</dt><dd>${ctx.household.on ? 'Weekly' : 'Paused'}</dd></div>
+          </dl>
+          <p class="fnh-note">Essentials are paid from the household reserve, then topped up from your wallet.</p>
+          <div class="fnh-actions"><button type="button" class="fnh-btn is-quiet" data-life="go" data-v="household">Open the household</button></div>
+        </article>
+      </aside>
+    </div>`;
+  }
+
+  /* ---------- budget room ---------- */
+  function budgetRoom(s, ctx) {
+    const planRows = [
+      { label: 'Household essentials', planned: ctx.household.bill * 4, actual: ctx.budget.rows.find((r) => r.id === 'household')?.amount || 0, icon: 'home' },
+      { label: 'Personal loan', planned: ctx.loan ? ctx.loan.payment : 0, actual: 0, icon: 'case' },
+      { label: 'Everything else', planned: Math.max(0, ctx.budget.total - (ctx.budget.rows.find((r) => r.id === 'household')?.amount || 0)), actual: Math.max(0, ctx.budget.total - (ctx.budget.rows.find((r) => r.id === 'household')?.amount || 0)), icon: 'money' }
+    ].filter((r) => r.planned > 0 || r.actual > 0);
+    const plannedTotal = planRows.reduce((a, r) => a + r.planned, 0);
+    return `<div class="fnh-room">
+      <div class="fnh-room-main">
+        <article class="fnh-card">
+          ${cardHead('Your personal plan', 'chart')}
+          ${planRows.length ? `<table class="fnh-table"><thead><tr><th scope="col">Line</th><th scope="col">Plan each month</th><th scope="col">Share</th></tr></thead><tbody>
+            ${planRows.map((r) => `<tr><th scope="row">${ico(r.icon)}${esc(r.label)}</th><td>${money(r.planned)}</td><td>${plannedTotal ? Math.round(r.planned / plannedTotal * 100) : 0}%</td></tr>`).join('')}
+          </tbody></table>` : `<p class="fnh-none">No personal commitments are on file. Start the household account or take a loan and the plan fills in.</p>`}
+          <p class="fnh-note">Essentials and the loan instalment repeat every month; everything else is what the last 28 days actually cost.</p>
+        </article>
+        ${personalBudgetCard(ctx)}
+        <article class="fnh-card">
+          ${cardHead('Club budget', 'money', 'club')}
+          <ul class="fnh-gauge-list">${ctx.clubBudget.rows.map((row) => `<li>
+            <span class="fnh-gauge-name">${ico(row.icon)}${esc(row.label)}</span>
+            <b>${money(row.amount)}</b>
+            <span class="fnh-gauge-bar" data-tone="${row.id}"><i style="width:${clamp(row.pct, 3, 100)}%"></i></span>
+            <span class="fnh-gauge-pct">${row.pct}%</span>
+          </li>`).join('')}</ul>
+          ${ctx.clubBudget.rows.length ? '' : '<p class="fnh-none">No club commitments yet.</p>'}
+        </article>
+      </div>
+      <aside class="fnh-room-side">
+        <article class="fnh-card">
+          ${cardHead('Fund the club', 'shield')}
+          <p class="fnh-copy">Move personal money into the treasury before a signing, a staff appointment or a ground project.</p>
+          <div class="fnh-contribute">${[100, 1000, 5000, 25000].map((v) => `<button type="button" class="fnh-btn is-quiet" data-life="deposit" data-v="${v}"${ctx.cash < v ? ' disabled' : ''}>${money(v)}</button>`).join('')}</div>
+        </article>
+        <article class="fnh-card">
+          ${cardHead('Household account', 'home', 'household')}
+          <dl class="fnh-facts">
+            <div><dt>Reserve</dt><dd>${money(ctx.household.reserve)}</dd></div>
+            <div><dt>Weekly essentials</dt><dd>${money(ctx.household.bill)}</dd></div>
+            <div><dt>Status</dt><dd>${ctx.household.on ? 'Running weekly' : 'Paused'}</dd></div>
+          </dl>
+          <div class="fnh-actions">
+            <button type="button" class="fnh-btn is-quiet" data-life="houseDeposit" data-v="100"${ctx.cash < 100 ? ' disabled' : ''}>Set aside ${money(100)}</button>
+            <button type="button" class="fnh-btn is-quiet" data-life="houseBudget">${ctx.household.on ? 'Pause essentials' : 'Start essentials'}</button>
+          </div>
+        </article>
+        <article class="fnh-card">
+          ${cardHead('Keep a reserve', 'lock')}
+          <p class="fnh-copy">A club needs roughly four weeks of wages in the bank. Below that, one quiet month can turn into unpaid wages.</p>
+          <dl class="fnh-facts"><div><dt>Wages each week</dt><dd>${money(ctx.wages.week)}</dd></div><div><dt>Four-week reserve</dt><dd>${money(ctx.wages.week * 4)}</dd></div><div><dt>In the treasury</dt><dd>${money(ctx.fund)}</dd></div></dl>
+        </article>
+      </aside>
+    </div>`;
+  }
+
+  /* ---------- investments room ---------- */
+  function investmentsRoom(s, ctx) {
+    const rows = ctx.equity.rows || [];
+    return `<div class="fnh-room">
+      <div class="fnh-room-main">
+        <article class="fnh-card fnh-money">
+          ${cardHead('Personal net worth', 'trend')}
+          <div class="fnh-money-top">
+            <div><b class="fnh-huge">${money(ctx.equity.total)}</b><small>Cash, property and holdings</small></div>
+            <div><b>${money(ctx.cash)}</b><small>Spendable today</small></div>
+          </div>
+          ${rows.length ? `<table class="fnh-table"><thead><tr><th scope="col">Holding</th><th scope="col">Value</th></tr></thead><tbody>${rows.map(([label, value]) => `<tr><th scope="row">${esc(label)}</th><td${value < 0 ? ' class="fnh-neg"' : ''}>${money(value)}</td></tr>`).join('')}</tbody></table>` : `<p class="fnh-none">No holdings yet. A deposit, a home or a local venture all add to this figure.</p>`}
+          <p class="fnh-note">Nothing here touches club money. Investments settle in the career morning, never from opening a page.</p>
+        </article>
+        <article class="fnh-card">
+          ${cardHead('Ways to invest', 'spark')}
+          <div class="fnh-holdings">${ctx.holdings.map((h) => `<article class="fnh-holding${h.owned ? ' is-owned' : ''}">
+            <div class="fnh-holding-art" aria-hidden="true">${art(h.art)}</div>
+            <div class="fnh-holding-body">
+              <h4>${esc(h.label)}</h4>
+              <p>${esc(h.detail)}</p>
+              ${h.owned ? `<span class="fnh-chip" data-tone="good">${ico('check')}Held</span>` : `<button type="button" class="fnh-price" data-life="${esc(h.action)}" data-v="${esc(h.v)}"${ctx.cash < h.cost ? ' disabled' : ''}>${money(h.cost)}</button>`}
+            </div>
+          </article>`).join('')}</div>
+        </article>
+      </div>
+      <aside class="fnh-room-side">
+        <article class="fnh-card">
+          ${cardHead('How this works', 'info')}
+          <p class="fnh-copy">Every holding is bought from your wallet. Returns arrive on their own dates, and the principal is locked until then.</p>
+          <ul class="fnh-ticks">
+            <li>${ico('check')}Deposits and shares run for 28 days.</li>
+            <li>${ico('check')}A home is yours whatever happens at the club.</li>
+            <li>${ico('check')}Stalls and ventures pay weekly takings.</li>
+          </ul>
+        </article>
+        <article class="fnh-card">
+          ${cardHead('Your accounts', 'wallet')}
+          <div class="fnh-actions">
+            <button type="button" class="fnh-btn is-quiet" data-life="go" data-v="personal">Personal accounts</button>
+            <button type="button" class="fnh-btn is-quiet" data-life="go" data-v="life">My life</button>
+          </div>
+          <dl class="fnh-facts"><div><dt>Wallet</dt><dd>${money(ctx.cash)}</dd></div><div><dt>Household reserve</dt><dd>${money(ctx.household.reserve)}</dd></div><div><dt>Club treasury</dt><dd>${money(ctx.fund)}</dd></div></dl>
+        </article>
+      </aside>
+    </div>`;
+  }
+
+  /* ---------- page ---------- */
+  function render(s) {
+    const ctx = read(s);
+    const body = view.tab === 'personal' ? personalRoom(s, ctx)
+      : view.tab === 'club' ? clubRoom(s, ctx)
+        : view.tab === 'income' ? incomeRoom(s, ctx)
+          : view.tab === 'expenses' ? expensesRoom(s, ctx)
+            : view.tab === 'budget' ? budgetRoom(s, ctx)
+              : view.tab === 'investments' ? investmentsRoom(s, ctx)
+                : overview(s, ctx);
+    const tabs = TABS.map(([id, label]) => `<button type="button" data-fnh-tab="${id}" aria-pressed="${view.tab === id}" aria-current="${view.tab === id ? 'page' : 'false'}">${esc(label)}</button>`).join('');
+    const chips = [
+      `${ico('wallet')}${money(ctx.cash)} wallet`,
+      `${ico('shield')}${money(ctx.fund)} treasury`,
+      `${ico('users')}${ctx.contracts.length} ${ctx.contracts.length === 1 ? 'contract' : 'contracts'}`
+    ].join('');
+    return `<section class="fnh" aria-label="Finance">
+      <div class="fnh-scene" aria-hidden="true">${art('officeDusk')}</div>
+      <div class="fnh-in">
+        <header class="fnh-head">
+          <div class="fnh-title"><h1>Finance</h1><p>Personal finances · Club finances · Income · Expenses · Investments</p></div>
+          <div class="fnh-chips">${chips}</div>
+          <nav class="fnh-tabs" aria-label="Finance sections">${tabs}</nav>
+        </header>
+        ${body}
+      </div>
+    </section>`;
+  }
+  function bind(root, change, draw) {
+    root.addEventListener('click', (ev) => {
+      const t = ev.target.closest && ev.target.closest('[data-fnh-tab]');
+      if (t) { view.tab = t.dataset.fnhTab; draw(); }
+    });
+  }
+
+  g.TLFinanceHub = { render, bind, set, reset, view, read };
+})(window);
+
+;
 /* ===== list-pager.js ===== */
 /* Long lists say how many rows exist and show them a page at a time instead of hiding the rest. */
 (function (g) {
@@ -33641,7 +34824,7 @@ function views(updates=[]){const p=s.profile,roster=s.roster.map(id=>W.pool.find
  case 'club':return g.TLClubHub?.render?g.TLClubHub.render(s):g.TLClubProfile?.render?g.TLClubProfile.render(s):card(clubName,club?`${esc(club.emblem)} ${esc(club.nick)}`:'No club');
  case 'create':return card('National FA · club founding',g.TLFAHearing.application(s))+(s.worldVersion?g.TLFAHearing.render(s):'');case 'faOffice':return card('National FA · licensing & discipline',g.TLFAOffice.render(s));
  case 'vision':return g.TLBoardroom.render(s,board)+(club?careerDesk():'');
- case 'finance':return g.TLLuma.wallet(s,{...moneyView,full:true})+g.TLEconomy.panel(s)+`<div class="finance-side">${g.TLPersonalEnterprise.render(s)}${g.TLCommercial.render(s)}</div>`;
+ case 'finance':return g.TLFinanceHub.render(s);
  default:return card('Manager’s Office',btn('go','Home','home'));}}
 function player(x){return `<details open><summary>${esc(x.name)} · ${x.pos} · age ${x.age}</summary><p>${x.nation} · estimated value ${x.value}</p><p>${Object.entries(x.attrs).map(([a,v])=>`${esc(a)} ${v}`).join(' · ')}</p></details>`;}
 function mountGlobalSearch(root){const old=root.querySelector('.hc-search');if(old?.tagName==='BUTTON')old.outerHTML='<div class="hc-tool hc-search hc-global-search"><svg class="hc-icon" aria-hidden="true"><use href="#hc-i-search"/></svg><input id="globalEntitySearch" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="globalSearchResults" aria-haspopup="dialog" autocomplete="off" placeholder="Search game…" aria-label="Search players, clubs, managers, agents, nations and competitions"><div id="globalSearchResults" class="hc-global-results" role="dialog" aria-label="Search results" hidden></div></div>';}
@@ -33700,7 +34883,7 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  function kitFields(title){return [...root.querySelectorAll('[data-kit-id]')].filter(i=>i.dataset.kitList===title)}
  function kitBox(title){return [...root.querySelectorAll('[data-kit-box]')].find(x=>x.dataset.kitList===title)}
  function shirtChoices(el){return Object.fromEntries((Array.isArray(el)?el:[...el.querySelectorAll('[data-kit-id]')]).filter(i=>i.value&&!i.disabled).map(i=>[i.dataset.kitId,Number(i.value)]));}
- g.TLBoardRoom.bind(root,change,draw);g.TLTacticsOffice.bind(root,change,draw);g.TLClubHub.bind(root,change,draw);g.TLWorldHub.bind(root,change,draw);g.TLLifeHub.bind(root,change,draw);g.TLCareerHub.bind(root,change,draw);g.TLRelationshipsHub.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.dataset.post){organiser[e.target.dataset.post]=e.target.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
+ g.TLBoardRoom.bind(root,change,draw);g.TLTacticsOffice.bind(root,change,draw);g.TLClubHub.bind(root,change,draw);g.TLWorldHub.bind(root,change,draw);g.TLLifeHub.bind(root,change,draw);g.TLCareerHub.bind(root,change,draw);g.TLRelationshipsHub.bind(root,change,draw);g.TLFinanceHub.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.dataset.post){organiser[e.target.dataset.post]=e.target.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
  const desk=$('clubPage'),rail=desk.querySelector('.mail-layout>aside'),readerStep=b.hasAttribute('data-read-mail'),back=b.dataset.mail==='list',fromAlert=b.hasAttribute('data-update-mail');
  const railTop=rail?.scrollTop||0,outer=desk.scrollTop;
  if(!back&&!readerStep&&!fromAlert)mailPlace={rail:railTop,outer,id:b.dataset.mail};
