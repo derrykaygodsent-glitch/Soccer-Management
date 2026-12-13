@@ -2015,12 +2015,20 @@
 }
 .nws-room[data-skin="stitch"] .st-kick .st-dot {
   flex: none;
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  padding: 0;
+  margin: 0 2px 0 0;
+  border: 0;
   border-radius: 50%;
   color: inherit;
-  background: currentColor;
+  /* the mark is unread state, not an icon: read letters keep the space, draw
+     nothing, so every kicker still starts on the same pixel */
+  background: transparent;
 }
+.nws-room[data-skin="stitch"] .st-row.is-new .st-kick .st-dot { background: currentColor; }
+.nws-room[data-skin="stitch"] .st-row.is-on .st-kick .st-dot { background: currentColor; }
 .nws-room[data-skin="stitch"] .st-kick .st-badge {
   flex: none;
   margin-right: 2px;
