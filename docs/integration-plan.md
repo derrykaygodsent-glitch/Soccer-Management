@@ -412,7 +412,34 @@ call beside the career path, plan labels in the calendar, manager desk and life 
 My Career (`staffCard`) in the overview and the job market. Tests: `test/staff-career.test.cjs` (6);
 570 total, bundle 9,565.9 KiB.
 
+### 17. Every letter has somewhere to go (closed)
+The inbox audit. `classify` in `src/office-organiser.js` returned `null` for any sender it did not
+recognise - the letter opened with no button at all, which is the dead end the routine warned
+about. `grep` found 44 static senders; the audit maps every one of them to the desk that owns it:
+
+- a `DESKS` table (`Career file`, `Career office`, `A coach you know`, `Managers' desk`, `Press
+  office`, `Supporters club`, `Club captain`, `Head physio`, `An agent`, `A visiting scout`, `The
+  depot`, `The council`, `District noticeboard`, `Your neighbour`, `The house`, `Household account`,
+  `Commercial office`, `Club office`, `Club liaison`) with the page and the label to press;
+- the default is now the Manager's Office, never nothing: an unknown sender still lands somewhere;
+- staff-career letters (application answered, taken on, adopted, shelved, review, post ended) are
+  recognised by their own wording and open the career desk, where the staff card lives - before
+  this they fell into the club's staff office, which is a different job;
+- a pending founders' invitation is answered inside the letter (`neighbourChoice` share / compete),
+  so the two decisions it asks for no longer need a trip to the district page.
+
+The regression test is the point of the exercise: `test/inbox-buttons.test.cjs` keeps one real
+letter per sender and per shape the writers produce, runs each through `classify` and
+`mailActions`, and asserts that the page is a real `case` in `manager-desk` and every `data-life`
+command a real `case` in `manager-life` - a rename in either file now fails the suite instead of
+shipping a button that does nothing. It also pins the answers that live in the inbox: job offers,
+interview priorities, press answers, the founders' invitation and the staff desk. 573 tests,
+9,567.8 KiB.
+
 ### Known, not fixed yet
+- Two inbox bullets in Phase 2 remain: one envelope and one action vocabulary for club-level mail
+  (transfer bids, board notes and press requests still arrive from different desks in different
+  shapes), and "mark all read" plus a search that spans topics.
 - A staff post is offered to any manager without a club, not only to the staff ambition: the
   founder can work a backroom desk while his club is being built. Deliberate - it is a job in
   football - but worth watching for a career that drifts there instead of founding.

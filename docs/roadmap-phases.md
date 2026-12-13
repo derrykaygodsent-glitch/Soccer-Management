@@ -105,8 +105,16 @@ own their club.*
 - [x] Skipped matchdays now report themselves: `TLLeagueMatchday.absent()` reads the scoreline
       from the league table's own row before and after the day, writes one note, never repeats
       it. `test/inbox-absent.test.cjs`.
-- [ ] Every inbox item carries a real action (no dead buttons): audit each `mail` writer and
-      give it a `data-life` command where one makes sense.
+- [x] Every inbox item carries a real action (no dead buttons): audit each `mail` writer and
+      give it a `data-life` command where one makes sense. `classify` now ends in a `DESKS` map of
+      every sender to the page that owns it (career file, the depot, the council, the house, the
+      district noticeboard, an agent, a visiting scout, a coach you know, head physio, club captain,
+      commercial office, club office, supporters club, press office...) instead of returning
+      `null`; staff-career letters go to the staff desk rather than the club's staff office; a
+      pending founders' invitation is answered from the letter (`neighbourChoice` share/compete);
+      an unknown sender falls back to the Manager's Office. `test/inbox-buttons.test.cjs` holds one
+      real letter per sender and asserts every page is a real page in `manager-desk` and every
+      command a real `case` in `manager-life`.
 - [ ] Club-level inbox: transfer bids, board notes and press requests currently arrive from
       several desks with different shapes — one envelope, one action vocabulary.
 - [ ] Mail retention already prunes; add "mark all read" and a search that spans topics.
