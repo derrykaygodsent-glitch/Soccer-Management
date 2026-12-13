@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="7123cae65c3be8137115">
+  <meta name="tl-build" content="2287868a882210b26b62">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -17435,11 +17435,20 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   line-height: 24px;
 }
 .nws-room[data-skin="stitch"].inbox { grid-template-rows: minmax(0, 1fr); }
+/* The two-pane desk fills the frame instead of growing past it: the index and
+   the letter each scroll inside their own column, so nothing drifts under the
+   news wire. */
+#homeScreen.mof-on #clubPage:has(.inbox.nws-room[data-skin="stitch"]) { overflow: hidden; }
+#homeScreen.mof-on #clubPage:has(.inbox.nws-room[data-skin="stitch"]) > .life-desk {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
 
 /* ---- 4 / 8 split, then 8 / 4 inside the right half ------------------------ */
 .nws-room[data-skin="stitch"] .mail-layout {
   display: grid !important;
-  grid-template-columns: 4fr 8fr !important;
+  grid-template-columns: clamp(284px, 22vw, 328px) minmax(0, 1fr) !important;
   gap: 0 !important;
   align-items: stretch !important;
   background: var(--sk-surface) !important;
@@ -17470,9 +17479,10 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .nws-room[data-skin="stitch"] .st-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(212px, 29.5%);
-  gap: 24px;
-  padding: 24px;
+  grid-template-columns: minmax(0, 1fr) 196px;
+  gap: 22px;
+  padding: 22px 26px 30px;
+  max-width: 1140px;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -17496,7 +17506,7 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  padding: 16px 16px 12px;
+  padding: 18px 16px 13px;
   border: 0;
   background: none;
 }
@@ -17508,8 +17518,8 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 }
 .nws-room[data-skin="stitch"] .st-head h2 {
   margin: 0;
-  font: 600 22px/28px var(--sk-serif);
-  letter-spacing: 0;
+  font: 600 24px/30px var(--sk-serif);
+  letter-spacing: -.2px;
   color: var(--sk-ink);
 }
 .nws-room[data-skin="stitch"] .st-head small {
@@ -17528,9 +17538,9 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 /* ---- the filter row ------------------------------------------------------- */
 .nws-room[data-skin="stitch"] .st-filter {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 132px;
+  grid-template-columns: minmax(0, 1fr) 112px;
   gap: 8px;
-  padding: 0 16px 16px;
+  padding: 0 16px 14px;
   border-bottom: 1px solid var(--sk-outline);
 }
 .nws-room[data-skin="stitch"] .st-search {
@@ -17594,9 +17604,9 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   gap: 4px 8px;
   width: 100%;
   margin: 0;
-  padding: 16px;
+  padding: 13px 16px 14px;
   border: 0;
-  border-bottom: 1px solid var(--sk-outline);
+  border-bottom: 1px solid rgb(48 48 51 / 70%);
   border-radius: 0;
   background: none;
   text-align: left;
@@ -17668,11 +17678,14 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 }
 .nws-room[data-skin="stitch"] .st-row strong {
   grid-column: 1 / -1;
-  margin: 4px 0 0;
-  font: 600 14px/20px var(--sk-sans);
+  margin: 3px 0 0;
+  font: 600 14px/19px var(--sk-sans);
   color: var(--sk-ink);
 }
+.nws-room[data-skin="stitch"] .st-row strong { color: #c9c6cb; }
 .nws-room[data-skin="stitch"] .st-row.is-new strong { color: var(--sk-ink); }
+/* a flagged dispatch trades its shelf for the flag: there is only one line */
+.nws-room[data-skin="stitch"] .st-row:has(.st-badge) .st-kick span { display: none; }
 .nws-room[data-skin="stitch"] .st-row small {
   grid-column: 1 / -1;
   display: -webkit-box;
@@ -17750,8 +17763,8 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .nws-room[data-skin="stitch"] .st-sheet {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 24px;
+  gap: 18px;
+  padding: 26px 28px 38px;
   min-width: 0;
 }
 .nws-room[data-skin="stitch"] .nws {
@@ -17762,15 +17775,15 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .nws-room[data-skin="stitch"] .nws h1 {
   max-width: none;
   margin: 0;
-  font: 700 40px/44px var(--sk-serif);
-  letter-spacing: -.5px;
+  font: 700 42px/46px var(--sk-serif);
+  letter-spacing: -.6px;
   color: var(--sk-ink);
   text-wrap: balance;
 }
 .nws-room[data-skin="stitch"] .nws .nws-standfirst {
-  max-width: 62ch;
+  max-width: 64ch;
   margin: 0;
-  font: 400 15px/24px var(--sk-sans);
+  font: 400 16px/25px var(--sk-sans);
   color: var(--sk-variant);
 }
 
@@ -17778,8 +17791,8 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .nws-room[data-skin="stitch"] .st-header {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-bottom: 16px;
+  gap: 14px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--sk-outline);
 }
 
@@ -17787,9 +17800,9 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .nws-room[data-skin="stitch"] .st-meta {
   display: grid;
   grid-template-columns: 4fr 3fr 5fr;
-  gap: 12px;
+  gap: 16px;
   margin: 0;
-  padding: 12px;
+  padding: 13px 16px 14px;
   border: 1px solid var(--sk-outline) !important;
   border-radius: 6px;
   background: var(--sk-low);
@@ -17849,14 +17862,18 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 
 /* the copy */
 .nws-room[data-skin="stitch"] .nws-body { margin: 0; padding: 0; }
-.nws-room[data-skin="stitch"] .nws-prose { max-width: 68ch; }
+.nws-room[data-skin="stitch"] .nws-prose { max-width: 74ch; }
 .nws-room[data-skin="stitch"] .nws-prose p {
-  margin: 0 0 12px;
-  font: 400 15px/24px var(--sk-sans);
+  margin: 0 0 14px;
+  font: 400 15.5px/26px var(--sk-sans);
   color: var(--sk-variant);
 }
 .nws-room[data-skin="stitch"] .nws-prose p:last-child { margin-bottom: 0; }
-.nws-room[data-skin="stitch"] .nws-prose p:first-child { color: var(--sk-ink); }
+/* the opening paragraph is set as a lede */
+.nws-room[data-skin="stitch"] .nws-prose p:first-child {
+  font: 400 17px/28px var(--sk-sans);
+  color: var(--sk-ink);
+}
 
 /* ---- the buttons ---------------------------------------------------------- */
 .nws-room[data-skin="stitch"] .nws-actions {
@@ -17961,7 +17978,7 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 16px;
+  padding: 14px;
   border: 1px solid var(--sk-outline);
   border-radius: 6px;
   background: var(--sk-low);
@@ -17986,10 +18003,12 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .nws-room[data-skin="stitch"] .mail-layout aside.st-rail .st-panel h3 {
   display: block;
   margin: 0;
-  font: 500 11px/16px var(--sk-mono);
-  letter-spacing: .4px;
+  min-width: 0;
+  font: 500 10px/15px var(--sk-mono);
+  letter-spacing: .35px;
   text-transform: uppercase;
   color: var(--sk-muted);
+  white-space: nowrap;
 }
 .nws-room[data-skin="stitch"] .mail-layout aside.st-rail .st-panel header span {
   flex: none;
@@ -18105,6 +18124,8 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 
 /* ---- narrow screens ------------------------------------------------------- */
 @media (max-width: 1240px) {
+  /* the rail has gone, so the index can breathe again */
+  .nws-room[data-skin="stitch"] .mail-layout { grid-template-columns: clamp(300px, 30vw, 352px) minmax(0, 1fr) !important; }
   .nws-room[data-skin="stitch"] .st-grid { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 20px; }
   .nws-room[data-skin="stitch"] .mail-layout aside.st-rail { display: none; }
 }
@@ -18142,8 +18163,8 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .nws-room[data-skin="stitch"] .mail-layout .nws-feed .st-row strong {
   display: block;
   -webkit-line-clamp: unset;
-  margin: 4px 0 0;
-  font: 600 14px/20px var(--sk-sans);
+  margin: 3px 0 0;
+  font: 600 14px/19px var(--sk-sans);
   color: var(--sk-ink);
   white-space: normal;
   overflow: visible;
@@ -18153,8 +18174,8 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  margin: 0;
-  font: 400 13px/20px var(--sk-sans);
+  margin: 2px 0 0;
+  font: 400 12.5px/19px var(--sk-sans);
   color: var(--sk-muted);
   white-space: normal;
 }
@@ -18202,8 +18223,8 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .nws-room[data-skin="stitch"] .st-sheet .nws-doc .nws-paper-subject {
   margin: 0;
   color: var(--sk-ink);
-  font: 700 40px/44px var(--sk-serif);
-  letter-spacing: -.5px;
+  font: 700 42px/46px var(--sk-serif);
+  letter-spacing: -.6px;
 }
 .nws-room[data-skin="stitch"] .st-sheet .nws-paper-meta { display: none; }
 .nws-room[data-skin="stitch"] .st-sheet .nws-paper-body { margin-top: 22px; }
@@ -18218,6 +18239,32 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .nws-room[data-skin="stitch"] .st-sheet .nws-paper .nws-facts dt { color: var(--sk-muted); }
 .nws-room[data-skin="stitch"] .st-sheet .nws-paper .nws-facts dd { color: var(--sk-ink); }
 .nws-room[data-skin="stitch"] .st-sheet .nws-paper .nws-rail { display: block; padding: 0; border: 0; }
+
+/* A face or a crest in the copy is a small card, not a floating badge. */
+.nws-room[data-skin="stitch"] .st-sheet .nws-clubmark {
+  gap: 12px;
+  width: fit-content;
+  min-width: 300px;
+  max-width: 100%;
+  margin: 4px 0 18px;
+  padding: 11px 16px 11px 14px;
+  border: 1px solid var(--sk-outline);
+  border-radius: 6px;
+  background: var(--sk-low);
+}
+.nws-room[data-skin="stitch"] .st-sheet .nws-clubmark small {
+  color: var(--sk-muted);
+  font: 500 10px/14px var(--sk-mono);
+  letter-spacing: .6px;
+}
+.nws-room[data-skin="stitch"] .st-sheet .nws-clubmark strong {
+  margin-top: 2px;
+  font: 600 15px/20px var(--sk-sans);
+  color: var(--sk-ink);
+}
+
+/* notes and side panels inside a letter keep the copy's measure */
+.nws-room[data-skin="stitch"] .st-sheet .nws-panel { max-width: 74ch; }
 
 /* ---------------------------------------------------------------------------
    The calendar desk: one diary for the football, the career and the home.
