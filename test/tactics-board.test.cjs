@@ -738,3 +738,17 @@ test('Team Instructions has a distinct transition and distribution panel without
  const saved=JSON.parse(JSON.stringify(s)),plan=TLMatchBoard.active(saved);a.deepEqual(plan.orders,{lost:'Counter-press',won:'Play forward immediately',gk:'Distribute quickly',target:'Flanks',delivery:'Take long kicks'});a.equal(saved.boardPhase,'transition');a.equal(saved.tactic,before.tactic);for(const key of ['defenseFormation','attackFormation','phaseCoordinates','playerInstructions','instructions'])a.deepEqual(plan[key],before.plan[key],`transition settings preserve ${key}`);
  TLMatchBoard.update(saved,'phase|0|attack',pool);a.equal(TLMatchBoard.active(saved).orders.lost,'Counter-press');a.equal(TLMatchBoard.active(saved).orders.won,'Play forward immediately');
 });
+
+test('the instructions and player desks size themselves to the room, not to a bar above it',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'..','src','tactics-desk.css'),'utf8');
+ // the pitch takes the height the window gives it instead of the height a bar left behind
+ a.match(css,/\.fm-instruction-visual \{ --tac-inst-pitch: clamp\(300px, calc\(100vh - 330px\), 660px\); \}/);
+ a.match(css,/\.fm-instruction-visual \.shape-field,\s*\n#homeScreen:has\(\.fm-tactics-workspace\) \.fm-zone-analysis \{ max-width: 600px; \}/);
+ // rows, values and the overview read at working size rather than caption size
+ a.match(css,/\.fm-context-control-list > \* \{\s*\n\s*grid-template-columns: minmax\(0, 1\.15fr\) minmax\(0, 1fr\);\s*\n\s*padding: 11px 0;\s*\n\s*font-size: 12\.5px;/);
+ a.match(css,/\.fm-context-control-list select,\s*\n#homeScreen:has\(\.fm-tactics-workspace\) \.fm-player-instruction-grid select \{ height: 34px; font-size: 12\.5px; \}/);
+ a.match(css,/\.fm-tactical-overview dd \{ font-size: 12\.5px; \}/);
+ // the working pane keeps the height of the room: orders at the top, the line at its foot
+ a.match(css,/min-height: calc\(100dvh - 220px\) !important;/);
+ a.match(css,/\.fm-player-detail \.fm-player-editor \{ display: flex; flex-direction: column; height: 100%; \}/);
+});

@@ -740,6 +740,65 @@
   pointer-events: auto;
 }
 
+/* ---------- the top bar belongs to the overview -------------------------
+   The overview is a page about the day, so it keeps the bar: date, place,
+   weather, mail, wallet, Continue. Every other page is a room to work in, so
+   the bar tucks away and leaves the whole window to the page. It is an
+   overlay, not a row, so nothing reflows while it comes and goes: the pointer
+   touching the top edge (or focus arriving by keyboard) brings it back.
+   Narrow windows keep the bar, because there the rail is a sheet and the
+   button that opens it lives in the bar. */
+.mof-frame .mof-shelf {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  z-index: 3;
+  pointer-events: none;
+}
+.mof-frame .mof-shelf::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 46px;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: 0 0 2px 2px;
+  background: rgba(255, 236, 220, .16);
+  transition: background .16s ease, width .16s ease;
+}
+.mof-frame .mof-shelf:hover::after,
+.mof-frame.is-top-open .mof-shelf::after { background: rgba(255, 236, 220, .38); width: 64px; }
+#homeScreen[data-mof-page="home"] .mof-frame .mof-shelf { display: none; }
+@media (max-width: 900px) {
+  .mof-frame .mof-shelf { display: none; }
+}
+@media (min-width: 901px) {
+  .mof-frame .mof-top { transition: transform .22s cubic-bezier(.22, .7, .2, 1), opacity .18s ease; }
+  #homeScreen.mof-on:not([data-mof-page="home"]) .mof-frame .mof-shelf { pointer-events: auto; }
+  #homeScreen.mof-on:not([data-mof-page="home"]) .mof-frame .mof-top {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  #homeScreen.mof-on:not([data-mof-page="home"]) .mof-frame.is-top-open .mof-top {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    /* it passes over the page, so it needs a floor of its own while it is there */
+    background: linear-gradient(180deg, rgba(9, 5, 6, .99), rgba(9, 5, 6, .95) 70%, rgba(9, 5, 6, .88));
+    box-shadow: 0 20px 46px rgba(0, 0, 0, .5);
+  }
+  /* the room the bar no longer holds, given back to the page */
+  #homeScreen.mof-on:not([data-mof-page="home"]) #clubPage { padding-top: 16px !important; }
+  #homeScreen.mof-on:not([data-mof-page="home"]) .mof-frame .mof-rail { top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mof-frame .mof-top { transition: none !important; }
+}
+
 /* rail rows: the room, and the rooms inside it */
 .mof-rail-row { display: grid; grid-template-columns: minmax(0, 1fr) 26px; align-items: center; border-radius: 11px; }
 .mof-rail-twist {
@@ -876,7 +935,7 @@
   max-height: none !important;
   min-height: 0 !important;
   overflow: auto !important;
-  padding: 62px 14px 64px 206px !important;
+  padding: 16px 14px 64px 206px !important;
 }
 #homeScreen.mof-on:has(.fm-tactics-workspace) .fm-tactics-workspace:before { content: none; }
 @media (max-width: 900px) {

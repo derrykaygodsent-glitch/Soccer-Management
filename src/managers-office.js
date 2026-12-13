@@ -503,7 +503,7 @@
 
   /* ---------- the chrome as one string, so tests and the DOM agree ---------- */
   function chrome(s, page) {
-    return `${topBar(s, page)}<nav class="mof-rail" data-rail-host="rail" aria-label="Rooms in the office"><div class="mof-rail-hist">
+    return `<div class="mof-shelf" aria-hidden="true"></div>${topBar(s, page)}<nav class="mof-rail" data-rail-host="rail" aria-label="Rooms in the office"><div class="mof-rail-hist">
         <button type="button" class="mof-rail-step" data-shell-back aria-label="Back" title="Back">${ico('back')}</button>
         <button type="button" class="mof-rail-step" data-shell-fwd aria-label="Forward" title="Forward">${ico('chevron')}</button>
       </div><div class="mof-rail-list" data-rail-host="list">${railInner(s, page, 'mofKids')}</div>${clubTile(s)}</nav>
@@ -565,6 +565,36 @@
     if (event.target.closest('.mof-sheet [data-hc-open]')) toggleSheet(false);
   }
 
+  /* the bar belongs to the overview. Every other page gets the whole window, and
+     the bar slides back when the pointer touches the top edge or focus enters it,
+     so search, mail and Continue stay one gesture away. */
+  function showTop(open) {
+    const box = frame();
+    if (!box) return;
+    box.classList.toggle('is-top-open', Boolean(open));
+  }
+  function onFramePointer(event) {
+    const shelf = event.target.closest?.('.mof-shelf');
+    const bar = event.target.closest?.('.mof-top');
+    if (event.type === 'pointermove') {
+      /* a move, not merely appearing under a resting pointer: the bar comes
+         back when the hand goes to the top edge and not before */
+      if (shelf || bar) showTop(true);
+      return;
+    }
+    if (!shelf && !bar) return;
+    const to = event.relatedTarget;
+    if (to?.closest?.('.mof-top') || to?.closest?.('.mof-shelf')) return;
+    showTop(false);
+  }
+  function onFrameFocus(event) {
+    if (!event.target.closest?.('.mof-top')) return;
+    if (event.type === 'focusin') { showTop(true); return; }
+    const to = event.relatedTarget;
+    if (to?.closest?.('.mof-top') || to?.closest?.('.mof-shelf')) return;
+    showTop(false);
+  }
+
   function mount(s, page) {
     const screen = document.getElementById('homeScreen');
     if (!screen || !s) return;
@@ -578,8 +608,13 @@
       box.id = 'mofFrame';
       box.className = 'mof-frame mof-skin';
       box.addEventListener('click', onFrame);
+      box.addEventListener('pointermove', onFramePointer);
+      box.addEventListener('pointerout', onFramePointer);
+      box.addEventListener('focusin', onFrameFocus);
+      box.addEventListener('focusout', onFrameFocus);
       screen.appendChild(box);
     }
+    if (page === 'home') box.classList.remove('is-top-open');
     const keep = box.querySelector('.mof-rail-list')?.scrollTop || 0;
     box.innerHTML = chrome(s, page);
     const rail = box.querySelector('.mof-rail-list');

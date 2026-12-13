@@ -61,6 +61,9 @@ test('the office names the day, the fixture and the rooms', () => {
   assert.match(html, /Life &amp; Personal/);
   /* the rooms live in the frame the whole game runs inside, not in the page body */
   const frame = office.chrome(career(), 'home');
+  /* the bar hides on every room page and comes back from the top edge, so the
+     frame carries a shelf above it: the only way back to date, mail and Continue */
+  assert.match(frame, /^<div class="mof-shelf" aria-hidden="true"><\/div><header class="mof-top">/);
   assert.match(frame, /TOUCHLINE <em>26<\/em>/);
   assert.match(frame, /Touchline News/);
   for (const room of ['Today', 'Squad', 'Club', 'World', 'Life', 'Career', 'Relationships', 'Finance', 'Assets', 'Settings']) {
@@ -72,6 +75,19 @@ test('the office names the day, the fixture and the rooms', () => {
     'district', 'neighbourhood', 'people', 'social', 'atlas', 'household', 'personal', 'profile', 'legacy']) {
     assert.match(frame, new RegExp(`data-hc-open="${id}"`), `the rail cannot reach ${id}`);
   }
+});
+
+test('the bar tucks on room pages and comes back from the top edge', () => {
+  const css = read('src', 'managers-office.css');
+  /* the shelf is the one gesture that brings the bar back */
+  assert.match(css, /\.mof-frame \.mof-shelf \{/);
+  assert.match(css, /#homeScreen\.mof-on:not\(\[data-mof-page="home"\]\) \.mof-frame \.mof-top \{[^}]*transform: translateY\(-100%\)/);
+  assert.match(css, /\.mof-frame\.is-top-open \.mof-top \{/);
+  /* the page gets the room back, and the rail starts where the page does */
+  assert.match(css, /#homeScreen\.mof-on:not\(\[data-mof-page="home"\]\) #clubPage \{ padding-top: 16px !important; \}/);
+  assert.match(css, /#homeScreen\.mof-on:not\(\[data-mof-page="home"\]\) \.mof-frame \.mof-rail \{ top: 18px; \}/);
+  /* narrow windows keep the bar: the sections sheet opens from it */
+  assert.match(css, /@media \(max-width: 900px\) \{\s*\.mof-frame \.mof-shelf \{ display: none; \}/);
 });
 
 test('money is written in luma, never with a currency glyph', () => {
