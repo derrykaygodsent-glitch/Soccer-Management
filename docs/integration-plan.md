@@ -257,8 +257,21 @@ inactivity, and a single-player offline game gives it no reason to wake.
   who else is saving to this world. It reads with the publishable key; no private row is
   exposed (the leaderboard has no payload column).
 
+### 10. The beginnings (in progress)
+The ambition picker had six entries but only two roads. `TLCareerPath` now gives each beginning
+its own game: a briefing, a chapter of objectives read from real state, milestones written once,
+and a Career File card in the Manager's Office. Older saves are adopted on the next morning.
+Design: `docs/game-modes.md`. Test: `test/career-paths.test.cjs`. Roadmap: `docs/roadmap-phases.md`.
+
+### 11. The inbox gap (closed)
+A matchday the manager skipped was played by the league and never reported. `TLLeagueMatchday.absent()`
+runs on the day, before the clock moves: if the fixture has no result on file it reads the club's
+row in the league table before and after the day (goals for/against, points) and writes one note
+with the real scoreline and what it meant. Never repeated; a fixture the manager attends produces
+nothing. Test: `test/inbox-absent.test.cjs`.
+
 ### Known, not fixed yet
-- A matchday the manager does not take is simulated by the league: the table and the board
-  see it, but no match report reaches the inbox.
+- A skipped matchday is reported from the table's aggregate (score, outcome) but without the
+  per-player statistics a played match produces, because the league simulates it, not the engine.
 - The early off-season (rollover to the first friendly, ~50 days) is filled by the board
   review, the youth intake, renewals and district life rather than by football.

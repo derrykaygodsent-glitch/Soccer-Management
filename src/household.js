@@ -55,4 +55,4 @@ const family=g.TLFamilyPaths.render(s);
 const journal=h.log.length?`<article class="org-agenda"><small>FAMILY ALBUM</small><div class="house-journal" data-wire-stream="journal" data-wire-key="household:journal" data-wire-size="12" data-wire-size-phone="8" data-wire-noun="entries">${h.log.slice(0,80).map(r=>`<p>${W.date(r.day)} · ${e(r.text)}</p>`).join('')}</div></article>`:'<article class="org-agenda"><small>FAMILY ALBUM</small><p>Nothing recorded yet. Meetings, dates, family moments and decisions appear here.</p></article>';
 const body={overview,relationship,money,circle,family,journal}[here];
 return `<section class="org household tl-flat">${cover}${nav}<div class="house-body">${body}</div></section>`;}
-const api={encounter,sceneView,read,act,book,together,morning,settle,render};g.TLHousehold=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
+const api={encounter,sceneView,read,act,book,together,morning,settle,render,weekly};g.TLHousehold=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);

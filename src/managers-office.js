@@ -661,13 +661,29 @@
             </section>
           </div>
           ${stats(s)}
+          ${pathCard(s)}
           ${opportunity(s)}
         </div>
       </div>
     </section>`;
   }
 
-  const api = { render, mount, chrome, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture };
+  /* The career file: what this beginning is asking of you, read from the career itself. */
+  function pathCard(s) {
+    try {
+      const P = g.TLCareerPath || require('./career-path');
+      const sum = P.summary(s);
+      if (!sum.total) return '';
+      const rows = sum.objectives.map(o => `<li${o.done ? ' class="is-done"' : ''}><span class="mof-box" aria-hidden="true"></span><span>${esc(o.label)}</span><b>${o.of === 'fee' ? W().money(o.value) + '/' + W().money(o.target) : o.value + '/' + o.target}</b></li>`).join('');
+      return `<section class="mof-card mof-path" data-path="${esc(sum.family)}">
+        <header class="mof-card-head"><span class="mof-chip">${ico('book')}</span><h2>Career File · ${esc(sum.label)}</h2><span class="mof-path-count">${sum.done}/${sum.total}</span></header>
+        <ul>${rows}</ul>
+        <p class="mof-path-note">${sum.next ? 'Next: ' + esc(sum.next.label) + '.' : 'Chapter complete.'}</p>
+      </section>`;
+    } catch { return ''; }
+  }
+
+  const api = { render, mount, chrome, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture, pathCard };
   g.TLManagersOffice = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);

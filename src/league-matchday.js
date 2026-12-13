@@ -11,6 +11,29 @@ try{(g.TLConfidence||require('./club-confidence')).refresh(next);}catch{}
    active record. A settled match produces a new state, so it becomes the active one. */
 try{(g.TLManagerLife||require('./manager-life')).activate(next);}catch{}
 return next;}
+/* A matchday the manager did not attend is still played. The league's own table is the
+   record of it, so the scoreline is read by diffing the club's row before and after the
+   day: one source of truth, no second simulation, and the inbox finally hears about it. */
+function absent(s){
+  if(!s.club||s.legacy?.exit||!s.worldVersion)return s;
+  const day=s.day,W0=()=>g.TLManagerLife||require('./manager-life'),F0=()=>g.TLFASeason||require('./fa-season'),Y0=()=>g.TLTurnover||require('./season-turnover');
+  const n=s.club.owner?s.profile.nation:Object.keys(W0().nations||{}).find(k=>(W0().nations[k]||[]).includes(s.club.name));
+  if(!n)return s;
+  let f=null;
+  try{f=F0().fixtures(s,n,Y0().season(day)).find(x=>x.day===day&&(x.team===s.club.name||x.host===s.club.name))||null;}catch{}
+  if(!f||s.leagueScores?.[f.key])return s;
+  const seen=(s.absences||=[]);
+  if(seen.includes(day))return s;
+  let before=null,after=null;
+  try{before=(W0().table(n,day-1)||[]).find(r=>r.name===s.club.name)||null;after=(W0().table(n,day)||[]).find(r=>r.name===s.club.name)||null;}catch{}
+  seen.push(day);if(seen.length>48)seen.shift();
+  if(!before||!after||after.p<=before.p)return s;
+  const gf=Math.max(0,after.gs-before.gs),ga=Math.max(0,after.gc-before.gc),pts=after.pts-before.pts;
+  const outcome=pts>=3?'won':pts===1?'drew':'lost';
+  const ours=f.team===s.club.name,score=ours?`${gf}·${ga}`:`${ga}·${gf}`;
+  s.mail.unshift({day,from:'League office',topic:'absent',text:`You were not at ${f.team} v ${f.host} on ${W0().date(day)}. The fixture was played without you: ${f.team} ${score} ${f.host}, so your club ${outcome}. The match report is missing because nobody from the club was there.`});
+  return s;
+}
 function finish(s,f,m){const next=settle(s,f,m);if(next!==s&&m.phase==='fulltime'){next.terraceClubs=JSON.parse(JSON.stringify(s.terraceClubs||{}));(g.TLTerraceWorld||require('./terrace-world')).result(next,{...f,key:f.key||'friendly:'+f.day+f.team+f.host},m.teams.map(t=>t.score));}return next;}
 function card(s){if(s.leagueSession?.cup){const f=s.leagueSession,e=g.TLClubUI.esc;return `<article class="org-agenda"><small>${e(f.cup)}</small><h3>${e(f.team)} v ${e(f.host)}</h3><button class="cc-btn" data-cup-match="${e(f.key)}">Resume cup match </button></article>`;}const f=fixture(s);if(!f)return '';const {esc:e}=g.TLClubUI,banned=g.TLFAOffice?.suspendedPlayers?.(s,s.club?.name,f.key)||[];return `<article class="org-agenda"><small>${e(f.competition||'District league')}　 /　 CLASSIC 2D</small><h3>${e(f.team)} v ${e(f.host)}</h3><p>${new Date(W.iso(f.day)+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}${g.TLFASeason.kickoff(f)} · ${f.own?'Away':'Home'}</p>${banned.length?`<p>FA suspension applies: ${banned.map(e).join(', ')} unavailable for this league fixture.</p>`:''}${f.day===s.day?`<button class="cc-btn" data-life="leagueMatch">${f.ticks?'Resume':'Enter matchday'} </button><small> Play this fixture before advancing.</small>`:'Available on matchday.'}</article>`;}
-const api={fixture,friendly,replay,step,finish,card};g.TLLeagueMatchday=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
+const api={fixture,friendly,replay,step,finish,card,absent,settle};g.TLLeagueMatchday=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
