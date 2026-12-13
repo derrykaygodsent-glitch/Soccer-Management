@@ -41,9 +41,13 @@ function verdictOf(s, x, level) {
 }
 const statusKey = (s, x) => s.roster.includes(x.id) ? 'squad' : s.people?.[x.id]?.until > s.day ? 'trial' : s.plans.some(e => e.kind === 'reply' && e.id === x.id) ? 'awaiting' : x.club ? 'registered' : 'available';
 const statusNames = { squad: 'With your squad', trial: 'Away on trial', awaiting: 'Reply pending', registered: 'Registered', available: 'Available' };
-const wageOf = (s, x) => { const c = s.contracts?.[x.id]; if (c && Number.isFinite(c.wage)) return W.money(c.wage) + '/wk'; return x.club ? '·' : 'Free'; };
+/* One record per player, shared with the negotiation desk: our own contracts when we hold
+   them, otherwise the terms the market desk will negotiate from (TLContracts.deal). */
+const termsOf = (s, x) => { try { return (g.TLContracts || { deal: () => null }).deal(s, x); } catch { return null; } };
+const wageOf = (s, x) => { const c = termsOf(s, x); if (c && Number.isFinite(c.wage)) return W.money(c.wage) + '/wk'; return x.club ? '·' : 'Free'; };
 const fmtMonth = d => { const iso = W.iso(Number(d)), x = new Date(iso + 'T12:00:00Z'); return Number.isNaN(x.getTime()) ? iso : x.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
-const expiryOf = (s, x) => { const c = s.contracts?.[x.id]; return c && Number.isFinite(c.end) ? fmtMonth(c.end) : '·'; };
+const expiryOf = (s, x) => { const c = termsOf(s, x); return c && Number.isFinite(c.end) ? fmtMonth(c.end) : '·'; };
+const expiryTitle = (s, x) => s.contracts?.[x.id] ? 'Contracted terms on file' : x.club ? 'Estimated: the selling club has not published his terms' : 'No contract on file';
 
 function topAttributes(x) {
   const mind = g.TLPlayerMind.read(x), groups = g.TLPlayerMind.groups, all = [];
@@ -119,7 +123,7 @@ function render(s, ui) {
     && (only ? short.includes(p.id) : p.nation === nation)
     && (!ui.pos || p.pos === ui.pos)
     && (age === 'all' || (age === 'veteran' ? p.age >= 30 : p.age < Number(age.slice(1))))
-    && (contract === 'any' || (contract === 'free' ? (!p.club && !s.roster.includes(p.id)) : contract === 'signed' ? !!p.club : contract === 'expiring' ? (s.contracts?.[p.id]?.end <= s.day + 180) : true))
+    && (contract === 'any' || (contract === 'free' ? (!p.club && !s.roster.includes(p.id)) : contract === 'signed' ? !!p.club : contract === 'expiring' ? (termsOf(s, p)?.end <= s.day + 180) : true))
     && (statusFilter === 'any' || statusKey(s, p) === statusFilter)
     && (!q || p.name.toLowerCase().includes(q) || String(p.club || 'unattached').toLowerCase().includes(q));
   const rank = squadLevel(s);
@@ -161,8 +165,8 @@ function render(s, ui) {
       <td data-col="age">${p.age}</td><td data-col="nation">${esc(p.nation)}</td><td data-col="club">${esc(p.club || 'Unattached')}</td>
       <td data-col="pos">${esc(p.pos)}</td><td data-col="foot">${footOf(p)}</td>
       <td data-col="ca" data-key="${caOf(p)}">${caOf(p)}</td><td data-col="pa" data-key="${hi}">${lo}–${hi}</td>
-      <td data-col="value" data-key="${p.value}">${p.value ? W.money(p.value) : 'Free'}</td><td data-col="wage" title="No contract on file">${wageOf(s, p)}</td>
-      <td data-col="expiry" title="No contract on file">${expiryOf(s, p)}</td><td data-col="known" data-key="${knownPct(s, p)}">${knownPct(s, p)}%</td>
+      <td data-col="value" data-key="${p.value}">${p.value ? W.money(p.value) : 'Free'}</td><td data-col="wage" title="${expiryTitle(s, p)}">${wageOf(s, p)}</td>
+      <td data-col="expiry" title="${expiryTitle(s, p)}">${expiryOf(s, p)}</td><td data-col="known" data-key="${knownPct(s, p)}">${knownPct(s, p)}%</td>
       <td data-col="verdict"><span class="sc-verdict is-${tone}">${v}</span></td></tr>`; }).join('')}</tbody></table></div></div>
     ${pages > 1 ? `<footer class="recq-foot"><span>${rangeLine}</span><span>Page ${at + 1} of ${pages}</span></footer>` : ''}`
     : `<p class="sc-empty">No matches. Widen the filters or open the network tab to scout another country.</p>`;

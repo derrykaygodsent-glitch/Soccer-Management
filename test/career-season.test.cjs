@@ -84,15 +84,16 @@ test('a played season reaches the table, the account, the board and the next sea
   assert.deepEqual(reload.contracts, before.contracts);
   assert.equal(reload.mail.length, before.mail);
 
-  /* the next season is playable */
+  /* the next season is playable - and the off-season gives the squad friendlies first */
   let played = null;
-  for (let guard = 0; guard < 160 && !played; guard++) {
+  for (let guard = 0; guard < 220 && !played; guard++) {
     const r = H.playFixture(s);
     s = r.state;
-    played = r.played;
-    if (!played) s = W.act(s, 'advance');
+    if (r.played && !String(r.played.key).startsWith('friendly|')) played = r.played;
+    if (!r.played) s = W.act(s, 'advance');
   }
   assert.ok(played, 'a match in the new season was played');
+  assert.ok((s.friendlyHistory || []).length >= 1, 'the dead stretch was filled with pre-season friendlies');
   const newRow = W.table('Gana', s.day).find(r => r.name === club);
   assert.equal(newRow.p, 1, 'the new season table starts counting again');
 });
