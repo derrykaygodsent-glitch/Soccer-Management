@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="ed2cc4721e3f1aacc4e4">
+  <meta name="tl-build" content="0b57fb0791000294fa46">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -18712,6 +18712,304 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   .cd-detail dl > div { grid-template-columns: minmax(0, 1fr); gap: 1px; }
   .cd-brief-rows > div { grid-template-columns: minmax(0, 1fr); gap: 1px; }
 }
+
+/* ============================================================================
+   Scouting centre — the recruitment desk: one filter row, one wide board, and
+   a dossier that stays beside the names. Chrome stays crimson; lime, ink and
+   crimson are the only three ranks a verdict is allowed to use.
+   ========================================================================== */
+
+.rec-desk.sc-desk { display: block; min-width: 0; }
+
+/* ---- header: title, then the numbers a scout is judged on ------------------ */
+.sc-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 10px 18px; padding: 0 0 10px; border-bottom: 1px solid var(--ui-edge-soft);
+}
+.sc-head-title small {
+  display: block; font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ui-dim);
+}
+.sc-head-title h2 {
+  margin: 2px 0 0; font-size: 21px; line-height: 1.1; letter-spacing: .01em;
+  text-transform: uppercase; color: var(--ui-ink);
+}
+.sc-kpis { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0; margin: 0; }
+.sc-kpis > div {
+  min-width: 62px; padding: 0 12px; border-left: 1px solid var(--ui-edge-soft);
+  display: grid; gap: 1px;
+}
+.sc-kpis > div:first-child { border-left: 0; padding-left: 0; }
+.sc-kpis dt {
+  font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ui-dim);
+}
+.sc-kpis dd {
+  margin: 0; font-size: 15px; font-weight: 700; line-height: 1.1;
+  color: var(--ui-ink-2); font-variant-numeric: tabular-nums;
+}
+
+/* ---- four sections, the same four the manager asked for ------------------- */
+.sc-tabs { display: flex; flex-wrap: wrap; gap: 2px; margin: 8px 0 10px; border-bottom: 1px solid var(--ui-edge-soft); }
+.sc-tabs button {
+  appearance: none; background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: 7px 12px; min-height: 32px; font: inherit; font-size: 11px; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--ui-dim); cursor: pointer;
+}
+.sc-tabs button:hover { color: var(--ui-ink-2); }
+.sc-tabs button[aria-pressed="true"] { color: var(--ui-ink); border-bottom-color: var(--ui-accent-strong); }
+.sc-tabs button:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: -2px; }
+
+/* ---- board + dossier ------------------------------------------------------ */
+.sc-body { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 10px; align-items: start; }
+.sc-body.is-single { grid-template-columns: minmax(0, 1fr); }
+.sc-list { display: grid; gap: 8px; min-width: 0; }
+.sc-aside { display: grid; gap: 8px; min-width: 0; }
+
+/* ---- filters -------------------------------------------------------------- */
+.sc-filter-frame {
+  background: var(--ui-surface-3); border: 1px solid var(--ui-edge-soft);
+  border-radius: 10px; padding: 9px 10px 8px;
+}
+.sc-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(106px, 1fr)); gap: 6px 7px; margin: 0; }
+.sc-filters label { display: grid; gap: 3px; min-width: 0; }
+.sc-filters label > span {
+  font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim);
+}
+.rec-desk .sc-filters input, .rec-desk .sc-filters select {
+  width: 100%; min-width: 0; height: 29px; padding: 0 7px; font: inherit; font-size: 11.5px;
+  color: var(--ui-ink-2); background: var(--ui-surface-inset);
+  border: 1px solid var(--ui-edge); border-radius: 6px;
+}
+.sc-filters input::placeholder { color: var(--ui-ghost); }
+.sc-filters input:focus-visible, .sc-filters select:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 1px; }
+.sc-filter-actions { display: flex; align-items: flex-end; gap: 6px; margin: 8px 0 0; padding: 7px 0 0; border-top: 1px solid var(--ui-edge-soft); }
+.sc-filter-actions label { display: grid; gap: 3px; width: 132px; }
+.sc-filter-actions label > span { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
+.rec-desk .sc-filter-actions select {
+  width: 100%; height: 29px; padding: 0 7px; font: inherit; font-size: 11.5px;
+  color: var(--ui-ink-2); background: var(--ui-surface-inset); border: 1px solid var(--ui-edge); border-radius: 6px;
+}
+.sc-spacer { flex: 1; }
+.sc-range { margin: 7px 0 0; font-size: 10.5px; color: var(--ui-dim); }
+
+.sc-btn {
+  appearance: none; font: inherit; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase;
+  min-height: 29px; padding: 0 11px; border-radius: 6px; cursor: pointer;
+  color: var(--ui-accent-ink); background: var(--ui-accent-strong); border: 1px solid var(--ui-edge-action);
+}
+.sc-btn:hover { background: var(--ui-accent); }
+.sc-btn.is-quiet { background: var(--ui-surface-4); color: var(--ui-ink-2); border-color: var(--ui-edge); }
+.sc-btn.is-quiet:hover { background: var(--ui-edge); color: var(--ui-ink); }
+.sc-btn:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+
+/* ---- the board ------------------------------------------------------------ */
+.sc-tablewrap {
+  border: 1px solid var(--ui-edge-soft); border-radius: 10px; background: var(--ui-surface-3);
+  overflow: hidden;
+}
+.sc-scroll { overflow: auto; max-height: calc(100vh - 412px); }
+.sc-list .tl-table-sort { display: none; }
+.sc-table { width: 100%; border-collapse: collapse; font-size: 11.5px; color: var(--ui-ink-2); }
+.sc-table thead th {
+  position: sticky; top: 0; z-index: 2;
+  padding: 6px 6px 5px; text-align: left; white-space: nowrap;
+  font-size: 8.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ui-dim); background: var(--ui-surface-2); border-bottom: 1px solid var(--ui-edge);
+}
+.sc-table tbody th, .sc-table tbody td {
+  padding: 5px 5px; border-bottom: 1px solid var(--ui-edge-soft); white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sc-table tbody tr:last-child th, .sc-table tbody tr:last-child td { border-bottom: 0; }
+.sc-table tbody tr:hover > * { background: var(--ui-surface-4); }
+.sc-table tbody tr.is-picked > * { background: var(--ui-accent-soft); }
+.sc-table tbody tr.is-picked > th { box-shadow: inset 2px 0 0 var(--ui-accent-strong); }
+.sc-table th[data-col="name"] { min-width: 120px; }
+.sc-table th[data-col="name"] button {
+  appearance: none; background: none; border: 0; padding: 0; font: inherit; font-size: 11.5px;
+  font-weight: 600; color: var(--ui-ink); text-align: left; cursor: pointer; white-space: nowrap;
+}
+.sc-table th[data-col="name"] button:hover { color: var(--ui-accent); text-decoration: underline; }
+.sc-table td[data-col="club"] { color: var(--ui-muted); max-width: 108px; overflow: hidden; text-overflow: ellipsis; }
+.sc-table td[data-col="wage"], .sc-table td[data-col="expiry"], .sc-table td[data-col="foot"] { color: var(--ui-muted); }
+.sc-table td[data-col="ca"], .sc-table td[data-col="pa"], .sc-table td[data-col="known"] { color: var(--ui-ink); }
+.sc-table thead th[data-col="verdict"] { text-align: left; }
+.sc-table .column-sort {
+  appearance: none; width: auto; margin: 0; padding: 0; border: 0; background: none;
+  font: inherit; font-size: 8.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ui-dim); cursor: pointer; text-align: left;
+}
+.sc-table .column-sort:hover { color: var(--ui-ink-2); }
+.sc-table [aria-sort] > .column-sort { color: var(--ui-ink); }
+.sc-table [aria-sort] > .column-sort:after { color: var(--ui-accent); }
+.sc-table th[aria-sort] { background: var(--ui-surface-4); }
+
+.sc-empty { margin: 0; padding: 10px 2px; font-size: 11.5px; color: var(--ui-muted); }
+
+/* ---- verdict badges: three ranks, three colours, nothing else ------------- */
+.sc-verdict {
+  display: inline-block; padding: 1.5px 6px; border-radius: 999px;
+  font-size: 8.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  border: 1px solid var(--ui-edge); color: var(--ui-muted); background: var(--ui-surface-inset);
+}
+.sc-verdict.is-high { color: var(--ui-positive); border-color: var(--ui-positive); opacity: .92; background: var(--ui-positive-soft); }
+.sc-verdict.is-watch { color: var(--ui-ink-2); border-color: var(--ui-edge-strong); }
+.sc-verdict.is-monitor { color: var(--ui-dim); }
+.sc-verdict.is-low { color: var(--ui-danger); border-color: var(--ui-accent-strong); background: var(--ui-danger-soft); }
+
+/* ---- saved views ---------------------------------------------------------- */
+.sc-saved {
+  background: var(--ui-surface-3); border: 1px solid var(--ui-edge-soft);
+  border-radius: 10px; padding: 8px 9px;
+}
+.sc-saved > header {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  padding-bottom: 5px; border-bottom: 1px solid var(--ui-edge-soft);
+}
+.sc-saved > header small {
+  font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ui-dim);
+}
+.sc-viewlist { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
+.sc-viewlist li { display: flex; align-items: center; gap: 4px; }
+.sc-view {
+  flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  appearance: none; background: none; border: 0; border-radius: 6px; padding: 3px 6px;
+  font: inherit; font-size: 11px; color: var(--ui-ink-2); text-align: left; cursor: pointer;
+}
+.sc-view span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-view b { font-size: 10px; color: var(--ui-dim); font-variant-numeric: tabular-nums; }
+.sc-view:hover { background: var(--ui-surface-4); color: var(--ui-ink); }
+.sc-view[aria-current="true"] { background: var(--ui-accent-soft); color: var(--ui-ink); box-shadow: inset 2px 0 0 var(--ui-accent-strong); }
+.sc-forget {
+  appearance: none; background: none; border: 0; width: 20px; height: 20px; line-height: 1;
+  border-radius: 4px; font-size: 13px; color: var(--ui-dim); cursor: pointer;
+}
+.sc-forget:hover { color: var(--ui-danger); background: var(--ui-danger-soft); }
+.sc-save { margin: 5px 0 0; padding-top: 5px; border-top: 1px solid var(--ui-edge-soft); }
+.sc-save label { flex: 1; min-width: 0; display: grid; gap: 2px; font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
+.sc-save input {
+  width: 100%; height: 25px; padding: 0 6px; font: inherit; font-size: 11px;
+  color: var(--ui-ink-2); background: var(--ui-surface-inset);
+  border: 1px solid var(--ui-edge); border-radius: 6px;
+}
+
+/* ---- the dossier ---------------------------------------------------------- */
+.sc-card {
+  background: var(--ui-surface-3); border: 1px solid var(--ui-edge);
+  border-radius: 10px; overflow: hidden;
+}
+.sc-card-head { padding: 6px 9px 5px; border-bottom: 1px solid var(--ui-edge-soft); }
+.sc-card-head h3 { margin: 2px 0 0; font-size: 14.5px; line-height: 1.12; color: var(--ui-ink); }
+.sc-card-head p { margin: 0; font-size: 10px; color: var(--ui-dim); }
+.sc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--ui-edge-soft); }
+.sc-tile { padding: 4px 8px; display: grid; gap: 3px; border-left: 1px solid var(--ui-edge-soft); }
+.sc-tile:first-child { border-left: 0; }
+.sc-tile small { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
+.sc-tile b { font-size: 14px; line-height: 1.02; color: var(--ui-ink); font-variant-numeric: tabular-nums; }
+.sc-bar { display: block; height: 3px; border-radius: 2px; background: var(--ui-surface-inset); overflow: hidden; }
+.sc-bar i { display: block; height: 100%; background: var(--ui-accent-strong); border-radius: 2px; }
+.sc-tile:nth-child(3) .sc-bar i { background: var(--ui-positive); }
+.sc-facts {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0;
+  border-bottom: 1px solid var(--ui-edge-soft);
+}
+.sc-facts > div { padding: 4px 8px; display: grid; gap: 1px; border-left: 1px solid var(--ui-edge-soft); }
+.sc-facts > div:first-child { border-left: 0; }
+.sc-facts dt { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
+.sc-facts dd { margin: 0; font-size: 11.5px; color: var(--ui-ink-2); font-variant-numeric: tabular-nums; }
+.sc-attrs { padding: 5px 9px; border-bottom: 1px solid var(--ui-edge-soft); }
+.sc-attrs > small, .sc-prose > small, .sc-card-foot > small {
+  display: block; font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim);
+}
+.sc-attrs > small { margin-bottom: 3px; }
+.sc-attr-groups { display: flex; flex-wrap: wrap; gap: 4px 9px; }
+.sc-attr-groups > div { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.sc-attr-groups span {
+  font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ui-ghost);
+  margin-right: 2px;
+}
+.sc-attr-groups b {
+  font-size: 9.5px; font-weight: 600; color: var(--ui-ink-2);
+  background: var(--ui-surface-4); border: 1px solid var(--ui-edge-soft);
+  border-radius: 4px; padding: 1px 5px; font-variant-numeric: tabular-nums;
+}
+.sc-prose { padding: 5px 9px; border-bottom: 1px solid var(--ui-edge-soft); display: grid; gap: 2px; }
+.sc-prose p { margin: 0 0 2px; font-size: 10.5px; line-height: 1.28; color: var(--ui-muted); }
+.sc-prose p:last-child { margin-bottom: 0; }
+.sc-card-foot { background: var(--ui-surface-inset); padding: 6px 9px 7px; }
+.sc-card-foot p { margin: 2px 0 6px; font-size: 10.5px; line-height: 1.35; color: var(--ui-ink-2); }
+.sc-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.sc-actions .sc-btn { flex: 1 1 auto; min-height: 26px; font-size: 10px; }
+
+/* ---- the player file: one column, whatever the viewport ------------------- */
+.sc-desk.rec-file { display: grid; gap: 10px; }
+.sc-desk.rec-file > * { grid-column: 1 / -1; grid-row: auto; }
+.sc-desk.rec-file .rec-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px; }
+.sc-desk.rec-file > .rec-identity { border-radius: 10px; padding: 12px 14px; }
+.sc-desk.rec-file > .rec-switch { margin: 0; }
+.sc-desk.rec-file > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* ---- assignments and network --------------------------------------------- */
+.sc-panel {
+  background: var(--ui-surface-3); border: 1px solid var(--ui-edge-soft);
+  border-radius: 10px; padding: 9px 10px; min-width: 0;
+}
+.sc-panel > header { padding-bottom: 6px; border-bottom: 1px solid var(--ui-edge-soft); margin-bottom: 7px; }
+.sc-panel > header small {
+  display: block; font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ui-dim);
+}
+.sc-panel > header h3 { margin: 2px 0 0; font-size: 14px; color: var(--ui-ink); }
+.sc-desk .sc-panel :is(.rec-box, .tl-panel, .cc-card, .org-agenda, .staff-destination-reports) {
+  background: none; border: 0; padding: 0; margin: 0; border-radius: 0;
+}
+.sc-desk .sc-panel :is(.staff-report-empty, .staff-destination-log, .staff-assignments) {
+  background: none; border: 0; border-radius: 0; padding: 0; margin: 6px 0;
+}
+.sc-panel .staff-report-empty { max-width: none; color: var(--ui-muted); font-size: 11.5px; }
+.sc-panel .staff-destination-reports > header p { color: var(--ui-dim); font-size: 11px; }
+.sc-panel .staff-destination-reports > button,
+.sc-panel .org-agenda > button {
+  margin-top: 6px; min-height: 29px; padding: 0 11px; border-radius: 6px; font-size: 10.5px;
+  letter-spacing: .05em; text-transform: uppercase; background: var(--ui-surface-4);
+  color: var(--ui-ink-2); border: 1px solid var(--ui-edge);
+}
+.sc-panel.is-empty { max-width: 620px; }
+.sc-copy { margin: 0 0 7px; font-size: 11.5px; line-height: 1.5; color: var(--ui-muted); }
+.sc-areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px; }
+.sc-areas li {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 4px 7px; background: var(--ui-surface-inset); border: 1px solid var(--ui-edge-soft);
+  border-radius: 6px; font-size: 11.5px; color: var(--ui-ink-2);
+}
+.sc-areas b { color: var(--ui-dim); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+
+/* the column view bar lands inside the scroll wrap: keep it quiet */
+.sc-tablewrap .tl-col-views { padding: 4px 6px; gap: 5px; border-bottom: 1px solid var(--ui-edge-soft); background: var(--ui-surface-2); }
+.sc-tablewrap .tl-col-views label span { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
+.sc-tablewrap .tl-col-views .tl-col-btn {
+  min-height: 24px; font-size: 10px; padding: 0 8px; border-radius: 6px;
+  background: var(--ui-surface-4); color: var(--ui-ink-2); border: 1px solid var(--ui-edge);
+}
+
+/* a 1366 laptop keeps all thirteen columns without a sideways scroll */
+@media (max-width: 1400px) {
+  .sc-body { grid-template-columns: minmax(0, 1fr) 288px; }
+  .sc-table { font-size: 11px; }
+  .sc-table thead th { letter-spacing: .08em; }
+}
+
+/* ---- narrow desktop: the dossier drops beneath the board ------------------ */
+@media (max-width: 1180px) {
+  .sc-body { grid-template-columns: minmax(0, 1fr); }
+  .sc-aside { position: static; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); align-items: start; }
+  .sc-scroll { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sc-tabs button, .sc-btn, .sc-view { transition: none; } }
+
+/* the scout's signature plot reads in the game's palette, not the old green */
+.sc-desk .rec-plot polygon.signature { fill: var(--ui-accent-soft); fill-opacity: .9; stroke: var(--ui-accent); }
+.sc-desk .rec-plot polygon, .sc-desk .rec-plot line { stroke: var(--ui-edge-strong); }
+.sc-desk .rec-plot text { fill: var(--ui-muted); }
 </style>
 </head>
 <body>
@@ -31631,21 +31929,197 @@ const VSTORE='touchline.scoutViews.v1';
 const readViews=()=>{try{return JSON.parse(localStorage.getItem(VSTORE)||'{}')||{};}catch{return {};}};
 function views(s){return (readViews()[s.id]||[]).slice(0,6);}
 function setViews(s,list){try{const all=readViews();all[s.id]=(list||[]).slice(-6);localStorage.setItem(VSTORE,JSON.stringify(all));}catch{/* storage blocked */}}
-function render(s,ui){const field=g.TLFieldwork,areas=[s.profile.nation,...Object.keys(s.fieldNotes||{})],nation=areas.includes(ui.nation)?ui.nation:s.profile.nation,fare=n=>n===s.profile.nation?0:s.profile.job==='Former footballer'?30:120,short=s.shortlist||[];
- const x=W.pool.find(p=>p.id===ui.id);if(x&&field.known(s,x)){const [px,py]=posXY[x.pos],keys=ranked(x),how=status(s,x),strong=keys[0],weak=keys.at(-1);
- const attrs=attributePanels(x,s.boardReps?.[x.id],s);
- return `<div class="rec-desk">${act('recBack','',' Recruitment board')}<header class="rec-identity recq-sticky"><div class="rec-headshot">${face(x)}</div><div class="recq-id"><small>PLAYER FILE　 /　 ${x.pos}</small><h2>${esc(x.name)}</h2><p>${names[x.pos]} · ${x.age} years · ${esc(x.nation)}</p></div><div class="recq-facts"><div><small>GRADE</small><b>${grade(x)}</b></div><div><small>ROLE FIT</small><b>${score(x)}/20</b></div><div><small>VALUE</small><b>${W.money(x.value)}</b></div><div><small>STATUS</small><b>${esc(how)}</b></div></div></header>${s.worldVersion?Talent.badge(s,x):''}${g.TLSeasonBook?.record?.(s,x)||''}${g.TLSeasonBook?.growth(x)||''}<nav class="rec-switch">${['Report','Attributes'].map(t=>`<button type="button" data-life="recTab" data-v="${t}" aria-pressed="${t===(ui.tab||'Report')}">${t}</button>`).join('')}</nav>${ui.tab==='Attributes'?`<div class="rec-groups">${attrs}</div>`:`<div class="rec-groups"><section class="rec-box"><small>ROLE ASSESSMENT</small><h3><span class="rec-grade">${grade(x)}</span> ${roles[x.pos][0]}</h3><p>Role score: ${score(x)}/20</p><div class="rec-field" aria-label="Natural position: ${names[x.pos]}"><i style="left:${px}%;top:${py}%"></i></div></section>${profilePlot(x)}<section class="rec-box"><small>RECRUITMENT NOTES</small><h3>Trial report</h3><p><b>Strongest role skill</b><br>${label(strong)} · ${x.attrs[strong]}/20</p><p><b>Lowest role skill</b><br>${label(weak)} · ${x.attrs[weak]}/20</p><p>Estimated value <b>${W.money(x.value)}</b></p></section></div>`}${x.local&&!x.club&&!s.contracts?.[x.id]?`<section class="rec-box"><small>GRASSROOTS FOOTBALL</small><h3>${s.roster.includes(x.id)?'Amateur squad member':'An invitation, not a job offer'}</h3><p>${s.roster.includes(x.id)?'No wages agreed.':`Share your plans. They can agree or decline without negotiating a salary.${x.age<18?' A parent or guardian must agree too.':''}`}</p></section>`:''}${g.TLFootballMemory.panel(s,x)}${g.TLMarket.render(s,x)}${g.TLContracts.render(s,x)}<footer>${act('shortlist',x.id,icon('bookmark')+(short.includes(x.id)?' Remove from shortlist':' Shortlist player'))}${how==='Available'&&x.local?act('scout',x.id,`Invite as amateur · travel ${W.money(fare(x.nation))}`)+(x.nation!==s.profile.nation?act('relocateInvite',x.id,`Invite with relocation support · ${W.money(fare(x.nation)+field.quote(s,x.nation,3).flight)}`):''):`<b>${how}</b>`}</footer></div>`;}
- const home=nation===s.profile.nation,category=ui.category||'free',daily=!ui.only&&home&&category==='free'&&ui.source!=='directory',age=ui.age||(ui.only?'all':'u30'),order=ui.order||'fit';const options=(choices,selected)=>choices.map(([v,t])=>`<option value="${v}" ${selected===v?'selected':''}>${t}</option>`).join('');
- const rows=(daily?field.leads(s,W.pool):W.pool).filter(x=>field.known(s,x)&&(ui.only||category==='all'||(category==='free'?!x.club&&!s.roster.includes(x.id):!!x.club))&&(ui.only?short.includes(x.id):x.nation===nation)&&(!ui.pos||x.pos===ui.pos)&&(age==='all'||(age==='veteran'?x.age>=30:x.age<Number(age.slice(1))))&&(!ui.query||x.name.toLowerCase().includes(ui.query.toLowerCase()))).sort((a,b)=>({young:a.age-b.age,old:b.age-a.age,cheap:a.value-b.value,value:b.value-a.value,name:a.name.localeCompare(b.name),fit:score(b)-score(a)}[order])||a.name.localeCompare(b.name));
- const per=25,total=rows.length,pages=Math.max(1,Math.ceil(total/per)),at=Math.min(Math.max(0,Number(ui.page)||0),pages-1),paged=rows.slice(at*per,at*per+per),from=total?at*per+1:0,to=Math.min(total,(at+1)*per);
- const rangeLine=total?(from===to?`Showing ${from} of ${total} ${total===1?'player':'players'}`:`Showing ${from} to ${to} of ${total} players`):'No players match these filters';
- const pager=pages>1?`<div class="recq-pager"><button type="button" data-life="recPage" data-v="-1" ${at===0?'disabled':''}>Previous</button><span>Page ${at+1} of ${pages}</span><button type="button" data-life="recPage" data-v="1" ${at>=pages-1?'disabled':''}>Next</button></div>`:'';
- const savedViews=views(s);
- const viewsBlock=`<section class="rec-box recq-views"><small>SAVED VIEWS</small><p class="recq-hint">A saved view keeps the scouting area, the player category, the position, the age band, the order and the search text.</p><div class="recq-chips">${savedViews.map((v,i)=>`<span class="recq-chip"><button type="button" data-life="recViewOpen" data-v="${i}">${esc(v.name)}</button><button type="button" class="recq-forget" data-life="recViewForget" data-v="${i}" aria-label="Forget the view ${esc(v.name)}">Forget</button></span>`).join('')||'<span class="recq-empty">No views saved yet. Set the filters, name the view and save it.</span>'}</div><form class="recq-save" data-rec-view-save><label>Name this view<input type="text" name="viewname" maxlength="28" placeholder="Under 24 · Central midfielder"></label><button type="button" data-life="recViewSave">Save view</button></form></section>`;
-
- return `<div class="rec-desk"><header class="rec-banner">${U.art('training')}<div><small>FOOTBALL OPERATIONS　 /　 RECRUITMENT</small><h2>Scouting centre</h2><p>${icon('globe')} ${esc(ui.only?'All shortlisted nations':nation)}　 ·　 ${icon('money')} ${W.money(s.cash)} travel funds</p></div></header>${g.TLStaffOffice?.reportPanel?.(s,'scouting')||''}${x&&!field.known(s,x)?'<p class="rec-box">You have no personal report on that player. Scout their country to discover contacts there.</p>':''}${field.travelView(s,ui.destination,ui.stay)}${s.worldVersion?Talent.panel(s,W.pool):''}<section class="rec-box"><small>PERSONAL SCOUTING</small><h3>Meet players without a club</h3><p>You can invite unattached players before you have a licence or a scout. Visit a neighbourhood game to meet people in person.</p>${act('go','district','Explore the district')}</section>${viewsBlock}<nav class="rec-switch">${[['0','Player search'],['1','Shortlist · '+short.length]].map(([v,t])=>`<button type="button" data-life="recList" data-v="${v}" aria-pressed="${!!ui.only===(v==='1')}">${t}</button>`).join('')}</nav><details open class="directory-filters"><summary>Filters · ${age==='all'?'Any age':age==='veteran'?'30+':'Under '+age.slice(1)}${ui.pos?' · '+esc(ui.pos):''}</summary><div class="rec-filters"><label>Find player<input type="search" data-rec-filter="query" value="${esc(ui.query||'')}" placeholder="Player name"></label><label>Age<select data-rec-filter="age">${options([['u21','Under 21'],['u24','Under 24'],['u30','Under 30'],['veteran','30 and over'],['all','Any age']],age)}</select></label>${!ui.only&&home&&category==='free'?`<label>Local network<select data-rec-filter="source">${options([['today','Today’s introductions'],['directory','All home contacts']],ui.source||'today')}</select></label>`:''}${ui.only?'':`<label>Scouting area<select data-rec-filter="nation">${areas.map(n=>`<option ${n===nation?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`}${ui.only?'':`<label>Players<select data-rec-filter="category">${[['free','Unattached & casual'],['signed','Registered with clubs'],['all','Everyone']].map(([k,t])=>`<option value="${k}" ${category===k?'selected':''}>${t}</option>`).join('')}</select></label>`}<label>Position<select data-rec-filter="pos"><option value="">All positions</option>${Object.entries(names).map(([k,v])=>`<option value="${k}" ${ui.pos===k?'selected':''}>${v}</option>`).join('')}</select></label><button type="button" data-life="recReset">Clear filters</button></div></details><section class="rec-board"><header class="recq-head"><div><h3>${ui.only?'Shortlist':daily?'Today’s introductions':'Player directory'}</h3><p class="recq-range" data-tl-meta>${rangeLine}</p><small>${daily?'Rotates daily · '+fmtDay(s.day):ui.only?'Saved contacts':category==='signed'?'Players registered with clubs':category==='all'?'Everyone you hold a report on':'Unattached and casual players'}</small></div>${pager}</header>${rows.length?`<div class="directory-scroll"><table class="player-directory" data-sort-table="scouting" data-column-options="player" data-initial="5" data-direction="desc" data-tl-table="cards"><thead><tr><th data-col="name">Name</th><th data-col="pos">Position</th><th data-col="age">Age</th><th data-col="nation">Nation</th><th data-col="club">Club</th><th data-col="rolefit" data-first="desc">Role fit</th><th data-col="grade" title="Role-fit grade: A (highest) to F">Grade</th><th data-col="value" data-first="desc">Value</th><th data-col="state">Status</th></tr></thead><tbody>${paged.map(p=>`<tr data-player-id="${esc(p.id)}"><th scope="row" data-col="name"><button data-life="recOpen" data-v="${esc(p.id)}">${esc(p.name)}</button></th><td data-col="pos" data-key="${['GK','DC','FB','WB','DM','CM','AM','W','ST'].indexOf(p.pos)}">${esc(p.pos)}</td><td data-col="age">${p.age}</td><td data-col="nation">${esc(p.nation)}</td><td data-col="club">${esc(p.club||'Unattached')}</td><td data-col="rolefit" data-key="${score(p)}">${score(p)}/20</td><td data-col="grade"><span class="rec-grade">${grade(p)}</span></td><td data-col="value" data-key="${p.value}">${W.money(p.value)}</td><td data-col="state">${(()=>{const st=s.roster.includes(p.id)?['With your squad','good']:short.includes(p.id)?['Shortlisted','info']:p.club?['Registered','']:['Available','good'];return `<span class="dv-tag${st[1]?' '+st[1]:''}">${st[0]}</span>`;})()}</td></tr>`).join('')}</tbody></table></div>${pages>1?`<footer class="recq-foot"><span>${rangeLine}</span><span>Page ${at+1} of ${pages}</span></footer>`:''}`:'<p>No matches. Widen the filters or check all home contacts.</p>'}</section></div>`;
+/* ---- scouting numbers: every figure comes from the career or the player model ---- */
+const caOf = x => { try { const v = g.TLCareerDevelopment?.ability?.(x); if (Number.isFinite(v)) return v; } catch {} return Math.min(100, Math.round(score(x) * 5)); };
+const paOf = x => { try { const v = g.TLCareerDevelopment?.ceiling?.(x); if (Number.isFinite(v)) return v; } catch {} return Math.min(99, caOf(x) + 6); };
+// The ceiling is an estimate, so it is shown as a band rather than a single promise.
+const paBand = x => { const ca = caOf(x), pa = Math.max(ca, paOf(x)); return [Math.max(ca, pa - 3), Math.min(99, pa + 2)]; };
+// No club in the game records a preferred foot, so it is drawn from the same seed the portrait uses.
+const footOf = x => { const n = g.TLData.seedFor(String(x.id) + ':foot') % 100; return n < 68 ? 'Right' : n < 92 ? 'Left' : 'Both'; };
+const knownPct = (s, x) => s.roster.includes(x.id) ? 100 : s.boardReps?.[x.id] ? 96 : (s.fieldNotes?.[x.nation] || []).includes(x.id) ? 92 : x.nation === s.profile.nation ? 74 : 60;
+// A verdict is measured against the squad he would join, never against the market.
+function squadLevel(s) {
+  const roster = (s.roster || []).map(id => W.pool.find(p => p.id === id)).filter(Boolean);
+  const avg = roster.length ? Math.round(roster.reduce((n, p) => n + caOf(p), 0) / roster.length) : 60;
+  const best = {};
+  for (const p of roster) best[p.pos] = Math.max(best[p.pos] || 0, caOf(p));
+  return pos => best[pos] || avg;
 }
-g.TLScoutCentre={render,attributePanels,profilePlot,face,names,views,setViews};})(window);
+function verdictOf(s, x, level) {
+  const gap = caOf(x) - level(x.pos);
+  if (x.club) return gap >= 6 ? ['High', 'high'] : gap >= 0 ? ['Watch', 'watch'] : ['Monitor', 'monitor'];
+  return gap >= 2 ? ['High', 'high'] : gap >= -5 ? ['Watch', 'watch'] : ['Low', 'low'];
+}
+const statusKey = (s, x) => s.roster.includes(x.id) ? 'squad' : s.people?.[x.id]?.until > s.day ? 'trial' : s.plans.some(e => e.kind === 'reply' && e.id === x.id) ? 'awaiting' : x.club ? 'registered' : 'available';
+const statusNames = { squad: 'With your squad', trial: 'Away on trial', awaiting: 'Reply pending', registered: 'Registered', available: 'Available' };
+const wageOf = (s, x) => { const c = s.contracts?.[x.id]; if (c && Number.isFinite(c.wage)) return W.money(c.wage) + '/wk'; return x.club ? '·' : 'Free'; };
+const fmtMonth = d => { const iso = W.iso(Number(d)), x = new Date(iso + 'T12:00:00Z'); return Number.isNaN(x.getTime()) ? iso : x.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
+const expiryOf = (s, x) => { const c = s.contracts?.[x.id]; return c && Number.isFinite(c.end) ? fmtMonth(c.end) : '·'; };
+
+function topAttributes(x) {
+  const mind = g.TLPlayerMind.read(x), groups = g.TLPlayerMind.groups, all = [];
+  for (const [title, list] of Object.entries(groups)) {
+    if (title === 'Goalkeeping' && x.pos !== 'GK') continue;
+    for (const k of list.split(' ')) { const v = mind.ratings[k]; if (Number.isFinite(v)) all.push({ k, v, title }); }
+  }
+  return all.sort((a, b) => b.v - a.v).slice(0, 4);
+}
+function strengthsOf(x) { const k = ranked(x), a = k[0], b = k[1]; return `${label(a)} ${x.attrs[a]}/20 and ${label(b)} ${x.attrs[b]}/20 are the parts of his game that hold up at this level.`; }
+function weaknessesOf(x) { const k = ranked(x), w = k.at(-1), v = x.attrs[w]; const why = v >= 12 ? 'It is a gap rather than a hole.' : w === 'pace' ? 'He can be turned by a quick forward.' : w === 'strength' ? 'He loses the physical duel.' : w === 'tackling' ? 'He arrives second in the challenge.' : 'Opponents will aim at it.'; return `${label(w)} ${v}/20 is the weak link. ${why}`; }
+function recommendOf(s, x, verdict) {
+  if (verdict === 'High' && !x.club) return `Bring him in. Role fit ${score(x)}/20 and no club to compensate makes him the cheapest upgrade on this board.`;
+  if (verdict === 'High') return `Better than what you have. Open talks with ${x.club} while his terms still have room.`;
+  if (verdict === 'Watch') return `Watch him once more in a match before more travel money goes out.`;
+  if (verdict === 'Monitor') return `Under contract at ${x.club}. Keep him on the list and revisit as his terms run down.`;
+  return `Below the level you need. Leave him in the pool and look elsewhere.`;
+}
+
+function dossier(s, x, short, rank) {
+  const [lo, hi] = paBand(x), ca = caOf(x), know = knownPct(s, x), [verdict, tone] = verdictOf(s, x, rank);
+  const tops = topAttributes(x), order = ['Technical', 'Mental', 'Physical', 'Goalkeeping'];
+  const groups = order.map(title => { const list = tops.filter(a => a.title === title); return list.length ? `<div><span>${title}</span>${list.map(a => `<b>${esc(label(a.k))} ${a.v}</b>`).join('')}</div>` : ''; }).join('');
+  return `<article class="sc-card" data-verdict="${tone}">
+    <header class="sc-card-head"><span class="sc-verdict is-${tone}">${verdict}</span><h3>${esc(x.name)}</h3><p>${x.age} ${esc(x.nation)} · ${x.pos} · ${esc(x.club || 'Unattached')}</p></header>
+    <div class="sc-tiles">
+      <div class="sc-tile"><small>CA</small><b>${ca}</b><span class="sc-bar"><i style="width:${ca}%"></i></span></div>
+      <div class="sc-tile"><small>Potential</small><b>${lo}–${hi}</b><span class="sc-bar"><i style="width:${hi}%"></i></span></div>
+      <div class="sc-tile"><small>Known</small><b>${know}%</b><span class="sc-bar"><i style="width:${know}%"></i></span></div>
+    </div>
+    <dl class="sc-facts">
+      <div><dt>Value</dt><dd>${x.value ? W.money(x.value) : 'Free'}</dd></div>
+      <div><dt>Wage</dt><dd>${wageOf(s, x)}</dd></div>
+      <div><dt>Foot</dt><dd>${footOf(x)}</dd></div>
+    </dl>
+    <section class="sc-attrs"><small>Key attributes (1–20)</small><div class="sc-attr-groups">${groups}</div></section>
+    <section class="sc-prose"><small>Strengths</small><p>${strengthsOf(x)}</p><small>Weaknesses</small><p>${weaknessesOf(x)}</p></section>
+    <footer class="sc-card-foot"><small>Scout recommendation</small><p>${recommendOf(s, x, verdict)}</p>
+      <div class="sc-actions"><button type="button" class="sc-btn" data-life="recOpen" data-v="${esc(x.id)}">Open full file</button><button type="button" class="sc-btn is-quiet" data-life="shortlist" data-v="${esc(x.id)}">${short.includes(x.id) ? 'Remove from shortlist' : 'Shortlist'}</button></div>
+    </footer>
+  </article>`;
+}
+
+function kpis(s, pool, short) {
+  const known = pool.filter(p => g.TLFieldwork.known(s, p)).length;
+  const areas = Object.keys(s.fieldNotes || {}).length;
+  const awaiting = Object.keys(s.approached || {}).filter(id => !(s.revisit?.[id] <= s.day) || !s.revisit?.[id]).length;
+  const reports = pool.filter(p => s.boardReps?.[p.id]).length;
+  return `<dl class="sc-kpis">
+    <div><dt>Discovered</dt><dd>${known}</dd></div>
+    <div><dt>Scouting</dt><dd>${areas}</dd></div>
+    <div><dt>Shortlist</dt><dd>${short.length}</dd></div>
+    <div><dt>Awaiting</dt><dd>${awaiting}</dd></div>
+    <div><dt>Budget</dt><dd>${W.money(s.cash)}</dd></div>
+    <div><dt>Reports</dt><dd>${reports}</dd></div>
+  </dl>`;
+}
+
+function render(s, ui) {
+  const field = g.TLFieldwork, short = s.shortlist || [], pool = W.pool;
+  const person = pool.find(p => p.id === ui.id);
+  if (person && field.known(s, person)) return playerFile(s, ui, person, short);
+
+  const areas = [s.profile.nation, ...Object.keys(s.fieldNotes || {})];
+  const nation = areas.includes(ui.nation) ? ui.nation : s.profile.nation;
+  const tab = ui.centre || (ui.only ? 'compare' : 'database');
+  const only = tab === 'compare';
+  const age = ui.age || 'all', order = ui.order || 'fit';
+  const contract = ui.contract || 'any', statusFilter = ui.status || 'any';
+  const options = (choices, selected) => choices.map(([v, t]) => `<option value="${v}" ${selected === v ? 'selected' : ''}>${t}</option>`).join('');
+  const q = (ui.query || '').toLowerCase();
+  const matches = p => field.known(s, p)
+    && (only ? short.includes(p.id) : p.nation === nation)
+    && (!ui.pos || p.pos === ui.pos)
+    && (age === 'all' || (age === 'veteran' ? p.age >= 30 : p.age < Number(age.slice(1))))
+    && (contract === 'any' || (contract === 'free' ? (!p.club && !s.roster.includes(p.id)) : contract === 'signed' ? !!p.club : contract === 'expiring' ? (s.contracts?.[p.id]?.end <= s.day + 180) : true))
+    && (statusFilter === 'any' || statusKey(s, p) === statusFilter)
+    && (!q || p.name.toLowerCase().includes(q) || String(p.club || 'unattached').toLowerCase().includes(q));
+  const rank = squadLevel(s);
+  const rows = pool.filter(matches).sort((a, b) => ({ young: a.age - b.age, old: b.age - a.age, cheap: a.value - b.value, value: b.value - a.value, name: a.name.localeCompare(b.name), fit: score(b) - score(a) }[order]) || a.name.localeCompare(b.name));
+
+  const per = 25, total = rows.length, pages = Math.max(1, Math.ceil(total / per));
+  const at = Math.min(Math.max(0, Number(ui.page) || 0), pages - 1), paged = rows.slice(at * per, at * per + per);
+  const from = total ? at * per + 1 : 0, to = Math.min(total, (at + 1) * per);
+  const rangeLine = total ? (from === to ? `Showing ${from} of ${total} ${total === 1 ? 'player' : 'players'}` : `Showing ${from} to ${to} of ${total} players`) : 'No players match these filters';
+  const pager = pages > 1 ? `<div class="recq-pager"><button type="button" data-life="recPage" data-v="-1" ${at === 0 ? 'disabled' : ''}>Previous</button><span>Page ${at + 1} of ${pages}</span><button type="button" data-life="recPage" data-v="1" ${at >= pages - 1 ? 'disabled' : ''}>Next</button></div>` : '';
+  const picked = paged.find(p => p.id === ui.pick) || paged[0] || null;
+
+  const savedViews = views(s);
+  const savedBlock = `<section class="sc-saved">
+    <header><small>Saved views</small><span data-tl-meta>${savedViews.length}</span></header>
+    <ul class="sc-viewlist">
+      <li><button type="button" class="sc-view" data-life="recReset" ${!ui.query && !ui.pos && age === 'all' && contract === 'any' && statusFilter === 'any' && !only ? 'aria-current="true"' : ''}><span>All scouted pool</span><b>${pool.filter(p => field.known(s, p)).length}</b></button></li>
+      ${savedViews.map((v, i) => `<li><button type="button" class="sc-view" data-life="recViewOpen" data-v="${i}"><span>${esc(v.name)}</span><b>${esc(v.age || 'all')}</b></button><button type="button" class="sc-forget" data-life="recViewForget" data-v="${i}" aria-label="Forget the view ${esc(v.name)}">×</button></li>`).join('')}
+    </ul>
+    <form class="sc-save" data-rec-view-save><input type="text" name="viewname" maxlength="28" placeholder="Name this view" aria-label="Name this view"></form>
+  </section>`;
+
+  const filters = `<form class="sc-filters" data-sc-filters>
+    <label><span>Name or club</span><input type="search" data-rec-filter="query" value="${esc(ui.query || '')}" placeholder="Search the pool"></label>
+    <label><span>Position</span><select data-rec-filter="pos"><option value="">All roles</option>${Object.entries(names).map(([k, v]) => `<option value="${k}" ${ui.pos === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+    <label><span>Age</span><select data-rec-filter="age">${options([['all', 'All ages'], ['u21', 'Under 21'], ['u24', 'Under 24'], ['u30', 'Under 30'], ['veteran', '30 and over']], age)}</select></label>
+    ${only ? '' : `<label><span>Nation</span><select data-rec-filter="nation">${areas.map(n => `<option ${n === nation ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`}
+    ${only ? '' : `<label><span>Contract</span><select data-rec-filter="contract">${options([['any', 'Any'], ['free', 'Free agent'], ['signed', 'Under contract'], ['expiring', 'Expiring soon']], contract)}</select></label>`}
+    <label><span>Status</span><select data-rec-filter="status">${options([['any', 'Any'], ['available', 'Available'], ['registered', 'Registered'], ['trial', 'On trial'], ['awaiting', 'Reply pending'], ['squad', 'With your squad']], statusFilter)}</select></label>
+    </form>
+    <form class="sc-filter-actions" data-sc-actions><label><span>Order</span><select data-rec-filter="order">${options([['fit', 'Role fit'], ['young', 'Youngest'], ['old', 'Oldest'], ['cheap', 'Cheapest'], ['value', 'Most valuable'], ['name', 'Name']], order)}</select></label><span class="sc-spacer"></span><button type="button" class="sc-btn is-quiet" data-life="recViewSave">Save view</button><button type="button" class="sc-btn is-quiet" data-life="recReset">Reset view</button></form>
+  </form>`;
+
+  const head = ['Player', 'Age', 'Nat', 'Club', 'Pos', 'Foot', 'CA', 'PA', 'Value', 'Wage', 'Expiry', 'Known', 'Verdict'];
+  const table = total ? `<div class="sc-tablewrap"><div class="sc-scroll" data-tl-bar><table class="sc-table" data-sort-table="scouting-v2" data-column-options="player" data-initial="6" data-direction="desc" data-tl-table="cards">
+    <thead><tr>${head.map((h, i) => `<th data-col="${['name', 'age', 'nation', 'club', 'pos', 'foot', 'ca', 'pa', 'value', 'wage', 'expiry', 'known', 'verdict'][i]}"${i === 6 ? ' data-first="desc" title="Current ability, 0 to 100"' : i === 7 ? ' title="Estimated ceiling for this player"' : ''}>${h}</th>`).join('')}</tr></thead>
+    <tbody>${paged.map(p => { const [lo, hi] = paBand(p), [v, tone] = verdictOf(s, p, rank); return `<tr data-player-id="${esc(p.id)}"${picked && picked.id === p.id ? ' class="is-picked"' : ''}>
+      <th scope="row" data-col="name"><button type="button" data-life="recPick" data-v="${esc(p.id)}">${esc(p.name)}</button></th>
+      <td data-col="age">${p.age}</td><td data-col="nation">${esc(p.nation)}</td><td data-col="club">${esc(p.club || 'Unattached')}</td>
+      <td data-col="pos">${esc(p.pos)}</td><td data-col="foot">${footOf(p)}</td>
+      <td data-col="ca" data-key="${caOf(p)}">${caOf(p)}</td><td data-col="pa" data-key="${hi}">${lo}–${hi}</td>
+      <td data-col="value" data-key="${p.value}">${p.value ? W.money(p.value) : 'Free'}</td><td data-col="wage" title="No contract on file">${wageOf(s, p)}</td>
+      <td data-col="expiry" title="No contract on file">${expiryOf(s, p)}</td><td data-col="known" data-key="${knownPct(s, p)}">${knownPct(s, p)}%</td>
+      <td data-col="verdict"><span class="sc-verdict is-${tone}">${v}</span></td></tr>`; }).join('')}</tbody></table></div></div>
+    ${pages > 1 ? `<footer class="recq-foot"><span>${rangeLine}</span><span>Page ${at + 1} of ${pages}</span></footer>` : ''}`
+    : `<p class="sc-empty">No matches. Widen the filters or open the network tab to scout another country.</p>`;
+
+  const summary = `<p class="sc-range" data-tl-meta>${rangeLine}${ui.pos ? ' · ' + esc(names[ui.pos]) : ''}${age !== 'all' ? ' · ' + (age === 'veteran' ? '30 and over' : 'under ' + age.slice(1)) : ''}${contract !== 'any' ? ' · ' + contract : ''}${statusFilter !== 'any' ? ' · ' + esc(statusNames[statusFilter]) : ''}</p>`;
+
+  const emptyShortlist = only && !total ? `<section class="sc-panel is-empty"><header><small>Shortlist</small><h3>No one on the list yet</h3></header><p class="sc-copy">Shortlist a player from the player database and he is held here for comparison, with his dossier beside the board.</p><button type="button" class="sc-btn" data-life="recCentre" data-v="database">Open the player database</button></section>` : '';
+  const database = emptyShortlist || `<div class="sc-body">
+    <section class="sc-list"><div class="sc-filter-frame">${filters}${summary}</div>${table}${pager}</section>
+    <aside class="sc-aside">${savedBlock}${picked ? dossier(s, picked, short, rank) : ''}</aside>
+  </div>`;
+
+  const assignments = `<div class="sc-body is-single">
+    <section class="sc-panel"><header><small>Scouting assignments</small><h3>Who is looking where</h3></header>${g.TLStaffOffice?.reportPanel?.(s, 'scouting') || '<p class="sc-empty">No scouting assignment is open. Delegate the work in Staff, or travel yourself from the network tab.</p>'}</section>
+    <section class="sc-panel"><header><small>Areas on file</small><h3>${areas.length} ${areas.length === 1 ? 'country' : 'countries'}</h3></header><ul class="sc-areas">${areas.map(n => `<li><span>${esc(n)}</span><b>${pool.filter(p => p.nation === n && field.known(s, p)).length}</b></li>`).join('')}</ul></section>
+  </div>`;
+
+  const network = `<div class="sc-body is-single">
+    <section class="sc-panel is-travel"><header><small>Fieldwork</small><h3>Travel and contacts</h3></header>${field.travelView(s, ui.destination, ui.stay)}</section>
+    ${s.worldVersion ? `<section class="sc-panel">${Talent.panel(s, pool)}</section>` : ''}
+    <section class="sc-panel"><header><small>Personal scouting</small><h3>Meet players without a club</h3></header><p class="sc-copy">You can invite unattached players before you have a licence or a scout. Visit a neighbourhood game to meet people in person.</p>${act('go', 'district', 'Explore the district')}</section>
+  </div>`;
+
+  const panels = { database: database, compare: database, assignments: assignments, network: network };
+
+  return `<div class="rec-desk sc-desk">
+    <header class="sc-head">
+      <div class="sc-head-title"><small>Football operations　/　Recruitment</small><h2>Scouting centre</h2></div>
+      ${kpis(s, pool, short)}
+    </header>
+    <nav class="sc-tabs" aria-label="Scouting centre sections">${[['database', 'Player database'], ['assignments', 'Assignments'], ['compare', 'Shortlist & compare'], ['network', 'Network & travel']].map(([k, t]) => `<button type="button" data-life="recCentre" data-v="${k}" aria-pressed="${tab === k}">${t}</button>`).join('')}</nav>
+    ${person && !field.known(s, person) ? '<p class="sc-empty">You have no personal report on that player. Scout their country to discover contacts there.</p>' : ''}
+    ${panels[tab] || database}
+  </div>`;
+}
+
+/* The individual player file is unchanged: it holds the actions a scout takes on one name. */
+function playerFile(s, ui, x, short) {
+  const field = g.TLFieldwork, [px, py] = posXY[x.pos], keys = ranked(x), how = status(s, x), strong = keys[0], weak = keys.at(-1);
+  const attrs = attributePanels(x, s.boardReps?.[x.id], s);
+  const fare = n => n === s.profile.nation ? 0 : s.profile.job === 'Former footballer' ? 30 : 120;
+  return `<div class="rec-desk sc-desk rec-file">${act('recBack', '', ' Recruitment board')}<header class="rec-identity recq-sticky"><div class="rec-headshot">${face(x)}</div><div class="recq-id"><small>PLAYER FILE　 /　 ${x.pos}</small><h2>${esc(x.name)}</h2><p>${names[x.pos]} · ${x.age} years · ${esc(x.nation)}</p></div><div class="recq-facts"><div><small>GRADE</small><b>${grade(x)}</b></div><div><small>ROLE FIT</small><b>${score(x)}/20</b></div><div><small>VALUE</small><b>${W.money(x.value)}</b></div><div><small>STATUS</small><b>${esc(how)}</b></div></div></header>${s.worldVersion ? Talent.badge(s, x) : ''}${g.TLSeasonBook?.record?.(s, x) || ''}${g.TLSeasonBook?.growth(x) || ''}<nav class="rec-switch">${['Report', 'Attributes'].map(t => `<button type="button" data-life="recTab" data-v="${t}" aria-pressed="${t === (ui.tab || 'Report')}">${t}</button>`).join('')}</nav>${ui.tab === 'Attributes' ? `<div class="rec-groups">${attrs}</div>` : `<div class="rec-groups"><section class="rec-box"><small>ROLE ASSESSMENT</small><h3><span class="rec-grade">${grade(x)}</span> ${roles[x.pos][0]}</h3><p>Role score: ${score(x)}/20</p><div class="rec-field" aria-label="Natural position: ${names[x.pos]}"><i style="left:${px}%;top:${py}%"></i></div></section>${profilePlot(x)}<section class="rec-box"><small>RECRUITMENT NOTES</small><h3>Trial report</h3><p><b>Strongest role skill</b><br>${label(strong)} · ${x.attrs[strong]}/20</p><p><b>Lowest role skill</b><br>${label(weak)} · ${x.attrs[weak]}/20</p><p>Estimated value <b>${W.money(x.value)}</b></p></section></div>`}${x.local && !x.club && !s.contracts?.[x.id] ? `<section class="rec-box"><small>GRASSROOTS FOOTBALL</small><h3>${s.roster.includes(x.id) ? 'Amateur squad member' : 'An invitation, not a job offer'}</h3><p>${s.roster.includes(x.id) ? 'No wages agreed.' : `Share your plans. They can agree or decline without negotiating a salary.${x.age < 18 ? ' A parent or guardian must agree too.' : ''}`}</p></section>` : ''}${g.TLFootballMemory.panel(s, x)}${g.TLMarket.render(s, x)}${g.TLContracts.render(s, x)}<footer>${act('shortlist', x.id, icon('bookmark') + (short.includes(x.id) ? ' Remove from shortlist' : ' Shortlist player'))}${how === 'Available' && x.local ? act('scout', x.id, `Invite as amateur · travel ${W.money(fare(x.nation))}`) + (x.nation !== s.profile.nation ? act('relocateInvite', x.id, `Invite with relocation support · ${W.money(fare(x.nation) + field.quote(s, x.nation, 3).flight)}`) : '') : `<b>${how}</b>`}</footer></div>`;
+}
+
+g.TLScoutCentre = { render, attributePanels, profilePlot, face, names, views, setViews, verdictOf };
+})(window);
 
 ;
 /* ===== squad-room.js ===== */
@@ -42939,16 +43413,18 @@ if(b.hasAttribute('data-cal-view')||b.hasAttribute('data-cal-cat')||b.hasAttribu
  if(back){list?.querySelector(`[data-mail="${mailPlace?.id}"]`)?.focus({preventScroll:true});}
  else if(article&&(readerStep||fromAlert||!list?.offsetWidth)){article.setAttribute('tabindex','-1');article.focus({preventScroll:true});article.scrollIntoView({block:'start',behavior:'instant'});}
  else list?.querySelector(`[data-mail="${organiser.mail}"]`)?.focus({preventScroll:true});
- return;}if(b.dataset.unbook){change('cancelTime',{day:organiser.day??s.day,hour:+b.dataset.unbook});return;}if(b.dataset.attend){const a=g.TLOfficePlanner.today(s);if(!a)return;change('attendTime',+b.dataset.attend);if(!s.appointments?.some(x=>x.day===a.day&&x.hour===a.hour)){page=a.id.startsWith('shift:')?'jobs':a.id;draw();}return;}if(b.dataset.book){change('bookDiary',{task:b.dataset.book,day:organiser.day});return;}if(b.id==='homeBack'||b.hasAttribute('data-manager-back')){if(depth)history.back();return;}if(b.id==='homeForward'){if(depth<furthest)history.forward();return;}if(b.dataset.lmPeriod){moneyView.period=b.dataset.lmPeriod;draw();root.querySelector(`[data-lm-period="${moneyView.period}"]`)?.focus({preventScroll:true});return;}if(b.dataset.lmView){moneyView.view=b.dataset.lmView;draw();root.querySelector(`[data-lm-view="${moneyView.view}"]`)?.focus({preventScroll:true});return;}if(b.dataset.lmAccount||b.dataset.lmMore){const panel=b.closest('.lm-statement'),account=b.dataset.lmAccount||b.dataset.lmCurrent;panel.outerHTML=g.TLLuma.statement(s,account,Number(b.dataset.lmMore)||3,g.TLLuma.windowFrom(s,moneyView.period),g.TLLuma.windowLabel(s,moneyView.period));root.querySelector(b.dataset.lmMore?'.lm-more':`[data-lm-account="${account}"]`)?.focus({preventScroll:true});return;}if(b.dataset.transferScope){transferView.scope=b.dataset.transferScope;transferView.tab=b.dataset.transferScope==='world'?'world':(transferView.tab==='out'?'out':'in');transferView.index=0;transferView.page=0;draw();return;}if(b.dataset.transferPage){transferView.page=Math.max(0,(Number(transferView.page)||0)+Number(b.dataset.transferPage));transferView.index=transferView.page*g.TLTransferCentre.per;draw();return;}if(b.dataset.transferTab||b.hasAttribute('data-transfer-index')){if(b.dataset.transferTab){transferView.tab=b.dataset.transferTab;transferView.index=0;transferView.page=0;}else transferView.index=Number(b.dataset.transferIndex);draw();return;}if(b.dataset.profileView||b.dataset.profileKind||b.hasAttribute('data-profile-more')){if(b.dataset.profileView)profileView.tab=b.dataset.profileView;if(b.dataset.profileKind){profileView.kind=b.dataset.profileKind;profileView.limit=30;}if(b.hasAttribute('data-profile-more'))profileView.limit=(profileView.limit||30)+30;draw();return;}if(b.dataset.fixFilter){competition.fixFilter=b.dataset.fixFilter;delete competition.fixRound;draw();root.querySelector(`[data-fix-filter="${competition.fixFilter}"]`)?.focus({preventScroll:true});return;}if(b.dataset.fixRound){const step=Number(b.dataset.fixRound),shown=root.querySelector('.fix-head b')?.textContent||'',at=Number((shown.match(/(\d+)/)||[])[1]);competition.fixRound=Math.max(1,at+step);draw();root.querySelector(`.fix-head [data-fix-round="${step}"]`)?.focus({preventScroll:true});return;}if(b.dataset.leaderPage){const shown=root.querySelector('.lead-pager span')?.textContent||'',at=Number((shown.match(/Page (\d+)/)||[])[1])||1;competition.leaderPage=Math.max(0,at-1+Number(b.dataset.leaderPage));draw();root.querySelector(`[data-leader-page="${b.dataset.leaderPage}"]`)?.focus({preventScroll:true});return;}if(b.dataset.compTab||b.dataset.compMetric){const tabView=!!b.dataset.compTab;competition[tabView?'tab':'metric']=b.dataset.compTab||b.dataset.compMetric;competition.leaderPage=0;draw();root.querySelector(tabView?`[data-comp-tab="${competition.tab}"]`:`[data-comp-metric="${competition.metric}"]`)?.focus({preventScroll:true});return;}if(b.dataset.rivalRead){rivalRead=b.dataset.rivalRead;draw();return;}if(b.dataset.newsTopic||b.dataset.hideStory||b.dataset.showStory){g.TLWorldService.adjust(s,b.dataset.newsTopic?'topic':b.dataset.hideStory?'hide':'show',b.dataset.newsTopic||b.dataset.hideStory||b.dataset.showStory,b.dataset.storyLabel);try{save();}catch{notice='Feed settings not saved on this device.';}draw();return;}if(b.hasAttribute('data-trial-edit')){const f=b.form;f.querySelector('[data-trial-fields]').hidden=false;f.elements.role.value=g.TLTerraceTrials.suggest(f.elements.text.value)||'ANY';return;}if(b.hasAttribute('data-trial-confirm')||b.hasAttribute('data-trial-plain')){const f=b.form;if(!f.reportValidity())return;const text=f.elements.text.value,trial=b.hasAttribute('data-trial-confirm')?{role:f.elements.role.value,days:+f.elements.days.value}:null;change('networkPost',{text,trial});return;}if(b.dataset.inviteTrialist){change('networkInvite',{post:b.dataset.trialSource,id:b.dataset.inviteTrialist});return;}if(b.dataset.matchTab){matchView=b.dataset.matchTab;draw();if(!e.detail)root.querySelector(`[data-match-tab="${matchView}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.peopleStatus){peopleView.status=b.dataset.peopleStatus;draw();if(!e.detail)root.querySelector(`[data-people-status="${peopleView.status}"]`)?.focus?.({preventScroll:true});return;}if(b.hasAttribute('data-people-place')){peopleView.place=b.dataset.peoplePlace;draw();if(!e.detail)root.querySelector(`[data-people-place="${peopleView.place}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.accountTab){accountView=b.dataset.accountTab;draw();if(!e.detail)root.querySelector(`[data-account-tab="${accountView}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.houseTab){houseView=b.dataset.houseTab;draw();if(!e.detail)root.querySelector(`[data-house-tab="${houseView}"]`)?.focus?.({preventScroll:true});return;}if(b.hasAttribute('data-thread-toggle')){const id=b.dataset.threadFor||'';s.networkFocus=s.networkFocus===id?null:id;draw();root.querySelector(`[data-thread-for="${s.networkFocus||''}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.clubAccount||b.hasAttribute('data-terrace-home')){terraceClub=b.dataset.clubAccount||'';draw();root.querySelector('.terrace-directory')?.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-mail-terrace')){page='social';feedTab='Discussions';terraceClub='';notice='';draw();const post=[...root.querySelectorAll('[data-terrace-post]')].find(p=>p.dataset.terracePost===b.dataset.mailTerrace),app=post&&[...post.querySelectorAll('[data-trial-applicant]')].find(a=>a.dataset.trialApplicant===b.dataset.mailApplicant);if(app)app.focus({preventScroll:true});(app||post||root.querySelector('.terrace'))?.scrollIntoView({block:'center'});return;}if(b.dataset.networkStory){terraceClub='';feedTab='Discussions';s.networkFocus=b.dataset.networkStory;draw();return;}if(b.dataset.pulseTab){feedTab=b.dataset.pulseTab;draw();return;}if(b.dataset.pulseLike){const id=b.dataset.pulseLike,likes=s.pulseLikes||[];s.pulseLikes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];try{save();}catch{notice='Reaction not saved to this device.';}draw();return;}if((s.legacy?.exit||s.legacy?.until>s.day)&&['visitGround','leagueMatch','friendlyMatch'].includes(b.dataset.life)){notice='Your management duties are paused or ended.';draw();return;}if(s.trip&&['visitGround','leagueMatch','friendlyMatch'].includes(b.dataset.life)){notice='You are scouting abroad until '+W.date(s.trip.end)+'.';draw();return;}if(b.dataset.life==='visitGround'&&!s.practice&&g.TLDistrict.visit(s)&&s.practices?.at(-1)?.day!==s.day){if(g.TLDistrictLife.state(s).place!=='ground'){page='district';notice='Choose Community ground to travel to practice.';draw();return;}if(!g.TLDistrictLife.state(s).done.includes('practice')){try{const next=W.act(s,'districtPractice');slots=slots.map(x=>x.id===s.id?next:x);s=next;save();}catch(err){notice=err.message;draw();return;}}}if(b.dataset.cupMatch||['visitGround','leagueMatch','friendlyMatch'].includes(b.dataset.life)){openMatch(b.dataset.life,b.dataset.cupMatch);return;}if(['boardSel','boardPick'].includes(b.dataset.life)){if(b.dataset.life==='boardSel')board.sel=b.dataset.v;else board.sel2=b.dataset.v;notice='';draw();return;}if(b.dataset.life?.startsWith('rec')){const cmd=b.dataset.life;let msg='';const FILTERS=['nation','age','source','query','pos','order','category'];
+ return;}if(b.dataset.unbook){change('cancelTime',{day:organiser.day??s.day,hour:+b.dataset.unbook});return;}if(b.dataset.attend){const a=g.TLOfficePlanner.today(s);if(!a)return;change('attendTime',+b.dataset.attend);if(!s.appointments?.some(x=>x.day===a.day&&x.hour===a.hour)){page=a.id.startsWith('shift:')?'jobs':a.id;draw();}return;}if(b.dataset.book){change('bookDiary',{task:b.dataset.book,day:organiser.day});return;}if(b.id==='homeBack'||b.hasAttribute('data-manager-back')){if(depth)history.back();return;}if(b.id==='homeForward'){if(depth<furthest)history.forward();return;}if(b.dataset.lmPeriod){moneyView.period=b.dataset.lmPeriod;draw();root.querySelector(`[data-lm-period="${moneyView.period}"]`)?.focus({preventScroll:true});return;}if(b.dataset.lmView){moneyView.view=b.dataset.lmView;draw();root.querySelector(`[data-lm-view="${moneyView.view}"]`)?.focus({preventScroll:true});return;}if(b.dataset.lmAccount||b.dataset.lmMore){const panel=b.closest('.lm-statement'),account=b.dataset.lmAccount||b.dataset.lmCurrent;panel.outerHTML=g.TLLuma.statement(s,account,Number(b.dataset.lmMore)||3,g.TLLuma.windowFrom(s,moneyView.period),g.TLLuma.windowLabel(s,moneyView.period));root.querySelector(b.dataset.lmMore?'.lm-more':`[data-lm-account="${account}"]`)?.focus({preventScroll:true});return;}if(b.dataset.transferScope){transferView.scope=b.dataset.transferScope;transferView.tab=b.dataset.transferScope==='world'?'world':(transferView.tab==='out'?'out':'in');transferView.index=0;transferView.page=0;draw();return;}if(b.dataset.transferPage){transferView.page=Math.max(0,(Number(transferView.page)||0)+Number(b.dataset.transferPage));transferView.index=transferView.page*g.TLTransferCentre.per;draw();return;}if(b.dataset.transferTab||b.hasAttribute('data-transfer-index')){if(b.dataset.transferTab){transferView.tab=b.dataset.transferTab;transferView.index=0;transferView.page=0;}else transferView.index=Number(b.dataset.transferIndex);draw();return;}if(b.dataset.profileView||b.dataset.profileKind||b.hasAttribute('data-profile-more')){if(b.dataset.profileView)profileView.tab=b.dataset.profileView;if(b.dataset.profileKind){profileView.kind=b.dataset.profileKind;profileView.limit=30;}if(b.hasAttribute('data-profile-more'))profileView.limit=(profileView.limit||30)+30;draw();return;}if(b.dataset.fixFilter){competition.fixFilter=b.dataset.fixFilter;delete competition.fixRound;draw();root.querySelector(`[data-fix-filter="${competition.fixFilter}"]`)?.focus({preventScroll:true});return;}if(b.dataset.fixRound){const step=Number(b.dataset.fixRound),shown=root.querySelector('.fix-head b')?.textContent||'',at=Number((shown.match(/(\d+)/)||[])[1]);competition.fixRound=Math.max(1,at+step);draw();root.querySelector(`.fix-head [data-fix-round="${step}"]`)?.focus({preventScroll:true});return;}if(b.dataset.leaderPage){const shown=root.querySelector('.lead-pager span')?.textContent||'',at=Number((shown.match(/Page (\d+)/)||[])[1])||1;competition.leaderPage=Math.max(0,at-1+Number(b.dataset.leaderPage));draw();root.querySelector(`[data-leader-page="${b.dataset.leaderPage}"]`)?.focus({preventScroll:true});return;}if(b.dataset.compTab||b.dataset.compMetric){const tabView=!!b.dataset.compTab;competition[tabView?'tab':'metric']=b.dataset.compTab||b.dataset.compMetric;competition.leaderPage=0;draw();root.querySelector(tabView?`[data-comp-tab="${competition.tab}"]`:`[data-comp-metric="${competition.metric}"]`)?.focus({preventScroll:true});return;}if(b.dataset.rivalRead){rivalRead=b.dataset.rivalRead;draw();return;}if(b.dataset.newsTopic||b.dataset.hideStory||b.dataset.showStory){g.TLWorldService.adjust(s,b.dataset.newsTopic?'topic':b.dataset.hideStory?'hide':'show',b.dataset.newsTopic||b.dataset.hideStory||b.dataset.showStory,b.dataset.storyLabel);try{save();}catch{notice='Feed settings not saved on this device.';}draw();return;}if(b.hasAttribute('data-trial-edit')){const f=b.form;f.querySelector('[data-trial-fields]').hidden=false;f.elements.role.value=g.TLTerraceTrials.suggest(f.elements.text.value)||'ANY';return;}if(b.hasAttribute('data-trial-confirm')||b.hasAttribute('data-trial-plain')){const f=b.form;if(!f.reportValidity())return;const text=f.elements.text.value,trial=b.hasAttribute('data-trial-confirm')?{role:f.elements.role.value,days:+f.elements.days.value}:null;change('networkPost',{text,trial});return;}if(b.dataset.inviteTrialist){change('networkInvite',{post:b.dataset.trialSource,id:b.dataset.inviteTrialist});return;}if(b.dataset.matchTab){matchView=b.dataset.matchTab;draw();if(!e.detail)root.querySelector(`[data-match-tab="${matchView}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.peopleStatus){peopleView.status=b.dataset.peopleStatus;draw();if(!e.detail)root.querySelector(`[data-people-status="${peopleView.status}"]`)?.focus?.({preventScroll:true});return;}if(b.hasAttribute('data-people-place')){peopleView.place=b.dataset.peoplePlace;draw();if(!e.detail)root.querySelector(`[data-people-place="${peopleView.place}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.accountTab){accountView=b.dataset.accountTab;draw();if(!e.detail)root.querySelector(`[data-account-tab="${accountView}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.houseTab){houseView=b.dataset.houseTab;draw();if(!e.detail)root.querySelector(`[data-house-tab="${houseView}"]`)?.focus?.({preventScroll:true});return;}if(b.hasAttribute('data-thread-toggle')){const id=b.dataset.threadFor||'';s.networkFocus=s.networkFocus===id?null:id;draw();root.querySelector(`[data-thread-for="${s.networkFocus||''}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.clubAccount||b.hasAttribute('data-terrace-home')){terraceClub=b.dataset.clubAccount||'';draw();root.querySelector('.terrace-directory')?.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-mail-terrace')){page='social';feedTab='Discussions';terraceClub='';notice='';draw();const post=[...root.querySelectorAll('[data-terrace-post]')].find(p=>p.dataset.terracePost===b.dataset.mailTerrace),app=post&&[...post.querySelectorAll('[data-trial-applicant]')].find(a=>a.dataset.trialApplicant===b.dataset.mailApplicant);if(app)app.focus({preventScroll:true});(app||post||root.querySelector('.terrace'))?.scrollIntoView({block:'center'});return;}if(b.dataset.networkStory){terraceClub='';feedTab='Discussions';s.networkFocus=b.dataset.networkStory;draw();return;}if(b.dataset.pulseTab){feedTab=b.dataset.pulseTab;draw();return;}if(b.dataset.pulseLike){const id=b.dataset.pulseLike,likes=s.pulseLikes||[];s.pulseLikes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];try{save();}catch{notice='Reaction not saved to this device.';}draw();return;}if((s.legacy?.exit||s.legacy?.until>s.day)&&['visitGround','leagueMatch','friendlyMatch'].includes(b.dataset.life)){notice='Your management duties are paused or ended.';draw();return;}if(s.trip&&['visitGround','leagueMatch','friendlyMatch'].includes(b.dataset.life)){notice='You are scouting abroad until '+W.date(s.trip.end)+'.';draw();return;}if(b.dataset.life==='visitGround'&&!s.practice&&g.TLDistrict.visit(s)&&s.practices?.at(-1)?.day!==s.day){if(g.TLDistrictLife.state(s).place!=='ground'){page='district';notice='Choose Community ground to travel to practice.';draw();return;}if(!g.TLDistrictLife.state(s).done.includes('practice')){try{const next=W.act(s,'districtPractice');slots=slots.map(x=>x.id===s.id?next:x);s=next;save();}catch(err){notice=err.message;draw();return;}}}if(b.dataset.cupMatch||['visitGround','leagueMatch','friendlyMatch'].includes(b.dataset.life)){openMatch(b.dataset.life,b.dataset.cupMatch);return;}if(['boardSel','boardPick'].includes(b.dataset.life)){if(b.dataset.life==='boardSel')board.sel=b.dataset.v;else board.sel2=b.dataset.v;notice='';draw();return;}if(b.dataset.life?.startsWith('rec')){const cmd=b.dataset.life;let msg='';const FILTERS=['nation','age','source','query','pos','order','contract','status'];
  if(cmd==='recReset'){for(const k of FILTERS)delete recruitment[k];recruitment.page=0;}
  if(cmd==='recOpen'){recruitment.id=b.dataset.v;recruitment.tab='Report';}
  if(cmd==='recBack')recruitment.id=null;
  if(cmd==='recTab')recruitment.tab=b.dataset.v;
  if(cmd==='recList'){recruitment.only=b.dataset.v==='1';recruitment.page=0;}
+ if(cmd==='recCentre'){recruitment.centre=b.dataset.v;recruitment.page=0;}
+ if(cmd==='recPick'){recruitment.pick=b.dataset.v;}
  if(cmd==='recPage'){recruitment.page=Math.max(0,(Number(recruitment.page)||0)+Number(b.dataset.v));}
  if(cmd==='recViewOpen'){const v=g.TLScoutCentre.views(s)[Number(b.dataset.v)];if(v){for(const k of FILTERS)recruitment[k]=v[k];recruitment.only=!!v.only;recruitment.page=0;recruitment.id=null;msg='View opened · '+v.name;}}
  if(cmd==='recViewForget'){const n=Number(b.dataset.v),list=g.TLScoutCentre.views(s),gone=list[n];g.TLScoutCentre.setViews(s,list.filter((_,i)=>i!==n));msg=gone?'View forgotten · '+gone.name:'View forgotten.';}
- if(cmd==='recViewSave'){const input=root.querySelector('[data-rec-view-save] input'),name=(input?(input.value||'').trim():'').slice(0,28)||((recruitment.nation||s.profile.nation)+' · '+({GK:'Goalkeeper',DC:'Centre-back',FB:'Full-back',DM:'Holding midfielder',CM:'Central midfielder',AM:'Attacking midfielder',W:'Winger',ST:'Striker'}[recruitment.pos]||'All positions'));g.TLScoutCentre.setViews(s,[...g.TLScoutCentre.views(s).filter(v=>v.name!==name),{name,nation:recruitment.nation||s.profile.nation,age:recruitment.age,source:recruitment.source,query:recruitment.query,pos:recruitment.pos||'',order:recruitment.order,category:recruitment.category,only:!!recruitment.only}]);msg='View saved · '+name;}
+ if(cmd==='recViewSave'){const input=root.querySelector('[data-rec-view-save] input'),name=(input?(input.value||'').trim():'').slice(0,28)||((recruitment.nation||s.profile.nation)+' · '+({GK:'Goalkeeper',DC:'Centre-back',FB:'Full-back',DM:'Holding midfielder',CM:'Central midfielder',AM:'Attacking midfielder',W:'Winger',ST:'Striker'}[recruitment.pos]||'All positions'));g.TLScoutCentre.setViews(s,[...g.TLScoutCentre.views(s).filter(v=>v.name!==name),{name,nation:recruitment.nation||s.profile.nation,age:recruitment.age,source:recruitment.source,query:recruitment.query,pos:recruitment.pos||'',order:recruitment.order,contract:recruitment.contract,status:recruitment.status,only:!!recruitment.only}]);msg='View saved · '+name;}
  notice=msg;draw();if(cmd==='recOpen'||cmd==='recBack')$('clubPage').scrollTop=0;return;}if(b.id==='homeMore')return;const dest=b.dataset.hcOpen||(b.dataset.life==='go'?b.dataset.v:b.id==='homeCalendarLink'?'day':null);if(dest){page=dest;notice='';closeMore();draw();$('clubPage').scrollTop=0;}else if(b.id==='homeContinue')continueCareer();else if(b.dataset.tlDo==='continue')continueCareer();else if(b.dataset.life)change(b.dataset.life,b.dataset.v);});function worksheet(form){const v=Object.fromEntries(new FormData(form));s.faWorksheet=v;const issues=g.TLFAHearing.blockers(s,v,W.emblems);form.querySelector('#faStatus').textContent=issues.join(' ')||'Ready to submit.';try{save();}catch{form.querySelector('#faStatus').textContent+=' Draft kept in this session only.';}return issues;}
  root.addEventListener('input',e=>{if(e.target.form?.id==='faForm')worksheet(e.target.form);if(e.target.hasAttribute?.('data-board-search')){const q=e.target.value.trim().toLowerCase();board.query=e.target.value;const table=root.querySelector('[data-board-table="holders"]'),count=root.querySelector('[data-board-count]');if(table){const rows=[...table.tBodies[0].rows];let shown=0;for(const tr of rows){const hit=!q||tr.textContent.toLowerCase().includes(q);tr.hidden=!hit;if(hit)shown+=1;}const none=root.querySelector('.br-none');if(none)none.hidden=!!shown;if(count)count.textContent=q?`Showing ${shown} of ${rows.length} holders`:`${rows.length} ${rows.length===1?'holder':'holders'}`;}}});root.addEventListener('submit',e=>{if(e.target.matches('[data-dossier-search-form]')){e.preventDefault();dossierView.query=e.target.querySelector('[data-dossier-search]').value;dossierView.selected='';delete dossierView.limit;draw();return;}if(e.target.matches('[data-board-interview]')){e.preventDefault();const f=e.target;change('answer',{priority:f.elements.priority.value,motivation:f.elements.motivation.value});return;}if(e.target.matches('[data-staff-cap]')){e.preventDefault();change('staffBudget',new FormData(e.target).get('cap'));return;}if(e.target.matches('[data-appointment]')){e.preventDefault();const f=new FormData(e.target);const booking={id:f.get('id'),hour:+f.get('hour')};organiser.pick=null;organiser.slot=null;organiser.booked=booking;change('bookTime',{day:organiser.day??s.day,hour:booking.hour,id:booking.id});return;}if(e.target.matches('[data-network-post]')){e.preventDefault();const f=e.target,text=f.elements.text.value,role=g.TLTerraceTrials.suggest(text),fields=f.querySelector('[data-trial-fields]');if(role||!fields.hidden){if(fields.hidden)f.elements.role.value=role;fields.hidden=false;f.elements.role.focus({preventScroll:true});}else change('networkPost',text);return;}if(e.target.matches('[data-network-join],[data-network-reply]')){e.preventDefault();const f=e.target,v=new FormData(f);if(f.hasAttribute('data-network-join'))change('networkJoin',v.get('handle'));else change('networkReply',{id:f.dataset.networkReply,text:v.get('text')});return;}if(e.target.matches('[data-fa-appeal]')){e.preventDefault();const f=e.target;change('faAppeal',{id:f.dataset.faAppeal,grounds:f.elements.grounds.value});return;}if(e.target.id==='faForm'){e.preventDefault();if(worksheet(e.target).length){e.target.querySelector('#faStatus').focus();return;}change('register',s.faWorksheet);}});draw();showEncounter();return true;}
 g.TLManagerDesk={install,start};})(window);
