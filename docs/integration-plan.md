@@ -203,11 +203,62 @@ identical on day, table, fund, contracts, mail and books. Rollover to 2027 archi
 table, paid £2,000 prize money for 18th of 19, and the next season's fixture was reachable
 and playable. Books: gate £67,922, wages £34,665, upkeep £20,202.
 
+### 7. The off-season (closed)
+The rollover lands on day 248 and the next opener on day 391; the 140 days between used to
+tick with nothing to play. `TLPreSeason` (pre-season.js) now owns that window:
+
+- at the turn of the season the club arranges four friendlies, at `opening − 84, 63, 42, 14`,
+  drawn deterministically from the new division, avoiding league matchdays and repeating
+  opponents; the secretary writes the schedule to the inbox;
+- every morning the desk puts the friendly of the day on the board, so the calendar stops on
+  it, `TLDistrictView`/Matches offer it, and the existing friendly path in the match engine
+  plays it — ninety minutes, a report, dressing-room and board consequences;
+- `L.fixture()` asks for the friendly before the league, so Continue, the ledger's "next
+  fixture" and the season probe all see it without a second code path;
+- the result ticks the diary entry where the result is made (`TLPreSeason.settled` inside
+  `L.settle`), so a reload cannot replay a friendly;
+- no league points, no gate: friendlies are friendlies.
+
+Measured: four friendlies in the gap (days 299/320/341/369 in 2027), each finished through
+the engine, `leagueScores` unchanged, `friendlyHistory` 4 entries, the league opener still
+found on day 391. `test/off-season.test.cjs` covers the arrangement, a played friendly, the
+league arriving afterwards and the wiring in the daily loop.
+
+### 8. Recruitment: one table of terms (closed)
+`TLContracts.deal(s,p)` is the record: the contract on file for our own players, otherwise a
+seeded market record (`s.marketDeals`) of wage and expiry. Both surfaces read it now:
+
+- the scouting board's Wage and Expiry columns resolve through `termsOf()` → `deal()`, so a
+  player at another club shows real terms instead of "No contract on file", labelled as an
+  estimate when the selling club has not published them (the same rule as the preferred-foot
+  estimate: derived, never invented);
+- the "expiring" filter uses the same record, so filter and column can never disagree;
+- the negotiation desk (`TLMarket.ambition`) quotes from the stored record rather than
+  `quote()` directly, so the wage on the board is the wage the deal starts from; rival
+  interest is added on top and shown as such.
+`test/recruitment-merge.test.cjs` pins the record's stability, the precedence of a real
+contract, the shared quote, and that both files read the shared table.
+
+### 9. The world database (closed)
+Supabase project `touchline-26` (`dainetwhnjeucsyezlgf`) was idle enough to be paused for
+inactivity, and a single-player offline game gives it no reason to wake.
+
+- `touchline_save` now writes three things in one call: the save slot (unchanged contract,
+  optimistic revision, ten-slot cap), the last three revisions to `touchline_career_history`,
+  and a public projection to `touchline_leaderboard` (manager, club, nation, day, season,
+  matches, board trust, seasons). Verified end to end in a rolled-back transaction: slot,
+  history row and ladder row all written for a career snapshot.
+- `/api/keepalive` is a Vercel function: it counts careers, world players, ladder rows and
+  beats from the last day (reading `content-range`, not the rows asked for), writes one
+  `touchline_heartbeat`, and prunes beats older than a week. `vercel.json` schedules it daily
+  at 06:17 UTC and `.github/workflows/keepalive.yml` calls the same endpoint as a second
+  heartbeat, so the project sees real reads and writes even in a quiet week.
+- The cloud locker shows the **world ladder**: the same public table, so a manager can see
+  who else is saving to this world. It reads with the publishable key; no private row is
+  exposed (the leaderboard has no payload column).
+
 ### Known, not fixed yet
-- The calendar has a ~140-day off-season between the rollover and the next fixture; the days
-  tick but there is nothing to play. Pre-season friendlies or a shorter close are the fix.
 - A matchday the manager does not take is simulated by the league: the table and the board
   see it, but no match report reaches the inbox.
-- Transfer negotiations still run through the existing market commands; the scouting centre
-  shows the same wage and expiry as the negotiation table, but the two screens are not yet
-  one table.
+- The early off-season (rollover to the first friendly, ~50 days) is filled by the board
+  review, the youth intake, renewals and district life rather than by football.
