@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="9638f0d7bdbebf71170f">
+  <meta name="tl-build" content="b9da34fad29907d80359">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -29207,6 +29207,24 @@ function phaseTargets(slots,formation){
  }
  return result;
 }
+// The in-possession template belongs to the eleven pitch slots, not to the
+// players standing in them: an unfilled slot still has an attacking position,
+// so the shape reads the same before and after the squad is picked.
+function phaseSlotPoints(slots,formation){
+ if(!formation||formation==='Same as defensive shape'||formation==='Custom')return {};
+ if(formation==='3-2-5')return frontFive(slots);
+ const form=D.FORMATIONS[formation];if(!form)return {};
+ const points={},available=slots.map((slot,index)=>({slot,index})).slice(1);
+ for(const target of [...form].sort((a,b)=>a.x-b.x||a.y-b.y)){
+  if(!available.length)break;
+  available.sort((a,b)=>{
+   const score=x=>D.roleFit(x.slot.player?.pos||x.slot.role,target.role)*4-Math.hypot(x.slot.x-target.x,x.slot.y-target.y)*.55;
+   return score(b)-score(a);
+  });
+  const chosen=available.shift();points[chosen.index]={x:target.x,y:target.y,role:Z.zone(target.x,target.y)};
+ }
+ return points;
+}
 function setPhaseFormation(s,plan,formation,slots){
  if(!phaseFormationOptions().includes(formation))throw Error('Choose a supported in-possession formation.');
  plan.attackFormation=formation;plan.attackAdjusted=false;
@@ -29214,8 +29232,10 @@ function setPhaseFormation(s,plan,formation,slots){
  if(formation==='Same as defensive shape'){
   delete plan.phaseCoordinates?.attack;delete plan.attackByPlayer;delete plan.attack;
  }else{
-  const targets=phaseTargets(slots,formation);plan.attackByPlayer=targets;delete plan.attack;
-  plan.phaseCoordinates||={};plan.phaseCoordinates.attack=slots.map(v=>{const point=targets[v.player?.id];return point?{x:point.x,y:point.y,...(point.role?{role:point.role}:{})}:null;});
+  const points=phaseSlotPoints(slots,formation),targets={};
+  slots.forEach((v,i)=>{if(v.player&&points[i])targets[v.player.id]=points[i];});
+  plan.attackByPlayer=targets;delete plan.attack;
+  plan.phaseCoordinates||={};plan.phaseCoordinates.attack=slots.map((v,i)=>points[i]?{...points[i]}:null);
  }
 }
 // Compare the ten outfield coordinates with each supported template using a
@@ -29284,9 +29304,9 @@ function sheet(f,plan,players){
   return {...v,...move,position:pos,scheme:rehearsal,response:plan.responses?.[i]||{},role:Z.families[pos],experience:plan.familiarity?.[p?.id]?.[job]||0,job:[job,null,Z.duty(job,plan.duties?.[i])],player:p};
  });
  slots.forEach((v,i)=>{if(v.player||plan.quickShape===f&&plan.ids?.[i]===null)return;const fits=p=>!used.has(p.id)&&!p.red&&(p.pos==='GK')===(i===0);const p=auto.find(a=>a.x===base[i].x&&a.y===base[i].y&&fits(a.player))?.player||players.filter(fits).sort((a,b)=>score(b,v.role)-score(a,v.role))[0];if(p){v.player=p;used.add(p.id);}});
- const generated=plan.attackFormation&&plan.attackFormation!=='Custom'?phaseTargets(slots,plan.attackFormation):{};
+ const generated=phaseSlotPoints(slots,plan.attackFormation);
  slots.forEach((v,i)=>{
-  const id=v.player?.id,point=plan.phaseCoordinates?.attack?.[i]||(id&&plan.attackByPlayer?.[id])||plan.attack?.[i]||(id&&generated[id]);
+  const id=v.player?.id,point=plan.phaseCoordinates?.attack?.[i]||(id&&plan.attackByPlayer?.[id])||plan.attack?.[i]||generated[i];
   if(point){v.attack={x:point.x,y:point.y};const rolePosition=typeof point.role==='string'&&Z.choices(point.role)?point.role:null;v.attackPosition=rolePosition||Z.zone(point.x,point.y,!i);v.attackRole=Z.families[v.attackPosition]||v.role;}
   const phases=plan.phaseRoles?.[i]||{},legacy=plan.phaseJobs?.[id]||{},a=phases.attack||{},legacyAttack=legacy.attack||{};
   const attackChoices=Z.choices(v.attackPosition||v.position),attackJob=attackChoices.includes(a.job)?a.job:attackChoices.includes(legacyAttack.job)?legacyAttack.job:attackChoices.includes(v.job[0])?v.job[0]:attackChoices[0];

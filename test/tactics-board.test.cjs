@@ -585,6 +585,19 @@ test('dragged defensive coordinates recognize 4-2-1-3 and update the formation c
   a.match(html, /<option value="4-2-1-3" selected>4-2-1-3<\/option>/, 'the out-of-possession picker follows the recognized shape');
 });
 
+test('the in-possession formation applies to unfilled slots, so it never mirrors the out-of-possession shape', () => {
+  const s = career(); s.tactic = '4-1-4-1'; s.roster = []; s.boards = { 0: {} };
+  TLMatchBoard.update(s, 'attackFormation|0|4-3-3', []);
+  const plan = TLMatchBoard.active(s), slots = TLMatchBoard.sheet(s.tactic, plan, []).slots;
+  a.equal(s.tactic, '4-1-4-1', 'the attacking choice leaves the out-of-possession formation alone');
+  a.equal(plan.defenseFormation, undefined, 'no defensive shape was written by the attacking choice');
+  a.equal(plan.attackFormation, '4-3-3');
+  a.equal(slots.filter(v => v.attack).length, 10, 'every outfield slot carries an in-possession position before anyone is picked');
+  const drift = Math.max(...slots.slice(1).map(v => Math.hypot(v.attack.x - v.x, v.attack.y - v.y)));
+  a.ok(drift > .08, 'the attacking shape is a different shape, not a copy of the defensive one');
+  a.equal(new Set(slots.slice(1).map(v => Math.round(v.attack.x * 100))).size >= 3, true, 'the attacking slots are staggered into lines');
+});
+
 test('dragging In Possession updates its own formation picker and label, like Out of Possession', () => {
   const single = career(); single.tactic = '4-4-2'; single.boardPhase = 'attack';
   TLMatchBoard.update(single, 'move|5|0.9|0.5|attack', pool);
