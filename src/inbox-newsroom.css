@@ -1775,3 +1775,448 @@
   color: #a08d7e;
   font: 400 12px/1.4 var(--ui-font-ui);
 }
+
+/* ===========================================================================
+   The Stitch skin — the inbox rebuilt to the reference composition: near-black
+   surfaces, a gold eyebrow, a serif headline, a hairline meta grid, a hero
+   band, three rail panels with right-hand chips, and a ticker under it all.
+   Scoped to [data-skin="stitch"] so the rest of the game keeps its own dress.
+   ========================================================================= */
+.nws-room[data-skin="stitch"] {
+  --sk-page: #0b0b0e;
+  --sk-list: #1b1b1e;
+  --sk-panel: #131316;
+  --sk-raise: #2a2a2d;
+  --sk-rule: #242427;
+  --sk-ink: #e4e1e6;
+  --sk-body: #c8c5ca;
+  --sk-dim: #9a97a0;
+  --sk-label: #acaaae;
+  --sk-gold: #d9b46a;
+  --sk-red: #d92638;
+  --sk-cyan: #4cc2e0;
+  --sk-serif: var(--ui-font-serif);
+  background: var(--sk-page);
+  color: var(--sk-body);
+}
+
+/* ---- the room frame ----------------------------------------------------- */
+.nws-room[data-skin="stitch"] .mail-layout {
+  grid-template-columns: minmax(280px, 332px) minmax(0, 1fr) 264px !important;
+  background: var(--sk-rule) !important;
+  border-radius: 0 !important;
+}
+.nws-room[data-skin="stitch"] .nws-feed { background: var(--sk-list) !important; }
+.nws-room[data-skin="stitch"] .nws-reader,
+.nws-room[data-skin="stitch"] .nws-context { background: var(--sk-panel) !important; }
+.nws-room[data-skin="stitch"] .nws-bar {
+  padding: 15px 18px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--sk-rule);
+  background: var(--sk-page);
+}
+.nws-room[data-skin="stitch"] .nws-bar h2 {
+  color: var(--sk-ink);
+  font: 600 16px/1.1 var(--ui-font-ui);
+  letter-spacing: -.01em;
+}
+.nws-room[data-skin="stitch"] .nws-bar-id { display: flex; align-items: baseline; gap: 8px; }
+.nws-room[data-skin="stitch"] .nws-bar-id p {
+  color: var(--sk-dim);
+  font: 400 11.5px/1 var(--ui-font-ui);
+}
+.nws-room[data-skin="stitch"] .nws-bar-unread {
+  margin-left: auto;
+  color: var(--sk-label);
+  font: 600 9px/1 var(--ui-font-numeric);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.nws-room[data-skin="stitch"] .nws-bar-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 18px 10px;
+}
+.nws-room[data-skin="stitch"] .nws-search input,
+.nws-room[data-skin="stitch"] .nws-pick select {
+  width: 100%;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--sk-rule);
+  border-radius: 6px;
+  background: #161619;
+  color: var(--sk-body);
+  font: 400 12px/1 var(--ui-font-ui);
+}
+.nws-room[data-skin="stitch"] .nws-search input::placeholder { color: #6f6d74; }
+.nws-room[data-skin="stitch"] .nws-queue {
+  display: flex;
+  gap: 16px;
+  padding: 6px 18px 10px;
+  border-bottom: 1px solid var(--sk-rule);
+}
+.nws-room[data-skin="stitch"] .nws-tab {
+  padding: 0 0 7px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: #86838b;
+  font: 600 10px/1 var(--ui-font-numeric);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.nws-room[data-skin="stitch"] .nws-tab b { margin-left: 5px; color: #6f6d74; font-weight: 600; }
+.nws-room[data-skin="stitch"] .nws-tab.is-on {
+  border-bottom-color: var(--sk-red);
+  color: var(--sk-ink);
+}
+.nws-room[data-skin="stitch"] .nws-tab.is-on b { color: var(--sk-red); }
+.nws-room[data-skin="stitch"] .nws-clear {
+  margin-left: auto;
+  padding: 0 0 7px;
+  border: 0;
+  background: none;
+  color: #86838b;
+  font: 600 10px/1 var(--ui-font-numeric);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* ---- the dispatch list -------------------------------------------------- */
+.nws-room[data-skin="stitch"] .nws-feed-list { padding: 0; }
+.nws-room[data-skin="stitch"] .nws-lane {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  padding: 13px 18px 5px;
+  border: 0;
+  background: none;
+  color: #7b787f;
+  font: 600 8.5px/1 var(--ui-font-numeric);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.nws-room[data-skin="stitch"] .nws-lane[data-lane="due"] { color: #d98b90; }
+.nws-room[data-skin="stitch"] .nws-lane > b { margin-left: auto; color: #6f6d74; font-weight: 600; }
+.nws-room[data-skin="stitch"] .nws-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  row-gap: 3px;
+  padding: 11px 16px 12px 16px;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--sk-rule);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+.nws-room[data-skin="stitch"] .nws-row:hover { background: #1f1f22; }
+.nws-room[data-skin="stitch"] .nws-row.is-on {
+  background: var(--sk-raise);
+  border-left-color: var(--sk-red);
+}
+.nws-room[data-skin="stitch"] .nws-row > .nws-kick { grid-column: 1; grid-row: 1; display: flex; gap: 6px; align-items: baseline; min-width: 0; overflow: hidden; }
+.nws-room[data-skin="stitch"] .nws-row > .nws-kick > b {
+  flex: 0 1 auto; min-width: 0; overflow: hidden;
+  color: var(--sk-gold);
+  font: 600 8.5px/1 var(--ui-font-numeric);
+  letter-spacing: .16em; text-transform: uppercase; text-overflow: ellipsis; white-space: nowrap;
+}
+.nws-room[data-skin="stitch"] .nws-row > .nws-kick > span {
+  flex: none; color: #86838b;
+  font: 600 8.5px/1 var(--ui-font-numeric);
+  letter-spacing: .16em; text-transform: uppercase; white-space: nowrap;
+}
+.nws-room[data-skin="stitch"] .nws-row > .nws-kick > span::before { content: "·"; margin-right: 6px; color: #6a676e; }
+.nws-room[data-skin="stitch"] .nws-row[data-desk="media"] > .nws-kick > b { color: var(--sk-cyan); }
+.nws-room[data-skin="stitch"] .nws-row[data-desk="recruitment"] > .nws-kick > b { color: var(--sk-cyan); }
+.nws-room[data-skin="stitch"] .nws-row[data-desk="career"] > .nws-kick > b { color: var(--sk-red); }
+.nws-room[data-skin="stitch"] .nws-row[data-desk="matchday"] > .nws-kick > b { color: #9cc4e6; }
+.nws-room[data-skin="stitch"] .nws-row.is-due > .nws-kick > span { color: #d98b90; }
+.nws-room[data-skin="stitch"] .nws-row > time {
+  grid-column: 2; grid-row: 1; align-self: start;
+  color: #86838b;
+  font: 500 10px/1 var(--ui-font-ui);
+  white-space: nowrap;
+}
+.nws-room[data-skin="stitch"] .nws-row > strong {
+  grid-column: 1 / -1; grid-row: 2;
+  display: -webkit-box; overflow: hidden;
+  color: var(--sk-ink);
+  font: 600 13.5px/1.35 var(--ui-font-ui);
+  letter-spacing: -.005em;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.nws-room[data-skin="stitch"] .nws-row:not(.is-new) > strong { color: #cfccd2; }
+.nws-room[data-skin="stitch"] .nws-row > small {
+  grid-column: 1 / -1; grid-row: 3;
+  display: block; overflow: hidden;
+  color: #8f8c93;
+  font: 400 11.5px/1.4 var(--ui-font-ui);
+  text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---- the reading strip -------------------------------------------------- */
+.nws-room[data-skin="stitch"] .nws-reader-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-bottom: 1px solid var(--sk-rule);
+  background: #101013;
+  backdrop-filter: none;
+}
+.nws-room[data-skin="stitch"] .nws-back { display: none; }
+.nws-room[data-skin="stitch"] .nws-eyebrow {
+  color: var(--sk-gold);
+  font: 600 9px/1 var(--ui-font-numeric);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nws-room[data-skin="stitch"] .nws-readbar-state {
+  color: #6f6d74;
+  font: 600 9px/1 var(--ui-font-numeric);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.nws-room[data-skin="stitch"] .nws-readbar-state.is-due { color: #d98b90; }
+.nws-room[data-skin="stitch"] .nws-readbar-tools { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.nws-room[data-skin="stitch"] .mail-pager {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #86838b;
+  font: 500 10px/1 var(--ui-font-ui);
+}
+.nws-room[data-skin="stitch"] .mail-pager button {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #b6b3ba;
+  font: 500 10px/1 var(--ui-font-ui);
+}
+.nws-room[data-skin="stitch"] .mail-pager button:hover { background: #1f1f22; color: var(--sk-ink); }
+.nws-room[data-skin="stitch"] .mail-pager button:disabled { color: #55535a; }
+.nws-room[data-skin="stitch"] .nws-next { display: none;
+  padding: 4px 9px;
+  border: 1px solid var(--sk-rule);
+  border-radius: 4px;
+  background: none;
+  color: #b6b3ba;
+  font: 500 10px/1 var(--ui-font-ui);
+}
+
+/* ---- the letter --------------------------------------------------------- */
+.nws-room[data-skin="stitch"] .nws { padding: 18px 22px 26px; }
+.nws-room[data-skin="stitch"] .nws-mast { display: none; }
+.nws-room[data-skin="stitch"] .nws h1 {
+  max-width: 34ch;
+  margin: 2px 0 16px;
+  color: var(--sk-ink);
+  font: 700 clamp(26px, 2.4vw, 34px)/1.16 var(--sk-serif);
+  letter-spacing: -.012em;
+}
+.nws-room[data-skin="stitch"] .nws .nws-standfirst {
+  max-width: 62ch;
+  margin: 0 0 18px;
+  color: #b9b6bd;
+  font: 400 13px/1.62 var(--ui-font-ui);
+}
+.nws-room[data-skin="stitch"] .nws-docket {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  gap: 20px;
+  margin: 0 0 18px;
+  padding: 11px 22px 12px;
+  border: 0;
+  border-top: 1px solid var(--sk-rule);
+  border-bottom: 1px solid var(--sk-rule);
+  background: none;
+}
+.nws-room[data-skin="stitch"] .nws-docket > div { gap: 5px; }
+.nws-room[data-skin="stitch"] .nws-docket span {
+  color: var(--sk-label);
+  font: 600 8px/1 var(--ui-font-numeric);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.nws-room[data-skin="stitch"] .nws-docket b {
+  color: #d8d5db;
+  font: 500 11.5px/1.45 var(--ui-font-ui);
+  letter-spacing: .01em;
+}
+.nws-room[data-skin="stitch"] .nws-docket small {
+  color: #86838b;
+  font: 500 10px/1.3 var(--ui-font-ui);
+}
+.nws-room[data-skin="stitch"] .nws-figure { margin: 0 0 6px; }
+.nws-room[data-skin="stitch"] .nws-figure img { display: block; width: 100%; aspect-ratio: 16 / 8.4; object-fit: cover; }
+.nws-room[data-skin="stitch"] .nws-figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 8px 0 18px;
+  color: var(--sk-label);
+  font: 600 8.5px/1.4 var(--ui-font-numeric);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.nws-room[data-skin="stitch"] .nws-standfirst + .nws-figure,
+.nws-room[data-skin="stitch"] .nws-docket + .nws-figure { margin-top: 2px; }
+.nws-room[data-skin="stitch"] .nws-body { gap: 0; }
+.nws-room[data-skin="stitch"] .nws-prose { max-width: 66ch; }
+.nws-room[data-skin="stitch"] .nws-prose > p,
+.nws-room[data-skin="stitch"] .nws-prose p {
+  margin: 0 0 13px;
+  color: var(--sk-body);
+  font: 400 12.5px/1.68 var(--ui-font-ui);
+}
+.nws-room[data-skin="stitch"] .nws-prose > p:first-child { color: #d6d3d9; font-size: 12.5px; line-height: 1.68; }
+.nws-room[data-skin="stitch"] .nws-panel,
+.nws-room[data-skin="stitch"] .nws-clubcard,
+.nws-room[data-skin="stitch"] .nws-memo {
+  margin: 18px 0 0;
+  padding: 13px 0 0;
+  border: 0;
+  border-top: 1px solid var(--sk-rule);
+  border-radius: 0;
+  background: none;
+}
+.nws-room[data-skin="stitch"] .nws-panel > h2,
+.nws-room[data-skin="stitch"] .nws-panel > h3,
+.nws-room[data-skin="stitch"] .nws-clubcard small {
+  margin: 0 0 9px;
+  color: var(--sk-label);
+  font: 600 8.5px/1 var(--ui-font-numeric);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.nws-room[data-skin="stitch"] .nws-clubcard strong { font: 600 13px/1.2 var(--ui-font-ui); color: var(--sk-ink); }
+.nws-room[data-skin="stitch"] .nws-memo dt,
+.nws-room[data-skin="stitch"] .nws-panel dt {
+  color: var(--sk-label);
+  font: 600 8.5px/1.4 var(--ui-font-numeric);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.nws-room[data-skin="stitch"] .nws-memo dd,
+.nws-room[data-skin="stitch"] .nws-panel dd { color: #d8d5db; font: 500 11.5px/1.4 var(--ui-font-ui); }
+.nws-room[data-skin="stitch"] .nws-actions.org-actions { margin-top: 20px; }
+.nws-room[data-skin="stitch"] .nws-actions.org-actions button {
+  min-height: 32px;
+  padding: 0 13px;
+  border: 1px solid var(--sk-rule);
+  border-radius: 4px;
+  background: none;
+  color: #d8d5db;
+  font: 600 11px/1 var(--ui-font-ui);
+}
+.nws-room[data-skin="stitch"] .nws-actions.org-actions button:first-of-type {
+  border-color: var(--sk-red);
+  background: var(--sk-red);
+  color: #fff;
+}
+.nws-room[data-skin="stitch"] .nws-actions.org-actions button:nth-of-type(2) {
+  border-color: rgba(217, 38, 56, .55);
+  background: none;
+  color: #f0919a;
+}
+.nws-room[data-skin="stitch"] .nws-actions.org-actions button:nth-of-type(n + 3) {
+  border-color: transparent;
+  background: none;
+  color: #b6b3ba;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nws-room[data-skin="stitch"] .nws-actions.org-actions button:hover { border-color: #4a474e; background: #1f1f22; }
+
+/* ---- the rail ----------------------------------------------------------- */
+.nws-room[data-skin="stitch"] .nws-context {
+  padding: 16px 16px 10px;
+  border-left: 1px solid var(--sk-rule);
+  background: #0e0e11;
+}
+.nws-room[data-skin="stitch"] .nws-context section + section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.nws-room[data-skin="stitch"] .nws-context section {
+  margin: 0 0 18px;
+  padding: 0 0 15px;
+  border-bottom: 1px solid var(--sk-rule);
+}
+.nws-room[data-skin="stitch"] .mail-layout aside.nws-context h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--sk-rule);
+  color: var(--sk-label);
+  font: 600 8.5px/1 var(--ui-font-numeric);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.nws-room[data-skin="stitch"] .mail-layout aside.nws-context h3 > i.nws-chip {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--sk-gold);
+  font: 600 8.5px/1 var(--ui-font-numeric);
+  letter-spacing: .14em;
+  font-style: normal;
+  text-transform: uppercase;
+}
+.nws-room[data-skin="stitch"] .nws-context dt { color: #8b8890; font: 400 11px/1.4 var(--ui-font-ui); letter-spacing: 0; text-transform: none; }
+.nws-room[data-skin="stitch"] .nws-context dd { color: #d8d5db; font: 500 11.5px/1.4 var(--ui-font-ui); font-variant-numeric: tabular-nums; }
+.nws-room[data-skin="stitch"] .nws-side-club b { font: 600 13.5px/1.2 var(--ui-font-ui); color: var(--sk-ink); }
+.nws-room[data-skin="stitch"] .nws-side-fixture small { color: var(--sk-label); font: 600 8.5px/1 var(--ui-font-numeric); letter-spacing: .18em; }
+.nws-room[data-skin="stitch"] .nws-side-fixture b { font: 600 14px/1.2 var(--ui-font-ui); color: var(--sk-ink); }
+.nws-room[data-skin="stitch"] .nws-side-fixture span { color: #8b8890; font: 400 11px/1.4 var(--ui-font-ui); }
+.nws-room[data-skin="stitch"] .nws-side-step > b { color: var(--sk-ink); font: 600 12.5px/1.35 var(--ui-font-ui); }
+.nws-room[data-skin="stitch"] .nws-side-step > span { color: #8b8890; font: 400 11px/1.45 var(--ui-font-ui); }
+.nws-room[data-skin="stitch"] .nws-context ol li { color: #b6b3ba; font: 400 11px/1.4 var(--ui-font-ui); }
+.nws-room[data-skin="stitch"] .nws-context ol li > span { color: #86838b; }
+.nws-room[data-skin="stitch"] .nws-context ol li > em { color: #d8d5db; }
+.nws-room[data-skin="stitch"] .nws-context ol li.is-own { color: var(--sk-ink); }
+.nws-room[data-skin="stitch"] .nws-context ol li.is-own > em { color: var(--sk-gold); }
+.nws-room[data-skin="stitch"] .nws-context ol.nws-side-agenda li > b { color: #d8d5db; font: 500 11.5px/1.35 var(--ui-font-ui); }
+.nws-room[data-skin="stitch"] .nws-context ol.nws-side-agenda li > span { color: #86838b; font: 400 10px/1.3 var(--ui-font-ui); letter-spacing: 0; }
+.nws-room[data-skin="stitch"] .nws-side-note { color: #8b8890; font: 400 11px/1.5 var(--ui-font-ui); }
+
+@media (max-width: 1360px) {
+  .nws-room[data-skin="stitch"] .mail-layout { grid-template-columns: minmax(280px, 320px) minmax(0, 1fr) !important; }
+  .nws-room[data-skin="stitch"] .nws-context { display: none; }
+}
+
+/* The phone keeps its way back, and the strip gives up the eyebrow first. */
+@media (max-width: 1080px) {
+  .nws-room[data-skin="stitch"] .nws-back { display: inline-flex; }
+  .nws-room[data-skin="stitch"] .nws-reader-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 0;
+    padding: 8px 14px;
+  }
+  .nws-room[data-skin="stitch"] .nws-eyebrow { display: none; }
+  .nws-room[data-skin="stitch"] .nws-docket { padding: 11px 18px 12px; }
+  .nws-room[data-skin="stitch"] .nws-bar-tools { grid-template-columns: minmax(0, 1fr) 116px; padding: 10px 14px 8px; }
+  .nws-room[data-skin="stitch"] .nws-queue { gap: 12px; padding: 6px 14px 9px; overflow-x: auto; }
+  .nws-room[data-skin="stitch"] .nws { padding: 16px 18px 24px; }
+}

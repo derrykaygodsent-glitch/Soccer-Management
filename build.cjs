@@ -21,6 +21,8 @@ const css = [read('tokens.css'), read('style.css'), read('home.css'), read('club
   .replaceAll('{{WORLD_WORLD}}', () => base64('media/world-world.jpg'))
   .replaceAll('{{INTER}}', () => base64('fonts/inter-variable.woff2'))
   .replaceAll('{{BARLOW}}', () => base64('fonts/barlow-condensed-700.woff2'))
+  .replaceAll('{{SERIF6}}', () => base64('fonts/source-serif-600.woff2'))
+  .replaceAll('{{SERIF7}}', () => base64('fonts/source-serif-700.woff2'))
   .replaceAll('{{KALAM}}', () => base64('fonts/kalam-700.woff2'));
 const portraits = Object.fromEntries(['forward', 'winger', 'defender', 'midfielder'].map(id => [id, 'data:image/webp;base64,' + base64(`media/home-player-${id}.webp`)]));
 const mediaFiles = {

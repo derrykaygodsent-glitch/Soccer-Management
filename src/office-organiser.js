@@ -82,7 +82,10 @@ function inbox(s,u){
   /* The next unread letter is one click away, not a hunt down the list. */
   const unread=all.filter(x=>!x.m.opened);
   const nextUnread=unread.length?unread.find(x=>!preview||x.seq>preview.seq)||unread[0]:null;
-  const bar=`<div class="nws-reader-bar"><button type="button" class="nws-back" data-mail="list">Back to the list</button>${preview?`<span class="nws-readbar-state${pending(s,preview.m)?' is-due':''}">${e(pending(s,preview.m)?'Needs a reply':preview.m.opened?'Read':'Unread')}</span><span class="nws-readbar-tools">${nextUnread?`<button type="button" class="nws-next" data-read-mail="${e(nextUnread.id)}">Next unread</button>`:''}${mailPager(messages,preview,order)}</span>`:'<span class="nws-readbar-state">Nothing open</span>'}</div>`;
+  /* The gold eyebrow: the publication and the shelf the letter belongs to. */
+  let eyebrow='';
+  if(preview){try{const N=g.TLInboxNewsroom;if(N&&N.publication){const pub=N.publication(preview.m,s.club?.name||'',preview.c[2]);const sect=N.section?N.section(preview.m,rowKind(preview),preview.c):preview.c[2];eyebrow=[pub,sect].filter(Boolean).join(' · ');}}catch(err){eyebrow='';}}
+  const bar=`<div class="nws-reader-bar"><button type="button" class="nws-back" data-mail="list">Back to the list</button>${eyebrow?`<span class="nws-eyebrow">${e(eyebrow)}</span>`:''}${preview?`<span class="nws-readbar-state${pending(s,preview.m)?' is-due':''}">${e(pending(s,preview.m)?'Needs a reply':preview.m.opened?'Read':'Unread')}</span><span class="nws-readbar-tools">${nextUnread?`<button type="button" class="nws-next" data-read-mail="${e(nextUnread.id)}">Next unread</button>`:''}${mailPager(messages,preview,order)}</span>`:'<span class="nws-readbar-state">Nothing open</span>'}</div>`;
   let reader='<div class="nws-empty tall"><b>Nothing to read</b><p>Pick a post from the feed.</p></div>';
   if(preview){
     const others=all.filter(x=>x.id!==preview.id).slice(0,24).map(x=>({id:x.id,m:x.m,c:x.c,from:x.m.from,day:x.m.day,headline:headline(x.m,x.c)}));
@@ -91,7 +94,7 @@ function inbox(s,u){
     reader=g.TLInboxNewsroom?g.TLInboxNewsroom.render(s,payload,helpers):letter(s,preview);
   }
   const empty=all.length?`<div class="nws-empty"><b>Nothing in the bag</b><p>No posts match this queue.</p>${filtering?'<button type="button" data-post-reset>Clear the filter</button>':''}</div>`:'<div class="nws-empty"><b>No posts yet</b><p>The club writes to you as the week moves.</p></div>';
-  return `<section class="org inbox nws-room${item?' reading':''}"><header class="nws-bar"><div class="nws-bar-id"><h2>Inbox</h2><p>${e(W.date(s.day))}${filtering?` · ${messages.length} of ${all.length} shown`:''}</p></div><div class="nws-bar-tools"><label class="nws-search"><input type="search" data-post="query" value="${e(u.query||'')}" placeholder="Search mail" aria-label="Search mail"></label><label class="nws-pick"><select data-post="order" aria-label="Sort mail">${options(['Newest first','Oldest first','Sender A, Z'],order)}</select></label></div></header>${queue}<div class="mail-layout"><aside class="inbox-message-column nws-feed"><div class="nws-feed-list inbox-message-list" data-tl-list data-tl-page-size="60">${listHtml||empty}</div></aside><article class="inbox-reader nws-reader">${bar}${preview&&!memoKind(rowKind(preview))?docket(s,preview.m,preview.c,rowKind(preview)):""}${reader}</article>${contextRail(s)}</div></section>`;}
+  return `<section class="org inbox nws-room${item?' reading':''}" data-skin="stitch"><header class="nws-bar"><div class="nws-bar-id"><h2>Inbox</h2><p>${all.length} dispatch${all.length===1?'':'es'}${filtering?` · ${messages.length} shown`:''}</p></div><span class="nws-bar-unread">${unreadCount} unread</span><div class="nws-bar-tools"><label class="nws-search"><input type="search" data-post="query" value="${e(u.query||'')}" placeholder="Search mail" aria-label="Search mail"></label><label class="nws-pick"><select data-post="order" aria-label="Sort mail">${options(['Newest first','Oldest first','Sender A, Z'],order)}</select></label></div></header>${queue}<div class="mail-layout"><aside class="inbox-message-column nws-feed"><div class="nws-feed-list inbox-message-list" data-tl-list data-tl-page-size="60">${listHtml||empty}</div></aside><article class="inbox-reader nws-reader">${bar}${preview&&!memoKind(rowKind(preview))?docket(s,preview.m,preview.c,rowKind(preview)):""}${reader}</article>${contextRail(s,all)}</div></section>`;}
 
 const moneyText=v=>g.TLLuma?.inText(v)??v;
 function trimHead(v){const t=String(v||'').trim();if(t.length<=96)return t;const cut=t.slice(0,96);const at=cut.lastIndexOf(' ');return (at>40?cut.slice(0,at):cut).replace(/[,;:.]$/,'')+'…';}
@@ -152,40 +155,52 @@ function comingUp(s){
     return out;
   }catch(err){return [];}
 }
-function contextRail(s){
+function contextRail(s,bag){
   const club=s.club?.name,panels=[];
   const money=v=>{try{return g.TLManagerLife&&g.TLManagerLife.money?g.TLManagerLife.money(Number(v)||0):moneyText(v);}catch(err){return moneyText(v);}};
   const count=v=>Array.isArray(v)?v.length:Object.keys(v||{}).length;
+  const panel=(title,chip,body)=>`<section><h3><span>${e(title)}</span>${chip?`<i class="nws-chip">${e(chip)}</i>`:''}</h3>${body}</section>`;
+  /* What the game says to do next, straight from the career guide. */
+  let task=null;
+  try{task=g.TLGuide&&g.TLGuide.decision?g.TLGuide.decision(s,g.TLCareerClock&&g.TLCareerClock.matchday):null;}catch(err){task=null;}
+  const lg=club?leagueRows(s):null;
   if(club){
-    panels.push(`<section><h3>The club</h3><div class="nws-side-club">${shield(club)}<b>${e(club)}</b></div><dl><div><dt>Funds</dt><dd>${e(money(s.fund))}</dd></div><div><dt>Squad</dt><dd>${(s.roster||[]).length} players</dd></div><div><dt>Today</dt><dd>${e(W.date(s.day))}</dd></div></dl></section>`);
+    const own=lg?lg.rows.find(r=>r.name===club):null;
+    panels.push(panel('The club',own?`${esc0(own.rank)}${own.rank===1?'ST':own.rank===2?'ND':own.rank===3?'RD':'TH'}`:'',`<div class="nws-side-club">${shield(club)}<b>${e(club)}</b></div><dl><div><dt>Funds</dt><dd>${e(money(s.fund))}</dd></div><div><dt>Squad</dt><dd>${(s.roster||[]).length} players</dd></div><div><dt>Today</dt><dd>${e(W.date(s.day))}</dd></div></dl>`));
   }else{
     const home=String(s.profile?.circumstances?.home||'').trim();
     const district=String(s.profile?.district||s.profile?.place||'').trim();
     const rows=[['Cash',money(s.cash)],['Home',home?home.charAt(0).toUpperCase()+home.slice(1):''],['District',district],['Today',W.date(s.day)]].filter(r=>r[1]!==''&&r[1]!=null);
-    if(rows.length)panels.push(`<section><h3>Your footing</h3><dl>${rows.map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></section>`);
+    if(rows.length)panels.push(panel('Your footing',money(s.cash),`<dl>${rows.map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>`));
   }
-  /* What the game says to do next, straight from the career guide. */
-  let task=null;
-  try{task=g.TLGuide&&g.TLGuide.decision?g.TLGuide.decision(s,g.TLCareerClock&&g.TLCareerClock.matchday):null;}catch(err){task=null;}
-  if(task&&task[1])panels.push(`<section><h3>Next step</h3><div class="nws-side-step"><b>${e(task[1])}</b><span>${e(task[2]||"")}</span></div></section>`);
+  if(task&&task[1]){
+    panels.push(panel('Next step','READY',`<div class="nws-side-step"><b>${e(task[1])}</b><span>${e(task[2]||'')}</span></div>`));
+  }
   const fx=club?nextFixture(s):null;
   if(fx){
     const home=fx.host===club,opp=home?fx.team:fx.host,gap=Number(fx.day)-s.day;
-    panels.push(`<section><h3>Next fixture</h3><div class="nws-side-fixture"><small>${home?'Home':'Away'}</small><b>${e(opp)}</b><span>${e(W.date(fx.day))} · ${gap<=0?'today':gap===1?'tomorrow':`in ${gap} days`}</i></div></section>`);
+    panels.push(panel('Next fixture',gap<=0?'TODAY':`${gap}D`,`<div class="nws-side-fixture"><small>${home?'Home':'Away'}</small><b>${e(opp)}</b><span>${e(W.date(fx.day))}</span></div>`));
   }
-  const lg=club?leagueRows(s):null;
   if(lg){
     const rowsShown=lg.rows.filter(r=>r.name===club||lg.rows.indexOf(r)<2).slice(0,3);
-    panels.push(`<section><h3>League table</h3><ol>${rowsShown.map(r=>`<li${r.name===club?' class="is-own"':''}><span>${esc0(r.rank)}</span><b>${e(r.name)}</b><em>${esc0(r.pts)}</em></li>`).join('')}</ol></section>`);
+    panels.push(panel('League table',lg.nation,`<ol>${rowsShown.map(r=>`<li${r.name===club?' class="is-own"':''}><span>${esc0(r.rank)}</span><b>${e(r.name)}</b><em>${esc0(r.pts)}</em></li>`).join('')}</ol>`));
   }else if(!club){
     const sent=count(s.jobApplications)+count(s.applications),talks=(s.interviewQueue||[]).length,offers=count(s.approached);
     panels.push(sent||talks||offers
-      ?`<section><h3>Job search</h3><dl><div><dt>Applied</dt><dd>${sent}</dd></div><div><dt>Interviews</dt><dd>${talks}</dd></div><div><dt>Offers</dt><dd>${offers}</dd></div></dl></section>`
-      :`<section><h3>Job search</h3><p class="nws-side-note">Nothing sent yet. Vacancies appear on the Career desk.</p></section>`);
+      ?panel('Job search',`${sent+talks+offers}`,`<dl><div><dt>Applied</dt><dd>${sent}</dd></div><div><dt>Interviews</dt><dd>${talks}</dd></div><div><dt>Offers</dt><dd>${offers}</dd></div></dl>`)
+      :panel('Job search','','<p class="nws-side-note">Nothing sent yet. Vacancies appear on the Career desk.</p>'));
   }
   const ahead=comingUp(s);
   if(ahead.length){
-    panels.push(`<section><h3>Coming up</h3><ol class="nws-side-agenda">${ahead.map(x=>`<li><b>${e(x.title)}</b><span>${e(x.when)}</span></li>`).join('')}</ol></section>`);
+    panels.push(panel('Coming up',`${ahead.length}`,`<ol class="nws-side-agenda">${ahead.map(x=>`<li><b>${e(x.title)}</b><span>${e(x.when)}</span></li>`).join('')}</ol>`));
+  }
+  /* The bag, by desk: what is actually in the post, counted from the mail. */
+  if(bag&&bag.length){
+    const by={};
+    for(const x of bag){const k=deskOf((()=>{try{return g.TLInboxNewsroom?.kind?g.TLInboxNewsroom.kind(x.m,x.c,{isTrial}):'';}catch(err){return '';}})());by[k]=(by[k]||0)+1;}
+    const name={office:'Club office',media:'Media',recruitment:'Recruitment',career:'Appointments',matchday:'Matchday'};
+    const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div><dt>${e(name[k]||k)}</dt><dd>${n}</dd></div>`).join('');
+    panels.push(panel('The bag',`${bag.length}`,`<dl>${rows}</dl>`));
   }
   if(!panels.length)return '';
   return `<aside class="nws-context" aria-label="Your club at a glance">${panels.join('')}</aside>`;
