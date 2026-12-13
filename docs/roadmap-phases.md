@@ -100,7 +100,7 @@ own their club.*
       `test/event-deck.test.cjs` covers both halves: no goal, no event; choose the goal, and the
       knock arrives.
 
-## Phase 2 — the inbox is the spine (in progress)
+## Phase 2 — the inbox is the spine (done: `266d333`, `this pass`)
 
 - [x] Skipped matchdays now report themselves: `TLLeagueMatchday.absent()` reads the scoreline
       from the league table's own row before and after the day, writes one note, never repeats
@@ -115,9 +115,21 @@ own their club.*
       an unknown sender falls back to the Manager's Office. `test/inbox-buttons.test.cjs` holds one
       real letter per sender and asserts every page is a real page in `manager-desk` and every
       command a real `case` in `manager-life`.
-- [ ] Club-level inbox: transfer bids, board notes and press requests currently arrive from
+- [x] Club-level inbox: transfer bids, board notes and press requests currently arrive from
       several desks with different shapes — one envelope, one action vocabulary.
-- [ ] Mail retention already prunes; add "mark all read" and a search that spans topics.
+      `src/mail-envelope.js` (`TLMailEnvelope`): `write()` is the one writer (the transfer desk,
+      the press office and the boardroom now use it), `normalise()` gives every letter the same
+      nine fields (`id, day, from, shelf, kind, subject, text, reply, action`) whether it was
+      written before or after the envelope, and `buttons()` is the one action vocabulary as data
+      (accept/decline, pressAnswer, bidReply, answer, neighbourChoice, or a page). A live transfer
+      bid is now answerable from the letter itself (`bidReply accept|id` / `reject|id`); a settled
+      offer opens the job market and a finished press request opens the news desk instead of
+      leaving nothing to press. `test/mail-envelope.test.cjs` (3).
+- [x] Mail retention already prunes; add "mark all read" and a search that spans topics.
+      `mailAllRead` (`manager-life`, offered from the inbox filter bar while anything is unread,
+      allowed to retired managers) clears the bag; the inbox search now reads the subject, the
+      topic, the shelf and the page as well as sender and text, so `transferbid`, `governance` or
+      `bid for` all find the right letter. Covered in `test/inbox-buttons.test.cjs`.
 
 ## Phase 3 — the social world is the club's supply chain
 

@@ -14,6 +14,7 @@ const path = require('node:path');
 global.window = globalThis;
 global.TLManagerLife = require('../src/manager-life.js');
 global.TLClubUI = { esc: v => String(v == null ? '' : v), art: () => '', icon: () => '', card: () => '' };
+global.TLCareerEntry = { portrait: () => '<svg aria-label="Portrait"></svg>' };
 global.TLData = require('../src/data.js');
 require('../src/office-organiser.js');
 const O = global.TLOfficeOrganiser;
@@ -149,4 +150,28 @@ test('the letters that can be answered are answered from the inbox itself', () =
 
   const staff = { from: 'Larkspur City', text: 'Opposition report adopted by the head of analysis.' };
   assert.deepEqual(buttons(staff), ['go:career'], 'a staff career letter opens the desk the work lives on');
+});
+
+test('the inbox can be cleared and searched by topic, subject and shelf', () => {
+  const W = require('../src/manager-life.js');
+  let s = W.create({ name: 'Inbox Read', age: 34, gender: 'Female', nation: 'Vasmark', job: 'Unemployed', marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'apply', ambition: 'existing' }, 'inbox-read');
+  W.activate(s);
+  s.mail.unshift({ day: s.day, from: 'Transfer desk', topic: 'transferBid', subject: 'Bid for Rui Sallo', text: 'Larkspur City offered L4,000 for Rui Sallo.' });
+  s.mail.unshift({ day: s.day, from: 'Board secretary', text: 'The board meets next week.' });
+  O.ensureMailIds(s);
+
+  const all = O.inbox(s, {});
+  assert.match(all, /data-life="mailAllRead"/, 'an unread inbox offers to clear it');
+
+  const bid = O.inbox(s, { query: 'transferbid' });
+  assert.match(bid, /Rui Sallo/, 'a topic can be searched');
+  assert.doesNotMatch(bid, /The board meets next week/, 'and the other letter drops out');
+  const shelf = O.inbox(s, { query: 'governance' });
+  assert.match(shelf, /The board meets next week/, 'a shelf can be searched');
+  const subject = O.inbox(s, { query: 'bid for' });
+  assert.match(subject, /Rui Sallo/, 'so can the subject line');
+
+  const read = W.act(s, 'mailAllRead');
+  assert.ok(read.mail.every(m => m.opened), 'mark all read marks everything read');
+  assert.doesNotMatch(O.inbox(read, {}), /data-life="mailAllRead"/, 'and the offer disappears when there is nothing unread');
 });

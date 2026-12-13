@@ -436,10 +436,38 @@ shipping a button that does nothing. It also pins the answers that live in the i
 interview priorities, press answers, the founders' invitation and the staff desk. 573 tests,
 9,567.8 KiB.
 
+### 18. One envelope, one vocabulary (closed)
+Phase 2's remaining two bullets. Club mail was written by three desks in three shapes -
+`topic:'transferBid'` from the transfer market, a bare `pressConferenceId` from the press office,
+plain text from the boardroom - and answered by three branches of the inbox, so a bid letter could
+not be answered where it was read.
+
+- `src/mail-envelope.js` (`TLMailEnvelope`) is now the single writer and reader:
+  `write(s, letter)` keeps every legacy field (so nothing that reads `topic`, `offerClub`,
+  `pressConferenceId`, `playerId` breaks) and adds `kind` and `reference`; `normalise(s, m)` gives
+  any letter, old or new, the same nine fields (`id, day, from, shelf, kind, subject, text, reply,
+  action`); `buttons(s, m, ctx)` returns the action vocabulary as data instead of markup.
+- `transfer-market.js`, `football-press.js` and `boardroom.js` write through it. The transfer desk
+  stamps each letter with the bid it is about, so a live bid is answerable from the letter itself
+  (`bidReply accept|<id>` / `reject|<id>`) and falls back to the negotiation table once it is not
+  live. A settled offer opens the job market, a finished press request opens the news desk - the
+  two shapes that used to render no button at all.
+- `office-organiser.mailActions` is now a renderer: it asks the envelope for the list and keeps the
+  three attribute-family buttons (player file, kit list, Terrace) that have their own handlers.
+
+The other bullet: `mailAllRead` (a real command in `manager-life`, offered in the inbox filter bar
+while anything is unread, allowed in retirement) clears the bag, and the inbox search now spans
+subject, topic, shelf and page as well as sender and text.
+
+Tests: `test/mail-envelope.test.cjs` (3 - the envelope fields, the desks writing through it, and
+the vocabulary with every command and page checked against `manager-life` and `manager-desk`), plus
+a fourth case in `test/inbox-buttons.test.cjs` for mark-all-read and the wider search. 577 total,
+9,573.8 KiB.
+
 ### Known, not fixed yet
-- Two inbox bullets in Phase 2 remain: one envelope and one action vocabulary for club-level mail
-  (transfer bids, board notes and press requests still arrive from different desks in different
-  shapes), and "mark all read" plus a search that spans topics.
+- The envelope is the writer for the three club-level desks; the other forty-odd senders still
+  write their `mail` objects directly (they carry no `kind` until `normalise` reads them). Moving
+  them onto `write()` is mechanical but touches every module, so it is left for a later pass.
 - A staff post is offered to any manager without a club, not only to the staff ambition: the
   founder can work a backroom desk while his club is being built. Deliberate - it is a job in
   football - but worth watching for a career that drifts there instead of founding.
