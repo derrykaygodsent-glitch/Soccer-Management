@@ -756,7 +756,7 @@
 @media (min-width: 951px) and (max-height: 920px) {
   #homeScreen:has(.fm-tactics-workspace) .fm-instruction-workspace { grid-template-columns: auto minmax(0, 1fr); }
   #homeScreen:has(.fm-tactics-workspace) .fm-instruction-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
-  #homeScreen:has(.fm-tactics-workspace) .fm-instruction-visual { --tac-inst-pitch: clamp(268px, calc(100vh - 450px), 430px); }
+  #homeScreen:has(.fm-tactics-workspace) .fm-instruction-visual { --tac-inst-pitch: clamp(420px, calc(100vh - 330px), 430px); }
 }
 
 /* ---- markers: the jersey owns one card, FM style ------------------------
