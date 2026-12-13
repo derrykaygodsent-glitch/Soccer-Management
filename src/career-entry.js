@@ -422,7 +422,11 @@ const CV_PRESETS=[
  {skin:'Light',face:'Oval',hair:'Swept',beard:'None',accessory:'None'},
  {skin:'Deep',face:'Oval',hair:'Buzz cut',beard:'Moustache',accessory:'None'},
  {skin:'Brown',face:'Round',hair:'Bun',beard:'None',accessory:'Glasses'}];
-const CV_LANGS=['English','Spanish','French','Portuguese','Arabic'];
+/* Languages are the world's own. A manager speaks the tongue of the country they came up in,
+   and the list offers the five football languages a club will ask about. */
+const CV_TONGUES={Avrenne:'Avrenni',Vasmark:'Vasmarki',Caltera:'Calteran',Norvenne:'Norvenni',Belcrest:'Belcresti',Ambara:'Ambari',Kavora:'Kavori',Sondala:'Sondali',Zeyra:'Zeyran',Marenya:'Marenyi',Ardenia:'Ardeni',Costera:'Costeri',Vespara:'Vespan',Islena:'Isleni',Kaitan:'Kaitani',Soraya:'Sorayan',Namsan:'Namsani',Verdanza:'Verdanzi',Altamira:'Altamiri',Pampura:'Pampuri'};
+const cvTongue=name=>CV_TONGUES[name]||'Avrenni';
+const CV_LANGS=['Avrenni','Vasmarki','Calteran','Kaitani','Zeyran'];
 const CV_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const CV_JOB_NOTES={Unemployed:'No club, no salary. You begin with time on your hands.',
  'Former footballer':'A playing career behind you and a name the game already knows.',
@@ -433,7 +437,7 @@ function cvCountry(name){return W.atlas.countries.find(c=>c.name===name)||W.atla
 function cvPlaces(name){return (cvCountry(name).places||[]).map(x=>x.name);}
 function cvAge(){const b=p.dob||{d:14,m:3,y:1998},now=new Date(Date.UTC(2026,6,1));let a=now.getUTCFullYear()-b.y;const m=now.getUTCMonth()+1;if(m<b.m||(m===b.m&&now.getUTCDate()<b.d))a--;return a;}
 function cvSeed(){
- p.lang=p.lang||'English';
+ p.lang=p.lang||cvTongue(p.nation);
  p.homeNation=p.homeNation||p.nation;
  const places=cvPlaces(p.nation);
  if(!p.place||!places.includes(p.place))p.place=places[0]||cvCountry(p.nation).capital;

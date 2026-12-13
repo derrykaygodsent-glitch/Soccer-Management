@@ -33,6 +33,9 @@
     { id: 'oak', name: 'Oakfield Rovers', short: 'OAK', city: 'Oakfield', rep: 68, primary: '#15803d', secondary: '#e9f2e5', gk: '#c084fc', stadium: 'The Acorn', style: 'defend' },
     { id: 'crl', name: 'Cinderlane FC', short: 'CRL', city: 'Cinderlane', rep: 64, primary: '#334155', secondary: '#f97316', gk: '#a3e635', stadium: 'Ember Lane', style: 'counter' }
   ];
+  /* The starter league is one Avrenne division: its clubs are local institutions, so their
+     squads are mostly Avrenne-born with a diaspora from the rest of the world. */
+  for (const club of CLUBS) club.nation = club.nation || 'Avrenne';
 
   // role archetypes: key attributes weighted
   const ARCH = {
@@ -63,7 +66,7 @@
       let drawn;
       do { drawn = PHANTOM_GIVEN[(rnd() * PHANTOM_GIVEN.length) | 0] + ' ' + PHANTOM_FAMILY[(rnd() * PHANTOM_FAMILY.length) | 0]; } while (usedNames.has(drawn));
       usedNames.add(drawn);
-      const who = people.person(club.id + ':person:' + i, { club: club.name || club.id, gender: 'Male' });
+      const who = people.person(club.id + ':person:' + i, { club: club.name || club.id, home: club.nation, gender: 'Male' });
       const name = who.name;
       const base = 6 + club.rep * 0.085; // ~11.4 .. 13.5
       const attrs = {};

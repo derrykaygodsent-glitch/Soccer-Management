@@ -16,7 +16,7 @@ const stories={
 "Kaitan": "Kaitan turned football into an institution: school leagues, university leagues, professional clubs with the tidiest stadiums in the world. Kaijo's academies are laboratories, Renwa's supporters are the loudest in Asia, and the whole country leaves the ground cleaner than it found it.",
 "Soraya": "Soraya's clubs are owned by the companies that built the country and supported by the people who work for them. Ashraf sets the standard, Imranpur plays the fastest football in Asia, and the university league supplies an endless pipeline. The ultras are well funded, well drilled and extremely loud.",
 "Namsan": "Namsan approached football as a national project: statistics, nutrition, academies with dormitories and a plan for every age group. Sehan runs the model, Seorae argues about the budget, and the southern academies recruit from the whole country. The football is disciplined and getting better every season.",
-"Belcrest": "Belcrest has the audience, the money and now the stadiums, and the league grows by a city every year. Duinburg sets the commercial pace, Vandam trains beside the sea, and the academies in Bengal and Kerala take children from villages and put them in school as well as boots. Kanal still plays the old Portuguese game, on grass, all year.",
+"Belcrest": "Belcrest has the audience, the money and now the stadiums, and the league grows by a city every year. Duinburg sets the commercial pace, Vandam trains beside the sea, and the academies at Kanal and Vandam take children from villages and put them in school as well as boots. The old canal-end game is still played on grass, all year.",
 "Verdanza": "Verdanza is the country every academy in the world claims to imitate. The league is rich, the grounds are full and the football is played on the ground at speed with a smile. Salas produces the flair, Roca produces the money, and the drummers in Altos do not stop for half time.",
 "Altamira": "Altamira measures a player by what he does in a tight game on a bad pitch. Alta Mira's grounds are stacked on top of each other, Quiroga produces forwards at a rate the national team depends on, and the coaching schools export ideas as well as players. The rivalry at Sierra is the oldest in the country.",
 "Pampura": "Pampura plays at altitude, in heat and in front of choreography that the rest of the world copies. Pampa sits two and a half thousand metres up, Ibarra rebuilt its clubs as a civic project, and Sosa's supporters treat a match as a performance. The wingers are quick and the coffee is better.",
@@ -134,7 +134,7 @@ const districts=[
 "Vandam's clubs train beside the sea and play through the monsoon with the roof shut.",
 "Meersburg fills the ground for a derby and sings for the rest of the week.",
 "Delfton's academy takes children from villages and puts them in school as well as boots.",
-"Kanal's football is old, Portuguese-flavoured and played on grass all year."
+"Kanal's football is old, canal-flavoured and played on grass all year."
 ],
 [
 "Verdanza runs the league, the video review and the arguments about both.",

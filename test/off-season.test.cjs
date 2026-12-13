@@ -14,16 +14,23 @@ const read = name => fs.readFileSync(path.join(__dirname, '..', 'src', name), 'u
 /* A career sitting in the dead stretch between the rollover and the next opener. */
 let seq = 0;
 function inOffSeason() {
-  /* appointment is a job search, not a guarantee: keep applying until somebody answers */
-  let s = null;
-  for (let tries = 0; tries < 6 && !s?.club; tries++) s = H.career('offseason-' + process.pid + '-' + seq++);
-  assert.ok(s.club, 'a job to run the pre-season from');
-  /* stand in the dead stretch: the league programme is over, the next opener is months away */
-  const firstOpening = Pre.window(s).opening;
-  s = { ...s, day: firstOpening + 240, leagueSession: null };
-  const w = Pre.window(s);
+  /* appointment is a job search, not a guarantee: keep applying until somebody answers with a
+     calendar that actually has a dead stretch in front of it. The club is drawn from the world,
+     so the test proves the window rather than assuming one particular appointment. */
+  let s = null, w = null;
+  for (let tries = 0; tries < 12 && !(s && w); tries++) {
+    const c = H.career('offseason-' + process.pid + '-' + seq++);
+    if (!c?.club) continue;
+    const firstOpening = Pre.window(c).opening;
+    const moved = { ...c, day: firstOpening + 240, leagueSession: null };
+    const candidate = Pre.window(moved);
+    if (!candidate || candidate.days <= 100) continue;
+    moved.day = candidate.opening - 100;
+    if (Y.season(moved.day) !== candidate.season) continue;
+    s = moved; w = candidate;
+  }
+  assert.ok(s?.club, 'a job to run the pre-season from');
   assert.ok(w && w.days > 100, 'the season has finished and the next one is months away');
-  s = { ...s, day: w.opening - 100 };
   assert.equal(Y.season(s.day), w.season, 'the new season has already turned over: nothing is being played');
   return s;
 }

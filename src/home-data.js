@@ -14,7 +14,7 @@
     ['red', 'Halling', '#b53a39', '#f7ebd0'], ['val', 'Valemoor', '#2c7183', '#ccedee'],
     ['crt', 'Creston', '#572b65', '#f4e5f8'], ['elm', 'Elmbrook', '#1e5d42', '#eeefb5'],
     ['lyd', 'Lydden County', '#a43d37', '#f3e4ce'], ['mer', 'Mereford', '#3b567f', '#d3e7f9']
-  ].map(([id, name, primary, secondary]) => ({ id, name, primary, secondary, short: id.toUpperCase() }));
+  ].map(([id, name, primary, secondary]) => ({ id, name, nation: 'Avrenne', primary, secondary, short: id.toUpperCase() }));
   const clubs = Object.fromEntries([...D.CLUBS, ...local].map(c => [c.id, c]));
   const f = (date, venue, opponent, comp, score = null, stage = '') => ({
     id: `${new Date(date).toISOString().slice(0, 10)}-${opponent}`, date, venue, opponent, comp, score, stage

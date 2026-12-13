@@ -99,10 +99,10 @@ test('scout reports and transfer drafts do not spend cash; budget adjustments pr
 });
 
 test('planning changes validate known identifiers and preserve the cup fixture',()=>{
-  const state=S.normalize({offers:{fake:10,marin:-1},focus:[{id:'portugal',region:'unlisted'}],sheet:[{toString:null},'rvr_11','rvr_17','rvr_17'],budgetShift:'21000'});
+  const state=S.normalize({offers:{fake:10,marin:-1},focus:[{id:'vasmark',region:'unlisted'}],sheet:[{toString:null},'rvr_11','rvr_17','rvr_17'],budgetShift:'21000'});
   assert.deepEqual(state.offers,{});assert.deepEqual(state.focus,[]);assert.equal(state.budgetShift,0);
   assert.equal(state.sheet[0],null);assert.equal(state.sheet[1],null);assert.equal(state.sheet[2],'rvr_17');assert.equal(state.sheet[3],null);
-  const focus={id:'test-focus',region:'Finland',pos:'CM',priority:'High'};
+  const focus={id:'test-focus',region:'Africa',pos:'CM',priority:'High'};
   let s=S.reduce(state,'focus-put',focus);assert.deepEqual(s.focus,[focus]);
   s=S.reduce(s,'focus-put',{...focus,priority:'Low'});assert.equal(s.focus[0].priority,'Low');
   s=S.reduce(s,'focus-delete',focus.id);assert.deepEqual(s.focus,[]);

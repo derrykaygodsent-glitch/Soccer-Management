@@ -27,6 +27,22 @@ nations, the settlements, the club names, the flags and the naming traditions ar
   which `scripts/seed-atlas.cjs` generates from the atlas: 2,880 people, twenty-four per founding
   club plus twenty-four trialists per nation, with nation and club independent by design.
 
+## The starter club office
+
+`src/club-data.js` is the snapshot behind the club-office screens, and it reads the same world as
+everything else. Its nationality table is built from the atlas, so a code printed beside a player
+is one of the twenty nations; scouting prospects are generated per club (`prospects` in the module)
+rather than listed by hand, and the name follows the club's country; the scouting regions are the
+five continents the world map pins; the leagues in focus are Vasmarki, Norvenne and Ambaran; and
+the starter club plays in Avrenne. Its squads come from `data.js`, so they are mixed the same way.
+
+One bug is worth recording because it hid the diaspora rule. `clubNation()` in `world-people.js`
+returned a country code when it was handed a club id, but the country *name* when it was handed a
+club name — and squads are built from names. `heritage()` then weighted an unknown key and fell
+back to the whole world, so every named club fielded a squad with no local majority at all: a
+Vasmarki club could field no Vasmarki. Named clubs now resolve to a code, `genSquad` passes the
+club's country as `home`, and the 55/20/25 weighting holds for every club in the game.
+
 ## Current field and future structure
 
 The field is real: nineteen clubs per nation, sixteen per national league plus the open twentieth

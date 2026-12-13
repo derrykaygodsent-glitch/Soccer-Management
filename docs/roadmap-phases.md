@@ -193,8 +193,22 @@ with them. This pass replaced the content, not the queue:
 - [x] Fixes the rebuild exposed: a pre-season opponent draw that could loop for ever on a league
   whose size shared a factor with its stride; appointments offered at clubs with no fixtures left;
   scouting and trial gates that used a player's nationality instead of the country he plays in.
-- [ ] Left for a later pass: the legacy club-office demo (`src/club-data.js`) still carries its own
-  placeholder squads and staff names; it is not reachable from the career hubs.
+- [x] The legacy club-office demo (`src/club-data.js`) stopped carrying real football: its
+  nationality table is the atlas, its scouting prospects are generated from atlas clubs (name
+  follows the club's country), its scouting regions are the five continents, its three foreign
+  league tables are Vasmarki, Norvenne and Ambaran, and the starter club plays in Avrenne. The
+  `England` fallbacks in `club-identity.js` and `club-inbox.js` read the club's nation instead.
+- [x] A diaspora bug the cleanup exposed: `clubNation()` in `world-people.js` returned a country
+  *name* for named clubs but a *code* elsewhere, so "most of the squad is local" silently became
+  "none of it is" — a Vasmarki club fielded no Vasmarki. It now resolves to a code, `genSquad`
+  passes the club's country as `home`, and a founding club reads 55% local again.
+- [x] Words that were still real: Belcrest's copy no longer names real regions or a real language,
+  the manager's spoken language comes from the invented world, six atlas club names that echoed
+  real geography (a river, a mountain range, two plains, a blossom, a trade route) were renamed,
+  and the catalogue migration, `src/world-players.json` and `docs/crest-preview.html` were
+  regenerated from the atlas afterwards.
+- [x] `test/off-season.test.cjs` proves the dead stretch on whatever club the harness appoints
+  instead of assuming one particular appointment, which is what made it flaky.
 
 ## Housekeeping
 

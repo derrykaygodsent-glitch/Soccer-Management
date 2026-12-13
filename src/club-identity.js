@@ -18,7 +18,7 @@
   }
   function people(c){
     const cap=C.players[C.leaders.captain], vice=C.players[C.leaders.vice];
-    return `<section class="cc-panel"><h2 class="cc-panel-title">${link('staff','Key people','overview',null,'text')}</h2>${[['Manager',H.manager],['Captain',cap.name,cap.id],['Vice-captain',vice.name,vice.id]].map(([role,name,id])=>`<div class="cc-person"><span>${esc(role)}</span>${avatar(c,name,id)}<div>${id?player(id):link('staff',name,'overview',null,'text',false)}<p class="cc-muted">${id?esc(C.nation[C.players[id].nation]):'England'}</p></div></div>`).join('')}</section>`;
+    return `<section class="cc-panel"><h2 class="cc-panel-title">${link('staff','Key people','overview',null,'text')}</h2>${[['Manager',H.manager],['Captain',cap.name,cap.id],['Vice-captain',vice.name,vice.id]].map(([role,name,id])=>`<div class="cc-person"><span>${esc(role)}</span>${avatar(c,name,id)}<div>${id?player(id):link('staff',name,'overview',null,'text',false)}<p class="cc-muted">${id?esc(C.nation[C.players[id].nation]):esc(C.club.nation)}</p></div></div>`).join('')}</section>`;
   }
   function rivalries(c){
     return `<section class="cc-panel">${head('Rivalries')}<div>${C.club.rivals.map(([name,ids])=>`<div><h3 class="cc-eyebrow">${esc(name)}</h3><p>${ids.map(id=>btn(H.clubs[id].name,'rival',id,{kind:'text'})).join('<span class="cc-muted"> · </span>')}</p></div>`).join('')}</div></section>`;

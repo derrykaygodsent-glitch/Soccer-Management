@@ -96,7 +96,7 @@
     ['ZEY', 'Zeyra', 'Zeyran', 'Africa',
       { bg: '#0f7a4a', emblem: 'crescent', emblemColor: '#f4efe4' },
       ['Sarim', 'Ashar', 'Rifsa', 'Khemt', 'Marzouk'],
-      ['Crescent United', 'Desert Wind FC', 'Kasbah Rovers', 'Moonlight Athletic', 'Silver Sands'],
+      ['Crescent United', 'Desert Wind FC', 'Sandstone Rovers', 'Moonlight Athletic', 'Silver Sands'],
       [
         ['Zeyd', ['Amir', 'Bilal', 'Faris', 'Hamza', 'Idris', 'Karim', 'Samir', 'Yusuf'], ['Zeyd', 'Amin', 'Barakat', 'Haddad', 'Khalil', 'Mansour', 'Nasser', 'Saleh']],
         ['Ashar', ['Anwar', 'Faisal', 'Jamil', 'Nabil', 'Omar', 'Rashid', 'Tariq', 'Walid'], ['Ashar', 'Bouzid', 'Cherif', 'Draoui', 'El Amrani', 'Ghali', 'Meziane', 'Rahmani']],
@@ -152,7 +152,7 @@
     ['KAI', 'Kaitan', 'Kaitani', 'Asia',
       { bg: '#f4efe4', emblem: 'disc', emblemColor: '#c8102e' },
       ['Kaijo', 'Renwa', 'Saiten', 'Mizuho', 'Hanyu'],
-      ['Eastern Light United', 'Sakura Rovers', 'Iron Bell FC', 'Riverport Athletic', 'Jade Sporting'],
+      ['Eastern Light United', 'Petal Rovers', 'Iron Bell FC', 'Riverport Athletic', 'Jade Sporting'],
       [
         ['Kai', ['Akio', 'Daiki', 'Haru', 'Isamu', 'Kenji', 'Ryo', 'Takeshi', 'Yuto'], ['Kai', 'Aoki', 'Fujii', 'Hasegawa', 'Ikeda', 'Mori', 'Nakamura', 'Sato']],
         ['Ren', ['Cheng', 'Feng', 'Jian', 'Liang', 'Min', 'Qiang', 'Wei', 'Xin'], ['Ren', 'Chen', 'Gao', 'Huang', 'Lin', 'Sun', 'Wang', 'Zhou']],
@@ -170,7 +170,7 @@
     ['NAM', 'Namsan', 'Namsani', 'Asia',
       { bg: '#f4efe4', emblem: 'crescent', emblemColor: '#c8102e', inner: '#1b2a6b' },
       ['Sehan', 'Seorae', 'Hanju', 'Badae', 'Cheon'],
-      ['Han River United', 'Steel Tiger FC', 'Morning Calm Rovers', 'Bayfront Athletic', 'Summit Sporting'],
+      ['Longwater United', 'Steel Tiger FC', 'Morning Calm Rovers', 'Bayfront Athletic', 'Summit Sporting'],
       [
         ['Nam', ['Dong-hyun', 'Jae-won', 'Ji-ho', 'Min-su', 'Sang-ho', 'Seok-jin', 'Tae-yang', 'Woo-jin'], ['Nam', 'Bae', 'Cho', 'Han', 'Kang', 'Ryu', 'Seo', 'Yoon']],
         ['Seo', ['Chan-woo', 'Eun-sik', 'Hyun-woo', 'Joon-ho', 'Kyu-min', 'Sung-min', 'Yong-hwan', 'Young-ho'], ['Seo', 'Ahn', 'Choi', 'Jang', 'Kim', 'Lim', 'Park', 'Shin']],
@@ -189,7 +189,7 @@
     ['ALT', 'Altamira', 'Altamiran', 'South America',
       { bands: ['#c8102e', '#f4efe4', '#c8102e'], dir: 'h', emblem: 'sun', emblemColor: '#f0b429' },
       ['Alta Mira', 'Quiroga', 'Pena', 'Cordil', 'Sierra'],
-      ['High Range United', 'Andean FC', 'Silver Road Rovers', 'Condor Athletic', 'Miners United'],
+      ['High Range United', 'Cordil FC', 'Silver Road Rovers', 'Condor Athletic', 'Miners United'],
       [
         ['Alta', ['Alonso', 'Camilo', 'Diego', 'Esteban', 'Joaquin', 'Leonardo', 'Sebastian', 'Tomas'], ['Alta', 'Araya', 'Caceres', 'Fuentes', 'Leiva', 'Munoz', 'Rojas', 'Valdes']],
         ['Quiro', ['Bolivar', 'Cristobal', 'Efrain', 'Gonzalo', 'Hernan', 'Ivan', 'Rodrigo', 'Ulises'], ['Quiro', 'Aguirre', 'Bustos', 'Cortes', 'Escobar', 'Guzman', 'Pizarro', 'Vergara']],
@@ -198,7 +198,7 @@
     ['PAM', 'Pampura', 'Pampuran', 'South America',
       { bands: ['#6ea3d8', '#f4efe4', '#6ea3d8'], dir: 'h', emblem: 'sun', emblemColor: '#c8102e' },
       ['Pampa', 'Ibarra', 'Sosa', 'Rio Claro', 'Estancia'],
-      ['Pampas Rovers', 'Estrella FC', 'Southern Cross United', 'Tidewater Athletic', 'Horizon Sporting'],
+      ['Meadowline Rovers', 'Estrella FC', 'Southern Cross United', 'Tidewater Athletic', 'Horizon Sporting'],
       [
         ['Pam', ['Alfredo', 'Bautista', 'Ceferino', 'Domingo', 'Eusebio', 'Hipolito', 'Nazareno', 'Ramon'], ['Pam', 'Acuna', 'Benitez', 'Cejas', 'Duarte', 'Gimenez', 'Ortiz', 'Zabala']],
         ['Ibar', ['Ariel', 'Claudio', 'Enzo', 'Franco', 'Ivan', 'Joaquin', 'Lautaro', 'Santiago'], ['Ibar', 'Barrios', 'Cordero', 'Diaz', 'Figueroa', 'Ledesma', 'Peralta', 'Soria']],
@@ -229,9 +229,9 @@
   const extra = {
     Ambara: ['Twilight Rovers', 'Unity FC', 'Cape Athletic'],
     Ardenia: ['Foundry United', 'Lakeside FC', 'Crown Athletic'],
-    Kaitan: ['Lantern United', 'Silk Road FC', 'Harbour Bell Athletic'],
+    Kaitan: ['Lantern United', 'Silkgate FC', 'Harbour Bell Athletic'],
     Vasmark: ['Longnight United', 'North Sound FC', 'Icefield Athletic'],
-    Verdanza: ['Bandeira FC', 'Colina United', 'Amazonia Athletic'],
+    Verdanza: ['Bandeira FC', 'Colina United', 'Canopy Athletic'],
     Caltera: ['Bella Costa FC', 'Stone Pine United', 'Aurelia Athletic'],
   };
   for (const c of countries) {

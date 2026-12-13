@@ -39,18 +39,18 @@ with names(code,name) as (values
   ('AMB','Africa','Golden Coast United|Ironbark Rovers|Saltmarket Athletic|Harbour Guild|Freedom Stars'),
   ('KAV','Africa','Green Forest United|Leopard Rovers|Timberhill Athletic|Forest Blade FC|Ironwood Sporting'),
   ('SON','Africa','Savannah United|Red Dust Rovers|Acacia Athletic|Longhorn FC|Sunstone Sporting'),
-  ('ZEY','Africa','Crescent United|Desert Wind FC|Kasbah Rovers|Moonlight Athletic|Silver Sands'),
+  ('ZEY','Africa','Crescent United|Desert Wind FC|Sandstone Rovers|Moonlight Athletic|Silver Sands'),
   ('MAR','Africa','Highland Rovers|Coffee Belt United|Lakeview Athletic|Stonegate FC|Highland Stars'),
   ('ARD','North America','Liberty United|Steelport Athletic|Ironline FC|Northshore Rovers|Harborview Sporting'),
   ('COS','North America','Gulf Coast United|Sunbelt FC|Palmetto Rovers|Silver Bay Athletic|Coral Sporting'),
   ('VES','North America','Prairie United|Iron Rail FC|Cattlemen Rovers|Big Sky Athletic|Wheatfield Sporting'),
   ('ISL','North America','Island Star FC|Tradewind United|Reef Rovers|Coral Coast Athletic|Palmline Sporting'),
-  ('KAI','Asia','Eastern Light United|Sakura Rovers|Iron Bell FC|Riverport Athletic|Jade Sporting'),
+  ('KAI','Asia','Eastern Light United|Petal Rovers|Iron Bell FC|Riverport Athletic|Jade Sporting'),
   ('SOR','Asia','Monsoon United|Spice Route FC|Royal Lotus|Templegate Rovers|Tiger Athletic'),
-  ('NAM','Asia','Han River United|Steel Tiger FC|Morning Calm Rovers|Bayfront Athletic|Summit Sporting'),
+  ('NAM','Asia','Longwater United|Steel Tiger FC|Morning Calm Rovers|Bayfront Athletic|Summit Sporting'),
   ('VER','South America','Verde United|Coffee Mountain FC|Emerald Rovers|Plata Athletic|Old Harbour Sporting'),
-  ('ALT','South America','High Range United|Andean FC|Silver Road Rovers|Condor Athletic|Miners United'),
-  ('PAM','South America','Pampas Rovers|Estrella FC|Southern Cross United|Tidewater Athletic|Horizon Sporting')
+  ('ALT','South America','High Range United|Cordil FC|Silver Road Rovers|Condor Athletic|Miners United'),
+  ('PAM','South America','Meadowline Rovers|Estrella FC|Southern Cross United|Tidewater Athletic|Horizon Sporting')
 ), tribes(code,idx,givens,fams) as (values
   ('VAS',1,'Aksel|Bjorn|Einar|Halvor|Ivar|Kasper|Leif|Sigurd','Halvorsen|Bergstrom|Eik|Lund|Nordby|Rask|Strand|Vik'),
   ('VAS',2,'Anders|Dag|Frode|Gunnar|Jens|Magnus|Ole|Torbjorn','Aasen|Dahl|Fjell|Hauge|Moen|Sandvik|Solberg|Thorsen'),

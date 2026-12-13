@@ -89,8 +89,14 @@
     if (!club) return countries[hash(seed) % countries.length].code;
     const m = /^([A-Z]{3})-/.exec(club);
     if (m && byCode[m[1]]) return m[1];
+    const direct = nationOf(club);
+    if (direct) return direct;
+    /* `atlas.clubNation` is keyed by club name and holds the nation's name, so it has to be
+       resolved back to a code: every caller expects a code, and heritage weights are keyed by
+       one. Returning the name here made a named club fall back to a random country, which is
+       how a Vasmarki club ended up with no Vasmarki in it. */
     const named = atlas.clubNation;
-    if (named && named[club]) return named[club];
+    if (named && named[club]) { const code = nationOf(named[club]); if (code) return code; }
     const c = countries.find(c => (c.members || []).some(x => x.name === club));
     if (c) return c.code;
     return countries[hash(String(club) + (seed || '')) % countries.length].code;
@@ -100,7 +106,9 @@
   function person(seed, opts) {
     opts = opts || {};
     const rnd = rand(seed);
-    const club = clubNation(opts.club, seed);
+    /* `home` is where the club plays, `club` is its name; a named club resolves through the
+       atlas, and a caller that only knows the country can say so directly. */
+    const club = clubNation(opts.home || opts.club, seed);
     const from = nationOf(opts.nation) || heritage(club, rnd);
     const tribes = nationTribes[from];
     const tribe = opts.tribe ? (tribes.find(t => t.tribe === opts.tribe) || pick(rnd, tribes)) : pick(rnd, tribes);

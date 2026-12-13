@@ -130,7 +130,7 @@ function realReport(team, host, venue) {
       try { table = (Object.values((window.W && W.district) || {})[0] || []).map(r => r.name || r.club).filter(Boolean).slice(0, 4); } catch {}
       return { club: s.club?.name || '', stadium: s.club?.stadium || '', table };
     });
-    const names = ['Nordhavn', 'Vasmark', 'Isvik', 'Porto'];
+    const names = ['Nordhavn', 'Vasmark', 'Isvik', 'Trolldal'];
     const table = (who.table.length ? who.table : names).concat(names).slice(0, 4);
     const report = realReport(who.club || table[1], table[0], who.stadium || '');
     console.log('match letter:', report.title, '|', report.story?.paragraphs?.length, 'paragraphs');
@@ -139,7 +139,7 @@ function realReport(team, host, venue) {
       const arr = JSON.parse(localStorage.getItem(K) || '[]');
       const s = arr[arr.length - 1];
       const day = s.day, club = s.club?.name || '';
-      let table = ['Nordhavn', 'Vasmark', 'Isvik', 'Porto'];
+      let table = ['Nordhavn', 'Vasmark', 'Isvik', 'Trolldal'];
       try {
         const found = Object.values((window.W && W.district) || {})[0] || [];
         table = found.map(r => r.name || r.club).filter(Boolean).slice(0, 4).concat(table).slice(0, 4);

@@ -22,7 +22,7 @@ const lum = hex => {
 };
 
 const NAMES = ['Akoma United', 'Kumasi Corinthians', 'Doba Harbour', 'Asempa Athletic', 'Kay FC',
-  'Ironhollow United', 'Founders FC', 'Techiman City', 'Cape Coast Rovers', 'Obuasi Gold', 'Accra Lions',
+  'Ironhollow United', 'Founders FC', 'Kilnvale City', 'Cape Athletic', 'Sunstone Sporting', 'Golden Coast United',
   'Tandri Rovers', 'Selo Eleven', 'Volta Rangers', 'Bolgatanga Stars', 'Ho Dynamos'];
 
 test('a club wears the same arms every time, and no two clubs wear the same', () => {
