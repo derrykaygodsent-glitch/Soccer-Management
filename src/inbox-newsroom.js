@@ -570,8 +570,12 @@
     const body = [...bodyOf(m.text, title), ...(report.body || [])];
     const extra = deskBlocks(s, m, 'document');
     const pub = publication(m, clubName(s), c[2]);
+    /* The opening letter is the club-less manager's first look at the district:
+       it carries the ground the season will be played on. */
+    const opening = !clubName(s) && /^Your (founders|manager)/i.test(String(m.text || ''));
     return `${brand({ pub, section: sectionOf(m, 'document', c), date: dayText(m, H), pager: it.pager, accent: 'Manager’s copy', kind: 'document' })}
       ${headlineBlock({ title })}
+      ${opening ? photo('ground', title, 'The district ground', H, `Season ${1 + Math.floor(Number(m.day || 0) / 364)}`) : ''}
       <div class="nws-body"><div class="nws-prose"><dl class="nws-memo"><div><dt>From</dt><dd>${esc(m.from)}</dd></div><div><dt>To</dt><dd>${esc(s.profile?.name || 'The manager')}</dd></div><div><dt>Received</dt><dd>${esc(dayText(m, H))}</dd></div></dl>${prose(body.length ? body : extra.sections.length ? [] : sentences(m.text), H)}${article(extra.sections, H)}</div><aside class="nws-rail">${factList(report.facts, H)}</aside></div>
       ${actions(it)}${relatedPanel(it, H)}`;
   }

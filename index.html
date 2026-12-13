@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="2c49117196534ee8ffe4">
+  <meta name="tl-build" content="7123cae65c3be8137115">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -17609,7 +17609,7 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   padding-left: 14px;
 }
 .nws-room[data-skin="stitch"] .mail-layout .st-rows .st-row:focus-visible {
-  outline: 1px solid var(--sk-red);
+  outline: 1px solid var(--sk-variant);
   outline-offset: -1px;
 }
 .nws-room[data-skin="stitch"] .st-kick {
@@ -17794,6 +17794,7 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   border-radius: 6px;
   background: var(--sk-low);
 }
+.nws-room[data-skin="stitch"] .st-sheet .nws-docket { border: 1px solid var(--sk-outline) !important; }
 .nws-room[data-skin="stitch"] .st-meta div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .nws-room[data-skin="stitch"] .st-meta dt {
   margin: 0;
@@ -18167,6 +18168,56 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   letter-spacing: .6px;
   text-transform: uppercase;
 }
+
+/* The slip under the headline already carries From / To / Received, so a letter
+   that prints its own routing would say it twice. */
+.nws-room[data-skin="stitch"] .st-sheet .nws-memo { display: none; }
+
+/* Official letters are articles here, not cream stationery: the same page, the
+   same serif subject, the same slip under it, the same 15/24 body. */
+.nws-room[data-skin="stitch"] .st-sheet .nws-doc { display: block; max-width: none; padding: 0; border: 0; border-radius: 0; background: none; }
+.nws-room[data-skin="stitch"] .st-sheet .nws { background: none; }
+.nws-room[data-skin="stitch"] .st-sheet .nws--board { padding: 0; background: none; }
+/* the article sits on the page, not on a warmer panel of its own */
+.nws-room[data-skin="stitch"] .st-page { background: none !important; }
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--sk-ink);
+}
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper-head,
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper-sign { display: none; }
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper-ref {
+  margin: 0 0 10px;
+  color: var(--sk-muted);
+  font: 500 10px/14px var(--sk-mono);
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+.nws-room[data-skin="stitch"] .st-sheet .nws-doc .nws-paper-subject {
+  margin: 0;
+  color: var(--sk-ink);
+  font: 700 40px/44px var(--sk-serif);
+  letter-spacing: -.5px;
+}
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper-meta { display: none; }
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper-body { margin-top: 22px; }
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper-body p,
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper-body p:first-child {
+  margin: 0 0 16px;
+  color: var(--sk-variant);
+  font: 400 15px/24px var(--sk-sans);
+}
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper .nws-panel h2 { color: var(--sk-muted); }
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper .nws-facts > div { border-bottom-color: var(--sk-outline); }
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper .nws-facts dt { color: var(--sk-muted); }
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper .nws-facts dd { color: var(--sk-ink); }
+.nws-room[data-skin="stitch"] .st-sheet .nws-paper .nws-rail { display: block; padding: 0; border: 0; }
 
 /* ---------------------------------------------------------------------------
    The calendar desk: one diary for the football, the career and the home.
@@ -33238,8 +33289,12 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds};
     const body = [...bodyOf(m.text, title), ...(report.body || [])];
     const extra = deskBlocks(s, m, 'document');
     const pub = publication(m, clubName(s), c[2]);
+    /* The opening letter is the club-less manager's first look at the district:
+       it carries the ground the season will be played on. */
+    const opening = !clubName(s) && /^Your (founders|manager)/i.test(String(m.text || ''));
     return `${brand({ pub, section: sectionOf(m, 'document', c), date: dayText(m, H), pager: it.pager, accent: 'Manager’s copy', kind: 'document' })}
       ${headlineBlock({ title })}
+      ${opening ? photo('ground', title, 'The district ground', H, `Season ${1 + Math.floor(Number(m.day || 0) / 364)}`) : ''}
       <div class="nws-body"><div class="nws-prose"><dl class="nws-memo"><div><dt>From</dt><dd>${esc(m.from)}</dd></div><div><dt>To</dt><dd>${esc(s.profile?.name || 'The manager')}</dd></div><div><dt>Received</dt><dd>${esc(dayText(m, H))}</dd></div></dl>${prose(body.length ? body : extra.sections.length ? [] : sentences(m.text), H)}${article(extra.sections, H)}</div><aside class="nws-rail">${factList(report.facts, H)}</aside></div>
       ${actions(it)}${relatedPanel(it, H)}`;
   }
