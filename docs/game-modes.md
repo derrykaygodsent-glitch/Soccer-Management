@@ -44,7 +44,7 @@ a real transfer window.
 
 ---
 
-## 2. Find a Job in Football — the staff game (designed, not built)
+## 2. Find a Job in Football — the staff game
 
 **Day one.** Employed by a club, but not as the manager: an analyst, a scout, a youth coach.
 You have a desk, a boss and no authority.
@@ -61,9 +61,12 @@ were adopted, and the club's results in the games your work touched.
 is the point. This is the deliberate slow road into `apply`: you arrive at a vacancy with a
 reputation built rather than claimed.
 
-**Status.** Needs a `staff` career mode (work items, adoption, blame). The ambition card already
-says so honestly ("Begins the manager route on the same road"). Until then it plays as
-`unemployed` with a better reputation.
+**Status.** Built (`src/staff-career.js`, `TLStaffCareer`, §16 of the integration plan). The
+backroom desks open this week's vacancies, a department answers the application, the piece on the
+desk is adopted or shelved on reputation and trust, and the reviews blame a fall in the table the
+world can check. Three blames end the post; enough used work in front of a managerless board is
+the job itself, accepted through the ordinary offer route. The ambition card now reads: "Analysis,
+scouting and coaching desks are open now... the manager's job at that club is the way out." 
 
 ---
 
@@ -152,7 +155,7 @@ relocation costs, `formerClubs`, press reputation crossing borders.
 | Beginning | Road | Day-one state | Questions the situation asks | Still to build |
 |---|---|---|---|---|
 | Grassroots | `found` | founders' file, thin cash | register the club, raise the fee, win a match, sign players, keep the household afloat | committee trust, rota-based availability |
-| Find a job (staff) | `apply` | open file | (plays as unemployed today) | the staff career mode itself |
+| Find a job (staff) | `apply` | open file | a backroom desk, work that gets used, reviews that blame or praise, the manager's job at the end | more roles (physio, set-piece analyst), the department's own agenda |
 | Unemployed | `apply` | no club, bills weekly | a job, an interview, solvent weeks, a move abroad | the sacking and eviction scenes that follow a collapse |
 | Existing club | `apply` | immediate vacancies | the board's target, first win, top half, wage bill, dressing room | sacking scene |
 | Own club | `found` | founders' file, capital | profit, a sponsor, owning the ground, signings - plus *no* board target | owner dashboard, capital as a difference |

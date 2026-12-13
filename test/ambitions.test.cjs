@@ -21,10 +21,11 @@ test('there are six beginnings, each with its own road, money, standing and phot
   assert.equal(new Set(list.map(a => a.label)).size, 6, 'no two cards say the same thing');
 });
 
-test('the two beginnings that need systems we do not have yet say so on the card', () => {
+test('an unbuilt beginning says so on the card, and a built one describes what already opens', () => {
   const reach = A.list.filter(a => a.reach);
-  assert.deepEqual(reach.map(a => a.id).sort(), ['global', 'staff'], 'only the staff and global beginnings flag what comes later');
-  for (const a of reach) assert.match(a.reach, /open later|comes later|later/, 'the note is about the future, not a promise now');
+  assert.deepEqual(reach.map(a => a.id).sort(), ['global', 'staff'], 'only these two carry a note about the systems behind them');
+  assert.match(A.ambition('global').reach, /open later/, 'the global card still promises what is not built');
+  assert.match(A.ambition('staff').reach, /open now/, 'the staff desk exists now - see src/staff-career.js');
 });
 
 test('a beginning chooses the road, and forcing a road cannot leave a career without boards', () => {

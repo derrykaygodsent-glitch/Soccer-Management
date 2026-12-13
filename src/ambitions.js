@@ -10,7 +10,7 @@ const list=[
   line:'Start as a staff member, as an analyst, a scout or a coach, and build your reputation.',
   path:'apply',cash:0.8,reputation:46,intro:true,
   short:'Ask a club for work and learn the trade.',
-  reach:'Football staff roles open later. This begins the manager route on the same road.'},
+  reach:'Analysis, scouting and coaching desks are open now: produce work the department can use, and the manager’s job at that club is the way out.'},
  {id:'unemployed',label:'Start Unemployed',eyebrow:'Beginning three',photo:'roads',
   line:'Begin with no job, money or status. Create opportunities, make ends meet and find your way into football.',
   path:'apply',cash:0.55,reputation:40,intro:true,

@@ -382,7 +382,43 @@ Tests: `test/beginning-gates.test.cjs` (4, including one that walks the calendar
 missed bill), plus the existing application loop now sets `s.founded` because that career is a
 founder's. 564 total; bundle 9,548.4 KiB.
 
+### 16. The staff game (closed)
+`src/staff-career.js` (`TLStaffCareer`) makes "Find a Job in Football" its own game instead of the
+unemployed beginning with better pocket money. A manager with no club is offered up to three
+backroom desks a week - performance analyst, first-team scout, youth coach - seeded by career, week
+and nation so two managers read different vacancies and the list turns as the week does. Nothing
+about the post is scripted:
+
+- **The application** is answered two days later by the head of department (`resolveApplications`),
+  odds read from reputation and the licence, and the answer is mail. The post then pays a weekly
+  wage into personal money, which matters because the staff beginning sits in the survival family
+  and its household is the one that can break.
+- **The work** is drawn from the role (`take`), and the manager may `push` it - argue the case in
+  the department meeting for +9 quality at the cost of 3 trust, once per piece. It resolves three
+  days later: `quality = 38 + reputation/3 + trust/5 + seeded 0-22 (+9 pushed)`, adopted against
+  `58 - trust/8`. Adoption raises trust and credit and puts one usable thing in the world: a scout's
+  report adds the player to `fieldNotes`, a coach's block adds a real attribute point to a young
+  player at that club (`playerGrowth`), an analyst's report is counted in `insight` and travels with
+  the reputation. A shelved piece costs 2 trust and is written down as shelved.
+- **Blame** comes from a monthly review that compares the club's live league position with the one
+  it held when the manager arrived: a fall of four places or more with under half the work used is
+  a blame. Three blames end the post, cut reputation by four and leave a line in `staffHistory`.
+- **Credit** is the way out: three adopted pieces in front of a board whose technical area has no
+  manager produces a real offer mail (`offerClub`), so accepting runs through the ordinary
+  `acceptJobOffer` - the appointed club takes the staff post with it (`install` clears it).
+
+Wired as `staffApply` / `staffTake` / `staffPush` / `staffLeave` in `manager-life.act`, a morning
+call beside the career path, plan labels in the calendar, manager desk and life hub, and a card on
+My Career (`staffCard`) in the overview and the job market. Tests: `test/staff-career.test.cjs` (6);
+570 total, bundle 9,565.9 KiB.
+
 ### Known, not fixed yet
+- A staff post is offered to any manager without a club, not only to the staff ambition: the
+  founder can work a backroom desk while his club is being built. Deliberate - it is a job in
+  football - but worth watching for a career that drifts there instead of founding.
+- The review only reads league position and adoption rate. It does not yet weigh the quality of the
+  work filed, the club's budget or the head coach's own record, so a club that is falling for other
+  reasons can still blame the analyst.
 - The relocation fare is a refusal, not a loan: a manager with no money must earn the difference
   (district shifts, a cheaper post) before taking a job abroad. Deliberate, but it needs watching
   in play for a career that stalls with only unaffordable offers on the table.

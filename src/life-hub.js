@@ -55,6 +55,7 @@
       familyArrival: 'Family arrival', homeRent: 'Rent renewal', homeBuild: 'House handover', houseBill: 'Household essentials',
       promise: 'Promise deadline', contactReview: 'Contact follow-up', reply: 'Scouting reply', decision: 'Board decision',
       director: 'Director negotiation', mandate: 'Board progress review', foundersMeeting: 'Founders’ meeting', training: 'Team practice',
+      staffApplication: 'Staff application', staffAssignment: 'Staff assignment',
       diary: 'Diary plan', friendlyReply: 'Friendly reply', loanReturn: 'Loan return', stadiumWorks: 'Works due', stadiumLease: 'Ground lease',
       marketDeal: 'Transfer registration', interview: 'Board interview', licence: 'Licensing'
     })[kind] || String(kind || 'Plan').replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase()).trim();

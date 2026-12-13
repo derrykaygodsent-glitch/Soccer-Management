@@ -195,6 +195,8 @@
     director: ['club', 'Director negotiation reply', 'The board answers your request', 'scheduled'],
     mandate: ['club', 'Board progress review', 'The board measures your season', 'scheduled'],
     foundersMeeting: ['club', 'Founders’ meeting', 'The founders panel sits', 'scheduled'],
+    staffApplication: ['case', 'Staff application', 'A department answers your application', 'deadline'],
+    staffAssignment: ['case', 'Staff assignment', 'A piece of work is due on your desk', 'scheduled'],
     licence: ['club', 'FA founding review', 'The association reviews your club', 'scheduled'],
     founding: ['club', 'FA founding review', 'The association reviews your club', 'scheduled'],
     pressConference: ['career', 'Press conference', 'The media room expects you', 'scheduled'],

@@ -275,6 +275,13 @@
   const roleName = (s) => (s.club ? (s.club.owner ? 'Founder-manager' : 'Manager') : 'Unattached manager');
   const roleStatus = (s) => (s.legacy && s.legacy.status === 'Retired' ? 'Retired' : s.club ? 'Active' : s.draft ? 'Founding' : 'Seeking a club');
 
+  /* The staff game, beside the manager's market: a desk in football while the boards decide. */
+  function staffCard(s) {
+    const S = g.TLStaffCareer;
+    if (!S || typeof S.render !== 'function') return '';
+    try { return S.render(s); } catch { return ''; }
+  }
+
   /* ---------- overview ---------- */
   function heroCard(s, ctx) {
     const line = `${ctx.career.clubs} ${ctx.career.clubs === 1 ? 'club' : 'clubs'} · ${ctx.career.seasons} ${ctx.career.seasons === 1 ? 'season' : 'seasons'} finished · ${esc(ctx.rep.tier)}`;
@@ -443,6 +450,7 @@
       ${heroCard(s, ctx)}
       ${roleCard(s, ctx)}
       ${pathCard(s, ctx)}
+      ${staffCard(s)}
       ${jobsCard(s, ctx)}
       ${qualsCard(ctx)}
       ${skillsCard(s, ctx)}
@@ -471,6 +479,7 @@
         ${s.interview ? `<div class="crh-interview"><b>Interview invitation · ${esc(s.interview)}</b><span>The board wants to hear how you would lead the club. Answer them on the job market desk.</span><button type="button" class="crh-btn" data-life="go" data-v="jobs">Answer the board</button></div>` : ''}
         ${list.length ? `<ul class="crh-vacancy-list">${rows}</ul>${all.length > list.length ? `<p class="crh-note">Showing ${list.length} of ${all.length} boards. The job market desk lists every vacancy with its filter.</p>` : ''}` : empty('No manager vacancies are open right now. Boards reopen them after the next round of changes.', 'jobs', 'Open the job market')}
       </article>
+      ${staffCard(s)}
       <article class="crh-card crh-side">
         ${cardHead('Your search', 'case', 'applications', 'Applications')}
         <dl class="crh-facts">

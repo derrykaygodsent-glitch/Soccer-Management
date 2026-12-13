@@ -33,7 +33,16 @@ The ambition you pick has to be a different *game*, not different pocket money.
       `TLHousehold.settle` counts missed weeks and `TLLegacy.collapse` ends the career on the
       third; `test/beginning-gates.test.cjs`.) The wording is the board's, not a wall: the
       founder is told the league is what he is founding his way into.
-- [ ] The staff career mode (analyst/scout work items, adoption of your work, blame and credit).
+- [x] The staff career mode (analyst/scout work items, adoption of your work, blame and credit).
+      `src/staff-career.js` (`TLStaffCareer`): weekly backroom vacancies drawn from the world,
+      applications answered by the head of department, a piece of work on the desk every few
+      days (take it, or argue for it and spend trust buying quality), adoption read from
+      reputation + department trust + a seeded draw, an adopted piece paying in real state (a
+      lead the manager keeps, growth on a young player, the analyst's name travelling), a monthly
+      review that only blames a fall the league table can check, three blames ending the post,
+      and enough used work in front of a board with no manager producing the offer of the job
+      itself through the ordinary `acceptJobOffer` route. Wages land weekly. Card on My Career
+      (overview and job market) via `staffCard`. `test/staff-career.test.cjs` (6).
 
 ## Phase 1b — nothing is scripted; the choice is the story (done: `02559c9`, `a75c636`)
 
