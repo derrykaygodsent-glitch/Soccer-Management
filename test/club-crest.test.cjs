@@ -27,12 +27,14 @@ const NAMES = ['Akoma United', 'Kumasi Corinthians', 'Tema Harbour', 'Asempa Ath
 
 test('a club wears the same arms every time, and no two clubs wear the same', () => {
   for (const name of NAMES) assert.equal(C.svg(name), C.svg(name), `${name} is stable`);
-  const looks = new Set(NAMES.map(n => { const d = C.design(n); return `${d.shield}|${d.division}|${d.charge}|${d.field}`; }));
+  const looks = new Set(NAMES.map(n => { const d = C.design(n); return `${d.shape}|${d.pattern}|${d.mark}|${d.field}`; }));
   assert.ok(looks.size >= NAMES.length - 1, `sixteen clubs give nearly sixteen sets of arms, got ${looks.size}`);
-  const divisions = new Set(NAMES.map(n => C.design(n).division));
-  const charges = new Set(NAMES.map(n => C.design(n).charge));
-  assert.ok(divisions.size >= 4, `the field is divided in more than a couple of ways (${[...divisions].join(', ')})`);
-  assert.ok(charges.size >= 4, `and carries more than a couple of charges (${[...charges].join(', ')})`);
+  const shapes = new Set(NAMES.map(n => C.design(n).shape));
+  const patterns = new Set(NAMES.map(n => C.design(n).pattern));
+  const marks = new Set(NAMES.map(n => C.design(n).mark || 'letters'));
+  assert.ok(shapes.size >= 3, `more than a couple of silhouettes (${[...shapes].join(', ')})`);
+  assert.ok(patterns.size >= 3, `and more than a couple of field treatments (${[...patterns].join(', ')})`);
+  assert.ok(marks.size >= 3, `and more than one kind of centre mark (${[...marks].join(', ')})`);
 });
 
 test('the club’s own colours are the crest’s colours', () => {
@@ -44,16 +46,17 @@ test('the club’s own colours are the crest’s colours', () => {
   assert.ok(svg.includes('#f6eee3'), 'the secondary is the division');
 });
 
-test('a charge is visible: field and charge never sit on top of each other', () => {
+test('two colours, far enough apart to read at 18 pixels', () => {
   const colours = ['#c81d29', '#f6f5e5', '#e9bd57', '#8ec5e8', '#111111', '#1c4a37', '#d8d2c4', '#f2e3cf'];
   for (const primary of colours) {
     const d = C.design('Readable FC', { primary });
-    const gap = Math.abs(lum(d.field) - lum(d.ink));
-    assert.ok(gap > 0.2, `${primary}: field ${d.field} and charge ${d.ink} differ (${gap.toFixed(2)})`);
+    const gap = Math.abs(lum(d.dark) - lum(d.light));
+    assert.ok(gap > 0.3, `${primary}: ${d.dark} and ${d.light} differ enough (${gap.toFixed(2)})`);
+    assert.ok(lum(d.dark) < lum(d.light), 'the darker colour is always the field or the lettering, never both');
   }
-  /* a pale club does not get a pale charge */
-  const pale = C.design('White Hart FC', { primary: '#fbfbf7' });
-  assert.ok(lum(pale.ink) < 0.2, 'the charge on a white field is dark');
+  /* a washed-out pair is replaced rather than muddied */
+  const pale = C.design('White Hart FC', { primary: '#fbfbf7', secondary: '#efece6' });
+  assert.ok(Math.abs(lum(pale.dark) - lum(pale.light)) > 0.3, 'two pale colours are pushed apart');
 });
 
 test('every crest is self-contained, sized and safe to paste anywhere', () => {
@@ -62,19 +65,28 @@ test('every crest is self-contained, sized and safe to paste anywhere', () => {
     assert.match(svg, /^<svg /, 'it is an svg element');
     assert.match(svg, /viewBox="0 0 64 72"/, 'with one box, so it scales in any slot');
     assert.match(svg, new RegExp(`<title>${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</title>`), 'and the club is named for assistive tech');
-    assert.match(svg, /clip-path="url\(#cc[0-9a-z]+\)"|clip-path="url\(#c[a-z0-9]+\)"/, 'the field is clipped to the shield');
+    assert.match(svg, /<circle |clip-path="url\(#[a-z0-9]+\)"/, 'the field is drawn inside the silhouette');
     assert.ok(!/https?:/.test(svg), 'nothing loads from outside');
-    assert.ok(svg.length < 2400, `it is a drawing, not a payload (${svg.length} chars)`);
+    assert.ok(svg.length < 3400, `it is a drawing, not a payload (${svg.length} chars)`);
+    const small = C.svg(name, { compact: true });
+    assert.ok(small.length < 1900, `a compact badge is cheap enough for a table (${small.length} chars)`);
     assert.ok(!/NaN|undefined/.test(svg), 'no broken numbers in the geometry');
   }
   const ids = NAMES.map(n => C.design(n).id);
   assert.equal(new Set(ids).size, ids.length, 'clip ids do not collide when a page shows many crests');
 });
 
-test('a club with its own glyph wears the glyph as the charge', () => {
-  const svg = C.svg('Founders FC', { glyph: '★' });
-  assert.match(svg, /<text[^>]*>★<\/text>/);
-  assert.ok(!C.svg('Founders FC').includes('<text'), 'and without one it is drawn heraldry');
+test('lettering is geometry, so a badge never depends on a font', () => {
+  const svg = C.svg('Kestrel Rovers');
+  assert.ok(!/<text/.test(svg), 'no text elements at all: the letters are strokes');
+  assert.ok(C.word('AB', '#fff', 32, 36, 20).includes('<path'), 'the alphabet is drawn as paths');
+  /* a glyph we cannot draw falls back to the monogram rather than vanishing */
+  const glyph = C.svg('Founders FC', { glyph: '★' });
+  assert.ok(!/<text/.test(glyph));
+  assert.ok(glyph.includes('<path'), 'the badge still has a mark');
+  /* a glyph we can draw is used as the mark */
+  const letters = C.svg('Founders FC', { glyph: 'FC' });
+  assert.match(letters, /stroke="#[0-9a-f]{6}"/i, 'the letters are drawn');
 });
 
 test('the desk, the match chrome and the three hubs all wear the same crest', () => {
@@ -101,5 +113,5 @@ test('the built page carries the generator, not a picture of a real badge', () =
   assert.match(html, /\.tl-crest/, 'and its stylesheet rule');
   const source = read('club-crest.js');
   assert.ok(!/https?:/.test(source), 'no remote art');
-  assert.match(source, /not a picture of a real badge|generic heraldic/, 'the file states its own limit');
+  assert.match(source, /the way real badges are built|strong silhouette/, 'the file says what it is drawing');
 });

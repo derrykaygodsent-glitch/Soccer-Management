@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="71062c611dced746c4dc">
+  <meta name="tl-build" content="8ce0925230bd6812b2f6">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -27656,125 +27656,241 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
 
 ;
 /* ===== club-crest.js ===== */
-/* Club crests, drawn — a coat of arms per club, not a letter in a circle.
+/* Club badges, built the way real badges are built.
 
-   Every badge is generated from the club's own name and colours: a shield, a way of dividing
-   it, and a charge, all picked from the name so the same club always wears the same arms.
-   The generator is pure string work (no DOM), which means the crest travels into the match
-   feed, the office, the world guide and a saved page without a canvas.
+   Look at the badges that actually work at 18 pixels - in a league table, on a fixture list, in
+   a phone notification - and they are nearly all the same anatomy:
 
-   Heraldry rules worth keeping are kept: two tinctures that read against each other, a charge
-   in metal on colour, a field division that never hides the charge. Nothing here invents a
-   real club's badge - the shapes are generic heraldic furniture, and the name is on the art
-   only as an accessible title. */
+     a strong silhouette (roundel, shield, crest, pennant)
+     two flat colours, one dark and one light
+     a band across the middle holding big, blocky letters
+     a thin keyline or two separating field, band and rim
+
+   That is what this draws. No gradients, no gloss, no heraldic clutter that turns to mud when
+   it is scaled down. The lettering is geometry rather than text: every capital A-Z is a set of
+   strokes in a 10 x 14 box, so a badge looks the same on a machine with no fonts at all and
+   never reflows when a webfont arrives. Roundels set the club's name around the ring from the
+   same glyphs, rotated letter by letter.
+
+   Everything is seeded from the club's name: a club's badge is the same in every screen, save
+   and season. Pure strings - no DOM, no canvas, no network. */
 (function (g) {
   'use strict';
 
-  const METALS = ['#f2e3cf', '#eaf0f8', '#f0e2b4', '#e4d6f6', '#f6e6c8', '#d3e8ec'];
-  const ENAMELS = ['#7d1b22', '#15335f', '#1c4a37', '#3a2a5c', '#6d3c12', '#0e3f49', '#4a1c2e', '#241f3d'];
-
-  const hash = text => { let h = 2166136261; const str = String(text || 'club'); for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const hash = text => { let h = 2166136261; const str = String(text || 'club'); for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   const rgb = hex => {
     const t = String(hex || '').replace('#', '');
     const full = t.length === 3 ? t.split('').map(c => c + c).join('') : t;
     const n = parseInt(full.slice(0, 6), 16);
     return Number.isFinite(n) ? [(n >> 16) & 255, (n >> 8) & 255, n & 255] : [128, 128, 128];
   };
-  const hexOf = ([r, gg, b]) => '#' + [r, gg, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+  const hexOf = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
   const mix = (a, b, t) => hexOf(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
-  const lum = hex => { const [r, gg, b] = rgb(hex).map(v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * gg + 0.0722 * b; };
-  const light = hex => lum(hex) > 0.55;
-  /* A charge has to be seen from the back of the stand: keep a real gap in lightness between
-     the field and whatever is painted on it. */
-  function readable(field, ink) {
-    const f = lum(field);
-    if (ink && Math.abs(f - lum(ink)) >= 0.3) return ink;
-    return f > 0.24 ? '#140d0f' : '#fbf6ec';
+  const lum = hex => {
+    const [r, g2, b] = rgb(hex).map(v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); });
+    return 0.2126 * r + 0.7152 * g2 + 0.0722 * b;
+  };
+  const LIGHT = '#fbf6ec';
+  const DARK = '#141010';
+  const inkOn = (bg, prefer) => (prefer && Math.abs(lum(bg) - lum(prefer)) > 0.3 ? prefer : lum(bg) > 0.28 ? DARK : LIGHT);
+
+  /* ---------- block capitals: strokes in a 10 wide x 14 tall box ---------- */
+  const G = {
+    A: 'M1.4 13.6 5 1.6l3.6 12M2.8 9.3h4.4',
+    B: 'M2.6 1.6v12M2.6 1.6h2.9a3 3 0 0 1 0 6H2.6M2.6 7.6h3.4a3 3 0 0 1 0 6H2.6',
+    C: 'M8.7 4.1A5 5.2 0 1 0 8.7 10.9',
+    D: 'M2.6 1.6v12M2.6 1.6h2.6a6.3 6 0 0 1 0 12H2.6',
+    E: 'M8.4 1.6H2.6v12h5.8M2.6 7.6h5.2',
+    F: 'M8.4 1.6H2.6v12M2.6 7.4h5',
+    G: 'M8.7 4.1A5 5.2 0 1 0 8.8 9.4V7.7H6.2',
+    H: 'M2.6 1.6v12M8.4 1.6v12M2.6 7.6h5.8',
+    I: 'M5 1.6v12M2.9 1.6h4.2M2.9 13.6h4.2',
+    J: 'M7.6 1.6v8.7a3.7 3.6 0 0 1-6.3 2.1',
+    K: 'M2.6 1.6v12M8.6 1.6 2.8 7.8M4.8 5.9 8.8 13.6',
+    L: 'M2.6 1.6v12h5.8',
+    M: 'M1.9 13.6V1.6L5 8.8l3.1-7.2v12',
+    N: 'M2.4 13.6V1.6l5.6 12V1.6',
+    O: 'M5 1.6a3.7 6 0 1 0 0 12 3.7 6 0 1 0 0-12',
+    P: 'M2.6 13.6V1.6h3.2a3.3 3.4 0 0 1 0 6.8H2.6',
+    Q: 'M5 1.6a3.7 6 0 1 0 0 12 3.7 6 0 1 0 0-12M6.1 10 9.2 13.6',
+    R: 'M2.6 13.6V1.6h3.2a3.3 3.4 0 0 1 0 6.8H2.6M5.5 8.4l3.3 5.2',
+    S: 'M8.6 3.7C8 1.9 2.3 1.4 2 4.4c-.3 3.1 6.5 2.6 6.5 5.5 0 2.8-5.9 3.1-7.2 1',
+    T: 'M1.4 1.6h7.2M5 1.6v12',
+    U: 'M2.4 1.6v7.7a2.7 3.4 0 0 0 5.4 0V1.6',
+    V: 'M1.5 1.6 5 13.6l3.5-12',
+    W: 'M0.9 1.6 2.9 13.6 5 5.9l2.1 7.7 2-12',
+    X: 'M1.9 1.6 8.1 13.6M8.1 1.6 1.9 13.6',
+    Y: 'M1.7 1.6 5 7.6l3.3-6M5 7.6v6',
+    Z: 'M2 1.6h6.2L2 13.6h6.3',
+    '0': 'M5 1.6a3.3 6 0 1 0 0 12 3.3 6 0 1 0 0-12',
+    '1': 'M3.1 4.3 5 1.6v12',
+    '2': 'M2 4.2C2.2 1.7 8.1 1.4 8.3 4.5c.2 2.4-6.4 6.2-6.4 9.1h6.5',
+    '3': 'M2.1 2.7C3.1 1.2 8.3 1.3 8.3 4.4c0 1.9-2.1 2.4-3.3 2.4 1.4 0 3.5.5 3.5 2.6 0 3.3-5.2 3.5-6.4 1.9',
+    '4': 'M6.3 13.6V1.6L1.5 9.8h7.2',
+    '5': 'M8.1 1.6H2.7l-.4 5.2c2.1-1.1 6.2-.5 6.2 2.9 0 3.5-5 3.9-6.4 2.1',
+    '6': 'M7.5 2.3C5 1.1 2 2.5 2 7.3c0 3.5 1.4 6.4 3.3 6.4 1.9 0 3.2-1.7 3.2-3.9s-1.3-3.5-3.1-3.5c-1.5 0-3 .9-3.4 2.3',
+    '7': 'M1.9 1.6h6.3L4.1 13.6',
+    '8': 'M5 1.6a2.9 3 0 1 0 0 6 2.9 3 0 1 0 0-6M5 7.6a3.3 3.1 0 1 0 0 6.2 3.3 3.1 0 1 0 0-6.2',
+    '9': 'M8 5.7C8.4 3.1 5.4 1.2 3.4 2.1c-2 1-1.9 5.5.4 6 2.2.5 4.2-1.4 4.2-3.3M8 5.7c0 4.9-1.9 8.2-4.3 8.2',
+  };
+  const CW = 10, CH = 14, SW = 3.15;
+
+  const glyph = (ch, ink) => `<path d="${G[ch]}" fill="none" stroke="${ink}" stroke-width="${SW}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+  /* A word of capitals centred on (cx, cy) at a given cap height. */
+  function word(text, ink, cx, cy, height, tracking = 1.9) {
+    const chars = [...String(text || '').toUpperCase()];
+    if (!chars.length) return '';
+    const scale = height / CH;
+    const advance = (CW + tracking) * scale;
+    const total = advance * chars.length - tracking * scale;
+    let x = cx - total / 2, out = '';
+    for (const ch of chars) {
+      if (G[ch]) out += `<g transform="translate(${x.toFixed(2)} ${(cy - height / 2).toFixed(2)}) scale(${scale.toFixed(4)})">${glyph(ch, ink)}</g>`;
+      x += advance;
+    }
+    return out;
   }
 
-  /* Three shields, all cut to the same 64 x 72 box so a badge can sit in any row. */
-  const SHIELDS = [
-    'M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z',
-    'M32 3 60 12v22c0 18-13 29-28 35C17 63 4 52 4 34V12Z',
-    'M32 2 59 9v25c0 15-10 27-27 34C15 61 5 49 5 34V9Z',
-  ];
+  /* Letters set around an arc, each one rotated to the tangent. */
+  function ringWord(text, ink, cx, cy, radius, capHeight, fromDeg, toDeg) {
+    const chars = [...String(text || '').toUpperCase()].filter(c => c !== ' ');
+    if (!chars.length) return '';
+    const step = (toDeg - fromDeg) / chars.length;
+    const scale = capHeight / CH;
+    let out = '';
+    chars.forEach((ch, i) => {
+      if (!G[ch]) return;
+      const a = fromDeg + step * (i + 0.5), rad = (a * Math.PI) / 180;
+      const x = cx + radius * Math.cos(rad), y = cy + radius * Math.sin(rad);
+      out += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(a + 90).toFixed(2)}) scale(${scale.toFixed(4)}) translate(${(-CW / 2).toFixed(2)} ${(-CH / 2).toFixed(2)})">${glyph(ch, ink)}</g>`;
+    });
+    return out;
+  }
 
-  /* Field divisions, drawn wide enough to bleed past the shield edge and then clipped. */
-  const DIVISIONS = {
-    plain: () => '',
-    perPale: alt => `<rect x="32" y="0" width="32" height="72" fill="${alt}"/>`,
-    perFess: alt => `<rect x="0" y="0" width="64" height="33" fill="${alt}"/>`,
-    perChevron: alt => `<path d="M-2 40 32 14 66 40v34H-2Z" fill="${alt}"/>`,
-    quarterly: alt => `<rect x="32" y="0" width="32" height="36" fill="${alt}"/><rect x="0" y="36" width="32" height="36" fill="${alt}"/>`,
-    barry: alt => [0, 18, 36, 54].map(y => `<rect x="0" y="${y}" width="64" height="9" fill="${alt}"/>`).join(''),
-    bend: alt => `<rect x="-16" y="17" width="96" height="13" transform="rotate(-42 32 36)" fill="${alt}"/>`,
-    cross: alt => `<rect x="26" y="0" width="12" height="72" fill="${alt}"/><rect x="0" y="23" width="64" height="12" fill="${alt}"/>`,
+  /* ---------- silhouettes: all cut into one 64 x 72 box ---------- */
+  const SHAPES = {
+    roundel: { outer: 'M32 5a30.5 30.5 0 1 0 0 61 30.5 30.5 0 0 0 0-61Z', disc: { x: 32, y: 35.5, r: 30.5, inner: 22.4 }, centre: { x: 32, y: 35.5, r: 18 } },
+    shield: { outer: 'M9 4h46a3.4 3.4 0 0 1 3.4 3.4v23.2c0 9.8-6 17.4-13.6 22.2L32 61.4l-12.8-8.6C11.6 48 5.6 40.4 5.6 30.6V7.4A3.4 3.4 0 0 1 9 4Z', band: { y: 23, h: 16 }, centre: { x: 32, y: 31, r: 16 } },
+    pennant: { outer: 'M5 5h54v36.4L32 64 5 41.4Z', band: { y: 22, h: 16 }, centre: { x: 32, y: 30, r: 16 } },
+    banner: { outer: 'M10 5h44a3 3 0 0 1 3 3v45L32 67 7 53V8a3 3 0 0 1 3-3Z', band: { y: 21, h: 16 }, centre: { x: 32, y: 29, r: 15 } },
   };
 
-  /* Charges: heraldic furniture, not portraiture - each one fits inside a 26-unit square. */
-  const CHARGES = {
-    star: ink => `<path d="M32 15.5 37 26.5l11.5 1.3-8.6 8 2.2 11.5L32 41.4l-10.1 5.9 2.2-11.5-8.6-8L27 26.5Z" fill="${ink}"/>`,
-    ball: ink => `<circle cx="32" cy="34" r="11.5" fill="${ink}"/><g stroke="#0b0709" stroke-width="1.5" stroke-opacity=".55" fill="none"><path d="M20.5 34h23M32 22.5v23"/><path d="M25 27.5 32 34l7-6.5M25 40.5 32 34l7 6.5"/></g>`,
-    chevron: ink => `<path d="M17.5 41 32 24.5 46.5 41l-4.4 5.2L32 34.4 21.9 46.2Z" fill="${ink}"/>`,
-    tower: ink => `<path d="M21.5 46V27h4.4v-4.4h4.4V27h3.4v-4.4h4.4V27h4.4v19Z" fill="${ink}"/><rect x="19" y="46" width="26" height="3.4" fill="${ink}"/>`,
-    crescent: ink => `<path d="M37.5 19.5a15 15 0 1 0 0 29 17.5 17.5 0 1 1 0-29Z" fill="${ink}"/>`,
-    lozenge: ink => `<path d="M32 17.5 47 34 32 50.5 17 34Z" fill="${ink}"/>`,
-    wreath: ink => `<g fill="${ink}"><path d="M31.5 48.5C22 44 18.5 34 21 24c5 3.5 9 9.5 10.5 16.5Z"/><path d="M32.5 48.5C42 44 45.5 34 43 24c-5 3.5-9 9.5-10.5 16.5Z"/></g>`,
-    spear: ink => `<path d="M32 14 39 29h-4.6v9.6h-4.8V29H25Z" fill="${ink}"/><rect x="30.6" y="38" width="2.8" height="11" fill="${ink}"/>`,
-    portcullis: ink => `<g stroke="${ink}" stroke-width="3" fill="none"><path d="M23 22v25M32 22v25M41 22v25M20 28h24M20 37h24"/></g>`,
+  const PATTERNS = {
+    solid: () => '',
+    halvesV: alt => `<rect x="32" y="0" width="36" height="72" fill="${alt}"/>`,
+    halvesH: alt => `<rect x="0" y="0" width="64" height="21" fill="${alt}"/>`,
+    quarters: alt => `<rect x="32" y="0" width="36" height="21" fill="${alt}"/><rect x="0" y="38" width="32" height="34" fill="${alt}"/>`,
+    hoops: alt => [0, 54].map(y => `<rect x="0" y="${y}" width="64" height="9" fill="${alt}"/>`).join(''),
+    stripes: alt => [5, 21, 37, 53].map(x => `<rect x="${x}" y="0" width="6" height="72" fill="${alt}"/>`).join(''),
+    sash: alt => `<rect x="-20" y="12" width="104" height="10" transform="rotate(-38 32 36)" fill="${alt}"/>`,
+    chief: alt => `<rect x="0" y="0" width="64" height="12" fill="${alt}"/>`,
   };
 
-  const divisions = Object.keys(DIVISIONS);
-  const charges = Object.keys(CHARGES);
+  /* Marks are drawn in a 24 x 24 box. */
+  const MARKS = {
+    ball: ink => `<circle cx="12" cy="12" r="11" fill="${ink}"/><path d="M12 5.6l5.6 4.1-2.1 6.6H8.5L6.4 9.7Z" fill="#00000038"/><g fill="none" stroke="#00000033" stroke-width="1.1"><path d="M12 1v4.6M1 12h5.4M17.6 12H23M6.4 9.7 2.2 8.6M17.6 9.7l4.2-1.1M8.5 16.3 6 20.2M15.5 16.3l2.5 3.9"/></g>`,
+    star: ink => `<path d="M12 1.6 15 8.9l7.7.6-5.9 5.1 1.8 7.5L12 18.1l-6.6 4 1.8-7.5-5.9-5.1 7.7-.6Z" fill="${ink}"/>`,
+    crescent: ink => `<path d="M15.4 2.4a10.5 10.5 0 1 0 0 19.2 11.9 11.9 0 1 1 0-19.2Z" fill="${ink}"/>`,
+    ballLine: ink => `<g fill="none" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"><circle cx="12" cy="12" r="9.4"/><path d="M12 4.4 18 9.2l-2.3 7.4H8.3L6 9.2Z"/></g>`,
+  };
 
-  /* Everything about one crest, as data - so a screen can describe it and a test can read it. */
+  const GLYPH_OK = ch => ch === ' ' || Object.hasOwn(G, ch.toUpperCase());
+  const monogram = name => {
+    const words = String(name || '?').replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+    if (!words.length) return '?';
+    const skip = /^(fc|afc|cf|sc|ac|club|the|of)$/i;
+    const useful = words.filter(w => !skip.test(w));
+    const set = useful.length ? useful : words;
+    return (set.length > 1 ? set[0][0] + set[1][0] : set[0][0]).toUpperCase();
+  };
+  const shortName = name => {
+  const words = String(name || 'CLUB').split(/\s+/).filter(w => w && !/^(fc|afc|cf|sc|ac|club)$/i.test(w));
+  const first = (words[0] || 'CLUB').toUpperCase();
+  return first.length > 10 ? first.slice(0, 10) : first;
+};
+
+  const PALETTE = [['#7d1b22', '#f2e3cf'], ['#15335f', '#e9f0fa'], ['#1c4a37', '#f0e2b4'], ['#3a2a5c', '#e8dcf7'],
+    ['#8c2f39', '#f7e9c9'], ['#0e3f49', '#d6ebee'], ['#4a1c2e', '#f7dde6'], ['#241f3d', '#dfe0f5'],
+    ['#a3202c', '#fff1e6'], ['#125a4a', '#e6f6ec'], ['#0f4c81', '#eaf3ff'], ['#b4562a', '#ffe9d6'],
+    ['#1f4d2b', '#f4f0d0'], ['#2b2b6b', '#f2d98d'], ['#8a2f4a', '#ffe6ee'], ['#0d3a4d', '#ffe9b8'],
+    ['#6a1b4d', '#ffe8f3'], ['#123c6b', '#f4d9a0'], ['#3d5c1f', '#f7f2d6'], ['#7a2140', '#ffeede']];
+
   function design(name, opts = {}) {
     const h = hash(name);
-    const primary = opts.primary || ENAMELS[h % ENAMELS.length];
-    const secondary = opts.secondary || (light(primary) ? mix(primary, '#2b1a1c', 0.62) : METALS[(h >>> 3) % METALS.length]);
-    /* a charge must read: metal on colour, or colour on metal */
-    /* A pale club colour becomes a pale-but-legible field, with a dark charge; a deep colour
-       keeps its own field and takes a metal charge. */
-    const pale = lum(primary) > 0.45;
-    const field = pale ? mix(primary, '#0b0709', 0.4) : primary;
-    const ink = readable(field, opts.ink || (pale ? mix(field, '#0b0709', 0.85) : '#f8f2e7'));
-    const division = divisions[(h >>> 5) % divisions.length];
-    const charge = charges[(h >>> 9) % charges.length];
+    const pair = PALETTE[h % PALETTE.length];
+    const primary = opts.primary || pair[0];
+    const secondary = opts.secondary || pair[1];
+    /* one colour has to be clearly darker than the other, or the badge turns to mush */
+    let dark = primary, light = secondary;
+    if (lum(dark) > lum(light)) [dark, light] = [light, dark];
+    if (lum(dark) > 0.42) dark = mix(dark, '#0b0709', 0.55);
+    if (lum(light) < 0.55) light = mix(light, '#ffffff', 0.55);
+    /* a washed-out pair reads as cardboard: give the light colour a little more life */
+    if (Math.abs(rgb(light)[0] - rgb(light)[2]) < 12 && Math.abs(rgb(light)[1] - rgb(light)[2]) < 12) light = '#f7efdf';
+    const shapeKey = opts.shape || ['roundel', 'shield', 'shield', 'roundel', 'shield', 'pennant', 'roundel', 'shield', 'banner', 'shield'][(h >>> 3) % 10];
+    const pattern = PATTERNS[opts.pattern] ? opts.pattern : ['solid', 'solid', 'halvesV', 'quarters', 'hoops', 'stripes', 'solid', 'sash'][(h >>> 7) % 8];
+    const wantsMark = ['shield', 'pennant', 'banner'].includes(shapeKey) ? (h >>> 11) % 10 < 5 : false;
+    const markKey = opts.glyph || !wantsMark ? null : ['star', 'ball', 'crescent'][(h >>> 13) % 3];
     return {
       name: String(name || 'Club'),
-      primary, secondary, ink,
-      shield: SHIELDS[(h >>> 13) % SHIELDS.length],
-      division, charge,
-      field,
-      id: 'cc' + h.toString(36),
+      primary, secondary, dark, light,
+      field: dark, ink: light,
+      shape: shapeKey, pattern, mark: markKey, compact: !!opts.compact,
+      monogram: monogram(name), ring: shortName(name),
+      glyph: opts.glyph && String(opts.glyph).length <= 2 && [...String(opts.glyph)].every(ch => GLYPH_OK(ch)) ? String(opts.glyph).slice(0, 2).toUpperCase() : null,
+      stars: Math.max(0, Math.min(5, Number(opts.stars) || 0)),
+      id: 'cb' + h.toString(36),
     };
-  }
-
-  function inner(d) {
-    const paint = DIVISIONS[d.division](d.secondary);
-    return paint;
   }
 
   function svg(name, opts = {}) {
     const d = design(name, opts);
-    const glyph = opts.glyph && String(opts.glyph).length <= 2 ? String(opts.glyph) : null;
-    const charge = glyph
-      ? `<text x="32" y="42" text-anchor="middle" font-family="Barlow Condensed, Inter, system-ui, sans-serif" font-weight="700" font-size="26" fill="${d.ink}" letter-spacing="1">${esc(glyph.toUpperCase())}</text>`
-      : CHARGES[stringOr(d.charge)](d.ink);
-    const title = `<title>${esc(d.name)}</title>`;
-    const rim = mix(d.field, '#0b0709', 0.45);
-    return `<svg class="tl-crest" viewBox="0 0 64 72" role="img" aria-hidden="true" focusable="false">${title}<defs><clipPath id="${d.id}"><path d="${d.shield}"/></clipPath></defs><path d="${d.shield}" fill="${rim}"/><g clip-path="url(#${d.id})"><path d="${d.shield}" fill="${d.field}"/>${inner(d)}${charge}</g><path d="${d.shield}" fill="none" stroke="${d.ink}" stroke-opacity=".5" stroke-width="1.6"/></svg>`;
-  }
-  const stringOr = v => (typeof v === 'string' ? v : 'star');
+    const shape = SHAPES[d.shape];
+    const paint = PATTERNS[d.pattern](d.light);
+    const rim = mix(d.dark, '#0b0709', 0.6);
+    const letters = d.glyph || d.monogram;
+    const boxes = [];
 
-  /* A badge wrapper for the desk: the crest plus, optionally, the initials a tiny screen needs. */
-  function badge(name, opts = {}) {
-    const size = opts.size ? ' is-' + opts.size : '';
-    return `<span class="tl-badge${size}" aria-hidden="true">${svg(name, opts)}</span>`;
+    if (d.shape === 'roundel') {
+      const { x, y, r, inner } = shape.disc;
+      /* dark disc, light ring lettering, light inner disc, dark monogram: the classic roundel */
+      const ringInk = inkOn(d.dark, d.light);
+      boxes.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${d.dark}"/>`);
+      boxes.push(`<circle cx="${x}" cy="${y}" r="${r - 1.2}" fill="none" stroke="${d.light}" stroke-opacity=".55" stroke-width="1.1"/>`);
+      /* a compact badge drops the ring lettering: a league table may draw forty of them */
+      if (d.ring.length >= 3 && !d.compact) boxes.push(ringWord(d.ring, ringInk, x, y, r - 4.3, 4.8, -152, -28));
+      boxes.push(`<circle cx="${x}" cy="${y}" r="${inner}" fill="${d.light}"/>`);
+      boxes.push(`<circle cx="${x}" cy="${y}" r="${inner}" fill="none" stroke="${d.dark}" stroke-width="1.5"/>`);
+      boxes.push(word(letters, d.field, x, y + 0.4, inner * (letters.length > 1 ? 0.8 : 1.04), letters.length > 1 ? 0.8 : 0));
+    } else {
+      const band = shape.band;
+      boxes.push(`<path d="${shape.outer}" fill="${rim}"/>`);
+      boxes.push(`<g transform="translate(32 36) scale(0.945) translate(-32 -36)"><path d="${shape.outer}" fill="${d.dark}"/><g clip-path="url(#${d.id})">${paint}</g><path d="${shape.outer}" fill="none" stroke="${d.light}" stroke-opacity=".33" stroke-width="2.2"/></g>`);
+      /* the band: flat light strip, thin dark keylines, letters in the dark colour */
+      boxes.push(`<g clip-path="url(#${d.id})"><rect x="0" y="${band.y}" width="64" height="${band.h}" fill="${d.light}"/><rect x="0" y="${band.y}" width="64" height="1.6" fill="${d.dark}" fill-opacity=".55"/><rect x="0" y="${band.y + band.h - 1.6}" width="64" height="1.6" fill="${d.dark}" fill-opacity=".55"/></g>`);
+      const markAbove = d.mark && !d.glyph && !d.compact;
+      if (markAbove) {
+        const top = 5, room = band.y - top - 3.4;
+        const size = Math.max(9, Math.min(18, room));
+        boxes.push(`<g transform="translate(${(32 - size / 2).toFixed(2)} ${(top + (room - size) / 2 + 0.8).toFixed(2)}) scale(${(size / 24).toFixed(3)})">${MARKS[d.mark](d.light)}</g>`);
+      }
+      const bandLetters = letters.length > 2 ? letters.slice(0, 2) : letters;
+      boxes.push(word(bandLetters, d.field, 32, band.y + band.h / 2 + 0.5, band.h * (bandLetters.length > 1 ? 0.84 : 0.94), bandLetters.length > 1 ? 0.7 : 0));
+    }
+
+    const stars = d.stars && d.shape !== 'roundel'
+      ? Array.from({ length: d.stars }, (_, i) => `<g transform="translate(${(32 - d.stars * 4.2 + i * 8.4).toFixed(1)} 3.4) scale(0.34)">${MARKS.star(d.light)}</g>`).join('')
+      : '';
+    return `<svg class="tl-crest" viewBox="0 0 64 72" role="img" aria-hidden="true" focusable="false"><title>${esc(d.name)}</title>` +
+      `<defs><clipPath id="${d.id}"><path d="${shape.outer}"/></clipPath></defs>` +
+      boxes.join('') + stars + `</svg>`;
   }
 
-  const api = { svg, badge, design, hash, SHIELDS, DIVISIONS, CHARGES, divisions, charges };
+  const badge = (name, opts = {}) => `<span class="tl-badge${opts.size ? ' is-' + opts.size : ''}" aria-hidden="true">${svg(name, opts)}</span>`;
+
+  const api = { svg, badge, design, monogram, shortName, word, ringWord, hash, SHAPES, PATTERNS, MARKS, GLYPHS: G };
   g.TLClubCrest = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);
@@ -39332,7 +39448,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     const c = colours(s);
     const name = s.club?.name || s.name || 'Club';
     let art;
-    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, { primary: c.primary, secondary: c.secondary }); }
+    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, { primary: c.primary, secondary: c.secondary, compact: size !== 'lg' }); }
     catch { art = `<b>${esc(initials(name))}</b>`; }
     return `<span class="chb-crest${size === 'lg' ? ' is-lg' : ''}" aria-hidden="true">${art}</span>`;
   }
@@ -39799,7 +39915,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
   }
   function crest(name, size) {
     let art;
-    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, {}); }
+    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, { compact: size !== 'lg' }); }
     catch { art = `<b>${esc(initials(name))}</b>`; }
     return `<i class="whb-crest${size ? ' is-' + size : ''}" aria-hidden="true">${art}</i>`;
   }
@@ -40908,7 +41024,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     const name = c?.name ? String(c.name) : 'Club';
     const glyph = c?.emblem && String(c.emblem).length <= 2 ? String(c.emblem) : null;
     let art;
-    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, glyph ? { glyph } : {}); }
+    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, glyph ? { glyph, compact: true } : { compact: true }); }
     catch { art = esc((glyph || name.slice(0, 2)).toUpperCase()); }
     return `<span class="crh-crest" aria-hidden="true">${art}</span>`;
   }

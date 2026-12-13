@@ -53,7 +53,7 @@
   }
   function crest(name, size) {
     let art;
-    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, {}); }
+    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, { compact: size !== 'lg' }); }
     catch { art = `<b>${esc(initials(name))}</b>`; }
     return `<i class="whb-crest${size ? ' is-' + size : ''}" aria-hidden="true">${art}</i>`;
   }

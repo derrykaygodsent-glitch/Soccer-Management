@@ -129,14 +129,16 @@ What already exists (verified, not assumed):
 
 What is left:
 
-- [x] **Club crests** (`src/club-crest.js`, `TLClubCrest`): procedural heraldry — three
-      shields × eight divisions (plain, per pale, per fess, per chevron, quarterly, barry, bend,
-      cross) × nine charges (star, ball, chevron, tower, crescent, lozenge, wreath, spear,
-      portcullis) — seeded from the club's name, tinctured from the club's own colours, with a
-      lightness rule so the charge always reads. Around 700 characters of SVG per club, no
-      remote art, one `.tl-crest` sizing rule. Wired into the Manager's Office, the match chrome,
-      the club hub, the career hub and the world guide (it replaced three letter-in-a-box
-      badges). A club with its own glyph wears that glyph as the charge.
+- [x] **Club badges, second attempt** (`src/club-crest.js`, `TLClubCrest`). The first attempt
+      was abstract heraldry and it read as noise; this one copies the anatomy of real badges:
+      a strong silhouette (roundel, shield, pennant, banner), two flat colours pushed apart by
+      a lightness guard, a light band across the middle, bold block letters in the band, thin
+      dark keylines, and — on roundels — the club's name set around the ring, letter by letter.
+      The alphabet is **drawn as geometry** (A-Z and 0-9 as strokes in a 10x14 box), so a badge
+      never depends on a font loading and looks identical everywhere. Compact badges drop the
+      ring lettering and the device so a league table can draw forty of them cheaply.
+      Wired into the Manager's Office, the match chrome, the club hub, the career hub and the
+      world guide. `docs/crest-preview.html` shows 80 real clubs at both sizes;
       `test/club-crest.test.cjs` (7 tests).
 - [ ] Kit colours derived from the crest tinctures, so a club's identity is one decision.
       (Half done: the crest already reads `club.primary` / `club.secondary`; the kit desk does

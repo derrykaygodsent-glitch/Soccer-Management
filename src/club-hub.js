@@ -180,7 +180,7 @@
     const c = colours(s);
     const name = s.club?.name || s.name || 'Club';
     let art;
-    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, { primary: c.primary, secondary: c.secondary }); }
+    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, { primary: c.primary, secondary: c.secondary, compact: size !== 'lg' }); }
     catch { art = `<b>${esc(initials(name))}</b>`; }
     return `<span class="chb-crest${size === 'lg' ? ' is-lg' : ''}" aria-hidden="true">${art}</span>`;
   }

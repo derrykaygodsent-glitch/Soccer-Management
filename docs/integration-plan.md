@@ -300,7 +300,15 @@ per channel per few days) and an `act` that changes real state. A third of days 
   `src/managers-office.js`), and the office CSS rule `.ev-deck`.
 - Test: `test/event-deck.test.cjs` (11 tests).
 
-### 14. Club crests (closed)
+### 14. Club badges (closed, reworked)
+First version was procedural heraldry (shields divided per pale, charges, tinctures). Judged not
+good enough: at small sizes the charges turned to mud and the divisions read as flags. The
+rework copies the anatomy of real badges instead - silhouette, two flat colours, a band, block
+letters - and draws its own alphabet as geometry, so nothing depends on a font. Compact variants
+(no ring lettering, no device) are what tables use. Roundels carry the club's name around the
+ring. See `docs/crest-preview.html`.
+
+### 14a. Club crests (superseded)
 `src/club-crest.js` (`TLClubCrest`) draws a coat of arms per club from the club's name and
 colours: one of three shields, one of eight field divisions, one of nine charges, clipped to the
 shield, with a metal-or-colour charge in a tincture chosen for contrast (`readable`). The same

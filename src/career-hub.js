@@ -258,7 +258,7 @@
     const name = c?.name ? String(c.name) : 'Club';
     const glyph = c?.emblem && String(c.emblem).length <= 2 ? String(c.emblem) : null;
     let art;
-    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, glyph ? { glyph } : {}); }
+    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, glyph ? { glyph, compact: true } : { compact: true }); }
     catch { art = esc((glyph || name.slice(0, 2)).toUpperCase()); }
     return `<span class="crh-crest" aria-hidden="true">${art}</span>`;
   }
