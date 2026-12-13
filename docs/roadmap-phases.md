@@ -31,7 +31,7 @@ The ambition you pick has to be a different *game*, not different pocket money.
       travelling family pays relocation on a move abroad.
 - [ ] The staff career mode (analyst/scout work items, adoption of your work, blame and credit).
 
-## Phase 1b — nothing is scripted; the choice is the story (done, `a8f5b86`+)
+## Phase 1b — nothing is scripted; the choice is the story (done: `02559c9`, `a75c636`)
 
 The user's ruling: *actions and choices determine the story; the game must never become a
 one-way road where every player meets the same actions or occurrences; the world is open and
