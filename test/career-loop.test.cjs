@@ -17,12 +17,12 @@ const mailKeys = s => (s.mail || []).map(m => [m.day, m.from, m.text].join('|'))
 
 test('a manager can take a job, sign a player, play a match and reload with nothing lost', () => {
   let s = W.activate(W.create(H.PROFILE('Ari Mensah'), 'career-loop')) || W.create(H.PROFILE('Ari Mensah'), 'career-loop');
-  assert.equal(s.worldVersion, '2.0');
+  assert.equal(s.worldVersion, require('../src/meridian').version);
 
   s = appoint(s);
   assert.ok(s.club, 'the manager was appointed');
   const club = s.club.name;
-  assert.ok(W.nations.Gana.includes(club));
+  assert.ok(W.nations.Ambara.includes(club));
   assert.ok(s.roster.length >= 18, 'an appointed manager inherits a squad');
 
   /* every player in the squad is on real terms, and the club has a ground */
@@ -39,7 +39,7 @@ test('a manager can take a job, sign a player, play a match and reload with noth
   assert.ok(Array.isArray(Ledger.summary(s)) && Ledger.summary(s).length >= 3);
 
   /* scouting: a player in the same nation is known, shortlisted and bid for */
-  const target = W.pool.find(p => p.club && p.club !== club && W.nations.Gana.includes(p.club) && !s.roster.includes(p.id));
+  const target = W.pool.find(p => p.club && p.club !== club && W.nations.Ambara.includes(p.club) && !s.roster.includes(p.id));
   assert.ok(target, 'there is a player at another club');
   const deal = Contracts.deal(s, target);
   assert.ok(deal && deal.wage > 0 && deal.end > s.day, 'players at other clubs have a wage and an expiry');
@@ -70,7 +70,7 @@ test('a manager can take a job, sign a player, play a match and reload with noth
   assert.ok(played, 'a fixture was played');
   assert.equal(played.score.length, 2);
   assert.ok(s.leagueScores[played.key], 'the result is in the league record');
-  const row = W.table('Gana', s.day).find(r => r.name === club);
+  const row = W.table('Ambara', s.day).find(r => r.name === club);
   assert.equal(row.p, 1, 'the table counted the match');
   assert.ok(row.pts >= 0 && row.pts <= 3);
   assert.ok(s.dressing?.people && Object.keys(s.dressing.people).length > 0, 'the dressing room recorded the match');

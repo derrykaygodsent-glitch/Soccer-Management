@@ -31,15 +31,23 @@
   function opponents(s, n, season, count) {
     const pool = F().clubs(s, n, season).filter(name => name !== s.club?.name);
     if (!pool.length) return [];
+    /* A seeded shuffle, not a walk with a stride: a stride that shares a factor with the size
+       of the league can revisit the same three clubs for ever, and leagues here are not all the
+       same size. */
     const seed = D().seedFor('preseason:' + s.id + ':' + season);
-    const picked = [];
-    let cursor = seed % pool.length;
-    while (picked.length < count && picked.length < pool.length) {
-      const name = pool[cursor % pool.length];
-      if (!picked.includes(name)) picked.push(name);
-      cursor += 1 + (seed >>> 3) % 3;
+    let a = seed >>> 0;
+    const rnd = () => {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const draw = pool.slice();
+    for (let i = draw.length - 1; i > 0; i--) {
+      const j = (rnd() * (i + 1)) | 0;
+      [draw[i], draw[j]] = [draw[j], draw[i]];
     }
-    return picked;
+    return draw.slice(0, Math.min(count, draw.length));
   }
   /* Called as the season turns over: put the friendlies in the diary. */
   function arrange(s) {

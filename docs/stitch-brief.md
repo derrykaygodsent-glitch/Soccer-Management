@@ -48,13 +48,13 @@ for paperwork.
 ## The world
 
 Real football with the serial numbers filed off, and a dry sense of humour about
-itself. Nations called **Espanya, Inglaterra, Franza, Italya, Gana, Ngeria,
-Kenia, Marrucos, USA, Kanada, Mexiko, Japona, Koreia, China**. Cities called
-**Madrida, Londra, Parisa, Akra**. Clubs called **Northbridge United, Riverside
+itself. Nations called **Vasmark, Avrenne, Caltera, Norvenne, Ambara, Kavora,
+Sondala, Zeyra, Ardenia, Costera, Vespara, Kaitan, Soraya, Namsan**. Cities called
+**Nordhavn, Avrinne, Veltorna, Zanara**. Clubs called **Northbridge United, Riverside
 FC, Kingsdown Athletic, Eastvale City, Harbourport Town, Silverlake Wanderers,
 Oakfield Rovers, Cinderlane FC**, and in the districts, clubs with names like
-**Bay, Port, Vale, Valencza, Espanya, Madrida**. Newspapers: **The Madrida
-Ledger, The Londra Sporting Post, Akra Sports Desk**.
+**Bay, Port, Vale, Isvik, Vasmark, Nordhavn**. Newspapers: **The Nordhavn
+Ledger, The Avrinne Sporting Post, Zanara Sports Desk**.
 
 Money is written with a leading **L** — `L2,400 a week`, `L18,400 gate`,
 `L120,000 budget`. Seasons begin in **August 2026**, the world is in its
@@ -166,12 +166,12 @@ week.
 
 Some of what the game sounds like:
 
-> **League office · Match report.** Espanya 1·2 Madrida. Madrida took the points
-> at Dock Road, and had to hold on at the end. Yannick Weiss put Madrida ahead on
+> **League office · Match report.** Vasmark 1·2 Nordhavn. Nordhavn took the points
+> at Dock Road, and had to hold on at the end. Yannick Weiss put Nordhavn ahead on
 > eleven minutes. Dani Lombardi scored the goal that decided it on fifteen; the
-> reply came on seventy-six but no more followed. Espanya had nine attempts to
+> reply came on seventy-six but no more followed. Vasmark had nine attempts to
 > eight, four of them on target, and still lost the match. Joel Lindgren was sent
-> off on seventy-one minutes, and Espanya played the rest with ten.
+> off on seventy-one minutes, and Vasmark played the rest with ten.
 
 > **Board secretary.** The board has reviewed the quarterly accounts. Reserves
 > are healthy and the household is up to date. One matter: the wage bill is now
@@ -182,7 +182,7 @@ Some of what the game sounds like:
 > quick over ten yards, no left foot to speak of, wants to be coached. Would not
 > survive a bad dressing room. Worth a week.
 
-> **The Madrida Ledger.** Madrida sit top of the district table with Espanya two
+> **The Nordhavn Ledger.** Nordhavn sit top of the district table with Vasmark two
 > points behind. The manager, asked about promotion, said the club was not
 > thinking about it.
 

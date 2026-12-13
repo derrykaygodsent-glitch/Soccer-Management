@@ -52,7 +52,7 @@ global.TLManagerLife = {
 const squad = require('../src/squad-office.js');
 
 const player = (id, name, pos, age, num, value) => ({
-  id, name, pos, age, num, value, nation: 'Espanya',
+  id, name, pos, age, num, value, nation: 'Vasmark',
   attrs: { passing: 13, tackling: 15, technique: 11, positioning: 14, workRate: 16, vision: 10, pace: 12, stamina: 13, strength: 12, handling: 12, reflexes: 13 }
 });
 global.TLManagerLife.pool = [

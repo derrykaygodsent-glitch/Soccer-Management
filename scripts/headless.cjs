@@ -7,9 +7,10 @@ const path = require('path');
 const src = name => require(path.join(__dirname, '..', 'src', name));
 const W = src('manager-life');
 const L = src('league-matchday');
+const F = src('fa-season'), Y = src('season-turnover');
 
 const PROFILE = (name = 'Ari Mensah') => ({
-  name, age: 30, gender: 'Male', nation: 'Gana', job: 'Community coach',
+  name, age: 30, gender: 'Male', nation: 'Ambara', job: 'Community coach',
   marital: 'Single', children: [], face: 'Oval', skin: 'Brown',
   path: 'apply', ambition: 'existing', circumstances: 'modest',
 });
@@ -57,22 +58,42 @@ function playNext(state, maxDays = 200) {
 }
 
 /* Apply for work and take the first job that is offered. */
+/* A board can say no, so this keeps knocking: the manager's own nation first, then the world,
+   and it only stops when the contract is signed. Interview answers that travel well are used -
+   a clear priority and candour - because the point is to reach the job, not to model a refusal. */
+/* Only clubs with football left to play. A job at a club whose season ended in October is a
+   job with nothing to do, and every test that walks to the next fixture would walk for ever. */
+function playable(state, nation, club) {
+  try {
+    const fixtures = F.fixtures(state, nation, Y.season(state.day));
+    return fixtures.some(f => (f.team === club || f.host === club) && f.day >= state.day);
+  } catch { return true; }
+}
+
 function appoint(state) {
-  for (const club of W.nations.Gana.slice(0, 6)) {
-    try { state = W.act(state, 'apply', club); } catch { continue; }
-    for (let i = 0; i < 12 && !state.interview; i++) state = W.act(state, 'advance');
-    if (!state.interview) continue;
-    try { state = W.act(state, 'answer', 'academy|transparent'); } catch { continue; }
-    for (let i = 0; i < 4; i++) {
-      state = W.act(state, 'advance');
-      const offer = state.mail.find(m => m.offerClub && !m.offerHandled);
-      if (offer) return W.act(state, 'acceptJobOffer', offer.offerClub);
+  const home = state.profile?.nation;
+  const order = [home, ...W.atlas.countries.map(c => c.name).filter(n => n !== home)];
+  for (const nation of order) {
+    for (const club of (W.nations[nation] || []).filter(c => playable(state, nation, c)).slice(0, 8)) {
+      try { state = W.act(state, 'apply', club); } catch { continue; }
+      for (let i = 0; i < 14 && !state.interview && !state.club; i++) state = W.act(state, 'advance');
+      if (state.club) return state;
+      if (!state.interview) continue;
+      try { state = W.act(state, 'answer', 'budget|transparent'); } catch { continue; }
+      for (let i = 0; i < 4; i++) {
+        state = W.act(state, 'advance');
+        const offer = state.mail.find(m => m.offerClub && !m.offerHandled);
+        if (offer) return W.act(state, 'acceptJobOffer', offer.offerClub);
+      }
     }
   }
   return state;
 }
 
-function career(id = 'headless-' + Date.now(), profile = PROFILE()) {
+/* A career's id is its seed, so it must be stable: a wall-clock id makes a test pass in the
+   morning and fail after lunch. Ids are numbered inside the process instead. */
+let careers = 0;
+function career(id = 'headless-' + (++careers), profile = PROFILE()) {
   let s = W.activate(W.create(profile, id)) || W.create(profile, id);
   return appoint(s);
 }

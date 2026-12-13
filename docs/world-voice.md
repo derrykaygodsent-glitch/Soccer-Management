@@ -19,11 +19,11 @@ Touchline 26 is one fictional world: a football management game that also lets a
 
 ## The twenty
 
-Europe, **Espanya** (closed ironworks, two banks of one river), **Inglaterra** (cathedral cities, member-owned clubs), **Franza** (football after dark, port money), **Italya** (hill towns, family dynasties).
-Africa, **Gana** (market committees, barefoot trials), **Ngeria** (river festivals, one match to be seen), **Kenia** (union docks, works teams), **Marrucos** (co-operatives, the harvest decides the away end).
-North America, **USA** (six weeks without sun, indoor football), **Kanada** (mill money, loudest terrace), **Mexiko** (one railway, eleven grudges), **Kostarika** (cold water, spring seasons, whaling money).
-Asia, **Japona** (six families, four hundred schools), **Koreia** (shipyards to screens, school football), **China** (universities, analytics, student ultras), **Indya** (island leagues, ferries, mainland contempt).
-South America, **Brasila** (valley heat, ticket men who sell everything), **Argenta** (fruit, seasonal pickers, co-operative grounds), **Kolombia** (mountain markets, steep stands, money that never watches), **Urugua** (colonial port, carnival football, boats off the manifest).
+Europe, **Vasmark** (closed ironworks, two banks of one river), **Avrenne** (cathedral cities, member-owned clubs), **Caltera** (football after dark, port money), **Norvenne** (hill towns, family dynasties).
+Africa, **Ambara** (market committees, barefoot trials), **Kavora** (river festivals, one match to be seen), **Sondala** (union docks, works teams), **Zeyra** (co-operatives, the harvest decides the away end).
+North America, **Ardenia** (six weeks without sun, indoor football), **Costera** (mill money, loudest terrace), **Vespara** (one railway, eleven grudges), **Islena** (cold water, spring seasons, whaling money).
+Asia, **Kaitan** (six families, four hundred schools), **Soraya** (shipyards to screens, school football), **Namsan** (universities, analytics, student ultras), **Belcrest** (island leagues, ferries, mainland contempt).
+South America, **Verdanza** (valley heat, ticket men who sell everything), **Altamira** (fruit, seasonal pickers, co-operative grounds), **Pampura** (mountain markets, steep stands, money that never watches), **Marenya** (colonial port, carnival football, boats off the manifest).
 
 ## Next content that has to speak this way
 

@@ -27,7 +27,7 @@ global.TLMatchesDesk = {
 global.TLDeskAttention = { badges: () => ({ counts: { inbox: 2 }, actions: { bids: 1 } }) };
 global.TLGuide = { decision: () => ['match', 'Matchday', 'Continue to enter your match.', 'day'] };
 global.TLHousehold = { read: () => ({ partner: { name: 'Ama Soro' }, billDay: 199 }) };
-global.TLClubProfile = { clubNation: () => 'Gana' };
+global.TLClubProfile = { clubNation: () => 'Ambara' };
 global.TLScreenHead = require('../src/screen-head.js');   /* the rail is built from the real hub map */
 
 const office = require('../src/managers-office.js');
@@ -35,7 +35,7 @@ const office = require('../src/managers-office.js');
 const career = (extra = {}) => ({
   id: 'career-test',
   day: 194,
-  profile: { name: 'Derry Ankomah', nation: 'Gana', place: 'Kumasi', job: 'Manager' },
+  profile: { name: 'Derry Ankomah', nation: 'Ambara', place: 'Kumasi', job: 'Manager' },
   club: { name: 'Akoma United', emblem: '◇', stadium: 'Akoma Stadium' },
   roster: [],
   staff: [],

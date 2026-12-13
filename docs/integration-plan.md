@@ -197,7 +197,7 @@ players to take up position), how to get a career to a job, and how to get to a 
 `scripts/season-probe.cjs` plays a full season and prints the ledger, the books and the
 save/reload checks.
 
-### Measured, full season (Akra United, season 2026)
+### Measured, full season (Golden Coast United, season 2026)
 36 matches through the engine, 64 goals, 98 s headless, no errors. Save/reload mid-season
 identical on day, table, fund, contracts, mail and books. Rollover to 2027 archived the
 table, paid £2,000 prize money for 18th of 19, and the next season's fixture was reachable
@@ -307,6 +307,35 @@ rework copies the anatomy of real badges instead - silhouette, two flat colours,
 letters - and draws its own alphabet as geometry, so nothing depends on a font. Compact variants
 (no ring lettering, no device) are what tables use. Roundels carry the club's name around the
 ring. See `docs/crest-preview.html`.
+
+### 14b. The world, rebuilt (closed)
+The content under the badges was rejected for the same reason the badges were: invented-but-
+recognisable real places (`Gana`, `Tamale`, `Accra`), clubs named after their city, and squads of
+one nationality per country. Replaced wholesale:
+
+- `src/world-atlas.js` - 20 invented nations, 100 settlements, 380 clubs, 60 naming traditions,
+  procedural flags and one derby per nation. Clubs are named from invented words plus football
+  suffixes; no city names, no real club likenesses.
+- `src/world-people.js` - seed a person, get a name, a nationality and a tribe. Clubs abroad field
+  mixed squads (55% local, 20% same continent, 25% from anywhere); the name follows family origin,
+  not the shirt; 439 given names x 453 surnames scale past millions with no fixed pool.
+- `src/meridian.js` - now only assembles the atlas (`clubNation`, `majorAssociations` for Ambara,
+  Costera and Kaitan, and the playable-club list per season).
+- The founding catalogue: `scripts/seed-atlas.cjs` generates
+  `supabase/migrations/202611250001_world_players_v2.sql`; `scripts/export-catalogue.cjs` exports
+  `src/world-players.json` from it. 2,880 people, 24 per founding club plus trialists, nation and
+  club independent.
+- `src/data.js` name pools come from the atlas; the real footballer surnames (Haaland, Vidic,
+  Zidane, Foden) are gone, and the attribute stream is preserved by a placeholder draw so squads
+  still rate exactly as before.
+- Journalists (`src/media-conference.js`) and local papers (`src/football-press.js`) are invented
+  people and capital-city titles; staff candidates come from `world-people`.
+
+Bugs the rebuild surfaced and fixed: a pre-season opponent walk that could loop for ever when the
+league size shared a factor with its stride; appointments offered at clubs with no fixtures left
+(`seniorFor` now hands the market only the season's playable clubs); scouting, trials and scout
+targets that tested a player's nationality rather than the country he plays in (`p.home`).
+Tests: 556 total, including `test/meridian.test.cjs` (5), `test/club-crest.test.cjs` (7).
 
 ### 14a. Club crests (superseded)
 `src/club-crest.js` (`TLClubCrest`) draws a coat of arms per club from the club's name and

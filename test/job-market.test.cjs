@@ -14,7 +14,7 @@ const Press = require('../src/football-press');
 const Guide = require('../src/career-guide');
 
 function career(id = 'multi0') {
-  const s = W.create({ name: 'Jo Bell', age: 28, gender: 'Female', nation: 'Espanya', job: 'Community coach', marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'apply' }, id);
+  const s = W.create({ name: 'Jo Bell', age: 28, gender: 'Female', nation: 'Vasmark', job: 'Community coach', marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'apply' }, id);
   W.activate(s);
   return s;
 }
@@ -81,7 +81,10 @@ test('manager can apply to several vacancies and receive separate press rumours 
   const jobOffer = s.mail.find(message => message.offerClub);
   assert.ok(jobOffer, 'a successful board decision creates a real offer in the inbox');
   assert.equal(s.club, null, 'a manager is not appointed until the inbox offer is accepted');
-  assert.equal(s.jobApplications.filter(app => app.status === 'offer').length, 1);
+  /* two boards can reach a decision on the same day; each real offer is a distinct inbox letter */
+  const live = s.jobApplications.filter(app => app.status === 'offer');
+  assert.ok(live.length >= 1, 'a board decision is an offer');
+  assert.equal(s.mail.filter(m => m.offerClub).length, live.length, 'every offer is in the inbox');
   const marketWithOffer = Guide.managerJobs(s);
   assert.doesNotMatch(marketWithOffer, new RegExp(`data-vacancy-card[^>]*${jobOffer.offerClub}`));
   s = W.act(s, 'acceptJobOffer', jobOffer.offerClub);

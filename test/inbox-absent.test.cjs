@@ -9,7 +9,7 @@ const L = H.L, W = H.W;
 
 function job() {
   let s = null;
-  for (let i = 0; i < 14 && !s?.club; i++) s = H.career('absent-' + process.pid + '-' + Date.now() + '-' + i);
+  for (let i = 0; i < 14 && !s?.club; i++) s = H.career('absent-' + i);
   assert.ok(s?.club, 'a job to skip a matchday from');
   return s;
 }

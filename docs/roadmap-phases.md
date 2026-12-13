@@ -171,9 +171,34 @@ What is left:
 - [ ] Stage 0 is Phase 4 above (no 3D). Stage 1 hero scene, Stage 2 matchday atmosphere,
   Stage 3 walkable district. Each starts only when the previous one's gate is met.
 
+## World rebuild · before Phase 4 (done)
+
+The crests were rejected twice before they were right, and the content they sat on was rejected
+with them. This pass replaced the content, not the queue:
+
+- [x] `src/world-atlas.js`: twenty invented nations on five continents, 100 settlements, 380 clubs
+  (five founding clubs per nation plus a generated national field), invented naming traditions,
+  procedural flags, one derby per nation. No real country, city, club, badge or person anywhere.
+- [x] `src/world-people.js`: a person is generated from a seed and a place. Clubs abroad field
+  mixed squads (about 55% local, a fifth from the same continent, the rest from anywhere), the name
+  follows the family's origins and the world scales past millions without a fixed pool.
+- [x] The founding catalogue was re-materialised: `scripts/seed-atlas.cjs` writes the migration,
+  `scripts/export-catalogue.cjs` exports `src/world-players.json` (2,880 people, 24 per founding
+  club plus trialists), and the shipped file matches the public table again.
+- [x] Every reference to the old nations, cities and clubs — 90 files, tests and docs included —
+  was renamed, and the real player surnames that shipped in `src/data.js` are gone: name pools now
+  come from the atlas.
+- [x] Club badges (FM-style silhouettes, geometry lettering, compact list variant) were rebuilt in
+  `src/club-crest.js` and shipped with `docs/crest-preview.html`.
+- [x] Fixes the rebuild exposed: a pre-season opponent draw that could loop for ever on a league
+  whose size shared a factor with its stride; appointments offered at clubs with no fixtures left;
+  scouting and trial gates that used a player's nationality instead of the country he plays in.
+- [ ] Left for a later pass: the legacy club-office demo (`src/club-data.js`) still carries its own
+  placeholder squads and staff names; it is not reachable from the career hubs.
+
 ## Housekeeping
 
 - [ ] `docs/integration-plan.md` and this file are updated in the same commit as the work.
 - [ ] A flaky appointment in the headless harness (a career occasionally gets no job) — the
   harness retries; the root cause is worth a look.
-- [ ] Keep the bundle budget: 9.45 MB today, and Phase 4 must add < 100 KB.
+- [ ] Keep the bundle budget: 9.54 MB today, and Phase 4 must add < 100 KB.

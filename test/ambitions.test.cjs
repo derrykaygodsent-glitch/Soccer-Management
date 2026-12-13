@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const W = require('../src/manager-life'), A = require('../src/ambitions'), F = require('../src/fa-season'), H = require('../src/household');
 const profile = extra => ({
-  name: 'Jo', age: 28, gender: 'Female', nation: 'Espanya', job: 'Corporate official', marital: 'Single', children: [],
+  name: 'Jo', age: 28, gender: 'Female', nation: 'Vasmark', job: 'Corporate official', marital: 'Single', children: [],
   skin: 'Brown', face: 'Oval', hair: 'Short crop', beard: 'None', height: 174, build: 'Medium', attire: 'Track jacket', accessory: 'None',
   ...extra
 });
@@ -42,7 +42,7 @@ test('a beginning chooses the road, and forcing a road cannot leave a career wit
 });
 
 test('the beginning and the circumstances reach the career: money, standing, introductions, home', () => {
-  const wanted = Math.round(F.salary('Espanya', base) * 0.6 * 1.5);
+  const wanted = Math.round(F.salary('Vasmark', base) * 0.6 * 1.5);
   const founder = W.create(profile({ ambition: 'grassroots', circumstances: { money: 'comfortable', home: 'owned' } }), 'founder');
   assert.equal(founder.profile.ambition, 'grassroots');
   assert.equal(founder.profile.path, 'found');
@@ -58,13 +58,13 @@ test('the beginning and the circumstances reach the career: money, standing, int
   assert.ok(hired.cash > founder.cash, 'an established club beginning starts with more behind it than a district pitch');
 
   const thin = W.create(profile({ ambition: 'unemployed', circumstances: { money: 'thin', home: 'rented' } }), 'thin');
-  assert.equal(thin.cash, Math.round(F.salary('Espanya', base) * 0.55 * 0.7), 'thin money is thin');
+  assert.equal(thin.cash, Math.round(F.salary('Vasmark', base) * 0.55 * 0.7), 'thin money is thin');
 });
 
 test('where you live decides the weekly household bill, and it is the number the career carries', () => {
   const a = W.create(profile({ ambition: 'own', circumstances: { money: 'steady', home: 'family' } }), 'a');
   const b = W.create(profile({ ambition: 'own', circumstances: { money: 'steady', home: 'owned' } }), 'b');
-  const flat = F.rate(a, 'Espanya', 25);
+  const flat = F.rate(a, 'Vasmark', 25);
   assert.equal(a.profile.circumstances.home, 'family');
   assert.equal(b.profile.circumstances.home, 'owned');
   assert.ok(H.read(a) && H.read(b), 'both careers open a household account');

@@ -23,15 +23,15 @@ global.TLManagerLife = {
   date: d => new Date(Date.UTC(2026, 9, 26) + d * 864e5).toISOString().slice(0, 10),
   iso,
   pool: [{ id: 'p1', name: 'Player 1', club: 'Kay FC' }],
-  nations: { Gana: ['Kay FC', 'Tema Teachers'] },
+  nations: { Ambara: ['Kay FC', 'Doba Teachers'] },
   act: {},
 };
 
 global.TLFASeason = {
   fixtures: (s, nation, year) => (year === 2027
-    ? [{ day: DAY, team: 'Tema Teachers', host: 'Kay FC', key: 'k0', kickoff: '16:00' }]
+    ? [{ day: DAY, team: 'Doba Teachers', host: 'Kay FC', key: 'k0', kickoff: '16:00' }]
     : []),
-  leagueName: () => 'Gana Premier League',
+  leagueName: () => 'Ambara Premier League',
   windowInfo: () => ({ year: 2027, open: DAY + 20, lock: DAY + 80, opening: DAY + 90 }),
   rate: (s, nation, base) => 40,
 };
@@ -63,7 +63,7 @@ const Desk = require('../src/calendar-desk');
 const save = (over = {}) => ({
   day: DAY,
   cash: 1860,
-  profile: { nation: 'Gana', name: 'Derrick' },
+  profile: { nation: 'Ambara', name: 'Derrick' },
   club: { name: 'Kay FC', owner: false, stadium: 'Kay Park' },
   roster: ['p1'],
   contracts: { p1: { name: 'Player 1', club: 'Kay FC', end: DAY + 20, wage: 400 } },
@@ -97,10 +97,10 @@ test('the month shows the time, the type and the order of a day, matchday first'
   const cell = cellFor(out, DAY);
   assert.match(cell, /cd-label[^>]*data-kind="fixture"/);
   assert.match(cell, /16:00/);                       // the kick-off is on the month, not only a dot
-  assert.match(cell, /Tema Teachers v Kay FC/);
+  assert.match(cell, /Doba Teachers v Kay FC/);
   assert.match(cell, /cd-count">4</);                // four commitments on the date
   // the fixture outranks the board review that sits on the same date
-  assert.ok(cell.indexOf('Tema Teachers v Kay FC') < cell.indexOf('Board progress review'));
+  assert.ok(cell.indexOf('Doba Teachers v Kay FC') < cell.indexOf('Board progress review'));
   assert.match(out, /Matchdays, deadlines, bookings and commitments/);
 });
 
@@ -163,9 +163,9 @@ test('the detail card reads the save: fixture, booking and deadline', () => {
   const fixture = Desk.events(s).find(e => e.kind === 'fixture');
   const booking = Desk.events(s).find(e => e.kind === 'booking');
   const fixCard = html(s, { calView: 'day', day: DAY, ev: fixture.id });
-  assert.match(fixCard, /Gana Premier League/);
+  assert.match(fixCard, /Ambara Premier League/);
   assert.match(fixCard, /Kay Park/);
-  assert.match(fixCard, /Tema Teachers · at home/);
+  assert.match(fixCard, /Doba Teachers · at home/);
   assert.match(fixCard, /Team sheet and tactics/);
   const bookCard = html(s, { calView: 'day', day: DAY, ev: booking.id });
   assert.match(bookCard, /Leave 09:00 · 1h · L12 fare/);

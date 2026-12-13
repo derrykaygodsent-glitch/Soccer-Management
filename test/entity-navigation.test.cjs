@@ -19,24 +19,24 @@ global.TLClubUI = {
 
 function career() {
   return W.create({
-    name: 'Nia Bell', age: 31, gender: 'Female', nation: 'Espanya',
+    name: 'Nia Bell', age: 31, gender: 'Female', nation: 'Vasmark',
     job: 'Community coach', marital: 'Single', children: [], face: 'Oval',
     skin: 'Brown', path: 'apply',
   }, 'entity-links');
 }
 
 test('world guide club labels are openable dossiers while settlement jump metadata remains available', () => {
-  const html = guide.club('Espanya', 'Madrida FC');
-  assert.match(html, /data-world-club="Madrida FC"/);
-  assert.match(html, /data-guide-country="ESP"/);
+  const html = guide.club('Vasmark', 'Ironhollow United');
+  assert.match(html, /data-world-club="Ironhollow United"/);
+  assert.match(html, /data-guide-country="VAS"/);
   assert.match(html, new RegExp(`data-guide-place="${require('../src/meridian').countries[0].places[0].id}"`));
-  assert.match(guide.results('Madrida FC'), /data-world-club="Madrida FC"/);
-  assert.match(guide.passport('ESP', 'Madrida'), /data-world-club="Madrida FC"/);
+  assert.match(guide.results('Ironhollow United'), /data-world-club="Ironhollow United"/);
+  assert.match(guide.passport('VAS', 'Nordhavn'), /data-world-club="Ironhollow United"/);
 });
 
 test('world club and manager files expose cross-links to their related entities', () => {
   const s = career();
-  const nation = 'Espanya';
+  const nation = 'Vasmark';
   const club = W.nations[nation][1];
   const office = T.office(s, club, nation, W.nations[nation]);
   const managerHtml = managerProfile.renderWorld(s, office.coach.id, club);
@@ -45,7 +45,7 @@ test('world club and manager files expose cross-links to their related entities'
 
   const clubHtml = clubProfile.renderWorld(s, club);
   assert.match(clubHtml, new RegExp(`data-world-manager="${office.coach.id}"`));
-  assert.match(clubHtml, /data-world-league="Espanya"/);
+  assert.match(clubHtml, /data-world-league="Vasmark"/);
   const player = W.pool.find(p => p.club === club);
   if (player) assert.match(clubHtml, new RegExp(`data-league-player="${player.id}"`));
 
@@ -59,7 +59,7 @@ test('world club and manager files expose cross-links to their related entities'
 
 test('club and manager dossiers open with the same trail, action rail and archive shape', () => {
   const s = career();
-  const nation = 'Espanya';
+  const nation = 'Vasmark';
   const club = W.nations[nation][1];
   const office = T.office(s, club, nation, W.nations[nation]);
   const code = meridian.countries.find(c => c.name === nation).code;

@@ -11,12 +11,12 @@ const E = require('../src/event-deck');
 const O = require('../src/managers-office');
 
 const BASE = {
-  name: 'Ari Mensah', age: 30, gender: 'Male', nation: 'Gana', job: 'Community coach',
+  name: 'Ari Mensah', age: 30, gender: 'Male', nation: 'Ambara', job: 'Community coach',
   marital: 'Single', children: [], face: 'Oval', skin: 'Brown', circumstances: 'modest',
 };
 const career = (id) => {
   const s = W.create({ ...BASE, ambition: 'existing', path: 'apply' }, id);
-  s.club = { name: 'Akra United', owner: false };
+  s.club = { name: 'Golden Coast United', owner: false };
   s.roster = W.pool.slice(0, 16).map(p => p.id);
   s.contracts = Object.fromEntries(s.roster.map((id2, i) => [id2, { wage: 120 + i * 15, until: 900 }]));
   return s;
@@ -43,8 +43,11 @@ test('two careers in the same club see different events on the same days', () =>
   const b = run(career('career-b'), 45);
   assert.ok(a.length > 5 && b.length > 5, 'both careers met the world');
   assert.notDeepEqual(a, b, 'the occurrences differ, not just the numbers');
-  const ta = new Set(a), tb = new Set(b);
-  assert.ok([...ta].some(id => !tb.has(id)) || a.length !== b.length, 'at least the shape of the story differs');
+  /* within the first half-dozen knocks the two careers must not have met the same events: a long
+     enough run covers a nine-strong deck whatever the seed, which is the deck working, not
+     failing */
+  const ta = new Set(a.slice(0, 6)), tb = new Set(b.slice(0, 6));
+  assert.ok([...ta].some(id => !tb.has(id)) || a.slice(0, 6).length !== b.slice(0, 6).length, 'at least the shape of the story differs');
 });
 
 test('a reloaded save does not re-roll its story', () => {

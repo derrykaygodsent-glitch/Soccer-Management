@@ -74,10 +74,10 @@ single scale: 4, 8, 12, 18, 26, 38, 56.
 
 ## The world
 
-Twenty nations, each a close cousin of a country you already know: Espanya, Inglaterra, Franza, Italya, Gana, Ngeria,
-Kenia, Marrucos, USA, Kanada, Mexiko, Kostarika, Japona, Koreia, China, Indya, Brasila, Argenta, Kolombia, Urugua.
+Twenty nations, each a close cousin of a country you already know: Vasmark, Avrenne, Caltera, Norvenne, Ambara, Kavora,
+Sondala, Zeyra, Ardenia, Costera, Vespara, Islena, Kaitan, Soraya, Namsan, Belcrest, Verdanza, Altamira, Pampura, Marenya.
 The spelling is ours, the flags are drawn from a spec of bands, a canton and one emblem in `src/meridian.js`, and the
-five towns of each nation carry clubs that belong to it. Recognition first: a player should place Gana or Espanya at a
+five towns of each nation carry clubs that belong to it. Recognition first: a player should place Ambara or Vasmark at a
 glance from the code, the flag and the cities.
 
 ## The imagery

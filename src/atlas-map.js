@@ -9,12 +9,28 @@ const surveys={
  'South America':[[69,212],[158,207],[228,226],[100,264],[171,270],[222,286],[140,331],[176,351],[204,330]],
  'Africa':[[305,216],[383,213],[453,239],[289,265],[369,267],[460,284],[317,313],[373,338],[420,325]]
 };
-const cells=[[0,1,4,3],[1,2,5,4],[3,4,7,6],[4,5,8,7]];
 const tones={'Europe':'#777f58','Africa':'#a4774e','North America':'#557c81','Asia':'#477f70','South America':'#926674'};
-function edge(points,a,b){const lo=Math.min(a,b),hi=Math.max(a,b),p=points[lo],q=points[hi];const bend=(lo+hi)%3===0?.09:-.07;
- const path=[p,...[.26,.62,.81].map((t,i)=>[p[0]+(q[0]-p[0])*t+(q[1]-p[1])*bend*(i===1?-1:1),p[1]+(q[1]-p[1])*t-(q[0]-p[0])*bend*(i===1?-1:1)]),q];return a===lo?path:path.reverse();}
-const regions=world.continents.flatMap(k=>world.countries.filter(c=>c.continent===k.name).map((c,i)=>{const grid=surveys[k.name],ids=cells[i],corners=ids.map(j=>grid[j]);const polygon=ids.flatMap((id,j)=>edge(grid,id,ids[(j+1)%4]).slice(0,-1));
- const towns=c.places.map((p,j)=>{const [u,v]=[[.49,.52],[.24,.24],[.76,.26],[.27,.76],[.74,.77]][j];const [x,y]=[0,1].map(n=>(1-v)*((1-u)*corners[0][n]+u*corners[1][n])+v*((1-u)*corners[3][n]+u*corners[2][n]));return {...p,x,y};});return {...c,polygon,towns,colour:tones[k.name],neighbours:cells.map((other,n)=>ids.filter(id=>other.includes(id)).length===2?world.countries.filter(a=>a.continent===k.name)[n].code:null).filter(Boolean)};}));
+/* Continents do not all hold the same number of nations, so every landmass is drawn as a ring of
+   national territories: a nation borders exactly two others, the one clockwise and the one
+   counter-clockwise of it, and the ring closes. That keeps the map honest for three, four or
+   five nations without pretending each continent is a square. */
+const regions=world.continents.flatMap(k=>{
+  const grid=surveys[k.name],xs=grid.map(p=>p[0]),ys=grid.map(p=>p[1]);
+  const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+  const rx=((Math.max(...xs)-Math.min(...xs))/2)*0.94,ry=((Math.max(...ys)-Math.min(...ys))/2)*0.94;
+  const list=world.countries.filter(c=>c.continent===k.name),n=list.length;
+  return list.map((c,i)=>{
+    const a0=Math.PI*2*i/n-Math.PI/2,a1=Math.PI*2*(i+1)/n-Math.PI/2,steps=6;
+    const arc=t=>Array.from({length:steps+1},(_,s)=>{const a=a0+(a1-a0)*s/steps;return [cx+Math.cos(a)*rx*t,cy+Math.sin(a)*ry*t];});
+    const outer=arc(1),inner=arc(0.42);
+    const polygon=[...outer,...inner.reverse()];
+    const towns=c.places.map((p,j)=>{
+      const t=0.58+0.28*(((j*2)%5)/4),a=a0+(a1-a0)*(0.22+0.56*(((j*3)%5)/4));
+      return {...p,x:cx+Math.cos(a)*rx*t,y:cy+Math.sin(a)*ry*t};
+    });
+    return {...c,polygon,towns,colour:tones[k.name],neighbours:[list[(i-1+n)%n].code,list[(i+1)%n].code]};
+  });
+});
 function mapView(code,townId){const c=regions.find(r=>r.code===code)||regions[0],town=c.towns.find(t=>t.id===townId)||c.towns[0];const points=r=>r.polygon.map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' ');
  const derby=world.rivalries.find(r=>r.clubs.includes(town.club.id)),rival=derby&&c.places.find(p=>p.club.id!==town.club.id&&derby.clubs.includes(p.club.id));
  return `<section class="atlas-sheet"><header><small>MERIDIAN CARTOGRAPHIC OFFICE　 /　 WORLD ATLAS</small><h2>Football atlas</h2><p>Select a country to inspect its grounds and neighbours.</p></header><svg class="atlas-world" viewBox="0 0 700 380" role="group" aria-label="Interactive map of the twenty Meridian nations"><defs><pattern id="atlas-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#acc9be" opacity=".12"/></pattern></defs><rect width="700" height="380" fill="url(#atlas-grid)"/>${regions.map(r=>`<g data-atlas-code="${r.code}" tabindex="0" role="button" aria-label="${r.name}" aria-pressed="${r===c}"><polygon points="${points(r)}" fill="${r.colour}"/><text x="${r.towns[0].x}" y="${r.towns[0].y}">${r.code}</text></g>`).join('')}<text class="atlas-water" x="525" y="285">MERIDIAN SEA</text></svg><nav class="atlas-coasts" aria-label="Browse continents">${world.continents.map(k=>{const group=regions.filter(r=>r.continent===k.name),all=group.flatMap(r=>r.polygon),xs=all.map(q=>q[0]),ys=all.map(q=>q[1]),x=Math.min(...xs),y=Math.min(...ys);return `<button type="button" data-atlas-code="${group.find(r=>r===c)?.code||group[0].code}" aria-pressed="${c.continent===k.name}"><svg aria-hidden="true" viewBox="${x-5} ${y-5} ${Math.max(...xs)-x+10} ${Math.max(...ys)-y+10}">${group.map(r=>`<polygon fill="${r.colour}" points="${points(r)}"/>`).join('')}</svg><b>${k.name}</b></button>`;}).join('')}</nav><div class="atlas-pickers"><label>Country<select data-atlas-country>${world.continents.map(k=>`<optgroup label="${k.name}">${regions.filter(r=>r.continent===k.name).map(r=>`<option value="${r.code}" ${r===c?'selected':''}>${r.name}</option>`).join('')}</optgroup>`).join('')}</select></label><label>Settlement<select data-atlas-town>${c.towns.map(t=>`<option value="${t.id}" ${t===town?'selected':''}>${t.name}${t.capital?' (capital)':''}</option>`).join('')}</select></label></div><article><small>${c.continent.toUpperCase()}　 /　 ${c.code}</small><h3>${town.name}, ${c.name}</h3><p>${(g.TLFASeason||require('./fa-season')).identity(c.name,town.name)} · ${(g.TLFASeason||require('./fa-season')).profiles[c.name][5]}.</p><p>Home of <b>${town.club.name}</b>. ${town.capital?'National capital.':`National capital: ${c.capital}.`}</p>${rival?`<p>${derby.name}: ${town.club.name} v ${rival.club.name} (${rival.name}).</p>`:''}<p>Across the border: ${c.neighbours.map(n=>regions.find(r=>r.code===n).name).join(' and ')}.</p><details open><summary>Settlement map</summary>${localMap(c,town)}</details></article><footer>Draft geography · straight-line positions, not a transport timetable</footer></section>`;}
