@@ -1098,3 +1098,11 @@
 .mof-path-pick { display: grid; gap: 1px; text-align: left; padding: 7px 9px; border: 1px solid #3a2a2e; border-radius: 7px; background: #1d1518; color: #ecdccd; font: inherit; font-size: .84rem; cursor: pointer; }
 .mof-path-pick:hover { border-color: #7d2a31; }
 .mof-path-pick small { color: #9c8b7e; font-size: .74rem; }
+/* What happened: per-career occurrences, and the one decision waiting for an answer. */
+.ev-deck li { grid-template-columns: 74px minmax(0,1fr); align-items: start; font-size: .8rem; }
+.ev-deck li small { color: #7d6d62; font-variant-numeric: tabular-nums; }
+.ev-pending { margin: 8px 0 4px; padding: 9px 10px; border: 1px solid #4d3a3e; border-radius: 8px; background: #1b1216; }
+.ev-pending p { margin: 0 0 8px; font-size: .84rem; color: #ecdccd; }
+.ev-answers { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-answer { appearance: none; font: inherit; font-size: .8rem; padding: 6px 10px; border-radius: 999px; border: 1px solid #7d2a31; background: #281c1f; color: #fff4f1; cursor: pointer; }
+.ev-answer:hover { background: #7d1119; }

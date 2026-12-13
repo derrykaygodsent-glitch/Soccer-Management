@@ -687,11 +687,17 @@
         ${demand}
         ${goals.length ? `<ul>${rows}</ul>` : '<p class="mof-path-note">Nothing chosen yet. Pick what you are chasing.</p>'}
         ${picks ? `<div class="mof-path-offers"><small>On the table this week</small>${picks}</div>` : ''}
-      </section>`;
+      </section>${eventsCard(s)}`;
     } catch { return ''; }
   }
 
-  const api = { render, mount, chrome, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture, pathCard };
+  /* What happened to this career, and what is waiting for an answer. The occurrences are drawn
+     per career by TLEvents, so this card is the one part of the office no other manager sees. */
+  function eventsCard(s) {
+    try { return (g.TLEvents || require('./event-deck')).card(s) || ''; } catch { return ''; }
+  }
+
+  const api = { render, mount, chrome, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture, pathCard, eventsCard };
   g.TLManagersOffice = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);

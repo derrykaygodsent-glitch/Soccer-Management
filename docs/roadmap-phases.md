@@ -64,11 +64,21 @@ own their club.*
       so the desk reads the same target the board uses.
 - [x] `test/career-paths.test.cjs` rewritten around these rules, including "two careers do not
       see the same list on the same day" and "no chapter table in the source".
-- [ ] **Occurrences, not just goals**: the engine still decides *events* (press, injuries, board
-      notes) on shared schedules. Next: per-career seeded event draws so two careers meet
-      different occurrences, not just different offers. See Phase 3.
-- [ ] Ambition still shapes the pool by family only. Next: ambition-specific goal weightings and
+- [x] **Occurrences, not just goals** (`src/event-deck.js`, `TLEvents`): fourteen events -
+      board notes, dressing-room moves, terrace moods, a scout's call, a training-ground knock,
+      a reporter, a garage with L600, a district trial - drawn one at most per day, seeded by
+      career + day + club. Quiet days are drawn too (a third of them), so a loud week is earned.
+      A reload does not re-roll the story. `test/event-deck.test.cjs` (8 tests).
+- [x] **Occurrences are decisions when they should be**: a few wait as a pending choice on the
+      office card (`data-life="eventChoice"`); the answer moves the game's own numbers; a
+      question ignored for a week answers itself and costs trust.
+- [x] **A board you do not work for never speaks to you**: the owner's deck has no board events,
+      only his own club's (wages out of his account, supporters reading the accounts he publishes).
+- [ ] Ambition still shapes the goal pool by family only. Next: ambition-specific weightings and
       a few goals that exist only for one beginning (staff adoption, global relocation).
+- [ ] Occurrences are still drawn from one shared catalogue. Next: goal-driven chains - an event
+      that only exists because of the goal you chose (a scout turns up *because* you are chasing
+      signings), so the choice alters what the world sends, not only what you tick off.
 
 ## Phase 2 — the inbox is the spine (in progress)
 

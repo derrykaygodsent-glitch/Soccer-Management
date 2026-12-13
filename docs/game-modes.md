@@ -148,16 +148,19 @@ relocation costs, `formerClubs`, press reputation crossing borders.
 
 ## 7. What is built now, and what is next
 
-| Beginning | Road | Day-one state | Objectives tracked | Still to build |
+| Beginning | Road | Day-one state | Questions the situation asks | Still to build |
 |---|---|---|---|---|
-| Grassroots | `found` | founders' file, thin cash | squad, filing fee, hearing, first win, top half | committee trust, rota-based availability |
-| Find a job (staff) | `apply` | open file | — (plays as unemployed) | the staff career mode itself |
-| Unemployed | `apply` | no club, bills weekly | applications, interview, job, solvent days, first season | fail state on a broken household |
-| Existing club | `apply` | immediate vacancies | job, first match, expectation, back-to-back wins | sacking scene |
-| Own club | `found` | founders' file, capital | as grassroots | owner dashboard, capital as a difference |
-| Global | `apply` | open file, travel | job, abroad, countries, matches away | adaptation, short-term contracts |
+| Grassroots | `found` | founders' file, thin cash | register the club, raise the fee, win a match, sign players, keep the household afloat | committee trust, rota-based availability |
+| Find a job (staff) | `apply` | open file | (plays as unemployed today) | the staff career mode itself |
+| Unemployed | `apply` | no club, bills weekly | a job, an interview, solvent weeks, a move abroad | a fail state on a broken household |
+| Existing club | `apply` | immediate vacancies | the board's target, first win, top half, wage bill, dressing room | sacking scene |
+| Own club | `found` | founders' file, capital | profit, a sponsor, owning the ground, signings - plus *no* board target | owner dashboard, capital as a difference |
+| Global | `apply` | open file, travel | a job, a job abroad, a second country, wins away | adaptation, short-term contracts |
 
-The objective engine is `src/career-path.js` (`TLCareerPath`), tested in
-`test/career-paths.test.cjs`. It is additive: a career that predates it gets its objectives
-opened on the next morning, and a career whose ambition is unknown falls back to the road it is
-already on.
+Nothing in that column is a chapter: the goals listed are examples of what the situation can
+offer, and which three appear on any given morning is decided by the career (see §0 and
+`src/event-deck.js`). The engine is `src/career-path.js` (`TLCareerPath`) for goals and
+`src/event-deck.js` (`TLEvents`) for what happens to you, tested in
+`test/career-paths.test.cjs` and `test/event-deck.test.cjs`. It is additive: a career that
+predates it starts with an empty goal list and an empty event log, and adopts both on the next
+morning; a career whose ambition is unknown falls back to the road it is already on.

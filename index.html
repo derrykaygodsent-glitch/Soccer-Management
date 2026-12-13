@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="491695826e7e4253eacb">
+  <meta name="tl-build" content="e22ab9e8a23a12056d81">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -10950,6 +10950,14 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .mof-path-pick { display: grid; gap: 1px; text-align: left; padding: 7px 9px; border: 1px solid #3a2a2e; border-radius: 7px; background: #1d1518; color: #ecdccd; font: inherit; font-size: .84rem; cursor: pointer; }
 .mof-path-pick:hover { border-color: #7d2a31; }
 .mof-path-pick small { color: #9c8b7e; font-size: .74rem; }
+/* What happened: per-career occurrences, and the one decision waiting for an answer. */
+.ev-deck li { grid-template-columns: 74px minmax(0,1fr); align-items: start; font-size: .8rem; }
+.ev-deck li small { color: #7d6d62; font-variant-numeric: tabular-nums; }
+.ev-pending { margin: 8px 0 4px; padding: 9px 10px; border: 1px solid #4d3a3e; border-radius: 8px; background: #1b1216; }
+.ev-pending p { margin: 0 0 8px; font-size: .84rem; color: #ecdccd; }
+.ev-answers { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-answer { appearance: none; font: inherit; font-size: .8rem; padding: 6px 10px; border-radius: 999px; border: 1px solid #7d2a31; background: #281c1f; color: #fff4f1; cursor: pointer; }
+.ev-answer:hover { background: #7d1119; }
 
 /* The Squad room — roster, opened player, four facts. Warm panels over a floodlit ground. */
 
@@ -31852,6 +31860,295 @@ const api={read,act,morning,approve,finishDeal,render,performance,reports,report
 })(typeof window === 'undefined' ? globalThis : window);
 
 ;
+/* ===== event-deck.js ===== */
+/* Occurrences, drawn per career.
+
+   The goal desk decides what a manager chases. This file decides what happens *to* him, and
+   it is the part that makes two careers in the same league into two different stories: the
+   draw is seeded by the career, the day and the club, so the same situation produces a
+   different knock on the door. Nothing here is a fixed calendar - an event only enters the
+   deck when the state makes it possible, its weight moves with the state, and each one keeps
+   its own cooldown so the world does not repeat itself.
+
+   Consequences are real and they are the game's own numbers: board trust, the dressing room,
+   the crowd, the household account, a player's return date. A few events are decisions -
+   they wait as a pending choice on the office card until the manager answers, and the answer
+   moves the numbers. */
+(function (g) {
+  'use strict';
+  const W = () => g.TLManagerLife || require('./manager-life');
+  const D = () => g.TLData || require('./data.js');
+  const safe = (fn, fallback = 0) => { try { const v = fn(); return v == null ? fallback : v; } catch { return fallback; } };
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, Math.round(n)));
+
+  /* deterministic per career + day + salt, so a reloaded save is the same story */
+  function seed(s, salt) {
+    const text = [s.id || 'career', s.day, s.club?.name || 'free', salt].join('|');
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function rng(s, salt) {
+    let a = seed(s, salt);
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  const mail = (s, from, text, extra = {}) => {
+    s.mail.unshift({ day: s.day, from, topic: 'event', text, ...extra });
+    if (s.mail.length > 220) s.mail.length = 220;
+  };
+  const rosterPlayers = s => {
+    const pool = safe(() => W().pool, []) || [];
+    return (s.roster || []).map(id => pool.find(p => p.id === id)).filter(Boolean);
+  };
+  const trust = (s, key, delta) => {
+    s.media = s.media || {};
+    s.media[key] = clamp((s.media[key] ?? 50) + delta, 0, 100);
+    return s.media[key];
+  };
+  const hurt = (s, p, days, issue) => {
+    if (!p) return null;
+    s.dressing = s.dressing || {};
+    s.dressing.people = s.dressing.people || {};
+    s.dressing.people[p.id] = { ...(s.dressing.people[p.id] || {}), injuredUntil: s.day + days, injured: issue || 'a knock' };
+    return { id: p.id, name: p.name, days };
+  };
+
+  /* ---------- the deck ----------
+     when(s): may it happen at all. weight(s): how likely, relative, in this state.
+     gap: minimum days between two occurrences of the same event. channel: at most one
+     occurrence per channel per day. act(s, ev): the consequence. */
+  const EVENTS = {
+    boardPatience: {
+      channel: 'board', gap: 24, weight: s => (s.media?.boardTrust ?? 50) < 45 ? 6 : 1,
+      when: s => !!s.club && !s.club.owner,
+      act: s => {
+        const t = trust(s, 'boardTrust', -4);
+        return { from: 'Club directors', text: `The board met without you. Nothing was decided, which is its own message: results are being read as a trend. Board trust is ${t}.` };
+      },
+    },
+    boardBacking: {
+      channel: 'board', gap: 20, weight: s => (s.media?.boardTrust ?? 50) > 62 ? 5 : 1,
+      when: s => !!s.club && !s.club.owner,
+      act: s => {
+        const t = trust(s, 'boardTrust', 4);
+        return { from: 'Club directors', text: `The board has put its weight behind you in public. Board trust is ${t}. There is money for one more signing if you want it.`, };
+      },
+    },
+    ownerFreeHand: {
+      channel: 'owner', gap: 18, when: s => !!s.club && s.club.owner, weight: () => 3,
+      act: s => {
+        const t = trust(s, 'supporterTrust', 3);
+        return { from: 'Club office', text: `Nobody above you asked for a report this week. The club is yours to run - supporters are at ${t}, and they read the accounts you publish.` };
+      },
+    },
+    ownerBill: {
+      channel: 'owner', gap: 21, when: s => !!s.club && s.club.owner, weight: () => 2,
+      act: s => {
+        const owed = Math.max(0, Math.round(safe(() => Object.values(s.contracts || {}).reduce((n, c) => n + (Number(c.wage) || 0), 0), 0)));
+        s.cash = Math.max(0, (s.cash || 0) - Math.min(120, owed));
+        return { from: 'Club office', text: `The week's wages came out of your own account, not the club's: L${Math.min(120, owed)}. An owner pays for the club before the club pays for anything.` };
+      },
+    },
+    scoutKnock: {
+      channel: 'market', gap: 16, when: s => !!s.club && (s.roster || []).length >= 11, weight: () => 3,
+      act: s => {
+        const people = rosterPlayers(s);
+        if (!people.length) return null;
+        const p = people[Math.floor(rng(s, 'scout:' + s.day)() * people.length)];
+        s.shortlist = [...new Set([...(s.shortlist || []), p.id])].slice(0, 30);
+        return { from: 'A visiting scout', text: `A scout from a bigger club watched ${p.name} and asked for a name to call. ${p.name} is on your shortlist so the interest stays visible.` };
+      },
+    },
+    trainingKnock: {
+      channel: 'dressing', gap: 12, when: s => !!s.club && (s.roster || []).length >= 12, weight: () => 4,
+      act: s => {
+        const people = rosterPlayers(s);
+        if (!people.length) return null;
+        const p = people[Math.floor(rng(s, 'knock:' + s.day)() * people.length)];
+        const days = 3 + Math.floor(rng(s, 'knocklen:' + s.day)() * 10);
+        const h = hurt(s, p, days, 'a training-ground knock');
+        trust(s, 'dressingRoom', -3);
+        return { from: 'Head physio', text: `${h.name} went down in training: ${h.days} days out. No foul, no warning, just a bad landing. The dressing room feels it.` };
+      },
+    },
+    dressingWin: {
+      channel: 'dressing', gap: 14, when: s => !!s.club && (s.media?.dressingRoom ?? 50) < 55, weight: () => 3,
+      act: s => {
+        const t = trust(s, 'dressingRoom', 6);
+        return { from: 'Club captain', text: `The captain called a players-only meeting and it went your way. Dressing room is ${t}.` };
+      },
+    },
+    crowdGrumbles: {
+      channel: 'crowd', gap: 15, when: s => !!s.club, weight: s => (s.media?.supporterTrust ?? 50) < 45 ? 5 : 2,
+      act: s => {
+        const t = trust(s, 'supporterTrust', -5);
+        return { from: 'Supporters club', text: `The terrace sang your name last month. This week it sang about the team sheet. Supporter trust is ${t}.` };
+      },
+    },
+    crowdRally: {
+      channel: 'crowd', gap: 13, when: s => !!s.club, weight: s => (s.media?.supporterTrust ?? 50) > 60 ? 5 : 1,
+      act: s => {
+        const t = trust(s, 'supporterTrust', 5);
+        return { from: 'Supporters club', text: `The supporters club hired a bus for the next away day without being asked. Supporter trust is ${t}.` };
+      },
+    },
+    neighbourFavour: {
+      channel: 'district', gap: 10, when: s => !s.club, weight: () => 3,
+      act: s => {
+        s.cash = (s.cash || 0) + 40;
+        return { from: 'Your neighbour', text: 'Your neighbour paid you for a week of helping at the shop. L40 into the household account, and a favour you can call in.' };
+      },
+    },
+    householdStrain: {
+      channel: 'district', gap: 12, when: s => (s.cash || 0) < 120 && safe(() => W().household?.reserve, 0) < 120, weight: () => 5,
+      act: s => {
+        s.cash = Math.max(0, (s.cash || 0) - 25);
+        return { from: 'The house', text: 'The electricity bill arrived before the wages did. L25 gone from an account that had little to give. Nobody said anything at dinner.' };
+      },
+    },
+    pressInvite: {
+      channel: 'press', gap: 11, when: s => !!s.club, weight: () => 3,
+      choice: [
+        { id: 'talk', label: 'Give the interview', result: s2 => { trust(s2, 'supporterTrust', 4); trust(s2, 'boardTrust', 2); return 'You spoke plainly and the piece ran well. The terrace liked it more than the board did.'; } },
+        { id: 'skip', label: 'Say nothing', result: s2 => { trust(s2, 'dressingRoom', 3); return 'You said nothing, the squad noticed you shielding them, and the paper wrote its own version.'; } },
+      ],
+      act: s => ({ from: 'Meridian Wire', text: 'A reporter wants fifteen minutes on the run of form. Answer or stay quiet - either way it is written about.' }),
+    },
+    sponsorInterest: {
+      channel: 'money', gap: 45, when: s => !!s.club && !safe(() => s.commercial?.sponsor, false), weight: s => (s.fund || 0) < 2000 ? 3 : 1,
+      choice: [
+        { id: 'take', label: 'Take the money', result: s2 => { s2.fund = (s2.fund || 0) + 600; trust(s2, 'supporterTrust', -2); return 'A local garage put L600 on the table for the shirt. The money is in the club account.'; } },
+        { id: 'wait', label: 'Hold out for better', result: s2 => { trust(s2, 'boardTrust', 3); return 'You turned the garage down. The board noticed you are not selling the shirt cheaply.'; } },
+      ],
+      act: () => ({ from: 'Club office', text: 'A local garage wants their name on the shirt for L600. It is not much, and it is not nothing.' }),
+    },
+    trialKnock: {
+      channel: 'district', gap: 14, when: s => !s.club, weight: () => 2,
+      choice: [
+        { id: 'go', label: 'Go and watch', result: s2 => { s2.cash = Math.max(0, (s2.cash || 0) - 10); s2.trialTickets = (s2.trialTickets || 0) + 1; return 'You paid the fare and stood in the rain. One name went in your book.'; } },
+        { id: 'rest', label: 'Stay home and rest', result: s2 => { s2.cash = (s2.cash || 0) + 20; return 'You stayed in, took an extra shift and kept L20. The trial went ahead without you.'; } },
+      ],
+      act: () => ({ from: 'District noticeboard', text: 'An open trial at the community ground on Saturday. Watching costs the fare; not going costs nothing.' }),
+    },
+  };
+
+  const CHANNEL_GAP = 3;   /* the same corner of the world does not speak twice in a row */
+
+  function state(s) {
+    s.events = s.events || { day: -1, log: [], last: {}, channel: {}, pending: null, drawn: 0 };
+    s.events.log = s.events.log || [];
+    s.events.last = s.events.last || {};
+    s.events.channel = s.events.channel || {};
+    return s.events;
+  }
+
+  const eligible = (s, ev) => safe(() => !!ev.when(s), false);
+  const weight = (s, ev) => Math.max(0.0001, safe(() => ev.weight(s), 1));
+
+  /* the deck, in this career's order, for this day */
+  function deck(s) {
+    const e = state(s);
+    const r = rng(s, 'deck:' + s.day);
+    return Object.entries(EVENTS)
+      .filter(([id, ev]) => {
+        if (!eligible(s, ev)) return false;
+        const last = e.last[id];
+        if (last != null && s.day - last < (ev.gap || 10)) return false;
+        const ch = e.channel[ev.channel];
+        /* a channel is quiet for a few days after it last spoke, unless the state is loud */
+        if (ch != null && s.day - ch < CHANNEL_GAP && weight(s, ev) < 4) return false;
+        return true;
+      })
+      .map(([id, ev]) => ({ id, ev, roll: r() / weight(s, ev) }))
+      .sort((a, b) => a.roll - b.roll);
+  }
+
+  /* One occurrence a day, at most, and only when the state is not already busy. */
+  function morning(s) {
+    if (!s?.profile) return s;
+    const e = state(s);
+    if (e.day === s.day) return s;
+    e.day = s.day;
+    /* a pending decision is a queue of one: the world waits for an answer, but not forever.
+       A question left for a week answers itself, and the answer costs something. */
+    if (e.pending) {
+      if (s.day - e.pending.day >= 7) {
+        const abandoned = { ...e.pending };
+        e.pending = null;
+        e.log.push({ day: s.day, id: abandoned.id + ':ignored', channel: 'answer', text: 'Nobody heard back, so nothing happened.' });
+        safe(() => trust(s, s.club?.owner ? 'supporterTrust' : 'boardTrust', -3), 0);
+        mail(s, 'Career file', `${abandoned.from} waited a week for an answer and moved on without one. Silence is a decision too.`);
+      }
+      return s;
+    }
+    const options = deck(s);
+    if (!options.length) return s;
+    const pick = options[0];
+    /* three days in ten nothing happens at all: quiet weeks are part of a world, and they
+       are what makes the loud ones feel earned */
+    if (rng(s, 'quiet:' + s.day)() < 0.3) return s;
+    fire(s, pick.id);
+    return s;
+  }
+
+  function fire(s, id) {
+    const ev = EVENTS[id];
+    if (!ev) return null;
+    const e = state(s);
+    const out = safe(() => ev.act(s, ev), null);
+    e.last[id] = s.day;
+    e.channel[ev.channel] = s.day;
+    e.drawn = (e.drawn || 0) + 1;
+    if (!out) return null;
+    if (ev.choice) {
+      e.pending = { id, day: s.day, from: out.from, text: out.text, options: ev.choice.map(c => c.id) };
+      mail(s, out.from, `${out.text} (Answer it in the office.)`, { event: id, actions: ev.choice.map(c => c.id) });
+    } else {
+      mail(s, out.from, out.text, { event: id });
+    }
+    e.log.push({ day: s.day, id, channel: ev.channel, text: out.text });
+    if (e.log.length > 120) e.log = e.log.slice(-120);
+    return out;
+  }
+
+  /* The manager's answer to a pending occurrence. */
+  function answer(s, choice) {
+    const e = state(s);
+    const pending = e.pending;
+    if (!pending) throw Error('Nothing is waiting for an answer.');
+    const ev = EVENTS[pending.id];
+    const option = (ev?.choice || []).find(c => c.id === choice);
+    if (!option) throw Error('That is not one of the answers.');
+    const text = safe(() => option.result(s), 'It was dealt with.');
+    e.pending = null;
+    mail(s, 'Career file', text, { event: pending.id, resolved: choice });
+    e.log.push({ day: s.day, id: pending.id + ':' + choice, channel: 'answer', text });
+    s.activity = text;
+    return s;
+  }
+
+  /* The office card: what happened lately, and what is waiting for you. */
+  function card(s) {
+    const e = state(s);
+    const esc = (g.TLClubUI && g.TLClubUI.esc) || (t => String(t));
+    const pending = e.pending;
+    const recent = e.log.filter(x => x.channel !== 'answer').slice(-4).reverse();
+    if (!pending && !recent.length) return '';
+    const answers = pending ? (EVENTS[pending.id].choice || []).map(c => `<button type="button" class="ev-answer" data-life="eventChoice" data-v="${esc(c.id)}">${esc(c.label)}</button>`).join('') : '';
+    return `<section class="mof-card ev-deck">
+      <header class="mof-card-head"><span class="mof-chip">${''}</span><h2>What Happened</h2><span class="mof-path-count">${e.drawn || 0}</span></header>
+      ${pending ? `<div class="ev-pending"><p><b>${esc(pending.from)}</b> ${esc(pending.text)}</p><div class="ev-answers">${answers}</div></div>` : ''}
+      ${recent.length ? `<ul>${recent.map(x => `<li><small>${esc(W().date(x.day))}</small><span>${esc(x.text)}</span></li>`).join('')}</ul>` : '<p class="mof-path-note">A quiet week. Nothing has asked anything of you.</p>'}
+    </section>`;
+  }
+
+  const api = { EVENTS, morning, fire, answer, deck, card, seed, state };
+  g.TLEvents = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+;
 /* ===== season-ledger.js ===== */
 /* One read model for the season. The Continue loop, the board, the finance screen and
    the acceptance tests all ask the same questions, so they all read this: where we are
@@ -32016,7 +32313,7 @@ function act(old,cmd,v){const s=JSON.parse(JSON.stringify(old)),p=s.profile;s.bo
  const install=(name,owner)=>{s.club={name,owner,appointed:s.day,nick:owner?s.draft.nick:'The first team',emblem:owner?s.draft.emblem:'◆',board:owner?'Founding members':'Elected directors'};};const appoint=(name,response={})=>{install(name,false);const nation=Object.keys(nations).find(n=>nations[n].includes(name));s.roster=[...new Set([...s.roster,...pool.filter(x=>x.club===name||nations===legacy&&x.nation===nation&&!x.local).map(x=>x.id)])];const terms=B.office(s,name,nation,nations[nation]);if(!Succ.restore(s,name))s.fund+=s.worldVersion?(s.marketFunds?.[name]??terms.budget):1200;try{Estate.adopt(s);Contracts.inherit(s,pool);}catch{}if(s.worldVersion)B.record(s,name,{id:'user:'+s.id,name:p.name,style:'direct'},'Manager appointed');s.club.promise={maker:p.name,answer:response.priority||'academy',reserve:Math.ceil(s.fund*.75),nation,target:terms.target,day:s.day};queue('mandate',name,28);mail(name,'You have been appointed manager. Your squad and club budget are ready.');};
  Legacy.guard(s,cmd);if(s.legacy?.exit&&cmd==='bookDiary'&&v.task==='shift')throw Error('You have retired.');
  if(s.trip&&['shift','personChoice','neighbourChoice','districtTravel','districtMeet','districtJob','districtPractice','streetInvite','requestFriendly'].includes(cmd))throw Error('You are scouting abroad until '+date(s.trip.end)+'.');
- switch(cmd){case 'bookTime':Planner.book(s,v);break;case 'cancelTime':Planner.cancel(s,v);break;case 'arriveTime':Planner.arrive(s);break;case 'attendTime':{const a=Planner.today(s);require(a&&a.hour===v&&District.state(s).hour>=v,'This appointment is not due.');if(a.id.startsWith('shift:')){require(!s.trip&&!s.legacy?.exit&&District.state(s).hour===v,'This shift is no longer available.');Legacy.guard(s,'districtJob');District.act(s,'districtJob',a.id.slice(6));}else if(District.state(s).hour===v){(s.districtLife||={...District.state(s)}).hour=v+1;}Planner.cancel(s,a);break;}case 'networkInvite':case 'networkFollow':case 'networkPost':case 'networkRepost':case 'networkJoin':case 'networkVerify':case 'networkReply':Network.act(s,cmd,v,pool);if(cmd==='networkReply')s.networkFocus=v.id;break;case 'sponsorSign':Commercial.sign(s,v);break;case 'sponsorAppear':Commercial.appear(s);break;case 'kitFile':Kit.file(s,pool,v);break;case 'kitExplain':Kit.explain(s,pool,v);break;case 'fileEntry':{const info=F.windowInfo(s,p.nation);require(!F.major(s,p.nation,info.year)||F.clubs(s,p.nation,info.year).length<20,'The league has reached its 20-club limit.');require(s.club?.owner&&s.day>=info.open&&s.day<=info.lock,'The entry window is not open.');require(s.entryFiled?.year!==info.year&&s.entries?.[info.year]?.name!==s.club.name,'Your league entry is already on file.');const squad=pool.filter(x=>s.roster.includes(x.id));require(squad.some(x=>x.pos==='GK')&&squad.filter(x=>x.pos!=='GK').length>=10,'Recruit one goalkeeper and ten outfield players first.');s.entryFiled={year:info.year,day:s.day,name:s.club.name};if(s.day===info.lock){(s.entries||={})[info.year]={nation:p.nation,name:s.club.name,ids:squad.map(p=>p.id)};mail('National FA','Application approved on deadline day. Your team is entered.');}else mail('National FA','Application received. Final squad checks take place on '+date(info.lock)+'.');break;}case 'requestFriendly':Field.request(s,v,pool);break;case 'bookFlight':{const [n,days]=String(v).split('|');Field.book(s,n,+days,pool);break;}case 'talentConnection':Talent.connection(s,String(v),pool,mail);break;case 'roomTalk' :Room.intervene(s,pool.filter(p=>s.roster.includes(p.id)),v);break;case 'kitScope':require(!v||Kit.current(s).some(r=>r.title===v),'Unknown filed list.');s.kitScope=v;break;case 'matchBoard':{const scope=Kit.current(s).find(r=>r.title===s.kitScope);const squad=pool.filter(p=>s.roster.includes(p.id));Boards.update(s,v,scope?squad.filter(p=>scope.numbers[p.id]):squad,squad);break;}case 'personalInvest':Enterprise.invest(s,v);break;case 'funding':Guide.funds(s,v);break;case 'neighbourChoice':Neighbour.act(s,v);break;case 'clubResign':Succ.leave(s,pool);refresh(s);break;case 'clubRestore':if(!Succ.restore(s,v))throw Error('Finish your current job before returning to an old club.');refresh(s);break;case 'promiseSelection':Memory.selection(s,v);break;case 'footballPromise':{const [n,id]=String(v).split('|');Memory.create(s,pool.find(p=>p.id===id),Number(n));break;}case 'bidReply':Market.bargain(s,v);break;case 'marketOrder':{const [kind,id]=String(v).split('|');require(Field.known(s,pool.find(x=>x.id===id)),'Travel there to scout this player first.');Market.order(s,pool.find(x=>x.id===id),pool,kind);break;}case 'contractOffer':{const [mode,id]=String(v).split('|');require(Field.known(s,pool.find(x=>x.id===id)),'Travel there to scout this player first.');const player=pool.find(p=>p.id===id);if(mode==='ask')Contracts.brief(s,player);else if(mode==='leave')Contracts.leave(s,player);else Contracts.offer(s,player,mode);break;}case 'careerRetire':Legacy.retire(s);Succ.retire(s,pool);break;case 'legacyMortality':Legacy.permission(s,v);break;case 'homeMove':case 'homeProperty':case 'familyGrow':case 'childSupport':Family.act(s,cmd,v);break;case 'houseIntro':case 'houseBacking':case 'houseText':case 'houseScene':case 'houseMeet':case 'houseCommit':case 'houseEnd':case 'houseDeposit':case 'houseBudget':House.act(s,cmd,v);break;case 'personChoice':People.act(s,pool,v);break;case 'districtTravel':{const bus=!s.neighbourhood?.car?.driving&&District.route(s,v).fare>0;District.act(s,cmd,v);if(bus)District.noticeGame(s,pool);House.encounter(s);break;}case 'districtWait':case 'districtMeet':case 'districtJob':case 'districtRest':case 'districtPractice':District.act(s,cmd,v);break;case 'shareBuy':case 'boardDividend':case 'estateMotion':case 'groundMotion':case 'directorOffer':Board.apply(s,cmd,v);break;case 'advance':require(!Planner.today(s),'Review today’s appointment in the calendar first.');require(!s.leagueSession,'Finish the match before advancing.');require(!(s.practice&&Y.season(s.day)!==Y.season(s.day+1)),'Finish your district practice before season turnover.');Press.matchday(s,s.day,district);Estate.gate(s,s.day);Memory.collect(s,s.day,(n,key,side)=>{const ids=district(n,s.day,false,key).starters?.[side]||[];if(s.preferredStarter&&ids.length===11){((s.promiseLineups||={})[s.day]||={})[s.club.name]=ids;}return ids;});Kit.seal(s,pool);roomMatchday(s);try{(g.TLLeagueMatchday||require('./league-matchday')).absent(s);}catch{}s.day++;try{(g.TLPreSeason||require('./pre-season')).morning(s);}catch{}try{(g.TLCareerPath||require('./career-path')).morning(s);}catch{}Legacy.morning(s);District.morning(s);if(s.worldVersion)Consortium.morning(s,Succ.countries(s,nations),mail);Planner.wake(s);if(s.legacy.status!=='Memorial')House.morning(s);refresh(s);Press.beforeMatch(s);break;
+ switch(cmd){case 'bookTime':Planner.book(s,v);break;case 'cancelTime':Planner.cancel(s,v);break;case 'arriveTime':Planner.arrive(s);break;case 'attendTime':{const a=Planner.today(s);require(a&&a.hour===v&&District.state(s).hour>=v,'This appointment is not due.');if(a.id.startsWith('shift:')){require(!s.trip&&!s.legacy?.exit&&District.state(s).hour===v,'This shift is no longer available.');Legacy.guard(s,'districtJob');District.act(s,'districtJob',a.id.slice(6));}else if(District.state(s).hour===v){(s.districtLife||={...District.state(s)}).hour=v+1;}Planner.cancel(s,a);break;}case 'networkInvite':case 'networkFollow':case 'networkPost':case 'networkRepost':case 'networkJoin':case 'networkVerify':case 'networkReply':Network.act(s,cmd,v,pool);if(cmd==='networkReply')s.networkFocus=v.id;break;case 'sponsorSign':Commercial.sign(s,v);break;case 'sponsorAppear':Commercial.appear(s);break;case 'kitFile':Kit.file(s,pool,v);break;case 'kitExplain':Kit.explain(s,pool,v);break;case 'fileEntry':{const info=F.windowInfo(s,p.nation);require(!F.major(s,p.nation,info.year)||F.clubs(s,p.nation,info.year).length<20,'The league has reached its 20-club limit.');require(s.club?.owner&&s.day>=info.open&&s.day<=info.lock,'The entry window is not open.');require(s.entryFiled?.year!==info.year&&s.entries?.[info.year]?.name!==s.club.name,'Your league entry is already on file.');const squad=pool.filter(x=>s.roster.includes(x.id));require(squad.some(x=>x.pos==='GK')&&squad.filter(x=>x.pos!=='GK').length>=10,'Recruit one goalkeeper and ten outfield players first.');s.entryFiled={year:info.year,day:s.day,name:s.club.name};if(s.day===info.lock){(s.entries||={})[info.year]={nation:p.nation,name:s.club.name,ids:squad.map(p=>p.id)};mail('National FA','Application approved on deadline day. Your team is entered.');}else mail('National FA','Application received. Final squad checks take place on '+date(info.lock)+'.');break;}case 'requestFriendly':Field.request(s,v,pool);break;case 'bookFlight':{const [n,days]=String(v).split('|');Field.book(s,n,+days,pool);break;}case 'talentConnection':Talent.connection(s,String(v),pool,mail);break;case 'roomTalk' :Room.intervene(s,pool.filter(p=>s.roster.includes(p.id)),v);break;case 'kitScope':require(!v||Kit.current(s).some(r=>r.title===v),'Unknown filed list.');s.kitScope=v;break;case 'matchBoard':{const scope=Kit.current(s).find(r=>r.title===s.kitScope);const squad=pool.filter(p=>s.roster.includes(p.id));Boards.update(s,v,scope?squad.filter(p=>scope.numbers[p.id]):squad,squad);break;}case 'personalInvest':Enterprise.invest(s,v);break;case 'funding':Guide.funds(s,v);break;case 'neighbourChoice':Neighbour.act(s,v);break;case 'clubResign':Succ.leave(s,pool);refresh(s);break;case 'clubRestore':if(!Succ.restore(s,v))throw Error('Finish your current job before returning to an old club.');refresh(s);break;case 'promiseSelection':Memory.selection(s,v);break;case 'footballPromise':{const [n,id]=String(v).split('|');Memory.create(s,pool.find(p=>p.id===id),Number(n));break;}case 'bidReply':Market.bargain(s,v);break;case 'marketOrder':{const [kind,id]=String(v).split('|');require(Field.known(s,pool.find(x=>x.id===id)),'Travel there to scout this player first.');Market.order(s,pool.find(x=>x.id===id),pool,kind);break;}case 'contractOffer':{const [mode,id]=String(v).split('|');require(Field.known(s,pool.find(x=>x.id===id)),'Travel there to scout this player first.');const player=pool.find(p=>p.id===id);if(mode==='ask')Contracts.brief(s,player);else if(mode==='leave')Contracts.leave(s,player);else Contracts.offer(s,player,mode);break;}case 'careerRetire':Legacy.retire(s);Succ.retire(s,pool);break;case 'legacyMortality':Legacy.permission(s,v);break;case 'homeMove':case 'homeProperty':case 'familyGrow':case 'childSupport':Family.act(s,cmd,v);break;case 'houseIntro':case 'houseBacking':case 'houseText':case 'houseScene':case 'houseMeet':case 'houseCommit':case 'houseEnd':case 'houseDeposit':case 'houseBudget':House.act(s,cmd,v);break;case 'personChoice':People.act(s,pool,v);break;case 'districtTravel':{const bus=!s.neighbourhood?.car?.driving&&District.route(s,v).fare>0;District.act(s,cmd,v);if(bus)District.noticeGame(s,pool);House.encounter(s);break;}case 'districtWait':case 'districtMeet':case 'districtJob':case 'districtRest':case 'districtPractice':District.act(s,cmd,v);break;case 'shareBuy':case 'boardDividend':case 'estateMotion':case 'groundMotion':case 'directorOffer':Board.apply(s,cmd,v);break;case 'advance':require(!Planner.today(s),'Review today’s appointment in the calendar first.');require(!s.leagueSession,'Finish the match before advancing.');require(!(s.practice&&Y.season(s.day)!==Y.season(s.day+1)),'Finish your district practice before season turnover.');Press.matchday(s,s.day,district);Estate.gate(s,s.day);Memory.collect(s,s.day,(n,key,side)=>{const ids=district(n,s.day,false,key).starters?.[side]||[];if(s.preferredStarter&&ids.length===11){((s.promiseLineups||={})[s.day]||={})[s.club.name]=ids;}return ids;});Kit.seal(s,pool);roomMatchday(s);try{(g.TLLeagueMatchday||require('./league-matchday')).absent(s);}catch{}s.day++;try{(g.TLPreSeason||require('./pre-season')).morning(s);}catch{}try{(g.TLCareerPath||require('./career-path')).morning(s);}catch{}try{(g.TLEvents||require('./event-deck')).morning(s);}catch{}Legacy.morning(s);District.morning(s);if(s.worldVersion)Consortium.morning(s,Succ.countries(s,nations),mail);Planner.wake(s);if(s.legacy.status!=='Memorial')House.morning(s);refresh(s);Press.beforeMatch(s);break;
  case 'bookDiary':case 'shift':case 'family':case 'date':{const task=cmd==='bookDiary'?v.task:cmd,due=cmd==='bookDiary'?v.day:s.day+1;require(['shift','family','date'].includes(task)&&Number.isInteger(due)&&due>s.day,'Choose a future day.');require(!s.plans.some(x=>x.kind==='diary'&&x.due===due),'You already have plans that day.');if(task==='date'){require(s.cash>=20,'A night out costs L20.');s.cash-=20;}queue('diary',task,due-s.day);if(task!=='shift')House.book(s,s.plans.at(-1));break;}
  case 'deposit':{const amount=Number(v||100);require(Number.isSafeInteger(amount)&&amount>0&&s.cash>=amount,'Choose a contribution within your personal balance.');s.cash-=amount;s.fund+=amount;break;}
  case 'boardVisit':{const open=Object.entries(nations).some(([n,xs])=>xs.includes(v)&&!B.office(s,v,n,xs).coach);require(!s.club&&!s.draft&&open&&invited(s).some(c=>c.name===v),'That interview invitation is no longer available.');s.applications[v]=s.day+14;if(s.interview)(s.interviewQueue||=[]).push({club:v,applicationId:null});else s.interview=v;mail(v,'Interview invitation: the board is ready to hear your plans.');break;}
@@ -32027,7 +32324,7 @@ function act(old,cmd,v){const s=JSON.parse(JSON.stringify(old)),p=s.profile;s.bo
  case 'mediaAnswer':{const value=typeof v==='string'?JSON.parse(v):v;require(value&&typeof value.id==='string'&&typeof value.choice==='string','Choose a response to the current question.');Press.answer(s,value.id,value.choice,value.comment||'');for(const m of s.mail)if(m.pressConferenceId===value.id)m.pressConferenceHandled=true;break;}case 'mediaDelegate':{const id=typeof v==='string'?v:v?.id;Press.delegate(s,id);for(const m of s.mail)if(m.pressConferenceId===id)m.pressConferenceHandled=true;mail('Press office','The assistant has completed the remaining questions. A conference report is available in your media history.');break;}case 'mediaEnd':{const id=typeof v==='string'?v:v?.id;Press.endConference(s,id);for(const m of s.mail)if(m.pressConferenceId===id)m.pressConferenceHandled=true;mail('Press office','The unfinished conference was closed and saved to your history.');break;}case 'mediaMode':Press.displayMode(s);break;case 'pressAnswer':{const [conferenceId,pressAnswer]=typeof v==='string'?v.split('|'):[v?.id,v?.answer],conference=(s.pressConferences||[]).find(c=>c.id===conferenceId&&c.status==='invited');require(conference&&['interested','measured','no-comment'].includes(pressAnswer),'This press request is no longer open.');conference.status='answered';conference.answer=pressAnswer;conference.answeredDay=s.day;for(const m of s.mail)if(m.pressConferenceId===conferenceId)m.pressConferenceHandled=true;Press.response(s,conference);break;}
  case 'withdrawApplication':{const application=(s.jobApplications||[]).find(a=>a.id===v&&['submitted','interview','decision'].includes(a.status));require(application&&!s.club,'There is no active application to withdraw.');application.status='withdrawn';s.plans=s.plans.filter(plan=>plan.applicationId!==application.id);if(s.interview===application.club){s.interview=null;const next=(s.interviewQueue||[]).shift();if(next)s.interview=typeof next==='string'?next:next.club;}else s.interviewQueue=(s.interviewQueue||[]).filter(item=>(typeof item==='string'?item:item.club)!==application.club);for(const conference of s.pressConferences||[])if(conference.id===application.id&&conference.status==='invited')conference.status='withdrawn';mail(application.club,'You withdrew your application. The board and media have been notified.');Press.withdraw(s,application);break;}
  case 'faLicence':FAOffice.apply(s);break;case 'faAppeal':FAOffice.appeal(s,v.id,v.grounds);break;case 'faPay':FAOffice.pay(s,v);break;case 'register':{const issues=FA.blockers(s,v,emblems);require(!issues.length,issues.join(' '));s.faWorksheet={name:v.name,nick:v.nick,emblem:v.emblem};s.fund-=5000;s.draft={fee:5000,name:v.name.trim().slice(0,48),nick:v.nick.trim().slice(0,32),emblem:v.emblem,kind:'founding'};if(s.worldVersion)s.draft.hearing=FA.hearing(s);queue('founding',s.draft.name,s.draft.hearing?s.draft.hearing.due-s.day:3);mail('National FA',`${s.draft.name}: founding application received. Filing fee L5,000 paid. Hearing on ${date(s.draft.hearing?.due??s.day+3)}. We will write with the decision.`);break;}
- case 'pathGoal':{const P=g.TLCareerPath||require('./career-path');P.choose(s,v);break;}case 'pathDrop':{const P=g.TLCareerPath||require('./career-path');P.drop(s,v);break;}
+ case 'eventChoice':{const E=g.TLEvents||require('./event-deck');E.answer(s,String(v));break;}case 'pathGoal':{const P=g.TLCareerPath||require('./career-path');P.choose(s,v);break;}case 'pathDrop':{const P=g.TLCareerPath||require('./career-path');P.drop(s,v);break;}
  case 'shortlist':require(Field.known(s,pool.find(x=>x.id===v))||s.shortlist?.includes(v),'Travel there first to get a scouting report.');s.shortlist=s.shortlist||[];s.shortlist=s.shortlist.includes(v)?s.shortlist.filter(id=>id!==v):[...s.shortlist,v];break;
  case 'relocateInvite':case 'scout':{const target=pool.find(x=>x.id===v);require(Field.known(s,target),'Visit that country first to meet this player.');require(!(s.people?.[v]?.until>s.day),'This player is away on a club trial.');require(!s.plans.some(e=>e.kind==='contractTalk'&&e.id===v)&&target?.local&&!target.club&&(!s.approached[v]||s.revisit?.[v]<=s.day)&&!s.roster.includes(v),'Player is not available.');const relocation=cmd==='relocateInvite';if(relocation)require(target.nation!==p.nation,'This is a local player.');const fare=target.nation===p.nation?0:(p.job==='Former footballer'?30:120)+(relocation?Field.quote(s,target.nation,3).flight:0);require(s.cash>=fare,'Not enough travel money.');s.cash-=fare;s.approached[v]=true;if(s.revisit)delete s.revisit[v];queue('reply',v,2);if(relocation)s.plans.at(-1).relocation=true;break;}
  case 'staffHire':case 'staffBudget':case 'staffDuty':case 'staffTarget':case 'staffRenew':case 'staffDismiss':case 'staffRaise':StaffOffice.act(s,cmd,v);break;case 'staffApprove':StaffOffice.approve(s,v,pool);break;
@@ -38254,11 +38551,17 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
         ${demand}
         ${goals.length ? `<ul>${rows}</ul>` : '<p class="mof-path-note">Nothing chosen yet. Pick what you are chasing.</p>'}
         ${picks ? `<div class="mof-path-offers"><small>On the table this week</small>${picks}</div>` : ''}
-      </section>`;
+      </section>${eventsCard(s)}`;
     } catch { return ''; }
   }
 
-  const api = { render, mount, chrome, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture, pathCard };
+  /* What happened to this career, and what is waiting for an answer. The occurrences are drawn
+     per career by TLEvents, so this card is the one part of the office no other manager sees. */
+  function eventsCard(s) {
+    try { return (g.TLEvents || require('./event-deck')).card(s) || ''; } catch { return ''; }
+  }
+
+  const api = { render, mount, chrome, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture, pathCard, eventsCard };
   g.TLManagersOffice = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);

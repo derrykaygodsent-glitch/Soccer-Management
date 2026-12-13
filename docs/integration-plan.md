@@ -285,6 +285,21 @@ version is gone; see §12. Design: `docs/game-modes.md`. Roadmap: `docs/roadmap-
 - Test: `test/career-paths.test.cjs` (7 tests, incl. "two careers do not see the same list on the
   same day" and "no chapter table in the source").
 
+### 13. What happens to you: occurrences drawn per career (closed)
+`src/event-deck.js` (`TLEvents`) is the other half of divergence: `morning(s)` draws at most one
+occurrence a day from fourteen events, seeded by career id + day + club, and each event carries
+`when` (possible at all), `weight` (likely here), `gap` (its own cooldown), a channel (one voice
+per channel per few days) and an `act` that changes real state. A third of days are drawn quiet.
+
+- Decisions: `pressInvite`, `sponsorInterest`, `trialKnock` set `events.pending`, render as
+  `data-life="eventChoice"` buttons on the office card, and their answers move trust, cash or the
+  club account. A question left a week answers itself, at the cost of trust.
+- Owner split: a hired manager's deck has board events; an owner's has none, only his own club's.
+- Determinism: same career id + day + club draws the same story, so a reload cannot re-roll it.
+- Surface: `TLEvents.card(s)` is appended to the Career File card (`eventsCard` in
+  `src/managers-office.js`), and the office CSS rule `.ev-deck`.
+- Test: `test/event-deck.test.cjs` (8 tests).
+
 ### 11. The inbox gap (closed)
 A matchday the manager skipped was played by the league and never reported. `TLLeagueMatchday.absent()`
 runs on the day, before the clock moves: if the fixture has no result on file it reads the club's
@@ -295,9 +310,11 @@ nothing. Test: `test/inbox-absent.test.cjs`.
 ### Known, not fixed yet
 - A skipped matchday is reported from the table's aggregate (score, outcome) but without the
   per-player statistics a played match produces, because the league simulates it, not the engine.
-- Choosing the story is done for **goals**; the *occurrences* (press questions, injuries, board
-  notes, who knocks on the door) still follow shared schedules. Two careers in the same league
-  therefore meet the same calendar of events, even though they chase different objectives. The
-  next phase is a per-career seeded event draw on top of the same state.
+- Occurrences are drawn per career (`src/event-deck.js`) but from one shared catalogue: two
+  careers see different events, not yet *different kinds* of event. The next layer is goal-driven
+  chains, where the goal you chose is what puts an event in the deck.
+- The event deck deliberately writes into existing state (board trust, dressing room, supporter
+  trust, `dressing.people[id].injuredUntil`, cash, fund) so every consequence is already shown by
+  a screen that exists. Nothing on the deck needs a new panel to be felt.
 - The early off-season (rollover to the first friendly, ~50 days) is filled by the board
   review, the youth intake, renewals and district life rather than by football.
