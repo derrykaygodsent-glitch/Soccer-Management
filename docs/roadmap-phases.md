@@ -16,18 +16,59 @@ back here before the next one starts. Nothing is "designed and abandoned".
 The ambition you pick has to be a different *game*, not different pocket money.
 
 - [x] Six ambitions exist in `src/ambitions.js` (grassroots, staff, unemployed, existing, own, global).
-- [x] `src/career-path.js` (`TLCareerPath`): a briefing, a chapter of five-or-fewer objectives
-      and a family (founders / survival / inheritance / travelling) per beginning, read from
-      state the game already keeps; adopted by older saves on the next morning.
-- [x] Milestones write to the inbox once each; `pathStats` records solvent days, countries,
-      wins, streaks and top-half finishes.
-- [x] The Manager's Office shows a **Career File** card (`.mof-path`) with progress.
-- [x] `test/career-paths.test.cjs` covers all six beginnings, the counters and adoption.
-- [ ] Second chapter per family (promotion, first sacking, first country change).
+- [x] `TLCareerPath` answers "what is this beginning asking of me?" from live state and a
+      family (founders / survival / inheritance / travelling), adopted by older saves on the
+      next morning.
+- [x] **Goals are chosen, never handed out** (see Phase 1b). The opening briefing mail is gone:
+      a new career starts with an empty list and a table of questions the situation is asking.
+- [x] `pathStats` records solvent days, countries, wins, streaks and top-half finishes.
+- [x] The Manager's Office shows the goal card (`.mof-path`): the board's demand (if you answer
+      to a board), the three goals you are chasing, and up to three offers on the table.
+- [x] `test/career-paths.test.cjs` covers all six beginnings, the offers, the choice limits,
+      completion, lapsing, and the owner/board split.
 - [ ] Gating that makes the beginnings bite: founders cannot take a league job until they own a
       club; the survival family gets a real fail state when the household reserve breaks; the
       travelling family pays relocation on a move abroad.
 - [ ] The staff career mode (analyst/scout work items, adoption of your work, blame and credit).
+
+## Phase 1b — nothing is scripted; the choice is the story (done, `a8f5b86`+)
+
+The user's ruling: *actions and choices determine the story; the game must never become a
+one-way road where every player meets the same actions or occurrences; the world is open and
+unending. Club boards come with targets and expectations — except for the one who chooses to
+own their club.*
+
+- [x] The old storyboard is deleted: `TLCareerPath.OPENINGS` (six fixed plan tables, five fixed
+      objectives each) no longer exists, and `create()` writes no briefing mail. Nothing in the
+      desk is a chapter any more.
+- [x] **A catalogue of 19 goals, each a predicate on live state** (`GOALS` in
+      `src/career-path.js`): `when(s)` asks whether the goal is possible at all, `value(s,goal)`
+      reads where the manager stands, `target(s,goal)` reads what the target is *here*. The same
+      goal is a different job at a different club ("win a league match" at a giant, "stay out of
+      the bottom three" at a promoted side).
+- [x] **Offers rotate per career and per day** — seeded by `career id + day + club + family`, so
+      two managers in the same league read different lists, and the list turns as the week moves.
+- [x] **Choosing is the mechanic**: three goals at a time (`MAX = 3`), only from the table, and
+      any goal can be dropped (recorded in `pathHistory`, not hidden). `pathGoal` / `pathDrop`
+      commands on the office card.
+- [x] **Goals are met, lapse or come back**: met goals leave the list and free a slot; a goal whose
+      situation disappears (job lost, club changed) lapses with an honest note; finished goals go
+      quiet for 30 days and return when the situation asks again, unless they can only happen
+      once (a ground, a sponsor, a registration).
+- [x] **Cumulative goals take a baseline when chosen** (`base`), so "sign three players" means
+      three *more*, and "cut the wage bill by Lx" is measured from the bill on the day you chose it,
+      not from zero.
+- [x] **The board demand is separate from the goal list**: `boardDemand(s)` returns the board's
+      expectation for a hired manager, and `null` for an owner — the owner's card reads *"Nobody
+      sets your targets. The club answers to you."* `CLUB_CONFIDENCE.expectation` is now exported
+      so the desk reads the same target the board uses.
+- [x] `test/career-paths.test.cjs` rewritten around these rules, including "two careers do not
+      see the same list on the same day" and "no chapter table in the source".
+- [ ] **Occurrences, not just goals**: the engine still decides *events* (press, injuries, board
+      notes) on shared schedules. Next: per-career seeded event draws so two careers meet
+      different occurrences, not just different offers. See Phase 3.
+- [ ] Ambition still shapes the pool by family only. Next: ambition-specific goal weightings and
+      a few goals that exist only for one beginning (staff adoption, global relocation).
 
 ## Phase 2 — the inbox is the spine (in progress)
 

@@ -668,17 +668,25 @@
     </section>`;
   }
 
-  /* The career file: what this beginning is asking of you, read from the career itself. */
+  /* The career file: the board's demand (if you answer to one), what you have chosen to
+     chase, and the questions the situation is asking this week. Nothing is pre-written. */
   function pathCard(s) {
     try {
       const P = g.TLCareerPath || require('./career-path');
-      const sum = P.summary(s);
-      if (!sum.total) return '';
-      const rows = sum.objectives.map(o => `<li${o.done ? ' class="is-done"' : ''}><span class="mof-box" aria-hidden="true"></span><span>${esc(o.label)}</span><b>${o.of === 'fee' ? W().money(o.value) + '/' + W().money(o.target) : o.value + '/' + o.target}</b></li>`).join('');
-      return `<section class="mof-card mof-path" data-path="${esc(sum.family)}">
-        <header class="mof-card-head"><span class="mof-chip">${ico('book')}</span><h2>Career File · ${esc(sum.label)}</h2><span class="mof-path-count">${sum.done}/${sum.total}</span></header>
-        <ul>${rows}</ul>
-        <p class="mof-path-note">${sum.next ? 'Next: ' + esc(sum.next.label) + '.' : 'Chapter complete.'}</p>
+      const goals = (s.pathGoals || []);
+      const board = P.boardDemand(s), owner = P.isOwner(s);
+      const offers = goals.length >= P.MAX ? [] : P.offer(s).filter(o => !goals.some(x => x.id === o.id)).slice(0, 3);
+      const rows = goals.map(o => `<li${o.done ? ' class="is-done"' : ''}><span class="mof-box" aria-hidden="true"></span><span>${esc(o.label)}</span><b>${o.value}/${o.target}</b><button type="button" class="mof-path-drop" data-life="pathDrop" data-v="${esc(o.id)}" aria-label="Drop ${esc(o.label)}">×</button></li>`).join('');
+      const picks = offers.map(o => `<button type="button" class="mof-path-pick" data-life="pathGoal" data-v="${esc(o.id)}"><b>${esc(o.label)}</b><small>${esc(o.why || '')}</small></button>`).join('');
+      const head = board ? 'The Board’s Demand' : owner ? 'Your Club, Your Targets' : 'Your Goals';
+      const demand = board
+        ? `<p class="mof-path-demand ${esc(board.state)}">${esc(board.text)}${board.rank ? ` You are ${esc(P.ordinal(board.rank))}.` : ''}</p>`
+        : owner ? '<p class="mof-path-demand inside">Nobody sets your targets. The club answers to you.</p>' : '';
+      return `<section class="mof-card mof-path" data-path="${esc(P.familyOf(s))}">
+        <header class="mof-card-head"><span class="mof-chip">${ico('book')}</span><h2>${esc(head)}</h2><span class="mof-path-count">${goals.filter(o => !o.done).length}/${P.MAX}</span></header>
+        ${demand}
+        ${goals.length ? `<ul>${rows}</ul>` : '<p class="mof-path-note">Nothing chosen yet. Pick what you are chasing.</p>'}
+        ${picks ? `<div class="mof-path-offers"><small>On the table this week</small>${picks}</div>` : ''}
       </section>`;
     } catch { return ''; }
   }

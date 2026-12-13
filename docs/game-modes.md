@@ -9,6 +9,14 @@ says exactly what is built and what is still design.
 The rule for all six: the touchline gives you the score, the social world gives you the people
 who make the score possible. No beginning should be a reskin of another.
 
+**And nothing below is a script.** The day-one paragraphs describe the *situation* a beginning
+puts you in, not a sequence of events every player will meet. Once you are in it, the desk offers
+what that situation makes possible this week — a rotating, career-seeded table of goals — and you
+choose three to chase. Two managers who pick "Start from the Grassroots" will not see the same
+list, the same order, or the same outcomes; the sections below are therefore written as *what the
+beginning asks of you and what judges you*, never as chapters. Boards demand a league position;
+an owner answers to nobody but the club's life.
+
 ---
 
 ## 1. Start from the Grassroots — the founders' game

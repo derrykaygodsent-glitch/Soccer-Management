@@ -1086,3 +1086,15 @@
 .mof-path li.is-done span:not(.mof-box) { text-decoration: line-through; text-decoration-color: #4d3a3e; }
 .mof-path li.is-done .mof-box { background: #ff4d57; border-color: #ff4d57; }
 .mof-path .mof-path-note { margin: 9px 0 0; font-size: .8rem; color: #a8bdf5; }
+/* Goals are chosen, not handed out: the offers are buttons, the list is the manager's. */
+.mof-path-demand { margin: 8px 0 0; padding: 7px 9px; border-radius: 7px; font-size: .84rem; background: #22181b; color: #ecdccd; }
+.mof-path-demand.inside { background: #1b2420; color: #c8e87a; }
+.mof-path-demand.outside { background: #2a1518; color: #ff8a91; }
+.mof-path li { grid-template-columns: 14px minmax(0,1fr) auto 18px; }
+.mof-path-drop { appearance: none; border: 0; background: none; color: #7d6d62; font-size: 1rem; line-height: 1; padding: 0 2px; cursor: pointer; }
+.mof-path-drop:hover { color: #ff4d57; }
+.mof-path-offers { display: grid; gap: 5px; margin-top: 10px; }
+.mof-path-offers>small { color: #9c8b7e; letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; }
+.mof-path-pick { display: grid; gap: 1px; text-align: left; padding: 7px 9px; border: 1px solid #3a2a2e; border-radius: 7px; background: #1d1518; color: #ecdccd; font: inherit; font-size: .84rem; cursor: pointer; }
+.mof-path-pick:hover { border-color: #7d2a31; }
+.mof-path-pick small { color: #9c8b7e; font-size: .74rem; }

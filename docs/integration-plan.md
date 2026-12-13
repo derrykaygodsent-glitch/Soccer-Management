@@ -257,11 +257,33 @@ inactivity, and a single-player offline game gives it no reason to wake.
   who else is saving to this world. It reads with the publishable key; no private row is
   exposed (the leaderboard has no payload column).
 
-### 10. The beginnings (in progress)
-The ambition picker had six entries but only two roads. `TLCareerPath` now gives each beginning
-its own game: a briefing, a chapter of objectives read from real state, milestones written once,
-and a Career File card in the Manager's Office. Older saves are adopted on the next morning.
-Design: `docs/game-modes.md`. Test: `test/career-paths.test.cjs`. Roadmap: `docs/roadmap-phases.md`.
+### 10. The beginnings - and the removal of the script (closed, then reopened as 12)
+The ambition picker had six entries but only two roads. A first `TLCareerPath` gave each beginning
+a briefing and a fixed chapter of five objectives - which turned out to be exactly the one-way road
+the brief forbids: every manager of a beginning met the same five lines in the same order. That
+version is gone; see §12. Design: `docs/game-modes.md`. Roadmap: `docs/roadmap-phases.md`.
+
+### 12. Nothing is scripted: goals are chosen, events are drawn (closed)
+`src/career-path.js` is now a catalogue of goals rather than a storyboard.
+
+- **No chapter tables.** `OPENINGS` and the briefing mail are deleted; `create()` leaves
+  `pathGoals` empty. Nothing in the file is a sequence.
+- **Goals are predicates.** Each of the 19 goals answers `when(s)` (is it possible at all),
+  `value(s,goal)` (where you stand) and `target(s,goal)` (what the target is *here*), so the same
+  goal is a different job at a different club.
+- **Offers rotate.** The table is seeded by career id, day, club and family, so two careers in the
+  same league read different lists, and the list turns with the week.
+- **Choice is the mechanic.** Three goals at a time, only from the table, droppable; `pathGoal`
+  and `pathDrop` are real commands on the office card.
+- **Goals are met, lapse, and return.** Met goals free a slot; goals whose situation disappears
+  lapse with a note; finished goals go quiet for 30 days then come back, unless they are
+  `once` (a ground, a sponsor, a registration). Cumulative goals carry a `base` taken at choice,
+  so "sign three players" means three more.
+- **The board is not the goal list.** `boardDemand(s)` returns the board's expectation for a
+  hired manager and `null` for an owner, whose card reads *"Nobody sets your targets."*
+  `CLUB_CONFIDENCE.expectation` is exported so the desk and the board read one rule.
+- Test: `test/career-paths.test.cjs` (7 tests, incl. "two careers do not see the same list on the
+  same day" and "no chapter table in the source").
 
 ### 11. The inbox gap (closed)
 A matchday the manager skipped was played by the league and never reported. `TLLeagueMatchday.absent()`
@@ -273,5 +295,9 @@ nothing. Test: `test/inbox-absent.test.cjs`.
 ### Known, not fixed yet
 - A skipped matchday is reported from the table's aggregate (score, outcome) but without the
   per-player statistics a played match produces, because the league simulates it, not the engine.
+- Choosing the story is done for **goals**; the *occurrences* (press questions, injuries, board
+  notes, who knocks on the door) still follow shared schedules. Two careers in the same league
+  therefore meet the same calendar of events, even though they chase different objectives. The
+  next phase is a per-career seeded event draw on top of the same state.
 - The early off-season (rollover to the first friendly, ~50 days) is filled by the board
   review, the youth intake, renewals and district life rather than by football.

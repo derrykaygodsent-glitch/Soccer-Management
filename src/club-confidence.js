@@ -96,7 +96,7 @@
     if (trust >= 28) return { label: 'Concerned', tone: 'warn' };
     return { label: 'Under pressure', tone: 'bad' };
   }
-  const api = { refresh, status, results, formPoints, mood, nationOf, ladder };
+  const api = { refresh, status, results, formPoints, mood, nationOf, ladder, expectation };
   g.TLConfidence = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);
