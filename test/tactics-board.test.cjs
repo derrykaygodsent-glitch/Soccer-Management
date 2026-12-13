@@ -103,7 +103,7 @@ test('tactics workspace gives shape, squad and instructions dedicated space', ()
   for (const code of ['GK','RB','LB','CB','DM','CM','RM','LM','AM','RW','LW','ST']) a.match(html,new RegExp(`<span>${code}<\\/span>`),`missing ${code} destination`);
   const roleCss=fs.readFileSync(path.join(__dirname,'../src/reading.css'),'utf8');
   a.match(roleCss,/\.fm-primary-pitch \.shape-field \.fm-role-target[\s\S]*?border:0!important/,'destination markers are plain letters without a border');
-  a.match(roleCss,/color:#cbd0d4[^}]*opacity:\.48/,'the always-visible role letters use subdued light grey');
+  a.match(roleCss,/color:#ecdccd[^}]*opacity:\.48/,'the always-visible role letters use subdued light ink');
   a.match(selected, /fm-player-editor/);
   a.match(selected,/data-role-picker-open="3" data-role-picker-phase="attack"/);
   a.match(selected, /data-player-instruction="defense\|p/);
@@ -423,8 +423,8 @@ test('the in-possession and out-of-possession role cells open the same in-game r
   a.match(board, /function placeRoleMenu\(\)\{[\s\S]{0,900}const sel=rolePicker\.kind==='marker'[\s\S]{0,700}const cr=anchorEl\?\.getBoundingClientRect\(\)\|\|rolePicker\.anchor/, 'the sheet pins itself to the control that was clicked, marker or team-sheet cell');
   a.match(board, /if\(b\?\.hasAttribute\('data-role-picker-open'\)\)\{[\s\S]{0,700}afterPaint\(placeRoleMenu\)/, 'opening places the sheet after paint');
   a.match(board, /if\(rolePicker&&!ev\.target\.closest\?\.\('\.fm-role-menu'\)&&!ev\.target\.closest\?\.\('\[data-role-picker-open\]'\)/, 'a click outside closes the role sheet');
-  a.match(css, /\.fm-role-menu\s*\{[^}]*position:\s*fixed[^}]*background:\s*#101318/, 'the role sheet wears the same dark slate as the swap sheet');
-  a.match(css, /\.fm-role-menu-row\.is-current\s*\{\s*box-shadow:\s*inset 2px 0 0 #a8bdf5/, 'the current role carries the attention edge');
+  a.match(css, /\.fm-role-menu\s*\{[^}]*position:\s*fixed[^}]*background:\s*#120c0e/, 'the role sheet wears the same dark surface as the swap sheet');
+  a.match(css, /\.fm-role-menu-row\.is-current\s*\{\s*box-shadow:\s*inset 2px 0 0 (?:#a8bdf5|var\(--ui-attention\))/, 'the current role carries the attention edge');
 });
 test('status and squad metrics are legible text, with team-instruction responsibilities wrapping cleanly', () => {
   const s = career(); s.id = 'tactics-status-layout';
@@ -434,8 +434,8 @@ test('status and squad metrics are legible text, with team-instruction responsib
   a.match(html, /data-board="bench\|[^\"]+"/);
   const css = fs.readFileSync(path.join(__dirname, '../src/reading.css'), 'utf8');
   a.match(css, /fm-zone-analysis>div\{display:grid;grid-template-columns:repeat\(auto-fit/);
-  a.match(css, /fm-squad-panel \.fm-row\.on \.fm-suitability[^}]*color:#bce5e0!important/);
-  a.match(css, /fm-status-chip\.has-risks[^}]*#f2cd8e!important/);
+  a.match(css, /fm-squad-panel \.fm-row\.on \.fm-suitability[^}]*color:#ecdccd!important/);
+  a.match(css, /fm-status-chip\.has-risks[^}]*#ff4d57!important/);
   a.doesNotMatch(css, /fm-drag-ghost/, 'dragging uses the source item, not a cloned lifted ghost');
 });
 
