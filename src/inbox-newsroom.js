@@ -126,16 +126,19 @@
     return `<h1 class="nws-head">${esc(title)}</h1>${standfirst ? `<p class="nws-standfirst">${esc(standfirst)}</p>` : ''}`;
   }
 
-  function figure(key, alt, caption, H) {
+  function figure(key, alt, caption, H, side) {
     if (!key) return '';
     const known = H.hasArt ? H.hasArt(key) : true;
     const art = known ? H.art(key, alt || '') : '';
     if (!art) return '';
-    return `<figure class="nws-figure">${art}${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
+    const bar = caption || side
+      ? `<figcaption><span>${esc(caption || '')}</span>${side ? `<em>${esc(side)}</em>` : ''}</figcaption>`
+      : '';
+    return `<figure class="nws-figure">${art}${bar}</figure>`;
   }
 
-  function photo(key, alt, caption, H) {
-    return figure(key, alt, caption, H);
+  function photo(key, alt, caption, H, side) {
+    return figure(key, alt, caption, H, side);
   }
 
   function clubCard(club, label, H) {
@@ -387,7 +390,7 @@
     return `${brand({ pub, section, date: dayText(m, H), pager: it.pager, kind: 'match' })}
       ${head}
       ${story?.deck ? `<p class="nws-standfirst">${esc(story.deck)}</p>` : ''}
-      ${photo('floodlights', title, caption, H)}
+      ${photo('floodlights', title, caption, H, `Week ${Math.floor((Number(m.day) || 0) / 7) + 1}`)}
       <div class="nws-body"><div class="nws-prose">
         ${prose(paras.slice(0, mid), H)}
         ${quoteBlock(story)}

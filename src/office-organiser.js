@@ -67,7 +67,8 @@ function inbox(s,u){
        shelf, so it is not printed twice. */
     const parts=String(x.m.from||"").split("·").map(v=>v.trim()).filter(Boolean);
     const from=parts[0]||"The club",shelf=parts[1]||rowSec(x,k);
-    return `<button class="nws-row st-row${x.m.opened?"":" is-new"}${due?" is-due":""}${on?" is-on":""}" data-mail="${e(x.id)}" data-kind="${e(k)}" data-desk="${e(desk)}" aria-pressed="${on}"><span class="nws-kick st-kick"><i aria-hidden="true"></i><b>${e(from)}</b>${shelf?`<span>${e(shelf)}</span>`:""}</span><time datetime="${W.iso(x.m.day)}" title="${W.date(x.m.day)}">${W.date(x.m.day).replace(/\s\d{4}$/,"")}</time><strong>${e(rowHead(x))}</strong><small>${e(snip)}${snip.length>=110?"…":""}</small></button>`};
+    return `<button class="nws-row st-row${x.m.opened?"":" is-new"}${due?" is-due":""}${on?" is-on":""}" data-mail="${e(x.id)}" data-kind="${e(k)}" data-desk="${e(desk)}" aria-pressed="${on}"><span class="st-kick">${due?'<em class="st-badge">Needs a reply</em>':""}<i class="st-dot" aria-hidden="true"></i><b>${e(from)}</b>${shelf?`<span>${e(shelf)}</span>`:""}</span><time datetime="${W.iso(x.m.day)}" title="${W.date(x.m.day)}">${W.date(x.m.day).replace(/\s\d{4}$/,"")}</time><strong>${e(rowHead(x))}</strong><small>${e(snip)}${snip.length>=110?"…":""}</small></button>`};
+
   /* One list, newest first, the way a mailbox reads. The queues live in the
      filter control beside the search field instead of above the post. */
   const listHtml=messages.map(mailRow).join('');
@@ -93,9 +94,9 @@ function inbox(s,u){
     reader=g.TLInboxNewsroom?g.TLInboxNewsroom.render(s,payload,helpers):letter(s,preview);
   }
   /* The routing slip sits under the headline, where a paper puts its dateline. */
-  if(preview){const slip=docket(s,preview.m,preview.c,rowKind(preview));reader=reader.includes("</h1>")?reader.replace("</h1>","</h1>"+slip):slip+reader;}
+  if(preview){const slip=docket(s,preview.m,preview.c,rowKind(preview));const head=reader.match(/<h1[\s\S]*?<\/h1>/);reader=head?reader.replace(head[0],`<header class="st-header">${head[0]}${slip}</header>`):slip+reader;}
   const empty=all.length?`<div class="nws-empty"><b>Nothing in the bag</b><p>No posts match this queue.</p>${filtering?'<button type="button" data-post-reset>Clear the filter</button>':''}</div>`:'<div class="nws-empty"><b>No posts yet</b><p>The club writes to you as the week moves.</p></div>';
-  return `<section class="org inbox nws-room${item?' reading':''}" data-skin="stitch"><div class="mail-layout"><aside class="inbox-message-column nws-feed st-index"><header class="st-head"><h2>Inbox</h2><small>${all.length} dispatch${all.length===1?'':'es'}</small><span class="st-unread">${unreadCount} unread</span></header><div class="st-filter"><label class="st-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.7"></circle><path d="M10.5 10.5 14 14"></path></svg><input type="search" data-post="query" value="${e(u.query||'')}" placeholder="Filter dispatches…" aria-label="Filter dispatches"></label><label class="st-pick"><select data-post="filter" aria-label="Which dispatches">${queueOptions}</select></label></div><div class="nws-feed-list inbox-message-list st-rows" data-tl-list data-tl-page-size="60">${listHtml||empty}</div></aside><article class="inbox-reader nws-reader st-page">${bar}${reader}</article>${contextRail(s)}</div></section>`;}
+  return `<section class="org inbox nws-room${item?' reading':''}" data-skin="stitch"><div class="mail-layout"><aside class="inbox-message-column nws-feed st-index"><header class="st-head"><div><h2>Inbox</h2><small>${all.length} dispatch${all.length===1?'':'es'}</small></div><span class="st-unread">${unreadCount} unread</span></header><div class="st-filter"><label class="st-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.7"></circle><path d="M10.5 10.5 14 14"></path></svg><input type="search" data-post="query" value="${e(u.query||'')}" placeholder="Filter dispatches…" aria-label="Filter dispatches"></label><label class="st-pick"><select data-post="filter" aria-label="Which dispatches">${queueOptions}</select></label></div><div class="nws-feed-list inbox-message-list st-rows" data-tl-list data-tl-page-size="60">${listHtml||empty}</div></aside><section class="st-right">${bar}<div class="st-grid"><article class="inbox-reader nws-reader st-page"><div class="st-sheet">${reader}</div></article>${contextRail(s)}</div></section></div></section>`;}
 
 const moneyText=v=>g.TLLuma?.inText(v)??v;
 function trimHead(v){const t=String(v||'').trim();if(t.length<=96)return t;const cut=t.slice(0,96);const at=cut.lastIndexOf(' ');return (at>40?cut.slice(0,at):cut).replace(/[,;:.]$/,'')+'…';}
@@ -189,7 +190,7 @@ function seasonSpan(s){
 function contextRail(s){
   const club=s.club?.name;
   const money=v=>{try{return g.TLManagerLife&&g.TLManagerLife.money?g.TLManagerLife.money(Number(v)||0):moneyText(v);}catch(err){return moneyText(v);}};
-  const panel=(title,chip,body)=>`<section class="st-panel"><h3><span>${e(title)}</span>${chip?`<i>${e(chip)}</i>`:''}</h3>${body}</section>`;
+  const panel=(title,chip,body)=>`<article class="st-panel"><header><h3>${e(title)}</h3>${chip?`<span>${e(chip)}</span>`:''}</header>${body}</article>`;
   const span=seasonSpan(s);
   const seasonNo=Number(s.season)||span?.season||(1+Math.floor((Number(s.day)||0)/364));
   const close=span?span.end:null;
@@ -216,8 +217,8 @@ function contextRail(s){
   let marked=false;
   const mileRows=miles.map(x=>{
     const state=x.done?'done':(!marked?(marked=true,'ready'):'open');
-    const label=x.done?'DONE':state==='ready'?'READY':'OPEN';
-    return `<li data-state="${state}"><span>${e(x.title)}</span><i>${label}</i></li>`;
+    const label=x.done?'Done':state==='ready'?'Ready':'Open';
+    return `<li data-state="${state}"><span><b>${e(x.title)}</b><small>${e(x.note)}</small></span><i>${label}</i></li>`;
   }).join('');
   const ahead=comingUp(s);
   panels.push(panel('Milestones',`${doneCount} / ${miles.length}`,`<ul class="st-miles">${mileRows}</ul><p>${ahead.length?`Next: ${e(ahead[0].title)} · ${e(ahead[0].when)}`:'Nothing else booked in the diary.'}</p>`));

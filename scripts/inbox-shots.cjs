@@ -220,6 +220,8 @@ function realReport(team, host, venue) {
   await sleep(900);
   await shot('phone-list');
   await press('.nws-row[data-kind="match"]');
+  await page.evaluate(() => document.querySelectorAll('#clubPage, .st-page, .st-right, body').forEach(el => { el.scrollTop = 0; }));
+  await sleep(300);
   await shot('phone-reader');
 
   console.log('shots written to screens/inbox-v2');

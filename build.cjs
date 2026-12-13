@@ -23,6 +23,13 @@ const css = [read('tokens.css'), read('style.css'), read('home.css'), read('club
   .replaceAll('{{BARLOW}}', () => base64('fonts/barlow-condensed-700.woff2'))
   .replaceAll('{{SERIF6}}', () => base64('fonts/source-serif-600.woff2'))
   .replaceAll('{{SERIF7}}', () => base64('fonts/source-serif-700.woff2'))
+  .replaceAll('{{COMM400}}', () => base64('fonts/commissioner-latin-400-normal.woff2'))
+  .replaceAll('{{COMM500}}', () => base64('fonts/commissioner-latin-500-normal.woff2'))
+  .replaceAll('{{COMM600}}', () => base64('fonts/commissioner-latin-600-normal.woff2'))
+  .replaceAll('{{COMM700}}', () => base64('fonts/commissioner-latin-700-normal.woff2'))
+  .replaceAll('{{CRIM600}}', () => base64('fonts/crimson-pro-latin-600-normal.woff2'))
+  .replaceAll('{{CRIM700}}', () => base64('fonts/crimson-pro-latin-700-normal.woff2'))
+  .replaceAll('{{SPLINE}}', () => base64('fonts/spline-sans-mono-latin-500-normal.woff2'))
   .replaceAll('{{KALAM}}', () => base64('fonts/kalam-700.woff2'));
 const portraits = Object.fromEntries(['forward', 'winger', 'defender', 'midfielder'].map(id => [id, 'data:image/webp;base64,' + base64(`media/home-player-${id}.webp`)]));
 const mediaFiles = {
