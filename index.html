@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="ec595c8e32afb9cf4568">
+  <meta name="tl-build" content="476714cf321915638477">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -17392,448 +17392,647 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 }
 
 /* ===========================================================================
-   The Stitch skin — the inbox rebuilt to the reference composition: near-black
-   surfaces, a gold eyebrow, a serif headline, a hairline meta grid, a hero
-   band, three rail panels with right-hand chips, and a ticker under it all.
+   The Stitch skin — the inbox rebuilt to the reference: a narrow index rail of
+   dispatches, a paper page with a gold eyebrow, a serif headline, the dateline,
+   the hero band, and three panels at the right, each ending in a gold chip.
    Scoped to [data-skin="stitch"] so the rest of the game keeps its own dress.
    ========================================================================= */
 .nws-room[data-skin="stitch"] {
   --sk-page: #0b0b0e;
-  --sk-list: #1b1b1e;
-  --sk-panel: #131316;
-  --sk-raise: #2a2a2d;
-  --sk-rule: #242427;
-  --sk-ink: #e4e1e6;
-  --sk-body: #c8c5ca;
-  --sk-dim: #9a97a0;
-  --sk-label: #acaaae;
-  --sk-gold: #d9b46a;
+  --sk-index: #101013;
+  --sk-panel: #0e0e11;
+  --sk-raise: #241f17;
+  --sk-rule: #232326;
+  --sk-rule-soft: #1b1b1f;
+  --sk-ink: #e6e3e8;
+  --sk-body: #c6c3c9;
+  --sk-dim: #98959d;
+  --sk-label: #a8a5ad;
+  --sk-gold: #d3ad63;
   --sk-red: #d92638;
   --sk-cyan: #4cc2e0;
+  --sk-green: #8fbf8a;
   --sk-serif: var(--ui-font-serif);
   background: var(--sk-page);
   color: var(--sk-body);
 }
+.nws-room[data-skin="stitch"].inbox { grid-template-rows: minmax(0, 1fr); }
 
-/* ---- the room frame ----------------------------------------------------- */
+/* ---- the three columns ---------------------------------------------------- */
 .nws-room[data-skin="stitch"] .mail-layout {
-  grid-template-columns: minmax(280px, 332px) minmax(0, 1fr) 264px !important;
-  background: var(--sk-rule) !important;
+  display: grid !important;
+  grid-template-columns: minmax(320px, 38%) minmax(0, 1fr) minmax(200px, 20%) !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+  background: var(--sk-page) !important;
+  border: 0 !important;
   border-radius: 0 !important;
+  overflow: hidden !important;
+  height: 100%;
 }
-.nws-room[data-skin="stitch"] .nws-feed { background: var(--sk-list) !important; }
-.nws-room[data-skin="stitch"] .nws-reader,
-.nws-room[data-skin="stitch"] .nws-context { background: var(--sk-panel) !important; }
-.nws-room[data-skin="stitch"] .nws-bar {
-  padding: 15px 18px 12px;
-  border: 0;
-  border-bottom: 1px solid var(--sk-rule);
-  background: var(--sk-page);
-}
-.nws-room[data-skin="stitch"] .nws-bar h2 {
-  color: var(--sk-ink);
-  font: 600 16px/1.1 var(--ui-font-ui);
-  letter-spacing: -.01em;
-}
-.nws-room[data-skin="stitch"] .nws-bar-id { display: flex; align-items: baseline; gap: 8px; }
-.nws-room[data-skin="stitch"] .nws-bar-id p {
-  color: var(--sk-dim);
-  font: 400 11.5px/1 var(--ui-font-ui);
-}
-.nws-room[data-skin="stitch"] .nws-bar-unread {
-  margin-left: auto;
-  color: var(--sk-label);
-  font: 600 9px/1 var(--ui-font-numeric);
-  letter-spacing: .18em;
-  text-transform: uppercase;
-}
-.nws-room[data-skin="stitch"] .nws-bar-tools {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 128px;
-  gap: 8px;
-  width: 100%;
-  padding: 12px 18px 10px;
-}
-.nws-room[data-skin="stitch"] .nws-search input,
-.nws-room[data-skin="stitch"] .nws-pick select {
-  width: 100%;
-  min-height: 30px;
-  padding: 0 10px;
-  border: 1px solid var(--sk-rule);
-  border-radius: 6px;
-  background: #161619;
-  color: var(--sk-body);
-  font: 400 12px/1 var(--ui-font-ui);
-}
-.nws-room[data-skin="stitch"] .nws-search input::placeholder { color: #6f6d74; }
-.nws-room[data-skin="stitch"] .nws-queue {
+.nws-room[data-skin="stitch"] .st-index {
   display: flex;
-  gap: 16px;
-  padding: 6px 18px 10px;
-  border-bottom: 1px solid var(--sk-rule);
-}
-.nws-room[data-skin="stitch"] .nws-tab {
-  padding: 0 0 7px;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 !important;
+  background: var(--sk-index);
   border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  background: none;
-  color: #86838b;
-  font: 600 10px/1 var(--ui-font-numeric);
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  border-right: 1px solid var(--sk-rule);
 }
-.nws-room[data-skin="stitch"] .nws-tab b { margin-left: 5px; color: #6f6d74; font-weight: 600; }
-.nws-room[data-skin="stitch"] .nws-tab.is-on {
-  border-bottom-color: var(--sk-red);
-  color: var(--sk-ink);
-}
-.nws-room[data-skin="stitch"] .nws-tab.is-on b { color: var(--sk-red); }
-.nws-room[data-skin="stitch"] .nws-clear {
-  margin-left: auto;
-  padding: 0 0 7px;
+.nws-room[data-skin="stitch"] .st-page {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 !important;
+  background: var(--sk-panel);
   border: 0;
-  background: none;
-  color: #86838b;
-  font: 600 10px/1 var(--ui-font-numeric);
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  scrollbar-width: thin;
+  scrollbar-color: #2c2c31 transparent;
 }
 
-/* ---- the dispatch list -------------------------------------------------- */
-.nws-room[data-skin="stitch"] .nws-feed-list { padding: 0; }
-.nws-room[data-skin="stitch"] .nws-lane {
+/* ---- the index head ------------------------------------------------------- */
+.nws-room[data-skin="stitch"] .st-head {
   display: flex;
   align-items: baseline;
-  gap: 6px;
-  margin: 0;
-  padding: 13px 18px 5px;
+  gap: 8px;
+  padding: 15px 14px 11px;
   border: 0;
   background: none;
-  color: #7b787f;
-  font: 600 8.5px/1 var(--ui-font-numeric);
-  letter-spacing: .2em;
-  text-transform: uppercase;
 }
-.nws-room[data-skin="stitch"] .nws-lane[data-lane="due"] { color: #d98b90; }
-.nws-room[data-skin="stitch"] .nws-lane > b { margin-left: auto; color: #6f6d74; font-weight: 600; }
-.nws-room[data-skin="stitch"] .nws-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 10px;
-  row-gap: 3px;
-  padding: 11px 16px 12px 16px;
-  border: 0;
-  border-left: 2px solid transparent;
-  border-bottom: 1px solid var(--sk-rule);
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-}
-.nws-room[data-skin="stitch"] .nws-row:hover { background: #1f1f22; }
-.nws-room[data-skin="stitch"] .nws-row.is-on {
-  background: var(--sk-raise);
-  border-left-color: var(--sk-red);
-}
-.nws-room[data-skin="stitch"] .nws-row > .nws-kick { grid-column: 1; grid-row: 1; display: flex; gap: 6px; align-items: baseline; min-width: 0; overflow: hidden; }
-.nws-room[data-skin="stitch"] .nws-row > .nws-kick > b {
-  flex: 0 1 auto; min-width: 0; overflow: hidden;
-  color: var(--sk-gold);
-  font: 600 8.5px/1 var(--ui-font-numeric);
-  letter-spacing: .16em; text-transform: uppercase; text-overflow: ellipsis; white-space: nowrap;
-}
-.nws-room[data-skin="stitch"] .nws-row > .nws-kick > span {
-  flex: none; color: #86838b;
-  font: 600 8.5px/1 var(--ui-font-numeric);
-  letter-spacing: .16em; text-transform: uppercase; white-space: nowrap;
-}
-.nws-room[data-skin="stitch"] .nws-row > .nws-kick > span::before { content: "·"; margin-right: 6px; color: #6a676e; }
-.nws-room[data-skin="stitch"] .nws-row[data-desk="media"] > .nws-kick > b { color: var(--sk-cyan); }
-.nws-room[data-skin="stitch"] .nws-row[data-desk="recruitment"] > .nws-kick > b { color: var(--sk-cyan); }
-.nws-room[data-skin="stitch"] .nws-row[data-desk="career"] > .nws-kick > b { color: var(--sk-red); }
-.nws-room[data-skin="stitch"] .nws-row[data-desk="matchday"] > .nws-kick > b { color: #9cc4e6; }
-.nws-room[data-skin="stitch"] .nws-row.is-due > .nws-kick > span { color: #d98b90; }
-.nws-room[data-skin="stitch"] .nws-row > time {
-  grid-column: 2; grid-row: 1; align-self: start;
-  color: #86838b;
-  font: 500 10px/1 var(--ui-font-ui);
-  white-space: nowrap;
-}
-.nws-room[data-skin="stitch"] .nws-row > strong {
-  grid-column: 1 / -1; grid-row: 2;
-  display: -webkit-box; overflow: hidden;
-  color: var(--sk-ink);
-  font: 600 13.5px/1.35 var(--ui-font-ui);
+.nws-room[data-skin="stitch"] .st-head h2 {
+  margin: 0;
+  font: 600 12.5px/1 var(--ui-font-ui);
   letter-spacing: -.005em;
-  -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  color: var(--sk-ink);
 }
-.nws-room[data-skin="stitch"] .nws-row:not(.is-new) > strong { color: #cfccd2; }
-.nws-room[data-skin="stitch"] .nws-row > small {
-  grid-column: 1 / -1; grid-row: 3;
-  display: block; overflow: hidden;
-  color: #8f8c93;
-  font: 400 11.5px/1.4 var(--ui-font-ui);
-  text-overflow: ellipsis; white-space: nowrap;
+.nws-room[data-skin="stitch"] .st-head small {
+  font: 400 9.5px/1 var(--ui-font-ui);
+  color: var(--sk-dim);
+}
+.nws-room[data-skin="stitch"] .st-head .st-unread {
+  margin-left: auto;
+  font: 600 8.5px/1 var(--ui-font-numeric);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--sk-dim);
 }
 
-/* ---- the reading strip -------------------------------------------------- */
-.nws-room[data-skin="stitch"] .nws-reader-bar {
+/* ---- the filter row ------------------------------------------------------- */
+.nws-room[data-skin="stitch"] .st-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  gap: 6px;
+  padding: 0 14px 12px;
+  border-bottom: 1px solid var(--sk-rule);
+}
+.nws-room[data-skin="stitch"] .st-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 27px;
+  padding: 0 8px;
+  background: #0a0a0d;
+  border: 1px solid #26262a;
+  border-radius: 3px;
+}
+.nws-room[data-skin="stitch"] .st-search svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  margin-right: 6px;
+  fill: none;
+  stroke: #6f6d75;
+  stroke-width: 1.4;
+}
+.nws-room[data-skin="stitch"] .st-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 10.5px/1 var(--ui-font-ui);
+  color: var(--sk-ink);
+}
+.nws-room[data-skin="stitch"] .st-search input::placeholder { color: #6f6d75; }
+.nws-room[data-skin="stitch"] .st-search input:focus-visible { outline: none; }
+.nws-room[data-skin="stitch"] .st-pick { display: block; }
+.nws-room[data-skin="stitch"] .st-pick select {
+  width: 100%;
+  height: 27px;
+  padding: 0 4px;
+  border: 1px solid #26262a;
+  border-radius: 3px;
+  background: #0a0a0d;
+  font: 400 10px/1 var(--ui-font-ui);
+  color: var(--sk-body);
+}
+
+/* ---- the rows ------------------------------------------------------------- */
+.nws-room[data-skin="stitch"] .st-rows {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #2c2c31 transparent;
+}
+.nws-room[data-skin="stitch"] .mail-layout .st-rows .st-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 8px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px 13px;
+  border: 0;
+  border-bottom: 1px solid var(--sk-rule-soft);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.nws-room[data-skin="stitch"] .mail-layout .st-rows .st-row:hover { background: #16161a; }
+.nws-room[data-skin="stitch"] .mail-layout .st-rows .st-row.is-on {
+  background: var(--sk-raise);
+  box-shadow: inset 2px 0 0 var(--sk-gold);
+}
+.nws-room[data-skin="stitch"] .mail-layout .st-rows .st-row:focus-visible {
+  outline: 1px solid var(--sk-gold);
+  outline-offset: -1px;
+}
+.nws-room[data-skin="stitch"] .st-kick {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font: 600 8.5px/1.2 var(--ui-font-numeric);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--sk-label);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.nws-room[data-skin="stitch"] .st-kick i {
+  width: 4px;
+  height: 4px;
+  flex: none;
+  border-radius: 50%;
+  color: inherit;
+  background: currentColor;
+}
+.nws-room[data-skin="stitch"] .st-kick b { font-weight: 600; }
+.nws-room[data-skin="stitch"] .st-kick span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: #77747c;
+}
+.nws-room[data-skin="stitch"] .st-kick span::before { content: '· '; }
+.nws-room[data-skin="stitch"] .st-row[data-desk="career"] .st-kick { color: var(--sk-gold); }
+.nws-room[data-skin="stitch"] .st-row[data-desk="recruitment"] .st-kick { color: var(--sk-cyan); }
+.nws-room[data-skin="stitch"] .st-row[data-desk="matchday"] .st-kick { color: var(--sk-red); }
+.nws-room[data-skin="stitch"] .st-row[data-desk="media"] .st-kick { color: #cfcbd2; }
+.nws-room[data-skin="stitch"] .st-row time {
+  grid-column: 2;
+  align-self: start;
+  font: 500 9px/1.2 var(--ui-font-numeric);
+  letter-spacing: .04em;
+  color: #77747c;
+  white-space: nowrap;
+}
+.nws-room[data-skin="stitch"] .st-row strong {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font: 600 12.5px/1.35 var(--ui-font-ui);
+  letter-spacing: -.005em;
+  color: var(--sk-ink);
+}
+.nws-room[data-skin="stitch"] .st-row.is-new strong { color: #fff; }
+.nws-room[data-skin="stitch"] .st-row small {
+  grid-column: 1 / -1;
+  font: 400 10.5px/1.45 var(--ui-font-ui);
+  color: #8d8a92;
+  max-height: 1.45em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nws-room[data-skin="stitch"] .st-rows .nws-empty { padding: 18px 14px 22px; }
+
+/* ---- the reading strip ---------------------------------------------------- */
+.nws-room[data-skin="stitch"] .st-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 38px;
+  padding: 0 22px;
+  background: var(--sk-panel);
+  border-bottom: 1px solid var(--sk-rule);
+}
+.nws-room[data-skin="stitch"] .st-eyebrow {
+  flex: none;
+  font: 600 8.5px/1 var(--ui-font-numeric);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--sk-gold);
+}
+.nws-room[data-skin="stitch"] .st-crumb {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 9.5px/1 var(--ui-font-ui);
+  color: #7d7a83;
+}
+.nws-room[data-skin="stitch"] .st-pager { margin-left: auto; }
+.nws-room[data-skin="stitch"] .st-pager .mail-pager {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  padding: 0;
+}
+.nws-room[data-skin="stitch"] .st-pager .mail-pager-count {
+  font: 500 9px/1 var(--ui-font-numeric);
+  letter-spacing: .04em;
+  color: #77747c;
+}
+.nws-room[data-skin="stitch"] .st-pager .mail-pager button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 9.5px/1 var(--ui-font-ui);
+  color: #a8a5ad;
+  cursor: pointer;
+}
+.nws-room[data-skin="stitch"] .st-pager .mail-pager button:hover:not(:disabled) { color: var(--sk-ink); }
+.nws-room[data-skin="stitch"] .st-pager .mail-pager button:disabled { color: #4a484f; cursor: default; }
+.nws-room[data-skin="stitch"] .st-back { display: none; }
+
+/* ---- the page ------------------------------------------------------------- */
+.nws-room[data-skin="stitch"] .nws-mast { display: none; }
+
+.nws-room[data-skin="stitch"] .nws {
+  padding: 0 22px 26px;
+  max-width: none;
+  margin: 0;
+}
+.nws-room[data-skin="stitch"] .nws h1 {
+  max-width: none;
+  margin: 30px 0 0;
+  font: 600 35px/1.1 var(--sk-serif);
+  letter-spacing: -.015em;
+  color: #f2eff4;
+}
+.nws-room[data-skin="stitch"] .nws .nws-standfirst {
+  max-width: 54ch;
+  margin: 12px 0 0;
+  font: 400 12.5px/1.55 var(--ui-font-ui);
+  color: #a8a5ad;
+}
+
+/* the dateline, directly under the headline */
+.nws-room[data-skin="stitch"] .st-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0 0 20px;
   border: 0;
   border-bottom: 1px solid var(--sk-rule);
-  background: #101013;
-  backdrop-filter: none;
 }
-.nws-room[data-skin="stitch"] .nws-back { display: none; }
-.nws-room[data-skin="stitch"] .nws-eyebrow {
-  color: var(--sk-gold);
-  font: 600 9px/1 var(--ui-font-numeric);
-  letter-spacing: .2em;
+.nws-room[data-skin="stitch"] .st-meta div { min-width: 0; }
+.nws-room[data-skin="stitch"] .st-meta dt {
+  margin: 0 0 7px;
+  font: 600 8px/1 var(--ui-font-numeric);
+  letter-spacing: .15em;
   text-transform: uppercase;
+  color: #6f6d75;
+}
+.nws-room[data-skin="stitch"] .st-meta dd {
+  margin: 0;
+  font: 400 11.5px/1.3 var(--ui-font-ui);
+  color: var(--sk-ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.nws-room[data-skin="stitch"] .nws-readbar-state {
-  color: #6f6d74;
-  font: 600 9px/1 var(--ui-font-numeric);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.nws-room[data-skin="stitch"] .nws-readbar-state.is-due { color: #d98b90; }
-.nws-room[data-skin="stitch"] .nws-readbar-tools { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.nws-room[data-skin="stitch"] .mail-pager {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #86838b;
-  font: 500 10px/1 var(--ui-font-ui);
-}
-.nws-room[data-skin="stitch"] .mail-pager button {
-  padding: 4px 8px;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  color: #b6b3ba;
-  font: 500 10px/1 var(--ui-font-ui);
-}
-.nws-room[data-skin="stitch"] .mail-pager button:hover { background: #1f1f22; color: var(--sk-ink); }
-.nws-room[data-skin="stitch"] .mail-pager button:disabled { color: #55535a; }
-.nws-room[data-skin="stitch"] .nws-next { display: none;
-  padding: 4px 9px;
-  border: 1px solid var(--sk-rule);
-  border-radius: 4px;
-  background: none;
-  color: #b6b3ba;
-  font: 500 10px/1 var(--ui-font-ui);
-}
+.nws-room[data-skin="stitch"] .st-meta dd small { display: none; }
 
-/* ---- the letter --------------------------------------------------------- */
-.nws-room[data-skin="stitch"] .nws { padding: 18px 22px 26px; }
-.nws-room[data-skin="stitch"] .nws-mast { display: none; }
-.nws-room[data-skin="stitch"] .nws h1 {
-  max-width: 34ch;
-  margin: 2px 0 16px;
-  color: var(--sk-ink);
-  font: 700 clamp(26px, 2.4vw, 34px)/1.16 var(--sk-serif);
-  letter-spacing: -.012em;
-}
-.nws-room[data-skin="stitch"] .nws .nws-standfirst {
-  max-width: 62ch;
-  margin: 0 0 18px;
-  color: #b9b6bd;
-  font: 400 13px/1.62 var(--ui-font-ui);
-}
-.nws-room[data-skin="stitch"] .nws-docket {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
-  gap: 20px;
-  margin: 0 0 18px;
-  padding: 11px 22px 12px;
+/* the hero band */
+.nws-room[data-skin="stitch"] .nws-figure {
+  margin: 22px 0 0;
   border: 0;
-  border-top: 1px solid var(--sk-rule);
-  border-bottom: 1px solid var(--sk-rule);
-  background: none;
+  padding: 0;
 }
-.nws-room[data-skin="stitch"] .nws-docket > div { gap: 5px; }
-.nws-room[data-skin="stitch"] .nws-docket span {
-  color: var(--sk-label);
-  font: 600 8px/1 var(--ui-font-numeric);
-  letter-spacing: .22em;
-  text-transform: uppercase;
+.nws-room[data-skin="stitch"] .nws-figure img,
+.nws-room[data-skin="stitch"] .nws-figure svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.45 / 1;
+  object-fit: cover;
+  border-radius: 2px;
 }
-.nws-room[data-skin="stitch"] .nws-docket b {
-  color: #d8d5db;
-  font: 500 11.5px/1.45 var(--ui-font-ui);
-  letter-spacing: .01em;
-}
-.nws-room[data-skin="stitch"] .nws-docket small {
-  color: #86838b;
-  font: 500 10px/1.3 var(--ui-font-ui);
-}
-.nws-room[data-skin="stitch"] .nws-figure { margin: 0 0 6px; }
-.nws-room[data-skin="stitch"] .nws-figure img { display: block; width: 100%; aspect-ratio: 16 / 8.4; object-fit: cover; }
 .nws-room[data-skin="stitch"] .nws-figure figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 8px 0 18px;
-  color: var(--sk-label);
-  font: 600 8.5px/1.4 var(--ui-font-numeric);
-  letter-spacing: .18em;
-  text-transform: uppercase;
-}
-.nws-room[data-skin="stitch"] .nws-standfirst + .nws-figure,
-.nws-room[data-skin="stitch"] .nws-docket + .nws-figure { margin-top: 2px; }
-.nws-room[data-skin="stitch"] .nws-body { gap: 0; }
-.nws-room[data-skin="stitch"] .nws-prose { max-width: 66ch; }
-.nws-room[data-skin="stitch"] .nws-prose > p,
-.nws-room[data-skin="stitch"] .nws-prose p {
-  margin: 0 0 13px;
-  color: var(--sk-body);
-  font: 400 12.5px/1.68 var(--ui-font-ui);
-}
-.nws-room[data-skin="stitch"] .nws-prose > p:first-child { color: #d6d3d9; font-size: 12.5px; line-height: 1.68; }
-.nws-room[data-skin="stitch"] .nws-panel,
-.nws-room[data-skin="stitch"] .nws-clubcard,
-.nws-room[data-skin="stitch"] .nws-memo {
-  margin: 18px 0 0;
-  padding: 13px 0 0;
-  border: 0;
-  border-top: 1px solid var(--sk-rule);
-  border-radius: 0;
-  background: none;
-}
-.nws-room[data-skin="stitch"] .nws-panel > h2,
-.nws-room[data-skin="stitch"] .nws-panel > h3,
-.nws-room[data-skin="stitch"] .nws-clubcard small {
-  margin: 0 0 9px;
-  color: var(--sk-label);
-  font: 600 8.5px/1 var(--ui-font-numeric);
-  letter-spacing: .2em;
-  text-transform: uppercase;
-}
-.nws-room[data-skin="stitch"] .nws-clubcard strong { font: 600 13px/1.2 var(--ui-font-ui); color: var(--sk-ink); }
-.nws-room[data-skin="stitch"] .nws-memo dt,
-.nws-room[data-skin="stitch"] .nws-panel dt {
-  color: var(--sk-label);
-  font: 600 8.5px/1.4 var(--ui-font-numeric);
+  margin-top: 8px;
+  font: 600 7.5px/1.3 var(--ui-font-numeric);
   letter-spacing: .16em;
   text-transform: uppercase;
+  color: #6f6d75;
 }
-.nws-room[data-skin="stitch"] .nws-memo dd,
-.nws-room[data-skin="stitch"] .nws-panel dd { color: #d8d5db; font: 500 11.5px/1.4 var(--ui-font-ui); }
-.nws-room[data-skin="stitch"] .nws-actions.org-actions { margin-top: 20px; }
-.nws-room[data-skin="stitch"] .nws-actions.org-actions button {
-  min-height: 32px;
-  padding: 0 13px;
-  border: 1px solid var(--sk-rule);
-  border-radius: 4px;
-  background: none;
-  color: #d8d5db;
-  font: 600 11px/1 var(--ui-font-ui);
-}
-.nws-room[data-skin="stitch"] .nws-actions.org-actions button:first-of-type {
-  border-color: var(--sk-red);
-  background: var(--sk-red);
-  color: #fff;
-}
-.nws-room[data-skin="stitch"] .nws-actions.org-actions button:nth-of-type(2) {
-  border-color: rgba(217, 38, 56, .55);
-  background: none;
-  color: #f0919a;
-}
-.nws-room[data-skin="stitch"] .nws-actions.org-actions button:nth-of-type(n + 3) {
-  border-color: transparent;
-  background: none;
-  color: #b6b3ba;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.nws-room[data-skin="stitch"] .nws-actions.org-actions button:hover { border-color: #4a474e; background: #1f1f22; }
 
-/* ---- the rail ----------------------------------------------------------- */
-.nws-room[data-skin="stitch"] .nws-context {
-  padding: 16px 16px 10px;
-  border-left: 1px solid var(--sk-rule);
-  background: #0e0e11;
+/* the copy */
+.nws-room[data-skin="stitch"] .nws-body { margin: 20px 0 0; padding: 0; }
+.nws-room[data-skin="stitch"] .nws-prose {
+  max-width: 58ch;
+  columns: 1;
 }
-.nws-room[data-skin="stitch"] .nws-context section + section {
-  margin-top: 0;
-  padding-top: 0;
+.nws-room[data-skin="stitch"] .nws-prose p {
+  margin: 0 0 12px;
+  font: 400 12.5px/1.62 var(--ui-font-ui);
+  color: var(--sk-body);
+}
+.nws-room[data-skin="stitch"] .nws-prose p:first-child { color: #d6d3d9; }
+
+/* ---- the three tiers of button -------------------------------------------- */
+.nws-room[data-skin="stitch"] .nws-actions {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  justify-content: start;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
   border-top: 0;
 }
-.nws-room[data-skin="stitch"] .nws-context section {
-  margin: 0 0 18px;
-  padding: 0 0 15px;
-  border-bottom: 1px solid var(--sk-rule);
+.nws-room[data-skin="stitch"] .nws-actions-wait {
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
+  font: 600 7.5px/1 var(--ui-font-numeric);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #6f6d75;
 }
-.nws-room[data-skin="stitch"] .mail-layout aside.nws-context h3 {
+.nws-room[data-skin="stitch"] .nws-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: none;
+  font: 600 10.5px/1 var(--ui-font-ui);
+  letter-spacing: .01em;
+  color: var(--sk-ink);
+  cursor: pointer;
+}
+.nws-room[data-skin="stitch"] .nws-actions button::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+.nws-room[data-skin="stitch"] .nws-actions button:nth-of-type(1) {
+  background: var(--sk-red);
+  border-color: var(--sk-red);
+  box-shadow: none;
+  color: #fff;
+}
+.nws-room[data-skin="stitch"] .nws-actions button:nth-of-type(1)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6.6.6 2.4 6.4h2.6L5.4 11.4l4.2-5.8H7L6.6.6Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6.6.6 2.4 6.4h2.6L5.4 11.4l4.2-5.8H7L6.6.6Z'/%3E%3C/svg%3E");
+}
+.nws-room[data-skin="stitch"] .nws-actions button:nth-of-type(1):hover { background: #ef3145; border-color: #ef3145; }
+.nws-room[data-skin="stitch"] .nws-actions button:nth-of-type(2) {
+  border-color: #3a373f;
+  background: #141417;
+  box-shadow: none;
+  color: var(--sk-ink);
+}
+.nws-room[data-skin="stitch"] .nws-actions button:nth-of-type(2)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2.4C3.4 2.4 1.4 4.6.6 6c.8 1.4 2.8 3.6 5.4 3.6S10.6 7.4 11.4 6C10.6 4.6 8.6 2.4 6 2.4Zm0 5.1A1.5 1.5 0 1 1 6 4.5a1.5 1.5 0 0 1 0 3Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2.4C3.4 2.4 1.4 4.6.6 6c.8 1.4 2.8 3.6 5.4 3.6S10.6 7.4 11.4 6C10.6 4.6 8.6 2.4 6 2.4Zm0 5.1A1.5 1.5 0 1 1 6 4.5a1.5 1.5 0 0 1 0 3Z'/%3E%3C/svg%3E");
+}
+.nws-room[data-skin="stitch"] .nws-actions button:nth-of-type(2):hover { border-color: #4d4a53; background: #1a1a1e; }
+.nws-room[data-skin="stitch"] .nws-actions button:nth-of-type(n+3) {
+  grid-column: 1;
+  border-color: #33313a;
+  background: none;
+  font-weight: 500;
+  color: #b6b3ba;
+}
+.nws-room[data-skin="stitch"] .nws-actions button:nth-of-type(n+3)::before { display: none; }
+.nws-room[data-skin="stitch"] .nws-actions button:nth-of-type(n+3):hover { border-color: #4d4a53; color: var(--sk-ink); }
+
+/* ---- the three panels ----------------------------------------------------- */
+.nws-room[data-skin="stitch"] .st-rail {
+  display: block;
+  min-width: 0;
+  padding: 0 !important;
+  background: var(--sk-panel);
+  border: 0;
+  border-left: 1px solid var(--sk-rule);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2c2c31 transparent;
+}
+.nws-room[data-skin="stitch"] .st-panel {
+  padding: 15px 15px 17px;
+  border: 0;
+  border-bottom: 1px solid var(--sk-rule);
+  background: none;
+  border-radius: 0;
+}
+.nws-room[data-skin="stitch"] .mail-layout aside.st-rail h3 {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin: 0 0 10px;
-  padding: 0 0 8px;
-  border-bottom: 1px solid var(--sk-rule);
-  color: var(--sk-label);
-  font: 600 8.5px/1 var(--ui-font-numeric);
-  letter-spacing: .2em;
+  margin: 0 0 11px;
+  font: 600 8px/1 var(--ui-font-numeric);
+  letter-spacing: .15em;
   text-transform: uppercase;
+  color: #a8a5ad;
 }
-.nws-room[data-skin="stitch"] .mail-layout aside.nws-context h3 > i.nws-chip {
+.nws-room[data-skin="stitch"] .mail-layout aside.st-rail h3 > i {
   flex: none;
   margin: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: none;
-  color: var(--sk-gold);
-  font: 600 8.5px/1 var(--ui-font-numeric);
-  letter-spacing: .14em;
+  font: 600 8px/1 var(--ui-font-numeric);
+  letter-spacing: .13em;
   font-style: normal;
+  color: var(--sk-gold);
   text-transform: uppercase;
 }
-.nws-room[data-skin="stitch"] .nws-context dt { color: #8b8890; font: 400 11px/1.4 var(--ui-font-ui); letter-spacing: 0; text-transform: none; }
-.nws-room[data-skin="stitch"] .nws-context dd { color: #d8d5db; font: 500 11.5px/1.4 var(--ui-font-ui); font-variant-numeric: tabular-nums; }
-.nws-room[data-skin="stitch"] .nws-side-club b { font: 600 13.5px/1.2 var(--ui-font-ui); color: var(--sk-ink); }
-.nws-room[data-skin="stitch"] .nws-side-fixture small { color: var(--sk-label); font: 600 8.5px/1 var(--ui-font-numeric); letter-spacing: .18em; }
-.nws-room[data-skin="stitch"] .nws-side-fixture b { font: 600 14px/1.2 var(--ui-font-ui); color: var(--sk-ink); }
-.nws-room[data-skin="stitch"] .nws-side-fixture span { color: #8b8890; font: 400 11px/1.4 var(--ui-font-ui); }
-.nws-room[data-skin="stitch"] .nws-side-step > b { color: var(--sk-ink); font: 600 12.5px/1.35 var(--ui-font-ui); }
-.nws-room[data-skin="stitch"] .nws-side-step > span { color: #8b8890; font: 400 11px/1.45 var(--ui-font-ui); }
-.nws-room[data-skin="stitch"] .nws-context ol li { color: #b6b3ba; font: 400 11px/1.4 var(--ui-font-ui); }
-.nws-room[data-skin="stitch"] .nws-context ol li > span { color: #86838b; }
-.nws-room[data-skin="stitch"] .nws-context ol li > em { color: #d8d5db; }
-.nws-room[data-skin="stitch"] .nws-context ol li.is-own { color: var(--sk-ink); }
-.nws-room[data-skin="stitch"] .nws-context ol li.is-own > em { color: var(--sk-gold); }
-.nws-room[data-skin="stitch"] .nws-context ol.nws-side-agenda li > b { color: #d8d5db; font: 500 11.5px/1.35 var(--ui-font-ui); }
-.nws-room[data-skin="stitch"] .nws-context ol.nws-side-agenda li > span { color: #86838b; font: 400 10px/1.3 var(--ui-font-ui); letter-spacing: 0; }
-.nws-room[data-skin="stitch"] .nws-side-note { color: #8b8890; font: 400 11px/1.5 var(--ui-font-ui); }
+.nws-room[data-skin="stitch"] .st-big {
+  display: block;
+  font: 600 19px/1.2 var(--ui-font-ui);
+  letter-spacing: -.01em;
+  color: #f2eff4;
+}
+.nws-room[data-skin="stitch"] .st-panel p {
+  margin: 7px 0 0;
+  font: 400 10.5px/1.5 var(--ui-font-ui);
+  color: #8d8a92;
+}
+.nws-room[data-skin="stitch"] .st-miles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nws-room[data-skin="stitch"] .st-miles li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 1px solid var(--sk-rule-soft);
+}
+.nws-room[data-skin="stitch"] .st-miles li:first-child { border-top: 0; padding-top: 0; }
+.nws-room[data-skin="stitch"] .st-miles span {
+  min-width: 0;
+  font: 500 10.5px/1.3 var(--ui-font-ui);
+  color: var(--sk-body);
+}
+.nws-room[data-skin="stitch"] .st-miles i {
+  flex: none;
+  padding: 3px 5px;
+  border: 1px solid #35333b;
+  border-radius: 1px;
+  font: 600 7px/1 var(--ui-font-numeric);
+  letter-spacing: .12em;
+  font-style: normal;
+  color: #8d8a92;
+}
+.nws-room[data-skin="stitch"] .st-miles li[data-state="ready"] i {
+  border-color: #4c3f22;
+  color: var(--sk-gold);
+}
+.nws-room[data-skin="stitch"] .st-miles li[data-state="done"] i {
+  border-color: #2f3d2c;
+  color: var(--sk-green);
+}
+.nws-room[data-skin="stitch"] .st-panel .st-stand { color: #b6b3ba; }
 
-@media (max-width: 1360px) {
-  .nws-room[data-skin="stitch"] .mail-layout { grid-template-columns: minmax(280px, 320px) minmax(0, 1fr) !important; }
-  .nws-room[data-skin="stitch"] .nws-context { display: none; }
+/* ---- narrow screens ------------------------------------------------------- */
+@media (max-width: 1240px) {
+  .nws-room[data-skin="stitch"] .mail-layout { grid-template-columns: minmax(280px, 40%) minmax(0, 1fr) !important; }
+  .nws-room[data-skin="stitch"] .st-rail { display: none; }
+}
+@media (max-width: 900px) {
+  .nws-room[data-skin="stitch"] .mail-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .nws-room[data-skin="stitch"] .st-page { display: none; }
+  .nws-room[data-skin="stitch"].reading .st-index { display: none; }
+  .nws-room[data-skin="stitch"].reading .st-page { display: block; padding-top: 54px !important; }
+  .nws-room[data-skin="stitch"] .st-back {
+    display: inline-flex;
+    flex: none;
+    white-space: nowrap;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: 500 9.5px/1 var(--ui-font-ui);
+    color: var(--sk-gold);
+    cursor: pointer;
+  }
+  .nws-room[data-skin="stitch"] .st-crumb,
+  .nws-room[data-skin="stitch"] .st-eyebrow { display: none; }
+  .nws-room[data-skin="stitch"] .st-bar { position: static; min-height: 34px; }
+  .nws-room[data-skin="stitch"] .nws,
+  .nws-room[data-skin="stitch"] .st-bar { padding: 0 16px; }
+  .nws-room[data-skin="stitch"] .st-bar { padding-top: 0; }
+  .nws-room[data-skin="stitch"] .nws h1 { font-size: 30px; margin-top: 18px; }
+  .nws-room[data-skin="stitch"] .st-meta { gap: 10px; }
+  .nws-room[data-skin="stitch"] .nws-actions { grid-template-columns: minmax(0, 1fr); }
+  .nws-room[data-skin="stitch"] .nws-actions button:nth-child(n) { justify-content: center; }
+  .nws-room[data-skin="stitch"] .nws-actions button:nth-of-type(n+3) { grid-column: 1; }
 }
 
-/* The phone keeps its way back, and the strip gives up the eyebrow first. */
-@media (max-width: 1080px) {
-  .nws-room[data-skin="stitch"] .nws-back { display: inline-flex; }
-  .nws-room[data-skin="stitch"] .nws-reader-bar {
-    flex-wrap: wrap;
-    gap: 8px;
-    min-height: 0;
-    padding: 8px 14px;
-  }
-  .nws-room[data-skin="stitch"] .nws-eyebrow { display: none; }
-  .nws-room[data-skin="stitch"] .nws-docket { padding: 11px 18px 12px; }
-  .nws-room[data-skin="stitch"] .nws-bar-tools { grid-template-columns: minmax(0, 1fr) 116px; padding: 10px 14px 8px; }
-  .nws-room[data-skin="stitch"] .nws-queue { gap: 12px; padding: 6px 14px 9px; overflow-x: auto; }
-  .nws-room[data-skin="stitch"] .nws { padding: 16px 18px 24px; }
+/* the letters that follow a letter */
+.nws-room[data-skin="stitch"] .nws-related {
+  margin: 24px 0 0;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--sk-rule);
+}
+.nws-room[data-skin="stitch"] .nws-related h2 {
+  margin: 0 0 6px;
+  font: 600 8px/1 var(--ui-font-numeric);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #a8a5ad;
+}
+.nws-room[data-skin="stitch"] .nws-related ul { list-style: none; margin: 0; padding: 0; }
+.nws-room[data-skin="stitch"] .nws-related li button {
+  display: block;
+  width: 100%;
+  padding: 9px 0;
+  border: 0;
+  border-bottom: 1px solid var(--sk-rule-soft);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.nws-room[data-skin="stitch"] .nws-related li button:hover { background: #141417; }
+.nws-room[data-skin="stitch"] .nws-related small {
+  display: block;
+  font: 500 8px/1.3 var(--ui-font-numeric);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: #77747c;
+}
+.nws-room[data-skin="stitch"] .nws-related span {
+  display: block;
+  margin-top: 3px;
+  font: 600 11.5px/1.35 var(--ui-font-ui);
+  color: var(--sk-ink);
+}
+
+/* The host sheet colours the second and third buttons; the page sets its own. */
+.nws-room[data-skin="stitch"] .nws .nws-actions.org-actions button:nth-of-type(1) {
+  background: var(--sk-red);
+  border: 1px solid var(--sk-red);
+  box-shadow: none;
+  color: #fff;
+}
+.nws-room[data-skin="stitch"] .nws .nws-actions.org-actions button:nth-of-type(1):hover {
+  background: #ef3145;
+  border-color: #ef3145;
+}
+.nws-room[data-skin="stitch"] .nws .nws-actions.org-actions button:nth-of-type(2) {
+  border: 1px solid #3a373f;
+  background: #141417;
+  box-shadow: none;
+  color: var(--sk-ink);
+}
+.nws-room[data-skin="stitch"] .nws .nws-actions.org-actions button:nth-of-type(2):hover {
+  border-color: #4d4a53;
+  background: #1a1a1e;
+  color: var(--sk-ink);
+}
+.nws-room[data-skin="stitch"] .nws .nws-actions.org-actions button:nth-of-type(n + 3) {
+  grid-column: 1;
+  border: 1px solid #33313a;
+  background: none;
+  box-shadow: none;
+  font-weight: 500;
+  color: #b6b3ba;
+}
+.nws-room[data-skin="stitch"] .nws .nws-actions.org-actions button:nth-of-type(n + 3):hover {
+  border-color: #4d4a53;
+  background: none;
+  color: var(--sk-ink);
 }
 
 /* ---------------------------------------------------------------------------
@@ -32139,12 +32338,13 @@ function openBid(s,m){
   const bids=Object.values(s.bids||{});
   return bids.find(b=>b&&b.status==='open'&&b.name&&String(m.text||'').includes(b.name))||null;
 }
+const kindOf=(m,c)=>{try{return g.TLInboxNewsroom?.kind?g.TLInboxNewsroom.kind(m,c,{isTrial}):'';}catch(err){return '';}};
 function inbox(s,u){
   ensureMailIds(s);
   const all=s.mail.map((m,i)=>({m,id:m.mailId,seq:i,c:classify(m)})),
     options=(arr,v)=>arr.map(x=>`<option ${x===v?'selected':''}>${e(x)}</option>`).join(''),
     filter=u.filter||'All mail',order=u.order||'Newest first',
-    messages=all.filter(({m,c})=>(filter==='All mail'||filter==='Unread'&&!m.opened||filter==='Needs response'&&pending(s,m)||filter==='Read'&&m.opened||filter===c[2])&&(!u.query||[m.from,m.text,m.report?.title,c[0]].join(' ').toLowerCase().includes(u.query.toLowerCase())));
+    messages=all.filter(({m,c})=>(filter==='All mail'||filter==='Unread'&&!m.opened||filter==='Needs response'&&pending(s,m)||filter==='Read'&&m.opened||filter===c[2]||filter.slice(0,5)==='Desk:'&&deskOf(kindOf(m,c))===filter.slice(5))&&(!u.query||[m.from,m.text,m.report?.title,c[0]].join(' ').toLowerCase().includes(u.query.toLowerCase())));
   if(order==='Oldest first')messages.reverse();
   if(order==='Sender A, Z')messages.sort((a,b)=>a.m.from.localeCompare(b.m.from)||a.seq-b.seq);
   let selected=u.mail;
@@ -32152,36 +32352,34 @@ function inbox(s,u){
   const item=all.find(x=>x.id===selected),preview=item||messages[0];
   const mailSnippet=(m,c)=>{const parts=String(m.text||'').replace(/\s+/g,' ').trim().split(/(?<=[.!?])\s+/);const head=headline(m,c).toLowerCase();const rest=parts.filter((p,i)=>!(i===0&&(p.toLowerCase().startsWith(head.slice(0,24))||head.startsWith(p.toLowerCase().slice(0,24))))).join(' ');return (rest||m.report?.body?.[0]||m.report?.title||'').slice(0,110);};
   /* The feed is a printed index: sender, category, headline, date. No cards. */
-  const rowKind=x=>{try{return g.TLInboxNewsroom?.kind?g.TLInboxNewsroom.kind(x.m,x.c,{isTrial}):''}catch{return ''}};
+  const rowKind=x=>kindOf(x.m,x.c);
   const rowHead=x=>{const t=headline(x.m,x.c);try{return g.TLInboxNewsroom?.head?g.TLInboxNewsroom.head(t):t}catch{return t}};
   const rowSec=(x,k)=>g.TLInboxNewsroom?.section?g.TLInboxNewsroom.section(x.m,k||x.c[2]&&rowKind(x),x.c):x.c[2];
   /* One row, one rhythm: coded desk line, headline, one line of copy, date.
      No portraits and no dots — the colour of the desk is the mark. */
-  const mailRow=(x,inDueLane)=>{const k=rowKind(x),snip=mailSnippet(x.m,x.c),on=x.id===preview?.id,due=pending(s,x.m);
+  const mailRow=x=>{const k=rowKind(x),snip=mailSnippet(x.m,x.c),on=x.id===preview?.id,due=pending(s,x.m),desk=deskOf(k);
     /* A compound sender ("Terrace · Trial requests") is already a sender and a
        shelf, so it is not printed twice. */
     const parts=String(x.m.from||"").split("·").map(v=>v.trim()).filter(Boolean);
     const from=parts[0]||"The club",shelf=parts[1]||rowSec(x,k);
-    /* Inside the "Needs a reply" lane the lane already says it. */
-    const tag=due&&!inDueLane?"Needs a reply":shelf;
-    return `<button class="nws-row${x.m.opened?"":" is-new"}${due?" is-due":""}${on?" is-on":""}" data-mail="${e(x.id)}" data-kind="${e(k)}" data-desk="${e(deskOf(k))}" aria-pressed="${on}"><span class="nws-kick"><b>${e(from)}</b>${tag?`<span>${e(tag)}</span>`:""}</span><time datetime="${W.iso(x.m.day)}" title="${W.date(x.m.day)}">${W.date(x.m.day).replace(/\s\d{4}$/,"")}</time><strong>${e(rowHead(x))}</strong><small>${e(snip)}${snip.length>=110?"…":""}</small></button>`};
-  const lane=(title,list,state)=>list.length?`<h4 class="nws-lane" data-lane="${state}"><span>${title}</span><b>${list.length}</b></h4>${list.map(x=>mailRow(x,state==='due')).join('')}`:'';
-  const laneNeed=messages.filter(x=>pending(s,x.m)),laneNew=messages.filter(x=>!pending(s,x.m)&&!x.m.opened),laneRest=messages.filter(x=>!pending(s,x.m)&&x.m.opened);
-  /* Choosing a sort order is a request for one ordered list, so lanes step aside. */
-  const useLanes=order==='Newest first';
-  const listHtml=useLanes?`${lane('Needs a reply',laneNeed,'due')}${lane('New',laneNew,'next')}${lane('Earlier',laneRest,'done')}`:messages.map(mailRow).join('');
+    return `<button class="nws-row st-row${x.m.opened?"":" is-new"}${due?" is-due":""}${on?" is-on":""}" data-mail="${e(x.id)}" data-kind="${e(k)}" data-desk="${e(desk)}" aria-pressed="${on}"><span class="nws-kick st-kick"><i aria-hidden="true"></i><b>${e(from)}</b>${shelf?`<span>${e(shelf)}</span>`:""}</span><time datetime="${W.iso(x.m.day)}" title="${W.date(x.m.day)}">${W.date(x.m.day).replace(/\s\d{4}$/,"")}</time><strong>${e(rowHead(x))}</strong><small>${e(snip)}${snip.length>=110?"…":""}</small></button>`};
+  /* One list, newest first, the way a mailbox reads. The queues live in the
+     filter control beside the search field instead of above the post. */
+  const listHtml=messages.map(mailRow).join('');
   const unreadCount=all.filter(x=>!x.m.opened).length,needCount=all.filter(x=>pending(s,x.m)).length;
-  /* The queues are the filter: one tab per thing a manager actually asks of his post. */
   const filtering=filter!=='All mail'||!!u.query;
-  const tab=(label,value,count)=>`<button type="button" class="nws-tab${filter===value?' is-on':''}" data-post="filter" value="${value}" aria-pressed="${filter===value}">${label}<b>${count}</b></button>`;
-  const queue=`<nav class="nws-queue" aria-label="Which posts to show">${tab('Needs a reply','Needs response',needCount)}${tab('Unread','Unread',unreadCount)}${tab('All mail','All mail',all.length)}${tab('Read','Read',all.length-unreadCount)}${filtering?'<button type="button" class="nws-clear" data-post-reset>Clear</button>':''}</nav>`;
-  /* The next unread letter is one click away, not a hunt down the list. */
+  const queueOptions=(()=>{
+    const queues=[['All mail','All mail'],['Needs response','Needs a reply'],['Unread','Unread'],['Read','Read']];
+    const desks=[['office','Club office'],['media','Media'],['recruitment','Recruitment'],['career','Appointments'],['matchday','Matchday']];
+    const pick=v=>filter===v?' selected':'';
+    return queues.map(([v,l])=>`<option value="${v}"${pick(v)}>${l}</option>`).join('')+`<optgroup label="Desks">${desks.map(([k,l])=>`<option value="Desk:${k}"${pick('Desk:'+k)}>${l}</option>`).join('')}</optgroup>`;
+  })();
   const unread=all.filter(x=>!x.m.opened);
   const nextUnread=unread.length?unread.find(x=>!preview||x.seq>preview.seq)||unread[0]:null;
   /* The gold eyebrow: the publication and the shelf the letter belongs to. */
   let eyebrow='';
   if(preview){try{const N=g.TLInboxNewsroom;if(N&&N.publication){const pub=N.publication(preview.m,s.club?.name||'',preview.c[2]);const sect=N.section?N.section(preview.m,rowKind(preview),preview.c):preview.c[2];eyebrow=[pub,sect].filter(Boolean).join(' · ');}}catch(err){eyebrow='';}}
-  const bar=`<div class="nws-reader-bar"><button type="button" class="nws-back" data-mail="list">Back to the list</button>${eyebrow?`<span class="nws-eyebrow">${e(eyebrow)}</span>`:''}${preview?`<span class="nws-readbar-state${pending(s,preview.m)?' is-due':''}">${e(pending(s,preview.m)?'Needs a reply':preview.m.opened?'Read':'Unread')}</span><span class="nws-readbar-tools">${nextUnread?`<button type="button" class="nws-next" data-read-mail="${e(nextUnread.id)}">Next unread</button>`:''}${mailPager(messages,preview,order)}</span>`:'<span class="nws-readbar-state">Nothing open</span>'}</div>`;
+  const bar=`<div class="st-bar"><button type="button" class="st-back" data-mail="list">Back to the list</button>${eyebrow?`<span class="st-eyebrow">${e(eyebrow)}</span>`:''}<span class="st-crumb">Welcome to the district</span>${preview?`<span class="st-pager">${mailPager(messages,preview,order)}</span>`:''}</div>`;
   let reader='<div class="nws-empty tall"><b>Nothing to read</b><p>Pick a post from the feed.</p></div>';
   if(preview){
     const others=all.filter(x=>x.id!==preview.id).slice(0,24).map(x=>({id:x.id,m:x.m,c:x.c,from:x.m.from,day:x.m.day,headline:headline(x.m,x.c)}));
@@ -32189,8 +32387,10 @@ function inbox(s,u){
     const payload={m:preview.m,c:preview.c,id:preview.id,awaits:pending(s,preview.m),actions:preview.m.pressConferenceId?'':mailActions(s,preview.m,preview.c,isTrial(preview.m)?trialTarget(s,preview.m):null),others};
     reader=g.TLInboxNewsroom?g.TLInboxNewsroom.render(s,payload,helpers):letter(s,preview);
   }
+  /* The routing slip sits under the headline, where a paper puts its dateline. */
+  if(preview){const slip=docket(s,preview.m,preview.c,rowKind(preview));reader=reader.includes("</h1>")?reader.replace("</h1>","</h1>"+slip):slip+reader;}
   const empty=all.length?`<div class="nws-empty"><b>Nothing in the bag</b><p>No posts match this queue.</p>${filtering?'<button type="button" data-post-reset>Clear the filter</button>':''}</div>`:'<div class="nws-empty"><b>No posts yet</b><p>The club writes to you as the week moves.</p></div>';
-  return `<section class="org inbox nws-room${item?' reading':''}" data-skin="stitch"><header class="nws-bar"><div class="nws-bar-id"><h2>Inbox</h2><p>${all.length} dispatch${all.length===1?'':'es'}${filtering?` · ${messages.length} shown`:''}</p></div><span class="nws-bar-unread">${unreadCount} unread</span><div class="nws-bar-tools"><label class="nws-search"><input type="search" data-post="query" value="${e(u.query||'')}" placeholder="Search mail" aria-label="Search mail"></label><label class="nws-pick"><select data-post="order" aria-label="Sort mail">${options(['Newest first','Oldest first','Sender A, Z'],order)}</select></label></div></header>${queue}<div class="mail-layout"><aside class="inbox-message-column nws-feed"><div class="nws-feed-list inbox-message-list" data-tl-list data-tl-page-size="60">${listHtml||empty}</div></aside><article class="inbox-reader nws-reader">${bar}${preview&&!memoKind(rowKind(preview))?docket(s,preview.m,preview.c,rowKind(preview)):""}${reader}</article>${contextRail(s,all)}</div></section>`;}
+  return `<section class="org inbox nws-room${item?' reading':''}" data-skin="stitch"><div class="mail-layout"><aside class="inbox-message-column nws-feed st-index"><header class="st-head"><h2>Inbox</h2><small>${all.length} dispatch${all.length===1?'':'es'}</small><span class="st-unread">${unreadCount} unread</span></header><div class="st-filter"><label class="st-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.7"></circle><path d="M10.5 10.5 14 14"></path></svg><input type="search" data-post="query" value="${e(u.query||'')}" placeholder="Filter dispatches…" aria-label="Filter dispatches"></label><label class="st-pick"><select data-post="filter" aria-label="Which dispatches">${queueOptions}</select></label></div><div class="nws-feed-list inbox-message-list st-rows" data-tl-list data-tl-page-size="60">${listHtml||empty}</div></aside><article class="inbox-reader nws-reader st-page">${bar}${reader}</article>${contextRail(s)}</div></section>`;}
 
 const moneyText=v=>g.TLLuma?.inText(v)??v;
 function trimHead(v){const t=String(v||'').trim();if(t.length<=96)return t;const cut=t.slice(0,96);const at=cut.lastIndexOf(' ');return (at>40?cut.slice(0,at):cut).replace(/[,;:.]$/,'')+'…';}
@@ -32210,8 +32410,9 @@ const memoKind=k=>k==="document"||k==="staff";
 function docket(s,m,c,k){
   const to=String(s.profile?.name||'').trim()||'The manager';
   const week=Math.floor((Number(m.day??s.day)||0)/7)+1;
-  return `<div class="nws-docket" data-desk="${deskOf(k)}"><div><span>From</span><b>${e(m.from)}</b></div><div><span>To</span><b>${e(to)}</b></div><div><span>Received</span><b>${e(W.date(m.day))}</b><small>Week ${week}</small></div></div>`;
+  return `<dl class="nws-docket st-meta" data-desk="${deskOf(k)}"><div><dt>From</dt><dd>${e(m.from)}</dd></div><div><dt>To</dt><dd>${e(to)}</dd></div><div><dt>Received</dt><dd>${e(W.date(m.day))} · Wk ${week}</dd></div></dl>`;
 }
+
 /* The next match is the one fact a manager wants while reading his post, so it
    travels with the reading room instead of living on another page. */
 let fixtureMemo={key:'',value:null};
@@ -32251,56 +32452,80 @@ function comingUp(s){
     return out;
   }catch(err){return [];}
 }
-function contextRail(s,bag){
-  const club=s.club?.name,panels=[];
-  const money=v=>{try{return g.TLManagerLife&&g.TLManagerLife.money?g.TLManagerLife.money(Number(v)||0):moneyText(v);}catch(err){return moneyText(v);}};
-  const count=v=>Array.isArray(v)?v.length:Object.keys(v||{}).length;
-  const panel=(title,chip,body)=>`<section><h3><span>${e(title)}</span>${chip?`<i class="nws-chip">${e(chip)}</i>`:''}</h3>${body}</section>`;
-  /* What the game says to do next, straight from the career guide. */
-  let task=null;
-  try{task=g.TLGuide&&g.TLGuide.decision?g.TLGuide.decision(s,g.TLCareerClock&&g.TLCareerClock.matchday):null;}catch(err){task=null;}
-  const lg=club?leagueRows(s):null;
-  if(club){
-    const own=lg?lg.rows.find(r=>r.name===club):null;
-    panels.push(panel('The club',own?`${esc0(own.rank)}${own.rank===1?'ST':own.rank===2?'ND':own.rank===3?'RD':'TH'}`:'',`<div class="nws-side-club">${shield(club)}<b>${e(club)}</b></div><dl><div><dt>Funds</dt><dd>${e(money(s.fund))}</dd></div><div><dt>Squad</dt><dd>${(s.roster||[]).length} players</dd></div><div><dt>Today</dt><dd>${e(W.date(s.day))}</dd></div></dl>`));
-  }else{
-    const home=String(s.profile?.circumstances?.home||'').trim();
-    const district=String(s.profile?.district||s.profile?.place||'').trim();
-    const rows=[['Cash',money(s.cash)],['Home',home?home.charAt(0).toUpperCase()+home.slice(1):''],['District',district],['Today',W.date(s.day)]].filter(r=>r[1]!==''&&r[1]!=null);
-    if(rows.length)panels.push(panel('Your footing',money(s.cash),`<dl>${rows.map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>`));
-  }
-  if(task&&task[1]){
-    panels.push(panel('Next step','READY',`<div class="nws-side-step"><b>${e(task[1])}</b><span>${e(task[2]||'')}</span></div>`));
-  }
-  const fx=club?nextFixture(s):null;
-  if(fx){
-    const home=fx.host===club,opp=home?fx.team:fx.host,gap=Number(fx.day)-s.day;
-    panels.push(panel('Next fixture',gap<=0?'TODAY':`${gap}D`,`<div class="nws-side-fixture"><small>${home?'Home':'Away'}</small><b>${e(opp)}</b><span>${e(W.date(fx.day))}</span></div>`));
-  }
-  if(lg){
-    const rowsShown=lg.rows.filter(r=>r.name===club||lg.rows.indexOf(r)<2).slice(0,3);
-    panels.push(panel('League table',lg.nation,`<ol>${rowsShown.map(r=>`<li${r.name===club?' class="is-own"':''}><span>${esc0(r.rank)}</span><b>${e(r.name)}</b><em>${esc0(r.pts)}</em></li>`).join('')}</ol>`));
-  }else if(!club){
-    const sent=count(s.jobApplications)+count(s.applications),talks=(s.interviewQueue||[]).length,offers=count(s.approached);
-    panels.push(sent||talks||offers
-      ?panel('Job search',`${sent+talks+offers}`,`<dl><div><dt>Applied</dt><dd>${sent}</dd></div><div><dt>Interviews</dt><dd>${talks}</dd></div><div><dt>Offers</dt><dd>${offers}</dd></div></dl>`)
-      :panel('Job search','','<p class="nws-side-note">Nothing sent yet. Vacancies appear on the Career desk.</p>'));
-  }
-  const ahead=comingUp(s);
-  if(ahead.length){
-    panels.push(panel('Coming up',`${ahead.length}`,`<ol class="nws-side-agenda">${ahead.map(x=>`<li><b>${e(x.title)}</b><span>${e(x.when)}</span></li>`).join('')}</ol>`));
-  }
-  /* The bag, by desk: what is actually in the post, counted from the mail. */
-  if(bag&&bag.length){
-    const by={};
-    for(const x of bag){const k=deskOf((()=>{try{return g.TLInboxNewsroom?.kind?g.TLInboxNewsroom.kind(x.m,x.c,{isTrial}):'';}catch(err){return '';}})());by[k]=(by[k]||0)+1;}
-    const name={office:'Club office',media:'Media',recruitment:'Recruitment',career:'Appointments',matchday:'Matchday'};
-    const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div><dt>${e(name[k]||k)}</dt><dd>${n}</dd></div>`).join('');
-    panels.push(panel('The bag',`${bag.length}`,`<dl>${rows}</dl>`));
-  }
-  if(!panels.length)return '';
-  return `<aside class="nws-context" aria-label="Your club at a glance">${panels.join('')}</aside>`;
+/* The season's own dates, read from the fixture list so the rail cannot
+   invent an opener the calendar does not hold. */
+let spanMemo={key:'',value:null};
+function seasonSpan(s){
+  try{
+    const day=Number(s.day)||0;
+    /* The game keeps a season to 364 days, so the window is known even when the
+       fixture list is only partly generated. */
+    const seasonNo=1+Math.floor(day/364),from=364*(seasonNo-1),to=364*seasonNo;
+    const club=s.club?.name,known=W.nations||{};
+    const nation=(club?Object.keys(known).find(k=>(known[k]||[]).includes(club)):null)||s.profile?.nation||Object.keys(known)[0];
+    const F=g.TLFASeason;
+    const key=`${s.id||''}|${day}|${nation}|${club||''}`;
+    if(spanMemo.key===key)return spanMemo.value;
+    let start=from,end=to,played=0,fixtures=0,league='';
+    if(F&&F.fixtures&&nation){
+      const year=g.TLTurnover&&g.TLTurnover.season?g.TLTurnover.season(day):null;
+      const all=[year,year+1].flatMap(y=>y?(F.fixtures(s,nation,y)||[]):[]).filter(f=>Number(f.day)>=from&&Number(f.day)<to);
+      const days=all.map(f=>Number(f.day)).filter(Number.isFinite);
+      if(days.length){start=Math.min(...days);end=Math.max(...days);}
+      const mine=club?all.filter(f=>f.team===club||f.host===club):[];
+      played=mine.filter(f=>f.result).length;fixtures=mine.length;
+      try{league=F.leagueName?F.leagueName(s,nation,seasonNo):'';}catch(e){league='';}
+    }
+    const out={start,end,season:seasonNo,nation,league,played,fixtures,next:nextFixture(s)};
+    spanMemo={key,value:out};
+    return out;
+  }catch(err){return null;}
 }
+function contextRail(s){
+  const club=s.club?.name;
+  const money=v=>{try{return g.TLManagerLife&&g.TLManagerLife.money?g.TLManagerLife.money(Number(v)||0):moneyText(v);}catch(err){return moneyText(v);}};
+  const panel=(title,chip,body)=>`<section class="st-panel"><h3><span>${e(title)}</span>${chip?`<i>${e(chip)}</i>`:''}</h3>${body}</section>`;
+  const span=seasonSpan(s);
+  const seasonNo=Number(s.season)||span?.season||(1+Math.floor((Number(s.day)||0)/364));
+  const close=span?span.end:null;
+  const weeksLeft=close!=null?Math.round((close-s.day)/7):0;
+  const weekNo=Math.floor((Number(s.day)||0)/7)+1;
+  const clubLine=club&&span&&span.fixtures?` · ${span.played} of ${span.fixtures} played`:'';
+  const panels=[];
+
+  /* 1. Where the season stands, with the date that closes it. */
+  const cls=close!=null&&close>=s.day;
+  panels.push(panel(`Season ${seasonNo} timeline`,cls?`${weeksLeft} wks`:`WK ${weekNo}`,
+    `<b class="st-big">${e(W.date(close??s.day))}</b><p>${close!=null
+      ? (cls?`Projected close of the ${e(span?.league||'district')} season${clubLine}.`:`Season ${seasonNo} reached this date.`)
+      : `Week ${weekNo} of Season ${seasonNo}.`}</p>`));
+
+  /* 2. The three things a club has to do before it is a club. */
+  const roster=(s.roster||[]).length;
+  const miles=[
+    {title:club?'Take charge of the club':'Found the club',done:!!club,note:club?W.date(s.club?.appointed??s.day):W.date(s.day)},
+    {title:'File a squad list',done:roster>=11,note:`${roster} of 11 names`},
+    {title:'Play the first fixture',done:!!(span&&span.played),note:span?`${span.played} played`:'Not scheduled'}
+  ];
+  const doneCount=miles.filter(x=>x.done).length;
+  let marked=false;
+  const mileRows=miles.map(x=>{
+    const state=x.done?'done':(!marked?(marked=true,'ready'):'open');
+    const label=x.done?'DONE':state==='ready'?'READY':'OPEN';
+    return `<li data-state="${state}"><span>${e(x.title)}</span><i>${label}</i></li>`;
+  }).join('');
+  const ahead=comingUp(s);
+  panels.push(panel('Milestones',`${doneCount} / ${miles.length}`,`<ul class="st-miles">${mileRows}</ul><p>${ahead.length?`Next: ${e(ahead[0].title)} · ${e(ahead[0].when)}`:'Nothing else booked in the diary.'}</p>`));
+
+  /* 3. Who the manager is, and what he is worth on paper. */
+  const standing=club
+    ?`${e(club)}, ${e(span?.nation||'district league')}. ${span?`${span.played} of ${span.fixtures} fixtures played.`:''}`
+    :'Unattached · scouting open for free agents without a club.';
+  panels.push(panel('Manager standing',money(club?s.fund:s.cash),`<p class="st-stand">${standing}</p>`));
+
+  return `<aside class="nws-context st-rail" aria-label="The club at a glance">${panels.join('')}</aside>`;
+}
+
 function mailActions(s,m,c,target){return `${m.offerClub&&pending(s,m)?`<button data-life="acceptJobOffer" data-v="${e(m.offerClub)}">Accept job offer</button><button data-life="declineJobOffer" data-v="${e(m.offerClub)}">Decline offer</button>`:''}${m.pressConferenceId&&pending(s,m)?['interested','measured','no-comment'].map((answer,i)=>`<button data-life="pressAnswer" data-v="${e(m.pressConferenceId)}|${answer}">${['Confirm interest','Give a measured reply','Decline to comment'][i]}</button>`).join(''):''}${m.playerId?`<button data-league-player="${e(m.playerId)}">Open player file</button>`:''}${m.kit&&s.club?.name===m.club?`<button data-kit-jump="${e(m.kit)}">Review ${e(m.kit)} list</button>`:c[0]==='Board interview'&&pending(s,m)?['budget','academy','promotion'].map(x=>`<button data-life="answer" data-v="${x}">Prioritise ${x}</button>`).join(''):c[3]==='social'?`<button data-mail-terrace="${e(target?.post.id||'')}" data-mail-applicant="${e(target?.app.id||'')}">${target?'Review '+e(target.app.name)+' on Terrace':'Open Terrace'}</button>`:c[3]&&!m.offerClub&&!m.pressConferenceId?go(c[3],c[4]):''}`;}
 function letter(s,{m,c}){const report=dossier(m),target=isTrial(m)?trialTarget(s,m):null;return `<button class="mail-close" data-mail="list">All messages</button><header class="sender-bar">${senderImage(s,m,c)}<div><small>${e(c[2])}</small><strong>${e(m.from)}</strong></div><time>${W.date(m.day)}</time></header><div class="dispatch-paper"><small class="dispatch-slug">${e(c[2])}　/　 MANAGER’S COPY</small><h2>${e(headline(m,c))}</h2><div class="dispatch-columns"><div class="dispatch-story">${(m.report||m.preview)&&art(c[1])?`<figure class="dispatch-photo">${art(c[1])}</figure>`:''}<p>${e(moneyText(m.text))}</p>${(report.body||[]).map(text=>`<p>${e(moneyText(text))}</p>`).join('')}${m.pressConferenceId?pressBriefing(s,m):''}</div><aside class="dispatch-rail">${report.score?`<div class="report-score"><span>${shield(report.score.home)}${e(report.score.home)}</span><b>${e(report.score.line)}</b><span>${shield(report.score.away)}${e(report.score.away)}</span></div>`:''}<dl>${(report.facts?.length?report.facts:[['Desk',c[2]],['Received',W.date(m.day)],['Status',pending(s,m)?'Needs response':m.opened?'Read':'Unread']]).map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(moneyText(v))}</dd></div>`).join('')}</dl>${report.star?`<small>PLAYER OF THE MATCH</small>${face(report.star.id||report.star.name)}<p><b>${e(report.star.name)}</b><br>${e(report.star.rating)} match rating</p>`:''}</aside></div></div><div class="dispatch-actions org-actions">${mailActions(s,m,c,target)}</div>`;}
 g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds};})(window);

@@ -73,6 +73,11 @@ function realReport(team, host, venue) {
     await sleep(150);
     return page.screenshot({ path: path.join(OUT, name + '.jpg'), quality: 92, type: 'jpeg', ...o });
   };
+  const choose = async value => {
+    await page.selectOption('[data-post="filter"]', value);
+    await page.evaluate(() => document.activeElement?.blur());
+    await sleep(700);
+  };
   const press = async sel => {
     await page.evaluate(s => { const el = document.querySelector(s); el?.click(); el?.blur(); }, sel);
     await sleep(600);
@@ -97,7 +102,7 @@ function realReport(team, host, venue) {
     await sleep(2200);
     await page.evaluate(() => document.querySelector('[data-life="go"][data-v="inbox"]')?.click());
     await sleep(700);
-    await page.$eval('.nws-tab[value="All mail"]', el => el.click());
+    await page.selectOption('[data-post="filter"]', 'All mail');
     await sleep(500);
     await page.$eval('.nws-row[data-kind="match"]', el => el.click());
     await sleep(500);
@@ -173,7 +178,7 @@ function realReport(team, host, venue) {
 
   await page.evaluate(() => document.querySelector('[data-life="go"][data-v="inbox"]')?.click());
   await sleep(900);
-  console.log('queues:', await page.evaluate(() => [...document.querySelectorAll('.nws-tab')].map(t => t.textContent.trim()).join(' | ')));
+  console.log('queues:', await page.evaluate(() => [...document.querySelectorAll('[data-post="filter"] option')].map(t => t.textContent.trim()).join(' | ')));
   console.log('sweep:', await page.evaluate(() => {
     const text = [...document.querySelectorAll('.nws-row')].map(r => r.textContent).join(' ');
     return `read 80d ${/Sweep test A/.test(text) ? 'KEPT (wrong)' : 'cleared'} · unread 80d ${/Sweep test B/.test(text) ? 'kept' : 'CLEARED (wrong)'}`;
@@ -200,17 +205,18 @@ function realReport(team, host, venue) {
   }
 
   await shot('desktop-inbox');
-  await press('.nws-tab[value="Needs response"]');
+  await choose('Needs response');
   await shot('desktop-needs-reply');
   await press('.nws-row[data-kind="career"]');
   await shot('desktop-offer');
-  await press('.nws-tab[value="All mail"]');
+  await choose('All mail');
   await press('.nws-row[data-kind="match"]');
   await shot('desktop-match');
   await tallShot('desktop-match-full');
 
-  await press('.nws-back');
+  await press('.st-back');
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => { window.scrollTo(0, 0); document.querySelectorAll('#clubPage, .st-page, .nws-feed, body').forEach(el => { el.scrollTop = 0; }); });
   await sleep(900);
   await shot('phone-list');
   await press('.nws-row[data-kind="match"]');

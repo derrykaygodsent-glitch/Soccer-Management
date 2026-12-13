@@ -43,12 +43,13 @@ function openBid(s,m){
   const bids=Object.values(s.bids||{});
   return bids.find(b=>b&&b.status==='open'&&b.name&&String(m.text||'').includes(b.name))||null;
 }
+const kindOf=(m,c)=>{try{return g.TLInboxNewsroom?.kind?g.TLInboxNewsroom.kind(m,c,{isTrial}):'';}catch(err){return '';}};
 function inbox(s,u){
   ensureMailIds(s);
   const all=s.mail.map((m,i)=>({m,id:m.mailId,seq:i,c:classify(m)})),
     options=(arr,v)=>arr.map(x=>`<option ${x===v?'selected':''}>${e(x)}</option>`).join(''),
     filter=u.filter||'All mail',order=u.order||'Newest first',
-    messages=all.filter(({m,c})=>(filter==='All mail'||filter==='Unread'&&!m.opened||filter==='Needs response'&&pending(s,m)||filter==='Read'&&m.opened||filter===c[2])&&(!u.query||[m.from,m.text,m.report?.title,c[0]].join(' ').toLowerCase().includes(u.query.toLowerCase())));
+    messages=all.filter(({m,c})=>(filter==='All mail'||filter==='Unread'&&!m.opened||filter==='Needs response'&&pending(s,m)||filter==='Read'&&m.opened||filter===c[2]||filter.slice(0,5)==='Desk:'&&deskOf(kindOf(m,c))===filter.slice(5))&&(!u.query||[m.from,m.text,m.report?.title,c[0]].join(' ').toLowerCase().includes(u.query.toLowerCase())));
   if(order==='Oldest first')messages.reverse();
   if(order==='Sender A, Z')messages.sort((a,b)=>a.m.from.localeCompare(b.m.from)||a.seq-b.seq);
   let selected=u.mail;
@@ -56,36 +57,34 @@ function inbox(s,u){
   const item=all.find(x=>x.id===selected),preview=item||messages[0];
   const mailSnippet=(m,c)=>{const parts=String(m.text||'').replace(/\s+/g,' ').trim().split(/(?<=[.!?])\s+/);const head=headline(m,c).toLowerCase();const rest=parts.filter((p,i)=>!(i===0&&(p.toLowerCase().startsWith(head.slice(0,24))||head.startsWith(p.toLowerCase().slice(0,24))))).join(' ');return (rest||m.report?.body?.[0]||m.report?.title||'').slice(0,110);};
   /* The feed is a printed index: sender, category, headline, date. No cards. */
-  const rowKind=x=>{try{return g.TLInboxNewsroom?.kind?g.TLInboxNewsroom.kind(x.m,x.c,{isTrial}):''}catch{return ''}};
+  const rowKind=x=>kindOf(x.m,x.c);
   const rowHead=x=>{const t=headline(x.m,x.c);try{return g.TLInboxNewsroom?.head?g.TLInboxNewsroom.head(t):t}catch{return t}};
   const rowSec=(x,k)=>g.TLInboxNewsroom?.section?g.TLInboxNewsroom.section(x.m,k||x.c[2]&&rowKind(x),x.c):x.c[2];
   /* One row, one rhythm: coded desk line, headline, one line of copy, date.
      No portraits and no dots — the colour of the desk is the mark. */
-  const mailRow=(x,inDueLane)=>{const k=rowKind(x),snip=mailSnippet(x.m,x.c),on=x.id===preview?.id,due=pending(s,x.m);
+  const mailRow=x=>{const k=rowKind(x),snip=mailSnippet(x.m,x.c),on=x.id===preview?.id,due=pending(s,x.m),desk=deskOf(k);
     /* A compound sender ("Terrace · Trial requests") is already a sender and a
        shelf, so it is not printed twice. */
     const parts=String(x.m.from||"").split("·").map(v=>v.trim()).filter(Boolean);
     const from=parts[0]||"The club",shelf=parts[1]||rowSec(x,k);
-    /* Inside the "Needs a reply" lane the lane already says it. */
-    const tag=due&&!inDueLane?"Needs a reply":shelf;
-    return `<button class="nws-row${x.m.opened?"":" is-new"}${due?" is-due":""}${on?" is-on":""}" data-mail="${e(x.id)}" data-kind="${e(k)}" data-desk="${e(deskOf(k))}" aria-pressed="${on}"><span class="nws-kick"><b>${e(from)}</b>${tag?`<span>${e(tag)}</span>`:""}</span><time datetime="${W.iso(x.m.day)}" title="${W.date(x.m.day)}">${W.date(x.m.day).replace(/\s\d{4}$/,"")}</time><strong>${e(rowHead(x))}</strong><small>${e(snip)}${snip.length>=110?"…":""}</small></button>`};
-  const lane=(title,list,state)=>list.length?`<h4 class="nws-lane" data-lane="${state}"><span>${title}</span><b>${list.length}</b></h4>${list.map(x=>mailRow(x,state==='due')).join('')}`:'';
-  const laneNeed=messages.filter(x=>pending(s,x.m)),laneNew=messages.filter(x=>!pending(s,x.m)&&!x.m.opened),laneRest=messages.filter(x=>!pending(s,x.m)&&x.m.opened);
-  /* Choosing a sort order is a request for one ordered list, so lanes step aside. */
-  const useLanes=order==='Newest first';
-  const listHtml=useLanes?`${lane('Needs a reply',laneNeed,'due')}${lane('New',laneNew,'next')}${lane('Earlier',laneRest,'done')}`:messages.map(mailRow).join('');
+    return `<button class="nws-row st-row${x.m.opened?"":" is-new"}${due?" is-due":""}${on?" is-on":""}" data-mail="${e(x.id)}" data-kind="${e(k)}" data-desk="${e(desk)}" aria-pressed="${on}"><span class="nws-kick st-kick"><i aria-hidden="true"></i><b>${e(from)}</b>${shelf?`<span>${e(shelf)}</span>`:""}</span><time datetime="${W.iso(x.m.day)}" title="${W.date(x.m.day)}">${W.date(x.m.day).replace(/\s\d{4}$/,"")}</time><strong>${e(rowHead(x))}</strong><small>${e(snip)}${snip.length>=110?"…":""}</small></button>`};
+  /* One list, newest first, the way a mailbox reads. The queues live in the
+     filter control beside the search field instead of above the post. */
+  const listHtml=messages.map(mailRow).join('');
   const unreadCount=all.filter(x=>!x.m.opened).length,needCount=all.filter(x=>pending(s,x.m)).length;
-  /* The queues are the filter: one tab per thing a manager actually asks of his post. */
   const filtering=filter!=='All mail'||!!u.query;
-  const tab=(label,value,count)=>`<button type="button" class="nws-tab${filter===value?' is-on':''}" data-post="filter" value="${value}" aria-pressed="${filter===value}">${label}<b>${count}</b></button>`;
-  const queue=`<nav class="nws-queue" aria-label="Which posts to show">${tab('Needs a reply','Needs response',needCount)}${tab('Unread','Unread',unreadCount)}${tab('All mail','All mail',all.length)}${tab('Read','Read',all.length-unreadCount)}${filtering?'<button type="button" class="nws-clear" data-post-reset>Clear</button>':''}</nav>`;
-  /* The next unread letter is one click away, not a hunt down the list. */
+  const queueOptions=(()=>{
+    const queues=[['All mail','All mail'],['Needs response','Needs a reply'],['Unread','Unread'],['Read','Read']];
+    const desks=[['office','Club office'],['media','Media'],['recruitment','Recruitment'],['career','Appointments'],['matchday','Matchday']];
+    const pick=v=>filter===v?' selected':'';
+    return queues.map(([v,l])=>`<option value="${v}"${pick(v)}>${l}</option>`).join('')+`<optgroup label="Desks">${desks.map(([k,l])=>`<option value="Desk:${k}"${pick('Desk:'+k)}>${l}</option>`).join('')}</optgroup>`;
+  })();
   const unread=all.filter(x=>!x.m.opened);
   const nextUnread=unread.length?unread.find(x=>!preview||x.seq>preview.seq)||unread[0]:null;
   /* The gold eyebrow: the publication and the shelf the letter belongs to. */
   let eyebrow='';
   if(preview){try{const N=g.TLInboxNewsroom;if(N&&N.publication){const pub=N.publication(preview.m,s.club?.name||'',preview.c[2]);const sect=N.section?N.section(preview.m,rowKind(preview),preview.c):preview.c[2];eyebrow=[pub,sect].filter(Boolean).join(' · ');}}catch(err){eyebrow='';}}
-  const bar=`<div class="nws-reader-bar"><button type="button" class="nws-back" data-mail="list">Back to the list</button>${eyebrow?`<span class="nws-eyebrow">${e(eyebrow)}</span>`:''}${preview?`<span class="nws-readbar-state${pending(s,preview.m)?' is-due':''}">${e(pending(s,preview.m)?'Needs a reply':preview.m.opened?'Read':'Unread')}</span><span class="nws-readbar-tools">${nextUnread?`<button type="button" class="nws-next" data-read-mail="${e(nextUnread.id)}">Next unread</button>`:''}${mailPager(messages,preview,order)}</span>`:'<span class="nws-readbar-state">Nothing open</span>'}</div>`;
+  const bar=`<div class="st-bar"><button type="button" class="st-back" data-mail="list">Back to the list</button>${eyebrow?`<span class="st-eyebrow">${e(eyebrow)}</span>`:''}<span class="st-crumb">Welcome to the district</span>${preview?`<span class="st-pager">${mailPager(messages,preview,order)}</span>`:''}</div>`;
   let reader='<div class="nws-empty tall"><b>Nothing to read</b><p>Pick a post from the feed.</p></div>';
   if(preview){
     const others=all.filter(x=>x.id!==preview.id).slice(0,24).map(x=>({id:x.id,m:x.m,c:x.c,from:x.m.from,day:x.m.day,headline:headline(x.m,x.c)}));
@@ -93,8 +92,10 @@ function inbox(s,u){
     const payload={m:preview.m,c:preview.c,id:preview.id,awaits:pending(s,preview.m),actions:preview.m.pressConferenceId?'':mailActions(s,preview.m,preview.c,isTrial(preview.m)?trialTarget(s,preview.m):null),others};
     reader=g.TLInboxNewsroom?g.TLInboxNewsroom.render(s,payload,helpers):letter(s,preview);
   }
+  /* The routing slip sits under the headline, where a paper puts its dateline. */
+  if(preview){const slip=docket(s,preview.m,preview.c,rowKind(preview));reader=reader.includes("</h1>")?reader.replace("</h1>","</h1>"+slip):slip+reader;}
   const empty=all.length?`<div class="nws-empty"><b>Nothing in the bag</b><p>No posts match this queue.</p>${filtering?'<button type="button" data-post-reset>Clear the filter</button>':''}</div>`:'<div class="nws-empty"><b>No posts yet</b><p>The club writes to you as the week moves.</p></div>';
-  return `<section class="org inbox nws-room${item?' reading':''}" data-skin="stitch"><header class="nws-bar"><div class="nws-bar-id"><h2>Inbox</h2><p>${all.length} dispatch${all.length===1?'':'es'}${filtering?` · ${messages.length} shown`:''}</p></div><span class="nws-bar-unread">${unreadCount} unread</span><div class="nws-bar-tools"><label class="nws-search"><input type="search" data-post="query" value="${e(u.query||'')}" placeholder="Search mail" aria-label="Search mail"></label><label class="nws-pick"><select data-post="order" aria-label="Sort mail">${options(['Newest first','Oldest first','Sender A, Z'],order)}</select></label></div></header>${queue}<div class="mail-layout"><aside class="inbox-message-column nws-feed"><div class="nws-feed-list inbox-message-list" data-tl-list data-tl-page-size="60">${listHtml||empty}</div></aside><article class="inbox-reader nws-reader">${bar}${preview&&!memoKind(rowKind(preview))?docket(s,preview.m,preview.c,rowKind(preview)):""}${reader}</article>${contextRail(s,all)}</div></section>`;}
+  return `<section class="org inbox nws-room${item?' reading':''}" data-skin="stitch"><div class="mail-layout"><aside class="inbox-message-column nws-feed st-index"><header class="st-head"><h2>Inbox</h2><small>${all.length} dispatch${all.length===1?'':'es'}</small><span class="st-unread">${unreadCount} unread</span></header><div class="st-filter"><label class="st-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.7"></circle><path d="M10.5 10.5 14 14"></path></svg><input type="search" data-post="query" value="${e(u.query||'')}" placeholder="Filter dispatches…" aria-label="Filter dispatches"></label><label class="st-pick"><select data-post="filter" aria-label="Which dispatches">${queueOptions}</select></label></div><div class="nws-feed-list inbox-message-list st-rows" data-tl-list data-tl-page-size="60">${listHtml||empty}</div></aside><article class="inbox-reader nws-reader st-page">${bar}${reader}</article>${contextRail(s)}</div></section>`;}
 
 const moneyText=v=>g.TLLuma?.inText(v)??v;
 function trimHead(v){const t=String(v||'').trim();if(t.length<=96)return t;const cut=t.slice(0,96);const at=cut.lastIndexOf(' ');return (at>40?cut.slice(0,at):cut).replace(/[,;:.]$/,'')+'…';}
@@ -114,8 +115,9 @@ const memoKind=k=>k==="document"||k==="staff";
 function docket(s,m,c,k){
   const to=String(s.profile?.name||'').trim()||'The manager';
   const week=Math.floor((Number(m.day??s.day)||0)/7)+1;
-  return `<div class="nws-docket" data-desk="${deskOf(k)}"><div><span>From</span><b>${e(m.from)}</b></div><div><span>To</span><b>${e(to)}</b></div><div><span>Received</span><b>${e(W.date(m.day))}</b><small>Week ${week}</small></div></div>`;
+  return `<dl class="nws-docket st-meta" data-desk="${deskOf(k)}"><div><dt>From</dt><dd>${e(m.from)}</dd></div><div><dt>To</dt><dd>${e(to)}</dd></div><div><dt>Received</dt><dd>${e(W.date(m.day))} · Wk ${week}</dd></div></dl>`;
 }
+
 /* The next match is the one fact a manager wants while reading his post, so it
    travels with the reading room instead of living on another page. */
 let fixtureMemo={key:'',value:null};
@@ -155,56 +157,80 @@ function comingUp(s){
     return out;
   }catch(err){return [];}
 }
-function contextRail(s,bag){
-  const club=s.club?.name,panels=[];
-  const money=v=>{try{return g.TLManagerLife&&g.TLManagerLife.money?g.TLManagerLife.money(Number(v)||0):moneyText(v);}catch(err){return moneyText(v);}};
-  const count=v=>Array.isArray(v)?v.length:Object.keys(v||{}).length;
-  const panel=(title,chip,body)=>`<section><h3><span>${e(title)}</span>${chip?`<i class="nws-chip">${e(chip)}</i>`:''}</h3>${body}</section>`;
-  /* What the game says to do next, straight from the career guide. */
-  let task=null;
-  try{task=g.TLGuide&&g.TLGuide.decision?g.TLGuide.decision(s,g.TLCareerClock&&g.TLCareerClock.matchday):null;}catch(err){task=null;}
-  const lg=club?leagueRows(s):null;
-  if(club){
-    const own=lg?lg.rows.find(r=>r.name===club):null;
-    panels.push(panel('The club',own?`${esc0(own.rank)}${own.rank===1?'ST':own.rank===2?'ND':own.rank===3?'RD':'TH'}`:'',`<div class="nws-side-club">${shield(club)}<b>${e(club)}</b></div><dl><div><dt>Funds</dt><dd>${e(money(s.fund))}</dd></div><div><dt>Squad</dt><dd>${(s.roster||[]).length} players</dd></div><div><dt>Today</dt><dd>${e(W.date(s.day))}</dd></div></dl>`));
-  }else{
-    const home=String(s.profile?.circumstances?.home||'').trim();
-    const district=String(s.profile?.district||s.profile?.place||'').trim();
-    const rows=[['Cash',money(s.cash)],['Home',home?home.charAt(0).toUpperCase()+home.slice(1):''],['District',district],['Today',W.date(s.day)]].filter(r=>r[1]!==''&&r[1]!=null);
-    if(rows.length)panels.push(panel('Your footing',money(s.cash),`<dl>${rows.map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>`));
-  }
-  if(task&&task[1]){
-    panels.push(panel('Next step','READY',`<div class="nws-side-step"><b>${e(task[1])}</b><span>${e(task[2]||'')}</span></div>`));
-  }
-  const fx=club?nextFixture(s):null;
-  if(fx){
-    const home=fx.host===club,opp=home?fx.team:fx.host,gap=Number(fx.day)-s.day;
-    panels.push(panel('Next fixture',gap<=0?'TODAY':`${gap}D`,`<div class="nws-side-fixture"><small>${home?'Home':'Away'}</small><b>${e(opp)}</b><span>${e(W.date(fx.day))}</span></div>`));
-  }
-  if(lg){
-    const rowsShown=lg.rows.filter(r=>r.name===club||lg.rows.indexOf(r)<2).slice(0,3);
-    panels.push(panel('League table',lg.nation,`<ol>${rowsShown.map(r=>`<li${r.name===club?' class="is-own"':''}><span>${esc0(r.rank)}</span><b>${e(r.name)}</b><em>${esc0(r.pts)}</em></li>`).join('')}</ol>`));
-  }else if(!club){
-    const sent=count(s.jobApplications)+count(s.applications),talks=(s.interviewQueue||[]).length,offers=count(s.approached);
-    panels.push(sent||talks||offers
-      ?panel('Job search',`${sent+talks+offers}`,`<dl><div><dt>Applied</dt><dd>${sent}</dd></div><div><dt>Interviews</dt><dd>${talks}</dd></div><div><dt>Offers</dt><dd>${offers}</dd></div></dl>`)
-      :panel('Job search','','<p class="nws-side-note">Nothing sent yet. Vacancies appear on the Career desk.</p>'));
-  }
-  const ahead=comingUp(s);
-  if(ahead.length){
-    panels.push(panel('Coming up',`${ahead.length}`,`<ol class="nws-side-agenda">${ahead.map(x=>`<li><b>${e(x.title)}</b><span>${e(x.when)}</span></li>`).join('')}</ol>`));
-  }
-  /* The bag, by desk: what is actually in the post, counted from the mail. */
-  if(bag&&bag.length){
-    const by={};
-    for(const x of bag){const k=deskOf((()=>{try{return g.TLInboxNewsroom?.kind?g.TLInboxNewsroom.kind(x.m,x.c,{isTrial}):'';}catch(err){return '';}})());by[k]=(by[k]||0)+1;}
-    const name={office:'Club office',media:'Media',recruitment:'Recruitment',career:'Appointments',matchday:'Matchday'};
-    const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div><dt>${e(name[k]||k)}</dt><dd>${n}</dd></div>`).join('');
-    panels.push(panel('The bag',`${bag.length}`,`<dl>${rows}</dl>`));
-  }
-  if(!panels.length)return '';
-  return `<aside class="nws-context" aria-label="Your club at a glance">${panels.join('')}</aside>`;
+/* The season's own dates, read from the fixture list so the rail cannot
+   invent an opener the calendar does not hold. */
+let spanMemo={key:'',value:null};
+function seasonSpan(s){
+  try{
+    const day=Number(s.day)||0;
+    /* The game keeps a season to 364 days, so the window is known even when the
+       fixture list is only partly generated. */
+    const seasonNo=1+Math.floor(day/364),from=364*(seasonNo-1),to=364*seasonNo;
+    const club=s.club?.name,known=W.nations||{};
+    const nation=(club?Object.keys(known).find(k=>(known[k]||[]).includes(club)):null)||s.profile?.nation||Object.keys(known)[0];
+    const F=g.TLFASeason;
+    const key=`${s.id||''}|${day}|${nation}|${club||''}`;
+    if(spanMemo.key===key)return spanMemo.value;
+    let start=from,end=to,played=0,fixtures=0,league='';
+    if(F&&F.fixtures&&nation){
+      const year=g.TLTurnover&&g.TLTurnover.season?g.TLTurnover.season(day):null;
+      const all=[year,year+1].flatMap(y=>y?(F.fixtures(s,nation,y)||[]):[]).filter(f=>Number(f.day)>=from&&Number(f.day)<to);
+      const days=all.map(f=>Number(f.day)).filter(Number.isFinite);
+      if(days.length){start=Math.min(...days);end=Math.max(...days);}
+      const mine=club?all.filter(f=>f.team===club||f.host===club):[];
+      played=mine.filter(f=>f.result).length;fixtures=mine.length;
+      try{league=F.leagueName?F.leagueName(s,nation,seasonNo):'';}catch(e){league='';}
+    }
+    const out={start,end,season:seasonNo,nation,league,played,fixtures,next:nextFixture(s)};
+    spanMemo={key,value:out};
+    return out;
+  }catch(err){return null;}
 }
+function contextRail(s){
+  const club=s.club?.name;
+  const money=v=>{try{return g.TLManagerLife&&g.TLManagerLife.money?g.TLManagerLife.money(Number(v)||0):moneyText(v);}catch(err){return moneyText(v);}};
+  const panel=(title,chip,body)=>`<section class="st-panel"><h3><span>${e(title)}</span>${chip?`<i>${e(chip)}</i>`:''}</h3>${body}</section>`;
+  const span=seasonSpan(s);
+  const seasonNo=Number(s.season)||span?.season||(1+Math.floor((Number(s.day)||0)/364));
+  const close=span?span.end:null;
+  const weeksLeft=close!=null?Math.round((close-s.day)/7):0;
+  const weekNo=Math.floor((Number(s.day)||0)/7)+1;
+  const clubLine=club&&span&&span.fixtures?` · ${span.played} of ${span.fixtures} played`:'';
+  const panels=[];
+
+  /* 1. Where the season stands, with the date that closes it. */
+  const cls=close!=null&&close>=s.day;
+  panels.push(panel(`Season ${seasonNo} timeline`,cls?`${weeksLeft} wks`:`WK ${weekNo}`,
+    `<b class="st-big">${e(W.date(close??s.day))}</b><p>${close!=null
+      ? (cls?`Projected close of the ${e(span?.league||'district')} season${clubLine}.`:`Season ${seasonNo} reached this date.`)
+      : `Week ${weekNo} of Season ${seasonNo}.`}</p>`));
+
+  /* 2. The three things a club has to do before it is a club. */
+  const roster=(s.roster||[]).length;
+  const miles=[
+    {title:club?'Take charge of the club':'Found the club',done:!!club,note:club?W.date(s.club?.appointed??s.day):W.date(s.day)},
+    {title:'File a squad list',done:roster>=11,note:`${roster} of 11 names`},
+    {title:'Play the first fixture',done:!!(span&&span.played),note:span?`${span.played} played`:'Not scheduled'}
+  ];
+  const doneCount=miles.filter(x=>x.done).length;
+  let marked=false;
+  const mileRows=miles.map(x=>{
+    const state=x.done?'done':(!marked?(marked=true,'ready'):'open');
+    const label=x.done?'DONE':state==='ready'?'READY':'OPEN';
+    return `<li data-state="${state}"><span>${e(x.title)}</span><i>${label}</i></li>`;
+  }).join('');
+  const ahead=comingUp(s);
+  panels.push(panel('Milestones',`${doneCount} / ${miles.length}`,`<ul class="st-miles">${mileRows}</ul><p>${ahead.length?`Next: ${e(ahead[0].title)} · ${e(ahead[0].when)}`:'Nothing else booked in the diary.'}</p>`));
+
+  /* 3. Who the manager is, and what he is worth on paper. */
+  const standing=club
+    ?`${e(club)}, ${e(span?.nation||'district league')}. ${span?`${span.played} of ${span.fixtures} fixtures played.`:''}`
+    :'Unattached · scouting open for free agents without a club.';
+  panels.push(panel('Manager standing',money(club?s.fund:s.cash),`<p class="st-stand">${standing}</p>`));
+
+  return `<aside class="nws-context st-rail" aria-label="The club at a glance">${panels.join('')}</aside>`;
+}
+
 function mailActions(s,m,c,target){return `${m.offerClub&&pending(s,m)?`<button data-life="acceptJobOffer" data-v="${e(m.offerClub)}">Accept job offer</button><button data-life="declineJobOffer" data-v="${e(m.offerClub)}">Decline offer</button>`:''}${m.pressConferenceId&&pending(s,m)?['interested','measured','no-comment'].map((answer,i)=>`<button data-life="pressAnswer" data-v="${e(m.pressConferenceId)}|${answer}">${['Confirm interest','Give a measured reply','Decline to comment'][i]}</button>`).join(''):''}${m.playerId?`<button data-league-player="${e(m.playerId)}">Open player file</button>`:''}${m.kit&&s.club?.name===m.club?`<button data-kit-jump="${e(m.kit)}">Review ${e(m.kit)} list</button>`:c[0]==='Board interview'&&pending(s,m)?['budget','academy','promotion'].map(x=>`<button data-life="answer" data-v="${x}">Prioritise ${x}</button>`).join(''):c[3]==='social'?`<button data-mail-terrace="${e(target?.post.id||'')}" data-mail-applicant="${e(target?.app.id||'')}">${target?'Review '+e(target.app.name)+' on Terrace':'Open Terrace'}</button>`:c[3]&&!m.offerClub&&!m.pressConferenceId?go(c[3],c[4]):''}`;}
 function letter(s,{m,c}){const report=dossier(m),target=isTrial(m)?trialTarget(s,m):null;return `<button class="mail-close" data-mail="list">All messages</button><header class="sender-bar">${senderImage(s,m,c)}<div><small>${e(c[2])}</small><strong>${e(m.from)}</strong></div><time>${W.date(m.day)}</time></header><div class="dispatch-paper"><small class="dispatch-slug">${e(c[2])}　/　 MANAGER’S COPY</small><h2>${e(headline(m,c))}</h2><div class="dispatch-columns"><div class="dispatch-story">${(m.report||m.preview)&&art(c[1])?`<figure class="dispatch-photo">${art(c[1])}</figure>`:''}<p>${e(moneyText(m.text))}</p>${(report.body||[]).map(text=>`<p>${e(moneyText(text))}</p>`).join('')}${m.pressConferenceId?pressBriefing(s,m):''}</div><aside class="dispatch-rail">${report.score?`<div class="report-score"><span>${shield(report.score.home)}${e(report.score.home)}</span><b>${e(report.score.line)}</b><span>${shield(report.score.away)}${e(report.score.away)}</span></div>`:''}<dl>${(report.facts?.length?report.facts:[['Desk',c[2]],['Received',W.date(m.day)],['Status',pending(s,m)?'Needs response':m.opened?'Read':'Unread']]).map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(moneyText(v))}</dd></div>`).join('')}</dl>${report.star?`<small>PLAYER OF THE MATCH</small>${face(report.star.id||report.star.name)}<p><b>${e(report.star.name)}</b><br>${e(report.star.rating)} match rating</p>`:''}</aside></div></div><div class="dispatch-actions org-actions">${mailActions(s,m,c,target)}</div>`;}
 g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds};})(window);
