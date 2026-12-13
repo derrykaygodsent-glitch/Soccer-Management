@@ -431,3 +431,25 @@
   .fnh-facts.is-wide { grid-template-columns: minmax(0, 1fr); }
   .fnh-table th, .fnh-table td { padding: 6px 10px; font-size: 10.5px; }
 }
+
+/* ---- the season the money belongs to ---- */
+.fnh-season { grid-column: 1 / -1; }
+.fnh-season-facts { list-style: none; margin: 0; padding: 4px 0 2px; }
+.fnh-season-facts li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 7px 14px;
+  border-bottom: 1px solid rgba(255, 235, 219, .055);
+}
+.fnh-season-facts li:last-child { border-bottom: 0; }
+.fnh-season-facts span { font: 500 11.5px/1.3 var(--ui-font-ui); color: var(--fnh-soft); }
+.fnh-season-facts b { font: 650 12px/1.2 var(--ui-font-ui); color: #fff; letter-spacing: .01em; }
+.fnh-season-facts em {
+  grid-column: 1 / -1;
+  font: 500 10.5px/1.3 var(--ui-font-ui);
+  font-style: normal;
+  color: var(--fnh-mute);
+}
+.fnh-season-note { margin: 6px 14px 0; font: 500 10.5px/1.45 var(--ui-font-ui); color: var(--fnh-mute); }

@@ -170,7 +170,9 @@
     const reserveTotal = reserveRows.reduce((a, r) => a + -Number(r.personal), 0);
 
     /* club budget: committed wages plus recorded costs */
-    const clubCostRows = month.filter((r) => Number(r.club) < 0);
+    /* Player and staff wages already appear as committed rows below, so the wage
+     payments booked by the payroll are not counted a second time here. */
+    const clubCostRows = month.filter((r) => Number(r.club) < 0 && !/^wages paid$/i.test(r.label || ''));
     const monthly = (weekly) => Math.round(weekly * 4.34);
     const clubBudget = [
       { id: 'players', label: 'Player wages', icon: 'users', amount: monthly(wages.players), note: `${money(wages.players)} a week` },
@@ -364,6 +366,28 @@
     </article>`;
   }
 
+  /* ---------- the season the books belong to ---------- */
+  function seasonCard(s) {
+    const L = safe(() => g.TLSeasonLedger.ledger(s), null);
+    if (!L || !L.club) return '';
+    const form = L.form.played ? L.form.text : 'No match played yet';
+    const expiring = L.contracts.expiring.slice(0, 3);
+    const line = (label, value, note) => `<li><span>${esc(label)}</span><b>${value}</b>${note ? `<em>${esc(note)}</em>` : ''}</li>`;
+    return `<article class="fnh-card fnh-season">
+      <header class="fnh-card-head"><h3>Season ${esc(String(L.season || ''))}</h3><small>${esc(L.club)}${L.nation ? ' · ' + esc(L.nation) : ''}</small></header>
+      <ul class="fnh-season-facts">
+        ${line('League position', L.table.rank ? `${L.table.rank} of ${L.table.of}` : '—', `${L.table.points} points from ${L.table.played}`)}
+        ${line('Form', esc(form), L.form.played ? `${L.form.points} of ${L.form.played * 3} points` : '')}
+        ${line('Gate receipts this season', money(L.money.lines.gate || 0), `${money(L.money.lines.wages || 0)} paid in wages`)}
+        ${line('Board confidence', `${L.board.trust}`, esc(L.board.status))}
+        ${line('Wage bill', `${money(L.contracts.bill)} a week`, `${L.contracts.total} contracts`)}
+        ${L.lastSeason ? line('Last season', `${L.lastSeason.rank} of ${L.lastSeason.of}`, `${money(L.lastSeason.prize)} prize money`) : ''}
+      </ul>
+      ${expiring.length ? `<p class="fnh-season-note">Contracts ending within ninety days: ${expiring.map((c) => `${esc(c.name)} (${c.days} days)`).join(', ')}.</p>` : ''}
+      ${L.next ? `<p class="fnh-season-note">Next fixture: ${L.next.home ? 'home to' : 'away at'} ${esc(L.next.team)}, day ${L.next.day}.</p>` : ''}
+    </article>`;
+  }
+
   function overview(s, ctx) {
     return `<div class="fnh-top">
       <article class="fnh-card fnh-hero">
@@ -390,6 +414,7 @@
       ${ledgerCard(ctx)}
       ${incomeCard(ctx)}
       ${decisionsCard(ctx)}
+      ${seasonCard(s)}
     </div>`;
   }
 

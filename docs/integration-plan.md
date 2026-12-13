@@ -1,0 +1,213 @@
+# Touchline 26 — making it one game
+
+A plan written after auditing the code that exists today, not from a feature list.
+The goal is the one in the brief: start a career, sign a player, play a match, watch
+the world answer, save, reload, and lose nothing.
+
+## 1. What the codebase actually is
+
+- **141 modules** in `src/`, no framework, no runtime dependencies. `build.cjs`
+  concatenates them into one `index.html` (9.4 MB with art and player data embedded)
+  that runs offline.
+- **One career.** The whole save is a plain object `s` in `localStorage`
+  (`touchline.careers.v2`), beside two world stores: `pool` (every player) and
+  `nations` (every club per country). Screens are pure render functions over `s`:
+  `TLManagerDesk` mounts one page at a time from `s` and a small page-state object.
+- **516 node tests** (`npm test`), plus Playwright probes under `/tmp` and `scripts/`.
+- There is no per-screen store, no Redux, no React. The brief's "typed data
+  structures, React components, separate integration branch" describes a different
+  codebase. Adopting it would be a rewrite, and a rewrite is how we lose the match
+  engine, the transfer negotiations and eleven months of decisions.
+
+## 2. The loops that already run (verified today)
+
+`change('advance')` in `src/manager-life.js` (lines 95–115) already does, in order:
+
+| Step | Module |
+| --- | --- |
+| staff work and reports | `staff-office.js` |
+| personal enterprise, supporters network | `personal-enterprise.js`, `supporters-network.js` |
+| scouting travel and field reports | `scouting-travel.js` |
+| season rollover, promotion, retirement, youth intake | `season-turnover.js` |
+| every other league's fixtures and table | `season-state.js` (`B.tick`) |
+| scheduled plans: training, applications, contract talks, transfers, replies, diary, board mandates | `manager-life.js` |
+| wages, arrears, departures, expiring deals | `player-contracts.js` |
+| ground upkeep, gate receipts | `club-estate.js`, `assets-hub.js` |
+| rival transfers, scout bids, press | `transfer-market.js`, `football-press.js` |
+| fixtures, previews, reminders | `fa-season.js`, `kit` |
+
+And a played match does reach the model: `league-matchday.js` `settle()` writes
+`s.leagueScores[f.key]`, dressing-room morale, board knowledge, an FA record, the
+terrace reaction and a real match report into the inbox — from the engine's own
+match object, not from a separate roll.
+
+**Conclusion: the simulation is not missing. What is missing is proof that the
+seams hold, and a handful of systems that still stand apart.**
+
+## 3. What the audit already found
+
+1. **A parallel, unreachable club desk.** `TLClubDesk.create` is never called.
+   Ten modules — 161.9 KiB — hang off it and are never mounted: `club-desk`,
+   `club-state`, `club-finance`, `club-identity`, `club-inbox`, `club-people`,
+   `club-player`, `club-recruitment`, `club-squad`, `club-tactics`. Inside them sits
+   a **second Scouting Centre** and a **static prospect catalogue**: eight invented
+   players at Porto Norte, Antwerp Union, Bergen FK with fixed values, wages, grades
+   and "Extensive/Good/Reasonable" knowledge. No screen can reach it, but it ships in
+   every build and it is exactly the "placeholder data presented as gameplay" the
+   brief warns about.
+2. **Two truths about a contract.** Wages and expiry exist only for players at your
+   own club (`s.contracts`). Every other player's wage and expiry render as `·`, so
+   the transfer market cannot reason about what a rival is paying, and the scout
+   board shows two dead columns.
+3. **No single read model for a season.** Finances, board confidence, reputation and
+   results each recompute from different stores at different times. That is why it is
+   hard to answer "how is this season going" in one place.
+4. **Screens without a working exit.** A few panels describe work (assignments,
+   enquiries) whose next step lives on another page. Every one of those needs an
+   action that changes `s`.
+
+## 4. How to proceed: prove the loop before extending it
+
+The brief's §11 acceptance list is already an executable specification. Turn it into
+tests before touching gameplay:
+
+**`test/career-loop.test.cjs`** — drives `TLManagerLife` directly, no browser:
+
+1. new career → club founded
+2. advance a day → wages paid, table moves, mail arrives
+3. scout a country → a report lands in the inbox and `fieldNotes` grows
+4. shortlist the reported player → `shortlist` grows
+5. enquiry → negotiation plan → contract → `contracts[id]` exists, `roster` grows,
+   `fund` drops by fee and wage
+6. select him, play a league fixture through the engine → `leagueScores` written,
+   table re-ranked, gate receipts booked, match report mailed
+7. advance a week → fitness/morale moved, no duplicate mails
+8. save → reload → every one of the above still true
+
+**`test/career-season.test.cjs`** — a scripted three-month run of `advance` that
+asserts no exception, no repeated event and a monotonic calendar. It is the guard
+rail for every change after that.
+
+Every milestone below is "make the next assertion in that file pass", so progress is
+visible and no system gets broken quietly.
+
+## 5. Phases
+
+**Phase 0 — the harness and the dead weight (this week)**
+- Write both tests; run them; publish the list of seams that fail.
+- Delete the ten orphan modules and the static prospect catalogue; keep the live
+  helpers (`club-ui`, `club-hub`, crests, art). Smaller build, one Scouting Centre.
+- Add `TLSeasonLedger(s)`: one function that answers fixtures, results, table,
+  income, wages, balance, board mood — so every screen reads the same numbers.
+
+**Phase 1 — the recruitment chain, end to end**
+Scout → report (with the scout's uncertainty) → shortlist → enquiry → negotiation
+(fee, instalments, wage, agent) → contract → registration → squad → wages. Give AI
+players generated deals so wage and expiry are real, and let rival clubs react.
+
+**Phase 2 — selection, medical and the engine**
+Fitness, injury, suspension, registration and tactical fit must decide who can play,
+and the engine must read the same values the squad screen shows. Matchday money,
+board reaction and morale follow the result.
+
+**Phase 3 — a living world**
+Rival deals, dismissals and appointments, promotions and cups generated from world
+state (table position, funds, squad age), never from a random ticker.
+
+**Phase 4 — career consequences**
+Reputation, board confidence, job security and offers computed from the ledger and
+results, with the interview and appointment chain already in place.
+
+**Phase 5 — the season proof**
+Play a full season in the harness, save, reload, begin the next one, verify no
+duplicates and no lost history.
+
+## 6. Rules this work holds to
+
+- No fake data on a live screen. If a number cannot be derived, it shows `·`.
+- No new page without an action that changes `s`.
+- Never break the engine, the negotiations or the 516 tests.
+- Deploy after each accepted phase; every phase is a commit that can be reverted.
+- UI work stays colour-only unless a screen is explicitly being rebuilt, as with the
+  Scouting Centre.
+
+## 7. Where this differs from the brief that was sent
+
+- Not a React/TypeScript rewrite; the stack is one namespace and one career object.
+- No separate integration branch: this session works on
+  `arena/35fc6963-soccer-management`, which is already isolated from `main`, and every
+  commit is pushed, so the work is never lost and main is never touched.
+- The audit is by executing the game, not by reading interfaces — a screen that exists
+  proves nothing; a test that passes does.
+
+## Progress log — what is now wired (verified)
+
+Everything below is implemented and covered by `test/career-loop.test.cjs`,
+`test/career-season.test.cjs` and `scripts/season-probe.cjs`.
+
+### 0. Correction to the audit
+The ten `club-*` modules listed as orphans in §2 are **not** dead: `club-desk.js` and its
+siblings render the clubhouse, and `test/clubhouse.test.cjs` fails without them. They were
+restored to `build.cjs`. `club-data.js`'s static `prospects` array is still inert data; it
+was left alone rather than risk the clubhouse tests.
+
+### 1. A club you inherit is a real club
+- `TLContracts.inherit` (player-contracts.js) gives every inherited player a wage, a pay day
+  and an expiry, sized against the club's own money. The wage line is live from day one.
+- `TLContracts.deal` gives players at other clubs a stored wage and expiry (`s.marketDeals`),
+  generated once from a seed so every screen reads the same numbers.
+- `TLEstate.adopt` (club-estate.js) gives an appointed club a ground with a capacity, so
+  `venue()` resolves and the estate screens are no longer empty.
+
+### 2. Money moves, and it is booked
+- Gate receipts now fire on **home** fixtures (`Estate.gate` looked for the wrong side; it
+  matched `f.team` and paid an "away gate"). `league-matchday.settle` calls it.
+- `Estate.upkeep` was already called from `advance`; it now has a governance record to act on.
+- `TLBooks` (club-books.js) posts every payment by season: gate, wages, upkeep, fees, prize.
+  It also writes a labelled journal row, so the finance screens show "Matchday gate receipts"
+  and "Wages paid" instead of one anonymous line per command.
+- Prize money is paid at the close of a season from the final table, into the season just
+  finished, with a letter from the FA that quotes the board's review.
+
+### 3. Results count
+- `district()` looked up a played result by a key built from the *fixture index*, which never
+  matched the key `settle` writes. Recorded results are now looked up by day and the two
+  clubs, so the table, the archive, the board and the ledger all read the match that was
+  actually played.
+- `settle` activates the returned career, so `W.table()` cannot answer from a stale record.
+- `settle` refreshes confidence on the day of the match (no waiting for the next Continue).
+
+### 4. The season talks to the board
+- `TLConfidence` (club-confidence.js) derives board trust, supporter trust and dressing-room
+  mood from the table, the last five results, the money in the account and the squad's own
+  mood. Before a ball is kicked it reads the previous finish instead of the alphabetical
+  table; a manager who ended 18th starts the next season with the board watching.
+
+### 5. One read model
+- `TLSeasonLedger` (season-ledger.js) is the single description of the season: position,
+  form, money in and out by line, contract bill and expiries, board status, next fixture.
+  It feeds `Ledger.summary()` (used by tests) and the new **Season** card on the Finance
+  screen, which shows position, form, gate receipts, wage bill, board confidence, expiring
+  contracts and the next fixture.
+
+### 6. Harness
+`scripts/headless.cjs` owns the only harness logic: how to run ninety minutes of the real
+engine without a screen (coarse steps, with a fine fallback when a set piece is waiting for
+players to take up position), how to get a career to a job, and how to get to a fixture.
+`scripts/season-probe.cjs` plays a full season and prints the ledger, the books and the
+save/reload checks.
+
+### Measured, full season (Akra United, season 2026)
+36 matches through the engine, 64 goals, 98 s headless, no errors. Save/reload mid-season
+identical on day, table, fund, contracts, mail and books. Rollover to 2027 archived the
+table, paid £2,000 prize money for 18th of 19, and the next season's fixture was reachable
+and playable. Books: gate £67,922, wages £34,665, upkeep £20,202.
+
+### Known, not fixed yet
+- The calendar has a ~140-day off-season between the rollover and the next fixture; the days
+  tick but there is nothing to play. Pre-season friendlies or a shorter close are the fix.
+- A matchday the manager does not take is simulated by the league: the table and the board
+  see it, but no match report reaches the inbox.
+- Transfer negotiations still run through the existing market commands; the scouting centre
+  shows the same wage and expiry as the negotiation table, but the two screens are not yet
+  one table.

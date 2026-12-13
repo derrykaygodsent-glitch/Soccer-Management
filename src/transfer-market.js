@@ -5,7 +5,7 @@ const check=(ok,text)=>{if(!ok)throw Error(text);};
 function nation(s,club){return Object.keys(F.profiles).find(n=>F.clubs(s,n,Y.season(s.day)).includes(club))||s.profile.nation;}
 function windowAt(s,n,day=s.day){const y=Y.season(day),ranges=[];for(let z=y-1;z<=y+1;z++){const start=F.dates(s,n,z)[0];ranges.push([start-42,start+7],[start+85,start+105]);}const [open,close]=ranges.sort((a,b)=>a[0]-b[0]).find(r=>r[1]>=day)||[Infinity,Infinity];return {open,close,active:day>=open&&day<=close};}
 const budget=(s,k)=>s.club?.name===k?s.fund:s.marketFunds?.[k]??(65000+D.seedFor(k)%180000);
-function money(s,k,n){if(k===s.club?.name)s.fund+=n;else(s.marketFunds||={})[k]=budget(s,k)+n;}
+function money(s,k,n){if(k===s.club?.name){s.fund+=n;const B=g.TLBooks||require('./club-books');(n>=0?B.income(s,'sales',n):B.spend(s,'fees',-n));}else(s.marketFunds||={})[k]=budget(s,k)+n;}
 const fee=(p,loan,s)=>Math.max(100,Math.round((s?(g.TLEconomy||require('./world-economy')).adjust(s,p.nation||s.profile.nation,p.value):p.value)*(loan?.08:1)/100)*100);
 function wire(s,p,text){(s.transferWire||=[]).unshift({id:p.id,day:s.day,text});s.transferWire.length=Math.min(80,s.transferWire.length);}
 function move(s,p,from,to,terms){(s.moves||=[]).push({id:p.id,day:s.day,from,to,name:p.name,...terms});}
