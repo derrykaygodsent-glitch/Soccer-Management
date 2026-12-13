@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="cf7b22ea791b432ce0d1">
+  <meta name="tl-build" content="a241715e8701002f34a4">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -37304,10 +37304,18 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
 
   /* ---------- the fixture ahead ---------- */
   function nextFixture(s) {
+    const ahead = (() => {
+      try { return g.TLMatchesDesk.ledger(s).ahead || []; } catch { return []; }
+    })();
+    /* A pre-season friendly can be nearer than the league opener, and it is the thing
+       the manager should be preparing for; the league date takes over once it is nearer. */
     try {
-      const ahead = g.TLMatchesDesk.ledger(s).ahead || [];
-      if (ahead.length) return ahead[0];
-    } catch { /* the ledger needs a real league; fall through */ }
+      const pre = (g.TLPreSeason || require('./pre-season')).next(s);
+      if (pre && (!ahead.length || pre.day <= ahead[0].day)) {
+        return { kind: 'friendly', comp: 'Pre-season friendly', day: pre.day, team: s.club?.name || '', host: pre.host, kickoff: '' };
+      }
+    } catch { /* no pre-season desk in this save */ }
+    if (ahead.length) return ahead[0];
     const f = s.friendly && !s.friendly.result ? s.friendly : null;
     if (f) return { kind: 'friendly', comp: 'Friendly', day: f.day, team: f.team, host: f.host, kickoff: f.kickoff || '' };
     return null;

@@ -124,10 +124,18 @@
 
   /* ---------- the fixture ahead ---------- */
   function nextFixture(s) {
+    const ahead = (() => {
+      try { return g.TLMatchesDesk.ledger(s).ahead || []; } catch { return []; }
+    })();
+    /* A pre-season friendly can be nearer than the league opener, and it is the thing
+       the manager should be preparing for; the league date takes over once it is nearer. */
     try {
-      const ahead = g.TLMatchesDesk.ledger(s).ahead || [];
-      if (ahead.length) return ahead[0];
-    } catch { /* the ledger needs a real league; fall through */ }
+      const pre = (g.TLPreSeason || require('./pre-season')).next(s);
+      if (pre && (!ahead.length || pre.day <= ahead[0].day)) {
+        return { kind: 'friendly', comp: 'Pre-season friendly', day: pre.day, team: s.club?.name || '', host: pre.host, kickoff: '' };
+      }
+    } catch { /* no pre-season desk in this save */ }
+    if (ahead.length) return ahead[0];
     const f = s.friendly && !s.friendly.result ? s.friendly : null;
     if (f) return { kind: 'friendly', comp: 'Friendly', day: f.day, team: f.team, host: f.host, kickoff: f.kickoff || '' };
     return null;

@@ -84,6 +84,9 @@ test('the daily loop and the turnover both call the pre-season desk', () => {
   const life = read('manager-life.js');
   assert.match(life, /s\.day\+\+;try\{\(g\.TLPreSeason\|\|require\('\.\/pre-season'\)\)\.morning\(s\);\}catch\{\}/, 'every morning is checked');
   assert.match(life, /prizeMoney\(s,archive,year,mail\);try\{\(g\.TLPreSeason\|\|require\('\.\/pre-season'\)\)\.arrange\(s\);\}catch\{\}/, 'the turn of the season arranges the friendlies');
+  const office = read('managers-office.js');
+  assert.match(office, /const pre = \(g\.TLPreSeason \|\| require\('\.\/pre-season'\)\)\.next\(s\);/, 'the office looks at the pre-season diary');
+  assert.match(office, /pre\.day <= ahead\[0\]\.day/, 'and shows a friendly when it comes before the league');
   const matchday = read('league-matchday.js');
   assert.match(matchday, /function fixture\(s\)\{if\(s\.legacy\?\.exit\)return null;if\(s\.leagueSession\)return .*?;const fr=friendly\(s\);if\(fr\)return fr;/, 'the fixture list consults the friendly before the league');
 });
