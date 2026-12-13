@@ -1461,7 +1461,7 @@
 #homeScreen:has(.fm-tactics-workspace) .fm-player-list .fm-row > .fm-stat { display: none !important; }
 /* the assignments list is a real table now: position, player, fit */
 #homeScreen:has(.fm-tactics-workspace) .fm-player-list .fm-squad-table {
-  max-height: clamp(240px, calc(100dvh - 438px), 700px) !important;
+  max-height: clamp(240px, calc(100dvh - 232px), 700px) !important;
   overflow-y: auto !important;
   overscroll-behavior: contain;
 }
