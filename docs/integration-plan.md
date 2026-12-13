@@ -298,7 +298,19 @@ per channel per few days) and an `act` that changes real state. A third of days 
 - Determinism: same career id + day + club draws the same story, so a reload cannot re-roll it.
 - Surface: `TLEvents.card(s)` is appended to the Career File card (`eventsCard` in
   `src/managers-office.js`), and the office CSS rule `.ev-deck`.
-- Test: `test/event-deck.test.cjs` (8 tests).
+- Test: `test/event-deck.test.cjs` (11 tests).
+
+### 14. Club crests (closed)
+`src/club-crest.js` (`TLClubCrest`) draws a coat of arms per club from the club's name and
+colours: one of three shields, one of eight field divisions, one of nine charges, clipped to the
+shield, with a metal-or-colour charge in a tincture chosen for contrast (`readable`). The same
+name always gives the same arms; different names give different arms (tested over sixteen clubs).
+Around 700 characters per crest, no network, no images. It replaced the letter-in-a-box badges in
+`club-hub.js`, `career-hub.js` and `world-hub.js`, and now draws the Manager's Office shield
+(`office.crest`) and the match chrome (`ui.crest`). A club with its own emblem glyph wears it as
+the charge, so `office.crest('Akoma United', '◇')` keeps the glyph the club was registered with.
+Test: `test/club-crest.test.cjs` (7 tests, including "a charge is visible" across eight club
+colours and "the built page carries the generator").
 
 ### 11. The inbox gap (closed)
 A matchday the manager skipped was played by the league and never reported. `TLLeagueMatchday.absent()`

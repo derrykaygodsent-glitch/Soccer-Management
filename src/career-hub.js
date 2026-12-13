@@ -255,8 +255,12 @@
     return `<span class="crh-bar" data-tone="${tone || 'good'}"><i style="width:${p}%"></i></span>`;
   }
   function crest(c) {
-    const glyph = c && c.emblem ? String(c.emblem) : (c && c.name ? c.name.replace(/[^A-Za-z ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 2) : 'M');
-    return `<span class="crh-crest" aria-hidden="true">${esc(glyph.toUpperCase())}</span>`;
+    const name = c?.name ? String(c.name) : 'Club';
+    const glyph = c?.emblem && String(c.emblem).length <= 2 ? String(c.emblem) : null;
+    let art;
+    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, glyph ? { glyph } : {}); }
+    catch { art = esc((glyph || name.slice(0, 2)).toUpperCase()); }
+    return `<span class="crh-crest" aria-hidden="true">${art}</span>`;
   }
   function chip(text, tone) {
     return `<span class="crh-chip" data-tone="${tone || 'idle'}">${esc(text)}</span>`;

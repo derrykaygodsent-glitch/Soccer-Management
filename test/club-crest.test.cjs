@@ -1,0 +1,105 @@
+/* Club crests are drawn, not lettered.
+
+   A club's arms come from its own name and colours: a shield, a division of the field and a
+   charge, all seeded by the name so the badge is stable forever. The rules that make a crest
+   readable are tested here too - a charge you cannot see from the back of the stand is a bug,
+   and so is a badge that re-rolls when the page reloads. */
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const C = require('../src/club-crest');
+const office = require('../src/managers-office');
+
+const read = name => fs.readFileSync(path.join(__dirname, '..', 'src', name), 'utf8');
+const lum = hex => {
+  const t = hex.replace('#', '');
+  const [r, g, b] = [0, 2, 4].map(i => {
+    const s = parseInt(t.slice(i, i + 2), 16) / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+const NAMES = ['Akoma United', 'Kumasi Corinthians', 'Tema Harbour', 'Asempa Athletic', 'Kay FC',
+  'Madrida FC', 'Founders FC', 'Techiman City', 'Cape Coast Rovers', 'Obuasi Gold', 'Accra Lions',
+  'Tamale Rovers', 'Sekondi Eleven', 'Volta Rangers', 'Bolgatanga Stars', 'Ho Dynamos'];
+
+test('a club wears the same arms every time, and no two clubs wear the same', () => {
+  for (const name of NAMES) assert.equal(C.svg(name), C.svg(name), `${name} is stable`);
+  const looks = new Set(NAMES.map(n => { const d = C.design(n); return `${d.shield}|${d.division}|${d.charge}|${d.field}`; }));
+  assert.ok(looks.size >= NAMES.length - 1, `sixteen clubs give nearly sixteen sets of arms, got ${looks.size}`);
+  const divisions = new Set(NAMES.map(n => C.design(n).division));
+  const charges = new Set(NAMES.map(n => C.design(n).charge));
+  assert.ok(divisions.size >= 4, `the field is divided in more than a couple of ways (${[...divisions].join(', ')})`);
+  assert.ok(charges.size >= 4, `and carries more than a couple of charges (${[...charges].join(', ')})`);
+});
+
+test('the club’s own colours are the crest’s colours', () => {
+  const d = C.design('Tema Harbour', { primary: '#c81d29', secondary: '#f6eee3' });
+  assert.equal(d.primary, '#c81d29');
+  assert.equal(d.secondary, '#f6eee3');
+  const svg = C.svg('Tema Harbour', { primary: '#c81d29', secondary: '#f6eee3' });
+  assert.ok(svg.includes('#c81d29'), 'the primary is the field');
+  assert.ok(svg.includes('#f6eee3'), 'the secondary is the division');
+});
+
+test('a charge is visible: field and charge never sit on top of each other', () => {
+  const colours = ['#c81d29', '#f6f5e5', '#e9bd57', '#8ec5e8', '#111111', '#1c4a37', '#d8d2c4', '#f2e3cf'];
+  for (const primary of colours) {
+    const d = C.design('Readable FC', { primary });
+    const gap = Math.abs(lum(d.field) - lum(d.ink));
+    assert.ok(gap > 0.2, `${primary}: field ${d.field} and charge ${d.ink} differ (${gap.toFixed(2)})`);
+  }
+  /* a pale club does not get a pale charge */
+  const pale = C.design('White Hart FC', { primary: '#fbfbf7' });
+  assert.ok(lum(pale.ink) < 0.2, 'the charge on a white field is dark');
+});
+
+test('every crest is self-contained, sized and safe to paste anywhere', () => {
+  for (const name of NAMES) {
+    const svg = C.svg(name);
+    assert.match(svg, /^<svg /, 'it is an svg element');
+    assert.match(svg, /viewBox="0 0 64 72"/, 'with one box, so it scales in any slot');
+    assert.match(svg, new RegExp(`<title>${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</title>`), 'and the club is named for assistive tech');
+    assert.match(svg, /clip-path="url\(#cc[0-9a-z]+\)"|clip-path="url\(#c[a-z0-9]+\)"/, 'the field is clipped to the shield');
+    assert.ok(!/https?:/.test(svg), 'nothing loads from outside');
+    assert.ok(svg.length < 2400, `it is a drawing, not a payload (${svg.length} chars)`);
+    assert.ok(!/NaN|undefined/.test(svg), 'no broken numbers in the geometry');
+  }
+  const ids = NAMES.map(n => C.design(n).id);
+  assert.equal(new Set(ids).size, ids.length, 'clip ids do not collide when a page shows many crests');
+});
+
+test('a club with its own glyph wears the glyph as the charge', () => {
+  const svg = C.svg('Founders FC', { glyph: '★' });
+  assert.match(svg, /<text[^>]*>★<\/text>/);
+  assert.ok(!C.svg('Founders FC').includes('<text'), 'and without one it is drawn heraldry');
+});
+
+test('the desk, the match chrome and the three hubs all wear the same crest', () => {
+  const crest = office.crest('Akoma United', '◇');
+  assert.match(crest, /<svg/);
+  assert.match(crest, /Akoma United|◇/);
+  assert.match(crest, /class="mof-crest"/);
+
+  for (const file of ['ui.js', 'club-hub.js', 'career-hub.js', 'world-hub.js']) {
+    const source = read(file);
+    assert.match(source, /TLClubCrest/, `${file} draws with the crest generator instead of letters`);
+  }
+  /* the letter-in-a-box badges are gone from those four */
+  assert.ok(!/<b>\$\{esc\(initials\(s\.club\?\.name\)\)\}<\/b>/.test(read('club-hub.js')), 'club hub lost its initials badge');
+  assert.ok(!/class="crh-crest" aria-hidden="true">\$\{esc\(glyph\.toUpperCase\(\)\)\}/.test(read('career-hub.js')), 'career hub lost its glyph chip');
+
+  const css = read('tokens.css');
+  assert.match(css, /\.tl-crest \{ display: block; width: 100%/, 'one sizing rule for every crest');
+});
+
+test('the built page carries the generator, not a picture of a real badge', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(html, /TLClubCrest/, 'the generator ships in the bundle');
+  assert.match(html, /\.tl-crest/, 'and its stylesheet rule');
+  const source = read('club-crest.js');
+  assert.ok(!/https?:/.test(source), 'no remote art');
+  assert.match(source, /not a picture of a real badge|generic heraldic/, 'the file states its own limit');
+});

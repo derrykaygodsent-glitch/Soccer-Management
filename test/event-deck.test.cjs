@@ -18,6 +18,7 @@ const career = (id) => {
   const s = W.create({ ...BASE, ambition: 'existing', path: 'apply' }, id);
   s.club = { name: 'Akra United', owner: false };
   s.roster = W.pool.slice(0, 16).map(p => p.id);
+  s.contracts = Object.fromEntries(s.roster.map((id2, i) => [id2, { wage: 120 + i * 15, until: 900 }]));
   return s;
 };
 const run = (s, days) => {
@@ -138,4 +139,59 @@ test('the office shows what happened, from the career’s own log', () => {
   assert.match(card, /ev-deck/);
   assert.match(card, /What Happened/);
   assert.equal(O.eventsCard(W.create({ ...BASE, ambition: 'existing', path: 'apply' }, 'career-empty')), '', 'a career with no history gets no card');
+});
+
+/* ---------- the choice changes what the world sends ---------- */
+
+const GOAL_EVENTS = Object.entries(E.EVENTS).filter(([, ev]) => ev.goal).map(([id]) => id);
+const P = require('../src/career-path');
+/* Chase a goal the way a manager can: wait until the desk puts it on the table, then pick it.
+   Nothing here reaches into the goal list behind the desk's back. */
+const careerWith = (id, goal, shape) => {
+  const s = career(id);
+  if (shape) shape(s);
+  if (!goal) return s;
+  for (let day = 0; day < 60; day++) {
+    if (P.offer(s).some(o => o.id === goal)) { P.choose(s, goal); return s; }
+    s.day += 1;
+  }
+  throw new Error(`${goal} never came on the table for ${id}`);
+};
+const ids = s => s.events.log.map(x => x.id.replace(/:.*$/, ''));
+
+test('an event that belongs to a goal does not exist until the goal is chosen', () => {
+  assert.ok(GOAL_EVENTS.length >= 4, 'there are goal-borne occurrences on the deck');
+  for (let n = 0; n < 6; n++) {
+    const s = careerWith('quiet-goals-' + n);
+    run(s, 60);
+    const met = ids(s).filter(id => GOAL_EVENTS.includes(id));
+    assert.deepEqual(met, [], `career ${n} met no goal-borne event without a goal`);
+  }
+});
+
+test('choosing the goal puts its event in the deck, and the event says so', () => {
+  const wanted = { signings: 'agentCall', wageBill: 'rivalSwoop' };
+  for (const [goal, event] of Object.entries(wanted)) {
+    let found = null;
+    for (let n = 0; n < 8 && !found; n++) {
+      const s = careerWith('goal-chain-' + goal + '-' + n, goal);
+      run(s, 45);
+      if (ids(s).includes(event)) found = s;
+    }
+    assert.ok(found, `chasing "${goal}" brings its own knock (${event})`);
+    const line = found.events.log.find(x => x.id === event);
+    assert.equal(line.goal, goal, 'the occurrence is filed against the goal that caused it');
+    assert.ok(found.mail.some(m => m.event === event), 'and it reaches the inbox');
+  }
+});
+
+test('a goal-borne decision has consequences the goal itself can read', () => {
+  const s = careerWith('goal-chain-marker', 'sponsor', st => { st.club = { name: 'Kay FC', owner: true }; });
+  s.media.supporterTrust = 50;
+  E.fire(s, 'sleevedOffer');
+  assert.ok(s.events.pending, 'the sleeve offer is a decision');
+  E.answer(s, 'sign');
+  assert.ok(s.commercial && s.commercial.sponsor, 'the club has a sponsor on file');
+  const value = P.describe(s, 'sponsor').value;
+  assert.equal(value, 1, 'and the goal the manager chose now reads it');
 });

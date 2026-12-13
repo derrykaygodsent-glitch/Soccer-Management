@@ -76,9 +76,16 @@ own their club.*
       only his own club's (wages out of his account, supporters reading the accounts he publishes).
 - [ ] Ambition still shapes the goal pool by family only. Next: ambition-specific weightings and
       a few goals that exist only for one beginning (staff adoption, global relocation).
-- [ ] Occurrences are still drawn from one shared catalogue. Next: goal-driven chains - an event
-      that only exists because of the goal you chose (a scout turns up *because* you are chasing
-      signings), so the choice alters what the world sends, not only what you tick off.
+- [x] **Goal-driven chains** (the two layers now feed each other): six occurrences exist *only*
+      while a manager is chasing the matching goal — an agent calls because you want signings, a
+      rival asks for your biggest wage because you want the bill down, the council sells the
+      ground because you want to own it, a builder wants the sleeve because you want a sponsor,
+      the depot offers shifts because you need to stay solvent, a coach whispers a vacancy because
+      you want a job. Each is filed with `goal` on the mail and in the log, and where it is a
+      decision its consequence is the number the goal itself reads (buying the lease closes
+      "own the ground"; signing the sleeve closes "sign a shirt sponsor").
+      `test/event-deck.test.cjs` covers both halves: no goal, no event; choose the goal, and the
+      knock arrives.
 
 ## Phase 2 — the inbox is the spine (in progress)
 
@@ -122,10 +129,18 @@ What already exists (verified, not assumed):
 
 What is left:
 
-- [ ] **Club crests (the big one).** Procedural heraldry: 6 shield shapes × 8 divisions ×
-      charges × club tinctures, ~1 KB of SVG per club, seeded from the club id, replacing the
-      current emblem-glyph initials; used in headers, tables, programme covers and the atlas.
+- [x] **Club crests** (`src/club-crest.js`, `TLClubCrest`): procedural heraldry — three
+      shields × eight divisions (plain, per pale, per fess, per chevron, quarterly, barry, bend,
+      cross) × nine charges (star, ball, chevron, tower, crescent, lozenge, wreath, spear,
+      portcullis) — seeded from the club's name, tinctured from the club's own colours, with a
+      lightness rule so the charge always reads. Around 700 characters of SVG per club, no
+      remote art, one `.tl-crest` sizing rule. Wired into the Manager's Office, the match chrome,
+      the club hub, the career hub and the world guide (it replaced three letter-in-a-box
+      badges). A club with its own glyph wears that glyph as the charge.
+      `test/club-crest.test.cjs` (7 tests).
 - [ ] Kit colours derived from the crest tinctures, so a club's identity is one decision.
+      (Half done: the crest already reads `club.primary` / `club.secondary`; the kit desk does
+      not yet take the crest as its source.)
 - [ ] Avatar polish: age, hair, facial hair, expression, and a club-coloured collar.
 - [ ] Flag accuracy pass: check each of the 20 against the real design and fix the details
       (star placement, crescent orientation, canton size).

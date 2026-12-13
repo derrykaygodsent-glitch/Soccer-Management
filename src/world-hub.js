@@ -52,7 +52,10 @@
     return (words.length > 1 ? words.slice(0, 3).map((w) => w[0]) : [words[0].slice(0, 2)]).join('').toUpperCase();
   }
   function crest(name, size) {
-    return `<i class="whb-crest${size ? ' is-' + size : ''}" style="--h:${hash(name) % 360}" aria-hidden="true"><b>${esc(initials(name))}</b></i>`;
+    let art;
+    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, {}); }
+    catch { art = `<b>${esc(initials(name))}</b>`; }
+    return `<i class="whb-crest${size ? ' is-' + size : ''}" aria-hidden="true">${art}</i>`;
   }
   function clubNation(s) {
     const nations = W().nations || {};

@@ -180,3 +180,13 @@ small { font-size: max(9px, .84em); }
 @media (prefers-reduced-motion: reduce) {
   :root { --ui-motion-fast: 0ms; --ui-motion: 0ms; --ui-motion-slow: 0ms; }
 }
+
+/* ---- club crests (src/club-crest.js) ----
+   One generated coat of arms per club, the same on every screen. The wrapper decides the
+   size; the art fills it, so a 17px world-guide badge and a 62px office shield are the
+   same drawing. */
+.tl-crest { display: block; width: 100%; height: auto; }
+.chb-crest { background: none !important; box-shadow: none; }
+.chb-crest svg, .crh-crest svg, .whb-crest svg { width: 100%; height: auto; display: block; }
+.chb-crest, .crh-crest, .whb-crest { background: none; }
+.crh-crest { color: inherit; }

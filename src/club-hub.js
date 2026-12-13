@@ -178,7 +178,11 @@
 
   function crest(s, size) {
     const c = colours(s);
-    return `<span class="chb-crest${size === 'lg' ? ' is-lg' : ''}" style="--crest:${c.primary};--crest-ink:${c.secondary}" aria-hidden="true"><b>${esc(initials(s.club?.name))}</b></span>`;
+    const name = s.club?.name || s.name || 'Club';
+    let art;
+    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, { primary: c.primary, secondary: c.secondary }); }
+    catch { art = `<b>${esc(initials(name))}</b>`; }
+    return `<span class="chb-crest${size === 'lg' ? ' is-lg' : ''}" aria-hidden="true">${art}</span>`;
   }
   function cardHead(title, icon, to) {
     return `<header class="chb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="chb-link" data-life="go" data-v="${to}" aria-label="${esc(title)} — open">${ico('chevron')}</button>` : ''}</header>`;

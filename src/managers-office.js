@@ -107,13 +107,17 @@
     const words = String(name || '?').replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
     return (words.length > 1 ? words[0][0] + words[1][0] : (words[0] || '?').slice(0, 2)).toUpperCase();
   }
+  /* A club's arms: the crest generator draws heraldry from the name and colours, so the same
+     club always wears the same shield. The glyph, when a club has one, becomes the charge. */
   function crest(name, glyph) {
-    const h = hash(name), [base, ink, dark] = CREST[h % CREST.length];
-    const id = 'mofc' + (h % 9973);
-    if (glyph && glyph.length <= 2) {
-      return `<span class="mof-crest"><svg viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="url(#${id})"/><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="none" stroke="${ink}" stroke-opacity=".55" stroke-width="2.2"/><text x="32" y="41" text-anchor="middle" font-family="Barlow Condensed, Inter, sans-serif" font-weight="700" font-size="24" fill="${ink}" letter-spacing="1">${esc(glyph.toUpperCase())}</text></svg></span>`;
+    const mark = glyph && String(glyph).length <= 2 ? String(glyph) : null;
+    try {
+      const C = g.TLClubCrest || require('./club-crest');
+      return `<span class="mof-crest" aria-hidden="true">${C.svg(name, mark ? { glyph: mark } : {})}</span>`;
+    } catch {
+      const h = hash(name), [base, ink, dark] = CREST[h % CREST.length];
+      return `<span class="mof-crest"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="${base}" stroke="${ink}" stroke-opacity=".55" stroke-width="2.2"/><text x="32" y="42" text-anchor="middle" font-family="Barlow Condensed, Inter, sans-serif" font-weight="700" font-size="22" fill="${ink}">${esc(mark ? mark.toUpperCase() : initials(name))}</text></svg></span>`;
     }
-    return `<span class="mof-crest"><svg viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="url(#${id})"/><path d="M6 30h52" stroke="${ink}" stroke-opacity=".5" stroke-width="5"/><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="none" stroke="${ink}" stroke-opacity=".5" stroke-width="2.2"/><text x="32" y="42" text-anchor="middle" font-family="Barlow Condensed, Inter, sans-serif" font-weight="700" font-size="21" fill="${ink}" letter-spacing="1">${esc(initials(name))}</text><circle cx="32" cy="57" r="4" fill="${ink}" fill-opacity=".8"/></svg></span>`;
   }
   function avatar(p) {
     try {

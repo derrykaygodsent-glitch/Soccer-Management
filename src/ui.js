@@ -74,9 +74,15 @@
   const eventStamp = ev => state.club&&ev.t!=null ? seasonMatch().eventTime(ev) : clockMinute(ev.minute);
   const clockAt = t => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
+  /* The crest on the setup screen and in the match chrome. Same generator as the desk, so a
+     club looks the same on the team sheet as it does in the office. */
   function crest(club) {
-    const fore = club.id === 'swl' ? '#243947' : '#f5f4e9';
-    return `<svg viewBox="0 0 24 27" aria-hidden="true" style="color:${fore}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2.1 3.9 12 1l9.9 2.9v9.6c0 5.1-4 9.5-9.9 12.4-5.9-2.9-9.9-7.3-9.9-12.4Z" fill="${club.primary}" stroke="#f6f5e5" stroke-width="1.05"/><path d="M3.8 13.25 20.2 5.5v7.65c0 4.15-2.6 8.12-8.2 10.95-4.7-2.4-7.7-5.9-8.2-10.85Z" fill="#111f18" fill-opacity=".16"/><g stroke="currentColor" stroke-width="1.12">${marks[club.id] || ''}</g></svg>`;
+    try {
+      const C = global.TLClubCrest || require('./club-crest');
+      return C.svg(club.name || club.short || club.id, { primary: club.primary, secondary: club.secondary });
+    } catch {
+      return `<svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="${club.primary || '#7d1b22'}"/></svg>`;
+    }
   }
 
   function text(id, next) {

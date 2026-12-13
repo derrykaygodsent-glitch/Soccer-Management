@@ -162,7 +162,9 @@
       when: s => !!s.club && s.club.owner,
       label: () => 'Own the ground you play on',
       target: () => 1,
-      value: s => (safe(() => !!g.TLEstate.venue(s)?.owned, false) ? 1 : 0),
+      /* owned by the club either through the estate desk or by buying the lease when the
+         council sells it (the event deck carries that offer) */
+      value: s => (safe(() => !!g.TLEstate.venue(s)?.owned, false) || !!s.club?.ground?.owned ? 1 : 0),
       why: () => 'the club is a tenant today',
       family: ['founders'],
       owner: true, once: true,

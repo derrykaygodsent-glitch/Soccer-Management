@@ -34,6 +34,19 @@
     s.mail.unshift({ day: s.day, from, topic: 'event', text, ...extra });
     if (s.mail.length > 220) s.mail.length = 220;
   };
+  /* Is this manager chasing that goal right now? The event deck asks the goal desk. */
+  const chasing = (s, id) => (s.pathGoals || []).some(x => x.id === id && !x.done);
+  const aPlayer = s => {
+    const pool = safe(() => W().pool, []) || [];
+    const free = pool.filter(p => p && !(s.roster || []).includes(p.id));
+    return free.length ? free[Math.floor(rng(s, 'agent:' + s.day)() * free.length)] : null;
+  };
+  const paidMost = s => {
+    const pool = safe(() => W().pool, []) || [];
+    const rows = Object.entries(s.contracts || {}).map(([id, c]) => ({ id, wage: Number(c?.wage) || 0, p: pool.find(p => p.id === id) })).sort((a, b) => b.wage - a.wage);
+    const top = rows[0];
+    return top ? { id: top.id, name: top.p?.name || 'your highest earner', wage: top.wage } : null;
+  };
   const rosterPlayers = s => {
     const pool = safe(() => W().pool, []) || [];
     return (s.roster || []).map(id => pool.find(p => p.id === id)).filter(Boolean);
@@ -160,6 +173,61 @@
       ],
       act: () => ({ from: 'Club office', text: 'A local garage wants their name on the shirt for L600. It is not much, and it is not nothing.' }),
     },
+    /* ---- occurrences that exist because of the goal you chose ----
+       These are the join between the two halves of the story: nothing brings them to the door
+       unless the manager has said, in the goal list, that this is what he is after. */
+    agentCall: {
+      channel: 'market', gap: 9, goal: 'signings',
+      when: s => !!s.club && chasing(s, 'signings') && (s.roster || []).length >= 10, weight: () => 9,
+      choice: [
+        { id: 'meet', label: 'Meet the agent', result: s2 => { const p = aPlayer(s2); if (p) s2.shortlist = [...new Set([...(s2.shortlist || []), p.id])].slice(0, 30); s2.cash = Math.max(0, (s2.cash || 0) - 30); return `You paid for lunch and a name: ${p ? p.name : 'a midfielder'} is on your shortlist, and the agent wants an answer this month.`; } },
+        { id: 'pass', label: 'Stay off the phone', result: s2 => { trust(s2, 'boardTrust', -2); return 'You let the call go. The board heard you are not adding to the squad after all.'; } },
+      ],
+      act: () => ({ from: 'An agent', text: 'An agent has a player who wants games and is willing to come cheap. He is asking whether you are still looking to add bodies.' }),
+    },
+    rivalSwoop: {
+      channel: 'market', gap: 12, goal: 'wageBill',
+      when: s => !!s.club && chasing(s, 'wageBill') && Object.keys(s.contracts || {}).length >= 8, weight: () => 8,
+      choice: [
+        { id: 'sell', label: 'Let him go', result: s2 => { const p = paidMost(s2); if (p) { delete s2.contracts[p.id]; s2.roster = (s2.roster || []).filter(id => id !== p.id); s2.fund = (s2.fund || 0) + 900; } return `The contract is off the books and L900 is in the club account. The dressing room noticed how quickly you said yes.`; } },
+        { id: 'keep', label: 'Keep him', result: s2 => { trust(s2, 'dressingRoom', 4); return 'You told them no. He stays, the wage stays, and the players know you would not sell them cheap.'; } },
+      ],
+      act: s => { const p = paidMost(s); return { from: 'Club office', text: `A rival has asked about ${p ? p.name : 'your highest earner'} - the biggest wage on the sheet. Selling him is the fastest way to bring the bill down.` }; },
+    },
+    councilLease: {
+      channel: 'district', gap: 30, goal: 'ground', once: true,
+      when: s => !!s.club && chasing(s, 'ground'), weight: () => 9,
+      choice: [
+        { id: 'buy', label: 'Buy the lease', result: s2 => { const price = 1200; if ((s2.fund || 0) < price) { return 'The club account could not cover it, and the council moved on. The ground stays rented.'; } s2.fund -= price; s2.club.ground = { ...(s2.club.ground || {}), owned: true, bought: s2.day }; return `The lease is yours for L${price}. The ground is now an asset of the club, not a rent.`; } },
+        { id: 'rent', label: 'Keep renting', result: () => 'You kept the cash. The council will ask again in a year or two, at a higher price.' },
+      ],
+      act: () => ({ from: 'The council', text: 'The council is selling the freehold of the ground you play on. It is the chance to stop paying rent.' }),
+    },
+    sleevedOffer: {
+      channel: 'money', gap: 26, goal: 'sponsor', once: true,
+      when: s => !!s.club && chasing(s, 'sponsor') && !safe(() => s.commercial?.sponsor, false), weight: () => 9,
+      choice: [
+        { id: 'sign', label: 'Sign the sleeve deal', result: s2 => { s2.fund = (s2.fund || 0) + 1500; s2.commercial = { ...(s2.commercial || {}), sponsor: 'Sleeve deal' }; return 'The sleeve is sold for L1,500. It is not the shirt, but it is money that was not there.'; } },
+        { id: 'wait', label: 'Hold out for the shirt', result: s2 => { trust(s2, 'supporterTrust', 2); return 'You turned the sleeve down to keep the shirt free. The terrace approved.'; } },
+      ],
+      act: () => ({ from: 'Commercial office', text: 'A builder wants the sleeve for L1,500. The shirt is still unsold if you would rather wait.' }),
+    },
+    shiftOffer: {
+      channel: 'district', gap: 8, goal: 'solvent',
+      when: s => !s.club && chasing(s, 'solvent'), weight: () => 7,
+      act: s => {
+        s.cash = (s.cash || 0) + 60;
+        return { from: 'The depot', text: 'A week of night shifts came up at the depot and they asked for you first. L60, and no football in it at all.' };
+      },
+    },
+    vacancyWhisper: {
+      channel: 'market', gap: 10, goal: 'job',
+      when: s => !s.club && chasing(s, 'job'), weight: () => 8,
+      act: s => {
+        const club = safe(() => (W().nations?.[s.profile?.nation] || [])[1], null);
+        return { from: 'A coach you know', text: `${club || 'A club'} are about to lose their manager and nobody has applied yet. Being early is worth more than being good here.` };
+      },
+    },
     trialKnock: {
       channel: 'district', gap: 14, when: s => !s.club, weight: () => 2,
       choice: [
@@ -192,12 +260,13 @@
         if (!eligible(s, ev)) return false;
         const last = e.last[id];
         if (last != null && s.day - last < (ev.gap || 10)) return false;
+        if (ev.once && e.log.some(x => x.id === id)) return false;
         const ch = e.channel[ev.channel];
         /* a channel is quiet for a few days after it last spoke, unless the state is loud */
         if (ch != null && s.day - ch < CHANNEL_GAP && weight(s, ev) < 4) return false;
         return true;
       })
-      .map(([id, ev]) => ({ id, ev, roll: r() / weight(s, ev) }))
+      .map(([id, ev]) => ({ id, ev, roll: r() / (weight(s, ev) * (ev.goal ? 1.6 : 1)) }))
       .sort((a, b) => a.roll - b.roll);
   }
 
@@ -238,13 +307,14 @@
     e.channel[ev.channel] = s.day;
     e.drawn = (e.drawn || 0) + 1;
     if (!out) return null;
+    const goal = ev.goal && chasing(s, ev.goal) ? ev.goal : null;
     if (ev.choice) {
-      e.pending = { id, day: s.day, from: out.from, text: out.text, options: ev.choice.map(c => c.id) };
-      mail(s, out.from, `${out.text} (Answer it in the office.)`, { event: id, actions: ev.choice.map(c => c.id) });
+      e.pending = { id, day: s.day, from: out.from, text: out.text, options: ev.choice.map(c => c.id), goal };
+      mail(s, out.from, `${out.text} (Answer it in the office.)`, { event: id, goal, actions: ev.choice.map(c => c.id) });
     } else {
-      mail(s, out.from, out.text, { event: id });
+      mail(s, out.from, out.text, { event: id, goal });
     }
-    e.log.push({ day: s.day, id, channel: ev.channel, text: out.text });
+    e.log.push({ day: s.day, id, channel: ev.channel, goal, text: out.text });
     if (e.log.length > 120) e.log = e.log.slice(-120);
     return out;
   }
