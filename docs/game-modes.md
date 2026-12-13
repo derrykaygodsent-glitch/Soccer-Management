@@ -34,7 +34,8 @@ turning up, paying bills on time and not losing 5–0 in public. The league tabl
 scoreline that matters, and it starts at the bottom of the pyramid.
 
 **What ends the run.** Running out of money before the hearing; a failed hearing twice; losing
-the committee. Promotion out of the bottom division opens the next chapter: wages, contracts,
+the committee. The league itself stays closed until the club exists: no board hires a founder who
+has not founded (`leagueGate`). Promotion out of the bottom division opens the next chapter: wages, contracts,
 a real transfer window.
 
 **Which systems carry it.** `register`/`draft`/FA hearing, `Field` trials with travel cost,
@@ -80,8 +81,8 @@ to take a job beneath you or hold out for one that fits.
 doors you knocked on, and whether the job you finally take is one you would have wanted on day
 one.
 
-**What ends the run.** The household account failing (a real fail state, not a message), or
-accepting a post. Time spent unemployed is remembered: clubs ask about the gap at interview.
+**What ends the run.** The household account failing — three weekly bills the reserve cannot cover
+and the home goes with the career (`TLLegacy.collapse`) — or accepting a post. Time spent unemployed is remembered: clubs ask about the gap at interview.
 
 **Which systems carry it.** `jobApplications` and interview mail, travel cost in `Field.quote`,
 `District` jobs and shifts, `Household.settle`, `Promise`/press reputation.
@@ -152,7 +153,7 @@ relocation costs, `formerClubs`, press reputation crossing borders.
 |---|---|---|---|---|
 | Grassroots | `found` | founders' file, thin cash | register the club, raise the fee, win a match, sign players, keep the household afloat | committee trust, rota-based availability |
 | Find a job (staff) | `apply` | open file | (plays as unemployed today) | the staff career mode itself |
-| Unemployed | `apply` | no club, bills weekly | a job, an interview, solvent weeks, a move abroad | a fail state on a broken household |
+| Unemployed | `apply` | no club, bills weekly | a job, an interview, solvent weeks, a move abroad | the sacking and eviction scenes that follow a collapse |
 | Existing club | `apply` | immediate vacancies | the board's target, first win, top half, wage bill, dressing room | sacking scene |
 | Own club | `found` | founders' file, capital | profit, a sponsor, owning the ground, signings - plus *no* board target | owner dashboard, capital as a difference |
 | Global | `apply` | open file, travel | a job, a job abroad, a second country, wins away | adaptation, short-term contracts |
@@ -161,6 +162,10 @@ Nothing in that column is a chapter: the goals listed are examples of what the s
 offer, and which three appear on any given morning is decided by the career (see §0 and
 `src/event-deck.js`). The engine is `src/career-path.js` (`TLCareerPath`) for goals and
 `src/event-deck.js` (`TLEvents`) for what happens to you, tested in
-`test/career-paths.test.cjs` and `test/event-deck.test.cjs`. It is additive: a career that
+`test/career-paths.test.cjs` and `test/event-deck.test.cjs`. The three rules that make the
+beginnings bite - a founder is not hired into the league before he has founded a club, a survival
+household that misses three weekly bills ends the career, a travelling manager pays to move
+country - live in the same module (`leagueGate`, `relocation`, `moved`) and are tested in
+`test/beginning-gates.test.cjs`. It is additive: a career that
 predates it starts with an empty goal list and an empty event log, and adopts both on the next
 morning; a career whose ambition is unknown falls back to the road it is already on.

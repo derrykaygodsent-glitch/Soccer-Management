@@ -26,9 +26,13 @@ The ambition you pick has to be a different *game*, not different pocket money.
       to a board), the three goals you are chasing, and up to three offers on the table.
 - [x] `test/career-paths.test.cjs` covers all six beginnings, the offers, the choice limits,
       completion, lapsing, and the owner/board split.
-- [ ] Gating that makes the beginnings bite: founders cannot take a league job until they own a
+- [x] Gating that makes the beginnings bite: founders cannot take a league job until they own a
       club; the survival family gets a real fail state when the household reserve breaks; the
-      travelling family pays relocation on a move abroad.
+      travelling family pays relocation on a move abroad. (`src/career-path.js` `leagueGate` /
+      `relocation` / `moved`, called from `apply`, `boardVisit`, `acceptJobOffer` and `appoint`;
+      `TLHousehold.settle` counts missed weeks and `TLLegacy.collapse` ends the career on the
+      third; `test/beginning-gates.test.cjs`.) The wording is the board's, not a wall: the
+      founder is told the league is what he is founding his way into.
 - [ ] The staff career mode (analyst/scout work items, adoption of your work, blame and credit).
 
 ## Phase 1b — nothing is scripted; the choice is the story (done: `02559c9`, `a75c636`)

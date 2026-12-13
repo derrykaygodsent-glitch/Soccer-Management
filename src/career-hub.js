@@ -8,6 +8,9 @@
 
   const U = () => g.TLClubUI || {};
   const W = () => g.TLManagerLife || {};
+  /* The league a founder has not earned yet: the job market says so rather than failing on click. */
+  const P = () => g.TLCareerPath || {};
+  const founderGate = (s) => (P().leagueGate ? P().leagueGate(s) : null);
   const esc = (v) => (U().esc ? U().esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const money = (n) => (W().money ? W().money(Number(n) || 0) : 'L' + Math.round(Number(n) || 0).toLocaleString('en-GB'));
   const dayText = (d) => { try { return W().date(Number(d)); } catch { return String(d); } };
@@ -224,6 +227,7 @@
     if (ctx.apps.active.length) return `${ctx.apps.active.length} ${ctx.apps.active.length === 1 ? 'application' : 'applications'} with boards`;
     if (s.club) return s.club.promise && s.club.promise.target ? `Board target: top ${s.club.promise.target}` : 'Board mandate review due';
     if (s.draft) return 'Founding hearing pending';
+    if (founderGate(s)) return 'Found a club of your own';
     return 'Apply to an open vacancy';
   }
   function read(s) {
@@ -342,7 +346,7 @@
       ? list.map((v) => `<li>
           ${crest({ name: v.club })}
           <span class="crh-job-copy"><b>${esc(v.club)}</b><small>${esc(v.nation)} · ${v.offer ? `top ${v.offer.target} · ${money(v.offer.budget)} budget` : 'Board reviewing'}</small></span>
-          ${s.club ? chip('Open', 'idle') : `<button type="button" class="crh-mini" data-life="apply" data-v="${esc(v.club)}">Apply</button>`}
+          ${s.club ? chip('Open', 'idle') : founderGate(s) ? chip('Found first', 'idle') : `<button type="button" class="crh-mini" data-life="apply" data-v="${esc(v.club)}">Apply</button>`}
         </li>`).join('')
       : '<li class="crh-job-none">No vacancies are open right now.</li>';
     return `<article class="crh-card crh-jobs">
@@ -458,12 +462,12 @@
         <b>${esc(v.club)}</b>
         <small>${esc(v.nation)} · board target top ${v.offer ? v.offer.target : '—'} · appointment budget ${v.offer ? money(v.offer.budget) : '—'}</small>
       </div>
-      ${s.club ? chip('In post', 'idle') : `<button type="button" class="crh-btn" data-life="apply" data-v="${esc(v.club)}">Apply</button>`}
+      ${s.club ? chip('In post', 'idle') : founderGate(s) ? chip('Found first', 'idle') : `<button type="button" class="crh-btn" data-life="apply" data-v="${esc(v.club)}">Apply</button>`}
     </li>`).join('');
     return `<div class="crh-room">
       <article class="crh-card crh-wide">
         ${cardHead('Open manager vacancies', 'search')}
-        <p class="crh-note">${s.club ? `You are in post at ${esc(s.club.name)}. Applying elsewhere opens when you leave this job.` : s.draft ? 'Your founding application is under review, so boards are not taking applications yet.' : 'Apply to more than one club. Each board reviews its own application and may invite you to interview.'}</p>
+        <p class="crh-note">${s.club ? `You are in post at ${esc(s.club.name)}. Applying elsewhere opens when you leave this job.` : s.draft ? 'Your founding application is under review, so boards are not taking applications yet.' : founderGate(s) ? esc(founderGate(s)) : 'Apply to more than one club. Each board reviews its own application and may invite you to interview.'}</p>
         ${s.interview ? `<div class="crh-interview"><b>Interview invitation · ${esc(s.interview)}</b><span>The board wants to hear how you would lead the club. Answer them on the job market desk.</span><button type="button" class="crh-btn" data-life="go" data-v="jobs">Answer the board</button></div>` : ''}
         ${list.length ? `<ul class="crh-vacancy-list">${rows}</ul>${all.length > list.length ? `<p class="crh-note">Showing ${list.length} of ${all.length} boards. The job market desk lists every vacancy with its filter.</p>` : ''}` : empty('No manager vacancies are open right now. Boards reopen them after the next round of changes.', 'jobs', 'Open the job market')}
       </article>

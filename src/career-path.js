@@ -16,6 +16,7 @@
   const D = () => g.TLData || require('./data.js');
   const Conf = () => g.TLConfidence || require('./club-confidence');
   const Lg = () => g.TLSeasonLedger || require('./season-ledger');
+  const Fs = () => g.TLFASeason || require('./fa-season');
 
   const MAX = 3;
   const safe = (fn, fallback = 0) => { try { const v = fn(); return v == null ? fallback : v; } catch { return fallback; } };
@@ -328,9 +329,60 @@
     return !fresh;
   }
 
+  /* Beginning gates.
+
+     A beginning that cannot be lost or entered is scenery, not a game. Three small rules make
+     the families bite, each read from state the career already holds:
+
+     - a founder earns the league with a club of his own: until he has founded one, no board
+       will hear an application (the league is what you are founding your way into);
+     - a survival household that cannot pay its bills three weeks running ends the career -
+       the manager loses the home and the job hunt with it (see TLHousehold.settle);
+     - a travelling manager pays to move country: the cost is taken at the appointment, and a
+       move he cannot afford is refused rather than silently financed. */
+
+  const hasFounded = s => !!(s.club?.owner || s.founded || Object.keys(s.formerClubs || {}).length);
+
+  function leagueGate(s) {
+    if (familyOf(s) !== 'founders' || hasFounded(s)) return null;
+    return 'A founder earns the league with a club of his own. Found one first; then the boards will hear you.';
+  }
+
+  /* What it costs to take a job in another country, or null when nothing is owed. */
+  function relocation(s, toNation) {
+    if (!toNation || familyOf(s) !== 'travelling') return null;
+    const from = s.lastPost?.nation || s.profile?.nation;
+    if (!from || from === toNation) return null;
+    /* A fare and a month of living: the destination's cost of living, not a flat fee. */
+    const cost = Math.round(safe(() => Fs().rate(s, toNation, 130), 130));
+    const wallet = (Number(s.cash) || 0) + (Number(s.household?.reserve) || 0);
+    return {
+      from, to: toNation, cost, wallet, ok: wallet >= cost,
+      text: `Moving from ${from} to ${toNation} costs L${cost}; you have L${wallet}. Save the difference before you accept.`,
+    };
+  }
+
+  /* Pay for the move and remember where the manager now works. Always called on appointment. */
+  function moved(s, toNation) {
+    const move = relocation(s, toNation);
+    if (move && move.ok) {
+      let left = move.cost;
+      const cash = Math.min(Number(s.cash) || 0, left);
+      s.cash -= cash; left -= cash;
+      if (left > 0 && s.household) {
+        const take = Math.min(Number(s.household.reserve) || 0, left);
+        s.household.reserve -= take; left -= take;
+      }
+      s.mail.unshift({ day: s.day, from: 'Household account', topic: 'household',
+        text: `Relocation to ${toNation}: the move cost L${move.cost}${left > 0 ? `, with L${left} still owed` : ', paid in full'}.` });
+    }
+    s.lastPost = { club: s.club?.name || null, nation: toNation || s.lastPost?.nation || s.profile?.nation || null, day: s.day };
+    return move;
+  }
+
   const num = n => (Number.isFinite(Number(n)) ? Number(n).toLocaleString('en-GB') : String(n));
 
-  const api = { GOALS, MAX, offer, choose, drop, morning, ensure, boardDemand, familyOf, isOwner, describe, ordinal };
+  const api = { GOALS, MAX, offer, choose, drop, morning, ensure, boardDemand, familyOf, isOwner, describe, ordinal, hasFounded, leagueGate, relocation, moved };
   g.TLCareerPath = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);

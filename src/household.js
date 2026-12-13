@@ -29,7 +29,22 @@ default:throw Error('Unknown household action.');}}
 function book(s,plan){const h=get(s);if(plan.id==='date'&&!h.partner)throw Error('Meet someone at Supporters’ corner first.');if(h.partner)plan.partnerId=h.partner.id;}
 function together(s,e){const h=get(s);if(!h.partner||e.partnerId&&e.partnerId!==h.partner.id)return;delete h.warned;if(e.id==='date')h.dates++;h.lastTogether=s.day;h.trust=Math.min(10,h.trust+1);remember(s,h,(e.id==='date'?'Date night':'Family time')+' with '+h.partner.name+'.');}
 function morning(s){if(!s.household)return;const h=s.household;for(const q of h.pregnancies||[]){if(!q.told&&s.day>=q.news){q.told=true;mail(s,q.mother.name,`I’m pregnant. We can plan for this child without becoming a couple. Expected arrival: ${g.TLManagerLife.date(q.due)}.`);s.plans.push({kind:'familyArrival',id:q.mother.id,mother:q.mother,due:q.due});}if(s.day>=q.due)q.delivered=true;}if(h.partner&&!s.plans.some(p=>p.kind==='diary'&&p.partnerId===h.partner.id&&p.due===s.day)&&s.day-h.lastTogether>=14&&(s.day-h.lastTogether)%7===0){h.trust--;if(h.trust<=0&&h.warned){const name=h.partner.name;end(s,h);mail(s,name,'We have gone too long without making time for each other. I am moving on.');}else{h.warned=true;h.trust=Math.max(1,h.trust);mail(s,h.partner.name,'We haven’t caught up for a while. Open Household to check in today or book time together.'+(h.trust===1?' If another week passes in silence, I’ll move on.':''));}}}
-function settle(s){const h=get(s),n=weekly(s);if(h.billDay!==s.day)return;if(h.reserve<n){h.billDay=null;mail(s,'Household account','Not enough in the household reserve. Weekly payments paused; no money was taken.');return;}h.reserve-=n;remember(s,h,'Household essentials paid: '+showMoney(n)+'.');h.billDay=s.day+7;s.plans.push({kind:'houseBill',id:'Household essentials',due:h.billDay});}
+/* The household account. For most beginnings a short week pauses the payments; for the survival
+   family the reserve breaking is the loss condition the beginning was built around, so the bill
+   keeps coming until the home goes. */
+function settle(s){const h=get(s),n=weekly(s);if(h.billDay!==s.day)return;
+ const survival=(g.TLCareerPath||require('./career-path')).familyOf(s)==='survival';
+ if(h.reserve<n){
+  if(!survival){h.billDay=null;mail(s,'Household account','Not enough in the household reserve. Weekly payments paused; no money was taken.');return;}
+  h.misses=(h.misses||0)+1;
+  if(h.misses>=3){const L=g.TLCareerLegacy||require('./career-legacy');L.collapse(s,'household');return;}
+  if(h.partner)h.trust=Math.max(1,h.trust-1);
+  mail(s,'Household account',h.misses===1?`The household could not cover this week's essentials (${showMoney(n)}). Two more weeks like this and the home goes with the career.`:'A second week without essentials. One more and the household is gone.');
+  s.activity='Household arrears';remember(s,h,'Essentials unpaid: '+showMoney(n)+' short.');
+  h.billDay=s.day+7;s.plans.push({kind:'houseBill',id:'Household essentials',due:h.billDay});
+  return;
+ }
+ h.reserve-=n;h.misses=0;remember(s,h,'Household essentials paid: '+showMoney(n)+'.');h.billDay=s.day+7;s.plans.push({kind:'houseBill',id:'Household essentials',due:h.billDay});}
 function render(s,view){const h=read(s),p=h.partner,W=g.TLManagerLife,{esc:e}=g.TLClubUI,btn=(cmd,t,v='')=>`<button data-life="${cmd}" data-v="${v}">${t}</button>`,cash=W.money,at=District.state(s).place==='cafe',contacts=h.contacts||[];
 const views=['overview','relationship','money','circle','family','journal'],here=views.includes(view)?view:'overview';
 const tabs=[['overview','Overview'],['relationship','Relationship'],['money','Money'],['circle','Circle',contacts.length+(p?1:0)],['family','Family',s.profile.children.length],['journal','Journal',h.log.length]];

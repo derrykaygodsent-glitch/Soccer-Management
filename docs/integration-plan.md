@@ -356,7 +356,38 @@ row in the league table before and after the day (goals for/against, points) and
 with the real scoreline and what it meant. Never repeated; a fixture the manager attends produces
 nothing. Test: `test/inbox-absent.test.cjs`.
 
+### 15. The beginnings bite (closed)
+The six beginnings shared a world but not yet a consequence: a founder could be hired into the
+league before founding anything, the survival household's reserve breaking only paused the direct
+debits, and the global journey moved country for free. Three rules, all read from state the career
+already keeps, none of them a wall with a lock on it:
+
+- **Founders** (`leagueGate` in `src/career-path.js`): no board hears an application, an interview
+  request or an offer until the manager has founded a club (`s.founded`, `s.club.owner`, or a club
+  in `formerClubs` - a founder who lost his club has still founded one). The message is the board
+  speaking: *a founder earns the league with a club of his own.* The founding route itself is
+  untouched, and `apply`/`boardVisit`/`acceptJobOffer` all check the same gate.
+- **Survival** (`TLHousehold.settle` + `TLLegacy.collapse`): a week the reserve cannot cover is
+  counted (`household.misses`), mailed in plain words, and costs partner trust. Three weeks
+  running and the home goes with the career: `legacy.status = 'Retired'` with
+  `exit.collapsed = 'household'`, the bill stops, and the legacy card says why. Other families keep
+  the old behaviour - the payments pause and nothing is taken.
+- **Travelling** (`relocation` / `moved`): an appointment in another country charges the
+  destination's cost of living (`TLFASeason.rate`, L130 base) out of personal cash, then the
+  household reserve; an offer the manager cannot afford is refused with the shortfall named rather
+  than silently financed. The move is written to the inbox and `s.lastPost` records where he now
+  works, so the next move is measured from there.
+
+Tests: `test/beginning-gates.test.cjs` (4, including one that walks the calendar to the third
+missed bill), plus the existing application loop now sets `s.founded` because that career is a
+founder's. 564 total; bundle 9,548.4 KiB.
+
 ### Known, not fixed yet
+- The relocation fare is a refusal, not a loan: a manager with no money must earn the difference
+  (district shifts, a cheaper post) before taking a job abroad. Deliberate, but it needs watching
+  in play for a career that stalls with only unaffordable offers on the table.
+- Nothing yet draws the three gates as goals on the career desk; they arrive as the board's own
+  words when an action is refused, or as mail when a bill is missed.
 - A skipped matchday is reported from the table's aggregate (score, outcome) but without the
   per-player statistics a played match produces, because the league simulates it, not the engine.
 - Occurrences are drawn per career (`src/event-deck.js`) but from one shared catalogue: two
