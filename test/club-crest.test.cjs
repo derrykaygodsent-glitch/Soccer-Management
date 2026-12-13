@@ -21,7 +21,7 @@ const lum = hex => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-const NAMES = ['Akoma United', 'Kumasi Corinthians', 'Doba Harbour', 'Asempa Athletic', 'Kay FC',
+const NAMES = ['Akoma United', 'Kumasi Corinthians', 'Dubara Harbour', 'Asempa Athletic', 'Kay FC',
   'Ironhollow United', 'Founders FC', 'Kilnvale City', 'Cape Athletic', 'Sunstone Sporting', 'Golden Coast United',
   'Tandri Rovers', 'Selo Eleven', 'Volta Rangers', 'Bolgatanga Stars', 'Ho Dynamos'];
 
@@ -38,10 +38,10 @@ test('a club wears the same arms every time, and no two clubs wear the same', ()
 });
 
 test('the club’s own colours are the crest’s colours', () => {
-  const d = C.design('Doba Harbour', { primary: '#c81d29', secondary: '#f6eee3' });
+  const d = C.design('Dubara Harbour', { primary: '#c81d29', secondary: '#f6eee3' });
   assert.equal(d.primary, '#c81d29');
   assert.equal(d.secondary, '#f6eee3');
-  const svg = C.svg('Doba Harbour', { primary: '#c81d29', secondary: '#f6eee3' });
+  const svg = C.svg('Dubara Harbour', { primary: '#c81d29', secondary: '#f6eee3' });
   assert.ok(svg.includes('#c81d29'), 'the primary is the field');
   assert.ok(svg.includes('#f6eee3'), 'the secondary is the division');
 });

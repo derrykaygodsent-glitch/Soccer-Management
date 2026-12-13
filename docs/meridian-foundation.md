@@ -27,6 +27,39 @@ nations, the settlements, the club names, the flags and the naming traditions ar
   which `scripts/seed-atlas.cjs` generates from the atlas: 2,880 people, twenty-four per founding
   club plus twenty-four trialists per nation, with nation and club independent by design.
 
+## Real place names are checked, not reviewed
+
+An invented name is only invented if it is not also a real place. The atlas is hand-written, so
+review cannot be the guarantee: "Ibarra", "Quiroga", "Mizuho", "Hanyu" and "Rio Claro" all sat in
+it for months, and each one tells a reader from that region that the world is Earth wearing a hat.
+Recognition of the *kind* of name is the point — Avrenne should read a little French — but a name
+that is a specific real town, river or region is a borrowed identifier, and borrowing is what the
+rebuild was for.
+
+The check therefore lives in the test suite, against generated data:
+
+- `scripts/gazetteer.cjs` builds `scripts/real-toponyms.cjs` from Geonames settlements of 1,000
+  people or more plus the world's countries, capitals, alternative spellings and demonyms, with a
+  short list of landmarks and words that borrow a place inside a longer name (`andean`, `pampas`,
+  `amazonia`, `sakura`, `kasbah`, `colmar`, `nyasa`, …). Both files are development-only and are
+  not in `build.cjs`, so none of it ships. Regenerate with
+  `npm install --no-save all-the-cities world-countries && node scripts/gazetteer.cjs`.
+- `test/world-gazetteer.test.cjs` asserts that no settlement, no club and no nation reuses a real
+  place name, and that the check itself still catches a borrowed name and still allows invented
+  ones. A new name that collides fails the suite with the reason printed.
+- Whole names are checked, then words against the landmark list, so "Andean FC" is refused while
+  "Albion", "Delta" and "Summit" remain usable football vocabulary: words are not places, names
+  are. Settlements below the population floor (villages, hamlets) can still slip past; lower the
+  floor in the generator if that matters more than the size of the file.
+- The sweep this produced renamed 32 settlements and one club — Halling to Hallvik, Colmar-sur-Lys
+  to Colmbre-sur-Lys, Meersburg to Meerswijk, Ibarra to Ibarral, Quiroga to Quirande, Mizuho to
+  Mizuka, Rio Claro to Sabalo, Nyasa to Nyasera, Silver Sands to Silver Dunes and so on — and the
+  lore prose that named them was rewritten with them.
+- Three nation names collide and are kept deliberately: Altamira (a Brazilian city and a Spanish
+  cave), Namsan and Soraya. A nation's name is a key inside every saved career, so renaming one is
+  a migration rather than an edit; the test lists them explicitly so a new collision cannot hide
+  among them.
+
 ## The starter club office
 
 `src/club-data.js` is the snapshot behind the club-office screens, and it reads the same world as

@@ -207,6 +207,13 @@ with them. This pass replaced the content, not the queue:
   real geography (a river, a mountain range, two plains, a blossom, a trade route) were renamed,
   and the catalogue migration, `src/world-players.json` and `docs/crest-preview.html` were
   regenerated from the atlas afterwards.
+- [x] Real place names are now a test, not a review: `scripts/gazetteer.cjs` generates
+  `scripts/real-toponyms.cjs` (Geonames settlements of 1,000+, countries, capitals, demonyms, plus
+  landmarks like `andean` and `colmar`), `test/world-gazetteer.test.cjs` fails on any nation,
+  settlement or club that reuses one, and the sweep renamed 32 settlements and one club with their
+  lore prose. Both gazetteer files are development-only and are not bundled.
+- [ ] Nation names that collide (Altamira, Namsan, Soraya) need a saved-career migration before
+  they can be renamed; the test lists them so nothing new hides behind them.
 - [x] `test/off-season.test.cjs` proves the dead stretch on whatever club the harness appoints
   instead of assuming one particular appointment, which is what made it flaky.
 

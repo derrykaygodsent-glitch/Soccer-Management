@@ -100,7 +100,7 @@ test('a goal is met when the career meets it, and lapses when the world moves on
   P.choose(s, 'job');
   const goal = s.pathGoals.find(g => g.id === 'job');
   assert.equal(goal.value, 0);
-  s.club = { name: 'Doba Harbour', owner: false };
+  s.club = { name: 'Dubara Harbour', owner: false };
   P.morning(s);
   assert.ok(s.pathHistory.some(h => h.id === 'job' && h.done), 'the job closes the goal and frees the slot');
   assert.equal(s.pathGoals.length, 0, 'the list is his again');
