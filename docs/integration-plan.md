@@ -834,3 +834,27 @@ World rail next to News & social:
 briefing printing them and the action row not, enter/leave/decline on the save, the seated panel
 with one question at a time, the cursor moving seat to seat and closing the room on the last
 answer, and the empty room. 657 tests, 10,254.7 KiB.
+
+### 29. The door plays every time, and can be opened by anything
+
+The ident was a one-shot: `open()` took a `skipIdent` flag, the desk set it whenever the player
+had just come back from a career, and `history.replaceState({careerMenu:true})` made a reload land
+straight on the career centre. It also could not be answered by the key it advertised — the
+"Enter" was a keycap graphic with no handler behind it, and only the small prompt was clickable.
+
+- **Always plays.** `TLCareerEntry.open` lost the flag; the desk no longer passes it. Every
+  arrival at the career centre paints the splash first, then the 9.5 s hold, then the menu.
+- **Anything opens it.** `splashKey` takes Space, `Spacebar` and Enter (ignoring modifier chords
+  and form fields), `splashClick` takes any click on the photograph while leaving the prompt,
+  the utilities and any dialog to their own handlers, and `revealMenu` disarms both listeners so
+  a second keypress during the 170 ms fade cannot re-enter it.
+- **It introduces the name.** The reveal is one gesture: the scrim comes down, the crest and the
+  edition line rise, the nine letters of TOUCHLINE rise out of a 14 px blur on a 58 ms stagger,
+  the year lands, a red rule draws under the wordmark, then the tagline, the prompt and the footer
+  follow at 1.18 s, 1.34 s and 1.5 s. `prefers-reduced-motion` shows the finished frame at once —
+  every staged element is pinned to opacity 1 with no animation.
+- The prompt now reads **Space / Press to start / or click anywhere**, which is what the screen
+  actually accepts.
+
+`test/front-door-reveal.test.cjs` (4) keeps the three promises: no skip switch anywhere, no dead
+key, a staggered reveal, and a still frame for reduced motion. 661 tests, 10,258.1 KiB.

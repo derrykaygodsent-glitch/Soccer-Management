@@ -217,7 +217,51 @@
   background:
     linear-gradient(0deg,#100b0ce8 0%,#100b0cb8 26%,#100b0c1c 64%,#100b0c00 90%),
     linear-gradient(90deg,#100b0c96 0%,#100b0c24 48%,transparent 74%);
+  /* the lights come down as the name arrives */
+  animation:door-scrim 1.5s cubic-bezier(.3,.6,.3,1) both;
 }
+/* ---- how the door introduces itself -------------------------------------
+   The photograph settles, the crest and the edition line arrive, the wordmark
+   is built letter by letter (each letter rises out of a blur, staggered by the
+   --order it was painted with), the year lands, a red rule draws under the name,
+   then the line, the prompt and the footer. 1.9s in total; the ident holds for
+   9.5s or until Space, Enter or a click anywhere ends it. */
+#careerStart[data-entry="splash"] .door-brand{animation:door-rise .75s .1s cubic-bezier(.2,.7,.3,1) both}
+.door-word{position:relative}
+.door-word::after{
+  content:'';
+  position:absolute;
+  left:.02em;
+  right:.06em;
+  bottom:-.1em;
+  height:.022em;
+  background:linear-gradient(90deg,var(--act) 0%,#c81d2900 92%);
+  transform:scaleX(0);
+  transform-origin:left center;
+  animation:door-rule .8s 1.02s cubic-bezier(.2,.75,.25,1) both;
+}
+.door-word span{
+  animation:door-letter .7s cubic-bezier(.16,.84,.28,1) both;
+  animation-delay:calc(.32s + var(--order) * .058s);
+}
+.door-year{animation:door-year .55s 1.06s cubic-bezier(.2,.8,.2,1) both}
+.door-tag{animation:door-rise .65s 1.18s cubic-bezier(.2,.7,.3,1) both}
+.door-press{animation:door-rise .65s 1.34s cubic-bezier(.2,.7,.3,1) both}
+.door-press .hud-key{animation:hud-breathe 2.6s 2s ease-in-out infinite}
+.door-meta{animation:door-rise .65s 1.5s cubic-bezier(.2,.7,.3,1) both}
+@keyframes door-scrim{from{opacity:.3}to{opacity:1}}
+@keyframes door-rise{from{opacity:0;transform:translate3d(0,.55em,0)}to{opacity:1;transform:none}}
+@keyframes door-letter{
+  0%{opacity:0;transform:translate3d(0,.46em,0);filter:blur(14px)}
+  62%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:none;filter:blur(0)}
+}
+@keyframes door-year{
+  0%{opacity:0;transform:translate3d(0,-.5em,0) scale(.7)}
+  62%{opacity:1}
+  100%{opacity:1;transform:none}
+}
+@keyframes door-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 .door-splash{
   position:relative;
@@ -233,7 +277,6 @@
   display:grid;
   align-content:end;
   gap:clamp(12px,1.6vw,20px);
-  animation:hud-boot .42s cubic-bezier(.2,.7,.3,1) both;
 }
 .door-brand{display:flex;align-items:center;gap:14px}
 .door-brand svg{width:44px;height:44px}
@@ -267,7 +310,12 @@
 .door-press{
   justify-self:end;
   align-self:end;
-  animation:hud-boot .42s .12s cubic-bezier(.2,.7,.3,1) both;
+}
+#careerStart .hud-hint{
+  font:650 9.5px/1 var(--ui-font-ui);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#8ea299;
 }
 .door-meta{
   display:flex;
@@ -390,7 +438,8 @@
 }
 
 @media (prefers-reduced-motion:reduce){
-  .door-ident,.door-press,.door-slot{animation:none!important}
+  .door-ident,.door-press,.door-slot,.door-brand,.door-word span,.door-word::after,.door-year,.door-tag,.door-meta{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+  #careerStart[data-entry="splash"] #careerScene::after{animation:none!important}
   #careerStart .hud-prompt .hud-key{animation:none;opacity:.8}
 }
 

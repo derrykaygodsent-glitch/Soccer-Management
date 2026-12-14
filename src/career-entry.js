@@ -128,13 +128,13 @@ function visualChoice(key,title,values,p){const swatches=['#f0c4a3','#c18b66','#
  return `<fieldset class="look-picker"><legend>${title}</legend><div style="--n:${values.length}">${values.map((v,i)=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile">${key==='skin'?`<i class="skin-sample" style="background:${swatches[i]}"></i>`:['face','hair','beard','accessory'].includes(key)?portrait({...p,[key]:v},'head'):icon(marks[v]||'team')}<b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
 /* Text chips for short lists: no native dropdowns in the studio. */
 function chips(key,title,values,p){return `<fieldset class="look-picker look-chips"><legend>${title}</legend><div>${values.map(v=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile"><b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
-function open({panel,slots,enter,create,skipIdent}){let ambition='own',circ={money:'steady',home:'rented',situation:'modest',difficulty:'balanced'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
+function open({panel,slots,enter,create}){let ambition='own',circ={money:'steady',home:'rented',situation:'modest',difficulty:'balanced'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
  const start=document.getElementById('careerStart');
  const buttons=document.querySelectorAll('[data-fullscreen]');
  function displayState(){for(const b of buttons){b.hidden=!document.fullscreenEnabled;b.textContent=document.fullscreenElement?'Exit full screen':'Full screen';}}
  displayState();document.addEventListener('fullscreenchange',displayState);
  for(const b of buttons)b.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{b.textContent='Use the new tab link ';}};
- function paint(id,kicker,title,body,opts={}){generation++;screen=id;start.dataset.entry=id;panel.classList.toggle('is-splash',id==='splash');
+ function paint(id,kicker,title,body,opts={}){generation++;revealing=false;screen=id;start.dataset.entry=id;panel.classList.toggle('is-splash',id==='splash');if(id!=='splash')disarmSplash();
   const reduced=g.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(id!=='splash')for(const stale of start.querySelectorAll('.entry-curtain,.entry-wipe'))stale.remove();
   const bar=(id==='splash'||opts.bare)?'':`<header class="entry-bar"><span class="entry-brand">${mark(26)}<span class="entry-brand-type"><b>TOUCHLINE</b><em>26</em></span></span><span class="entry-kicker">${kicker}</span>${id==='menu'?'':button('menu','Main menu','class="entry-ghost"')}</header>`;
@@ -664,9 +664,39 @@ if(['life','careerDesk','clubDesk'].includes(cmd)){
 }if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return ambitions();if(cmd==='paths')return ambitions();if(['found','apply'].includes(cmd))return ambitions(cmd==='found'?'own':'staff');if(cmd==='pickAmbition'){ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='chooseAmbition')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});
 if(cmd==='customStart')return prepare(chosenAmbition().path);if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='csDiff'){circ.difficulty=b.dataset.id;csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvTab'){cvTab=b.dataset.tab;cvLookRefresh();return;}if(cmd==='cvPick'){const k=b.dataset.key,val=b.dataset.val;if(k==='preset'){Object.assign(p,CV_PRESETS[+val],{preset:+val});}else{p[k]=val;p.preset=-1;}cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();return;}if(cmd==='cvScroll'){const strip=panel.querySelector('[data-cv-strip]');if(strip){const tile=strip.querySelector('.cv2-tile'),w=tile?tile.getBoundingClientRect().width+8:100;strip.scrollBy({left:+b.dataset.dir*w*2,behavior:'smooth'});}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
- let introTimer;
- function revealMenu(){
+ let introTimer,revealing=false,splashArmed=false;
+ /* The door takes Space, Enter, or a click anywhere on it. The listeners exist only while the
+    ident is on screen, so the menu is never answered by a stale handler. */
+ function splashKey(e){
    if(screen!=='splash')return;
+   if(e.altKey||e.ctrlKey||e.metaKey)return;
+   if(e.key!==' '&&e.key!=='Spacebar'&&e.key!=='Enter')return;
+   if(e.target?.closest?.('dialog,input,select,textarea'))return;
+   e.preventDefault();
+   revealMenu();
+ }
+ function splashClick(e){
+   if(screen!=='splash')return;
+   /* the utilities and the prompt keep their own behaviour */
+   if(e.target.closest?.('button,a,input,select,textarea,label,dialog'))return;
+   revealMenu();
+ }
+ function armSplash(){
+   if(splashArmed)return;
+   splashArmed=true;
+   document.addEventListener('keydown',splashKey,true);
+   panel.addEventListener('click',splashClick,true);
+ }
+ function disarmSplash(){
+   if(!splashArmed)return;
+   splashArmed=false;
+   document.removeEventListener('keydown',splashKey,true);
+   panel.removeEventListener('click',splashClick,true);
+ }
+ function revealMenu(){
+   if(screen!=='splash'||revealing)return;
+   revealing=true;
+   disarmSplash();
    clearTimeout(introTimer);
    const settle=()=>{if(screen==='splash')menu();};
    if(g.matchMedia('(prefers-reduced-motion: reduce)').matches||!panel.animate){menu();return;}
@@ -682,11 +712,12 @@ if(cmd==='customStart')return prepare(chosenAmbition().path);if(cmd==='csPick'){
     <h1 class="door-lockup"><span class="hc-sr">Touchline 26</span><span class="door-word" aria-hidden="true">${letters}</span><em class="door-year" aria-hidden="true">26</em></h1>
     <p class="door-tag">From the district pitch to the dugout.</p>
    </div>
-   <div class="door-press"><button type="button" class="hud-prompt" data-entry="menu"><span class="hud-key">Enter</span><span class="hud-prompt-label">Press to start</span></button></div>
+   <div class="door-press"><button type="button" class="hud-prompt" data-entry="menu" aria-label="Press to start"><span class="hud-key" aria-hidden="true">Space</span><span class="hud-prompt-label">Press to start</span><span class="hud-hint" aria-hidden="true">or click anywhere</span></button></div>
    <footer class="door-meta"><span>Offline edition</span><span>Season 2026-27</span><span>One world, one match engine</span></footer>
   </div>`);
+  armSplash();
   introTimer=setTimeout(revealMenu,9500);
  }
- if(skipIdent) menu(); else splash();
+ splash();
 }
 g.TLCareerEntry={open,portrait,ageLook,expressionOf};})(window);
