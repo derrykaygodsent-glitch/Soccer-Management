@@ -6,15 +6,15 @@ the world answer, save, reload, and lose nothing.
 
 ## 1. What the codebase actually is
 
-- **155 modules** in `src/` (154 of them in the bundle; `offline-worker.js` is shipped
+- **156 modules** in `src/` (155 of them in the bundle; `offline-worker.js` is shipped
   beside it), no framework, no runtime dependencies. `build.cjs` concatenates them into
-  one `index.html` (10.19 MB / 10,190 KiB with art, the crest book and 7,304 player rows
+  one `index.html` (10.22 MB / 10,222 KiB with art, the crest book and 7,304 player rows
   embedded) that runs offline.
 - **One career.** The whole save is a plain object `s` in `localStorage`
   (`touchline.careers.v2`), beside two world stores: `pool` (every player) and
   `nations` (every club per country). Screens are pure render functions over `s`:
   `TLManagerDesk` mounts one page at a time from `s` and a small page-state object.
-- **619 node tests** (`npm test`), plus Playwright probes under `/tmp` and `scripts/`.
+- **632 node tests** (`npm test`), plus Playwright probes under `/tmp` and `scripts/`.
 - There is no per-screen store, no Redux, no React. The brief's "typed data
   structures, React components, separate integration branch" describes a different
   codebase. Adopting it would be a rewrite, and a rewrite is how we lose the match
@@ -712,3 +712,47 @@ any retired name comes back into `src/` or the bundle.
 One robustness fix came out of the same week: a pre-season friendly against a club the player pool
 has no squad for used to reach the engine with eleven empty slots and crash at kick-off.
 `league-matchday` now tops a short squad up, so every fixture starts with eleven players.
+
+### 26. The club's account reads like an account, and the board has a wage figure
+
+The books were already the single place money went, but three things were missing before a manager
+could read them the way an owner reads a bank statement.
+
+**The account.** `src/club-statement.js` projects `club-books` into one page: the balance the season
+opened with, money in by line, money out by line, what was financed and paid out, and the balance
+now. The books now name their sides — trading income, trading costs, money put in (capital, loans)
+and money taken out (dividends, repayments) — so `totals()` can report trading separately from
+financing and the statement can say what the club earned rather than what it was given. The opening
+balance is written down the first time the season posts a movement (`Books.snapshot` is first-write
+wins) and never moves again; a save that predates it gets the balance carried back from its own
+postings and a line saying so. Everything the books do not carry — a filing fee, a refund, a
+scouting charge — lands in one named "other movements" line, so `opening + movement + other` is
+exactly the treasury instead of approximately it.
+
+**The wage budget.** The board now has a number. It sets a weekly ceiling the day it hands over the
+squad (the wage bill it inherited plus a margin; a founder's club gets the ceiling its raised money
+can carry for a year), reviews it when the season turns over, and never quietly raises it mid-season.
+`wageBudget()` separates committed (contracts and staff appointments), allowed (the board's figure)
+and paid (what the account has actually paid across the weeks played, which arrears can pull away
+from committed). Over the ceiling, the board writes a letter once every 28 days and the boardroom
+carries the same reading; the finance screen shows the overrun in a week and in a year.
+
+**Directors' loans.** A founder's club can now be funded by the people round the table instead of
+only by the founder's wallet. A seated director advances money against the club's estimated value
+(20% per director, 50% in total), it posts as a `loan` rather than as capital, it carries no vote
+and earns no dividend, and it is repaid from club funds when the account can still carry two weeks
+of wages. The statement's financing block therefore reads: capital put in, loans outstanding,
+dividends paid, and what the club itself holds.
+
+The pass also closed the gap that made the statement impossible to balance before it: contributions,
+director investment, dividends, ground and estate work, staff fees, signing bonuses, agent fees,
+licensing and disciplinary bills, scouting travel and honours prize money all post to the books now,
+and the sponsor line — which `commercial.js` had been posting as `sponsorship`, a kind the totals
+ignored, so club sponsorship revenue was invisible to the season ledger — is read as `sponsor`, with
+old saves folded in at read time.
+
+One bug surfaced while wiring the boardroom: a club the manager *joins* rather than founds had its
+charter written by `Estate.adopt` with no register, so `equity()` dereferenced `members` and the
+boardroom screen threw for every hired club. `Board.charter()` now opens the room on the elected
+directors an established club already has, `adopt()` writes that register itself, and a test covers
+both the joined club and a charter written before the register existed.

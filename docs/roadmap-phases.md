@@ -285,11 +285,26 @@ What is left:
 
 - [x] `club-books` posts every payment by season and line; `season-ledger` is the single read
   model; gate receipts, wages, upkeep, prize money and fees all flow through them.
-- [ ] A club statement that reads like an account (opening balance, movements, closing balance)
-  rather than a list of totals.
-- [ ] Wage budget vs actual, with the board's view of the overrun.
-- [ ] Owner's equity and directors' loans for a founded club (the estate and board desks already
-  hold the pieces).
+- [x] A club statement that reads like an account (opening balance, movements, closing balance)
+  rather than a list of totals. `club-statement` reads `club-books` and prints the balance the
+  season opened with, the money in and out by line, what was financed and paid out, and the
+  balance now — with a catch-all line for the payments the books do not carry, so the account
+  always adds up to the treasury. The opening balance is written down the first time the season's
+  account moves and is never rewritten; a save that predates it has it carried back.
+- [x] Wage budget vs actual, with the board's view of the overrun. The board sets a weekly
+  ceiling when it hands over the squad (and a founder's club gets the ceiling the money raised
+  can sustain for a year), reviews it when the season turns over, and the finance screen shows
+  committed, allowed, what the account has actually paid and the overrun in a week and a year.
+  Over budget, the board writes to you once every 28 days; the boardroom carries the same view.
+- [x] Owner's equity and directors' loans for a founded club (the estate and board desks already
+  hold the pieces). Capital put in now posts to its own line, so the statement can be financed by
+  owner and shareholder capital, directors' loans outstanding and what the club itself holds. A
+  founder can ask a sitting director for an interest-free loan against the club's value, and repay
+  it from club funds when the account can still carry two weeks of wages.
+- [x] Payments that used to move club funds without a line now post to the books: contributions,
+  director investment, dividends, ground and estate work, staff fees, signing bonuses and agent
+  fees, licensing and disciplinary bills, scouting travel, prize money from honours. The sponsor
+  line was also misfiled as `sponsorship` and is now read as `sponsor`, old saves included.
 
 ## Phase 6 — the world database and the ladder
 
@@ -362,7 +377,8 @@ with them. This pass replaced the content, not the queue:
       (it still claimed a 9.62 MB floor while the real canon, 7,304 player rows and the crest book
       had moved the build on). Re-baselined: **10,190 KiB** at `27c0550`, of which the crest book,
       the towns and the Ligue 1 starter season added 44 KiB. Phase 5 starts from 10,190 KiB and
-      must add less than 150 KB; anything that adds art or data must say so here.
+      must add less than 150 KB; anything that adds art or data must say so here. The finance pass
+      cost **32 KiB** (`10,222 KiB`): one module, two screen cards and a loan desk, no art.
 
 ## Real-world canon (current pass)
 
@@ -370,7 +386,7 @@ with them. This pass replaced the content, not the queue:
   divisions and 378 real clubs; `world-atlas.js` and `world-players.json` are generated from it.
 - The world's opening day is **1 July 2026** (pre-season), transfer windows follow the real
   calendar and free agents can be registered at any time.
-- Suite green at **619 tests / 0 failures** with the real canon and the crest book; academies,
+- Suite green at **632 tests / 0 failures** with the real canon, the crest book and the club account; academies,
   windows, calendars and the founding hearing reconciled with the real-world leagues.
 - Done since: real crest and kit palettes per club (`world-crests.js`, `club-crest.js`,
   `club-hub.js`); the football towns of all twenty nations; the starter season rewritten as Ligue 1

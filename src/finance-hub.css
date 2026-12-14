@@ -453,3 +453,42 @@
   color: var(--fnh-mute);
 }
 .fnh-season-note { margin: 6px 14px 0; font: 500 10.5px/1.45 var(--ui-font-ui); color: var(--fnh-mute); }
+
+/* The club statement reads like an account: opening balance, movements, closing. */
+.fns-statement .fns-table { margin-top: 6px; }
+.fns-caption { padding: 0 14px 6px; text-align: left; font: 600 10px/1.35 var(--ui-font-ui); color: var(--fnh-mute); }
+.fns-table td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fns-table tbody th { color: var(--fnh-soft); }
+.fns-table td[data-tone="good"] { color: #9df0bd; }
+.fns-table td[data-tone="bad"] { color: #ffb0b2; }
+.fns-band th { padding-top: 13px; font: 700 9.5px/1.2 var(--ui-font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--fnh-mute); border-top: 1px solid var(--fnh-line); }
+.fns-open th, .fns-close th { color: #fff; font-weight: 700; }
+.fns-close th, .fns-close td { border-top: 2px solid rgba(255, 235, 219, .26); font-size: 12.5px; color: #fff; }
+.fns-sub th, .fns-sub td { color: var(--fnh-soft); font-weight: 700; }
+.fns-read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 10px 0 0; padding: 0; list-style: none; }
+.fns-read li { display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; }
+.fns-read span { font: 600 10px/1.3 var(--ui-font-ui); letter-spacing: .04em; text-transform: uppercase; color: var(--fnh-mute); }
+.fns-read b { font: 700 13px/1.2 var(--ui-font-ui); color: #fff; font-variant-numeric: tabular-nums; }
+.fns-read li[data-tone="good"] b { color: #9df0bd; }
+.fns-read li[data-tone="bad"] b { color: #ffb0b2; }
+
+/* Wage budget against the wages the account has actually paid. */
+.fnw-top { display: flex; gap: 18px; margin: 10px 14px 0; }
+.fnw-top b { display: block; font: 700 20px/1.1 var(--ui-font-ui); color: #fff; font-variant-numeric: tabular-nums; }
+.fnw-top small { font: 600 10px/1.3 var(--ui-font-ui); color: var(--fnh-mute); }
+.fnw-bar { height: 7px; margin: 10px 14px 0; border-radius: 999px; background: rgba(255, 235, 219, .1); overflow: hidden; }
+.fnw-bar i { display: block; height: 100%; background: var(--fnh-green); }
+.fnw-bar[data-tone="warn"] i { background: var(--fnh-amber); }
+.fnw-bar[data-tone="bad"] i { background: var(--fnh-red); }
+.fnw-verdict { margin: 8px 14px 0; font-size: 12px; color: var(--fnh-soft); }
+.fnw-verdict b { color: #fff; }
+.fnw-verdict[data-tone="warn"] b { color: var(--fnh-amber); }
+.fnw-verdict[data-tone="bad"] b { color: #ff8f92; }
+.fnw-board { margin: 10px 14px 0; padding: 9px 11px; border-radius: 8px; border: 1px solid rgba(255, 235, 219, .12); background: rgba(255, 235, 219, .04); font-size: 11.5px; line-height: 1.45; color: var(--fnh-ink); }
+.fnw-board[data-tone="warn"] { border-color: rgba(242, 189, 88, .35); }
+.fnw-board[data-tone="bad"] { border-color: rgba(255, 93, 97, .4); }
+@media (max-width: 430px) {
+  .fns-read { grid-template-columns: minmax(0, 1fr); }
+  .fnw-top { gap: 12px; }
+  .fnw-top b { font-size: 17px; }
+}

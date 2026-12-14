@@ -11,6 +11,9 @@
   const esc = (v) => (U().esc ? U().esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const safe = (fn, fallback) => { try { const v = fn(); return v == null ? fallback : v; } catch { return fallback; } };
   const art = (name, alt = '') => (U().art ? U().art(name, alt) : '');
+  /* The statement and the wage budget live in their own module so the finance screen,
+     the boardroom and the season ledger all read the same account. */
+  const Statement = () => safe(() => g.TLStatement || null, null);
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Number(v) || 0));
   const money = (n) => safe(() => W().money(Math.round(Number(n) || 0)), 'L' + Math.round(Number(n) || 0));
   const num = (n) => new Intl.NumberFormat('en-GB').format(Math.round(Number(n) || 0));
@@ -492,6 +495,7 @@
           </ul>
           <p class="fnh-note">Player wages ${money(ctx.wages.players)} a week · staff wages ${money(ctx.wages.staff)} a week.</p>
         </article>
+        ${Statement() ? safe(() => Statement().renderStatement(s), '') : ''}
         ${clubBudgetCard(ctx)}
         <article class="fnh-card">
           ${cardHead('The wage bill', 'users')}
@@ -506,6 +510,7 @@
           ${cardHead('Money owed', 'info')}
           ${ctx.debts.rows.length ? `<ul class="fnh-debt-list">${ctx.debts.rows.map((d) => `<li><span>${esc(d.label)}<small>${esc(d.note)}</small></span><b>${money(d.amount)}</b></li>`).join('')}</ul><p class="fnh-note">Debts are paid from the treasury before anything else.</p>` : `<p class="fnh-copy">Nothing is owed. Wages, staff bills and ground costs are all settled.</p>`}
         </article>
+        ${Statement() ? safe(() => Statement().renderWage(s), '') : ''}
         <article class="fnh-card">
           ${cardHead('Commercial partner', 'spark')}
           ${ctx.sponsor ? `<dl class="fnh-facts">
