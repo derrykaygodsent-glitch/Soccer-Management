@@ -136,8 +136,15 @@ own their club.*
 The point of the district is not decoration: it is where players, staff, money and forgiveness
 come from. Each line is a two-way coupling, football ↔ life.
 
-- [ ] **Scouting is social.** A district contact opens a country or a club's training ground;
+- [x] **Scouting is social.** A district contact opens a country or a club's training ground;
       a relationship cools if you poach from a friend's club.
+      A trip abroad now keeps one name (`TLTalentNetwork.keepContact`) at a real club in that
+      country, written into the contacts notebook and announced by letter. That contact opens
+      their club's training ground: `grounds()` lists them, `session()` reports on two of that
+      club's players every four weeks without a flight, and `data-life="trainingGround"` is a real
+      command in `manager-life`. The other direction: a completed signing from a club you were let
+      into drops the contact three points of trust, turns them `Cooling` for 42 days and stops the
+      ground until `morning` brings them round. `test/scouting-social.test.cjs` (4).
 - [ ] **The house is the manager's battery.** Household strain (bills, a partner's patience,
       a sick parent) costs preparation: sharpness and press composure, never a random "you lose".
 - [ ] **The committee is a board.** Founders' clubs are governed by the people who lent you the

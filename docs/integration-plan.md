@@ -464,7 +464,41 @@ the vocabulary with every command and page checked against `manager-life` and `m
 a fourth case in `test/inbox-buttons.test.cjs` for mark-all-read and the wider search. 577 total,
 9,573.8 KiB.
 
+### 19. Scouting is social (Phase 3, first bullet)
+
+The district was decoration around the football: contacts gave reputation, reputation gave
+introductions, and none of it touched recruitment. Now one line does, in both directions.
+
+- **A trip keeps a name.** `TLFieldwork.morning` used to promise "keep those contacts after you
+  return" and keep nothing. On the day you fly home it now calls `TLTalentNetwork.keepContact`,
+  which picks a real club in that country (from `TLFASeason.clubs`, seeded per career and country)
+  and a named academy coach, and writes them into the same contacts notebook the introductions
+  use. The letter arrives through `TLMailEnvelope` with `topic:'scouting'`, so the inbox files it
+  under Recruitment with a button that opens scouting.
+- **A contact opens a training ground.** `TLTalentNetwork.grounds(s)` lists every kept contact who
+  names a club. `session(s, club, pool, mail)` is the only route that asks about a *club* rather
+  than a country: two reports on that club's players, ranked by `TLZones.ability`, once every four
+  weeks, with no airfare. The existing country route (`connection`) is untouched, and the Scouting
+  panel renders both - the ground's button is `data-life="trainingGround"`, a real command.
+- **Poaching cools the relationship.** `TLTransfer.settle` calls `poached(s, from, player)` when a
+  signing completes. Any kept contact at that club drops three points of trust, goes `Cooling` for
+  42 days and says so in a letter of their own; while cooling, `grounds()` shows them with the date
+  and no button, and `session` refuses with the same date. `morning` (called daily from fieldwork)
+  brings them round on trust 1, with a letter, so the state always has a way back.
+- The coupling is one-way on purpose: a signing only cools contacts at the *selling* club (`e.from`)
+  and only when the player landed in your roster, so the AI clubs' internal moves and the foreign
+  clubs simulated inside `Succ.step` cool nothing. Nothing here punishes a manager who has no
+  contact; it only takes away a door they had opened.
+
+Tests: `test/scouting-social.test.cjs` (4 - the kept name and the panel button, a session on one
+club and its four-week cooldown, the signing that cools the contact and the calendar that repairs
+it, and the negative cases with the wiring asserted by source). 581 total, 9,581.5 KiB.
+
 ### Known, not fixed yet
+- Only a scouting trip leaves a contact with a club. A district conversation with a person who
+  already works at a club (`s.people[id]`) does not yet name that club, so the training-ground
+  route opens through travel only. The next natural step is the district encounter itself naming a
+  club, which would make the route reachable without a flight for a manager with no money.
 - The envelope is the writer for the three club-level desks; the other forty-odd senders still
   write their `mail` objects directly (they carry no `kind` until `normalise` reads them). Moving
   them onto `write()` is mechanical but touches every module, so it is left for a later pass.
