@@ -24,7 +24,7 @@ test('Home advertises the same next fixture as the date-gated season', () => {
   assert.equal(H.shortDate(H.next.date), '30/10');
 });
 
-test('Home standings are ordered and the player leaders belong to the real Riverside squad', () => {
+test('Home standings are ordered and the player leaders belong to the real Rennes squad', () => {
   const ids = new Set();
   for (let i = 0; i < H.standings.length; i++) {
     const row = H.standings[i];

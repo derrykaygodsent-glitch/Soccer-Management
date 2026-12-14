@@ -43,7 +43,7 @@ function auditReport(r){
   }
 }
 
-test('calendar releases background results by date and never plays Riverside in the background',()=>{
+test('calendar releases background results by date and never plays Rennes in the background',()=>{
   const s=S.open().value;
   assert.equal(s.now,H.start);
   assert.equal(K.countdown(H.start,H.next.date),'4 days');
@@ -281,7 +281,7 @@ test('the offline bundle has an isolated match shell, not a stage picker or a re
   assert.match(page,/id="submitTeamDialog"/);
   assert.match(page,/id="clubWaiting" hidden/);
   assert.match(page,/In-possession formation/);assert.match(page,/Player roles & instructions/);assert.match(page,/data-tactical-role/);assert.match(page,/TACTICAL REVIEW/);assert.match(page,/Opposition · observed match evidence/);
-  assert.doesNotMatch(page,/Scripted example|Play Classic 2D|Review-only Riverside|Sample data · Changes do not affect/);
+  assert.doesNotMatch(page,/Scripted example|Play Classic 2D|Review-only Rennes|Sample data · Changes do not affect/);
 });
 
 test('Club Season preparation renders the separate phases and stable-ID role/duty instructions',()=>{

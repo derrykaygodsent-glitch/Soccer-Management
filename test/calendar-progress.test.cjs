@@ -62,7 +62,7 @@ test('a chosen date pauses once in the view; gates have priority over an optiona
 test('the season-end fence keeps the day and refuses any further processing',()=>{
   let s=S.open().value;
   // Mock a concluded fixture list using the same read-only clock gate at end of schedule.
-  // The already archived Riverside results are not needed to prove the end branch:
+  // The already archived Rennes results are not needed to prove the end branch:
   // K.due only opens fixtures on their actual date, never at the August fence.
   s={...s,now:K.end,answers:{'load-review':'light','staff-cup':'set','press-cup':'respect'}};
   const store={value:s,advance:()=>assert.fail('the season end must not tick')};

@@ -9,7 +9,7 @@
   const fixture = (f,label=H.clubs[f.opponent].name,kind='text')=>link('schedule',label,'fixtures',f.id,kind,kind!=='text');
   const footer = body => `<footer class="cc-reader-actions cc-actions">${body}</footer>`;
   const banner = (title,source,content) => `<section class="cc-editorial"><span class="cc-byline">${esc(source)}</span><h2>${esc(title)}</h2>${content}</section>`;
-  const clubMatches = ()=>link('schedule','Riverside fixtures','fixtures',C.reportFixture.id);
+  const clubMatches = ()=>link('schedule','Rennes fixtures','fixtures',C.reportFixture.id);
   const league = ()=>link('competitions','League table','competitions','PD');
   const matchFooter = (f)=>`${fixture(f,'Match report','outline')}${league()}${link('squad','Player stats','stats')}`;
   const selectedMessage = c => lookup(c.mail(),c.r.id)||lookup(c.mail(),c.ui.selected)||lookup(c.mail(),'match');
@@ -30,18 +30,18 @@
   }
   function match(c) {
     const f=C.reportFixture, r=C.matchReport, best=C.players[r.potm];
-    return [`<p class="cc-intro">I’ve attached today’s match report from The Touchline.</p>${banner('Premier Division: Riverside meet expectations in dominant win','The Touchline',
-      `<div class="cc-match-report"><div class="cc-prose"><div class="cc-story-meta"><span>Premier Division</span><span>Attendance: <b>${num(r.attendance)}</b> ${icon('weather')}</span></div><p>Eastvale struggled to contain Riverside at Vale Arena. A hat-trick from ${player(best.id)} made the difference as the visitors recorded a sixth straight league win.</p>
+    return [`<p class="cc-intro">I’ve attached today’s match report from The Touchline.</p>${banner('Ligue 1: Rennes meet expectations in dominant win','The Touchline',
+      `<div class="cc-match-report"><div class="cc-prose"><div class="cc-story-meta"><span>Ligue 1</span><span>Attendance: <b>${num(r.attendance)}</b> ${icon('weather')}</span></div><p>Nantes struggled to contain Rennes at Stade de la Beaujoire. A hat-trick from ${player(best.id)} made the difference as the visitors recorded a sixth straight league win.</p>
       <p>${player(best.id)} opened the scoring in the ${H.ordinal(r.goals[0][0])} minute with a first-time finish. A second arrived five minutes later, this time from the edge of the area.</p>
-      <p>${player(C.leaders.winger)} headed in the third after the interval. ${player(best.id)} completed his hat-trick on ${r.goals[3][0]} minutes, finishing from close range after a low cross.</p><p>The result keeps Riverside ${H.ordinal(1)} in the ${esc(H.division)}, ${C.leagueGap} points clear of Northbridge, who have a match in hand.</p></div>
-      <aside class="cc-report-aside">${score(c,f,true)}<div class="cc-stat-box"><h3>Match stats</h3><div class="cc-rings">${r.stats.slice(0,3).map(x=>statRing(...x)).join('')}</div></div><div class="cc-stat-box"><h3>Player of the match</h3><div class="cc-person">${avatar(c,best.name,best.id)}<div>${player(best.id)}<p class="cc-muted">Riverside FC · ${r.ratings[best.id]} rating</p><p class="cc-good">${r.goals.filter(x=>x[1]===best.id).length} goals</p></div></div></div></aside></div>`)}`,
+      <p>${player(C.leaders.winger)} headed in the third after the interval. ${player(best.id)} completed his hat-trick on ${r.goals[3][0]} minutes, finishing from close range after a low cross.</p><p>The result keeps Rennes ${H.ordinal(1)} in the ${esc(H.division)}, ${C.leagueGap} points clear of Paris, who have a match in hand.</p></div>
+      <aside class="cc-report-aside">${score(c,f,true)}<div class="cc-stat-box"><h3>Match stats</h3><div class="cc-rings">${r.stats.slice(0,3).map(x=>statRing(...x)).join('')}</div></div><div class="cc-stat-box"><h3>Player of the match</h3><div class="cc-person">${avatar(c,best.name,best.id)}<div>${player(best.id)}<p class="cc-muted">Rennes · ${r.ratings[best.id]} rating</p><p class="cc-good">${r.goals.filter(x=>x[1]===best.id).length} goals</p></div></div></div></aside></div>`)}`,
       `${btn('Key moments','moments','',{kind:'solid',icon:'ball'})}${matchFooter(f)}`];
   }
   function formStory(c) {
     const recent=H.form.slice().reverse(), row=H.standings.find(r=>r.id===H.homeId);
-    return [`<p class="cc-intro">I’m forwarding the following news article for your attention.</p>${banner('Riverside hit four as run goes on','Saturday Football',
+    return [`<p class="cc-intro">I’m forwarding the following news article for your attention.</p>${banner('Rennes hit four as run goes on','Saturday Football',
       `<div class="cc-streak-grid"><div class="cc-streak-info"><div class="cc-streak">${c.crest(H.homeId)}<div><strong>${recent.length}</strong><p>matches won in a row</p></div></div><div class="cc-streak-matches">${recent.map(f=>`<button class="cc-streak-row" type="button" data-c-do="fixture" data-c-val="${f.id}"><time>${H.shortDate(f.date)}</time>${clubName(c,f.opponent,`${H.clubs[f.opponent].name} (${f.venue})`)}<strong>${f.score.join('-')}</strong></button>`).join('')}<div class="cc-actions">${clubMatches()}</div></div></div>
-      <div class="cc-prose"><p>Riverside have extended their run of straight wins in the Premier Division to ${recent.length} games following their ${recent[0].score.join('·')} victory at Eastvale City.</p><p>${esc(H.manager)}’s side are unbeaten after ${row.played} matches. They have scored ${row.gf} times, giving them the best attack in the division.</p><p>Attention turns to the League Cup on Friday, when ${esc(H.clubs[H.next.opponent].name)} visit ${esc(H.clubs[H.homeId].stadium)}.</p></div></div>`)}`,
+      <div class="cc-prose"><p>Rennes have extended their run of straight wins in the Ligue 1 to ${recent.length} games following their ${recent[0].score.join('·')} victory at Nantes.</p><p>${esc(H.manager)}’s side are unbeaten after ${row.played} matches. They have scored ${row.gf} times, giving them the best attack in the division.</p><p>Attention turns to the League Cup on Friday, when ${esc(H.clubs[H.next.opponent].name)} visit ${esc(H.clubs[H.homeId].stadium)}.</p></div></div>`)}`,
       `${fixture(H.next,'Next match','outline')}${league()}`];
   }
   function medicalTable(c){
@@ -50,14 +50,14 @@
   function injury(c) {
     const out=C.medical.find(r=>r.status==='Out'), busy=H.fixtures.filter(f=>f.date>=H.next.date&&f.date<H.next.date+7*864e5).length;
     return [`<div class="cc-prose"><p>Our current match load could increase injury risk this week. ${player(out.id)} is out with a ${out.issue.toLowerCase()} and is expected back in ${out.return}.</p><p>${player('rvr_12')} and ${player('rvr_14')} are still available, but I recommend reducing their individual workload during the cup and league run.</p><p>The rest of the squad can continue with the planned sessions. We’ll reassess players after the next fixture.</p></div>
-      <section class="cc-editorial cc-medical-advice"><div class="cc-grid2"><div><h3>${fixture(H.next,'Fixtures')}</h3><b>${busy} matches in 7 days</b><p class="cc-muted">League Cup, Premier Division and Continental Cup</p></div><div><h3>${btn('Training workload','workload','',{kind:'text',arrow:true})}</h3><b>Medium</b><p class="cc-muted">Individual recovery for at-risk players</p></div></div><h3 class="cc-title">Risk assessment</h3>${medicalTable(c)}</section>`,
+      <section class="cc-editorial cc-medical-advice"><div class="cc-grid2"><div><h3>${fixture(H.next,'Fixtures')}</h3><b>${busy} matches in 7 days</b><p class="cc-muted">League Cup, Ligue 1 and Continental Cup</p></div><div><h3>${btn('Training workload','workload','',{kind:'text',arrow:true})}</h3><b>Medium</b><p class="cc-muted">Individual recovery for at-risk players</p></div></div><h3 class="cc-title">Risk assessment</h3>${medicalTable(c)}</section>`,
       `${btn('Training workload','workload','',{kind:'outline'})}${link('medical','Medical Centre')}${link('training','Team training')}${link('squad','Injury table','medical')}${fixture(H.next,'Upcoming fixtures','outline')}`];
   }
   function press(c){
     const f=C.reportFixture;
     const attendees=table('Notable journalists',['Journalist','Influence','Relationship'],C.journalists.map(([name,outlet,influence,relationship])=>tr([`<div class="cc-person">${avatar(c,name)}<div><strong>${esc(name)}</strong><small>${esc(outlet)}</small></div></div>`,esc(influence),`<span class="cc-${relationship==='Neutral'?'muted':'good'}">${esc(relationship)}</span>`])),'press');
-    return [`<p class="cc-intro">A press conference has been called at ${esc(H.clubs[f.opponent].stadium)} after the Premier Division match between ${esc(H.clubs[f.opponent].name)} and Riverside FC.</p>
-      <section class="cc-editorial cc-press-grid"><div class="cc-press-side"><div class="cc-press-art">${art('pressroom')}<div>${icon('cup')}<strong>Post-match<br>press conference</strong></div></div><p class="cc-eyebrow">Premier Division</p><p class="cc-press-pair">${clubName(c,f.opponent)} <span>v</span> ${clubName(c,H.homeId)}</p><hr><h3>Press conference location</h3><p class="cc-icon-text">${icon('stadium')}${esc(H.clubs[f.opponent].stadium)}</p><hr><h3>Journalists expected</h3><strong class="cc-good">${C.journalists.length + 5} journalists</strong><p class="cc-muted">The win has attracted national and international press.</p></div>
+    return [`<p class="cc-intro">A press conference has been called at ${esc(H.clubs[f.opponent].stadium)} after the Ligue 1 match between ${esc(H.clubs[f.opponent].name)} and Rennes.</p>
+      <section class="cc-editorial cc-press-grid"><div class="cc-press-side"><div class="cc-press-art">${art('pressroom')}<div>${icon('cup')}<strong>Post-match<br>press conference</strong></div></div><p class="cc-eyebrow">Ligue 1</p><p class="cc-press-pair">${clubName(c,f.opponent)} <span>v</span> ${clubName(c,H.homeId)}</p><hr><h3>Press conference location</h3><p class="cc-icon-text">${icon('stadium')}${esc(H.clubs[f.opponent].stadium)}</p><hr><h3>Journalists expected</h3><strong class="cc-good">${C.journalists.length + 5} journalists</strong><p class="cc-muted">The win has attracted national and international press.</p></div>
       <div class="cc-press-main"><h3>Notable journalists in attendance</h3>${attendees}<div class="cc-talking"><h3>Likely talking points</h3><ul><li>Your reaction to the match</li><li>Fabio Novak’s hat-trick</li><li>Recent form and team selection</li><li>The upcoming cup tie</li></ul></div></div></section>
       ${c.s.media?`<p class="cc-callout cc-good">${c.s.media==='attended'?'You attended the press conference.':`${esc(C.namedStaff['Assistant Manager'])} handled this press conference.`}</p>`:''}`,
       `${btn('Attend press conference','attend','',{kind:'primary',disabled:!!c.s.media})}${btn('Send assistant','delegate-press','',{disabled:!!c.s.media})}${link('staff','Responsibilities','responsibilities')}`];
@@ -99,12 +99,12 @@
   }
   function news(c,local=false) {
     const current=seasonPosts(c).filter(m=>m.category!=='Scouting');
-    const latest=current.length?`<section class="season-news-updates"><h2>Latest from Riverside</h2>${current.map(m=>`<article><time>${H.shortDate(m.date)}</time>${link('inbox',m.subject,'messages',m.id,'text',false)}</article>`).join('')}</section>`:'';
+    const latest=current.length?`<section class="season-news-updates"><h2>Latest from Rennes</h2>${current.map(m=>`<article><time>${H.shortDate(m.date)}</time>${link('inbox',m.subject,'messages',m.id,'text',false)}</article>`).join('')}</section>`:'';
     const featured=C.stories[0], rest=C.stories.slice(1).filter(s=>!local||s.club===H.homeId);
     const headlines=`<div class="cc-news-lead"><button class="cc-cover-btn" type="button" data-c-do="story" data-c-val="${featured.id}" aria-label="Read ${esc(featured.title)}">${imageTile(c,featured,true)}</button><div><p class="cc-story-meta"><strong>The Big Story</strong> ${esc(featured.category)}</p><h2>${btn(featured.title,'story',featured.id,{kind:'text'})}</h2><ul>${featured.bullets.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div></div>
       <div class="cc-story-grid">${rest.map(s=>`<article class="cc-story-card">${imageTile(c,s)}<div><p class="cc-eyebrow">${esc(s.category)}</p><h3>${btn(s.title,'story',s.id,{kind:'text'})}</h3><ul>${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div></article>`).join('')}</div>`;
-    const side=card('Upcoming events',`<div class="cc-news-events">${c.fixtures().filter(f=>!f.score).slice(0,2).map(f=>`<div>${c.crest(f.opponent)}<div>${fixture(f, f.venue==='H'?`Riverside v ${H.clubs[f.opponent].name}`:`${H.clubs[f.opponent].name} v Riverside`)}<p class="cc-muted">${H.calendar(f.date).long}</p></div></div>`).join('')}</div>
-      <hr><h2 class="cc-title">Manager watch</h2><p class="cc-muted">No recent movements.</p><hr><h2 class="cc-title">Recent transfer activity</h2><div class="cc-news-transfers">${C.transfers.filter(x=>x.status==='Completed').map(t=>`<div>${avatar(c,t.name)}<div><b>${esc(t.name)}</b><small>${esc(t.club)}</small></div><strong>${U.compact(t.fee)}</strong></div>`).join('')}</div><div class="cc-news-fact"><span class="cc-muted">${esc(H.division)}, ${esc(C.club.nation)}</span><p>${esc(C.players[C.leaders.captain].name)} leads the Riverside squad in pass completion with ${C.players[C.leaders.captain].pass}%.</p></div>`, 'cc-news-rail');
+    const side=card('Upcoming events',`<div class="cc-news-events">${c.fixtures().filter(f=>!f.score).slice(0,2).map(f=>`<div>${c.crest(f.opponent)}<div>${fixture(f, f.venue==='H'?`Rennes v ${H.clubs[f.opponent].name}`:`${H.clubs[f.opponent].name} v Rennes`)}<p class="cc-muted">${H.calendar(f.date).long}</p></div></div>`).join('')}</div>
+      <hr><h2 class="cc-title">Manager watch</h2><p class="cc-muted">No recent movements.</p><hr><h2 class="cc-title">Recent transfer activity</h2><div class="cc-news-transfers">${C.transfers.filter(x=>x.status==='Completed').map(t=>`<div>${avatar(c,t.name)}<div><b>${esc(t.name)}</b><small>${esc(t.club)}</small></div><strong>${U.compact(t.fee)}</strong></div>`).join('')}</div><div class="cc-news-fact"><span class="cc-muted">${esc(H.division)}, ${esc(C.club.nation)}</span><p>${esc(C.players[C.leaders.captain].name)} leads the Rennes squad in pass completion with ${C.players[C.leaders.captain].pass}%.</p></div>`, 'cc-news-rail');
     return `${local?'':`<header class="tl-news-mast"><div><p class="tl-label">NEWSROOM / FOOTBALL DESK</p><h2>The Touchline Dispatch</h2></div><time>${esc(H.calendar(c.now).date)}</time></header>`}<div class="cc-news cc-fill">${U.scroll('stories','Football news',latest+headlines,'cc-news-list')}${side}</div>`;
   }
   U.clubNews = news;
@@ -118,14 +118,14 @@
   function world(c){
     return `<div class="cc-grid2 cc-world">${C.leagues.map(l=>card(l.name,`<p class="cc-muted">Leading clubs · 2026/27 snapshot</p>${standings(c,l.name,(l.id==='premier'?c.standings():l.rows).slice(0,5),l.id)}<div class="cc-actions">${btn('View league table','league-table',l.id,{kind:'outline'})}</div>`)).join('')}</div>`;
   }
-  const socialPeople=[['supporters','Riverside Supporters','Supporter group'],['touchline','The Touchline','Football press'],['chronicle','Quayside Chronicle','Local news'],['academy','Riverside Academy','Club account'],['marsh',C.namedStaff['Assistant Manager'],'Riverside staff']];
+  const socialPeople=[['supporters','Rennes Supporters','Supporter group'],['touchline','The Touchline','Football press'],['chronicle','Rennes Chronicle','Local news'],['academy','Rennes Academy','Club account'],['marsh',C.namedStaff['Assistant Manager'],'Rennes staff']];
   const socialSubjects=[...['rvr','hpt','nbu','efc','kgd','oak','swl','crl','wst','sby'].map(id=>[id,H.clubs[id].name,'Club']),...socialPeople];
   const socialRows=[
-    ['post','supporters','26 Oct · 16:55','Six wins in a row. Bring that energy back to Quayside Park for the cup.','form','1.2K'],
+    ['post','supporters','26 Oct · 16:55','Six wins in a row. Bring that energy back to Roazhon Park for the cup.','form','1.2K'],
     ['news','touchline','26 Oct · 16:41','run'],
-    ['post','chronicle','26 Oct · 16:38','Novak takes home the match ball from Vale Arena. That second goal was the pick of the three.','match','846'],
-    ['post','hpt','26 Oct · 16:11','Next stop: Quayside Park. We’ll see you Friday night for the fourth round.','fixture','714'],
-    ['post','academy','26 Oct · 15:20','The Under 21s head to Kingsdown on Wednesday after beating Westhaven.','','391'],
+    ['post','chronicle','26 Oct · 16:38','Novak takes home the match ball from Stade de la Beaujoire. That second goal was the pick of the three.','match','846'],
+    ['post','hpt','26 Oct · 16:11','Next stop: Roazhon Park. We’ll see you Friday night for the fourth round.','fixture','714'],
+    ['post','academy','26 Oct · 15:20','The Under 21s head to Lyon on Wednesday after beating Westhaven.','','391'],
     ['news','rvr','26 Oct · 15:08','cup'],
     ['news','chronicle','25 Oct · 18:07','injury'],
     ['post','marsh','25 Oct · 15:30','A busy week ahead. Every player will have a part to play.','preview','237'],
@@ -150,7 +150,7 @@
     });
     return [...season,...socialRows.map(([type,author,when,content,id,count],i)=>{
       const story=type==='news'?lookup(C.stories,content):null;
-      return {key:`post-${i}`,type,author,when,title:story?.title||'',copy:story?.bullets[0]||content,story,mail:id,count,topic:author==='academy'?'Academy':content==='cup'||id==='fixture'||id==='match'?'Matchday':author==='nbu'?'Premier Division':'Club'};
+      return {key:`post-${i}`,type,author,when,title:story?.title||'',copy:story?.bullets[0]||content,story,mail:id,count,topic:author==='academy'?'Academy':content==='cup'||id==='fixture'||id==='match'?'Matchday':author==='nbu'?'Ligue 1':'Club'};
     })];
   }
   function social(c){
@@ -158,7 +158,7 @@
     const names=Object.fromEntries(socialSubjects.map(([id,name])=>[id,name]));
     const roles=Object.fromEntries(socialSubjects.map(([id,,type])=>[id,type]));
     const mark=id=>H.clubs[id]?`<span class="md-social-crest">${c.crest(id)}</span>`:avatar(c,names[id],null,`tl-social-avatar tl-social-${id}`);
-    const entries=feedEntries(c), topics=['Matchday','Club','Academy','Premier Division'], query=c.ui.postSearch||'';
+    const entries=feedEntries(c), topics=['Matchday','Club','Academy','Ligue 1'], query=c.ui.postSearch||'';
     const filter=[['all','Latest'],['following','Following'],['news','News'],['post','Supporters'],['saved','Saved']];
     const posts=entries.filter(e=>(mode==='all'||mode===e.type||mode==='following'&&following.includes(e.author)||mode==='saved'&&prefs.saved.includes(e.key))&&(!c.ui.feedTopic||e.topic===c.ui.feedTopic)&&U.textMatch(query,names[e.author],e.title,e.copy,e.topic)).map(e=>{
       const on=prefs.likes.includes(e.key), saved=prefs.saved.includes(e.key);
@@ -189,7 +189,7 @@
     c.render();
   }
   function moments(c) {
-    c.show('Key moments · Eastvale v Riverside',`<p>Starter-season match report. No replay footage is stored for this result.</p><ol class="cc-moments">${C.matchReport.goals.map(([time,id,copy])=>`<li><b>${time}′</b><div>${player(id)}<p>${esc(copy)}</p></div></li>`).join('')}</ol>${fixture(C.reportFixture,'Full match report','outline')}`);
+    c.show('Key moments · Nantes v Rennes',`<p>Starter-season match report. No replay footage is stored for this result.</p><ol class="cc-moments">${C.matchReport.goals.map(([time,id,copy])=>`<li><b>${time}′</b><div>${player(id)}<p>${esc(copy)}</p></div></li>`).join('')}</ol>${fixture(C.reportFixture,'Full match report','outline')}`);
   }
   const inboxView={
     title:'Inbox',heading:c=>({social:'Social Feed',news:'News',leagues:'Leagues in Focus',world:'Around the World'})[c.r.tab]||'Inbox',tabs:tabs(['messages','Inbox'],['social','Social Feed'],['news','News'],['leagues','Leagues in Focus'],['world','Around the World']),
@@ -221,11 +221,11 @@
       } else if(action.startsWith('feed-'))feedAction(c,action,id);
     else if(action==='moments') moments(c);
       else if(action==='workload') c.show('Training workload',`<p>Team training workload is <b>medium</b>. The sports science team recommends lighter individual sessions for players at high risk.</p>${medicalTable(c)}${link('squad','Medical overview','medical')}`);
-      else if(action==='attend') c.show('Post-match press conference',U.editForm('press','',U.formSelect('response','How do you want to open?', ['Credit the team effort','Praise Fabio Novak','Focus on the next fixture']), 'Answer the press', 'The journalists are waiting at Vale Arena. Choose the tone for your opening answer.'));
+      else if(action==='attend') c.show('Post-match press conference',U.editForm('press','',U.formSelect('response','How do you want to open?', ['Credit the team effort','Praise Fabio Novak','Focus on the next fixture']), 'Answer the press', 'The journalists are waiting at Stade de la Beaujoire. Choose the tone for your opening answer.'));
       else if(action==='delegate-press'){if(c.apply('media','delegated')){c.render();c.note(`${C.namedStaff['Assistant Manager']} will handle the press conference.`);}}
       else if(action==='story') {
         const story=lookup(C.stories,id);if(!story)return;
-        c.show(story.title,`<div class="cc-dialog-story">${imageTile(c,story,true)}</div><p>${esc(story.category)} · Riverside Football Desk</p><ul>${story.bullets.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="cc-actions">${story.message?link('inbox','Read the full update','messages',story.message):league()}</div>`);
+        c.show(story.title,`<div class="cc-dialog-story">${imageTile(c,story,true)}</div><p>${esc(story.category)} · Rennes Football Desk</p><ul>${story.bullets.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="cc-actions">${story.message?link('inbox','Read the full update','messages',story.message):league()}</div>`);
       } else if(action==='league-table') {
         const l=lookup(C.leagues,id);if(l)c.show(l.name,standings(c,`${l.name} standings`,l.id==='premier'?c.standings():l.rows,'focus-table',l.id==='premier'));
       } else if(action==='world-story') {

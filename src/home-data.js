@@ -6,7 +6,7 @@
   const start = at(10, 26, 17, 15);
   const homeId = 'rvr';
   const manager = 'Alex Mercer';
-  const division = 'Touchline Premier Division';
+  const division = 'Ligue 1';
   const local = [
     ['wst', 'Westhaven', '#28608d', '#f3e4a5'], ['sby', 'Stonebury', '#9a263f', '#f6dee3'],
     ['brk', 'Brockley FC', '#21395b', '#e4c272'], ['ard', 'Arden City', '#2d7849', '#e1f2d8'],
@@ -19,7 +19,7 @@
   const f = (date, venue, opponent, comp, score = null, stage = '') => ({
     id: `${new Date(date).toISOString().slice(0, 10)}-${opponent}`, date, venue, opponent, comp, score, stage
   });
-  // Riverside scores are always first here. Views put the host on the left when
+  // Rennes scores are always first here. Views put the host on the left when
   // presenting a match report. Historical fixtures do not open the live engine.
   const fixtures = [
     f(at(7, 13), 'A', 'mer', 'FR', [2, 2]),

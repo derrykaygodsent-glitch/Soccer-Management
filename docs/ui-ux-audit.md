@@ -185,7 +185,7 @@ There is no image or texture layer in the clubhouse at all, just flat planes on 
 
 - **Material:** one dark material with a subtle noise/grain layer (2-3% opacity SVG noise, tiled) and a soft top-light gradient. Cards stop being opaque rectangles and become *planes* separated by light, not by borders.
 - **Depth:** two elevations only, *field* (content) and *plate* (things you can act on). Hover raises 1 px + 2% brightness. No drop shadows on every card.
-- **Colour discipline:** club colour drives the accent per-screen (Riverside blue/gold) while **lime stays the "you can act" signal only**. Right now lime is nav-current, primary button, chart fill, meter, tab underline and text accent simultaneously, which spends the whole attention budget in one place.
+- **Colour discipline:** club colour drives the accent per-screen (Rennes blue/gold) while **lime stays the "you can act" signal only**. Right now lime is nav-current, primary button, chart fill, meter, tab underline and text accent simultaneously, which spends the whole attention budget in one place.
 - **Typography:** Barlow Condensed is doing all the work and it's the right instinct, push further. Display numbers (scores, ratings, prices, dates) at 28-44 px condensed tabular; body at 13-14 px Inter; micro-labels 11 px uppercase +0.12 em tracking, nowhere below 11 px. One accent italic for editorial copy (press, terrace, season book).
 - **Photography:** use the existing club imagery as *room headers* (a 180 px band behind each workspace title, 12% opacity, masked), so moving from Squad → Medical → Finances changes the light. That alone will kill 80% of the "dashboard" feeling.
 - **Signature surfaces** (the things people screenshot): the matchday pitch HUD, the tactics board, the player record, the processing calendar, the season book. Spend the boldness there and keep everything else quiet.
@@ -235,7 +235,7 @@ Scoring: **Hierarchy** (can I tell what matters), **Legibility** (can I read it 
 
 **Problems:** it's a **9-11 click funnel before first value**, and the country step is a browsing surface (5 continents, dozens of countries, four dossier sections each) inserted *in the middle* of a setup wizard, people will wander and forget they were setting up. Defaults are invisible (name empty, age 28, job "Unemployed"). The Appearance step's eleven pickers are a wall of small tiles. Progress isn't shown as a stepper.
 
-**Would look better:** a **three-step wizard with a visible stepper**, (1) *Who are you* (name, portrait, nationality as a searchable flag list with a "randomise" die), (2) *Where do you start* (Apply/Found), (3) *Confirm*, with a **"Quick start: Riverside"** button on step 1 that skips everything and drops you in the dugout. Move the world guide out of the funnel into an optional "Explore the world" link (it's reference material, and it's already good enough to be its own screen). Show a persistent `Step 1 of 3` and a live manager card that updates as you choose.
+**Would look better:** a **three-step wizard with a visible stepper**, (1) *Who are you* (name, portrait, nationality as a searchable flag list with a "randomise" die), (2) *Where do you start* (Apply/Found), (3) *Confirm*, with a **"Quick start: Rennes"** button on step 1 that skips everything and drops you in the dugout. Move the world guide out of the funnel into an optional "Explore the world" link (it's reference material, and it's already good enough to be its own screen). Show a persistent `Step 1 of 3` and a live manager card that updates as you choose.
 
 `Hierarchy 3 · Legibility 3 · Touch 3 · System 4 · Joy 4`
 
@@ -247,7 +247,7 @@ Scoring: **Hierarchy** (can I tell what matters), **Legibility** (can I read it 
 
 **Problems:** 18 items at 11.75 px is a wall (see §3.4). Two horizontal strips stacked. Selected state (lime text + dark green fill + dot) is three signals for one state. The sidebar's bottom third is four stacked buttons of near-identical weight (Display, New tab, Main menu, Cloud saves, Manager), five "escape hatches" crowding the most valuable real estate in the product.
 
-**Would look better:** the three-tier rail from §3.4; hub icons that are *pictorial* (a pitch, a shirt, a trophy, a briefcase, a ledger); current-hub accent as a 2 px edge line, not a filled pill; entity chips in the header (`Riverside FC · 2026/27` as one clickable club chip rather than a sidebar card); one "system" menu (☰) holding settings/fullscreen/new tab/cloud, so the escape hatches stop competing with navigation.
+**Would look better:** the three-tier rail from §3.4; hub icons that are *pictorial* (a pitch, a shirt, a trophy, a briefcase, a ledger); current-hub accent as a 2 px edge line, not a filled pill; entity chips in the header (`Rennes · 2026/27` as one clickable club chip rather than a sidebar card); one "system" menu (☰) holding settings/fullscreen/new tab/cloud, so the escape hatches stop competing with navigation.
 
 `Hierarchy 3 · Legibility 3 · Touch 2 · System 3 · Joy 2`
 

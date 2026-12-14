@@ -91,7 +91,7 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  function openStagedLeagueMatch(){
   const Season=g.TLSeasonState, Calendar=g.TLSeasonCalendar, key=`${Season.key}.career-bridge`;
   const storage={getItem(name){return localStorage.getItem(name===Season.key?key:name);},setItem(name,value){return localStorage.setItem(name===Season.key?key:name,value);},removeItem(name){return localStorage.removeItem(name===Season.key?key:name);}};
-  // The staged Riverside season has its own ledger. Resetting only this bridge
+  // The staged Rennes season has its own ledger. Resetting only this bridge
   // ledger guarantees that the first player-facing league entry always opens
   // at Tactical Meeting, while the active career save remains untouched.
   try{storage.removeItem(Season.key);}catch{}

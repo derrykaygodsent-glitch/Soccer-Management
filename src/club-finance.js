@@ -14,7 +14,7 @@
     <section><h3>Scouting budget</h3><strong>${H.money(f.scouting)}</strong></section><section><h3>Adjust budgets</h3>${budgetButtons(c)}${c.s.budgetShift?`<p>Local adjustment: ${c.s.budgetShift>0?'+':''}${H.money(c.s.budgetShift)} p/w</p>`:''}</section></aside>`;
   }
   function ffp(c,detail=false){
-    return `<section class="cc-ffp"><h2 class="cc-title">Financial Fair Play progress</h2><div class="cc-grid2">${C.ffp.map(r=>`<article><h3>${esc(r.name)} 2026/27</h3><p><span aria-hidden="true">✓</span> Riverside are on course to meet the regulations for the current period.</p>${detail?`<p>Estimated headroom: <strong>${H.millions(r.margin)}</strong></p>`:''}</article>`).join('')}</div>${detail?'<p class="cc-muted">Starter-season assessment. Draft offers, board requests and budget reallocations do not move cash or recalculate this forecast.</p>':''}</section>`;
+    return `<section class="cc-ffp"><h2 class="cc-title">Financial Fair Play progress</h2><div class="cc-grid2">${C.ffp.map(r=>`<article><h3>${esc(r.name)} 2026/27</h3><p><span aria-hidden="true">✓</span> Rennes are on course to meet the regulations for the current period.</p>${detail?`<p>Estimated headroom: <strong>${H.millions(r.margin)}</strong></p>`:''}</article>`).join('')}</div>${detail?'<p class="cc-muted">Starter-season assessment. Draft offers, board requests and budget reallocations do not move cash or recalculate this forecast.</p>':''}</section>`;
   }
   const settings = {
     balance:{label:'Overall balance',max:500,min:-400,color:'#ed639a',ticks:[500,200,0,-200,-400]},

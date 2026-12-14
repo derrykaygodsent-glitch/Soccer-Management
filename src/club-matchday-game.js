@@ -34,8 +34,8 @@
   }
   function dispatch(c,r,side,best){
     const f=c.f, club=H.clubs[f.home], away=H.clubs[f.away], outcome=resultLetter(r,side), headline=`${club.name} ${r.goals.join('·')} ${away.name}`;
-    const line=outcome==='Win'?'Riverside saw it out. The away end will remember this one.':outcome==='Defeat'?'A difficult result. On to the next fixture.':'Nothing to separate the sides. Both had chances to take more from it.';
-    const quote=outcome==='Win'&&(f.home===H.homeId)?line.replace('The away end','The Quayside crowd'):line;
+    const line=outcome==='Win'?'Rennes saw it out. The away end will remember this one.':outcome==='Defeat'?'A difficult result. On to the next fixture.':'Nothing to separate the sides. Both had chances to take more from it.';
+    const quote=outcome==='Win'&&(f.home===H.homeId)?line.replace('The away end','The Roazhon crowd'):line;
     return `<div class="tl-match-dispatch"><section class="tl-dispatch-lead">${U.art('supporters')}<div><p class="cc-eyebrow">QUAYSIDE CHRONICLE · FINAL WHISTLE</p><h2>${esc(headline)}</h2><p>${esc(K.club(f.home).stadium)} · ${esc(H.fixtureCompetition(f))}${r.pen?` · ${r.pen.join('·')} on penalties`:''}</p></div></section><div class="tl-dispatch-grid"><section class="ms-panel"><p class="cc-eyebrow">ON THE TERRACE</p><h2>Supporter reaction</h2><blockquote>${esc(quote)}</blockquote></section><section class="ms-panel"><p class="cc-eyebrow">MATCH DESK</p><h2>${esc(best.name)}</h2><p>Player of the match · ${best.rating.toFixed(2)} rating</p><p class="ms-hint">The full report and press request are in your Inbox after the final team talk.</p></section></div></div>`;
   }
   function report(c,r,full,archived=false){

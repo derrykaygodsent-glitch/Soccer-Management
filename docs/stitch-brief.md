@@ -50,9 +50,9 @@ for paperwork.
 Real football with the serial numbers filed off, and a dry sense of humour about
 itself. Nations called **Vasmark, Avrenne, Caltera, Norvenne, Ambara, Kavora,
 Sondala, Zeyra, Ardenia, Costera, Vespara, Kaitan, Soraya, Namsan**. Cities called
-**Nordhavn, Avrinne, Veltorna, Zanara**. Clubs called **Northbridge United, Riverside
-FC, Kingsdown Athletic, Eastvale City, Harbourport Town, Silverlake Wanderers,
-Oakfield Rovers, Cinderlane FC**, and in the districts, clubs with names like
+**Nordhavn, Avrinne, Veltorna, Zanara**. Clubs called **Paris Saint-Germain, Rennes
+FC, Lyon, Nantes, Lens, Strasbourg,
+Toulouse, Monaco**, and in the districts, clubs with names like
 **Bay, Port, Vale, Isvik, Vasmark, Nordhavn**. Newspapers: **The Nordhavn
 Ledger, The Avrinne Sporting Post, Zanara Sports Desk**.
 

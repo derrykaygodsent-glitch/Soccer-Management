@@ -1,4 +1,4 @@
-/* Expanded 2026/27 Riverside starter season. IDs shared by every club view. */
+/* Expanded 2026/27 Rennes starter season. IDs shared by every club view. */
 (function (global) {
   'use strict';
   const node = typeof window === 'undefined';
@@ -123,24 +123,24 @@
   const inbox = [
     ['scout',10,26,17,0,namedStaff['Chief Scout'],'Chief Scout','Scouting','Scouting finished: Lucas Marín','scout',true],
     ['fixture',10,26,16,49,'June Fletcher','Club Secretary','Club','League Cup fixture confirmed','simple',false],
-    ['form',10,26,16,41,'Sam Ellis','Press Officer','Match','FW: Riverside extend their unbeaten start','form',true],
+    ['form',10,26,16,41,'Sam Ellis','Press Officer','Match','FW: Rennes extend their unbeaten start','form',true],
     ['media',10,26,16,33,'Sam Ellis','Press Officer','Media','Post-match press conference about to begin','media',true],
-    ['match',10,26,16,31,'Sam Ellis','Press Officer','Match','FW: Premier Division: Riverside meet expectations in dominant win','match',true],
+    ['match',10,26,16,31,'Sam Ellis','Press Officer','Match','FW: Ligue 1: Rennes meet expectations in dominant win','match',true],
     ['board',10,26,16,0,'Eleanor Voss','Chairperson','Club','Board response: stadium improvement','simple',false],
-    ['fitness',10,26,14,5,namedStaff['Head of Sports Science'],'Head of Sports Science','Injuries','Riverside injury risk update','injury',false],
+    ['fitness',10,26,14,5,namedStaff['Head of Sports Science'],'Head of Sports Science','Injuries','Rennes injury risk update','injury',false],
     ['analysis',10,25,12,15,namedStaff['Head Performance Analyst'],'Head Performance Analyst','Club','October squad report','simple',false],
     ['budget',10,24,10,0,'Nadia Arch','Finance Director','Club','October budget statement','simple',false],
-    ['preview',10,24,8,15,namedStaff['Chief Scout'],'Chief Scout','Scouting','Harbourport Town: opponent preview','simple',false]
+    ['preview',10,24,8,15,namedStaff['Chief Scout'],'Chief Scout','Scouting','Lens: opponent preview','simple',false]
   ].map(([id,m,d,h,min,from,role,category,subject,type,unread])=>({id,date:at(m,d,h,min),from,role,category,subject,type,unread}));
   const journalists = [ ['Stefan Miles','Planet Football','Worldwide','Great respect'], ['Paul Adjei','Touchline Sports','National','Good'], ['Florence Shaw','Saturday Review','National','Great respect'], ['Dina Brooks','The Paris Ledger','Local','Great respect'], ['Jack Hale','The Evening Desk','National','Neutral'] ];
   const stories = [
-    ['injury','Injury update','Riverside lose Lombardi to a hamstring problem','terrace','rvr','fitness','Dani Lombardi will miss the next match','Training load monitored ahead of busy week'],
-    ['cup','League Cup','Cup test awaits Harbourport at Quayside Park','floodlights','hpt','fixture','Riverside preparing for a home draw','Hartley weighs his attacking options'],
-    ['run','Premier Division','Riverside hit four as run goes on','floodlights','rvr','form','Six league wins on the bounce','Riverside are still unbeaten'],
-    ['hat','Premier Division','Novak takes the match ball at Vale Arena',null,'rvr','match','Three goals in another clean-sheet win','Riverside retain the lead'],
-    ['media','Press room','After the whistle: reaction from Eastvale','pressroom','efc','media','Six league wins spark discussion','What the press want to ask'],
-    ['title','Premier Division','Northbridge keep the pressure on',null,'nbu',null,`${leagueGap} points separate the leading pair`,'Their game in hand remains to be played'],
-    ['rank','Premier Division','Oakfield’s defence put to the test',null,'oak',null,'Rovers look to reset after a tough week','The table remains tight behind the leaders'],
+    ['injury','Injury update','Rennes lose Lombardi to a hamstring problem','terrace','rvr','fitness','Dani Lombardi will miss the next match','Training load monitored ahead of busy week'],
+    ['cup','League Cup','Cup test awaits Lens at Roazhon Park','floodlights','hpt','fixture','Rennes preparing for a home draw','Hartley weighs his attacking options'],
+    ['run','Ligue 1','Rennes hit four as run goes on','floodlights','rvr','form','Six league wins on the bounce','Rennes are still unbeaten'],
+    ['hat','Ligue 1','Novak takes the match ball at Stade de la Beaujoire',null,'rvr','match','Three goals in another clean-sheet win','Rennes retain the lead'],
+    ['media','Press room','After the whistle: reaction from Nantes','pressroom','efc','media','Six league wins spark discussion','What the press want to ask'],
+    ['title','Ligue 1','Paris keep the pressure on',null,'nbu',null,`${leagueGap} points separate the leading pair`,'Their game in hand remains to be played'],
+    ['rank','Ligue 1','Toulouse’s defence put to the test',null,'oak',null,'Rovers look to reset after a tough week','The table remains tight behind the leaders'],
     ['scout','Recruitment','The recruitment desk completes its October review',null,'rvr','scout','Latest arrivals on the scouting list','Reports from England and Ghana']
   ].map(([id,category,title,art,club,message,...bullets])=>({id,category,title,art,club,message,bullets}));
   const makeLeague = (id,name,clubs,headlines) => ({id,name,headlines, rows: clubs.map(([name,played,gd,pts,primary],i)=>{ const book=pairOf(name); return {id:`${id}-${i}`,name,short:name.split(' ').slice(0,2).map(s=>s[0]).join('').toUpperCase(), played,gd,pts,primary:book?book[0]:primary,secondary:book?book[1]:'#f2ebdc'}; }).sort((a,b)=>b.pts-a.pts||b.gd-a.gd)});
@@ -158,7 +158,7 @@
   ];
 
   const comps = [
-    { id:'PD',name:H.division,aim:'Win the Premier Division',importance:'Required',status:'Pleased',progress:84,tone:'paper' },
+    { id:'PD',name:H.division,aim:'Win the Ligue 1',importance:'Required',status:'Pleased',progress:84,tone:'paper' },
     { id:'CC',name:H.competition.CC,aim:'Reach the quarter-finals',importance:'Preferred',status:'Pleased',progress:71,tone:'blue' },
     { id:'NC',name:H.competition.NC,aim:'Reach the semi-finals',importance:'Favoured',status:'Reserving judgment',progress:37,tone:'paper' },
     { id:'CS',name:H.competition.CS,aim:'Be competitive in the Community Shield',importance:'Favoured',status:'Passed',progress:100,tone:'violet' },
@@ -166,17 +166,19 @@
   ];
   const continental = [['rvr',3,0,0,9,1],['kgd',2,1,0,7,3],['nbu',2,1,0,5,2],['oak',2,0,1,6,4],['ard',1,1,1,3,4],['brk',1,0,2,4,6],['crl',0,1,2,2,8]].map(([id,w,d,l,gf,ga])=>({id,w,d,l,gf,ga,played:w+d+l,gd:gf-ga,pts:3*w+d}));
   const culture = { board: [ ['Develop players through the academy','Favoured','On course'],['Play attacking football','Favoured','Very pleased'],['Play possession football','Favoured','Pleased'],['Play entertaining football','Favoured','Pleased'],['Maintain sustainable spending','Required','On course'] ],
-    supporters: [ ['Finish above Northbridge United','Required','Pleased'],['Play entertaining football','Favoured','Delighted'],['Give young players a chance','Favoured','On course'],['Win matches at Quayside Park','Preferred','Very pleased'] ] };
+    supporters: [ ['Finish above Paris Saint-Germain','Required','Pleased'],['Play entertaining football','Favoured','Delighted'],['Give young players a chance','Favoured','On course'],['Win matches at Roazhon Park','Preferred','Very pleased'] ] };
   const objectives = [ ['Increase commercial revenue','Required','Pleased'],['Work within the wage budget','Required','On course'],['Use the original transfer budget wisely','Preferred','Satisfied'] ];
   const plan = [comps.map(c => [c.aim,c.importance,c.status,c.id]), ...[
-    ['Qualify for the Continental Cup','Maintain first-team wage structure','Develop two first-team prospects'], ['Challenge for the Premier Division title','Establish an academy graduate in the XI','Grow commercial revenue'],
+    ['Qualify for the Continental Cup','Maintain first-team wage structure','Develop two first-team prospects'], ['Challenge for the Ligue 1 title','Establish an academy graduate in the XI','Grow commercial revenue'],
     ['Win a domestic trophy','Improve the academy facilities','Keep a positive operating balance'], ['Become regular title contenders','Reach the latter stages in Europe','Build a sustainable pathway to the first team']
   ].map(arr => arr.map((name,i) => [name,i===0?'Required':'Preferred','Not judging']))];
-  const club = { nickname:'The Quaysiders', founded:1896, nation:'France', region:'Europe', status:'Professional', chair:'Eleanor Voss',
-    ground: { capacity:43218, surface:'Hybrid grass', condition:'Very good', pitch:'105 m × 68 m', built:1924, tickets:28440, seasonPrice:795, matchPrice:46 },
-    rivals:[['Northbridge derby',['nbu']],['Fierce rivals',['kgd','hpt']],['Other rivals',['oak','efc','swl']]],
-    legacy:[['Legends',[['Nathan Holt','Player'],['Ben Osei','Player'],['Danny Caldwell','Player and manager'],['Vince Parkin','Player']]],['Icons',[['Elijah Morton','Player'],['Frank Wilder','Manager'],['Tomas Lund','Player']]],['Favoured personnel',[[players[leaders.captain].name,'Player'],[players[leaders.forward].name,'Player'],['Mara Bennett','Staff']]]],
-    honours:[['Premier Division','1997/98, 2004/05, 2015/16, 2021/22'],['National Cup','1984, 1998, 2012, 2022'],['League Cup','2005, 2017'],['Community Shield','1998, 2005, 2026']]
+  /* Rennes as it actually is: founded 1901, playing at the Roazhon Park since 1912, and its real
+     honours. The people below are this save's staff and squad, not claims about the club's past. */
+  const club = { nickname:'Les Rouge et Noir', founded:1901, nation:'France', region:'Europe', status:'Professional', chair:'Eleanor Voss',
+    ground: { capacity:29778, surface:'Hybrid grass', condition:'Very good', pitch:'105 m × 68 m', built:1912, tickets:21400, seasonPrice:420, matchPrice:32 },
+    rivals:[['Paris derby',['nbu']],['Fierce rivals',['kgd','hpt']],['Other rivals',['oak','efc','swl']]],
+    legacy:[['Honoured in this save',[['Nathan Holt','Player'],['Ben Osei','Player'],['Danny Caldwell','Player and manager'],['Vince Parkin','Player']]],['Long service',[['Elijah Morton','Player'],['Frank Wilder','Manager'],['Tomas Lund','Player']]],['Favoured personnel',[[players[leaders.captain].name,'Player'],[players[leaders.forward].name,'Player'],['Mara Bennett','Staff']]]],
+    honours:[['Coupe de France','1965, 1971, 2019'],['Trophée des Champions','1971'],['Ligue 2','1956, 1958, 1976, 1983, 1994']]
   };
   const dynamics = [
     { id:'cohesion',name:'Team cohesion',symbol:'tactics',score:92,status:'Excellent',copy:'The players know how to play together and are willing to work for each other.',reasons:['The group has settled into a consistent first-team shape.','The back line is communicating more clearly.','Players are picking up each other’s runs earlier.'] },
@@ -207,7 +209,7 @@
     monthlyProfit:[160,19,3,-12,-327,-179,-46,2,13,22,31,108,-23,-11,0,27,4,7,6,0,21,46,-17,-23.183642],
     monthlyIncome:[84,14,36,42,23,49,97,412,116,151,25,18,28,91,58,20,36,80,331,72,38,16.856408],
     monthlySpend:[19,37,15,19,367,43,36,46,51,62,39,57,29,31,37,24,42,34,89,126,61,40.04005],
-    debt:[['Training ground loan',18400000,920000],['Stadium improvements',9600000,480000]], sponsors:[['Quayside Mutual','Main shirt sponsor',49000000],['Riverlight Energy','Training partner',17500000],['Bluebank Rail','Stadium partner',12300000]]
+    debt:[['Training ground loan',18400000,920000],['Stadium improvements',9600000,480000]], sponsors:[['Rennes Mutual','Main shirt sponsor',49000000],['Ouest Energy','Training partner',17500000],['Bluebank Rail','Stadium partner',12300000]]
   };
   const ffp = ['PD','CC'].map(id=>({ id, name:comps.find(c=>c.id===id).name, result:'On course to pass', margin:id==='PD'?62500000:41200000 }));
   const boardOptions = ['Improve training facilities','Improve youth facilities','Increase scouting budget','Expand the stadium','Increase junior coaching budget'];

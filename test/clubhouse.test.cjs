@@ -31,7 +31,7 @@ test('Home, Schedule and the historical report share one dated fixture list and 
   assert.equal(C.leagues[0].rows,H.standings);
 });
 
-test('first-team roles, leaders and Quick Pick use the deterministic Riverside roster',()=>{
+test('first-team roles, leaders and Quick Pick use the deterministic Rennes roster',()=>{
   assert.deepEqual(C.roster.map(p=>p.id),H.squad.map(p=>p.id));
   const forward=C.players[C.leaders.forward], winger=C.players[C.leaders.winger];
   assert.equal(forward.goals,16); assert.equal(forward.rating,8.38);

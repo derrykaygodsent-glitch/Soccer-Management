@@ -18,7 +18,7 @@ test('the kit is the crest, worn: one pair of colours decides both', () => {
   assert.ok(k.number === '#12100f' || k.number === '#f8f3e7', 'the number is one of two inks');
   /* stable for a name, different for another name */
   assert.deepEqual(Crest.kit(name), k);
-  assert.notDeepEqual({ ...Crest.kit('Northbridge United') }, { ...k });
+  assert.notDeepEqual({ ...Crest.kit('Paris Saint-Germain') }, { ...k });
   /* an explicit colour pair wins over the seeded one */
   const red = Crest.kit(name, { primary: '#7d1b22', secondary: '#f2e3cf' });
   assert.equal(red.primary, '#7d1b22');

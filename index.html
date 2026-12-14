@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="a21cf47bd4506ab79953">
+  <meta name="tl-build" content="e05bdf4d26fac8bd6db7">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -1316,7 +1316,7 @@ select{width:100%;min-width:0;border:1px solid #425a48;background:#14100f;color:
 .cc-clause-rail{grid-auto-columns:minmax(170px,1fr)}
 .cc-transfer-total{display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:flex-end;margin-top:auto;padding:8px;background:var(--cc-card);border-radius:6px;font-size:11px}
 
-/* Shared Riverside tactics, profile, editorial and room components. */
+/* Shared Rennes tactics, profile, editorial and room components. */
 .hc-leader-player{display:inline;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;line-height:inherit}
 .hc-leader-player:hover{color:var(--hc-aqua)}
 .md-matchday,.md-profile,.md-calendar,.md-review,.md-dressing,.md-touchline,.md-fixture-view{display:grid;gap:11px;min-width:0;align-content:start}
@@ -19256,8 +19256,8 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
     <section class="fixture-head" aria-label="Fixture">
       <div class="fixture-title">
         <div class="eyebrow"><i></i><b id="fixtureCompetition">Friendly</b><span></span>Match centre</div>
-        <h1 id="fixtureTitle">Quayside Park</h1>
-        <p id="fixtureTeams">Riverside FC <span>vs</span> Northbridge United</p>
+        <h1 id="fixtureTitle">Roazhon Park</h1>
+        <p id="fixtureTeams">Rennes <span>vs</span> Paris Saint-Germain</p>
       </div>
       <button class="button fixture-button" id="btnSetup" type="button"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Match setup</span></button>
     </section>
@@ -19279,7 +19279,7 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
       <div id="pitchwrap" class="pitchwrap">
         <canvas id="pitch" role="img" aria-label="Fixed overhead football pitch. The referee wears an R. The technical areas have M markers for managers and numbered markers for substitutes."></canvas>
         <div class="technical-areas" id="technicalAreas" role="group" aria-label="Pitchside managers and substitutes"></div>
-        <div class="field-stamp" aria-hidden="true"><i></i><span id="stadiumStamp">Quayside Park</span></div>
+        <div class="field-stamp" aria-hidden="true"><i></i><span id="stadiumStamp">Roazhon Park</span></div>
         <div class="pitch-indicator" id="replayIndicator" role="status" hidden><i aria-hidden="true"></i><div><span id="indicatorText">Replay</span><span id="indicatorDetail"></span></div></div>
         <div id="clubWaiting" hidden></div>
         <div class="goal-card" id="goalBanner" hidden>
@@ -19320,7 +19320,7 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
       <div class="team-head">
         <div class="team-title">
           <span class="lineup-crest" id="lineupCrest"></span>
-          <div><div class="team-kicker"><span id="clubLineupLabel">Starting XI</span><span class="team-shape" id="formationLabel">4-3-3</span></div><h2 id="teamTitle">Riverside FC</h2></div>
+          <div><div class="team-kicker"><span id="clubLineupLabel">Starting XI</span><span class="team-shape" id="formationLabel">4-3-3</span></div><h2 id="teamTitle">Rennes</h2></div>
         </div>
         <div class="team-actions">
           <button class="button team-button" id="btnTactics" type="button"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Quick tactics</span></button>
@@ -20585,19 +20585,27 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   const PHANTOM_GIVEN = FIRST.slice(0, 50);
   const PHANTOM_FAMILY = LAST.slice(0, 60);
 
+  /* The starter season is Ligue 1: eight of its real clubs, at their real grounds. The ids are
+     the old invented ones because every fixture, table row and archive entry keys on them. */
   const CLUBS = [
-    { id: 'nbu', name: 'Northbridge United', short: 'NBU', city: 'Northbridge', rep: 88, primary: '#d62839', secondary: '#ffffff', gk: '#7c8cff', stadium: 'The Ironworks', style: 'attack' },
-    { id: 'rvr', name: 'Riverside FC', short: 'RVR', city: 'Riverside', rep: 85, primary: '#1f6fd6', secondary: '#cfe3ff', gk: '#3ddc84', stadium: 'Quayside Park', style: 'possession' },
-    { id: 'kgd', name: 'Kingsdown Athletic', short: 'KGD', city: 'Kingsdown', rep: 82, primary: '#6d28d9', secondary: '#f2e9ff', gk: '#ff7ab6', stadium: 'Crown Meadow', style: 'press' },
-    { id: 'efc', name: 'Eastvale City', short: 'EVC', city: 'Eastvale', rep: 78, primary: '#0ea5a4', secondary: '#063f3e', gk: '#8fe3d9', stadium: 'Vale Arena', style: 'counter' },
-    { id: 'hpt', name: 'Harbourport Town', short: 'HPT', city: 'Harbourport', rep: 74, primary: '#f59e0b', secondary: '#232323', gk: '#7dd3fc', stadium: 'Dockside Road', style: 'direct' },
-    { id: 'swl', name: 'Silverlake Wanderers', short: 'SLW', city: 'Silverlake', rep: 71, primary: '#e2e8f0', secondary: '#111827', gk: '#fb7185', stadium: 'Lakeview Ground', style: 'balanced' },
-    { id: 'oak', name: 'Oakfield Rovers', short: 'OAK', city: 'Oakfield', rep: 68, primary: '#15803d', secondary: '#e9f2e5', gk: '#c084fc', stadium: 'The Acorn', style: 'defend' },
-    { id: 'crl', name: 'Cinderlane FC', short: 'CRL', city: 'Cinderlane', rep: 64, primary: '#334155', secondary: '#f97316', gk: '#a3e635', stadium: 'Ember Lane', style: 'counter' }
+    { id: 'nbu', name: 'Paris Saint-Germain', short: 'PSG', city: 'Paris', rep: 88, primary: '#004170', secondary: '#da291c', gk: '#7c8cff', stadium: 'Parc des Princes', style: 'attack' },
+    { id: 'rvr', name: 'Rennes', short: 'SRFC', city: 'Rennes', rep: 85, primary: '#e23027', secondary: '#000000', gk: '#3ddc84', stadium: 'Roazhon Park', style: 'possession' },
+    { id: 'kgd', name: 'Lyon', short: 'OL', city: 'Lyon', rep: 82, primary: '#ffffff', secondary: '#1b3d7c', gk: '#ff7ab6', stadium: 'Groupama Stadium', style: 'press' },
+    { id: 'efc', name: 'Nantes', short: 'FCN', city: 'Nantes', rep: 78, primary: '#f7d417', secondary: '#0a7d3b', gk: '#8fe3d9', stadium: 'Stade de la Beaujoire', style: 'counter' },
+    { id: 'hpt', name: 'Lens', short: 'RCL', city: 'Lens', rep: 74, primary: '#f5c518', secondary: '#c8102e', gk: '#7dd3fc', stadium: 'Stade Bollaert-Delelis', style: 'direct' },
+    { id: 'swl', name: 'Strasbourg', short: 'RCSA', city: 'Strasbourg', rep: 71, primary: '#009fe3', secondary: '#ffffff', gk: '#fb7185', stadium: 'Stade de la Meinau', style: 'balanced' },
+    { id: 'oak', name: 'Toulouse', short: 'TFC', city: 'Toulouse', rep: 68, primary: '#6d28d9', secondary: '#ffffff', gk: '#c084fc', stadium: 'Stadium de Toulouse', style: 'defend' },
+    { id: 'crl', name: 'Monaco', short: 'ASM', city: 'Monaco', rep: 64, primary: '#e63329', secondary: '#ffffff', gk: '#a3e635', stadium: 'Stade Louis II', style: 'counter' }
   ];
   /* The starter league is one France division: its clubs are local institutions, so their
      squads are mostly France-born with a diaspora from the rest of the world. */
   for (const club of CLUBS) club.nation = club.nation || 'France';
+  /* The club's colours are its own: read them from the crest book rather than the demo palette. */
+  const BOOK = (typeof window === 'undefined' ? require('./world-crests.js') : global.TLWorldCrests);
+  if (BOOK && BOOK.CRESTS) for (const club of CLUBS) {
+    const row = BOOK.CRESTS[club.name];
+    if (row) { club.primary = row[0]; club.secondary = row[1]; }
+  }
 
   // role archetypes: key attributes weighted
   const ARCH = {
@@ -21145,7 +21153,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   const start = at(10, 26, 17, 15);
   const homeId = 'rvr';
   const manager = 'Alex Mercer';
-  const division = 'Touchline Premier Division';
+  const division = 'Ligue 1';
   const local = [
     ['wst', 'Westhaven', '#28608d', '#f3e4a5'], ['sby', 'Stonebury', '#9a263f', '#f6dee3'],
     ['brk', 'Brockley FC', '#21395b', '#e4c272'], ['ard', 'Arden City', '#2d7849', '#e1f2d8'],
@@ -21158,7 +21166,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   const f = (date, venue, opponent, comp, score = null, stage = '') => ({
     id: `${new Date(date).toISOString().slice(0, 10)}-${opponent}`, date, venue, opponent, comp, score, stage
   });
-  // Riverside scores are always first here. Views put the host on the left when
+  // Rennes scores are always first here. Views put the host on the left when
   // presenting a match report. Historical fixtures do not open the live engine.
   const fixtures = [
     f(at(7, 13), 'A', 'mer', 'FR', [2, 2]),
@@ -21257,7 +21265,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
 
 ;
 /* ===== club-data.js ===== */
-/* Expanded 2026/27 Riverside starter season. IDs shared by every club view. */
+/* Expanded 2026/27 Rennes starter season. IDs shared by every club view. */
 (function (global) {
   'use strict';
   const node = typeof window === 'undefined';
@@ -21382,24 +21390,24 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   const inbox = [
     ['scout',10,26,17,0,namedStaff['Chief Scout'],'Chief Scout','Scouting','Scouting finished: Lucas Marín','scout',true],
     ['fixture',10,26,16,49,'June Fletcher','Club Secretary','Club','League Cup fixture confirmed','simple',false],
-    ['form',10,26,16,41,'Sam Ellis','Press Officer','Match','FW: Riverside extend their unbeaten start','form',true],
+    ['form',10,26,16,41,'Sam Ellis','Press Officer','Match','FW: Rennes extend their unbeaten start','form',true],
     ['media',10,26,16,33,'Sam Ellis','Press Officer','Media','Post-match press conference about to begin','media',true],
-    ['match',10,26,16,31,'Sam Ellis','Press Officer','Match','FW: Premier Division: Riverside meet expectations in dominant win','match',true],
+    ['match',10,26,16,31,'Sam Ellis','Press Officer','Match','FW: Ligue 1: Rennes meet expectations in dominant win','match',true],
     ['board',10,26,16,0,'Eleanor Voss','Chairperson','Club','Board response: stadium improvement','simple',false],
-    ['fitness',10,26,14,5,namedStaff['Head of Sports Science'],'Head of Sports Science','Injuries','Riverside injury risk update','injury',false],
+    ['fitness',10,26,14,5,namedStaff['Head of Sports Science'],'Head of Sports Science','Injuries','Rennes injury risk update','injury',false],
     ['analysis',10,25,12,15,namedStaff['Head Performance Analyst'],'Head Performance Analyst','Club','October squad report','simple',false],
     ['budget',10,24,10,0,'Nadia Arch','Finance Director','Club','October budget statement','simple',false],
-    ['preview',10,24,8,15,namedStaff['Chief Scout'],'Chief Scout','Scouting','Harbourport Town: opponent preview','simple',false]
+    ['preview',10,24,8,15,namedStaff['Chief Scout'],'Chief Scout','Scouting','Lens: opponent preview','simple',false]
   ].map(([id,m,d,h,min,from,role,category,subject,type,unread])=>({id,date:at(m,d,h,min),from,role,category,subject,type,unread}));
   const journalists = [ ['Stefan Miles','Planet Football','Worldwide','Great respect'], ['Paul Adjei','Touchline Sports','National','Good'], ['Florence Shaw','Saturday Review','National','Great respect'], ['Dina Brooks','The Paris Ledger','Local','Great respect'], ['Jack Hale','The Evening Desk','National','Neutral'] ];
   const stories = [
-    ['injury','Injury update','Riverside lose Lombardi to a hamstring problem','terrace','rvr','fitness','Dani Lombardi will miss the next match','Training load monitored ahead of busy week'],
-    ['cup','League Cup','Cup test awaits Harbourport at Quayside Park','floodlights','hpt','fixture','Riverside preparing for a home draw','Hartley weighs his attacking options'],
-    ['run','Premier Division','Riverside hit four as run goes on','floodlights','rvr','form','Six league wins on the bounce','Riverside are still unbeaten'],
-    ['hat','Premier Division','Novak takes the match ball at Vale Arena',null,'rvr','match','Three goals in another clean-sheet win','Riverside retain the lead'],
-    ['media','Press room','After the whistle: reaction from Eastvale','pressroom','efc','media','Six league wins spark discussion','What the press want to ask'],
-    ['title','Premier Division','Northbridge keep the pressure on',null,'nbu',null,`${leagueGap} points separate the leading pair`,'Their game in hand remains to be played'],
-    ['rank','Premier Division','Oakfield’s defence put to the test',null,'oak',null,'Rovers look to reset after a tough week','The table remains tight behind the leaders'],
+    ['injury','Injury update','Rennes lose Lombardi to a hamstring problem','terrace','rvr','fitness','Dani Lombardi will miss the next match','Training load monitored ahead of busy week'],
+    ['cup','League Cup','Cup test awaits Lens at Roazhon Park','floodlights','hpt','fixture','Rennes preparing for a home draw','Hartley weighs his attacking options'],
+    ['run','Ligue 1','Rennes hit four as run goes on','floodlights','rvr','form','Six league wins on the bounce','Rennes are still unbeaten'],
+    ['hat','Ligue 1','Novak takes the match ball at Stade de la Beaujoire',null,'rvr','match','Three goals in another clean-sheet win','Rennes retain the lead'],
+    ['media','Press room','After the whistle: reaction from Nantes','pressroom','efc','media','Six league wins spark discussion','What the press want to ask'],
+    ['title','Ligue 1','Paris keep the pressure on',null,'nbu',null,`${leagueGap} points separate the leading pair`,'Their game in hand remains to be played'],
+    ['rank','Ligue 1','Toulouse’s defence put to the test',null,'oak',null,'Rovers look to reset after a tough week','The table remains tight behind the leaders'],
     ['scout','Recruitment','The recruitment desk completes its October review',null,'rvr','scout','Latest arrivals on the scouting list','Reports from England and Ghana']
   ].map(([id,category,title,art,club,message,...bullets])=>({id,category,title,art,club,message,bullets}));
   const makeLeague = (id,name,clubs,headlines) => ({id,name,headlines, rows: clubs.map(([name,played,gd,pts,primary],i)=>{ const book=pairOf(name); return {id:`${id}-${i}`,name,short:name.split(' ').slice(0,2).map(s=>s[0]).join('').toUpperCase(), played,gd,pts,primary:book?book[0]:primary,secondary:book?book[1]:'#f2ebdc'}; }).sort((a,b)=>b.pts-a.pts||b.gd-a.gd)});
@@ -21417,7 +21425,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   ];
 
   const comps = [
-    { id:'PD',name:H.division,aim:'Win the Premier Division',importance:'Required',status:'Pleased',progress:84,tone:'paper' },
+    { id:'PD',name:H.division,aim:'Win the Ligue 1',importance:'Required',status:'Pleased',progress:84,tone:'paper' },
     { id:'CC',name:H.competition.CC,aim:'Reach the quarter-finals',importance:'Preferred',status:'Pleased',progress:71,tone:'blue' },
     { id:'NC',name:H.competition.NC,aim:'Reach the semi-finals',importance:'Favoured',status:'Reserving judgment',progress:37,tone:'paper' },
     { id:'CS',name:H.competition.CS,aim:'Be competitive in the Community Shield',importance:'Favoured',status:'Passed',progress:100,tone:'violet' },
@@ -21425,17 +21433,19 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   ];
   const continental = [['rvr',3,0,0,9,1],['kgd',2,1,0,7,3],['nbu',2,1,0,5,2],['oak',2,0,1,6,4],['ard',1,1,1,3,4],['brk',1,0,2,4,6],['crl',0,1,2,2,8]].map(([id,w,d,l,gf,ga])=>({id,w,d,l,gf,ga,played:w+d+l,gd:gf-ga,pts:3*w+d}));
   const culture = { board: [ ['Develop players through the academy','Favoured','On course'],['Play attacking football','Favoured','Very pleased'],['Play possession football','Favoured','Pleased'],['Play entertaining football','Favoured','Pleased'],['Maintain sustainable spending','Required','On course'] ],
-    supporters: [ ['Finish above Northbridge United','Required','Pleased'],['Play entertaining football','Favoured','Delighted'],['Give young players a chance','Favoured','On course'],['Win matches at Quayside Park','Preferred','Very pleased'] ] };
+    supporters: [ ['Finish above Paris Saint-Germain','Required','Pleased'],['Play entertaining football','Favoured','Delighted'],['Give young players a chance','Favoured','On course'],['Win matches at Roazhon Park','Preferred','Very pleased'] ] };
   const objectives = [ ['Increase commercial revenue','Required','Pleased'],['Work within the wage budget','Required','On course'],['Use the original transfer budget wisely','Preferred','Satisfied'] ];
   const plan = [comps.map(c => [c.aim,c.importance,c.status,c.id]), ...[
-    ['Qualify for the Continental Cup','Maintain first-team wage structure','Develop two first-team prospects'], ['Challenge for the Premier Division title','Establish an academy graduate in the XI','Grow commercial revenue'],
+    ['Qualify for the Continental Cup','Maintain first-team wage structure','Develop two first-team prospects'], ['Challenge for the Ligue 1 title','Establish an academy graduate in the XI','Grow commercial revenue'],
     ['Win a domestic trophy','Improve the academy facilities','Keep a positive operating balance'], ['Become regular title contenders','Reach the latter stages in Europe','Build a sustainable pathway to the first team']
   ].map(arr => arr.map((name,i) => [name,i===0?'Required':'Preferred','Not judging']))];
-  const club = { nickname:'The Quaysiders', founded:1896, nation:'France', region:'Europe', status:'Professional', chair:'Eleanor Voss',
-    ground: { capacity:43218, surface:'Hybrid grass', condition:'Very good', pitch:'105 m × 68 m', built:1924, tickets:28440, seasonPrice:795, matchPrice:46 },
-    rivals:[['Northbridge derby',['nbu']],['Fierce rivals',['kgd','hpt']],['Other rivals',['oak','efc','swl']]],
-    legacy:[['Legends',[['Nathan Holt','Player'],['Ben Osei','Player'],['Danny Caldwell','Player and manager'],['Vince Parkin','Player']]],['Icons',[['Elijah Morton','Player'],['Frank Wilder','Manager'],['Tomas Lund','Player']]],['Favoured personnel',[[players[leaders.captain].name,'Player'],[players[leaders.forward].name,'Player'],['Mara Bennett','Staff']]]],
-    honours:[['Premier Division','1997/98, 2004/05, 2015/16, 2021/22'],['National Cup','1984, 1998, 2012, 2022'],['League Cup','2005, 2017'],['Community Shield','1998, 2005, 2026']]
+  /* Rennes as it actually is: founded 1901, playing at the Roazhon Park since 1912, and its real
+     honours. The people below are this save's staff and squad, not claims about the club's past. */
+  const club = { nickname:'Les Rouge et Noir', founded:1901, nation:'France', region:'Europe', status:'Professional', chair:'Eleanor Voss',
+    ground: { capacity:29778, surface:'Hybrid grass', condition:'Very good', pitch:'105 m × 68 m', built:1912, tickets:21400, seasonPrice:420, matchPrice:32 },
+    rivals:[['Paris derby',['nbu']],['Fierce rivals',['kgd','hpt']],['Other rivals',['oak','efc','swl']]],
+    legacy:[['Honoured in this save',[['Nathan Holt','Player'],['Ben Osei','Player'],['Danny Caldwell','Player and manager'],['Vince Parkin','Player']]],['Long service',[['Elijah Morton','Player'],['Frank Wilder','Manager'],['Tomas Lund','Player']]],['Favoured personnel',[[players[leaders.captain].name,'Player'],[players[leaders.forward].name,'Player'],['Mara Bennett','Staff']]]],
+    honours:[['Coupe de France','1965, 1971, 2019'],['Trophée des Champions','1971'],['Ligue 2','1956, 1958, 1976, 1983, 1994']]
   };
   const dynamics = [
     { id:'cohesion',name:'Team cohesion',symbol:'tactics',score:92,status:'Excellent',copy:'The players know how to play together and are willing to work for each other.',reasons:['The group has settled into a consistent first-team shape.','The back line is communicating more clearly.','Players are picking up each other’s runs earlier.'] },
@@ -21466,7 +21476,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     monthlyProfit:[160,19,3,-12,-327,-179,-46,2,13,22,31,108,-23,-11,0,27,4,7,6,0,21,46,-17,-23.183642],
     monthlyIncome:[84,14,36,42,23,49,97,412,116,151,25,18,28,91,58,20,36,80,331,72,38,16.856408],
     monthlySpend:[19,37,15,19,367,43,36,46,51,62,39,57,29,31,37,24,42,34,89,126,61,40.04005],
-    debt:[['Training ground loan',18400000,920000],['Stadium improvements',9600000,480000]], sponsors:[['Quayside Mutual','Main shirt sponsor',49000000],['Riverlight Energy','Training partner',17500000],['Bluebank Rail','Stadium partner',12300000]]
+    debt:[['Training ground loan',18400000,920000],['Stadium improvements',9600000,480000]], sponsors:[['Rennes Mutual','Main shirt sponsor',49000000],['Ouest Energy','Training partner',17500000],['Bluebank Rail','Stadium partner',12300000]]
   };
   const ffp = ['PD','CC'].map(id=>({ id, name:comps.find(c=>c.id===id).name, result:'On course to pass', margin:id==='PD'?62500000:41200000 }));
   const boardOptions = ['Improve training facilities','Improve youth facilities','Increase scouting budget','Expand the stadium','Increase junior coaching budget'];
@@ -21637,7 +21647,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     make(date('2026-10-26',19,45),'nbu','wst','PD'),
     make(date('2026-10-27',14),'mer','kgd','PD')
   ];
-  // Continue the published fixture list with Riverside's outstanding home and away league dates.
+  // Continue the published fixture list with Rennes's outstanding home and away league dates.
   const used=new Set(base.filter(f=>f.comp==='PD').map(f=>`${f.home}:${f.away}`));
   let n=0;
   const remaining=H.standings.map(r=>r.id).filter(x=>x!==R);
@@ -21650,7 +21660,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   }
   base.push(clubFixture({id:'2027-07-26-hpt',date:date('2027-07-26',15),venue:'H',opponent:'hpt',comp:'FR',stage:'Pre-season'}));
   // A circle schedule yields one home and one away meeting per opponent.
-  // Pin Riverside's pre-announced fixtures to their actual dates, and fill
+  // Pin Rennes's pre-announced fixtures to their actual dates, and fill
   // each of those same rounds with the corresponding background pairings.
   const pairOrder=['crt','kgd','efc','oak','crl','hpt','swl','wst','sby','brk','ard','dun','ash','red','val','nbu','elm','lyd','mer'];
   const rounds=new Map(), circle=[R,...pairOrder];
@@ -21743,7 +21753,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
 
 ;
 /* ===== season-state.js ===== */
-/* Riverside's local season ledger. Only the active date can open a match session. */
+/* Rennes's local season ledger. Only the active date can open a match session. */
 (function(global){
   'use strict';
   const node=typeof window==='undefined', H=node?require('./home-data.js'):global.TLHomeData, C=node?require('./club-data.js'):global.TLClubData, K=node?require('./season-calendar.js'):global.TLSeasonCalendar, M=node?require('./matchday-data.js'):global.TLMatchdayData;
@@ -21752,19 +21762,19 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   const asst=C.namedStaff['Assistant Manager'], phys=C.namedStaff['Head of Sports Science'];
   const scheduled=[
     mail('load-review',date('2026-10-27',10),phys,'Head of Sports Science','Injuries','Approve the cup-week training load',`${C.players.rvr_12.name} and ${C.players.rvr_14.name} are carrying a heavy workload. We need your decision before assigning Wednesday’s sessions. Individual recovery improves their condition for Friday.`,[['light','Give at-risk players recovery','Individual recovery added for the at-risk players.'],['normal','Keep the planned sessions','All available players will follow the main group.']],true),
-    mail('staff-cup',date('2026-10-28',9),asst,'Assistant Manager','Club','Coaches’ meeting: priorities for Harbourport','We can use the last slot on Thursday to work on first contact at set pieces or rehearse our response to a direct attack. Pick a focus in the coaches’ meeting.',[['set','Rehearse set-piece delivery','Set pieces added to Thursday’s programme.'],['shape','Rehearse defensive shape','Defensive shape added to Thursday’s programme.']],true),
-    mail('press-cup',date('2026-10-28',14,15),'Sam Ellis','Press Officer','Media','Confirm the pre-match press appearance','The press want to ask about Friday’s cup tie. Please give us a line to publish, or send the assistant in your place.',[['respect','“We respect their threat.”','You told the press Riverside will respect Harbourport’s threat.'],['confidence','“We’ll take the game to them.”','You backed Riverside to take the game to Harbourport.'],['delegate','Send Elliot Marsh','Elliot Marsh will handle the press conference.']],true),
-    mail('board-cup',date('2026-10-28',16),'Eleanor Voss','Chairperson','Club','Board meeting: the Quayside cup allocation','We can hold a block of seats for community groups or release it for general sale. Let me know which you prefer.',[['community','Reserve seats for community groups','The board reserved a community allocation for Friday.'],['sale','Release them for general sale','The board opened the remaining allocation for general sale.']]),
-    mail('cup-observations',date('2026-10-29',12),'Iona Wallace','Performance Analyst','Scouting','Harbourport: protect the space behind the back line','Harbourport’s first pass often goes long. Keep a covering defender close to the second ball, and use width to move their two banks apart.'),
-    mail('cup-logistics',date('2026-10-29',16),'June Fletcher','Club Secretary','Club','Friday’s match arrangements','The tie kicks off at 19:45 at Quayside Park. The tactical meeting takes place before team submission. A draw after 90 minutes goes straight to penalties.'),
-    mail('cup-reminder',date('2026-10-30',11),asst,'Assistant Manager','Match','Tactical meeting at Quayside Park','We’ll discuss our expected opposition and your selection before the teams are submitted.')
+    mail('staff-cup',date('2026-10-28',9),asst,'Assistant Manager','Club','Coaches’ meeting: priorities for Lens','We can use the last slot on Thursday to work on first contact at set pieces or rehearse our response to a direct attack. Pick a focus in the coaches’ meeting.',[['set','Rehearse set-piece delivery','Set pieces added to Thursday’s programme.'],['shape','Rehearse defensive shape','Defensive shape added to Thursday’s programme.']],true),
+    mail('press-cup',date('2026-10-28',14,15),'Sam Ellis','Press Officer','Media','Confirm the pre-match press appearance','The press want to ask about Friday’s cup tie. Please give us a line to publish, or send the assistant in your place.',[['respect','“We respect their threat.”','You told the press Rennes will respect Lens’s threat.'],['confidence','“We’ll take the game to them.”','You backed Rennes to take the game to Lens.'],['delegate','Send Elliot Marsh','Elliot Marsh will handle the press conference.']],true),
+    mail('board-cup',date('2026-10-28',16),'Eleanor Voss','Chairperson','Club','Board meeting: the Roazhon cup allocation','We can hold a block of seats for community groups or release it for general sale. Let me know which you prefer.',[['community','Reserve seats for community groups','The board reserved a community allocation for Friday.'],['sale','Release them for general sale','The board opened the remaining allocation for general sale.']]),
+    mail('cup-observations',date('2026-10-29',12),'Iona Wallace','Performance Analyst','Scouting','Lens: protect the space behind the back line','Lens’s first pass often goes long. Keep a covering defender close to the second ball, and use width to move their two banks apart.'),
+    mail('cup-logistics',date('2026-10-29',16),'June Fletcher','Club Secretary','Club','Friday’s match arrangements','The tie kicks off at 19:45 at Roazhon Park. The tactical meeting takes place before team submission. A draw after 90 minutes goes straight to penalties.'),
+    mail('cup-reminder',date('2026-10-30',11),asst,'Assistant Manager','Match','Tactical meeting at Roazhon Park','We’ll discuss our expected opposition and your selection before the teams are submitted.')
   ];
   const copy=v=>JSON.parse(JSON.stringify(v));
   const stages=['meeting','selection','briefing','news','preTalk','preview','live','half','halfTalk','full','fullTalk'];
   const maxTicks=300000;
   const optionalPosts=(f,r)=>{
     const rival=H.clubs[f.opponent].name, score=r.goals.join('·'), home=f.home===H.homeId, won=(r.pen||r.goals)[home?0:1]>(r.pen||r.goals)[home?1:0], tie=r.goals[0]===r.goals[1]&&!r.pen;
-    const posts=[mail(`result-${f.id}`,K.finish(f),'Sam Ellis','Press Officer','Match',`Full time: ${H.clubs[f.home].name} ${score} ${H.clubs[f.away].name}`,`Riverside ${tie?'drew with':won?'beat':'lost to'} ${rival}${r.pen?` on penalties (${r.pen.join('·')})`:''}. The staff report includes match statistics, key events and player ratings.`),
+    const posts=[mail(`result-${f.id}`,K.finish(f),'Sam Ellis','Press Officer','Match',`Full time: ${H.clubs[f.home].name} ${score} ${H.clubs[f.away].name}`,`Rennes ${tie?'drew with':won?'beat':'lost to'} ${rival}${r.pen?` on penalties (${r.pen.join('·')})`:''}. The staff report includes match statistics, key events and player ratings.`),
       mail(`press-${f.id}`,K.finish(f)+10*6e4,'Sam Ellis','Press Officer','Media',`Press reaction requested: ${rival}`,`The media are asking for a response to the ${score} result. You can give a quote or let Elliot Marsh speak for the club.`,[['team','Credit the work of the team','You told reporters the team’s work was the focus.'],['next','Turn attention to the next fixture','You told reporters attention now turns to the next fixture.'],['delegate','Send Elliot Marsh','Elliot Marsh spoke for the club.']])];
     const hurt=r.players[home?0:1].filter(p=>Number.isInteger(p.injury)&&p.injury>0);
     if(hurt.length)posts.push(mail(`injury-${f.id}`,K.finish(f)+7*6e4,C.namedStaff['Head Physio'],'Head Physio','Injuries',`Medical update after ${rival}`,hurt.map(p=>`${p.name} took a knock and is expected to return on ${H.calendar(day(K.finish(f))+p.injury*DAY).date}.`).join(' ')));
@@ -21783,9 +21793,9 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     const agenda=[...scheduled.filter(m=>day(m.date)===day(at)&&m.date>s.now),...mailEvents];
     const session=(h,min,label,desc,kind='training')=>({time:day(at)+h*HOUR+min*6e4,label,desc,kind});
     const work=d==='2026-10-26'?[session(9,30,'Match preparation','Set plays and shape')]
-      :d==='2026-10-27'?[session(9,30,'Recovery','First team · North Quayside'),session(13,30,'Rest','Individual recovery')]
+      :d==='2026-10-27'?[session(9,30,'Recovery','First team · La Piverdière'),session(13,30,'Rest','Individual recovery')]
       :d==='2026-10-28'?[session(9,30,'Endurance','First team · On-pitch'),session(13,30,s.answers['load-review']==='light'?'Individual recovery':'Resistance','Strength & conditioning')]
-      :d==='2026-10-29'?[session(9,30,'Quickness','First team · North Quayside'),session(15,0,s.answers['staff-cup']==='set'?'Set-piece rehearsal':s.answers['staff-cup']==='shape'?'Defensive shape':'Match preparation','Tactical session')]
+      :d==='2026-10-29'?[session(9,30,'Quickness','First team · La Piverdière'),session(15,0,s.answers['staff-cup']==='set'?'Set-piece rehearsal':s.answers['staff-cup']==='shape'?'Defensive shape':'Match preparation','Tactical session')]
       :f?[session(10,30,'Match preparation','First team · Tactical review')]
       :last?[session(9,30,'Recovery','Post-match recovery'),session(13,30,'Rest','First team')]
       :next&&day(next.date)===day(at)+DAY?[session(10,0,'Match preparation','Shape and set pieces'),session(14,0,next.venue==='A'?'Travel':'Team briefing','Staff & first team','staff')]
@@ -25701,18 +25711,18 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     const s=report.stats[side], a=report.stats[1-side], diff=s.xG-a.xG, gd=report.goals[side]-report.goals[1-side];
     if(report.minutes===90){
       const {pen,goals}=report, decided=(pen||goals)[side]-(pen||goals)[1-side];
-      const exchange=`Riverside took ${s.shots} ${s.shots===1?'shot':'shots'} (${s.xG.toFixed(2)} xG) and conceded ${a.shots} (${a.xG.toFixed(2)} xG).`;
-      if(pen)return {title:'Decided from the spot',copy:`${exchange} Neither side was ahead after 90 minutes. ${decided>0?'Riverside held their nerve in the shootout.':'The opposition won the shootout.'}`};
-      if(gd>0)return {title:diff>0?'Chances turned into a result':'Clinical when it mattered',copy:`${exchange} ${gd===1?'A one-goal margin made the difference.':`Riverside finished ${gd} goals clear.`}`};
+      const exchange=`Rennes took ${s.shots} ${s.shots===1?'shot':'shots'} (${s.xG.toFixed(2)} xG) and conceded ${a.shots} (${a.xG.toFixed(2)} xG).`;
+      if(pen)return {title:'Decided from the spot',copy:`${exchange} Neither side was ahead after 90 minutes. ${decided>0?'Rennes held their nerve in the shootout.':'The opposition won the shootout.'}`};
+      if(gd>0)return {title:diff>0?'Chances turned into a result':'Clinical when it mattered',copy:`${exchange} ${gd===1?'A one-goal margin made the difference.':`Rennes finished ${gd} goals clear.`}`};
       if(gd<0)return {title:'Review the chances conceded',copy:`${exchange} ${diff>.25?'The better chance quality did not show on the scoreboard.':'The staff will review the moments that put the defence under pressure.'}`};
       return {title:'Nothing between the sides on the scoreline',copy:`${exchange} The result was level at the final whistle.`};
     }
     if(!s.shots)return {title:'Create a route into the box',copy:'We haven’t taken a shot. Get a runner beyond the ball and give the carrier a passing option between the lines.',hint:'Look for Support and Attack duties in different lanes.',shape:'run'};
     if(a.xG>s.xG+.25&&a.onTarget>0)return {title:'Protect the space in behind',copy:`They’ve put ${a.onTarget} ${a.onTarget===1?'shot':'shots'} on target and lead the chance quality ${a.xG.toFixed(2)} to ${s.xG.toFixed(2)}. Keep a spare defender and close down the first pass.`,hint:'A deeper line or a holding midfielder can help.',shape:'deep'};
     if(s.shots>=3&&s.xG/s.shots<.11)return {title:'Work a better shooting angle',copy:`Our ${s.shots} attempts produced ${s.xG.toFixed(2)} xG. The shot volume is there, but passes across the box could create clearer chances.`,hint:'Avoid rushing low-value attempts.',shape:'build'};
-    if(diff>.19&&gd<=0)return {title:'Keep creating the same chances',copy:`Riverside have the higher xG (${s.xG.toFixed(2)} to ${a.xG.toFixed(2)}), but the score hasn’t followed. Keep getting into those positions.`,hint:'Keep options available ahead of the ball.',shape:'run'};
-    if(gd>0)return {title:'Keep control of the next phase',copy:`Riverside lead by ${gd}. We’ve created ${s.onTarget} on-target ${s.onTarget===1?'attempt':'attempts'} and conceded ${a.onTarget}. Keep the midfield connected rather than chasing the game.`,hint:'Use the ball to keep the opposition moving.',shape:'build'};
-    return {title:'The margins are still narrow',copy:`Riverside have ${s.shots} attempts to their ${a.shots}, with ${s.xG.toFixed(2)} xG to ${a.xG.toFixed(2)}. Make the next opportunity count.`,hint:'Stay compact without the ball and offer width in possession.',shape:'press'};
+    if(diff>.19&&gd<=0)return {title:'Keep creating the same chances',copy:`Rennes have the higher xG (${s.xG.toFixed(2)} to ${a.xG.toFixed(2)}), but the score hasn’t followed. Keep getting into those positions.`,hint:'Keep options available ahead of the ball.',shape:'run'};
+    if(gd>0)return {title:'Keep control of the next phase',copy:`Rennes lead by ${gd}. We’ve created ${s.onTarget} on-target ${s.onTarget===1?'attempt':'attempts'} and conceded ${a.onTarget}. Keep the midfield connected rather than chasing the game.`,hint:'Use the ball to keep the opposition moving.',shape:'build'};
+    return {title:'The margins are still narrow',copy:`Rennes have ${s.shots} attempts to their ${a.shots}, with ${s.xG.toFixed(2)} xG to ${a.xG.toFixed(2)}. Make the next opportunity count.`,hint:'Stay compact without the ball and offer width in possession.',shape:'press'};
   }
   function shootout(m,f){
     if(f.comp!=='LC'||m.teams[0].score!==m.teams[1].score)return null;
@@ -25732,13 +25742,13 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   }
   function tacticalAssessment(m,side){
     const team=m.teams[side],other=m.teams[1-side],metrics=m.tacticalMetrics||{},avg=phase=>{const x=metrics.phase?.[phase]?.[side]||{distance:0,samples:0};return x.samples?+(x.distance/x.samples).toFixed(2):null;},slotsById=new Map(team.slots.map(s=>[s.player.id,s])),players=team.players.filter(p=>p.appeared).map(p=>{const s=slotsById.get(p.id)||{},a=p.assignment||{},def=a.defense||a,att=a.attack||a;return {id:p.id,name:p.name,position:s.position||def.pos||null,attackPosition:s.attackPosition||att.pos||null,defenseRole:def.name||s.engineJob?.[0]||s.job?.[0]||null,attackRole:att.name||s.attackJob?.[0]||null,defenseFit:Number.isFinite(def.skill)?+clamp(def.skill,0,1).toFixed(3):null,attackFit:Number.isFinite(att.skill)?+clamp(att.skill,0,1).toFixed(3):null,defenseFamiliarity:Number.isFinite(def.familiarity)?+def.familiarity.toFixed(3):null,attackFamiliarity:Number.isFinite(att.familiarity)?+att.familiarity.toFixed(3):null,duty:def.duty||s.job?.[2]||null,attackDuty:att.duty||s.attackJob?.[2]||null,instructions:s.instructions||a.instructions||{},condition:+(p.cond*100).toFixed(1)};}),weak=players.filter(p=>[p.defenseFit,p.attackFit].some(Number.isFinite)&&Math.min(...[p.defenseFit,p.attackFit].filter(Number.isFinite))<.65).map(p=>({id:p.id,name:p.name,role:(p.defenseFit!=null&&p.attackFit!=null?(p.defenseFit<=p.attackFit?p.defenseRole:p.attackRole):p.defenseFit!=null?p.defenseRole:p.attackRole)||null,fit:Math.min(...[p.defenseFit,p.attackFit].filter(Number.isFinite))})),rotations=players.filter(p=>p.attackPosition&&p.position&&p.attackPosition!==p.position).map(p=>({id:p.id,name:p.name,from:p.position,to:p.attackPosition,role:p.attackRole})),changes=(metrics.changes||[]).filter(x=>x.team===side).map(x=>({tick:x.tick,minute:x.minute,change:x.change})),opponentAdjustments=(metrics.changes||[]).filter(x=>x.team!==side).map(x=>({tick:x.tick,minute:x.minute,change:x.change})),xg=team.stats.xG||0,against=other.stats.xG||0,signal=metrics.pressSignals?.[side]||0,engagement=metrics.pressEngagements?.[side]||0,recoveries=metrics.pressRecoveries?.[side]||0,defensiveActions=metrics.defensiveActions?.[side]||0,coverSamples=metrics.defensiveSamples?.[side]||0,coverSupported=metrics.coverSupported?.[side]||0,attackError=avg('attack'),defenseError=avg('defense'),recommendations=[];
-    if(against>xg+.2)recommendations.push({action:'Protect the space in front of the back line',reason:`The opposition created ${against.toFixed(2)} xG against Riverside’s ${xg.toFixed(2)} from recorded shots.`});
+    if(against>xg+.2)recommendations.push({action:'Protect the space in front of the back line',reason:`The opposition created ${against.toFixed(2)} xG against Rennes’s ${xg.toFixed(2)} from recorded shots.`});
     if((metrics.phase?.attack?.[side]?.samples||0)>=22&&(attackError??0)>10)recommendations.push({action:'Review attacking distances and support lanes',reason:`Observed attacking shape was an average ${attackError.toFixed(1)} metres from its phase anchors across ${metrics.phase.attack[side].samples} player observations; anchor distance is a model proxy, not a quality score.`});
     if(signal>=10&&engagement<signal*.35)recommendations.push({action:'Reconsider the press trigger or line of engagement',reason:`Among ${signal} trigger-eligible samples, the nearest presser came within 5.5m ${engagement} times; this is a proximity proxy, not a measure of press success.`});
     if(coverSamples>=20&&coverSupported/coverSamples<.35)recommendations.push({action:'Keep a covering player behind the first presser',reason:`The cover-position heuristic was met in ${coverSupported} of ${coverSamples} defensive samples (${Math.round(100*coverSupported/coverSamples)}%); it measures spacing, not whether a chance was prevented.`});
     if(weak.length)recommendations.push({action:'Review role demands for the low-fit assignments',reason:`${weak.length} active role assignment(s) had a modelled fit below 65%; the player-by-player list records the actual fit values.`});
     if(opponentAdjustments.length)recommendations.push({action:'Respond to the opposition’s in-match tactical changes',reason:`The engine recorded ${opponentAdjustments.length} opposition tactical adjustment(s) during this match.`});
-    if(!recommendations.length)recommendations.push({action:'Keep the current plan under review',reason:`The recorded shot model produced ${xg.toFixed(2)} xG for Riverside and ${against.toFixed(2)} against; the final score is assessed separately.`});
+    if(!recommendations.length)recommendations.push({action:'Keep the current plan under review',reason:`The recorded shot model produced ${xg.toFixed(2)} xG for Rennes and ${against.toFixed(2)} against; the final score is assessed separately.`});
     return {plan:{defensiveShape:team.tactics.formation,attackingShape:team.tactics.attackFormation||team.tactics.tactical?.attackFormation||'Same as defensive shape',mentality:team.tactics.mentality,press:team.tactics.press,line:team.tactics.line,pressTrigger:team.tactics.club?.trigger||'Always available'},evidence:{observed:{label:'Observed match events',shots:team.stats.shots,goals:team.score,passesReleased:team.stats.passes,substitutions:team.subsUsed||0},calculated:{label:'Calculated simulation metrics',xG:+xg.toFixed(2),opponentXG:+against.toFixed(2),attackAnchorErrorMetres:attackError,defenseAnchorErrorMetres:defenseError},estimated:{label:'Estimated tactical interpretations',recommendations:recommendations.length,proxyMeasures:['shape anchor distance','press proximity','cover spacing']}},execution:{attackAnchorErrorMetres:attackError,defenseAnchorErrorMetres:defenseError,attackObservations:metrics.phase?.attack?.[side]?.samples||0,defenseObservations:metrics.phase?.defense?.[side]?.samples||0,rotations,press:{triggerEligibleSamples:signal,nearestWithin5_5m:engagement,recoveriesWithin3sOfSignal:recoveries},cover:{supportedSamples:coverSupported,samples:coverSamples,supportRate:coverSamples?+(coverSupported/coverSamples).toFixed(3):null,tackleAndInterceptionActions:defensiveActions},roleDifficulty:weak,players,changes,opponentCommandsLogged:opponentAdjustments,measurementNotes:{shape:'Mean Euclidean distance to phase anchors, sampled every 0.5 seconds; positional proxy only.',press:'Eligible samples follow the selected trigger; engagement means the nearest assigned presser came within 5.5 metres, a proximity proxy rather than a success measure.',cover:'A teammate behind the nearest presser and within 18 metres of the carrier; spacing heuristic only.'}},planQuality:{forXg:+xg.toFixed(2),againstXg:+against.toFixed(2),chanceBalance:+(xg-against).toFixed(2),basis:'Recorded shot locations and modelled xG; independent of final score'},result:{goals:team.score,opponentGoals:other.score},recommendations};
   }
   function oppositionAnalysis(m,side){const other=1-side,team=m.teams[other],shots=m.shotMap.filter(s=>s.team===other&&s.outcome!=='disallowed'&&s.outcome!=='pending'),central=shots.filter(s=>s.y>=20&&s.y<=48),wide=shots.length-central.length,nearGoal=shots.filter(s=>other===0?s.x>=84:s.x<=21),xg=shots.reduce((n,s)=>n+s.xg,0),tactic=m.tacticalMetrics||{},changes=(tactic.changes||[]).filter(x=>x.team===other).map(x=>({tick:x.tick,minute:x.minute,change:x.change})),recommendations=[];
@@ -27126,7 +27136,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
       const home=K.club(f.home), away=K.club(f.away);
       const scheduled=K.day(s.now)===K.day(ts)&&f.date<=s.now;
       return `<div class="season-match-row${K.isClub(f)?' season-our-match':''}" data-fixture="${f.id}" data-played="${!!r}"><span class="season-match-time"><time>${stamp(f.date)}</time><small>${esc(f.comp)}</small></span><span class="season-host"><b>${esc(home.name)}</b>${c.crest(home.id)}</span><span class="season-result" aria-label="${r?r.goals.join(' to '):'Not played'}"><strong>${r?r.goals.join('-'):'v'}</strong>${r?.pen?`<small>${r.pen.join('·')}p</small>`:''}</span><span class="season-visitor">${c.crest(away.id)}<b>${esc(away.name)}</b></span><span class="season-fixture-status">${r?tag('FT','good'):K.isClub(f)&&scheduled?tag('Your fixture','teal'):tag(scheduled?'In progress':'Scheduled','info')}</span></div>`;
-    }).join(''):empty('No senior fixtures on this date','Training, meetings and new messages appear in the club agenda.')}<footer>${link('schedule','Riverside fixtures','fixtures')}${link('competitions','Competitions','competitions')}${clubDay?.result&&s.results[clubDay.id]?link('inbox','Read match report','messages',`result-${clubDay.id}`):''}</footer></section>${hasTable?`<section class="season-board season-league"><header><div><span class="cc-eyebrow">Completed matches only</span><h2>${league?'Premier Division':H.competition.CC}</h2></div></header>${standings(c,league?H.division:H.competition.CC,league?K.standings(s):K.continentalStandings(s,U.C.continental),'season-table')}</section>`:''}</div>`;
+    }).join(''):empty('No senior fixtures on this date','Training, meetings and new messages appear in the club agenda.')}<footer>${link('schedule','Rennes fixtures','fixtures')}${link('competitions','Competitions','competitions')}${clubDay?.result&&s.results[clubDay.id]?link('inbox','Read match report','messages',`result-${clubDay.id}`):''}</footer></section>${hasTable?`<section class="season-board season-league"><header><div><span class="cc-eyebrow">Completed matches only</span><h2>${league?'Premier Division':H.competition.CC}</h2></div></header>${standings(c,league?H.division:H.competition.CC,league?K.standings(s):K.continentalStandings(s,U.C.continental),'season-table')}</section>`:''}</div>`;
   }
   function agenda(c,s,ts){
     const agenda=S.activities(s,ts), today=K.day(ts)===K.day(s.now);
@@ -27142,7 +27152,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
         d=Number.isFinite(ts)&&ts>=H.start-dayMs*15&&ts<K.end+dayMs*9?ts:now, next=K.next(s), need=S.pending(s);
       const banner=`<div class="season-next"><div class="season-count"><span>${next?'Next fixture':'Season calendar'}</span><strong>${next?K.countdown(now,next.date):'No fixture'}</strong></div>${next?`<div class="season-next-crests">${c.crest(next.home)}<small>v</small>${c.crest(next.away)}</div><div><h2>${esc(H.clubs[next.home].name)} <em>v</em> ${esc(H.clubs[next.away].name)}</h2><p>${esc(H.fixtureCompetition(next))} · ${longDate(next.date)} · ${stamp(next.date)}</p></div>`:'<div><h2>All published fixtures played</h2><p>The calendar remains available through August.</p></div>'}<div class="season-clock-card"><span>${need.length?`${need.length} inbox ${need.length===1?'decision':'decisions'} due`:'Club time'}</span><b>${H.calendar(now).day} · ${H.calendar(now).date}</b></div></div>`;
       const target=c.calendar?.().target;
-      const stops=`<div class="tl-calendar-policy"><span>Stops for required decisions and Riverside matchday.</span>${target!=null?`<span>${tag('Pause: '+H.calendar(target).date,'warn')} ${btn('Clear pause','pause-clear','',{kind:'text'})}</span>`:''}${K.day(d)>K.day(now)&&K.day(d)<=K.end&&K.day(d)!==target?btn('Pause on this date','pause-set',K.day(d),{kind:'outline',icon:'calendar'}):''}</div>`;
+      const stops=`<div class="tl-calendar-policy"><span>Stops for required decisions and Rennes matchday.</span>${target!=null?`<span>${tag('Pause: '+H.calendar(target).date,'warn')} ${btn('Clear pause','pause-clear','',{kind:'text'})}</span>`:''}${K.day(d)>K.day(now)&&K.day(d)<=K.end&&K.day(d)!==target?btn('Pause on this date','pause-set',K.day(d),{kind:'outline',icon:'calendar'}):''}</div>`;
       const rows=K.onDate(s,d), focus=c.r.tab==='fixtures'||rows.some(f=>K.isClub(f)&&!f.result);
       const switcher=`<div class="season-date-actions"><span>${longDate(d)} ${K.day(d)===K.day(now)?tag('Current date','teal'):''}</span><div>${btn('Previous','day-open',K.day(d)-dayMs,{label:'Previous calendar date'})}${btn('Today','day-now','',{kind:'solid'})}${btn('Next','day-open',K.day(d)+dayMs,{label:'Next calendar date'})}</div></div>`;
       return `<div class="season-calendar">${global.TLClubOffice.handover(c)}${banner}${strips(c,s,d)}${switcher}${stops}${focus?fixtures(c,s,d)+agenda(c,s,d):agenda(c,s,d)+(rows.length?fixtures(c,s,d):'')}</div>`;
@@ -27240,7 +27250,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     const tabs=[['overview','Overview'],['instructions','Instructions'],['individual','Player roles & instructions'],['opposition','Opposition'],['pieces','Set Pieces'],['captains','Captains'],['numbers','Squad Numbers']];
     const nav=`<nav class="ms-tabs" aria-label="Team selection">${tabs.map(([id,label])=>cmd(label,'select-tab',id,{pressed:tab===id})).join('')}</nav>`;
     let content='';
-    if(tab==='overview')content=`<div class="ms-select-grid" data-layout="${expanded?'expanded':'compact'}"><section class="ms-panel ms-board"><header><div><span class="cc-eyebrow">Tactics</span><h2>${esc(t.name)}</h2></div>${cmd(expanded?'Compact view':'Expand tactics','layout',expanded?'compact':'expanded',{icon:'i-pitch'})}</header><div class="ms-board-pickers">${field('preset','Preset',M.presets.map((x,i)=>[i,x.name]),t.preset)}${field('form','Out-of-possession formation',M.formationOptions,t.form)}${field('attackFormation','In-possession formation',M.phaseFormationOptions,t.attackFormation)}${field('mentality','Mentality',M.choices.mentality,t.mentality)}</div><div class="ms-phase-toggle">${cmd('Without the ball','select-phase','defense',{pressed:phase==='defense'})}${cmd('In possession','select-phase','attack',{pressed:phase==='attack'})}</div>${pitch(c,phaseSlots,{mode:expanded?'roles':'numbers',label:`Riverside ${phase==='attack'?'attacking':'defensive'} shape ${shownShape}`})}<div class="md-pitch-cap"><span><i></i> ${phase==='attack'?'In-possession shape':'Out-of-possession shape'} </span><span>${esc(shownShape)} · ${esc(t.mentality)}</span></div></section>${roster}</div>`;
+    if(tab==='overview')content=`<div class="ms-select-grid" data-layout="${expanded?'expanded':'compact'}"><section class="ms-panel ms-board"><header><div><span class="cc-eyebrow">Tactics</span><h2>${esc(t.name)}</h2></div>${cmd(expanded?'Compact view':'Expand tactics','layout',expanded?'compact':'expanded',{icon:'i-pitch'})}</header><div class="ms-board-pickers">${field('preset','Preset',M.presets.map((x,i)=>[i,x.name]),t.preset)}${field('form','Out-of-possession formation',M.formationOptions,t.form)}${field('attackFormation','In-possession formation',M.phaseFormationOptions,t.attackFormation)}${field('mentality','Mentality',M.choices.mentality,t.mentality)}</div><div class="ms-phase-toggle">${cmd('Without the ball','select-phase','defense',{pressed:phase==='defense'})}${cmd('In possession','select-phase','attack',{pressed:phase==='attack'})}</div>${pitch(c,phaseSlots,{mode:expanded?'roles':'numbers',label:`Rennes ${phase==='attack'?'attacking':'defensive'} shape ${shownShape}`})}<div class="md-pitch-cap"><span><i></i> ${phase==='attack'?'In-possession shape':'Out-of-possession shape'} </span><span>${esc(shownShape)} · ${esc(t.mentality)}</span></div></section>${roster}</div>`;
     if(tab==='instructions')content=`<div class="ms-instructions-grid">${instructionGroups.map(([name,keys])=>`<section class="ms-panel"><h2>${name}</h2>${keys.map(([key,label])=>field(key,label,M.choices[key],t[key])).join('')}</section>`).join('')}</div>`;
     if(tab==='individual'){const selected=team.xi.find(x=>x.player.id===(ui.tacticalPlayer||team.xi[0]?.player.id))||team.xi[0],id=selected?.player.id,phases=t.phaseJobs?.[id]||{},phase=ui.instructionPhase||'attack',position=phase==='attack'?selected?.attackPosition:selected?.position,choices=Z.choices(position)||[],legacyRole=selected?.job?.[0],defaultJob=M.engineJob(legacyRole,position,selected?.job?.[2])?.[0],job=phases[phase]?.job||defaultJob,duty=phases[phase]?.duty||Z.duty(job,'Support'),instruction=t.playerInstructions?.[id]?.[phase]||{};content=`<div class="ms-instructions-grid"><section class="ms-panel"><h2>Player assignment</h2>${ctl('tactical-player','Player',team.xi.map(x=>[x.player.id,`${x.player.name} · ${x.label}`]),id)}${ctl('instruction-phase','Phase',[['attack','In possession'],['defense','Out of possession']],phase)}${ctl(`phaseRole:${id}:${phase}`,`${phase==='attack'?'In-possession':'Out-of-possession'} role`,choices,job)}${ctl(`phaseDuty:${id}:${phase}`,'Role duty',Z.jobs[job]?.duties||['Support'],duty)}<p class="ms-hint">The same player ID is retained across both shapes. Role fit uses their current attributes and rehearsed positional familiarity.</p></section><section class="ms-panel"><h2>Individual instructions · ${phase==='attack'?'In possession':'Out of possession'}</h2>${Object.entries(Z.individualInstructions).map(([group,items])=>ctl(`individual:${id}:${phase}:${group}`,({position:'Positioning',risk:'Passing risk',shooting:'Shooting',dribbling:'Dribbling',pressing:'Pressing'})[group],items,instruction[group]||'Team default')).join('')}</section></div>`;}
     if(tab==='opposition')content=`<div class="ms-opposition-grid"><section class="ms-panel ms-opposition"><h2>${esc(K.club(opp.club).name)} · Expected XI</h2>${pitch(c,opp.xi,{club:opp.club,mode:'lineup'})}</section>${facts('Opposition set-up',`${opp.shape} · ${K.club(opp.club).style}. This is the expected selection reviewed by ${coach}.`)} </div>`;
@@ -27270,7 +27280,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     const {f,official,our,opposition,side}=c, sides=side?[opposition,our]:[our,opposition];
     const listed=(team,part)=>`<ol class="ms-paper-list">${(part==='xi'?team.xi.map(x=>x.player):team.bench).map(p=>`<li><span>${esc(p.name)} ${p.id===c.a.submitted.sheet.set.captain?'<b>(c)</b>':''}</span><b>${p.num}</b></li>`).join('')}</ol>`;
     const reaction=f.id===H.next.id?c.a.submitted.press:'';
-    return scene('dressing',`<div class="ms-news-grid"><aside class="ms-panel ms-news-note"><span class="cc-eyebrow">Staff reaction to team news</span><h3>${esc(coach)}</h3><p>${esc(our.shape)} from Riverside, against ${esc(opposition.shape)} from ${esc(K.club(opposition.club).name)}.</p><p>${c.our.xi.filter(x=>c.a.submitted.fitness[x.player.id]<91).length?'Monitor the players coming in with heavier legs.':'No starter is carrying an immediate conditioning concern.'}</p>${tag('Lineups confirmed','good')}</aside><section class="ms-official-sheet"><header>${longDate(f.date)} · ${stamp(f.date)} · ${esc(K.club(f.home).stadium)}</header><div class="ms-paper-title">${c.crest(f.home)}<div><strong>OFFICIAL TEAM SHEET</strong><small>${esc(H.fixtureCompetition(f))}</small></div>${c.crest(f.away)}</div><div class="ms-paper-columns">${sides.map(team=>`<article><h2>${esc(K.club(team.club).name)}</h2><p>Manager: ${esc(K.manager(team.club))}</p>${listed(team,'xi')}<h3>Substitutes</h3>${listed(team,'bench')}</article>`).join('')}</div><footer>Referee: <b>${esc(official[0])}</b></footer></section><aside class="ms-panel ms-news-note"><span class="cc-eyebrow">Press office social round-up</span><h3>Quayside Chronicle</h3><p>${esc(our.xi.find(s=>s.role==='ST')?.player.name||our.xi.at(-1).player.name)} starts. The teams are on the official sheet.</p><h3>Riverside Supporters</h3><p>${reaction==='confidence'?'The manager backed this side to take the game to the opposition.':reaction==='respect'?'Respect the opponent, but make them work for every ball.':'Looking forward to seeing what this team can do.'}</p></aside></div>`,'ms-room-scene ms-team-news');
+    return scene('dressing',`<div class="ms-news-grid"><aside class="ms-panel ms-news-note"><span class="cc-eyebrow">Staff reaction to team news</span><h3>${esc(coach)}</h3><p>${esc(our.shape)} from Rennes, against ${esc(opposition.shape)} from ${esc(K.club(opposition.club).name)}.</p><p>${c.our.xi.filter(x=>c.a.submitted.fitness[x.player.id]<91).length?'Monitor the players coming in with heavier legs.':'No starter is carrying an immediate conditioning concern.'}</p>${tag('Lineups confirmed','good')}</aside><section class="ms-official-sheet"><header>${longDate(f.date)} · ${stamp(f.date)} · ${esc(K.club(f.home).stadium)}</header><div class="ms-paper-title">${c.crest(f.home)}<div><strong>OFFICIAL TEAM SHEET</strong><small>${esc(H.fixtureCompetition(f))}</small></div>${c.crest(f.away)}</div><div class="ms-paper-columns">${sides.map(team=>`<article><h2>${esc(K.club(team.club).name)}</h2><p>Manager: ${esc(K.manager(team.club))}</p>${listed(team,'xi')}<h3>Substitutes</h3>${listed(team,'bench')}</article>`).join('')}</div><footer>Referee: <b>${esc(official[0])}</b></footer></section><aside class="ms-panel ms-news-note"><span class="cc-eyebrow">Press office social round-up</span><h3>Rennes Chronicle</h3><p>${esc(our.xi.find(s=>s.role==='ST')?.player.name||our.xi.at(-1).player.name)} starts. The teams are on the official sheet.</p><h3>Rennes Supporters</h3><p>${reaction==='confidence'?'The manager backed this side to take the game to the opposition.':reaction==='respect'?'Respect the opponent, but make them work for every ball.':'Looking forward to seeing what this team can do.'}</p></aside></div>`,'ms-room-scene ms-team-news');
   }
   function preview(c){
     const {f,side,our,opposition,official}=c, sides=side?[opposition,our]:[our,opposition];
@@ -27317,8 +27327,8 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   }
   function dispatch(c,r,side,best){
     const f=c.f, club=H.clubs[f.home], away=H.clubs[f.away], outcome=resultLetter(r,side), headline=`${club.name} ${r.goals.join('·')} ${away.name}`;
-    const line=outcome==='Win'?'Riverside saw it out. The away end will remember this one.':outcome==='Defeat'?'A difficult result. On to the next fixture.':'Nothing to separate the sides. Both had chances to take more from it.';
-    const quote=outcome==='Win'&&(f.home===H.homeId)?line.replace('The away end','The Quayside crowd'):line;
+    const line=outcome==='Win'?'Rennes saw it out. The away end will remember this one.':outcome==='Defeat'?'A difficult result. On to the next fixture.':'Nothing to separate the sides. Both had chances to take more from it.';
+    const quote=outcome==='Win'&&(f.home===H.homeId)?line.replace('The away end','The Roazhon crowd'):line;
     return `<div class="tl-match-dispatch"><section class="tl-dispatch-lead">${U.art('supporters')}<div><p class="cc-eyebrow">QUAYSIDE CHRONICLE · FINAL WHISTLE</p><h2>${esc(headline)}</h2><p>${esc(K.club(f.home).stadium)} · ${esc(H.fixtureCompetition(f))}${r.pen?` · ${r.pen.join('·')} on penalties`:''}</p></div></section><div class="tl-dispatch-grid"><section class="ms-panel"><p class="cc-eyebrow">ON THE TERRACE</p><h2>Supporter reaction</h2><blockquote>${esc(quote)}</blockquote></section><section class="ms-panel"><p class="cc-eyebrow">MATCH DESK</p><h2>${esc(best.name)}</h2><p>Player of the match · ${best.rating.toFixed(2)} rating</p><p class="ms-hint">The full report and press request are in your Inbox after the final team talk.</p></section></div></div>`;
   }
   function report(c,r,full,archived=false){
@@ -27500,7 +27510,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
 
 ;
 /* ===== club-office.js ===== */
-/* Riverside's manager's office, the daily handover and the squad depth board. */
+/* Rennes's manager's office, the daily handover and the squad depth board. */
 (function(global){
   'use strict';
   const U=global.TLClubUI, S=global.TLSeasonState, K=global.TLSeasonCalendar;
@@ -27519,7 +27529,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     const teams=next?[H.clubs[next.home],H.clubs[next.away]]:[];
     const date=next?`${longDate(next.date)} · ${stamp(next.date)}`:'All published fixtures played';
     const ground=next?H.clubs[next.home].stadium:home.stadium;
-    return `<section class="tl-match-hero" aria-label="Next Riverside match">${art('quayside')}
+    return `<section class="tl-match-hero" aria-label="Next Rennes match">${art('quayside')}
       <div class="tl-hero-content"><div class="tl-hero-top"><p class="tl-label"><i></i>${next?'Next match':'Season review'}</p>${next?`<span class="tl-countdown">${esc(K.countdown(s.now,next.date))}</span>`:''}</div>
       <p class="tl-hero-comp" id="homeCompetition">${esc(next?comp(next):H.division)}</p>
       <h2 id="homeFixtureTitle">${next?`${esc(teams[0].name)} <em>v</em><br>${esc(teams[1].name)}`:'Season complete'}</h2>
@@ -27594,7 +27604,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   const pauseCopy={
     manual:['Processing stopped','You stopped the club clock. Continue whenever you’re ready.','stop'],
     decision:['Decision needed','Answer the required Inbox items to move the calendar forward.','mail'],
-    fixture:['Riverside matchday','Open the tactical meeting when you’re ready. Kick-off remains manual.','cup'],
+    fixture:['Rennes matchday','Open the tactical meeting when you’re ready. Kick-off remains manual.','cup'],
     target:['Calendar pause reached','The club clock reached the date you selected.','calendar'],
     end:['Season calendar complete','The final published date has been processed.','check'],
     session:['Match in progress','Finish the current matchday before advancing the calendar.','cup'],
@@ -27627,7 +27637,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   const intro={
     squad:c=>{const ready=C.roster.filter(p=>!S.availability(c.season.value,p.id).out).length;return front('FOOTBALL / REGISTER','First-team register','Review the senior squad, filter by position and compare player attributes.',link('planner','Depth chart','depth',null,'outline'),[['Senior players',C.roster.length],['Available',ready]]);},
     schedule:c=>{const f=K.next(c.season.value);return front('SEASON / FIXTURES','Fixture runway',f?`Next: ${H.clubs[f.opponent].name} · ${longDate(f.date)} · ${stamp(f.date)}`:'Browse the completed season.',link('day','Open Calendar Desk','today',null,'outline'),[['Played',c.fixtures().filter(x=>x.score).length],['To play',c.fixtures().filter(x=>!x.score).length]]);},
-    club:c=>front('CLUB / IDENTITY','Riverside Football Club',`The Quaysiders · Founded ${C.club.founded} · Quayside Park`,link('club','Explore facilities','facilities',null,'outline'),[['Founded',C.club.founded],['Location',home.city]],'quayside'),
+    club:c=>front('CLUB / IDENTITY','Stade Rennais',`Les Rouge et Noir · Founded ${C.club.founded} · Roazhon Park`,link('club','Explore facilities','facilities',null,'outline'),[['Founded',C.club.founded],['Location',home.city]],'quayside'),
     competitions:c=>{const f=K.next(c.season.value);return front('SEASON / COMPETITIONS','Chasing silverware',f?`Next competition: ${comp(f)}.`:'All published fixtures have been played.',link('day','Today’s fixtures','fixtures',null,'outline'),[['Competitions',C.comps.length]],'silverware');},
     vision:c=>front('CLUB / GOVERNANCE','The boardroom','Review the club plan, supporter expectations and outstanding board requests.',link('vision','Review objectives','performance',null,'outline'),[['Requests logged',c.s.board.length]]),
     dynamics:c=>front('FOOTBALL / PEOPLE','Inside the dressing room','Check the squad hierarchy and talk through team priorities.',link('dynamics','Team meeting','meeting',null,'outline'),[['Captain',C.players[c.season.value.plan.set.captain].name]]),
@@ -27747,8 +27757,8 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     return `<div class="md-position-map" role="img" aria-label="Natural position ${esc(p.position)} with nearby secondary positions"><div>${pitchLines()}</div>${[...alt.map(([x,y])=>[x,y,'other']),...main.map(([x,y])=>[x,y,'main'])].map(([x,y,kind])=>`<i class="md-pos-${kind}" style="left:${x}%;top:${y}%"></i>`).join('')}</div>`;
   }
   function profileHero(c,p){
-    const grade=p.playing==='Important Player'?'Important player for Riverside':p.age<=22?'Promising first-team option':'Established first-team player';
-    return `<section class="md-profile-hero" aria-label="Player overview"><div class="md-profile-ident">${avatar(c,p.name,p.id,'cc-avatar-xl')}<div><span class="cc-eyebrow">First team · No. ${p.num}</span><h2>${esc(p.name)}</h2><p>${nation(p.nation)} <span>${esc(C.nation[p.nation])} · ${p.age} years old</span></p><strong>${esc(p.position)}</strong></div></div><div class="md-player-contract">${c.crest(H.homeId)}<div><p class="cc-eyebrow">Contracted to Riverside FC</p><strong>${H.millions(p.value)}</strong><small>Estimated transfer value</small><p>${esc(p.playing)}</p></div></div><div class="md-coach-summary"><span class="md-mini-icon">${icon('search')}</span><div><p class="cc-eyebrow">Coach summary</p>${stars(p.ability)} <b>${esc(grade)}</b><p class="cc-eyebrow">Potential ability</p>${stars(p.potential)}</div></div></section>`;
+    const grade=p.playing==='Important Player'?'Important player for Rennes':p.age<=22?'Promising first-team option':'Established first-team player';
+    return `<section class="md-profile-hero" aria-label="Player overview"><div class="md-profile-ident">${avatar(c,p.name,p.id,'cc-avatar-xl')}<div><span class="cc-eyebrow">First team · No. ${p.num}</span><h2>${esc(p.name)}</h2><p>${nation(p.nation)} <span>${esc(C.nation[p.nation])} · ${p.age} years old</span></p><strong>${esc(p.position)}</strong></div></div><div class="md-player-contract">${c.crest(H.homeId)}<div><p class="cc-eyebrow">Contracted to Rennes</p><strong>${H.millions(p.value)}</strong><small>Estimated transfer value</small><p>${esc(p.playing)}</p></div></div><div class="md-coach-summary"><span class="md-mini-icon">${icon('search')}</span><div><p class="cc-eyebrow">Coach summary</p>${stars(p.ability)} <b>${esc(grade)}</b><p class="cc-eyebrow">Potential ability</p>${stars(p.potential)}</div></div></section>`;
   }
   function core(c,p){
     const ready=S.availability(c.season.value,p.id);
@@ -27773,7 +27783,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   function season(c,p){
     return `<div class="md-player-stat-cards">${card('Recent form',`${formChart(p)}<p class="cc-muted">Last five recorded match ratings</p>`,'md-form-card')}${card('Season stats',table('Season statistics',['Competition','Apps','Gls','Ast','Pass %','PoM','Avg Rat'],[tr(['All competitions',p.appearances,p.goals,p.assists,`${p.pass}%`,p.awards,rank(p.rating)])],'md-player-stats')+`<div class="md-season-ledger">${values([['Appearances',p.appearances],['Goals',p.goals],['Assists',p.assists],['Average rating',p.rating.toFixed(2)]])}</div><div class="cc-actions">${link('squad','Squad stats','stats')}</div>`,'md-season-card')}</div>`;
   }
-  U.views.player={title:'Player Profile',nav:'squad',retainId:true,heading:c=>{const p=profile(c);return `${p.num}. ${p.name}`;},subtitle:c=>`${profile(c).position} · Riverside FC`,tabs:tabs(['overview','Overview'],['attributes','Attributes'],['form','Form & Stats']),
+  U.views.player={title:'Player Profile',nav:'squad',retainId:true,heading:c=>{const p=profile(c);return `${p.num}. ${p.name}`;},subtitle:c=>`${profile(c).position} · Rennes`,tabs:tabs(['overview','Overview'],['attributes','Attributes'],['form','Form & Stats']),
     render(c){const p=profile(c);return `<div class="md-profile" data-player="${p.id}">${workspaceBanner('Player dossier','First-team attributes, availability and recorded form.',link('squad','Squad'))}${profileHero(c,p)}${c.r.tab!=='form'?core(c,p):''}${c.r.tab==='overview'?fitness(c,p):''}${c.r.tab!=='attributes'?season(c,p):''}${c.r.tab==='attributes'?`<p class="md-context-note">Coloured rows highlight ${c.ui.attrFocus==='best'?'attributes rated 16 or higher':c.ui.attrFocus==='none'?'no attributes':'attributes for the player’s best role'}.</p>`:''}</div>`;}
   };
 })(window);
@@ -27954,7 +27964,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   const fixture = (f,label=H.clubs[f.opponent].name,kind='text')=>link('schedule',label,'fixtures',f.id,kind,kind!=='text');
   const footer = body => `<footer class="cc-reader-actions cc-actions">${body}</footer>`;
   const banner = (title,source,content) => `<section class="cc-editorial"><span class="cc-byline">${esc(source)}</span><h2>${esc(title)}</h2>${content}</section>`;
-  const clubMatches = ()=>link('schedule','Riverside fixtures','fixtures',C.reportFixture.id);
+  const clubMatches = ()=>link('schedule','Rennes fixtures','fixtures',C.reportFixture.id);
   const league = ()=>link('competitions','League table','competitions','PD');
   const matchFooter = (f)=>`${fixture(f,'Match report','outline')}${league()}${link('squad','Player stats','stats')}`;
   const selectedMessage = c => lookup(c.mail(),c.r.id)||lookup(c.mail(),c.ui.selected)||lookup(c.mail(),'match');
@@ -27975,18 +27985,18 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   }
   function match(c) {
     const f=C.reportFixture, r=C.matchReport, best=C.players[r.potm];
-    return [`<p class="cc-intro">I’ve attached today’s match report from The Touchline.</p>${banner('Premier Division: Riverside meet expectations in dominant win','The Touchline',
-      `<div class="cc-match-report"><div class="cc-prose"><div class="cc-story-meta"><span>Premier Division</span><span>Attendance: <b>${num(r.attendance)}</b> ${icon('weather')}</span></div><p>Eastvale struggled to contain Riverside at Vale Arena. A hat-trick from ${player(best.id)} made the difference as the visitors recorded a sixth straight league win.</p>
+    return [`<p class="cc-intro">I’ve attached today’s match report from The Touchline.</p>${banner('Ligue 1: Rennes meet expectations in dominant win','The Touchline',
+      `<div class="cc-match-report"><div class="cc-prose"><div class="cc-story-meta"><span>Ligue 1</span><span>Attendance: <b>${num(r.attendance)}</b> ${icon('weather')}</span></div><p>Nantes struggled to contain Rennes at Stade de la Beaujoire. A hat-trick from ${player(best.id)} made the difference as the visitors recorded a sixth straight league win.</p>
       <p>${player(best.id)} opened the scoring in the ${H.ordinal(r.goals[0][0])} minute with a first-time finish. A second arrived five minutes later, this time from the edge of the area.</p>
-      <p>${player(C.leaders.winger)} headed in the third after the interval. ${player(best.id)} completed his hat-trick on ${r.goals[3][0]} minutes, finishing from close range after a low cross.</p><p>The result keeps Riverside ${H.ordinal(1)} in the ${esc(H.division)}, ${C.leagueGap} points clear of Northbridge, who have a match in hand.</p></div>
-      <aside class="cc-report-aside">${score(c,f,true)}<div class="cc-stat-box"><h3>Match stats</h3><div class="cc-rings">${r.stats.slice(0,3).map(x=>statRing(...x)).join('')}</div></div><div class="cc-stat-box"><h3>Player of the match</h3><div class="cc-person">${avatar(c,best.name,best.id)}<div>${player(best.id)}<p class="cc-muted">Riverside FC · ${r.ratings[best.id]} rating</p><p class="cc-good">${r.goals.filter(x=>x[1]===best.id).length} goals</p></div></div></div></aside></div>`)}`,
+      <p>${player(C.leaders.winger)} headed in the third after the interval. ${player(best.id)} completed his hat-trick on ${r.goals[3][0]} minutes, finishing from close range after a low cross.</p><p>The result keeps Rennes ${H.ordinal(1)} in the ${esc(H.division)}, ${C.leagueGap} points clear of Paris, who have a match in hand.</p></div>
+      <aside class="cc-report-aside">${score(c,f,true)}<div class="cc-stat-box"><h3>Match stats</h3><div class="cc-rings">${r.stats.slice(0,3).map(x=>statRing(...x)).join('')}</div></div><div class="cc-stat-box"><h3>Player of the match</h3><div class="cc-person">${avatar(c,best.name,best.id)}<div>${player(best.id)}<p class="cc-muted">Rennes · ${r.ratings[best.id]} rating</p><p class="cc-good">${r.goals.filter(x=>x[1]===best.id).length} goals</p></div></div></div></aside></div>`)}`,
       `${btn('Key moments','moments','',{kind:'solid',icon:'ball'})}${matchFooter(f)}`];
   }
   function formStory(c) {
     const recent=H.form.slice().reverse(), row=H.standings.find(r=>r.id===H.homeId);
-    return [`<p class="cc-intro">I’m forwarding the following news article for your attention.</p>${banner('Riverside hit four as run goes on','Saturday Football',
+    return [`<p class="cc-intro">I’m forwarding the following news article for your attention.</p>${banner('Rennes hit four as run goes on','Saturday Football',
       `<div class="cc-streak-grid"><div class="cc-streak-info"><div class="cc-streak">${c.crest(H.homeId)}<div><strong>${recent.length}</strong><p>matches won in a row</p></div></div><div class="cc-streak-matches">${recent.map(f=>`<button class="cc-streak-row" type="button" data-c-do="fixture" data-c-val="${f.id}"><time>${H.shortDate(f.date)}</time>${clubName(c,f.opponent,`${H.clubs[f.opponent].name} (${f.venue})`)}<strong>${f.score.join('-')}</strong></button>`).join('')}<div class="cc-actions">${clubMatches()}</div></div></div>
-      <div class="cc-prose"><p>Riverside have extended their run of straight wins in the Premier Division to ${recent.length} games following their ${recent[0].score.join('·')} victory at Eastvale City.</p><p>${esc(H.manager)}’s side are unbeaten after ${row.played} matches. They have scored ${row.gf} times, giving them the best attack in the division.</p><p>Attention turns to the League Cup on Friday, when ${esc(H.clubs[H.next.opponent].name)} visit ${esc(H.clubs[H.homeId].stadium)}.</p></div></div>`)}`,
+      <div class="cc-prose"><p>Rennes have extended their run of straight wins in the Ligue 1 to ${recent.length} games following their ${recent[0].score.join('·')} victory at Nantes.</p><p>${esc(H.manager)}’s side are unbeaten after ${row.played} matches. They have scored ${row.gf} times, giving them the best attack in the division.</p><p>Attention turns to the League Cup on Friday, when ${esc(H.clubs[H.next.opponent].name)} visit ${esc(H.clubs[H.homeId].stadium)}.</p></div></div>`)}`,
       `${fixture(H.next,'Next match','outline')}${league()}`];
   }
   function medicalTable(c){
@@ -27995,14 +28005,14 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   function injury(c) {
     const out=C.medical.find(r=>r.status==='Out'), busy=H.fixtures.filter(f=>f.date>=H.next.date&&f.date<H.next.date+7*864e5).length;
     return [`<div class="cc-prose"><p>Our current match load could increase injury risk this week. ${player(out.id)} is out with a ${out.issue.toLowerCase()} and is expected back in ${out.return}.</p><p>${player('rvr_12')} and ${player('rvr_14')} are still available, but I recommend reducing their individual workload during the cup and league run.</p><p>The rest of the squad can continue with the planned sessions. We’ll reassess players after the next fixture.</p></div>
-      <section class="cc-editorial cc-medical-advice"><div class="cc-grid2"><div><h3>${fixture(H.next,'Fixtures')}</h3><b>${busy} matches in 7 days</b><p class="cc-muted">League Cup, Premier Division and Continental Cup</p></div><div><h3>${btn('Training workload','workload','',{kind:'text',arrow:true})}</h3><b>Medium</b><p class="cc-muted">Individual recovery for at-risk players</p></div></div><h3 class="cc-title">Risk assessment</h3>${medicalTable(c)}</section>`,
+      <section class="cc-editorial cc-medical-advice"><div class="cc-grid2"><div><h3>${fixture(H.next,'Fixtures')}</h3><b>${busy} matches in 7 days</b><p class="cc-muted">League Cup, Ligue 1 and Continental Cup</p></div><div><h3>${btn('Training workload','workload','',{kind:'text',arrow:true})}</h3><b>Medium</b><p class="cc-muted">Individual recovery for at-risk players</p></div></div><h3 class="cc-title">Risk assessment</h3>${medicalTable(c)}</section>`,
       `${btn('Training workload','workload','',{kind:'outline'})}${link('medical','Medical Centre')}${link('training','Team training')}${link('squad','Injury table','medical')}${fixture(H.next,'Upcoming fixtures','outline')}`];
   }
   function press(c){
     const f=C.reportFixture;
     const attendees=table('Notable journalists',['Journalist','Influence','Relationship'],C.journalists.map(([name,outlet,influence,relationship])=>tr([`<div class="cc-person">${avatar(c,name)}<div><strong>${esc(name)}</strong><small>${esc(outlet)}</small></div></div>`,esc(influence),`<span class="cc-${relationship==='Neutral'?'muted':'good'}">${esc(relationship)}</span>`])),'press');
-    return [`<p class="cc-intro">A press conference has been called at ${esc(H.clubs[f.opponent].stadium)} after the Premier Division match between ${esc(H.clubs[f.opponent].name)} and Riverside FC.</p>
-      <section class="cc-editorial cc-press-grid"><div class="cc-press-side"><div class="cc-press-art">${art('pressroom')}<div>${icon('cup')}<strong>Post-match<br>press conference</strong></div></div><p class="cc-eyebrow">Premier Division</p><p class="cc-press-pair">${clubName(c,f.opponent)} <span>v</span> ${clubName(c,H.homeId)}</p><hr><h3>Press conference location</h3><p class="cc-icon-text">${icon('stadium')}${esc(H.clubs[f.opponent].stadium)}</p><hr><h3>Journalists expected</h3><strong class="cc-good">${C.journalists.length + 5} journalists</strong><p class="cc-muted">The win has attracted national and international press.</p></div>
+    return [`<p class="cc-intro">A press conference has been called at ${esc(H.clubs[f.opponent].stadium)} after the Ligue 1 match between ${esc(H.clubs[f.opponent].name)} and Rennes.</p>
+      <section class="cc-editorial cc-press-grid"><div class="cc-press-side"><div class="cc-press-art">${art('pressroom')}<div>${icon('cup')}<strong>Post-match<br>press conference</strong></div></div><p class="cc-eyebrow">Ligue 1</p><p class="cc-press-pair">${clubName(c,f.opponent)} <span>v</span> ${clubName(c,H.homeId)}</p><hr><h3>Press conference location</h3><p class="cc-icon-text">${icon('stadium')}${esc(H.clubs[f.opponent].stadium)}</p><hr><h3>Journalists expected</h3><strong class="cc-good">${C.journalists.length + 5} journalists</strong><p class="cc-muted">The win has attracted national and international press.</p></div>
       <div class="cc-press-main"><h3>Notable journalists in attendance</h3>${attendees}<div class="cc-talking"><h3>Likely talking points</h3><ul><li>Your reaction to the match</li><li>Fabio Novak’s hat-trick</li><li>Recent form and team selection</li><li>The upcoming cup tie</li></ul></div></div></section>
       ${c.s.media?`<p class="cc-callout cc-good">${c.s.media==='attended'?'You attended the press conference.':`${esc(C.namedStaff['Assistant Manager'])} handled this press conference.`}</p>`:''}`,
       `${btn('Attend press conference','attend','',{kind:'primary',disabled:!!c.s.media})}${btn('Send assistant','delegate-press','',{disabled:!!c.s.media})}${link('staff','Responsibilities','responsibilities')}`];
@@ -28044,12 +28054,12 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   }
   function news(c,local=false) {
     const current=seasonPosts(c).filter(m=>m.category!=='Scouting');
-    const latest=current.length?`<section class="season-news-updates"><h2>Latest from Riverside</h2>${current.map(m=>`<article><time>${H.shortDate(m.date)}</time>${link('inbox',m.subject,'messages',m.id,'text',false)}</article>`).join('')}</section>`:'';
+    const latest=current.length?`<section class="season-news-updates"><h2>Latest from Rennes</h2>${current.map(m=>`<article><time>${H.shortDate(m.date)}</time>${link('inbox',m.subject,'messages',m.id,'text',false)}</article>`).join('')}</section>`:'';
     const featured=C.stories[0], rest=C.stories.slice(1).filter(s=>!local||s.club===H.homeId);
     const headlines=`<div class="cc-news-lead"><button class="cc-cover-btn" type="button" data-c-do="story" data-c-val="${featured.id}" aria-label="Read ${esc(featured.title)}">${imageTile(c,featured,true)}</button><div><p class="cc-story-meta"><strong>The Big Story</strong> ${esc(featured.category)}</p><h2>${btn(featured.title,'story',featured.id,{kind:'text'})}</h2><ul>${featured.bullets.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div></div>
       <div class="cc-story-grid">${rest.map(s=>`<article class="cc-story-card">${imageTile(c,s)}<div><p class="cc-eyebrow">${esc(s.category)}</p><h3>${btn(s.title,'story',s.id,{kind:'text'})}</h3><ul>${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div></article>`).join('')}</div>`;
-    const side=card('Upcoming events',`<div class="cc-news-events">${c.fixtures().filter(f=>!f.score).slice(0,2).map(f=>`<div>${c.crest(f.opponent)}<div>${fixture(f, f.venue==='H'?`Riverside v ${H.clubs[f.opponent].name}`:`${H.clubs[f.opponent].name} v Riverside`)}<p class="cc-muted">${H.calendar(f.date).long}</p></div></div>`).join('')}</div>
-      <hr><h2 class="cc-title">Manager watch</h2><p class="cc-muted">No recent movements.</p><hr><h2 class="cc-title">Recent transfer activity</h2><div class="cc-news-transfers">${C.transfers.filter(x=>x.status==='Completed').map(t=>`<div>${avatar(c,t.name)}<div><b>${esc(t.name)}</b><small>${esc(t.club)}</small></div><strong>${U.compact(t.fee)}</strong></div>`).join('')}</div><div class="cc-news-fact"><span class="cc-muted">${esc(H.division)}, ${esc(C.club.nation)}</span><p>${esc(C.players[C.leaders.captain].name)} leads the Riverside squad in pass completion with ${C.players[C.leaders.captain].pass}%.</p></div>`, 'cc-news-rail');
+    const side=card('Upcoming events',`<div class="cc-news-events">${c.fixtures().filter(f=>!f.score).slice(0,2).map(f=>`<div>${c.crest(f.opponent)}<div>${fixture(f, f.venue==='H'?`Rennes v ${H.clubs[f.opponent].name}`:`${H.clubs[f.opponent].name} v Rennes`)}<p class="cc-muted">${H.calendar(f.date).long}</p></div></div>`).join('')}</div>
+      <hr><h2 class="cc-title">Manager watch</h2><p class="cc-muted">No recent movements.</p><hr><h2 class="cc-title">Recent transfer activity</h2><div class="cc-news-transfers">${C.transfers.filter(x=>x.status==='Completed').map(t=>`<div>${avatar(c,t.name)}<div><b>${esc(t.name)}</b><small>${esc(t.club)}</small></div><strong>${U.compact(t.fee)}</strong></div>`).join('')}</div><div class="cc-news-fact"><span class="cc-muted">${esc(H.division)}, ${esc(C.club.nation)}</span><p>${esc(C.players[C.leaders.captain].name)} leads the Rennes squad in pass completion with ${C.players[C.leaders.captain].pass}%.</p></div>`, 'cc-news-rail');
     return `${local?'':`<header class="tl-news-mast"><div><p class="tl-label">NEWSROOM / FOOTBALL DESK</p><h2>The Touchline Dispatch</h2></div><time>${esc(H.calendar(c.now).date)}</time></header>`}<div class="cc-news cc-fill">${U.scroll('stories','Football news',latest+headlines,'cc-news-list')}${side}</div>`;
   }
   U.clubNews = news;
@@ -28063,14 +28073,14 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   function world(c){
     return `<div class="cc-grid2 cc-world">${C.leagues.map(l=>card(l.name,`<p class="cc-muted">Leading clubs · 2026/27 snapshot</p>${standings(c,l.name,(l.id==='premier'?c.standings():l.rows).slice(0,5),l.id)}<div class="cc-actions">${btn('View league table','league-table',l.id,{kind:'outline'})}</div>`)).join('')}</div>`;
   }
-  const socialPeople=[['supporters','Riverside Supporters','Supporter group'],['touchline','The Touchline','Football press'],['chronicle','Quayside Chronicle','Local news'],['academy','Riverside Academy','Club account'],['marsh',C.namedStaff['Assistant Manager'],'Riverside staff']];
+  const socialPeople=[['supporters','Rennes Supporters','Supporter group'],['touchline','The Touchline','Football press'],['chronicle','Rennes Chronicle','Local news'],['academy','Rennes Academy','Club account'],['marsh',C.namedStaff['Assistant Manager'],'Rennes staff']];
   const socialSubjects=[...['rvr','hpt','nbu','efc','kgd','oak','swl','crl','wst','sby'].map(id=>[id,H.clubs[id].name,'Club']),...socialPeople];
   const socialRows=[
-    ['post','supporters','26 Oct · 16:55','Six wins in a row. Bring that energy back to Quayside Park for the cup.','form','1.2K'],
+    ['post','supporters','26 Oct · 16:55','Six wins in a row. Bring that energy back to Roazhon Park for the cup.','form','1.2K'],
     ['news','touchline','26 Oct · 16:41','run'],
-    ['post','chronicle','26 Oct · 16:38','Novak takes home the match ball from Vale Arena. That second goal was the pick of the three.','match','846'],
-    ['post','hpt','26 Oct · 16:11','Next stop: Quayside Park. We’ll see you Friday night for the fourth round.','fixture','714'],
-    ['post','academy','26 Oct · 15:20','The Under 21s head to Kingsdown on Wednesday after beating Westhaven.','','391'],
+    ['post','chronicle','26 Oct · 16:38','Novak takes home the match ball from Stade de la Beaujoire. That second goal was the pick of the three.','match','846'],
+    ['post','hpt','26 Oct · 16:11','Next stop: Roazhon Park. We’ll see you Friday night for the fourth round.','fixture','714'],
+    ['post','academy','26 Oct · 15:20','The Under 21s head to Lyon on Wednesday after beating Westhaven.','','391'],
     ['news','rvr','26 Oct · 15:08','cup'],
     ['news','chronicle','25 Oct · 18:07','injury'],
     ['post','marsh','25 Oct · 15:30','A busy week ahead. Every player will have a part to play.','preview','237'],
@@ -28095,7 +28105,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     });
     return [...season,...socialRows.map(([type,author,when,content,id,count],i)=>{
       const story=type==='news'?lookup(C.stories,content):null;
-      return {key:`post-${i}`,type,author,when,title:story?.title||'',copy:story?.bullets[0]||content,story,mail:id,count,topic:author==='academy'?'Academy':content==='cup'||id==='fixture'||id==='match'?'Matchday':author==='nbu'?'Premier Division':'Club'};
+      return {key:`post-${i}`,type,author,when,title:story?.title||'',copy:story?.bullets[0]||content,story,mail:id,count,topic:author==='academy'?'Academy':content==='cup'||id==='fixture'||id==='match'?'Matchday':author==='nbu'?'Ligue 1':'Club'};
     })];
   }
   function social(c){
@@ -28103,7 +28113,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     const names=Object.fromEntries(socialSubjects.map(([id,name])=>[id,name]));
     const roles=Object.fromEntries(socialSubjects.map(([id,,type])=>[id,type]));
     const mark=id=>H.clubs[id]?`<span class="md-social-crest">${c.crest(id)}</span>`:avatar(c,names[id],null,`tl-social-avatar tl-social-${id}`);
-    const entries=feedEntries(c), topics=['Matchday','Club','Academy','Premier Division'], query=c.ui.postSearch||'';
+    const entries=feedEntries(c), topics=['Matchday','Club','Academy','Ligue 1'], query=c.ui.postSearch||'';
     const filter=[['all','Latest'],['following','Following'],['news','News'],['post','Supporters'],['saved','Saved']];
     const posts=entries.filter(e=>(mode==='all'||mode===e.type||mode==='following'&&following.includes(e.author)||mode==='saved'&&prefs.saved.includes(e.key))&&(!c.ui.feedTopic||e.topic===c.ui.feedTopic)&&U.textMatch(query,names[e.author],e.title,e.copy,e.topic)).map(e=>{
       const on=prefs.likes.includes(e.key), saved=prefs.saved.includes(e.key);
@@ -28134,7 +28144,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     c.render();
   }
   function moments(c) {
-    c.show('Key moments · Eastvale v Riverside',`<p>Starter-season match report. No replay footage is stored for this result.</p><ol class="cc-moments">${C.matchReport.goals.map(([time,id,copy])=>`<li><b>${time}′</b><div>${player(id)}<p>${esc(copy)}</p></div></li>`).join('')}</ol>${fixture(C.reportFixture,'Full match report','outline')}`);
+    c.show('Key moments · Nantes v Rennes',`<p>Starter-season match report. No replay footage is stored for this result.</p><ol class="cc-moments">${C.matchReport.goals.map(([time,id,copy])=>`<li><b>${time}′</b><div>${player(id)}<p>${esc(copy)}</p></div></li>`).join('')}</ol>${fixture(C.reportFixture,'Full match report','outline')}`);
   }
   const inboxView={
     title:'Inbox',heading:c=>({social:'Social Feed',news:'News',leagues:'Leagues in Focus',world:'Around the World'})[c.r.tab]||'Inbox',tabs:tabs(['messages','Inbox'],['social','Social Feed'],['news','News'],['leagues','Leagues in Focus'],['world','Around the World']),
@@ -28166,11 +28176,11 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
       } else if(action.startsWith('feed-'))feedAction(c,action,id);
     else if(action==='moments') moments(c);
       else if(action==='workload') c.show('Training workload',`<p>Team training workload is <b>medium</b>. The sports science team recommends lighter individual sessions for players at high risk.</p>${medicalTable(c)}${link('squad','Medical overview','medical')}`);
-      else if(action==='attend') c.show('Post-match press conference',U.editForm('press','',U.formSelect('response','How do you want to open?', ['Credit the team effort','Praise Fabio Novak','Focus on the next fixture']), 'Answer the press', 'The journalists are waiting at Vale Arena. Choose the tone for your opening answer.'));
+      else if(action==='attend') c.show('Post-match press conference',U.editForm('press','',U.formSelect('response','How do you want to open?', ['Credit the team effort','Praise Fabio Novak','Focus on the next fixture']), 'Answer the press', 'The journalists are waiting at Stade de la Beaujoire. Choose the tone for your opening answer.'));
       else if(action==='delegate-press'){if(c.apply('media','delegated')){c.render();c.note(`${C.namedStaff['Assistant Manager']} will handle the press conference.`);}}
       else if(action==='story') {
         const story=lookup(C.stories,id);if(!story)return;
-        c.show(story.title,`<div class="cc-dialog-story">${imageTile(c,story,true)}</div><p>${esc(story.category)} · Riverside Football Desk</p><ul>${story.bullets.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="cc-actions">${story.message?link('inbox','Read the full update','messages',story.message):league()}</div>`);
+        c.show(story.title,`<div class="cc-dialog-story">${imageTile(c,story,true)}</div><p>${esc(story.category)} · Rennes Football Desk</p><ul>${story.bullets.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="cc-actions">${story.message?link('inbox','Read the full update','messages',story.message):league()}</div>`);
       } else if(action==='league-table') {
         const l=lookup(C.leagues,id);if(l)c.show(l.name,standings(c,`${l.name} standings`,l.id==='premier'?c.standings():l.rows,'focus-table',l.id==='premier'));
       } else if(action==='world-story') {
@@ -28225,7 +28235,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
       const cls=active?'cc-selected-fixture':f.comp==='FR'?'cc-friendly-row':f.comp==='LC'||f.comp==='CC'||f.comp==='CS'?'cc-cup-row':'';
       return `<tr class="${cls}" data-fixture-row="${f.id}"><td><button class="cc-fixture-button" type="button" data-c-go="schedule" data-c-tab="fixtures" data-c-id="${f.id}" aria-label="${esc(H.clubs[f.opponent].name)}, ${H.calendar(f.date).date}${f.id===K.next(c.season.value)?.id?', next match':''}"${active?' aria-current="true"':''}><span class="cc-fixture-bullet ${f.id===K.next(c.season.value)?.id?'cc-next-fixture':''}"></span>${week(f.date)}, ${H.shortDate(f.date)}/${String(new Date(f.date).getUTCFullYear()).slice(-2)}</button></td><td>${stamp(f.date)}</td><td>${clubName(c,f.opponent,`${H.clubs[f.opponent].name}`)}<small class="cc-fixture-venue-mobile">${f.venue}</small></td><td>${['LC','CC','CS'].includes(f.comp)?`<span role="img" aria-label="Televised">${icon('tv')}</span>`:''}</td><td title="${{H:'Home',A:'Away',N:'Neutral'}[f.venue]}">${f.venue}</td><td><span class="cc-fixture-result"><i class="cc-result-dot cc-${U.resultColor(f.pen||f.score)}"></i>${f.score?f.score.join('-'):f.id===K.next(c.season.value)?.id?'Next':f.planned?'Draft':'·'}</span></td><td>${esc(comp)}</td></tr>`;
     }).join('')}</tbody>`).join('');
-    return rows.length?U.scroll('fixtures','First-team fixtures',`<table class="cc-table cc-fixtures-table"><caption class="hc-sr">Riverside schedule, season 2026/27</caption><thead><tr>${columns.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead>${markup}</table>`,'cc-table-wrap'):empty('No fixtures match these filters','Choose another month or competition.');
+    return rows.length?U.scroll('fixtures','First-team fixtures',`<table class="cc-table cc-fixtures-table"><caption class="hc-sr">Rennes schedule, season 2026/27</caption><thead><tr>${columns.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead>${markup}</table>`,'cc-table-wrap'):empty('No fixtures match these filters','Choose another month or competition.');
   }
   function reportRows(c,f){
     if(f.id!==C.matchReport.fixtureId) return '';
@@ -28236,8 +28246,8 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     if(!f)return card('Fixture detail',empty('Select a fixture','Choose a visible date to inspect the match.'),'cc-fixture-detail');
     const done=f.score, report=f.id===C.matchReport.fixtureId, actual=c.season.value.results[f.id], next=f.id===K.next(c.season.value)?.id, opponent=H.clubs[f.opponent];
     const upcoming=next?`<div class="cc-forecast">${values([['Opponent manager',K.manager(f.opponent)],['Kick-off',stamp(f.date)],['Availability',`${C.roster.filter(p=>!global.TLMatchdayData.avail(c.now,c.season.value.injuries).some(q=>q.id===p.id)).length} out`]])}</div>`:f.planned?'<p class="cc-callout">Planned friendly · Not confirmed or playable.</p>':'';
-    const ratings = report ? `<hr><h3 class="cc-eyebrow">Riverside player ratings</h3><div class="cc-line-ratings">${Object.entries(C.matchReport.ratings).map(([id,r])=>`<div>${playerLink(id)} <b>${esc(r)}</b></div>`).join('')}</div>`:'';
-    const body=`<h2 class="cc-title">${esc(opponent.name)} (${f.venue}) · ${esc(timeSpan(f,c.now))}</h2>${score(c,f)}${reportRows(c,f)}<div class="cc-fixture-meta">${icon(f.comp==='FR'?'ball':'cup')}<strong>${esc(H.fixtureCompetition(f))}</strong><p>${H.calendar(f.date).long} · ${stamp(f.date)}</p><p class="cc-icon-text">${icon('stadium')}${esc(stadium(f))}</p>${report?`<p>Attendance: ${num(C.matchReport.attendance)}</p>`:''}</div>${upcoming}${ratings}${actual?`<p class="cc-muted cc-archive-note">${f.pen?`Shootout: ${f.pen.join('-')} (Riverside first).`:'Result recorded at the final whistle.'}</p>`:done&&!report?'<p class="cc-muted cc-archive-note">Archive result from the opening season record.</p>':''}`;
+    const ratings = report ? `<hr><h3 class="cc-eyebrow">Rennes player ratings</h3><div class="cc-line-ratings">${Object.entries(C.matchReport.ratings).map(([id,r])=>`<div>${playerLink(id)} <b>${esc(r)}</b></div>`).join('')}</div>`:'';
+    const body=`<h2 class="cc-title">${esc(opponent.name)} (${f.venue}) · ${esc(timeSpan(f,c.now))}</h2>${score(c,f)}${reportRows(c,f)}<div class="cc-fixture-meta">${icon(f.comp==='FR'?'ball':'cup')}<strong>${esc(H.fixtureCompetition(f))}</strong><p>${H.calendar(f.date).long} · ${stamp(f.date)}</p><p class="cc-icon-text">${icon('stadium')}${esc(stadium(f))}</p>${report?`<p>Attendance: ${num(C.matchReport.attendance)}</p>`:''}</div>${upcoming}${ratings}${actual?`<p class="cc-muted cc-archive-note">${f.pen?`Shootout: ${f.pen.join('-')} (Rennes first).`:'Result recorded at the final whistle.'}</p>`:done&&!report?'<p class="cc-muted cc-archive-note">Archive result from the opening season record.</p>':''}`;
     const actions=`${btn('Past meetings','meetings',f.id,{kind:'outline',arrow:true})}${report?link('inbox','View match report','messages','match'):''}${actual?link('inbox','View match report','messages',`result-${f.id}`):''}${!done&&!f.planned?btn(c.s.reminders.includes(f.id)?'Remove reminder':'Set reminder','reminder',f.id,{kind:'outline',pressed:c.s.reminders.includes(f.id)}):''}${f.planned?btn('Remove draft','delete-friendly',f.id,{kind:'outline'}):''}`;
     return `<aside class="cc-card cc-fixture-detail">${U.scroll('fixture-detail','Selected fixture details',body,'cc-fixture-detail-scroll')}<div class="cc-actions">${actions}</div></aside>`;
   }
@@ -28301,7 +28311,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
         const f=lookup(allFixtures(c),id); if(!f)return;
         const history=c.fixtures().filter(x=>x.id!==f.id&&x.score&&x.opponent===f.opponent&&x.date<=f.date).reverse();
         const previous=f.opponent===H.next.opponent?[...history,...C.lastMeetings.filter(x=>!history.some(y=>y.date===x.date))]:history;
-        c.show(`Past meetings · ${H.clubs[f.opponent].name}`,previous.length?table('Past meetings',['Date','Venue','Riverside score','Competition'],previous.map(x=>tr([H.calendar(x.date).date,x.venue,x.score.join('-'),esc(H.fixtureCompetition(x))])),'meetings'):empty('No result in the starter records'));
+        c.show(`Past meetings · ${H.clubs[f.opponent].name}`,previous.length?table('Past meetings',['Date','Venue','Rennes score','Competition'],previous.map(x=>tr([H.calendar(x.date).date,x.venue,x.score.join('-'),esc(H.fixtureCompetition(x))])),'meetings'):empty('No result in the starter records'));
       } else if(cmd==='plan-friendly'){
         const candidates=Object.values(H.clubs).filter(x=>x.id!==H.homeId).map(x=>[x.id,x.name]);
         const first=Math.max(K.day(c.now)+K.DAY,K.date('2026-10-31')), occupied=new Set(allFixtures(c).map(f=>K.iso(f.date)));
@@ -28352,7 +28362,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     return `<div class="cc-squad cc-fill"><div class="cc-toolbar"><h2 class="cc-title">Players</h2>${select('squadView','Squad table view',[['general','General info'],['attributes','Attributes']],c.ui.squadView||'general')}<span class="cc-spacer"></span>${btn('Quick Pick','quick-pick','balanced',{kind:'solid',icon:'team'})}${select('pickMode','Quick Pick options',[['','Selection options'],['fitness','Prioritise fitness'],['clear','Clear team sheet']], '')}</div>
     ${positionChips(c)}<div class="cc-toolbar cc-squad-filters">${search('q',c.ui.q,'Find a player')}${select('position','Filter positions',[['all','All positions'],...Object.keys(posGroup)],c.ui.position||'all')}${U.check('available','Available only',c.ui.available)}<span class="cc-spacer"></span>${btn('New advice','squad-advice','',{kind:'text',arrow:true})}</div>
     <p class="cc-mobile-table-hint cc-muted">Swipe the table to see all columns.</p>
-    ${rows.length?table('Riverside senior squad',col,rows,'squad',`cc-squad-table${attrs?' cc-attributes':''}`):empty('No players match this selection','Check the lineup slot, availability and position filters.')}
+    ${rows.length?table('Rennes senior squad',col,rows,'squad',`cc-squad-table${attrs?' cc-attributes':''}`):empty('No players match this selection','Check the lineup slot, availability and position filters.')}
     <div class="cc-squad-rules"><details open><summary>Selection and cup fixture rules</summary><p>This is a draft team sheet. Use Club tactics or Team Selection on the fixture date to choose your competitive XI.</p></details><span class="cc-muted">4-3-3 · ${c.s.sheet.slice(0,11).filter(Boolean).length}/11 picked · ${all.length} shown</span>${link('tactics','Club tactics','overview')}</div></div>`;
   }
   function international(c){
@@ -28361,7 +28371,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   }
   function stats(c){
     const rows=filteredRoster(c).map(p=>tr([playerLink(p.id),esc(p.position),p.appearances,p.goals,p.assists,`${p.pass}%`,p.awards,p.yellow,p.redCards,rank(p.rating)]));
-    return card('Player statistics',`<p class="cc-muted">Riverside first team · All competitive fixtures</p><div class="cc-toolbar">${search('statsQ',c.ui.statsQ,'Find a player')}<span class="cc-spacer"></span>${link('inbox','Latest match report','messages',c.mail().find(m=>m.id.startsWith('result-'))?.id||'match')}</div>${rows.length?table('Player statistics',[sortCol(c,'name','Player'),'Position',sortCol(c,'appearances','Apps'),sortCol(c,'goals','Goals'),sortCol(c,'assists','Assists'),sortCol(c,'pass','Pass %'),sortCol(c,'awards','POTM'),sortCol(c,'yellow','YC'),sortCol(c,'redCards','RC'),sortCol(c,'rating','Avg rating')],rows,'squad-stats'):empty('No matching players')}`);
+    return card('Player statistics',`<p class="cc-muted">Rennes first team · All competitive fixtures</p><div class="cc-toolbar">${search('statsQ',c.ui.statsQ,'Find a player')}<span class="cc-spacer"></span>${link('inbox','Latest match report','messages',c.mail().find(m=>m.id.startsWith('result-'))?.id||'match')}</div>${rows.length?table('Player statistics',[sortCol(c,'name','Player'),'Position',sortCol(c,'appearances','Apps'),sortCol(c,'goals','Goals'),sortCol(c,'assists','Assists'),sortCol(c,'pass','Pass %'),sortCol(c,'awards','POTM'),sortCol(c,'yellow','YC'),sortCol(c,'redCards','RC'),sortCol(c,'rating','Avg rating')],rows,'squad-stats'):empty('No matching players')}`);
   }
 
   function medical(c){
@@ -28421,10 +28431,10 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     return `<div class="cc-club-profile">${hero}<div class="cc-profile-grid"><div>${details}${people(c)}${kits}</div><div>${stadium(c)}${rivalries(c)}${legacyBlock}</div></div><div class="cc-actions cc-actions-left">${link('club','Club honours','history')}${link('vision','Board vision','overview')}</div></div>`;
   }
   function facilities(c){
-    return `<div class="cc-grid2">${card('Quayside Park',`<div class="cc-ground-art">${U.art('floodlights')}${c.crest(H.homeId)}</div>${stadium(c)}`)}${card('Training and youth facilities',`${values([['First-team pitches','4'],['Youth facilities','Excellent'],['Junior coaching','Good'],['Youth recruitment','Established'],['Training centre','North Quayside'],['Head of youth development',C.namedStaff['Head of Youth Development']]])}<div class="cc-actions">${link('development','Development Centre','overview')}${link('vision','Board requests','board')}</div>`)}</div>`;
+    return `<div class="cc-grid2">${card('Roazhon Park',`<div class="cc-ground-art">${U.art('floodlights')}${c.crest(H.homeId)}</div>${stadium(c)}`)}${card('Training and youth facilities',`${values([['First-team pitches','4'],['Youth facilities','Excellent'],['Junior coaching','Good'],['Youth recruitment','Established'],['Training centre','North Roazhon'],['Head of youth development',C.namedStaff['Head of Youth Development']]])}<div class="cc-actions">${link('development','Development Centre','overview')}${link('vision','Board requests','board')}</div>`)}</div>`;
   }
   function history(c){
-    return `<div class="cc-grid2">${card('Club honours',table('Club honours',['Competition','Seasons won'],C.club.honours.map(([name,seasons])=>tr([`<span class="cc-icon-text">${icon('cup')}${esc(name)}</span>`,esc(seasons)])),'honours'))}${card('Riverside through the years',`<p>Founded in 1896, Riverside moved into Quayside Park in 1924. Our first National Cup came in 1984, and the club lifted its fourth league title in 2021/22.</p><p class="cc-muted">Current season: Community Shield winners.</p><div class="cc-actions">${link('competitions','Community Shield','competitions','CS')}</div>`)}</div>`;
+    return `<div class="cc-grid2">${card('Club honours',table('Club honours',['Competition','Seasons won'],C.club.honours.map(([name,seasons])=>tr([`<span class="cc-icon-text">${icon('cup')}${esc(name)}</span>`,esc(seasons)])),'honours'))}${card('Rennes through the years',`<p>Founded in 1896, Rennes moved into Roazhon Park in 1924. Our first National Cup came in 1984, and the club lifted its fourth league title in 2021/22.</p><p class="cc-muted">Current season: Community Shield winners.</p><div class="cc-actions">${link('competitions','Community Shield','competitions','CS')}</div>`)}</div>`;
   }
   views.club={
     title:'Club Info',tabs:tabs(['profile','Profile'],['general','General'],['news','News'],['facilities','Facilities'],['affiliates','Affiliates'],['history','History']),
@@ -28434,10 +28444,10 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
       if(c.r.tab==='history')return history(c);
       if(c.r.tab==='news')return U.clubNews(c,true);
       if(c.r.tab==='affiliates')return card('Affiliated clubs',table('Club partnerships',['Club','Agreement','Focus'],[['mer','Development partnership','Senior minutes for academy players'],['brk','Loan partnership','Competitive loan placements']].map(([id,agreement,copy])=>tr([clubName(c,id),agreement,copy])),'affiliates')+`<div class="cc-actions">${link('development','Loan report','loans')}</div>`);
-      return `<div class="cc-grid2">${card('Riverside FC',`${values([['Chairperson',C.club.chair],['Manager',H.manager],['Professional status',C.club.status],['Financial status','Strong'],['Club captain',C.players[c.season.value.plan.set.captain].name],['Stadium',home.stadium]])}${rivalries(c)}`)}${card('First-team record',standings(c,H.division,c.standings().slice(0,5),'club-standings')+`<div class="cc-actions">${link('schedule','Fixtures','fixtures')}${link('competitions','League table','competitions','PD')}</div>`)}</div>`;
+      return `<div class="cc-grid2">${card('Rennes',`${values([['Chairperson',C.club.chair],['Manager',H.manager],['Professional status',C.club.status],['Financial status','Strong'],['Club captain',C.players[c.season.value.plan.set.captain].name],['Stadium',home.stadium]])}${rivalries(c)}`)}${card('First-team record',standings(c,H.division,c.standings().slice(0,5),'club-standings')+`<div class="cc-actions">${link('schedule','Fixtures','fixtures')}${link('competitions','League table','competitions','PD')}</div>`)}</div>`;
     },
     action(c,cmd,id){
-      if(cmd==='kit'&&C.kits[+id])c.show(`${C.kits[+id][0]} kit · Riverside FC`,`<div class="cc-kit-preview">${kit(+id,'cc-kit-large')}</div>`);
+      if(cmd==='kit'&&C.kits[+id])c.show(`${C.kits[+id][0]} kit · Rennes`,`<div class="cc-kit-preview">${kit(+id,'cc-kit-large')}</div>`);
       else if(cmd==='rival'){
         const club=H.clubs[id]; if(!club)return;
         c.show(club.name,`<div class="cc-rival-crest">${c.crest(id)}</div>${values([['Home ground',club.stadium||`${club.name} Ground`],['Division',H.division],['Rivalry',C.club.rivals.find(x=>x[1].includes(id))?.[0]||'Local rival']])}${c.fixtures().filter(f=>f.opponent===id).map(f=>link('schedule',`${H.calendar(f.date).date} · ${H.fixtureCompetition(f)}`,'fixtures',f.id)).join('')}`);
@@ -28447,7 +28457,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
 
   function positionChart(c){
     const history=K.positions(c.season.value), points=history.map((n,i)=>`${3+i*157/Math.max(19,history.length-1)},${2+n*1.55}`).join(' ');
-    return `<svg class="cc-position-chart" viewBox="0 0 164 37" preserveAspectRatio="none" role="img" aria-label="Premier Division position history: currently ${H.ordinal(history.at(-1))}"><path d="${Array.from({length:33},(_,i)=>`M${2+i*5} 2v32`).join('')} M2 34h160" fill="none" stroke="#74798d" stroke-width=".5"/><polyline points="${points}" fill="none" stroke="#95a6ed" stroke-width="1.3"/></svg>`;
+    return `<svg class="cc-position-chart" viewBox="0 0 164 37" preserveAspectRatio="none" role="img" aria-label="Ligue 1 position history: currently ${H.ordinal(history.at(-1))}"><path d="${Array.from({length:33},(_,i)=>`M${2+i*5} 2v32`).join('')} M2 34h160" fill="none" stroke="#74798d" stroke-width=".5"/><polyline points="${points}" fill="none" stroke="#95a6ed" stroke-width="1.3"/></svg>`;
   }
   const trophy = () => `<svg viewBox="0 0 96 100" class="cc-trophy" role="img" aria-label="Community Shield trophy"><defs><radialGradient id="cc-silver" cx=".38" cy=".28"><stop stop-color="#fff"/><stop offset=".55" stop-color="#c6c8d2"/><stop offset=".8" stop-color="#7d879b"/><stop offset="1" stop-color="#d7dde4"/></radialGradient></defs><circle cx="48" cy="44" r="37" fill="url(#cc-silver)" stroke="#a0a7b3" stroke-width="2"/><circle cx="48" cy="44" r="32" fill="none" stroke="#eef1f7" stroke-width="1.2"/><circle cx="48" cy="44" r="23" fill="#7c86a0" stroke="#fafaff" stroke-width="1.2"/><path d="M48 28 58 32v13c0 8-6 12-10 16-5-4-10-8-10-16V32Z" fill="#e1e4ea"/><circle cx="48" cy="43" r="3.5" fill="#34466b"/><path d="M39 79h18l8 12H31Z" fill="#777f8b"/><path d="M22 91h52v6H22Z" fill="#ced4de"/></svg>`;
   function compFixtures(c,comp){
@@ -28459,10 +28469,10 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     const top=Object.values(S.playerStats(c.season.value)).sort((a,b)=>b.goals-a.goals||b.rating-a.rating)[0];
     const win=H.fixtures.find(f=>f.comp==='CS');
     let body;
-    if(id==='PD')body=`<div class="cc-comp-form"><div><p class="cc-eyebrow">Recent form</p>${form(c.fixtures().filter(f=>f.comp==='PD'&&f.score).slice(-5))}</div><div><p class="cc-eyebrow">League positions</p>${positionChart(c)}</div></div>${standings(c,H.division,c.standings(),'premier',true)}<div class="cc-comp-scorer"><p class="cc-eyebrow">Top goalscorer for Riverside</p><div class="cc-person">${avatar(c,top.name,top.id)}<div>${player(top.id)}<small>${top.goals} goals in all competitions</small></div></div></div>`;
+    if(id==='PD')body=`<div class="cc-comp-form"><div><p class="cc-eyebrow">Recent form</p>${form(c.fixtures().filter(f=>f.comp==='PD'&&f.score).slice(-5))}</div><div><p class="cc-eyebrow">League positions</p>${positionChart(c)}</div></div>${standings(c,H.division,c.standings(),'premier',true)}<div class="cc-comp-scorer"><p class="cc-eyebrow">Top goalscorer for Rennes</p><div class="cc-person">${avatar(c,top.name,top.id)}<div>${player(top.id)}<small>${top.goals} goals in all competitions</small></div></div></div>`;
     else if(id==='CC')body=`<h3 class="cc-comp-phase">League Phase</h3>${standings(c,name,K.continentalStandings(c.season.value,C.continental),'continental',true)}`;
-    else if(id==='CS')body=`<div class="cc-trophy-block"><p>Competition finished on ${H.shortDate(win.date)}/2026</p>${trophy()}<strong>Winner</strong><small>Riverside FC · ${win.score.join('·')} v ${esc(H.clubs[win.opponent].name)}</small></div>`;
-    else body=`<h3 class="cc-comp-phase">${id==='LC'?'Riverside fixtures':'First Round draw'}</h3>${compFixtures(c,comp)}`;
+    else if(id==='CS')body=`<div class="cc-trophy-block"><p>Competition finished on ${H.shortDate(win.date)}/2026</p>${trophy()}<strong>Winner</strong><small>Rennes · ${win.score.join('·')} v ${esc(H.clubs[win.opponent].name)}</small></div>`;
+    else body=`<h3 class="cc-comp-phase">${id==='LC'?'Rennes fixtures':'First Round draw'}</h3>${compFixtures(c,comp)}`;
     const actions=`<div class="cc-actions">${btn('Team stats','comp-team',id,{kind:'outline',arrow:true})}${btn('Player stats','comp-players',id,{kind:'outline',arrow:true})}${btn('Rules','comp-rules',id,{kind:'outline',arrow:true})}${id==='PD'||id==='LC'?link('day','Fixtures & results','fixtures'):''}</div>`;
     return `<section class="cc-comp-card${c.r.id===id?' cc-comp-active':''}" data-comp="${id}"><h2 class="cc-comp-banner cc-comp-${tone}">${pitchCrest(tone)}${esc(name)}</h2><div class="cc-comp-expect"><div><p class="cc-eyebrow">Board expectation</p><strong>${esc(comp.aim)}</strong></div><div><p class="cc-eyebrow">Performance</p>${meter(comp.progress,`${name} performance`)}</div></div>${body}${actions}</section>`;
   }
@@ -28474,10 +28484,10 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
       const comp=lookup(C.comps,id);if(!comp)return;
       const matches=c.fixtures().filter(f=>f.comp===id), results=matches.filter(f=>f.score);
       if(cmd==='comp-team') c.show(`${comp.name} · Team stats`,id==='PD'||id==='CC'?standings(c,comp.name,id==='PD'?c.standings():K.continentalStandings(c.season.value,C.continental),'comp-modal',true):`${values([['Matches',results.length],['Wins',results.filter(x=>U.result(x.pen||x.score)==='W').length],['Goals for',results.reduce((a,x)=>a+x.score[0],0)],['Goals against',results.reduce((a,x)=>a+x.score[1],0)]])}${compFixtures(c,comp)}`);
-      if(cmd==='comp-players') c.show(`${comp.name} · Player stats`,`<p>Riverside’s leaders across all competitive fixtures. See each match report for its individual player statistics.</p>${table('Season leaders',['Category','Player','Value'],S.leaders(c.season.value).map(r=>tr([esc(r.label),player(r.player.id),esc(r.value)])),'comp-players')}${link('squad','Full player statistics','stats')}`);
+      if(cmd==='comp-players') c.show(`${comp.name} · Player stats`,`<p>Rennes’s leaders across all competitive fixtures. See each match report for its individual player statistics.</p>${table('Season leaders',['Category','Player','Value'],S.leaders(c.season.value).map(r=>tr([esc(r.label),player(r.player.id),esc(r.value)])),'comp-players')}${link('squad','Full player statistics','stats')}`);
       if(cmd==='comp-rules'){
-        const text={PD:'Three points for a win and one for a draw. Teams are ranked by points, then goal difference and goals scored.',CC:'Results from the scheduled League Phase fixtures are added to the opening standings.',NC:'A straight knockout competition. Riverside’s entry is not yet on this fixture list.',LC:'Single-match knockout ties. A draw after 90 minutes is settled by a penalty shootout.',CS:'A single-match season opener. The starter season records Riverside as the winner.'}[id];
-        c.show(`${comp.name} · Rules`,`<p>${esc(text)}</p><p>Riverside’s confirmed matches are playable only on their fixture date.</p>${id==='LC'?link('day','Fixtures & results','fixtures'):''}`);
+        const text={PD:'Three points for a win and one for a draw. Teams are ranked by points, then goal difference and goals scored.',CC:'Results from the scheduled League Phase fixtures are added to the opening standings.',NC:'A straight knockout competition. Rennes’s entry is not yet on this fixture list.',LC:'Single-match knockout ties. A draw after 90 minutes is settled by a penalty shootout.',CS:'A single-match season opener. The starter season records Rennes as the winner.'}[id];
+        c.show(`${comp.name} · Rules`,`<p>${esc(text)}</p><p>Rennes’s confirmed matches are playable only on their fixture date.</p>${id==='LC'?link('day','Fixtures & results','fixtures'):''}`);
       }
     }
   };
@@ -28496,8 +28506,8 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     const board=which==='board', completed=c.s.board.length;
     const kind=board?'Board':'Supporters';
     const summary=board?'The board are very pleased with your overall leadership of the team.':'Supporters are delighted with the winning run and the football the team is playing.';
-    const remarks=board?['Pleased with Riverside’s place at the top of the Premier Division.','Very pleased with the 4-0 league win at Eastvale City.','Delighted with the positive atmosphere in the dressing room.']:['Six straight league wins have lifted the mood around Quayside Park.','Fabio Novak’s hat-trick was a highlight of the season so far.','Fans are looking forward to a home cup tie.'];
-    return `<section class="cc-card cc-feedback"><div class="cc-toolbar"><div class="cc-feedback-switch">${btn('Board','feedback','board',{pressed:board,icon:'case'})}${btn('Supporters','feedback','supporters',{pressed:!board,icon:'team'})}</div><span class="cc-spacer"></span>${request(c)}</div><h2>${kind} feedback</h2><p>Compiled by ${board?esc(C.club.chair)+' (Chairperson)':'Riverside Supporters’ Trust'}</p><div class="cc-feedback-grade ${board?'':'cc-feedback-grade-teal'}"><b>${board?'B':'A−'}</b><strong>${esc(summary)}</strong></div>
+    const remarks=board?['Pleased with Rennes’s place at the top of the Ligue 1.','Very pleased with the 4-0 league win at Nantes.','Delighted with the positive atmosphere in the dressing room.']:['Six straight league wins have lifted the mood around Roazhon Park.','Fabio Novak’s hat-trick was a highlight of the season so far.','Fans are looking forward to a home cup tie.'];
+    return `<section class="cc-card cc-feedback"><div class="cc-toolbar"><div class="cc-feedback-switch">${btn('Board','feedback','board',{pressed:board,icon:'case'})}${btn('Supporters','feedback','supporters',{pressed:!board,icon:'team'})}</div><span class="cc-spacer"></span>${request(c)}</div><h2>${kind} feedback</h2><p>Compiled by ${board?esc(C.club.chair)+' (Chairperson)':'Rennes Supporters’ Trust'}</p><div class="cc-feedback-grade ${board?'':'cc-feedback-grade-teal'}"><b>${board?'B':'A−'}</b><strong>${esc(summary)}</strong></div>
       ${objectiveRows(C.culture[which],board?'Board culture':'Supporter culture')}<h3>Notable highlights</h3><ul class="cc-ticks">${remarks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Notable criticism</h3><p>No specific concerns have been raised in the starter snapshot.</p><hr><div class="cc-actions cc-actions-left">${board?btn('Board profile','board-profile','',{kind:'outline',arrow:true}):link('dynamics','Club atmosphere','overview')}</div>${completed?requests(c):''}</section>`;
   }
   views.vision={
@@ -28554,7 +28564,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
         case 'happiness':return card('Squad happiness',`<p class="cc-muted">No dressing-room issues are recorded for the starter squad.</p>${table('Squad happiness',['Player','Influence','Agreed playing time','Happiness'],C.roster.map(p=>tr([playerLink(p.id),leaders.includes(p.id)?'Team leader':'First team',esc(p.playing),tag(p.rating>7.6?'Very happy':'Happy','good')])),'happiness')}`);
         case 'conduct':return card('Current code of conduct',`<p class="cc-muted">Standing expectations for the senior squad. No disciplinary action is applied from this page.</p>${table('Code of conduct',['Incident','Club guideline'],[['Missed training','Staff discussion'],['Repeated lateness','Formal warning'],['Dismissal for violent conduct','Manager review']].map(([a,b])=>tr([a,b])),'conduct')}`);
         case 'meeting':return card('Team meeting',`${c.s.meeting?`<p class="cc-callout cc-good">Last topic noted: ${esc(c.s.meeting)}</p>`:''}${U.editForm('meeting','',U.formSelect('topic','Talking point',C.meetingTopics,c.s.meeting),'Log team meeting','Record a topic for the dressing room. Meeting outcomes aren’t simulated yet.')}`);
-        default:return `<div class="cc-grid2">${card('Team talk feedback',`<p>The group responded well to encouragement following the 4-0 league win at Vale Arena.</p>${c.s.meeting?`<p class="cc-callout">Last meeting topic: ${esc(c.s.meeting)}.</p>`:''}<div class="cc-actions">${link('inbox','Match report','messages','match')}${link('dynamics','Team meeting','meeting')}</div>`)}${dynCards().replace('cc-grid3 cc-dyn-cards','cc-stack cc-dyn-cards')}</div>`;
+        default:return `<div class="cc-grid2">${card('Team talk feedback',`<p>The group responded well to encouragement following the 4-0 league win at Stade de la Beaujoire.</p>${c.s.meeting?`<p class="cc-callout">Last meeting topic: ${esc(c.s.meeting)}.</p>`:''}<div class="cc-actions">${link('inbox','Match report','messages','match')}${link('dynamics','Team meeting','meeting')}</div>`)}${dynCards().replace('cc-grid3 cc-dyn-cards','cc-stack cc-dyn-cards')}</div>`;
       }
     },
     submit(c,cmd,id,data){if(cmd==='meeting'&&c.apply('meeting',data.get('topic'))){c.render();c.note('Team meeting topic saved.');}}
@@ -28569,7 +28579,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     ])),id, 'cc-staff-table'):empty('No staff match this view','Change the filters or shortlist a staff candidate.');
   }
   function comparison(g) {
-    return `<section class="cc-staff-compare"><h3>${esc(g.name)} comparison</h3><p><span class="cc-dot cc-lime"></span> Riverside <span class="cc-dot cc-muted"></span> Division average</p><div class="cc-staff-bars" role="list" aria-label="${esc(g.name)} comparison, scale out of 20">${g.comparison.map(([label,mine,division])=>`<div role="listitem" title="${esc(label)}: Riverside ${mine}, division average ${division}"><div class="cc-staff-bar"><i style="height:${mine*5}%" class="cc-bar-${g.tone}"></i><b style="bottom:${division*5}%"></b></div><span>${esc(label)}</span><span class="hc-sr">Riverside ${mine}, division average ${division}</span></div>`).join('')}</div></section>`;
+    return `<section class="cc-staff-compare"><h3>${esc(g.name)} comparison</h3><p><span class="cc-dot cc-lime"></span> Rennes <span class="cc-dot cc-muted"></span> Division average</p><div class="cc-staff-bars" role="list" aria-label="${esc(g.name)} comparison, scale out of 20">${g.comparison.map(([label,mine,division])=>`<div role="listitem" title="${esc(label)}: Rennes ${mine}, division average ${division}"><div class="cc-staff-bar"><i style="height:${mine*5}%" class="cc-bar-${g.tone}"></i><b style="bottom:${division*5}%"></b></div><span>${esc(label)}</span><span class="hc-sr">Rennes ${mine}, division average ${division}</span></div>`).join('')}</div></section>`;
   }
   function staffGroup(c,g){
     const sum=g.roles.reduce((a,x)=>a+x[1],0), max=g.roles.reduce((a,x)=>a+x[2],0);
@@ -28583,11 +28593,11 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     const fit=S.availability, roster=C.roster;
     const out=roster.filter(p=>fit(s,p.id).out).length;
     const backSoon=roster.filter(p=>{const a=fit(s,p.id);return a.out&&a.returnDate<=s.now+7*86400000;}).length;
-    return `<section class="cc-panel cc-staff-work"><h2 class="cc-title">Staff at work this week</h2><div class="cc-work-rail"><div class="cc-work-card"><span class="cc-resource-icon">${icon('cone')}</span><div><strong>Coaching Team</strong><p>${C.namedStaff['Assistant Manager']} · ${light?'Individual recovery':'Standard first-team programme'} · North Quayside</p><div class="cc-work-note">${roster.length} players on the training pitch</div></div></div><div class="cc-work-card"><span class="cc-resource-icon">${icon('radar')}</span><div><strong>Recruitment Team</strong><p>${C.namedStaff['Chief Scout']} · ${(c.s.focus||[]).length} active scouting focuses</p><div class="cc-work-note">${C.prospects.filter(p=>!(c.s.dismissed||[]).includes(p.id)).length} open recommendations</div></div></div><div class="cc-work-card"><span class="cc-resource-icon">${icon('medical')}</span><div><strong>Medical Team</strong><p>${C.namedStaff['Head Physio']} · ${out} player${out===1?'':'s'} receiving treatment</p><div class="cc-work-note">${backSoon} due back within 7 days</div></div></div><div class="cc-work-card"><span class="cc-resource-icon">${icon('team')}</span><div><strong>Backroom staff</strong><p>${((c.s.delegation||{}).transfers)||'Shared'} handles transfers · ${((c.s.delegation||{}).contracts)||'Shared'} handles contracts</p><div class="cc-work-note">Change owners in Staff, Responsibilities</div></div></div></div></section>`;
+    return `<section class="cc-panel cc-staff-work"><h2 class="cc-title">Staff at work this week</h2><div class="cc-work-rail"><div class="cc-work-card"><span class="cc-resource-icon">${icon('cone')}</span><div><strong>Coaching Team</strong><p>${C.namedStaff['Assistant Manager']} · ${light?'Individual recovery':'Standard first-team programme'} · North Roazhon</p><div class="cc-work-note">${roster.length} players on the training pitch</div></div></div><div class="cc-work-card"><span class="cc-resource-icon">${icon('radar')}</span><div><strong>Recruitment Team</strong><p>${C.namedStaff['Chief Scout']} · ${(c.s.focus||[]).length} active scouting focuses</p><div class="cc-work-note">${C.prospects.filter(p=>!(c.s.dismissed||[]).includes(p.id)).length} open recommendations</div></div></div><div class="cc-work-card"><span class="cc-resource-icon">${icon('medical')}</span><div><strong>Medical Team</strong><p>${C.namedStaff['Head Physio']} · ${out} player${out===1?'':'s'} receiving treatment</p><div class="cc-work-note">${backSoon} due back within 7 days</div></div></div><div class="cc-work-card"><span class="cc-resource-icon">${icon('team')}</span><div><strong>Backroom staff</strong><p>${((c.s.delegation||{}).transfers)||'Shared'} handles transfers · ${((c.s.delegation||{}).contracts)||'Shared'} handles contracts</p><div class="cc-work-note">Change owners in Staff, Responsibilities</div></div></div></div></section>`;
   }
 
   function staffOverview(c){
-    return `<div class="cc-staff cc-fill"><div class="cc-grid3">${C.staffGroups.map(g=>staffGroup(c,g)).join('')}${backroom()}</div>${staffAtWork(c)}<footer class="cc-actions cc-actions-start"><span>${btn('Board staff','board-staff','',{kind:'outline',arrow:true})}${link('staff','Riverside U21 staff','search','u21')}${link('staff','Riverside U18 staff','search','u18')}</span>${link('staff','Responsibilities','responsibilities')}</footer></div>`;
+    return `<div class="cc-staff cc-fill"><div class="cc-grid3">${C.staffGroups.map(g=>staffGroup(c,g)).join('')}${backroom()}</div>${staffAtWork(c)}<footer class="cc-actions cc-actions-start"><span>${btn('Board staff','board-staff','',{kind:'outline',arrow:true})}${link('staff','Rennes U21 staff','search','u21')}${link('staff','Rennes U18 staff','search','u18')}</span>${link('staff','Responsibilities','responsibilities')}</footer></div>`;
   }
   function searchStaff(c,short=false){
     const use = short?C.staffPool.filter(s=>c.s.staffList.includes(s.id)):c.ui.staffUnit==='available'?C.staffPool:c.ui.staffUnit==='all'?[...C.staff,...C.staffPool]:C.staff.filter(s=>!c.ui.staffUnit||s.unit===c.ui.staffUnit);
@@ -28683,7 +28693,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     <section><h3>Scouting budget</h3><strong>${H.money(f.scouting)}</strong></section><section><h3>Adjust budgets</h3>${budgetButtons(c)}${c.s.budgetShift?`<p>Local adjustment: ${c.s.budgetShift>0?'+':''}${H.money(c.s.budgetShift)} p/w</p>`:''}</section></aside>`;
   }
   function ffp(c,detail=false){
-    return `<section class="cc-ffp"><h2 class="cc-title">Financial Fair Play progress</h2><div class="cc-grid2">${C.ffp.map(r=>`<article><h3>${esc(r.name)} 2026/27</h3><p><span aria-hidden="true">✓</span> Riverside are on course to meet the regulations for the current period.</p>${detail?`<p>Estimated headroom: <strong>${H.millions(r.margin)}</strong></p>`:''}</article>`).join('')}</div>${detail?'<p class="cc-muted">Starter-season assessment. Draft offers, board requests and budget reallocations do not move cash or recalculate this forecast.</p>':''}</section>`;
+    return `<section class="cc-ffp"><h2 class="cc-title">Financial Fair Play progress</h2><div class="cc-grid2">${C.ffp.map(r=>`<article><h3>${esc(r.name)} 2026/27</h3><p><span aria-hidden="true">✓</span> Rennes are on course to meet the regulations for the current period.</p>${detail?`<p>Estimated headroom: <strong>${H.millions(r.margin)}</strong></p>`:''}</article>`).join('')}</div>${detail?'<p class="cc-muted">Starter-season assessment. Draft offers, board requests and budget reallocations do not move cash or recalculate this forecast.</p>':''}</section>`;
   }
   const settings = {
     balance:{label:'Overall balance',max:500,min:-400,color:'#ed639a',ticks:[500,200,0,-200,-400]},
@@ -29277,7 +29287,7 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
 /* Optional manual handoff. No network access until a manager signs in. */
 (function(global){
   'use strict';
-  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"1cdd82c5c44719631fa0c001b276698075713c7892b0cebe59e5f85aa63e2b50"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
+  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"f105a503a80e14284940be55a923a7fd8ae039acae92adf23b101ced68eb37f3"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
   const sessionKey='touchline.manager.cloud.tab';
   function init(game){
     let token,user,link;function currentLink(){try{return JSON.parse(localStorage.getItem(linkKey)||'{}')[game.current()?.id]||null;}catch{return null;}}
@@ -47272,7 +47282,7 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  function openStagedLeagueMatch(){
   const Season=g.TLSeasonState, Calendar=g.TLSeasonCalendar, key=`${Season.key}.career-bridge`;
   const storage={getItem(name){return localStorage.getItem(name===Season.key?key:name);},setItem(name,value){return localStorage.setItem(name===Season.key?key:name,value);},removeItem(name){return localStorage.removeItem(name===Season.key?key:name);}};
-  // The staged Riverside season has its own ledger. Resetting only this bridge
+  // The staged Rennes season has its own ledger. Resetting only this bridge
   // ledger guarantees that the first player-facing league entry always opens
   // at Tactical Meeting, while the active career save remains untouched.
   try{storage.removeItem(Season.key);}catch{}
@@ -47411,7 +47421,7 @@ g.TLManagerDesk={install,start};})(window);
   const datum=(label,value)=>`<p class="hc-datum"><strong>${esc(value)}</strong><span>${esc(label)}</span></p>`;
   function search(){
     const input=$('homeSearchInput'), q=input.value.trim().toLowerCase(), entries=[...Object.entries(routes).map(([id,[label]])=>[id,label]),['profile',modalTitles.profile],['notebook',modalTitles.notebook]];
-    const results=entries.filter(([id,label])=>!q||`${id} ${label} ${id==='club'?'Riverside FC':''}`.toLowerCase().includes(q));
+    const results=entries.filter(([id,label])=>!q||`${id} ${label} ${id==='club'?'Rennes':''}`.toLowerCase().includes(q));
     $('homeSearchResults').innerHTML=results.length?results.map(([id,label])=>`<button class="hc-dialog-link" type="button" data-hc-open="${id}">${esc(label)}</button>`).join(''):'<p class="cc-empty">No matching sections.</p>';
   }
   function showPanel(title,body){
@@ -47431,7 +47441,7 @@ g.TLManagerDesk={install,start};})(window);
       profile:datum('Manager',M.manager)+datum('Current club',M.clubs[M.homeId].name)+datum('Role','First-team manager')+datum('Club date',M.calendar(season.value.now).date),
       search:'<label for="homeSearchInput">Find a page in the clubhouse</label><input class="hc-search-field" type="search" id="homeSearchInput" autocomplete="off" placeholder="Try fixtures, scouting or finances"><div id="homeSearchResults"></div>',
       notebook:'<p>Keep notes about the club. They stay on this device when local storage is available.</p><label class="hc-sr" for="homeNotes">Club notes</label><textarea class="hc-notebook" id="homeNotes" maxlength="16000" placeholder="Write a note…"></textarea>',
-      help:`<p>Manage Riverside through the fictional 2026/27 season.</p><ul class="hc-details-list"><li><b>Continue</b> or <kbd>Space</kbd> starts automatic calendar processing. <b>Stop processing</b>, <kbd>Space</kbd> or <kbd>Esc</kbd> stops at the saved date.</li><li>The clock pauses for mandatory Inbox decisions and Riverside matchday. Select a future date in Calendar Desk to add an optional one-time stop.</li><li>Opening a message does not answer it. While reading the Inbox, <b>Next Unread</b> opens the next message without advancing the calendar.</li><li>On matchday open the tactical meeting, submit the team, and brief your players. Kick off manually from the pitch.</li><li>Live changes are match-only unless saved. The final whistle records the real result. Saves stay in this browser where local storage is allowed.</li></ul>`
+      help:`<p>Manage Rennes through the fictional 2026/27 season.</p><ul class="hc-details-list"><li><b>Continue</b> or <kbd>Space</kbd> starts automatic calendar processing. <b>Stop processing</b>, <kbd>Space</kbd> or <kbd>Esc</kbd> stops at the saved date.</li><li>The clock pauses for mandatory Inbox decisions and Rennes matchday. Select a future date in Calendar Desk to add an optional one-time stop.</li><li>Opening a message does not answer it. While reading the Inbox, <b>Next Unread</b> opens the next message without advancing the calendar.</li><li>On matchday open the tactical meeting, submit the team, and brief your players. Kick off manually from the pitch.</li><li>Live changes are match-only unless saved. The final whistle records the real result. Saves stay in this browser where local storage is allowed.</li></ul>`
     };
     showPanel(modalTitles[id],body[id]);
     if(id==='search'){search();$('homeSearchInput').focus();}

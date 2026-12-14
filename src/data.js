@@ -23,19 +23,27 @@
   const PHANTOM_GIVEN = FIRST.slice(0, 50);
   const PHANTOM_FAMILY = LAST.slice(0, 60);
 
+  /* The starter season is Ligue 1: eight of its real clubs, at their real grounds. The ids are
+     the old invented ones because every fixture, table row and archive entry keys on them. */
   const CLUBS = [
-    { id: 'nbu', name: 'Northbridge United', short: 'NBU', city: 'Northbridge', rep: 88, primary: '#d62839', secondary: '#ffffff', gk: '#7c8cff', stadium: 'The Ironworks', style: 'attack' },
-    { id: 'rvr', name: 'Riverside FC', short: 'RVR', city: 'Riverside', rep: 85, primary: '#1f6fd6', secondary: '#cfe3ff', gk: '#3ddc84', stadium: 'Quayside Park', style: 'possession' },
-    { id: 'kgd', name: 'Kingsdown Athletic', short: 'KGD', city: 'Kingsdown', rep: 82, primary: '#6d28d9', secondary: '#f2e9ff', gk: '#ff7ab6', stadium: 'Crown Meadow', style: 'press' },
-    { id: 'efc', name: 'Eastvale City', short: 'EVC', city: 'Eastvale', rep: 78, primary: '#0ea5a4', secondary: '#063f3e', gk: '#8fe3d9', stadium: 'Vale Arena', style: 'counter' },
-    { id: 'hpt', name: 'Harbourport Town', short: 'HPT', city: 'Harbourport', rep: 74, primary: '#f59e0b', secondary: '#232323', gk: '#7dd3fc', stadium: 'Dockside Road', style: 'direct' },
-    { id: 'swl', name: 'Silverlake Wanderers', short: 'SLW', city: 'Silverlake', rep: 71, primary: '#e2e8f0', secondary: '#111827', gk: '#fb7185', stadium: 'Lakeview Ground', style: 'balanced' },
-    { id: 'oak', name: 'Oakfield Rovers', short: 'OAK', city: 'Oakfield', rep: 68, primary: '#15803d', secondary: '#e9f2e5', gk: '#c084fc', stadium: 'The Acorn', style: 'defend' },
-    { id: 'crl', name: 'Cinderlane FC', short: 'CRL', city: 'Cinderlane', rep: 64, primary: '#334155', secondary: '#f97316', gk: '#a3e635', stadium: 'Ember Lane', style: 'counter' }
+    { id: 'nbu', name: 'Paris Saint-Germain', short: 'PSG', city: 'Paris', rep: 88, primary: '#004170', secondary: '#da291c', gk: '#7c8cff', stadium: 'Parc des Princes', style: 'attack' },
+    { id: 'rvr', name: 'Rennes', short: 'SRFC', city: 'Rennes', rep: 85, primary: '#e23027', secondary: '#000000', gk: '#3ddc84', stadium: 'Roazhon Park', style: 'possession' },
+    { id: 'kgd', name: 'Lyon', short: 'OL', city: 'Lyon', rep: 82, primary: '#ffffff', secondary: '#1b3d7c', gk: '#ff7ab6', stadium: 'Groupama Stadium', style: 'press' },
+    { id: 'efc', name: 'Nantes', short: 'FCN', city: 'Nantes', rep: 78, primary: '#f7d417', secondary: '#0a7d3b', gk: '#8fe3d9', stadium: 'Stade de la Beaujoire', style: 'counter' },
+    { id: 'hpt', name: 'Lens', short: 'RCL', city: 'Lens', rep: 74, primary: '#f5c518', secondary: '#c8102e', gk: '#7dd3fc', stadium: 'Stade Bollaert-Delelis', style: 'direct' },
+    { id: 'swl', name: 'Strasbourg', short: 'RCSA', city: 'Strasbourg', rep: 71, primary: '#009fe3', secondary: '#ffffff', gk: '#fb7185', stadium: 'Stade de la Meinau', style: 'balanced' },
+    { id: 'oak', name: 'Toulouse', short: 'TFC', city: 'Toulouse', rep: 68, primary: '#6d28d9', secondary: '#ffffff', gk: '#c084fc', stadium: 'Stadium de Toulouse', style: 'defend' },
+    { id: 'crl', name: 'Monaco', short: 'ASM', city: 'Monaco', rep: 64, primary: '#e63329', secondary: '#ffffff', gk: '#a3e635', stadium: 'Stade Louis II', style: 'counter' }
   ];
   /* The starter league is one France division: its clubs are local institutions, so their
      squads are mostly France-born with a diaspora from the rest of the world. */
   for (const club of CLUBS) club.nation = club.nation || 'France';
+  /* The club's colours are its own: read them from the crest book rather than the demo palette. */
+  const BOOK = (typeof window === 'undefined' ? require('./world-crests.js') : global.TLWorldCrests);
+  if (BOOK && BOOK.CRESTS) for (const club of CLUBS) {
+    const row = BOOK.CRESTS[club.name];
+    if (row) { club.primary = row[0]; club.secondary = row[1]; }
+  }
 
   // role archetypes: key attributes weighted
   const ARCH = {

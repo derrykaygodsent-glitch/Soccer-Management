@@ -76,6 +76,21 @@ test('the map carries the football towns as well as the grounds: Obuasi, Tamale,
   assert.ok(atlas.byName.Ghana.towns.find(t => t.name === 'Obuasi'), 'Obuasi is on the map');
 });
 
+/* The invented world is gone, and it stays gone: these are the names the old invented leagues,
+   clubs and grounds carried, and none of them may come back into the build. */
+test('the retired place names stay retired', () => {
+  const retired = ['Riverside', 'Northbridge', 'Kingsdown', 'Eastvale', 'Harbourport', 'Silverlake',
+    'Oakfield', 'Cinderlane', 'Quayside', 'Ironhollow', 'Wintervale', 'Fjordgate', 'Snowline',
+    'Kilnvale', 'Ironbark', 'Saltmarket', 'Vasmarki', 'Norvenni', 'Ambaran', 'Saltmire', 'Bellview'];
+  const root = require('node:path').join(__dirname, '..');
+  const files = require('node:fs').readdirSync(require('node:path').join(root, 'src'))
+    .filter(name => name.endsWith('.js')).map(name => ['src/' + name, require('node:fs').readFileSync(require('node:path').join(root, 'src', name), 'utf8')]);
+  files.push(['index.html', require('node:fs').readFileSync(require('node:path').join(root, 'index.html'), 'utf8')]);
+  const found = [];
+  for (const [file, text] of files) for (const name of retired) if (text.includes(name)) found.push(`${file}: ${name}`);
+  assert.deepEqual(found, [], 'no retired name survives in the build');
+});
+
 test('every division is a real-sized league of eighteen to twenty clubs', () => {
   for (const country of atlas.countries) {
     const size = country.members.length;

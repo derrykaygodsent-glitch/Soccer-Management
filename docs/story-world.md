@@ -4,7 +4,7 @@
 
 The first question is not “Which team do you manage?” It is “Where do you live, what do you have, and who will take your call?” The world already plays football before you arrive. Football stays the main activity: a life choice changes who you can train, how you can prepare or where you can work. It never decides a match score for you.
 
-This is a design for a new mode, not a replacement for the playable Riverside season. All places, people, clubs, brands and public offices are fictional. Start the new world from a clean **content pack**. Do not delete the current game, player accounts or anyone’s private saves.
+This is a design for a new mode, not a replacement for the playable Rennes season. All places, people, clubs, brands and public offices are fictional. Start the new world from a clean **content pack**. Do not delete the current game, player accounts or anyone’s private saves.
 
 ## What exists before the manager arrives
 
@@ -61,7 +61,7 @@ A failed licence, bankruptcy, dismissal or lost tribunal ends a chapter, not the
 
 ## Saves and mobile
 
-Each new career gets its own world seed, content version, calendar, manager ID and private save slot. Starting Career B must not advance Career A. Provide named manual saves and rotating autosaves at safe points: after a signed deal, a processed day or a match checkpoint. Show last saved time and whether it is local or synced. Keep offline play and optional private cloud handoff; if devices disagree, offer a new copy instead of silently overwriting progress. Existing Riverside slots use a different format.
+Each new career gets its own world seed, content version, calendar, manager ID and private save slot. Starting Career B must not advance Career A. Provide named manual saves and rotating autosaves at safe points: after a signed deal, a processed day or a match checkpoint. Show last saved time and whether it is local or synced. Keep offline play and optional private cloud handoff; if devices disagree, offer a new copy instead of silently overwriting progress. Existing Rennes slots use a different format.
 
 Design the phone screen first: one **Next action**, a short list of today's obligations, a visible money/time cost before choices, touch-friendly scouting and team selection, and a readable pitch in landscape. Never make a fast tap or constant internet connection a condition of keeping a job.
 

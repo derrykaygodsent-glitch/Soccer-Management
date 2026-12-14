@@ -1,4 +1,4 @@
-/* Riverside's manager's office, the daily handover and the squad depth board. */
+/* Rennes's manager's office, the daily handover and the squad depth board. */
 (function(global){
   'use strict';
   const U=global.TLClubUI, S=global.TLSeasonState, K=global.TLSeasonCalendar;
@@ -17,7 +17,7 @@
     const teams=next?[H.clubs[next.home],H.clubs[next.away]]:[];
     const date=next?`${longDate(next.date)} · ${stamp(next.date)}`:'All published fixtures played';
     const ground=next?H.clubs[next.home].stadium:home.stadium;
-    return `<section class="tl-match-hero" aria-label="Next Riverside match">${art('quayside')}
+    return `<section class="tl-match-hero" aria-label="Next Rennes match">${art('quayside')}
       <div class="tl-hero-content"><div class="tl-hero-top"><p class="tl-label"><i></i>${next?'Next match':'Season review'}</p>${next?`<span class="tl-countdown">${esc(K.countdown(s.now,next.date))}</span>`:''}</div>
       <p class="tl-hero-comp" id="homeCompetition">${esc(next?comp(next):H.division)}</p>
       <h2 id="homeFixtureTitle">${next?`${esc(teams[0].name)} <em>v</em><br>${esc(teams[1].name)}`:'Season complete'}</h2>
@@ -92,7 +92,7 @@
   const pauseCopy={
     manual:['Processing stopped','You stopped the club clock. Continue whenever you’re ready.','stop'],
     decision:['Decision needed','Answer the required Inbox items to move the calendar forward.','mail'],
-    fixture:['Riverside matchday','Open the tactical meeting when you’re ready. Kick-off remains manual.','cup'],
+    fixture:['Rennes matchday','Open the tactical meeting when you’re ready. Kick-off remains manual.','cup'],
     target:['Calendar pause reached','The club clock reached the date you selected.','calendar'],
     end:['Season calendar complete','The final published date has been processed.','check'],
     session:['Match in progress','Finish the current matchday before advancing the calendar.','cup'],
@@ -125,7 +125,7 @@
   const intro={
     squad:c=>{const ready=C.roster.filter(p=>!S.availability(c.season.value,p.id).out).length;return front('FOOTBALL / REGISTER','First-team register','Review the senior squad, filter by position and compare player attributes.',link('planner','Depth chart','depth',null,'outline'),[['Senior players',C.roster.length],['Available',ready]]);},
     schedule:c=>{const f=K.next(c.season.value);return front('SEASON / FIXTURES','Fixture runway',f?`Next: ${H.clubs[f.opponent].name} · ${longDate(f.date)} · ${stamp(f.date)}`:'Browse the completed season.',link('day','Open Calendar Desk','today',null,'outline'),[['Played',c.fixtures().filter(x=>x.score).length],['To play',c.fixtures().filter(x=>!x.score).length]]);},
-    club:c=>front('CLUB / IDENTITY','Riverside Football Club',`The Quaysiders · Founded ${C.club.founded} · Quayside Park`,link('club','Explore facilities','facilities',null,'outline'),[['Founded',C.club.founded],['Location',home.city]],'quayside'),
+    club:c=>front('CLUB / IDENTITY','Stade Rennais',`Les Rouge et Noir · Founded ${C.club.founded} · Roazhon Park`,link('club','Explore facilities','facilities',null,'outline'),[['Founded',C.club.founded],['Location',home.city]],'quayside'),
     competitions:c=>{const f=K.next(c.season.value);return front('SEASON / COMPETITIONS','Chasing silverware',f?`Next competition: ${comp(f)}.`:'All published fixtures have been played.',link('day','Today’s fixtures','fixtures',null,'outline'),[['Competitions',C.comps.length]],'silverware');},
     vision:c=>front('CLUB / GOVERNANCE','The boardroom','Review the club plan, supporter expectations and outstanding board requests.',link('vision','Review objectives','performance',null,'outline'),[['Requests logged',c.s.board.length]]),
     dynamics:c=>front('FOOTBALL / PEOPLE','Inside the dressing room','Check the squad hierarchy and talk through team priorities.',link('dynamics','Team meeting','meeting',null,'outline'),[['Captain',C.players[c.season.value.plan.set.captain].name]]),

@@ -1,4 +1,4 @@
-/* Shared Riverside tactics, profile, editorial and room components. */
+/* Shared Rennes tactics, profile, editorial and room components. */
 .hc-leader-player{display:inline;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;line-height:inherit}
 .hc-leader-player:hover{color:var(--hc-aqua)}
 .md-matchday,.md-profile,.md-calendar,.md-review,.md-dressing,.md-touchline,.md-fixture-view{display:grid;gap:11px;min-width:0;align-content:start}
