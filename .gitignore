@@ -15,3 +15,7 @@ screens/*
 
 # regenerated badge contact sheet (npm run crest-preview writes the html; this is a render)
 docs/crest-sheet.png
+
+# openfootball season files pulled by scripts/real-data.cjs fetch (the derived tables and
+# squads in src/ are what the game ships; the raw cache can always be fetched again)
+data/real-cache/

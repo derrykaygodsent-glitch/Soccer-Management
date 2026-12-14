@@ -988,3 +988,41 @@ appointment, the brief, the press echoes, the levy and the refusal cases. 670 te
 appointment copy in all four bands, the gender rule, the merge and the screen's wiring;
 `test/ambitions.test.cjs` and `test/takeover.test.cjs` were updated to the new truth. 677 tests,
 10,284.5 KiB.
+
+## 34. Real football, from the public domain
+
+The world the game plays in is real: real clubs, real countries, real cities, real calendars. What
+was still invented was the football itself — results, tables, squads. `scripts/real-data.cjs` fixes
+the first half of that, from **openfootball** (github.com/openfootball, public domain, football.txt),
+the only football data source this sandbox can reach: its network allowlist covers GitHub, npm and
+PyPI, and nothing else, so a hosted sports API is not an option here. Two commands:
+
+```
+node scripts/real-data.cjs fetch    # season files into data/real-cache (gitignored, refetchable)
+node scripts/real-data.cjs tables   # src/real-tables.json  (127.6 KiB, 71 seasons, 25,769 matches)
+node scripts/real-data.cjs squads   # src/real-squads.json  (258.8 KiB, 78 squads, 2,927 players)
+```
+
+- **Results and tables are real.** 24 Premier League seasons (2000/01-2023/24), 14 Bundesliga, 12 La
+  Liga, 11 Serie A, 10 Ligue 1. A table is the arithmetic of real fixtures: three points for a win,
+  sorted on points then goal difference. `test/real-data.test.cjs` checks every season against
+  what everyone remembers — Leicester's 81-point title and Chelsea's tenth place in 2015/16, City's
+  100 points in 2017/18, Arsenal's unbeaten 90 in 2003/04, Leverkusen's unbeaten 2023/24, and the
+  2019/20 Ligue 1 table that the pandemic cut short at twenty-seven games.
+- **Squads are real people at their real clubs,** for the one season openfootball publishes rosters
+  (2023/24): 20 Premier League, 20 La Liga, 20 Serie A, 18 Bundesliga. Each player carries a shirt
+  number, a real name, a nation, a position, a year of birth and the club they came from. The test
+  refuses placeholders and checks the shape of every record.
+- **What this means for the question that started it.** In twenty-four real seasons Chelsea's worst
+  finish is **twelfth** (44 points, 2022/23), then tenth (50, 2015/16); they have never been in the
+  bottom three in this span. So a Chelsea relegation is a thing a simulation may produce, but it
+  should be rare — the real record is the calibration, not the script.
+- **What is still invented, and named as such.** France has no published squads, and the other
+  leagues in the atlas have neither squads nor seasons; those clubs still read from
+  `src/world-players.json`. The next step is to source real names for them from
+  `openfootball/players` (per-country rosters with real names, positions and birth years, no club),
+  so that every player in the game is a real person even where the club affiliation is a game
+  fiction, and to read club strength from the real tables instead of from generated history.
+
+`data/real-cache/` is gitignored: the shipped artefacts are the derived JSON, and the raw season
+files can be fetched again in a minute.
