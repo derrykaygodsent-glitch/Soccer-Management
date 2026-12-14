@@ -330,4 +330,6 @@ with them. This pass replaced the content, not the queue:
 - [ ] `docs/integration-plan.md` and this file are updated in the same commit as the work.
 - [ ] A flaky appointment in the headless harness (a career occasionally gets no job) — the
   harness retries; the root cause is worth a look.
-- [ ] Keep the bundle budget: 9.54 MB today, and Phase 4 must add < 100 KB.
+- [ ] Keep the bundle budget: 9.54 MB at the start of Phase 4, 9.62 MB after it — Phase 4 added
+      84 KB (crest kit, portrait age/expression, flag audit), inside the 100 KB it was given. The
+      floor for Phase 5 is 9.62 MB (9,623.8 KiB), and Phase 5 must add less than 150 KB.
