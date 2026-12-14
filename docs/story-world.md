@@ -1,5 +1,10 @@
 # Touchline World: from a dream to a football career
 
+> **Superseded on one point.** This document proposed an invented world (Ovela, Nerava, Istren).
+> That was rejected: the game is set on Earth, with real countries, real clubs and real towns.
+> The map, the leagues and the towns now come from `src/world-real.js`, `src/world-crests.js` and
+> `src/world-atlas.js`. Read the rest of this file for the *systems* it describes, not its names.
+
 ## The promise
 
 The first question is not “Which team do you manage?” It is “Where do you live, what do you have, and who will take your call?” The world already plays football before you arrive. Football stays the main activity: a life choice changes who you can train, how you can prepare or where you can work. It never decides a match score for you.
