@@ -17,7 +17,7 @@ test('three doors, and only three: a club to take over, a club to build, and a t
   for (const a of list) {
     assert.ok(['found', 'apply'].includes(a.path), `${a.id} takes a real road`);
     assert.ok(a.cash > 0 && a.cash <= 2, `${a.id} scales starting money`);
-    assert.ok(a.reputation >= 1 && a.reputation <= 100, `${a.id} sets a standing`);
+    assert.equal(a.reputation, undefined, `${a.id} carries no standing: the background decides that`);
     for (const field of ['label', 'line', 'short', 'photo']) assert.ok(String(a[field] || '').trim(), `${a.id} has a ${field}`);
     assert.ok(!/beginning (one|two|three|four|five|six)/i.test(a.eyebrow || ''), `${a.id} carries no numbered eyebrow`);
     assert.ok(!a.label.match(/^\d/), `${a.id} carries no numeral in its name`);
@@ -60,14 +60,14 @@ test('the beginning and the circumstances reach the career: money, standing, int
   assert.equal(founder.profile.path, 'found');
   assert.equal(founder.profile.circumstances.home, 'owned');
   assert.equal(founder.cash, Math.round(F.salary('England', base) * 1 * 1.5), 'money is the background pay, scaled by the beginning and by what you arrive with');
-  assert.equal(founder.media.reputation, 50, 'the beginning sets your standing');
+  assert.equal(founder.media.reputation, 12, 'a corporate official begins unknown, whatever the door');
   assert.equal(founder.boardIntroductions, false);
 
   const hired = W.create(profile({ ambition: 'existing', circumstances: { money: 'steady', home: 'rented' } }), 'hired');
   assert.equal(hired.profile.path, 'apply');
   assert.equal(hired.profile.ambition, 'existing');
   assert.equal(hired.boardIntroductions, false, 'no board has invited him in: the takeover is his way in');
-  assert.equal(hired.media.reputation, 33, 'an unknown arrives with no standing in the game');
+  assert.equal(hired.media.reputation, 12, 'and the takeover door cannot invent a reputation for him');
   const plain = W.create(profile({ ambition: 'own', circumstances: { money: 'steady', home: 'rented' } }), 'plain');
   assert.ok(hired.cash > plain.cash, 'a club job starts with more behind it than a club of your own');
   assert.equal(hired.club, null, 'the club is assigned when the takeover is made, not by the profile');

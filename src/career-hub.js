@@ -149,7 +149,9 @@
     const score = safe(() => (s.media || {}).reputation, 50) || 50;
     return {
       score,
-      tier: safe(() => g.TLDistrictCircle.tier(score), 'Building a reputation'),
+      /* The words come from the background the manager began with, not from a local circle tier:
+         an unknown, a district coach, a name from a playing career, a name the game knows. */
+      tier: safe(() => (g.TLManagerStanding ? g.TLManagerStanding.bandOf(score).label : g.TLDistrictCircle.tier(score)), 'Building a reputation'),
       followers: rep ? rep.followers : 0,
       honours: rep ? rep.honours : 0
     };

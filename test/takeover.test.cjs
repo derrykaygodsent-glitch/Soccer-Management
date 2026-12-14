@@ -49,7 +49,7 @@ test('nothing about what he has inherited is written on the badge: it is in the 
   assert.ok(s.club.expectation.par >= 1 && s.club.expectation.par <= rows.length, 'and has a par it can be judged against');
   const press = s.mail.find(m => m.from === 'Touchline Press');
   assert.ok(press, 'the press asks who he is');
-  assert.match(press.text, /nobody in the game has heard of you/i);
+  assert.match(press.text, /no record to read|does not know|never heard/i);
   assert.match(press.text, new RegExp(`${row.rank}(st|nd|rd|th)`), 'and names the position he inherits');
   assert.ok(!/star|rating|prestige/i.test(press.text), 'no grade is quoted at him');
   const board = s.mail.find(m => m.from === 'Board');

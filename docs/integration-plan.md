@@ -946,7 +946,8 @@ is worse than no card.
   long-standing target (1 title, 2 top half, 3 survival) and the real table the appointment lands
   in: a giant in the bottom half is told to stop a slide, a small club overachieving is told not
   to break it, and the board's patience is the club's own rather than a number on a card. The
-  player's standing drops to 33, because nobody has heard of him.
+  player's standing is whatever the chosen background already earned (see §33), so the same
+  appointment reads differently for an unknown and for an international.
 - **Relegation is priced, not played.** The world's major leagues are single tier: there is no
   second division to be relegated into and dropping a club out of a twenty-club ring would break
   the fixture list it shares with nineteen others. So at the season's payout the bottom three are
@@ -956,3 +957,34 @@ is worse than no card.
 
 `test/ambitions.test.cjs` is rewritten for the three doors and `test/takeover.test.cjs` holds the
 appointment, the brief, the press echoes, the levy and the refusal cases. 670 tests, 10,271.2 KiB.
+
+## 33. Standing comes from the record, and a new save can pick up an old manager
+
+- **One table decides who knows you.** `src/manager-standing.js` (`TLManagerStanding`) turns the
+  chosen *background* into a score, a band and the words for it, and nothing else writes standing:
+  the three doors stopped carrying a `reputation`, so `Unemployed` (8) and `Corporate official`
+  (12) are not known in football, `Community coach` (30) is known locally, `Former footballer`
+  (59) nationally, `Former international` (83) internationally, and a playing background gains up
+  to eight points with age. `W.create` writes `media.reputation` from that table and keeps the band
+  on `media.standing` and on the profile, so the front door and every later screen read the same
+  number.
+- **The words follow the band.** `knownAs(score)` gives a label, a press line and a supporters'
+  line for each band; the takeover press letter and the supporters' club letter read them, so an
+  appointment announces a playing career or a face the game already knows instead of a stranger,
+  and the band decides whether the supporters promise a month or ask straight away. All of the
+  copy is gender-neutral.
+- **The Create Manager screen shows its own working.** The Background panel prints a live
+  `Media standing · …` line under the five backgrounds, and the profile summary row reads the same
+  value instead of the word `Unknown`, so choosing a background visibly moves the number.
+- **A new save can load a manager instead of building one.** The summary card offers `Load a saved
+  manager` whenever this device has a manager file; the screen it opens is a rail of files (face,
+  name, background, standing, age) on the same four-step header, and picking one runs
+  `W.reuseProfile(draft, saved)`: identity only — name, face, nation, gender, age, date and place
+  of birth, home nation, language, background and dependants — while the ambition, the road and
+  the circumstances stay this career's own. The standing is never copied; it is read again from
+  the background, because it is a fact about a person, not a property of a save.
+
+`test/manager-standing.test.cjs` holds the bands, the age effect, the doors' silence, the
+appointment copy in all four bands, the gender rule, the merge and the screen's wiring;
+`test/ambitions.test.cjs` and `test/takeover.test.cjs` were updated to the new truth. 677 tests,
+10,284.5 KiB.

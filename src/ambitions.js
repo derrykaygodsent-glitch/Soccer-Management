@@ -2,16 +2,16 @@
    money you arrive with, the standing you are given and whether a board already knows your name. */
 (function(g){'use strict';
 const list=[
- {id:'existing',label:'Manage an Existing Club',photo:'club',path:'apply',cash:1.25,reputation:33,intro:false,
+ {id:'existing',label:'Manage an Existing Club',photo:'club',path:'apply',cash:1.25,intro:false,
   line:'Take over a club that is already playing its season. A board, a squad and a table you did not build.',
   short:'Any club, any league. What it is really worth is not written on the door.'},
- {id:'own',label:'Start Your Own Club',photo:'ground',path:'found',cash:1,reputation:50,intro:false,
+ {id:'own',label:'Start Your Own Club',photo:'ground',path:'found',cash:1,intro:false,
   line:'Build a club from the ground up: a place to play, a badge, a first squad and a legacy that is yours.',
   short:'Name it, badge it, sign the first players.'},
  /* The staff road is designed but not built: it needs analyst, scouting and coaching desks,
     departmental budgets and a sporting director who sets the targets. The door stays shut
     and says so, rather than opening onto a manager's job with a different job title. */
- {id:'staff',label:'Find a Job in Football',photo:'job',path:'apply',cash:0.8,reputation:46,intro:true,locked:true,
+ {id:'staff',label:'Find a Job in Football',photo:'job',path:'apply',cash:0.8,intro:true,locked:true,
   line:'Learn the trade as an analyst, a scout or a coach, with targets set by the people above you.',
   short:'A department, a budget and a boss who sets the target.',
   note:'Opens later. A staff career needs its own desks, departmental budgets and a sporting director to answer to.'}
@@ -47,7 +47,7 @@ const findSituation=id=>find(situations,id);
 const situationFor=c=>findSituation(c?.situation)||situations.find(x=>x.money===moneyOption(c?.money).id&&x.home===homeOption(c?.home).id)||situations[0];
 const difficultyOption=id=>find(difficulty,id)||find(difficulty,'balanced');
 const difficultyFactor=c=>difficultyOption(c?.difficulty).factor;
-const fallback={id:'own',path:'found',cash:1,reputation:50,intro:false};
+const fallback={id:'own',path:'found',cash:1,intro:false};
 const find=(set,id)=>set.find(x=>x.id===id);
 const ambition=id=>find(list,id);
 /* A career made before ambitions existed, or one whose road is set directly, still starts honestly. */
@@ -58,7 +58,7 @@ function conditions(id,path){
  const match=a&&a.path===road;
  const id2=match?a.id:(road==='apply'?'existing':'own');
  return {id:id2,label:match?a.label:(road==='apply'?'A manager job':'Your own club'),path:road,
-  cash:match?a.cash:fallback.cash,reputation:match?a.reputation:fallback.reputation,
+  cash:match?a.cash:fallback.cash,
   intro:match?a.intro:road==='apply',reach:match?(a.reach||''):''};
 }
 const moneyOption=id=>find(money,id)||find(money,'steady');
