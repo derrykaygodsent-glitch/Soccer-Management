@@ -563,6 +563,17 @@ the twenty palettes as buttons; `kitColours` writes the pair onto `s.club`, date
 *District Voice* line into the inbox. `test/club-kit-colours` (3). Remaining in Phase 4: avatar
 polish and the flag accuracy pass.
 
+### 23. Phase 4: the portrait ages, and wears the club
+
+The manager illustration was already a shaded bust; what it lacked was the passage of time and the
+shirt. `ageLook` scales one 0–1 value off `profile.age` into temple grey (the hair gradient is mixed
+toward silver so the change is gradual, not binary) and three tiers of lines. `expressionOf` picks
+one of four brow-and-mouth sets, defaulting to Steady, and is a real choice: the appearance studio
+has a Mood tab, and `expression` is written into the profile at creation. The club collar comes
+from the same `TLClubHub.kitOf` the badge and the pitch kit use, passed at all three call sites
+(`managers-office` header, `manager-desk` avatar, `manager-profile` hero). Remaining in Phase 4:
+the flag accuracy pass.
+
 ### Known, not fixed yet
 - Only a scouting trip leaves a contact with a club. A district conversation with a person who
   already works at a club (`s.people[id]`) does not yet name that club, so the training-ground

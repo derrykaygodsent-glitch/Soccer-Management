@@ -234,7 +234,7 @@
     const family = h.partner ? `${h.stage} · ${h.partner.name}` : p.marital;
     const sections = [["profile", "Profile"], ["career", "Career"], ["life", "Life"], ["history", "History"]];
     const here = sections.some(([id]) => id === ui.tab) ? ui.tab : "profile";
-    const header = `<header class="mp-hero">${art("terrace")}<div class="mp-identity"><div class="mp-portrait">${g.TLCareerEntry.portrait(p)}</div><div><small>TOUCHLINE　/　 MANAGER DOSSIER</small><h2>${e(p.name)}</h2><strong>${e(status)}</strong><p>${e(active ? club.name : p.nation)} · Age ${age}</p></div></div></header><nav class="mp-tabs" aria-label="Profile sections">${sections.map(([id, label]) => `<button type="button" data-profile-view="${id}" aria-pressed="${here === id}">${label}</button>`).join("")}</nav>`;
+    const header = `<header class="mp-hero">${art("terrace")}<div class="mp-identity"><div class="mp-portrait">${g.TLCareerEntry.portrait(p, null, (() => { try { const k = g.TLClubHub && g.TLClubHub.kitOf ? g.TLClubHub.kitOf(s) : null; return k ? { club: k } : undefined; } catch { return undefined; } })())}</div><div><small>TOUCHLINE　/　 MANAGER DOSSIER</small><h2>${e(p.name)}</h2><strong>${e(status)}</strong><p>${e(active ? club.name : p.nation)} · Age ${age}</p></div></div></header><nav class="mp-tabs" aria-label="Profile sections">${sections.map(([id, label]) => `<button type="button" data-profile-view="${id}" aria-pressed="${here === id}">${label}</button>`).join("")}</nav>`;
     const name = p.name.split(" ")[0],
       spells = s.careerSpells || [],
       careerText = spells.length

@@ -230,7 +230,15 @@ What is left:
       date the change, so the badge on every screen, the kit on the pitch and the collar in the
       manager's portrait all move at once — and the *District Voice* reports the new strip.
       `test/club-kit-colours.test.cjs` (3).
-- [ ] Avatar polish: age, hair, facial hair, expression, and a club-coloured collar.
+- [x] Avatar polish: age, hair, facial hair, expression, and a club-coloured collar.
+      `ageLook(p)` turns the manager's real age into grey at the temple (a gradient mixed toward
+      silver, so 34 is not 62) and 0–3 sets of lines — crow's feet, forehead, nose fold, temples —
+      added decade by decade. `expressionOf(p)` maps four expressions (*Steady*, *Warm*, *Focused*,
+      *Dry*) to distinct brows and mouths, and the appearance studio gains a **Mood** tab beside
+      hair and beard. The collar is now the club: `portrait(p, bust, {club})` takes
+      `TLClubHub.kitOf(s)`'s shirt, trim and pin, and the Manager's Office header, the desk avatar
+      and the dossier hero all pass it, so the manager wears the colours of the badge in the room.
+      `test/portrait-age.test.cjs` (4), which loads the real page script in a window sandbox.
 - [ ] Flag accuracy pass: check each of the 20 against the real design and fix the details
       (star placement, crescent orientation, canton size).
 

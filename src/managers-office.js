@@ -119,9 +119,10 @@
       return `<span class="mof-crest"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="${base}" stroke="${ink}" stroke-opacity=".55" stroke-width="2.2"/><text x="32" y="42" text-anchor="middle" font-family="Barlow Condensed, Inter, sans-serif" font-weight="700" font-size="22" fill="${ink}">${esc(mark ? mark.toUpperCase() : initials(name))}</text></svg></span>`;
     }
   }
-  function avatar(p) {
+  function avatar(p, career) {
     try {
-      const svg = g.TLCareerEntry.portrait(p, 'head');
+      const cl = safe(() => { const k = (g.TLClubHub || require('./club-hub')).kitOf(career || {}); return k ? { club: k } : undefined; }, undefined);
+      const svg = g.TLCareerEntry.portrait(p, 'head', cl);
       return `<span class="mof-avatar">${svg}</span>`;
     } catch { return `<span class="mof-avatar mof-avatar-empty">${esc(initials(p?.name))}</span>`; }
   }
@@ -493,7 +494,7 @@
         <button type="button" class="mof-wallet" data-hc-open="finance" title="Personal wallet, open the accounts">${ico('money')}<span>${esc(wallet)}</span></button>
         <button type="button" class="mof-continue" data-rail-continue>Continue ${ico('chevron')}</button>
         <button type="button" class="mof-manager" data-hc-open="profile">
-          ${avatar(p)}
+          ${avatar(p, s)}
           <span><b>${esc(p.name || 'Manager')}</b><small>${esc(p.job && p.job !== 'Unemployed' ? p.job : 'Manager')}</small></span>
           ${ico('chevron', 'mof-i-turn')}
         </button>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="ab67eb96ac48729b1d48">
+  <meta name="tl-build" content="7b465b2e0d2f51748f5a">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -32171,7 +32171,7 @@ const api={fresh,topics,act,left,morning,render};g.TLNetwork=api;if(typeof modul
     const family = h.partner ? `${h.stage} · ${h.partner.name}` : p.marital;
     const sections = [["profile", "Profile"], ["career", "Career"], ["life", "Life"], ["history", "History"]];
     const here = sections.some(([id]) => id === ui.tab) ? ui.tab : "profile";
-    const header = `<header class="mp-hero">${art("terrace")}<div class="mp-identity"><div class="mp-portrait">${g.TLCareerEntry.portrait(p)}</div><div><small>TOUCHLINE　/　 MANAGER DOSSIER</small><h2>${e(p.name)}</h2><strong>${e(status)}</strong><p>${e(active ? club.name : p.nation)} · Age ${age}</p></div></div></header><nav class="mp-tabs" aria-label="Profile sections">${sections.map(([id, label]) => `<button type="button" data-profile-view="${id}" aria-pressed="${here === id}">${label}</button>`).join("")}</nav>`;
+    const header = `<header class="mp-hero">${art("terrace")}<div class="mp-identity"><div class="mp-portrait">${g.TLCareerEntry.portrait(p, null, (() => { try { const k = g.TLClubHub && g.TLClubHub.kitOf ? g.TLClubHub.kitOf(s) : null; return k ? { club: k } : undefined; } catch { return undefined; } })())}</div><div><small>TOUCHLINE　/　 MANAGER DOSSIER</small><h2>${e(p.name)}</h2><strong>${e(status)}</strong><p>${e(active ? club.name : p.nation)} · Age ${age}</p></div></div></header><nav class="mp-tabs" aria-label="Profile sections">${sections.map(([id, label]) => `<button type="button" data-profile-view="${id}" aria-pressed="${here === id}">${label}</button>`).join("")}</nav>`;
     const name = p.name.split(" ")[0],
       spells = s.careerSpells || [],
       careerText = spells.length
@@ -34021,7 +34021,7 @@ const W=g.TLManagerLife,{esc,art,icon}=g.TLClubUI,AMB=g.TLAmbitions;
 const steps=['Personal','Appearance'];
 const JOURNEY=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
 const hairStyles=['Short crop','Buzz cut','Swept','Bun'];
-const defaults={name:'',age:28,gender:'Male',nation:W.atlas.countries[0].name,job:'Unemployed',marital:'Single',children:[],skin:'Brown',face:'Oval',hair:'Short crop',beard:'None',height:174,build:'Medium',attire:'Track jacket',accessory:'None'};
+const defaults={name:'',age:28,gender:'Male',expression:'Steady',nation:W.atlas.countries[0].name,job:'Unemployed',marital:'Single',children:[],skin:'Brown',face:'Oval',hair:'Short crop',beard:'None',height:174,build:'Medium',attire:'Track jacket',accessory:'None'};
 const beardStyles=['None','Stubble','Moustache','Goatee','Beard'];
 const kit={Blazer:'#364361','Training top':'#347c77','Track jacket':'#16494e'};
 const marks={Unemployed:'search','Former footballer':'ball','Corporate official':'case','Community coach':'cone',Single:'star',Married:'heart'};
@@ -34057,8 +34057,32 @@ function facial(style,h,k){
  if(style==='Goatee')return {base:`<path d="${GOATEE}" fill="${h}"/>`,top:`<path d="${LIPLINE}" fill="${h}" opacity=".95"/>`};
  if(style==='Beard')return {base:`<path d="${BEARD}" fill="${h}"/>`,top:`<path d="${LIPLINE}" fill="${h}"/>`};
  return {base:'',top:''};}
-function portrait(p,bust){
- const u=++portraitTag,k=SKIN[p.skin]||SKIN.Brown,jk=JACKET[p.attire]||JACKET['Track jacket'],style=p.hair||'Short crop',face=HEAD[p.face]||HEAD.Oval,h=`url(#hair${u})`;
+/* Expression is a handful of strokes, not a mood engine: brows and a mouth, four ways. */
+const EXPR={
+ Steady:{l:'M75 100q13-7 26-3',r:'M145 100q-13-7-26-3',mouth:'M96 155q14-5 28 0-6 13-14 13t-14-13Z',lip:'M104 163q6 3 12 0'},
+ Warm:{l:'M75 102q13-7 26-4',r:'M145 102q-13-7-26-4',mouth:'M93 152q17-5 34 1-8 18-17 18t-17-19Z',lip:'M99 161q11 7 22-1'},
+ Focused:{l:'M75 95q13-2 26 7',r:'M145 95q-13-2-26 7',mouth:'M97 157q13-2 26 1-6 10-13 10t-13-11Z',lip:'M104 164q6 2 12 0'},
+ Dry:{l:'M75 95q13-10 26-1',r:'M145 104q-13-4-26 0',mouth:'M96 157q14-4 28 2-6 11-14 11t-14-13Z',lip:'M106 165q6 4 12-2'}};
+function expressionOf(p){
+ const v=String(p&&p.expression||'').toLowerCase();
+ return v==='warm'?'Warm':v==='focused'||v==='stern'?'Focused':v==='dry'||v==='wry'?'Dry':'Steady';
+}
+/* Age is not a number on a card: it is the grey at the temple, the two lines by the eye and the
+   fold from the nose. Everything scales off one 0-1 value so a 34-year-old is not a 60-year-old. */
+function ageLook(p){
+ const age=Math.max(18,Math.min(70,Number(p&&p.age)||30));
+ const grey=age<32?0:Math.min(1,(age-32)/26);
+ const lines=age<30?0:age<40?1:age<50?2:3;
+ return {age,grey,lines,temple:grey>0.15};
+}
+const greyMix=(hex,g,target)=>{const a=hex.replace('#','').match(/../g).map(x=>parseInt(x,16));
+ return '#'+a.map((v,i)=>Math.round(v+(target[i]-v)*Math.min(1,g)).toString(16).padStart(2,'0')).join('');};
+function portrait(p,bust,opts){
+ const o=opts||{},cl=o.club||null,u=++portraitTag,k=SKIN[p.skin]||SKIN.Brown,jk=JACKET[p.attire]||JACKET['Track jacket'],style=p.hair||'Short crop',face=HEAD[p.face]||HEAD.Oval,h=`url(#hair${u})`;
+ /* the collar is the club: the same two colours as the badge, so the manager is in the shirt */
+ const shirt=cl&&cl.shirt?cl.shirt:'#dbe3d6',trim=cl&&(cl.collar||cl.trim||cl.secondary)?(cl.collar||cl.trim||cl.secondary):'#c9d2c6',pin=cl&&cl.trim?cl.trim:'#d7f889';
+ const look=ageLook(p),ex=EXPR[expressionOf(p)];
+ const hairA=greyMix('#4d3c2d',look.grey*0.85,[126,120,112]),hairB=greyMix('#2c241e',look.grey,[92,88,82]),hairC=greyMix('#191411',look.grey*0.7,[58,55,52]);
  const fh=facial(p.beard,h,k);
  const view=bust==='head'?'52 34 116 152':bust?'34 24 152 218':'0 0 220 300';
  const wide=p.build==='Broad'?8:p.build==='Lean'?-7:0;
@@ -34066,7 +34090,7 @@ function portrait(p,bust){
  <defs>
   <linearGradient id="jk${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${jk.a}"/><stop offset="1" stop-color="${jk.b}"/></linearGradient>
   <linearGradient id="lap${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${jk.lapel}"/><stop offset="1" stop-color="${jk.b}"/></linearGradient>
-  <linearGradient id="hair${u}" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#4d3c2d"/><stop offset=".4" stop-color="#2c241e"/><stop offset="1" stop-color="#191411"/></linearGradient>
+  <linearGradient id="hair${u}" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${hairA}"/><stop offset=".4" stop-color="${hairB}"/><stop offset="1" stop-color="${hairC}"/></linearGradient>
   <linearGradient id="neck${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${k.shade}"/><stop offset=".55" stop-color="${k.shade}"/><stop offset="1" stop-color="${k.deep}"/></linearGradient>
   <radialGradient id="face${u}" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="${k.light}"/><stop offset=".52" stop-color="${k.base}"/><stop offset="1" stop-color="${k.shade}"/></radialGradient>
  </defs>
@@ -34074,11 +34098,11 @@ function portrait(p,bust){
  <path d="M90 138c-1 34 1 62 5 78 2 8 6 12 15 12s13-4 15-12c4-16 6-44 5-78Z" fill="url(#neck${u})"/>
  <path d="M110 178c9 0 17-6 25-16-6 13-15 21-25 21s-19-8-25-21c8 10 16 16 25 16Z" fill="${k.deep}" opacity=".42"/>
  <path d="M95 152c0 18 1 32 3 44M125 152c0 18-1 32-3 44" stroke="${k.deep}" stroke-width="2.4" opacity=".12" fill="none" stroke-linecap="round"/>
- <path fill="#dbe3d6" d="M92 200c6 9 12 12 18 12s12-3 18-12l10 24-28 38-28-38Z"/>
- <path fill="#c9d2c6" d="M92 200l-11 9 14 11 6-20Zm36 0l11 9-14 11-6-20Z"/>
+ <path fill="${shirt}" d="M92 200c6 9 12 12 18 12s12-3 18-12l10 24-28 38-28-38Z"/>
+ <path fill="${trim}" d="M92 200l-11 9 14 11 6-20Zm36 0l11 9-14 11-6-20Z"/>
  <path fill="url(#lap${u})" d="M92 200 72 190l-14 32 32 58 2-80Zm36 0 20-10 14 32-32 58-2-80Z"/>
  <path d="M92 200l-14 10 16 8Zm36 0l14 10-16 8Z" fill="#ffffff18"/>
- <g transform="translate(147 236)"><rect width="14" height="14" rx="4" fill="#d7f889"/><path d="M3.4 4.6h7.6l-.8 1.7H2.6Zm3 2.3h2.1l-1.9 3.6H4.4Zm2.6 1.7h2l-1 2h-2Z" fill="#101a08"/></g>
+ <g transform="translate(147 236)"><rect width="14" height="14" rx="4" fill="${pin}"/><path d="M3.4 4.6h7.6l-.8 1.7H2.6Zm3 2.3h2.1l-1.9 3.6H4.4Zm2.6 1.7h2l-1 2h-2Z" fill="#101a08"/></g>
  <path d="${face}" fill="url(#face${u})"/>
  <path d="M63 103c-7 2-9 10-6 17 2 6 7 9 12 8" fill="${k.base}" stroke="${k.shade}" stroke-width="1.3"/>
  <path d="M157 103c7 2 9 10 6 17-2 6-7 9-12 8" fill="${k.base}" stroke="${k.shade}" stroke-width="1.3"/>
@@ -34090,8 +34114,8 @@ function portrait(p,bust){
  <path d="M116 118c1 7 1 14-1 19" stroke="${k.light}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".45"/>
  <path d="M102 141q6 5 13 1" stroke="${k.deep}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".42"/>
  <path d="M110 147v5" stroke="${k.shade}" stroke-width="2" opacity=".3"/>
- <path d="M75 100q13-7 26-3" stroke="${k.brow}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
- <path d="M145 100q-13-7-26-3" stroke="${k.brow}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+ <path d="${ex.l}" stroke="${k.brow}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+ <path d="${ex.r}" stroke="${k.brow}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
  <path d="M77 112q11-7 22 0-11 8-22 0Z" fill="#f8f2ea"/>
  <path d="M143 112q-11-7-22 0 11 8 22 0Z" fill="#f8f2ea"/>
  <circle cx="88" cy="112" r="5.1" fill="#4a3125"/><circle cx="88" cy="112" r="2.5" fill="#150e0a"/><circle cx="89.6" cy="110.4" r="1.3" fill="#fff" opacity=".9"/>
@@ -34100,14 +34124,18 @@ function portrait(p,bust){
  <path d="M143 112q-11-7-22 0" stroke="#2b1e18" stroke-width="2.4" fill="none" stroke-linecap="round"/>
  <path d="M76 105q11-5 22-1" stroke="${k.shade}" stroke-width="1.8" fill="none" opacity=".4"/>
  <path d="M144 105q-11-5-22-1" stroke="${k.shade}" stroke-width="1.8" fill="none" opacity=".4"/>
- <path d="M96 155q14-5 28 0-6 13-14 13t-14-13Z" fill="${k.lip}"/>
+ <path d="${ex.mouth}" fill="${k.lip}"/>
  <path d="M96 155q14 4 28 0" stroke="${k.deep}" stroke-width="1.5" fill="none" opacity=".5"/>
- <path d="M104 163q6 3 12 0" stroke="${k.light}" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>
+ <path d="${ex.lip}" stroke="${k.light}" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>
  <path d="M100 180q10 4 20 0" stroke="${k.shade}" stroke-width="1.8" fill="none" opacity=".22"/>
  ${fh.top}
  ${(HAIR[style]||HAIR['Short crop'])(h)}
  <path d="M62 96c14 8 30 11 48 9 5 0 9-1 13-2-16 6-34 8-50 3-5-2-9-5-11-10Z" fill="#000" opacity=".14"/>
  ${p.accessory==='Glasses'?'<g fill="#eaf4ff" fill-opacity=".12" stroke="#1d2733" stroke-width="2.4"><rect x="72" y="102" width="30" height="22" rx="8"/><rect x="118" y="102" width="30" height="22" rx="8"/><path d="M102 111h16M72 108l-9-4M148 108l9-4" fill="none"/></g>':''}
+ ${look.lines>=1?`<path d="M69 118q3 6 1 12M151 118q-3 6-1 12" stroke="${k.deep}" stroke-width="1.5" fill="none" opacity=".35" stroke-linecap="round"/>`:''}
+ ${look.lines>=2?`<path d="M84 92q10-4 20 0M116 92q10-4 20 0" stroke="${k.shade}" stroke-width="1.6" fill="none" opacity=".3" stroke-linecap="round"/><path d="M98 136q6-6 12-8M122 136q-6-6-12-8" stroke="${k.deep}" stroke-width="1.6" fill="none" opacity=".26" stroke-linecap="round"/>`:''}
+ ${look.lines>=3?`<path d="M88 84q12-3 24 0M108 84q12-3 24 0M72 130q4-4 2-9M148 130q-4-4-2-9" stroke="${k.shade}" stroke-width="1.5" fill="none" opacity=".24" stroke-linecap="round"/>`:''}
+ ${look.temple?`<path d="M63 78c-2 12-1 22 2 30M157 78c2 12 1 22-2 30" stroke="#cfcac2" stroke-width="3.4" fill="none" opacity="${(0.22+look.grey*0.5).toFixed(2)}" stroke-linecap="round"/>`:''}
  <path d="M62 104c1-32 21-52 47-52" stroke="#f2ffe9" stroke-width="2.4" opacity=".2" fill="none" stroke-linecap="round"/>
  <path d="M38 270c9-24 25-38 45-45" stroke="#f2ffe9" stroke-width="2" opacity=".14" fill="none"/>
  </svg>`;}
@@ -34528,6 +34556,7 @@ function cvTiles(){
  if(cvTab==='face')return W.faces.map(v=>({key:'face',val:v,look:{...p,face:v},label:v+' face'}));
  if(cvTab==='hair')return hairStyles.map(v=>({key:'hair',val:v,look:{...p,hair:v},label:v}));
  if(cvTab==='beard')return beardStyles.map(v=>({key:'beard',val:v,look:{...p,beard:v},label:v}));
+ if(cvTab==='mood')return ['Steady','Warm','Focused','Dry'].map(v=>({key:'expression',val:v,look:{...p,expression:v},label:v}));
  return [...W.skins.map(v=>({key:'skin',val:v,look:{...p,skin:v},label:v+' skin'})),
   ...['None','Glasses'].map(v=>({key:'accessory',val:v,look:{...p,accessory:v},label:v==='None'?'No glasses':'Glasses'}))];
 }
@@ -34535,11 +34564,12 @@ function cvIsOn(t){
  if(t.key==='preset'){const q=CV_PRESETS[t.val];return p.preset===t.val&&q.skin===p.skin&&q.face===p.face&&q.hair===(p.hair||'Short crop')&&q.beard===(p.beard||'None')&&q.accessory===(p.accessory||'None');}
  if(t.key==='hair')return (p.hair||'Short crop')===t.val;
  if(t.key==='beard')return (p.beard||'None')===t.val;
+ if(t.key==='expression')return expressionOf(p)===t.val;
  if(t.key==='accessory')return (p.accessory||'None')===t.val;
  return p[t.key]===t.val;
 }
 function cvLookPanel(){
- const tabs=[['preset','Preset'],['face','Face'],['hair','Hair'],['beard','Beard'],['extras','Extras']];
+ const tabs=[['preset','Preset'],['face','Face'],['hair','Hair'],['beard','Beard'],['mood','Mood'],['extras','Extras']];
  const tiles=cvTiles(),on=tiles.find(cvIsOn);
  return `<div class="cv2-look-head">${cvIcon('person',20)}Appearance</div>
  <div class="cv2-tabs">${tabs.map(([k,t])=>`<button type="button" class="cv2-tab" aria-pressed="${cvTab===k}" data-entry="cvTab" data-tab="${k}">${t}</button>`).join('')}</div>
@@ -34675,7 +34705,7 @@ if(cmd==='customStart')return prepare(chosenAmbition().path);if(cmd==='csPick'){
  }
  if(skipIdent) menu(); else splash();
 }
-g.TLCareerEntry={open,portrait};})(window);
+g.TLCareerEntry={open,portrait,ageLook,expressionOf};})(window);
 
 ;
 /* ===== scout-centre.js ===== */
@@ -39657,9 +39687,10 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       return `<span class="mof-crest"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="${base}" stroke="${ink}" stroke-opacity=".55" stroke-width="2.2"/><text x="32" y="42" text-anchor="middle" font-family="Barlow Condensed, Inter, sans-serif" font-weight="700" font-size="22" fill="${ink}">${esc(mark ? mark.toUpperCase() : initials(name))}</text></svg></span>`;
     }
   }
-  function avatar(p) {
+  function avatar(p, career) {
     try {
-      const svg = g.TLCareerEntry.portrait(p, 'head');
+      const cl = safe(() => { const k = (g.TLClubHub || require('./club-hub')).kitOf(career || {}); return k ? { club: k } : undefined; }, undefined);
+      const svg = g.TLCareerEntry.portrait(p, 'head', cl);
       return `<span class="mof-avatar">${svg}</span>`;
     } catch { return `<span class="mof-avatar mof-avatar-empty">${esc(initials(p?.name))}</span>`; }
   }
@@ -40031,7 +40062,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
         <button type="button" class="mof-wallet" data-hc-open="finance" title="Personal wallet, open the accounts">${ico('money')}<span>${esc(wallet)}</span></button>
         <button type="button" class="mof-continue" data-rail-continue>Continue ${ico('chevron')}</button>
         <button type="button" class="mof-manager" data-hc-open="profile">
-          ${avatar(p)}
+          ${avatar(p, s)}
           <span><b>${esc(p.name || 'Manager')}</b><small>${esc(p.job && p.job !== 'Unemployed' ? p.job : 'Manager')}</small></span>
           ${ico('chevron', 'mof-i-turn')}
         </button>
@@ -46343,7 +46374,8 @@ function enter(career,resume){transferView={};profileView={};dossierView={tab:'p
  try{localStorage.setItem('touchline.recent.v2',career.id);}catch{}W.activate(career);s=prune(career);$('careerStart').hidden=true;$('homeScreen').hidden=false;start(deskConfig);if(resume?.top)$('clubPage').scrollTop=resume.top;$('homeTitle').focus({preventScroll:true});}
 function install(config){deskConfig=config;g.TLCloud.init({current:()=>s||slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'))||slots.at(-1),find:id=>slots.find(x=>x.id===id),import(c){const next=slots.filter(x=>x.id!==c.id).concat(c);localStorage.setItem(key,JSON.stringify(next));slots=next;localStorage.setItem('touchline.recent.v2',c.id);}});panel=$('careerEntry');$('newManager').onclick=()=>{history.replaceState({careerMenu:true},'');location.reload();};let resumeId;try{resumeId=sessionStorage.getItem('touchline.cloud.resumeOnce');sessionStorage.removeItem('touchline.cloud.resumeOnce');}catch{}let last=history.state;try{const mark=JSON.parse(sessionStorage.getItem('touchline.desk.place'));if(last?.token&&mark?.token===last.token&&mark?.view?.page===last.view?.page)last={...last,top:mark.top};}catch{}let recent;try{recent=localStorage.getItem('touchline.recent.v2');}catch{}const id=resumeId||(!last?.careerMenu&&(last?.careerId||recent)),restored=slots.find(x=>x.id===id);if(restored){enter(restored,last?.careerId===id?last:null);return;}g.TLCareerEntry.open({panel,slots,enter,skipIdent:!!last?.careerMenu,create(p){const n=g.TLFieldwork.startDate(W.create(p,crypto.randomUUID?.()||String(Date.now())));slots.push(n);try{save();localStorage.setItem('touchline.recent.v2',n.id);}catch{notice='Storage unavailable. Keep this session open.';}enter(n);}});}
 const profile=()=>`${esc(s.profile.name)} · ${g.TLLegacy.age(s.legacy?.endDay?{...s,day:s.legacy.endDay}:s)} · ${s.profile.nation} · ${s.profile.job}`;
-function avatar(){const p=s.profile,art=g.TLCareerEntry?.portrait?g.TLCareerEntry.portrait(p,'head'):'';
+function clubKit(){try{const k=(g.TLClubHub&&g.TLClubHub.kitOf)?g.TLClubHub.kitOf(s):null;return k?{club:k}:undefined;}catch{return undefined;}}
+function avatar(){const p=s.profile,art=g.TLCareerEntry?.portrait?g.TLCareerEntry.portrait(p,'head',clubKit()):'';
  return art?`<span aria-hidden="true" style="display:block;width:100%;height:100%">${art}</span>`:`<span aria-hidden="true">••</span>`;}
 const schedule=()=>s.plans.map(e=>`<p><b>${W.date(e.due)}</b> · ${esc(({familyArrival:'Family arrival',homeRent:'Rent renewal',homeBuild:'House handover',houseBill:'Household essentials',promise:'Promise deadline',contactReview:'Contact follow-up',reply:'Scouting reply',decision:'Board decision',director:'Director negotiation reply',mandate:'Board progress review',foundersMeeting:'Founders’ meeting',staffApplication:'Staff application',staffAssignment:'Staff assignment',licence:'Registration review',application:'Application review',training:'Training',diary:e.id})[e.kind])}</p>`).join('')||'Nothing planned. Choose your next activity on Home.';
 function careerDesk(){const c=s.club,found=c?c.owner:!!s.draft||(!s.interview&&!s.plans.some(e=>['application','decision'].includes(e.kind))&&s.profile.path==='found');const go=(label,page)=>btn('go',label,page);let body='';if(c){const m=c.promise;body=found?`<p>${s.roster.length} players · ${s.staff.length} staff · ${W.money(s.fund)} club funds</p>${go('Recruit players','scouting')} ${go('Club account','finance')}`:`<p>${m?({budget:'Keep at least '+W.money(m.reserve)+' in the club account.',academy:'Have an under-22 player in your squad and complete team training.',promotion:'Aim for a top '+m.target+' league position.'}[m.answer]):'Set up your inherited squad for the next match.'}</p>${go('First team','squad')} ${go('Training','training')}`;body+=go('Enter boardroom','vision')+`<p>${esc(c.report||'')}</p>`;}else{const founding=s.profile.path==='found'?`<article class="org-agenda"><small>FOUNDERS’ OFFICE</small><h3>Build a club</h3><p>${s.draft?'FA hearing pending':W.money(Math.min(25000,s.fund))+' / L25,000 launch capital'} · ${s.roster.length} players</p>${go('FA registration','create')} ${go('Club account','finance')}</article>`:'';body=founding+g.TLGuide.managerJobs(s)+(!s.draft&&s.profile.path!=='found'?go('Explore founding a club','create'):'');}return `<article class="org"><header class="org-cover">${U.art(found?'quayside':'briefing')}<div><small>${found?'FOUNDERS’ OFFICE':'MANAGER EMPLOYMENT'}</small><h2>${found?(c?'Your club':'Build a club'):(c?'What the board expects':'The job market')}</h2><p>Applications, interviews and board decisions</p></div></header><section class="org-agenda">${body}</section></article>`;}
