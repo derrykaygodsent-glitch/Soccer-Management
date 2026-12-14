@@ -28,7 +28,7 @@ test('transfer bids, board notes and press requests reach the same envelope', ()
   const s = career();
   const bid = E.write(s, { from: 'Transfer desk', kind: 'bid', topic: 'transferBid', reference: 'Rui Sallo', text: 'A club offered for your striker.' });
   const board = E.write(s, { from: 'Board secretary', kind: 'board', text: 'The board meets next week.' });
-  const press = E.write(s, { from: 'Meridian Wire', kind: 'press', reference: 'pc', ref: { pressConferenceId: 'pc' }, subject: 'Press conference request · post-match', text: 'The press want a word.' });
+  const press = E.write(s, { from: 'Touchline Wire', kind: 'press', reference: 'pc', ref: { pressConferenceId: 'pc' }, subject: 'Press conference request · post-match', text: 'The press want a word.' });
   const keys = ['id', 'day', 'from', 'shelf', 'kind', 'subject', 'text', 'reply', 'action'];
   for (const m of [bid, board, press]) {
     assert.deepEqual(Object.keys(E.normalise(s, m)).sort(), [...keys].sort(), `${m.from} has the one envelope`);
@@ -75,7 +75,7 @@ test('the vocabulary is the inbox’s: offers, bids, press, interviews and pages
   const board = { from: 'Board secretary', text: 'The board meets next week.' };
   assert.deepEqual(buttons(board, { page: 'vision' }).map(b => b.cmd + ':' + b.v), ['go:vision']);
 
-  const press = { from: 'Meridian Wire', pressConferenceId: 'pc1', text: 'The press want a word.' };
+  const press = { from: 'Touchline Wire', pressConferenceId: 'pc1', text: 'The press want a word.' };
   assert.deepEqual(buttons(press, { page: 'inbox' }).map(b => b.cmd), ['pressAnswer', 'pressAnswer', 'pressAnswer']);
   assert.deepEqual(buttons(press, { page: 'inbox', reply: false }).map(b => b.cmd + ':' + b.v), ['go:social'], 'a finished press request still opens the news desk');
 

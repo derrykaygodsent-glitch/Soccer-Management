@@ -163,7 +163,7 @@
         { id: 'talk', label: 'Give the interview', result: s2 => { trust(s2, 'supporterTrust', 4); trust(s2, 'boardTrust', 2); return 'You spoke plainly and the piece ran well. The terrace liked it more than the board did.'; } },
         { id: 'skip', label: 'Say nothing', result: s2 => { trust(s2, 'dressingRoom', 3); return 'You said nothing, the squad noticed you shielding them, and the paper wrote its own version.'; } },
       ],
-      act: s => ({ from: 'Meridian Wire', text: 'A reporter wants fifteen minutes on the run of form. Answer or stay quiet - either way it is written about.' }),
+      act: s => ({ from: 'Touchline Wire', text: 'A reporter wants fifteen minutes on the run of form. Answer or stay quiet - either way it is written about.' }),
     },
     sponsorInterest: {
       channel: 'money', gap: 45, when: s => !!s.club && !safe(() => s.commercial?.sponsor, false), weight: s => (s.fund || 0) < 2000 ? 3 : 1,

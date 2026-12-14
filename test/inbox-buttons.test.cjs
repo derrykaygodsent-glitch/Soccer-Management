@@ -79,7 +79,7 @@ const letters = [
   { from: 'Cup office', text: 'Cup draw: you are away in the second round.' },
   { from: 'Competition office', text: 'Your club has been awarded the division’s fair play mark.' },
   { from: 'Season office', text: 'The annual season review is ready.' },
-  { from: 'Meridian Wire', text: 'The district’s Saturday football briefing.' },
+  { from: 'Touchline Wire', text: 'The district’s Saturday football briefing.' },
   { from: 'Managers’ desk', text: 'You stepped down from Arsenal.' },
   { from: 'Managers’ desk', text: 'A manager vacancy has opened at Girona and applications are invited.' },
   { from: 'Managers’ desk', text: 'Girona appointed a new manager.' },

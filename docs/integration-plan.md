@@ -672,3 +672,5 @@ What the reconciliation turned up, in the order it mattered:
 - The founding hearing now admits a founder who has reserved the money and sat the hearing — the
   score sits above the weaker of the two rival bids by construction, so a completed file is not
   rejected by a coin toss.
+- The house paper is no longer called the *Meridian Wire*: it is the **Touchline Wire**, and the
+  consortium's brand list is a set of real airlines and energy names rather than invented ones.

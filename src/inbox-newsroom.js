@@ -50,7 +50,7 @@
     if (['Board secretary', 'Founding members', 'Club directors'].includes(m.from) || /^National FA/.test(m.from) || c[2] === 'Governance' || c[2] === 'Association') return 'board';
     if (m.kit || m.entry || m.from === 'Registration office') return 'registration';
     if (H.isTrial(m)) return 'trial';
-    if (c[2] === 'News desk' || ['Meridian Wire', 'Press office', 'Competition office', 'Season office', 'Managers’ desk', 'League office'].includes(m.from) || m.topic === 'Media' || c[2] === 'Season office' || c[2] === 'Competitions' || c[2] === 'Manager market') return 'news';
+    if (c[2] === 'News desk' || ['Touchline Wire', 'Press office', 'Competition office', 'Season office', 'Managers’ desk', 'League office'].includes(m.from) || m.topic === 'Media' || c[2] === 'Season office' || c[2] === 'Competitions' || c[2] === 'Manager market') return 'news';
     return 'document';
   }
 
@@ -73,7 +73,7 @@
   }
 
   const PUBLICATION = {
-    'Meridian Wire': 'Meridian Wire', 'Press office': 'The Touchline', 'Competition office': 'Touchline Competitions',
+    'Touchline Wire': 'Touchline Wire', 'Press office': 'The Touchline', 'Competition office': 'Touchline Competitions',
     'League office': 'Touchline Competitions', 'Cup office': 'Touchline Competitions',
     'Season office': 'Touchline Season Desk', 'Managers’ desk': 'The Touchline',
     'Match correspondent': 'The Touchline', 'National FA': 'National Football Association',
@@ -101,7 +101,7 @@
   }
 
   const TIER = {
-    'Meridian Wire': 'wire', 'The Touchline': 'wire', 'The Terrace': 'wire',
+    'Touchline Wire': 'wire', 'The Touchline': 'wire', 'The Terrace': 'wire',
     'Touchline Competitions': 'officials', 'Touchline Season Desk': 'officials',
     'National Football Association': 'officials'
   };

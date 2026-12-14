@@ -64,7 +64,7 @@ test('a bad run is written by the paper’s mood, and the writing feeds the boar
   assert.equal(story.tone, 'hostile');
   assert.equal(story.change, -3);
   assert.equal(hostile.media.boardTrust, 47, 'a hostile paper costs the manager board trust');
-  const letter = hostile.mail.find(m => m.from === 'Meridian Wire' && m.topic === 'pressrun');
+  const letter = hostile.mail.find(m => m.from === 'Touchline Wire' && m.topic === 'pressrun');
   assert.ok(letter, 'the report arrives in the inbox');
   assert.equal(letter.kind, 'notice');
   assert.match(letter.text, /run out of explanations/);

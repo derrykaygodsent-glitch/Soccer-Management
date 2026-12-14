@@ -139,7 +139,7 @@
     return `<section class="comp-room" style="--nation:hsl(${h} 72% 72%);--deep:hsl(${h} 40% 22%)">
   <header class="comp-band">${art(cups ? 'silverware' : 'terrace')}
     <div class="comp-band-body">
-      <small>${e(country?.continent || 'MERIDIAN')}　 /　 COMPETITION CENTRE</small>
+      <small>${e(country?.continent || 'TOUCHLINE')}　 /　 COMPETITION CENTRE</small>
       <h2>${e(n)} <span>${e(competition)}</span></h2>
       <p class="comp-band-meta"><span>${cups ? 'Competition directory' : `${base.rows.length} clubs　·　Round ${rounds}`}</span><span>${dayText(W.date(s.day))}</span>${trail ? `<span class="comp-trail">${trail}</span>` : ''}</p>
     </div>

@@ -1,7 +1,7 @@
 /* Context-first press conference data, journalistic identities and persistent consequences. */
 (function(g){'use strict';
 const journalists=[
- {id:'maren-solberg',name:'Maren Solberg',publication:'Meridian Wire',nation:'England',specialty:'tactics',personality:'curious',style:'Analytical; asks for evidence behind your plan.',credibility:86},
+ {id:'maren-solberg',name:'Maren Solberg',publication:'Touchline Wire',nation:'England',specialty:'tactics',personality:'curious',style:'Analytical; asks for evidence behind your plan.',credibility:86},
  {id:'bastien-aubert',name:'Bastien Aubert',publication:'The Football Chronicle',nation:'France',specialty:'results',personality:'direct',style:'Direct questions about results and expectations.',credibility:82},
  {id:'efua-darko',name:'Efua Darko',publication:'Touchline Sports',nation:'Ghana',specialty:'players',personality:'supportive',style:'Interested in player development and dressing-room trust.',credibility:78},
  {id:'kwesi-owusu',name:'Kwesi Owusu',publication:'Saturday Review',nation:'Nigeria',specialty:'transfers',personality:'sceptical',style:'Tests the evidence behind recruitment and spending.',credibility:88},
@@ -85,7 +85,7 @@ function create(id,type,context={},history=[]){
    else prompt=ctx.summary?`How does this development affect ${ctx.summary}?`:`What message do you have for the supporters after this development?`;
    questions.push(question(key,prompt,reporter,target,facts,type,history));
  }
- return {id,type,title:({appointment:'Managerial application', 'pre-match':'Pre-match briefing',postmatch:'Post-match press conference',signing:'New signing conference',injury:'Medical update interview',contract:'Contract interview',trophy:'Trophy celebration',deadline:'Transfer deadline interview',draw:'Competition draw interview',breaking:'Breaking-news interview'})[type]||'Media conference',club:ctx.club||null,nation:ctx.nation||null,outlet:ctx.outlet||questions[0]?.journalistId||'Meridian Wire',day:ctx.day??0,context:ctx,questions,answers:[],status:'invited',display:'room'};
+ return {id,type,title:({appointment:'Managerial application', 'pre-match':'Pre-match briefing',postmatch:'Post-match press conference',signing:'New signing conference',injury:'Medical update interview',contract:'Contract interview',trophy:'Trophy celebration',deadline:'Transfer deadline interview',draw:'Competition draw interview',breaking:'Breaking-news interview'})[type]||'Media conference',club:ctx.club||null,nation:ctx.nation||null,outlet:ctx.outlet||questions[0]?.journalistId||'Touchline Wire',day:ctx.day??0,context:ctx,questions,answers:[],status:'invited',display:'room'};
 }
 function personality(media){const counts=media?.personality||{},entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]),[trait,n]=entries[0]||[];if(!trait||n<3)return 'Still emerging';return ({diplomatic:'The Diplomat',analytical:'The Tactical Professor',provocative:'The Controversial Manager',supportive:'The Players’ Champion',evasive:'The Media Enemy',mindgames:'The Mind Games Specialist',honest:'The Straight-Talking Manager',confident:'The Confident Builder'})[trait]||'The Straight-Talking Manager';}
 function effect(s,c,q,opt,comment='',players=[]){

@@ -74,7 +74,7 @@ function helpers(g, extra = {}) {
 }
 
 const cases = {
-  news: [{ from: 'Meridian Wire', text: 'Bay sit first in the England district table on 10 points.', day: 38 }, ['', '', 'News desk']],
+  news: [{ from: 'Touchline Wire', text: 'Bay sit first in the England district table on 10 points.', day: 38 }, ['', '', 'News desk']],
   match: [{ from: 'Match correspondent', day: 39, text: 'Full time at Dock Road.', preview: 'f1', report: { title: 'Port chase Bay into matchday', facts: [['Competition', 'England District']], body: ['The teams are level on points.'] } }, ['', '', 'Matchday']],
   report: [{ from: 'Match correspondent', day: 39, text: 'Result entered in the district table.', report: { title: 'Port 2 · 1 Bay', score: { home: 'Port', away: 'Bay', line: '2 · 1' }, facts: [['Competition', 'England District'], ['Attendance', '1,240']], body: ['Port came from behind.'], star: { id: 'p1', name: 'Ari Soro', rating: 8.4 } } }, ['', '', 'Matchday']],
   board: [{ from: 'Board secretary', day: 30, text: 'The board has reviewed the quarterly accounts. Reserves are healthy.', reference: 'BR-14' }, ['', '', 'Governance']],
@@ -90,7 +90,7 @@ const cases = {
 };
 
 function run(g, m, c, s = state, extra) {
-  return g.TLInboxNewsroom.render(s, { m, c, id: 'mail-1', actions: '<button data-life="go" data-v="squad">Open squad</button>', others: [{ id: 'mail-2', m: { from: 'Meridian Wire', day: 20, text: 'Bay sit first in the England district table.' }, c, from: 'Meridian Wire', day: 20, headline: 'Bay sit first' }] }, helpers(g, extra));
+  return g.TLInboxNewsroom.render(s, { m, c, id: 'mail-1', actions: '<button data-life="go" data-v="squad">Open squad</button>', others: [{ id: 'mail-2', m: { from: 'Touchline Wire', day: 20, text: 'Bay sit first in the England district table.' }, c, from: 'Touchline Wire', day: 20, headline: 'Bay sit first' }] }, helpers(g, extra));
 }
 
 test('every kind of post prints its own page', () => {
