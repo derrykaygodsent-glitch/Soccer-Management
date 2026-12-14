@@ -70,30 +70,43 @@ test('no club in the shipped leagues is a made-up name', () => {
   }
 });
 
-test('the 2023/24 squads are real people, at their real clubs', () => {
+test('the squads are the men who played the 2025/26 season', () => {
+  assert.equal(S.season, '2025-26', 'the newest complete season, not a pre-season roster');
   const chelsea = S.leagues.eng.clubs.Chelsea;
   assert.ok(chelsea.length >= 20, 'a senior squad, not a team sheet');
   const names = chelsea.map(p => p.name);
-  for (const who of ['Thiago Silva', 'Robert Sánchez', 'Ben Chilwell', 'Reece James']) {
-    assert.ok(names.includes(who), `${who} is in the Chelsea squad`);
+  for (const who of ['Robert Sanchez', 'Cole Palmer', 'Enzo Fernandez', 'Moises Caicedo']) {
+    assert.ok(names.includes(who), `${who} played for Chelsea in 2025/26`);
   }
   assert.ok(!names.some(n => /^(Player|Unknown|TBD)\b/i.test(n)), 'and nobody is a placeholder');
-  let clubs = 0, players = 0;
+  assert.ok(!names.some(n => /[()[\]\d]/.test(n)), 'and no name carries a bracket or a minute');
+  let clubs = 0, players = 0, withBirth = 0;
   for (const [id, lg] of Object.entries(S.leagues)) {
     for (const [name, squad] of Object.entries(lg.clubs)) {
       clubs++; players += squad.length;
       assert.ok(squad.length >= 16, `${id} ${name}: a real squad size`);
-      for (const pos of ['GK', 'DF', 'MF', 'FW']) {
-        assert.ok(squad.some(p => p.pos === pos), `${id} ${name}: someone plays ${pos}`);
-      }
+      for (const pos of ['GK', 'DF', 'MF', 'FW']) assert.ok(squad.some(p => p.pos === pos), `${id} ${name}: someone plays ${pos}`);
       for (const p of squad) {
-        assert.ok(p.name.length >= 3 && p.name.length <= 40, `${id} ${name}: ${p.name} is a name`);
-        assert.match(p.nation, /^[A-Z]{3}$/, `${id} ${p.name}: a three-letter nation`);
-        assert.ok(p.born >= 1965 && p.born <= 2012, `${id} ${p.name}: born ${p.born}`);
+        assert.ok(['GK', 'DF', 'MF', 'FW'].includes(p.pos), `${id} ${p.name}: a position`);
+        assert.ok(p.apps >= 1 && p.starts <= p.apps, `${id} ${p.name}: appeared at least once, started no more often`);
+        assert.ok(p.depth >= 0 && p.depth <= 1, `${id} ${p.name}: how far forward he is listed`);
+        assert.ok(Number.isInteger(p.goals) && p.goals >= 0, `${id} ${p.name}: goals`);
+        if (p.born) { withBirth++; assert.ok(p.born > 1960 && p.born < 2015, `${id} ${p.name}: born ${p.born}`); }
       }
     }
   }
-  assert.ok(clubs >= 78, `at least the seventy-eight clubs published, got ${clubs}`);
-  assert.ok(players >= 2500, `at least twenty-five hundred real players, got ${players}`);
-  assert.equal(S.season, '2023-24');
+  assert.ok(clubs >= 94, `at least the ninety-four clubs published, got ${clubs}`);
+  assert.ok(players >= 2400, `at least twenty-four hundred real players, got ${players}`);
+  assert.ok(withBirth / players > 0.6, 'most of them with a year of birth');
+});
+
+test('the ninety-four real clubs are the game\'s own clubs, spelled the same', () => {
+  const atlas = require('../src/world-atlas');
+  const byCode = { eng: 'ENG', esp: 'ESP', ita: 'ITA', ger: 'GER', fra: 'FRA' };
+  for (const [lg, code] of Object.entries(byCode)) {
+    const members = atlas.countries.find(c => c.code === code).members.map(m => m.name);
+    for (const club of Object.keys(S.leagues[lg].clubs)) {
+      assert.ok(members.includes(club), `${club} is a club the world knows`);
+    }
+  }
 });

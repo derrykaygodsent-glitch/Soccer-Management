@@ -1026,3 +1026,51 @@ node scripts/real-data.cjs squads   # src/real-squads.json  (258.8 KiB, 78 squad
 
 `data/real-cache/` is gitignored: the shipped artefacts are the derived JSON, and the raw season
 files can be fetched again in a minute.
+
+## 35. The world is staffed with real footballers, and its clubs are as good as their record
+
+- **The squads are the men who played.** openfootball's "-full" season files carry the real
+  starting line-up of every match, so `node scripts/real-data.cjs lineups` reads the newest complete
+  season (2025/26 today) and takes from it a squad per club: everyone who appeared, how often he
+  started, how far forward in the list he plays, and how many he scored. That is 94 clubs and about
+  2,400 real players in the five leagues the source covers - Robert Sanchez, Caicedo, Palmer and
+  Garnacho in Chelsea's, Donnarumma and Haaland in City's. Names are cleaned of minutes, brackets and
+  captain marks, and the club names are mapped onto the ones the world already uses.
+- **The players the line-ups do not name are still real people.** The other fifteen nations are
+  filled from that nation's own pool in `openfootball/players` (a real name, a real position, a real
+  year of birth), so no invented name sits in a real shirt. Where a country's pool is thin, the
+  same pool of its continent supplies the man, and his real nationality is kept. The only invented
+  names left are the 500 unattached free agents - the people the game itself makes - which is the
+  rule the user set.
+- **Club strength is read off the real tables.** `scripts/build-world.cjs` weights each club's
+  points per game across every season it has (newest three weighted 1 / 0.6 / 0.4), maps that onto
+  22-95 with a league coefficient, and writes `src/club-strength.json` with the evidence: points per
+  game, last finish, last season, seasons counted. Arsenal, champions of 2025/26 on 85 points, come
+  out at 85; Burnley and Wolves, down with 25. The five leagues with real results are measured; the
+  other fifteen carry a written, declared estimate (`MODELLED`) rather than a pretence of knowledge.
+- **Scouting is the only fiction, and it is calibrated.** Each player's sixteen ratings are drawn
+  from the club's real level, the role he actually played and a small deterministic wobble, so
+  keepers handle best, centre-halves tackle best, strikers shoot best, and Arsenal's squad rates
+  above Burnley's. `test/world-data.test.cjs` holds all of that, plus the older lie that has now
+  gone: the previous snapshot put invented men in real shirts (an Ollie Walker in Chelsea's goal),
+  and the game no longer hands any atlas club a generated squad to fill a fixture list.
+- **Ages are the calendar's, not a random draw.** The season is 2026/27, so a player born in 2001 is
+  25. Where a source gives no year of birth, a regular is placed in his mid-twenties and a fringe
+  player in his early twenties, and nothing about it is claimed as fact.
+
+The pipeline, in order, each step cached and re-runnable:
+
+```
+node scripts/real-data.cjs fetch     # newest season files (2025/26 results, 2026/27 fixtures)
+node scripts/real-data.cjs tables    # src/real-tables.json   - 78 seasons, 29,273 real matches
+node scripts/real-data.cjs squads    # 2023/24 rosters, as a name/position/birth index (cache)
+node scripts/real-data.cjs names     # real names by nation (cache)
+node scripts/real-data.cjs index     # name -> position and year of birth (cache)
+node scripts/real-data.cjs lineups   # src/real-squads.json   - 2025/26 squads from the line-ups
+node scripts/build-world.cjs         # src/world-players.json + src/club-strength.json
+```
+
+What is still modelled, and named as such: the level of the fifteen leagues with no published
+results, the sub-role of a player inside his line (a winger and a full-back are placed by where they
+were listed and what they scored), and every rating. What is real: who plays for whom, which clubs
+exist, how strong each measured club really is, and the football that produced those numbers.
