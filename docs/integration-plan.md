@@ -858,3 +858,31 @@ straight on the career centre. It also could not be answered by the key it adver
 
 `test/front-door-reveal.test.cjs` (4) keeps the three promises: no skip switch anywhere, no dead
 key, a staggered reveal, and a still frame for reduced motion. 661 tests, 10,258.1 KiB.
+
+### 30. The career centre has two layers, not four
+
+The owner read the career centre as a screen with duplicate navigation: a bar of four actions
+(Continue, New career, Load save, Manager file), a column of four hub cards (Life, Career, Club,
+Saves) doing the same work as those actions plus a bell, and under both a rail of six tiles that
+repeated the lot. The instruction was to delete the rail and to swap the two layers — the career's
+own sections belong in the bar, the four ways into a career belong in the cards.
+
+- **The bar is the career.** Life · Career · Club · Saves, each still routing to its page, each
+  still disabled with its reason (`Starts with a career`, `Sign for a club first`) until the
+  career can open it. The bell is gone: Saves is in the bar.
+- **The cards are the ways in.** Continue (with the manager's club, season and day, marked
+  `--now` so it reads as the first door), New career, Load save (with the count on the device),
+  Manager file. Same labels, same commands, same handlers. With no career on the device the
+  Continue card becomes the start of one, as the old empty continue panel did.
+- **The rail is deleted.** `.fd-foot`, `.fd-band`, `.fd-continue`, `.fd-tiles`, `.fd-tile` and
+  their phone and short-window rules are gone, along with the `apply`/`found` tiles that had no
+  handler behind them. The cards carry a real height (`clamp(96px, 8.6vw, 124px)`), and the
+  column centres itself, so four cards sit level with the headline instead of stretching thin.
+- **The phone is not a grid.** `#careerEntry` is a flex column; the old phone block set
+  `grid-template-rows` on it, which never applied, so the rail could not be pushed to the thumb.
+  The cards now carry `margin-top:auto` and sit at the bottom of the screen with the photograph
+  open above them.
+
+`test/front-door-doors.test.cjs` and `test/front-door.test.cjs` hold the new shape: the bar is
+the four sections in order, the cards are the four doors in order, and no `fd-foot`/`fd-tile`/
+`fd-bell` markup can come back. 662 tests, 10,250.3 KiB.

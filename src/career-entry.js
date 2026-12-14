@@ -148,47 +148,36 @@ function open({panel,slots,enter,create}){let ambition='own',circ={money:'steady
  function load(id){const slot=slots.find(x=>x.id===id);if(slot){try{localStorage.setItem('touchline.recent.v2',id);}catch{}enter(slot);}}
  function latest(){let recent;try{recent=slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'));}catch{}return recent||slots.at(-1);}
  const amount=n=>String(W.money(n)).replace(/^[^\d−-]+/,'');
- /* The console main menu: one composition, our colours, our photographs. */
+ /* The career centre: the four ways into a career sit in the cards, the career's own
+    sections sit in the bar. Nothing is offered twice. */
  function menu(){const recent=latest(),saves=slots.length,hasCareer=!!recent,hasClub=!!recent?.club;
   /* A door that cannot open says why, and never pretends to be a link. */
-  const hub=(cmd,title,desc,photo,glyph,lock)=>`<button type="button" class="fd-hub${lock?' is-locked':''}" data-entry="${cmd}"${lock?' disabled aria-disabled="true"':''}><span class="fd-hub-mark" aria-hidden="true">${icon(glyph)}</span><span class="fd-hub-copy"><b>${title}</b><small>${lock?`<em>${lock}</em>`:desc}</small></span><span class="fd-hub-photo" aria-hidden="true">${art(photo)}</span><span class="fd-hub-go" aria-hidden="true">${icon('go')}</span></button>`;
-  const tile=(cmd,label,photo,glyph)=>`<button type="button" class="fd-tile" data-entry="${cmd}"><span class="fd-tile-photo" aria-hidden="true">${art(photo)}</span><span class="fd-tile-label"><i aria-hidden="true">${icon(glyph)}</i><span>${label}</span></span></button>`;
-  const tabs=[['resume','Continue',saves>0,'No career on this device yet'],['new','New career',true],['archive','Load save',true],['profiles','Manager file',true]];
+  const link=(cmd,label,on,why)=>`<button type="button" class="fd-tab${on?'':' is-locked'}" data-entry="${cmd}"${on?'':` disabled aria-disabled="true" title="${esc(why)}"`}>${label}</button>`;
+  const card=(cmd,title,desc,photo,glyph,id,now)=>`<button type="button" class="fd-hub${now?' fd-hub--now':''}" data-entry="${cmd}"${id?` data-id="${esc(id)}"`:''}><span class="fd-hub-mark" aria-hidden="true">${icon(glyph)}</span><span class="fd-hub-copy"><b>${title}</b><small>${desc}</small></span><span class="fd-hub-photo" aria-hidden="true">${photo}</span><span class="fd-hub-go" aria-hidden="true">${icon('go')}</span></button>`;
   const user=recent?`<span class="fd-user-face" aria-hidden="true">${portrait(recent.profile,'head')}</span><span class="fd-user-copy"><b>${esc(recent.profile.name)}</b><small>${esc(recent.club?recent.club.name:'Free agent')} · ${esc(recent.profile.nation)}</small></span>`
    :`<span class="fd-user-face fd-user-face--none" aria-hidden="true">${mark(28)}</span><span class="fd-user-copy"><b>No manager yet</b><small>Manager licence · 2026</small></span>`;
   const seasonYear=(day)=>{try{const T=g.TLTurnover;return T&&T.season?T.season(day):2026;}catch{return 2026;}};
   const season=recent?`Season ${Math.max(1,seasonYear(recent.day)-2025)}`:'Season 2026-27';
-  const cont=recent?`<button type="button" class="fd-continue" data-entry="resume" data-id="${esc(recent.id)}"><span class="fd-continue-face" aria-hidden="true">${portrait(recent.profile,'head')}</span><span class="fd-continue-copy"><b>Continue career</b><span class="fd-continue-line"><em>${esc(recent.club?recent.club.name:'Between clubs')}</em><i>${season}</i></span><small>Day ${recent.day} · ${esc(W.date(recent.day))}</small></span></button>`
-   :`<button type="button" class="fd-continue fd-continue--empty" data-entry="new"><span class="fd-continue-copy"><b>No career on this device</b><span class="fd-continue-line"><em>Your dugout is waiting</em><i>${season}</i></span><small>Start a new game · ${esc(W.date(1))}</small></span></button>`;
+  const resume=recent
+   ?card('resume','Continue',`${esc(recent.club?recent.club.name:'Between clubs')}<br>${esc(season)} · Day ${recent.day}`,art('pitch'),'fd-career',recent.id,true)
+   :card('new','Continue','No career on this device.<br>Your dugout is waiting.',art('pitch'),'fd-career','',true);
   paint('menu','Career centre','',`
    <header class="fd-bar">
     <span class="fd-logo">${mark(34)}<span class="fd-logo-copy"><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
-    <nav class="fd-nav" aria-label="Main menu">${tabs.map(([c,l,on,why])=>`<button type="button" class="fd-tab${on?(c==='resume'?' is-on':''):' is-locked'}" data-entry="${c}"${on?'':` disabled aria-disabled="true" title="${why}"`}>${l}</button>`).join('')}</nav>
+    <nav class="fd-nav" aria-label="Your career">${link('life','Life',hasCareer,'Starts with a career')}${link('careerDesk','Career',hasCareer,'Starts with a career')}${link('clubDesk','Club',hasClub,hasCareer?'Sign for a club first':'Starts with a career')}${link('archive','Saves',true,'')}</nav>
     <span class="fd-user">${user}</span>
-    <button type="button" class="fd-bell" data-entry="archive" aria-label="Career files">${icon('bookmark')}${saves?`<b>${saves}</b>`:''}</button>
    </header>
    <div class="fd-body">
     <div class="fd-lead">
      <h1 class="fd-headline"><span>Your life</span><span>Your football</span><em>your story</em></h1>
      <p class="fd-blurb">Build a life, chase opportunities, manage clubs and leave a legacy, in a world where every fixture is played by the same engine.</p>
     </div>
-    <nav class="fd-hubs" aria-label="Where to go">
-     ${hub('life','Life','Home, money, family, health.','life','fd-life',hasCareer?'':'Starts with a career')}
-     ${hub('careerDesk','Career','Your job, your contract, the board.','career','fd-career',hasCareer?'':'Starts with a career')}
-     ${hub('clubDesk','Club','Players, badge, ground and board.','club','fd-club',hasClub?'':(hasCareer?'Sign for a club first':'Starts with a career'))}
-     ${hub('archive','Saves','Every career on this device.','trophy','fd-saves')}
+    <nav class="fd-hubs" aria-label="Where to start">
+     ${resume}
+     ${card('new','New career','Six beginnings, one world.',art('roads'),'fd-signpost')}
+     ${card('archive','Load save',saves?`${saves} career${saves===1?'':'s'} on this device.`:'Nothing saved on this device yet.',art('trophy'),'fd-files')}
+     ${card('profiles','Manager file','Portrait, licence and record.',art('club'),'fd-manager')}
     </nav>
-   </div>
-   <div class="fd-foot">
-    <div class="fd-band" aria-hidden="true">${art('roads')}</div>
-    ${cont}
-    <ul class="fd-tiles">
-     <li>${tile('apply','Find a job','job','fd-job')}</li>
-     <li>${tile('found','Start a club','pitch','fd-found')}</li>
-     <li>${tile('paths','Starting ambition','roads','fd-signpost')}</li>
-     <li>${tile('profiles','Manager file','club','fd-manager')}</li>
-     <li>${tile('archive','Career files','trophy','fd-files')}</li>
-    </ul>
    </div>`,{head:false,bare:true});
  }
  function chosenAmbition(){return AMB.ambition(ambition)||AMB.list[0];}

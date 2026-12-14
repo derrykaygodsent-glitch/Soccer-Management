@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="7db445888e3d590d815e">
+  <meta name="tl-build" content="55e81a638d771116ab06">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -9679,7 +9679,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   position:relative;
   z-index:2;
   display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto auto;
+  grid-template-columns:auto minmax(0,1fr) auto;
   align-items:center;
   gap:clamp(14px,2vw,30px);
   padding:clamp(13px,1.55vw,25px) var(--gutter);
@@ -9726,22 +9726,6 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 #careerStart[data-entry="menu"] .fd-user-copy small{font:600 clamp(9px,.62vw,10.5px)/1 var(--ui-font-ui);color:#dbcbbe;white-space:nowrap}
 #careerStart[data-entry="menu"] .fd-user-copy small::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--act);margin-right:6px;vertical-align:1px}
 
-#careerStart[data-entry="menu"] .fd-bell{
-  position:relative;
-  display:grid;
-  place-items:center;
-  width:clamp(34px,2.6vw,46px);
-  height:clamp(34px,2.6vw,46px);
-  appearance:none;
-  border:0;
-  border-radius:50%;
-  background:#120d0db3;
-  box-shadow:inset 0 1px 0 #ffffff26,0 10px 24px #030a097a;
-  color:#eef7f0;
-  cursor:pointer;
-}
-#careerStart[data-entry="menu"] .fd-bell svg{width:clamp(14px,1vw,18px);height:clamp(14px,1vw,18px);fill:currentColor}
-#careerStart[data-entry="menu"] .fd-bell b{position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;border-radius:9px;background:var(--act);color:#0d0f13;font:750 9px/16px var(--ui-font-ui);text-align:center}
 
 /* headline and hubs */
 #careerStart[data-entry="menu"] .fd-body{
@@ -9783,16 +9767,15 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   text-shadow:0 1px 12px #030a09b3;
 }
 
-#careerStart[data-entry="menu"] .fd-hubs{display:grid;gap:clamp(8px,.72vw,13px);align-content:stretch;grid-auto-rows:minmax(0,1fr);align-self:stretch}
+#careerStart[data-entry="menu"] .fd-hubs{display:grid;gap:clamp(9px,.9vw,16px);align-content:center;grid-auto-rows:auto;align-self:center}
 #careerStart[data-entry="menu"] .fd-hub{
   appearance:none;
   position:relative;
   display:grid;
-  grid-template-columns:auto minmax(0,1fr) clamp(70px,8.4vw,138px) auto;
+  grid-template-columns:auto minmax(0,1fr) clamp(84px,7.2vw,118px) auto;
   align-items:center;
   gap:clamp(10px,.9vw,16px);
-  height:100%;
-  max-height:108px;
+  height:clamp(96px,8.6vw,124px);
   padding:0 clamp(8px,.6vw,11px) 0 clamp(12px,1.15vw,20px);
   overflow:hidden;
   background:var(--fd-card);
@@ -9806,11 +9789,14 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   transition:transform .16s ease-out;
 }
 #careerStart[data-entry="menu"] .fd-hub:hover{background:var(--fd-card-hover);transform:translateX(-4px)}
+#careerStart[data-entry="menu"] .fd-hub--now{--fd-card:linear-gradient(96deg,#241a17f2 0%,#150f0fcc 54%,#120d0d5c 100%)}
+#careerStart[data-entry="menu"] .fd-hub--now .fd-hub-mark{color:var(--act)}
+#careerStart[data-entry="menu"] .fd-hub--now .fd-hub-copy small{color:#e6d7c8}
 #careerStart[data-entry="menu"] .fd-hub-mark{display:grid;place-items:center;width:clamp(24px,1.95vw,34px);height:clamp(24px,1.95vw,34px);color:#fff;flex:none}
 #careerStart[data-entry="menu"] .fd-hub-mark svg{width:100%;height:100%;fill:currentColor}
 #careerStart[data-entry="menu"] .fd-hub-copy{display:grid;gap:clamp(3px,.3vw,6px);min-width:0;position:relative;z-index:1}
 #careerStart[data-entry="menu"] .fd-hub-copy b{font:750 clamp(16px,1.27vw,23px)/1.05 var(--ui-font-ui);letter-spacing:-.03em}
-#careerStart[data-entry="menu"] .fd-hub-copy small{font:500 clamp(11px,.8vw,14px)/1.38 var(--ui-font-ui);color:#dfd0c3}
+#careerStart[data-entry="menu"] .fd-hub-copy small{font:500 clamp(11px,.8vw,13.5px)/1.34 var(--ui-font-ui);color:#dfd0c3}
 /* the photograph lives inside the card, full height, bleeding out of its left edge */
 #careerStart[data-entry="menu"] .fd-hub-photo{
   position:relative;
@@ -9822,79 +9808,14 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   mask-image:linear-gradient(90deg,transparent 0,#000 46%);
 }
 #careerStart[data-entry="menu"] .fd-hub-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease-out}
+#careerStart[data-entry="menu"] .fd-hub-copy small br{display:block;content:""}
 #careerStart[data-entry="menu"] .fd-hub:hover .fd-hub-photo img{transform:scale(1.04)}
 #careerStart[data-entry="menu"] .fd-hub-go{position:relative;z-index:2;margin-right:clamp(2px,.25vw,5px);display:grid;place-items:center;width:clamp(18px,1.3vw,23px);height:clamp(18px,1.3vw,23px);color:#fff;filter:drop-shadow(0 1px 4px #030a09cc)}
 #careerStart[data-entry="menu"] .fd-hub-go svg{width:100%;height:100%;fill:currentColor}
 
-/* the continue panel and the band of tiles */
-#careerStart[data-entry="menu"] .fd-foot{
-  position:relative;
-  z-index:2;
-  display:grid;
-  grid-template-columns:minmax(0,25%) minmax(0,1fr);
-  gap:clamp(12px,1.4vw,24px);
-  align-items:end;
-  padding:clamp(26px,3.4vw,56px) var(--gutter) clamp(14px,1.9vw,30px);
-}
-#careerStart[data-entry="menu"] .fd-band{position:absolute;inset:0;z-index:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 30%)}
-#careerStart[data-entry="menu"] .fd-band img{display:none}
-#careerStart[data-entry="menu"] .fd-band::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#100b0cd2 0%,#100b0c45 52%,#100b0c00 100%)}
-#careerStart[data-entry="menu"] .fd-continue{
-  appearance:none;
-  position:relative;
-  z-index:2;
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr);
-  align-items:center;
-  gap:clamp(11px,.9vw,16px);
-  min-height:clamp(96px,8.1vw,138px);
-  padding:clamp(14px,1.15vw,20px) clamp(13px,1.15vw,21px);
-  background:var(--fd-card);
-  border:0;
-  border-radius:var(--fd-radius);
-  color:#f7ece2;
-  text-align:left;
-  cursor:pointer;
-  box-shadow:inset 0 1px 0 #ffffff2e,var(--fd-shade);
-  transition:background .12s linear;
-}
-#careerStart[data-entry="menu"] .fd-continue:hover{background:var(--fd-card-hover)}
-#careerStart[data-entry="menu"] .fd-continue--empty{grid-template-columns:minmax(0,1fr)}
-#careerStart[data-entry="menu"] .fd-continue-face{width:clamp(38px,3vw,54px);height:clamp(38px,3vw,54px);overflow:hidden;border-radius:50%;background:#181213;flex:none}
-#careerStart[data-entry="menu"] .fd-continue-face svg, #careerStart[data-entry="menu"] .fd-continue-face img{width:100%;height:100%;object-fit:cover;display:block}
-#careerStart[data-entry="menu"] .fd-continue-copy{display:grid;gap:clamp(5px,.42vw,9px);min-width:0}
-#careerStart[data-entry="menu"] .fd-continue-copy b{font:750 clamp(18px,1.42vw,26px)/1.04 var(--ui-font-ui);letter-spacing:-.032em}
-#careerStart[data-entry="menu"] .fd-continue-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
-#careerStart[data-entry="menu"] .fd-continue-line em{font:650 clamp(12px,.88vw,16px)/1.1 var(--ui-font-ui);font-style:normal;letter-spacing:-.01em;color:#e3f0e6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#careerStart[data-entry="menu"] .fd-continue-line i{font:700 clamp(8px,.6vw,10.5px)/1 var(--ui-font-ui);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#d5c4b6;white-space:nowrap}
-#careerStart[data-entry="menu"] .fd-continue-copy small{font:500 clamp(10px,.66vw,12px)/1 var(--ui-font-ui);color:#d4c2b4}
-
-#careerStart[data-entry="menu"] .fd-tiles{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,.8vw,14px)}
-#careerStart[data-entry="menu"] .fd-tile{
-  appearance:none;
-  position:relative;
-  display:block;
-  width:100%;
-  height:clamp(74px,6.5vw,112px);
-  padding:0;
-  overflow:hidden;
-  background:#14100f;
-  border:0;
-  border-radius:var(--fd-radius);
-  box-shadow:inset 0 1px 0 #ffffff26,0 12px 26px #030a0980;
-  cursor:pointer;
-}
-#careerStart[data-entry="menu"] .fd-tile-photo{position:absolute;inset:0;overflow:hidden}
-#careerStart[data-entry="menu"] .fd-tile-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease-out}
-#careerStart[data-entry="menu"] .fd-tile::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#100b0ce8 4%,#100b0c5c 44%,#100b0c0a 78%)}
-#careerStart[data-entry="menu"] .fd-tile:hover .fd-tile-photo img{transform:scale(1.05)}
-#careerStart[data-entry="menu"] .fd-tile-label{position:absolute;left:clamp(9px,.8vw,14px);right:8px;bottom:clamp(8px,.72vw,12px);z-index:1;display:flex;align-items:center;gap:clamp(5px,.45vw,8px);font:650 clamp(11px,.8vw,14px)/1.15 var(--ui-font-ui);color:#f7ece2;text-align:left}
-#careerStart[data-entry="menu"] .fd-tile-label i{display:grid;place-items:center;width:clamp(14px,1vw,17px);height:clamp(14px,1vw,17px);color:#eaf5ec;flex:none}
-#careerStart[data-entry="menu"] .fd-tile-label svg{width:100%;height:100%;fill:currentColor}
 
 /* ---- the phone, composed for the phone ----------------------------------- */
 @media (max-width:640px){
-  #careerStart[data-entry="menu"] #careerEntry{grid-template-rows:auto auto auto auto auto}
   #careerStart[data-entry="menu"] .fd-bar{
     grid-row:1;
     grid-template-columns:auto minmax(0,1fr) auto;
@@ -9905,8 +9826,6 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   #careerStart[data-entry="menu"] .fd-logo-copy b{font-size:18px}
   #careerStart[data-entry="menu"] .fd-logo-copy small{font-size:6px;letter-spacing:.26em}
   #careerStart[data-entry="menu"] .fd-user{display:none}
-  #careerStart[data-entry="menu"] .fd-bell{width:32px;height:32px;grid-column:3}
-  #careerStart[data-entry="menu"] .fd-bell svg{width:14px;height:14px}
   #careerStart[data-entry="menu"] .fd-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:2px;padding:2px 0 4px;margin-inline:-4px}
   #careerStart[data-entry="menu"] .fd-nav::-webkit-scrollbar{display:none}
   #careerStart[data-entry="menu"] .fd-tab{padding:7px 11px;font-size:11.5px}
@@ -9916,42 +9835,22 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
       linear-gradient(180deg,#100b0c8a 0%,#100b0c1f 20%,#100b0c4d 40%,#100b0ca8 58%,#100b0cdc 74%,#100b0cf0 88%);
   }
   #careerStart[data-entry="menu"] .fd-body{display:contents}
-  #careerStart[data-entry="menu"] .fd-foot{display:contents}
   /* display:contents drops the stacking context the wrappers carried, so the fixed
      photograph would paint over the words. Each item carries its own layer instead. */
   #careerStart[data-entry="menu"] .fd-lead,
-  #careerStart[data-entry="menu"] .fd-continue,
-  #careerStart[data-entry="menu"] .fd-hubs,
-  #careerStart[data-entry="menu"] .fd-tiles{position:relative;z-index:2}
-  #careerStart[data-entry="menu"] .fd-lead{grid-row:3;gap:9px;padding:0 var(--gutter) 12px;align-self:end}
+  #careerStart[data-entry="menu"] .fd-hubs{position:relative;z-index:2}
+  #careerStart[data-entry="menu"] .fd-lead{gap:9px;padding:0 var(--gutter) 12px}
   #careerStart[data-entry="menu"] .fd-headline{font-size:clamp(28px,8.8vw,36px)}
   #careerStart[data-entry="menu"] .fd-headline em{font-size:clamp(34px,10.8vw,44px)}
   #careerStart[data-entry="menu"] .fd-blurb{font-size:12px;max-width:none}
-  #careerStart[data-entry="menu"] .fd-continue{grid-row:4;margin:0 var(--gutter) 10px;padding:10px 12px}
-  #careerStart[data-entry="menu"] .fd-hubs{grid-row:5;gap:7px;padding:0 var(--gutter);align-content:start}
+  #careerStart[data-entry="menu"] .fd-hubs{align-self:stretch;margin-top:auto;gap:7px;padding:0 var(--gutter) calc(14px + env(safe-area-inset-bottom))}
   #careerStart[data-entry="menu"] .fd-hub{height:auto;padding:8px 8px 8px 10px;gap:10px;grid-template-columns:auto minmax(0,1fr) 64px auto;clip-path:none}
-  /* the phone rows trade their sentence for a picture */
+  /* the phone rows trade their sentence for a picture, except where the sentence is the news */
   #careerStart[data-entry="menu"] .fd-hub-copy small{display:none}
-  /* a locked card still has to say why, even where descriptions are dropped */
-  #careerStart[data-entry="menu"] .fd-hub.is-locked .fd-hub-copy small{display:block;margin-top:2px;font-size:11px;line-height:1.25;color:#c6b4a6}
+  #careerStart[data-entry="menu"] .fd-hub--now .fd-hub-copy small{display:block;margin-top:2px;font-size:11px;line-height:1.25;color:#dfd0c3}
   #careerStart[data-entry="menu"] .fd-hub-photo{width:100%;height:44px;border-radius:5px}
   #careerStart[data-entry="menu"] .fd-hub-mark{width:26px;height:26px}
   #careerStart[data-entry="menu"] .fd-hub-copy b{font-size:16px}
-  #careerStart[data-entry="menu"] .fd-tiles{
-    grid-row:6;
-    margin:8px 0 0;
-    padding:0 var(--gutter) calc(14px + env(safe-area-inset-bottom));
-    grid-template-columns:none;
-    grid-auto-flow:column;
-    grid-auto-columns:132px;
-    overflow-x:auto;
-    scroll-snap-type:x mandatory;
-    scrollbar-width:none;
-  }
-  #careerStart[data-entry="menu"] .fd-tiles::-webkit-scrollbar{display:none}
-  #careerStart[data-entry="menu"] .fd-tiles li{scroll-snap-align:start}
-  #careerStart[data-entry="menu"] .fd-tile{height:86px}
-  #careerStart[data-entry="menu"] .fd-tile-label{font-size:11px;bottom:7px;left:9px}
 }
 
 /* ---- short windows: paddings and gaps give way first, then the cards ---- */
@@ -9960,27 +9859,18 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   #careerStart[data-entry="menu"] #careerEntry{padding-bottom:clamp(14px,2.6vh,42px)}
   #careerStart[data-entry="menu"] .fd-bar{padding-bottom:clamp(8px,1.5vh,18px)}
   #careerStart[data-entry="menu"] .fd-hubs{gap:clamp(7px,1.05vh,13px)}
-  #careerStart[data-entry="menu"] .fd-foot{padding-top:clamp(8px,2vh,26px);padding-bottom:clamp(6px,1.3vh,18px)}
-  #careerStart[data-entry="menu"] .fd-continue{padding-top:clamp(9px,1.5vh,16px);padding-bottom:clamp(9px,1.5vh,16px)}
+  #careerStart[data-entry="menu"] .fd-hub{height:clamp(88px,7.4vw,108px)}
+  #careerStart[data-entry="menu"] .fd-hub-copy small{font-size:clamp(10.5px,.78vw,12.5px);line-height:1.28}
 }
 
 @media (max-height:660px){
   #careerStart[data-entry="menu"] .fd-headline{font-size:clamp(26px,3.3vw,40px)}
   #careerStart[data-entry="menu"] .fd-blurb{font-size:13px;line-height:1.45}
-  #careerStart[data-entry="menu"] .fd-foot{padding-top:8px;padding-bottom:8px}
   #careerStart[data-entry="menu"] #careerEntry{padding-bottom:16px}
 }
 
-/* A door that cannot open yet: dimmed photograph, quiet copy, not a link. */
+/* A section that cannot open yet: quiet copy, not a link. */
 /* the entry stylesheet fades every disabled button; these read instead of vanishing */
-#careerStart[data-entry="menu"] :is(.fd-hub,.fd-tab).is-locked{opacity:1}
-#careerStart[data-entry="menu"] .fd-hub.is-locked{cursor:not-allowed;--fd-card:linear-gradient(96deg,#120d0d2e 0%,#120d0d8c 40%,#120d0ddd 100%)}
-#careerStart[data-entry="menu"] .fd-hub.is-locked .fd-hub-photo img{filter:saturate(.3) brightness(.5);transform:none}
-#careerStart[data-entry="menu"] .fd-hub.is-locked .fd-hub-mark{opacity:.5}
-#careerStart[data-entry="menu"] .fd-hub.is-locked .fd-hub-copy b{color:#cfdcd3}
-#careerStart[data-entry="menu"] .fd-hub.is-locked .fd-hub-copy small{color:#cab9ab}
-#careerStart[data-entry="menu"] .fd-hub.is-locked .fd-hub-copy small em{font-style:normal;color:#c6b4a6}
-#careerStart[data-entry="menu"] .fd-hub.is-locked .fd-hub-go{opacity:.25}
 #careerStart[data-entry="menu"] .fd-tab.is-locked{color:#8c776d;opacity:.55;cursor:not-allowed}
 #careerStart[data-entry="menu"] .fd-tab.is-locked:hover{color:#8c776d;background:none}
 
@@ -35950,47 +35840,36 @@ function open({panel,slots,enter,create}){let ambition='own',circ={money:'steady
  function load(id){const slot=slots.find(x=>x.id===id);if(slot){try{localStorage.setItem('touchline.recent.v2',id);}catch{}enter(slot);}}
  function latest(){let recent;try{recent=slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'));}catch{}return recent||slots.at(-1);}
  const amount=n=>String(W.money(n)).replace(/^[^\d−-]+/,'');
- /* The console main menu: one composition, our colours, our photographs. */
+ /* The career centre: the four ways into a career sit in the cards, the career's own
+    sections sit in the bar. Nothing is offered twice. */
  function menu(){const recent=latest(),saves=slots.length,hasCareer=!!recent,hasClub=!!recent?.club;
   /* A door that cannot open says why, and never pretends to be a link. */
-  const hub=(cmd,title,desc,photo,glyph,lock)=>`<button type="button" class="fd-hub${lock?' is-locked':''}" data-entry="${cmd}"${lock?' disabled aria-disabled="true"':''}><span class="fd-hub-mark" aria-hidden="true">${icon(glyph)}</span><span class="fd-hub-copy"><b>${title}</b><small>${lock?`<em>${lock}</em>`:desc}</small></span><span class="fd-hub-photo" aria-hidden="true">${art(photo)}</span><span class="fd-hub-go" aria-hidden="true">${icon('go')}</span></button>`;
-  const tile=(cmd,label,photo,glyph)=>`<button type="button" class="fd-tile" data-entry="${cmd}"><span class="fd-tile-photo" aria-hidden="true">${art(photo)}</span><span class="fd-tile-label"><i aria-hidden="true">${icon(glyph)}</i><span>${label}</span></span></button>`;
-  const tabs=[['resume','Continue',saves>0,'No career on this device yet'],['new','New career',true],['archive','Load save',true],['profiles','Manager file',true]];
+  const link=(cmd,label,on,why)=>`<button type="button" class="fd-tab${on?'':' is-locked'}" data-entry="${cmd}"${on?'':` disabled aria-disabled="true" title="${esc(why)}"`}>${label}</button>`;
+  const card=(cmd,title,desc,photo,glyph,id,now)=>`<button type="button" class="fd-hub${now?' fd-hub--now':''}" data-entry="${cmd}"${id?` data-id="${esc(id)}"`:''}><span class="fd-hub-mark" aria-hidden="true">${icon(glyph)}</span><span class="fd-hub-copy"><b>${title}</b><small>${desc}</small></span><span class="fd-hub-photo" aria-hidden="true">${photo}</span><span class="fd-hub-go" aria-hidden="true">${icon('go')}</span></button>`;
   const user=recent?`<span class="fd-user-face" aria-hidden="true">${portrait(recent.profile,'head')}</span><span class="fd-user-copy"><b>${esc(recent.profile.name)}</b><small>${esc(recent.club?recent.club.name:'Free agent')} · ${esc(recent.profile.nation)}</small></span>`
    :`<span class="fd-user-face fd-user-face--none" aria-hidden="true">${mark(28)}</span><span class="fd-user-copy"><b>No manager yet</b><small>Manager licence · 2026</small></span>`;
   const seasonYear=(day)=>{try{const T=g.TLTurnover;return T&&T.season?T.season(day):2026;}catch{return 2026;}};
   const season=recent?`Season ${Math.max(1,seasonYear(recent.day)-2025)}`:'Season 2026-27';
-  const cont=recent?`<button type="button" class="fd-continue" data-entry="resume" data-id="${esc(recent.id)}"><span class="fd-continue-face" aria-hidden="true">${portrait(recent.profile,'head')}</span><span class="fd-continue-copy"><b>Continue career</b><span class="fd-continue-line"><em>${esc(recent.club?recent.club.name:'Between clubs')}</em><i>${season}</i></span><small>Day ${recent.day} · ${esc(W.date(recent.day))}</small></span></button>`
-   :`<button type="button" class="fd-continue fd-continue--empty" data-entry="new"><span class="fd-continue-copy"><b>No career on this device</b><span class="fd-continue-line"><em>Your dugout is waiting</em><i>${season}</i></span><small>Start a new game · ${esc(W.date(1))}</small></span></button>`;
+  const resume=recent
+   ?card('resume','Continue',`${esc(recent.club?recent.club.name:'Between clubs')}<br>${esc(season)} · Day ${recent.day}`,art('pitch'),'fd-career',recent.id,true)
+   :card('new','Continue','No career on this device.<br>Your dugout is waiting.',art('pitch'),'fd-career','',true);
   paint('menu','Career centre','',`
    <header class="fd-bar">
     <span class="fd-logo">${mark(34)}<span class="fd-logo-copy"><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
-    <nav class="fd-nav" aria-label="Main menu">${tabs.map(([c,l,on,why])=>`<button type="button" class="fd-tab${on?(c==='resume'?' is-on':''):' is-locked'}" data-entry="${c}"${on?'':` disabled aria-disabled="true" title="${why}"`}>${l}</button>`).join('')}</nav>
+    <nav class="fd-nav" aria-label="Your career">${link('life','Life',hasCareer,'Starts with a career')}${link('careerDesk','Career',hasCareer,'Starts with a career')}${link('clubDesk','Club',hasClub,hasCareer?'Sign for a club first':'Starts with a career')}${link('archive','Saves',true,'')}</nav>
     <span class="fd-user">${user}</span>
-    <button type="button" class="fd-bell" data-entry="archive" aria-label="Career files">${icon('bookmark')}${saves?`<b>${saves}</b>`:''}</button>
    </header>
    <div class="fd-body">
     <div class="fd-lead">
      <h1 class="fd-headline"><span>Your life</span><span>Your football</span><em>your story</em></h1>
      <p class="fd-blurb">Build a life, chase opportunities, manage clubs and leave a legacy, in a world where every fixture is played by the same engine.</p>
     </div>
-    <nav class="fd-hubs" aria-label="Where to go">
-     ${hub('life','Life','Home, money, family, health.','life','fd-life',hasCareer?'':'Starts with a career')}
-     ${hub('careerDesk','Career','Your job, your contract, the board.','career','fd-career',hasCareer?'':'Starts with a career')}
-     ${hub('clubDesk','Club','Players, badge, ground and board.','club','fd-club',hasClub?'':(hasCareer?'Sign for a club first':'Starts with a career'))}
-     ${hub('archive','Saves','Every career on this device.','trophy','fd-saves')}
+    <nav class="fd-hubs" aria-label="Where to start">
+     ${resume}
+     ${card('new','New career','Six beginnings, one world.',art('roads'),'fd-signpost')}
+     ${card('archive','Load save',saves?`${saves} career${saves===1?'':'s'} on this device.`:'Nothing saved on this device yet.',art('trophy'),'fd-files')}
+     ${card('profiles','Manager file','Portrait, licence and record.',art('club'),'fd-manager')}
     </nav>
-   </div>
-   <div class="fd-foot">
-    <div class="fd-band" aria-hidden="true">${art('roads')}</div>
-    ${cont}
-    <ul class="fd-tiles">
-     <li>${tile('apply','Find a job','job','fd-job')}</li>
-     <li>${tile('found','Start a club','pitch','fd-found')}</li>
-     <li>${tile('paths','Starting ambition','roads','fd-signpost')}</li>
-     <li>${tile('profiles','Manager file','club','fd-manager')}</li>
-     <li>${tile('archive','Career files','trophy','fd-files')}</li>
-    </ul>
    </div>`,{head:false,bare:true});
  }
  function chosenAmbition(){return AMB.ambition(ambition)||AMB.list[0];}

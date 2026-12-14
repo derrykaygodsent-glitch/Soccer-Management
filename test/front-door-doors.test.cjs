@@ -17,32 +17,30 @@ test('the career cards open the page they name', () => {
 });
 
 test('Life no longer opens the manager creator', () => {
-  assert.ok(!menu.includes("hub('blank','Life'"), 'the household card must not open the profile editor');
-  has(menu, "hub('life','Life'", 'it opens the household');
+  assert.ok(!menu.includes("link('blank','Life'"), 'the household entry must not open the profile editor');
+  has(menu, "link('life','Life'", 'the bar opens the household');
 });
 
-test('doors that need a career are disabled and say why', () => {
+test('sections that need a career are disabled and say why', () => {
   has(menu, 'const recent=latest(),saves=slots.length,hasCareer=!!recent,hasClub=!!recent?.club',
     'the menu knows what the device holds');
-  has(menu, "hub('life','Life','Home, money, family, health.','life','fd-life',hasCareer?'':'Starts with a career')",
-    'the household door waits for a career');
-  has(menu, "hub('careerDesk','Career','Your job, your contract, the board.','career','fd-career',hasCareer?'':'Starts with a career')",
-    'the career door waits for a career');
-  has(menu, "(hasCareer?'Sign for a club first':'Starts with a career')",
-    'the club door waits for a club, and says so');
-  has(menu, "${lock?' disabled aria-disabled=\"true\"':''}",
-    'a locked card is a disabled button, not a link');
+  has(menu, "link('life','Life',hasCareer,'Starts with a career')", 'the household waits for a career');
+  has(menu, "link('careerDesk','Career',hasCareer,'Starts with a career')", 'the career desk waits for a career');
+  has(menu, "link('clubDesk','Club',hasClub,hasCareer?'Sign for a club first':'Starts with a career')",
+    'the club waits for a club, and says so');
+  has(menu, "${on?'':` disabled aria-disabled=\"true\" title=\"${esc(why)}\"`}", 'a locked section is a disabled button, not a link');
 });
 
-test('Continue waits until there is something to continue', () => {
-  has(menu, "['resume','Continue',saves>0,'No career on this device yet']", 'continue is gated on having a save');
-  has(menu, "${on?'':` disabled aria-disabled=\"true\" title=\"${why}\"`}", 'and it renders as a disabled control');
+test('Continue resumes the latest career, and starts one when there is none', () => {
+  has(menu, "?card('resume','Continue'", 'the card that resumes carries the latest career');
+  has(menu, "card('resume','Continue'", 'and it is labelled Continue');
+  has(menu, ":card('new','Continue'", 'with nothing saved the same card starts a career instead');
 });
 
 test('every door has one job and its own label', () => {
-  has(menu, "['new','New career'", 'creating a career says so');
-  has(menu, "['archive','Load save'", 'loading a save says so');
-  has(menu, "['profiles','Manager file'", 'the manager file opens the manager screen');
+  has(menu, "card('new','New career'", 'creating a career says so');
+  has(menu, "card('archive','Load save'", 'loading a save says so');
+  has(menu, "card('profiles','Manager file'", 'the manager file opens the manager screen');
   has(entry, "if(cmd==='profiles')return profiles();", 'and that command is wired, not decorative');
 });
 
