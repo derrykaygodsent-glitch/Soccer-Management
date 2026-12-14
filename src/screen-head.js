@@ -17,7 +17,7 @@
       ['faOffice', 'Licensing & discipline'], ['create', 'Club founding']] },
     { id: 'world', label: 'World', items: [
       ['world', 'Overview'], ['district', 'Explore district'], ['neighbourhood', 'Community'],
-      ['social', 'News & social'], ['atlas', 'Atlas']] },
+      ['social', 'News & social'], ['pressroom', 'Press room'], ['atlas', 'Atlas']] },
     { id: 'life', label: 'Life', items: [
       ['life', 'Overview'], ['household', 'Household'], ['personal', 'Personal accounts'], ['profile', 'Manager profile'],
       ['legacy', 'Health & legacy']] },
@@ -71,6 +71,7 @@
     neighbourhood: { go: 'people', label: 'Open people' },
     people: { go: 'social', label: 'Open news & social' },
     social: { go: 'neighbourhood', label: 'Open the community' },
+    pressroom: { go: 'inbox', label: 'Back to the inbox' },
     atlas: { go: 'scouting', label: 'Open scouting' },
 
     household: { go: 'personal', label: 'Open personal accounts' },

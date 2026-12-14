@@ -76,7 +76,8 @@ test('the vocabulary is the inbox’s: offers, bids, press, interviews and pages
   assert.deepEqual(buttons(board, { page: 'vision' }).map(b => b.cmd + ':' + b.v), ['go:vision']);
 
   const press = { from: 'Touchline Wire', pressConferenceId: 'pc1', text: 'The press want a word.' };
-  assert.deepEqual(buttons(press, { page: 'inbox' }).map(b => b.cmd), ['pressAnswer', 'pressAnswer', 'pressAnswer']);
+  assert.deepEqual(buttons(press, { page: 'inbox' }).map(b => b.cmd + ':' + b.v), ['mediaDecline:pc1', 'mediaEnter:pc1'], 'an invitation is declined or walked into');
+  assert.deepEqual(buttons(press, { page: 'inbox' }).map(b => b.label), ['Decline', 'Enter press room']);
   assert.deepEqual(buttons(press, { page: 'inbox', reply: false }).map(b => b.cmd + ':' + b.v), ['go:social'], 'a finished press request still opens the news desk');
 
   const offer = { from: 'Arsenal', offerClub: 'Arsenal', text: 'The job is yours.' };

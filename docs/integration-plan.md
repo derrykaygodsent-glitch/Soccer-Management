@@ -796,3 +796,41 @@ the table would have grown by two rows a day forever. The world now has one boun
 exception, `touchline_prune_heartbeats(keep_days integer default 7)`, clamped to 1–90 days and
 granted to the browser key; `/api/keepalive` calls it and reports `pruned`, and the test asserts
 the endpoint no longer sends a `DELETE` at all.
+
+### 28. The press room is a room
+
+A conference used to be answered inside the letter that announced it: three identical rows of
+`pressAnswer` under the briefing, then a card on the media desk for the questions themselves. The
+briefing footer had two duplicate `mediaDelegate` buttons and an "Attend Press Conference" that
+merely switched a display mode, so the letter could not be declined, and nothing in the game ever
+put the manager in the room the reporters were sitting in.
+
+The conference is now a page of its own, `pressroom` (`src/press-room.js`, `TLPressRoom`), in the
+World rail next to News & social:
+
+- **The letter offers two answers, not three.** `mail-envelope.js` writes `mediaDecline` (Decline)
+  and `mediaEnter` (Enter press room) for a conference that is still `invited`, and nothing once it
+  is settled. `office-organiser.pressAnswers` renders that pair in the briefing block, and
+  `mailActions` stays quiet underneath so the same two buttons never print twice.
+- **Entering is a command, not a view switch.** `football-press.enter(s, id)` holds the conference
+  in `s.pressFocus`, `leave(s)` releases it without settling the invitation, and `decline(s, id)`
+  marks it `declined` (with `declinedDay`), pushes it into the media history, costs a point of
+  reputation and mails "Declined · <title>" from the press office. `mediaEnter`, `mediaLeave` and
+  `mediaDecline` are the reducer's cases; `mediaEnter` lands the desk on `pressroom` and marks the
+  invitation read, `mediaLeave`/`mediaDecline` return to the inbox.
+- **The room shows who is sitting in it.** `TLPressRoom.panel` builds the seats in asking order -
+  one seat per journalist, their publication, their standing with the manager (`new`, `+2`, `-1`),
+  who holds the floor now, and which seats are answered. A journalist with two questions keeps one
+  seat until both are answered. The question itself is `football-press.conferencePanel(..., {hero:
+  false})` - the same panel the media desk renders, without the hero the room already has - so the
+  offered lines, the optional comment, the transcript and the strain note are the ones the engine
+  has always produced. One question is on the floor at any time.
+- **The door out is the inbox.** While the session is open the footer offers "Leave the room" (the
+  invitation waits in the inbox) and "End the session now"; after the last answer it offers "Exit
+  the room" (`mediaLeave`) and the coverage. The room with nothing in it says so, shows media
+  reputation, the reporters known and the last session, and points back to the inbox.
+
+`test/press-room.test.cjs` (6) holds the shape: the letter's two commands and their labels, the
+briefing printing them and the action row not, enter/leave/decline on the save, the seated panel
+with one question at a time, the cursor moving seat to seat and closing the room on the last
+answer, and the empty room. 657 tests, 10,254.7 KiB.

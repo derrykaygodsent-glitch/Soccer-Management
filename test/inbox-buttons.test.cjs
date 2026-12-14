@@ -143,7 +143,11 @@ test('the letters that can be answered are answered from the inbox itself', () =
   assert.ok(buttons(interview).includes('answer:budget'), 'the interview can be answered without leaving the letter');
 
   const press = { from: 'Arsenal', pressConferenceId: 'pc1', text: 'The press want a word.' };
-  assert.deepEqual(buttons(press), ['pressAnswer:pc1|interested', 'pressAnswer:pc1|measured', 'pressAnswer:pc1|no-comment']);
+  /* An invitation is answered in its briefing block - decline it, or walk into the room - so the
+     action row underneath stays quiet and only offers the news desk. */
+  assert.deepEqual(buttons(press), ['go:social']);
+  const answered = [...O.pressAnswers(s, press).matchAll(/data-life="([a-zA-Z]+)" data-v="([^"]*)"/g)].map(x => x[1] + ':' + x[2]);
+  assert.deepEqual(answered, ['mediaDecline:pc1', 'mediaEnter:pc1']);
 
   const invite = { from: 'District desk', topic: 'neighbourhood', day: 40, text: 'The founders’ rival is organising a youth open day.' };
   assert.deepEqual(buttons(invite).slice(0, 2), ['neighbourChoice:share', 'neighbourChoice:compete'], 'the founders’ invitation is answered where it is read');

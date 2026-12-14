@@ -382,7 +382,8 @@ with them. This pass replaced the content, not the queue:
 
 ## Housekeeping
 
-- [ ] `docs/integration-plan.md` and this file are updated in the same commit as the work.
+- [x] `docs/integration-plan.md` and this file are updated in the same commit as the work
+      (28: the press room is a page; the invitation has Decline and Enter press room).
 - [ ] A flaky appointment in the headless harness (a career occasionally gets no job) — the
   harness retries; the root cause is worth a look.
 - [ ] Keep the bundle budget. The numbers in this line had drifted three passes behind the code

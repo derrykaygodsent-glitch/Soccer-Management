@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="19172764c3ac4a36ca85">
+  <meta name="tl-build" content="c27c44ff8f8c14fbc6a6">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -4080,6 +4080,66 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 /* no rule under a summary, and no rule above a pager, anywhere in the life screens */
 #homeScreen .district-life>details.dl-diary>summary{border-bottom:0;margin-bottom:0}
 #homeScreen .tl-flat .wire-pager{border-top:0;padding-top:0;margin-top:18px}
+/* ---- the press room -----------------------------------------------------
+   Its own screen, not a card in the media desk: the panel is seated along the
+   left, the floor and the question on the right, and one door back to the
+   inbox. The room is dark because a conference room is lit from the top. */
+#homeScreen .press-room{--pr-ink:#eef2f1;--pr-muted:#b6c4c1;--pr-edge:rgba(206,222,224,.16);display:grid;gap:16px;color:var(--pr-ink)}
+#homeScreen .press-room .pr-hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:clamp(18px,3vw,28px);border:1px solid var(--pr-edge);border-radius:16px;background:linear-gradient(115deg,#211619,#171214 58%,#251a1d);box-shadow:0 18px 42px rgba(4,12,14,.28)}
+#homeScreen .press-room .pr-hero:before{content:'';position:absolute;inset:0;background:radial-gradient(120% 100% at 6% -10%,rgba(200,29,41,.30),transparent 62%);pointer-events:none}
+#homeScreen .press-room .pr-hero-copy,#homeScreen .press-room .pr-hero-state{position:relative;z-index:1;min-width:0}
+#homeScreen .press-room .pr-hero small{display:block;font:700 .68rem/1.4 var(--ui-font-ui);letter-spacing:.16em;color:#cbb8aa;text-transform:uppercase}
+#homeScreen .press-room .pr-hero h2{margin:.4rem 0 .3rem;font:650 clamp(1.4rem,2.6vw,2rem)/1.12 var(--ui-font-ui);letter-spacing:-.02em}
+#homeScreen .press-room .pr-hero p{margin:0;color:var(--pr-muted);font-size:.88rem}
+#homeScreen .press-room .pr-hero-state{display:grid;gap:8px;justify-items:end;text-align:right}
+#homeScreen .press-room .pr-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid rgba(126,214,164,.4);background:rgba(74,164,110,.18);font:700 .72rem/1 var(--ui-font-ui);letter-spacing:.1em;text-transform:uppercase;color:#d8f3e2}
+#homeScreen .press-room .pr-chip:before{content:'';width:7px;height:7px;border-radius:50%;background:#6fd398;box-shadow:0 0 0 3px rgba(111,211,152,.18)}
+#homeScreen .press-room .pr-chip.is-closed{border-color:var(--pr-edge);background:rgba(255,255,255,.06);color:var(--pr-muted)}
+#homeScreen .press-room .pr-chip.is-closed:before{background:#8b9a98;box-shadow:none}
+#homeScreen .press-room .pr-floor{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:16px;align-items:start}
+#homeScreen .press-room .pr-panel{border:1px solid var(--pr-edge);border-radius:14px;background:rgba(255,255,255,.035);overflow:hidden}
+#homeScreen .press-room .pr-panel>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:13px 15px;border-bottom:1px solid var(--pr-edge);background:rgba(0,0,0,.16)}
+#homeScreen .press-room .pr-panel>header small{font:700 .66rem/1 var(--ui-font-ui);letter-spacing:.14em;color:#cbb8aa}
+#homeScreen .press-room .pr-panel>header span{color:var(--pr-muted);font-size:.74rem}
+#homeScreen .press-room .pr-seats{list-style:none;margin:0;padding:0}
+#homeScreen .press-room .pr-seat{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:'av copy rel' 'met met met';gap:6px 10px;align-items:center;padding:11px 15px;border-top:1px solid rgba(206,222,224,.08)}
+#homeScreen .press-room .pr-seat:first-child{border-top:0}
+#homeScreen .press-room .pr-seat-avatar{grid-area:av;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#d9bd8e,#65513c);color:#1a1214;font:800 .72rem/1 var(--ui-font-ui);border:1px solid rgba(230,244,232,.34)}
+#homeScreen .press-room .pr-seat-copy{grid-area:copy;display:grid;gap:2px;min-width:0}
+#homeScreen .press-room .pr-seat-copy b{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#homeScreen .press-room .pr-seat-copy small{color:var(--pr-muted);font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#homeScreen .press-room .pr-seat-rel{grid-area:rel;font:700 .72rem/1 var(--ui-font-ui);font-variant-numeric:tabular-nums;color:#a9d8bd}
+#homeScreen .press-room .pr-seat-meta{grid-area:met;color:#8fa19e;font:700 .6rem/1 var(--ui-font-ui);letter-spacing:.12em;text-transform:uppercase;padding-left:44px}
+#homeScreen .press-room .pr-seat.is-asking{background:rgba(200,29,41,.14);box-shadow:inset 3px 0 0 #c81d29}
+#homeScreen .press-room .pr-seat.is-asking .pr-seat-meta{color:#ffb3b8}
+#homeScreen .press-room .pr-seat.is-done{opacity:.62}
+#homeScreen .press-room .pr-questions{min-width:0}
+#homeScreen .press-room .pr-questions .media-conference{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+#homeScreen .press-room .media-room-hero{display:none}
+#homeScreen .press-room .media-response-list{grid-template-columns:1fr}
+#homeScreen .press-room .media-question{background:rgba(255,255,255,.07)}
+#homeScreen .press-room .pr-exit{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--pr-edge);border-radius:14px;background:rgba(255,255,255,.04)}
+#homeScreen .press-room .pr-exit p{margin:0;color:var(--pr-muted);font-size:.86rem;max-width:70ch}
+#homeScreen .press-room .pr-exit.is-closed{border-color:rgba(111,211,152,.3);background:rgba(74,164,110,.1)}
+#homeScreen .press-room .pr-exit-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+#homeScreen .press-room .pr-btn{border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:10px 16px;background:#c81d29;color:#fff;font:700 .82rem/1 var(--ui-font-ui);letter-spacing:.02em;cursor:pointer}
+#homeScreen .press-room .pr-btn:hover,#homeScreen .press-room .pr-btn:focus-visible{background:#df2733}
+#homeScreen .press-room .pr-btn.is-quiet{background:rgba(255,255,255,.07);color:var(--pr-ink)}
+#homeScreen .press-room .pr-btn.is-quiet:hover,#homeScreen .press-room .pr-btn.is-quiet:focus-visible{background:rgba(255,255,255,.14)}
+#homeScreen .press-room .pr-after{margin:0;color:#8fa19e;font-size:.78rem}
+#homeScreen .press-room .pr-empty-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#homeScreen .press-room .pr-empty-grid article{padding:15px 17px;border:1px solid var(--pr-edge);border-radius:13px;background:rgba(255,255,255,.04);display:grid;gap:6px}
+#homeScreen .press-room .pr-empty-grid b{font:650 1.05rem/1.2 var(--ui-font-ui)}
+#homeScreen .press-room .pr-empty-grid p{margin:0;color:var(--pr-muted);font-size:.82rem;line-height:1.5}
+@media (max-width:900px){
+ #homeScreen .press-room .pr-floor{grid-template-columns:1fr}
+ #homeScreen .press-room .pr-hero{flex-direction:column;align-items:flex-start}
+ #homeScreen .press-room .pr-hero-state{justify-items:start;text-align:left}
+}
+
+/* on an invitation, declining is the quieter of the two answers and walking in is the point */
+.press-response-actions button:first-child{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.42);color:#ffe9ec}
+.press-response-actions button:last-child{background:#c81d29;border-color:#ef7a84;box-shadow:0 8px 18px rgba(0,0,0,.28)}
 
 /* Shared reading rhythm. Never change the typeface, size, match canvas, table rows or HUD. */
 :root{--read-gap:.85rem;--read-line:1.58;--read-edge:#9bbdc029;--read-wash:#9fc3c409}
@@ -21033,6 +21093,12 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
     };
   }
 
+  /* A letter is only waiting if the conference behind it is still open. */
+  function awaitsConference(s, m) {
+    const c = (s.pressConferences || []).find(x => x.id === m.pressConferenceId);
+    return !!c && c.status === 'invited';
+  }
+
   /* The live bid a bid letter is about, by reference first and by the named club second. */
   function liveBid(s, m) {
     const bids = Object.values(s.bids || {}).filter(b => b && b.status === 'open');
@@ -21053,9 +21119,11 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
       add('acceptJobOffer', m.offerClub, 'Accept job offer');
       add('declineJobOffer', m.offerClub, 'Decline offer');
     }
-    if (k === 'press' && ctx.reply && m.pressConferenceId) {
-      [['interested', 'Confirm interest'], ['measured', 'Give a measured reply'], ['no-comment', 'Decline to comment']]
-        .forEach(([answer, label]) => add('pressAnswer', m.pressConferenceId + '|' + answer, label));
+    /* A conference is not answered in the letter: the manager walks into the room, or declines.
+       Both are real commands, and both leave the letter. */
+    if (k === 'press' && ctx.reply && m.pressConferenceId && awaitsConference(s, m)) {
+      add('mediaDecline', m.pressConferenceId, 'Decline');
+      add('mediaEnter', m.pressConferenceId, 'Enter press room');
     }
     if (k === 'interview' && ctx.reply) {
       [['budget', 'Prioritise budget'], ['academy', 'Prioritise academy'], ['promotion', 'Prioritise promotion']]
@@ -29581,7 +29649,7 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
 /* Optional manual handoff. No network access until a manager signs in. */
 (function(global){
   'use strict';
-  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"e8b7729133f04e91c68f9fa514ab6868075e31fab15a9c0015c18c6c39a3d988"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
+  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"a1d5e72b393a853eede9f254d7917cccf63b4ab063cbbe4caa3c63fad40fedd2"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
   const sessionKey='touchline.manager.cloud.tab';
   /* the public board every career writes to on save; read through the game's cache */
   const LADDER='/rest/v1/touchline_leaderboard?select=manager,club,day,season,matches,board_trust&order=day.desc&limit=12';
@@ -31717,7 +31785,7 @@ function outlet(s,nation,id=''){const local=localPaper[nation]||'Touchline Wire'
 function rumour(s,application){const source=outlet(s,application.nation,application.id);jobPost(s,'application:'+application.id,application.nation,`Rumour: ${s.profile.name} applies to ${application.club}`,`${source} understands that ${s.profile.name} has submitted an application for the ${application.club} manager vacancy. No appointment has been made; the board is expected to review candidates.`, 'floodlights',source);}
 function mediaState(s){return s.media||=( {journalists:{},personality:{},history:[],reputation:50,boardTrust:50,supporterTrust:50,dressingRoom:50,lastInviteDay:-99,questionHistory:[],mode:'room'});}
 function activeConference(s){return (s.pressConferences||[]).find(c=>c.status==='invited')||null;}
-function notifyConference(s,c){s.mail||=[];if(s.mail.some(m=>m.pressConferenceId===c.id))return;const speaker=Media.byId[c.questions?.[0]?.journalistId];(g.TLMailEnvelope||require('./mail-envelope')).write(s,{from:c.outlet||speaker?.publication||'Touchline Wire',kind:'press',reference:c.id,ref:{pressConferenceId:c.id},subject:`Press conference request · ${c.title}`,text:`${speaker?.name||'The press office'} has requested a ${c.title.toLowerCase()}. The questions are based on current club events; attend, delegate, or end the session from the media desk.`});}
+function notifyConference(s,c){s.mail||=[];if(s.mail.some(m=>m.pressConferenceId===c.id))return;const speaker=Media.byId[c.questions?.[0]?.journalistId];(g.TLMailEnvelope||require('./mail-envelope')).write(s,{from:c.outlet||speaker?.publication||'Touchline Wire',kind:'press',reference:c.id,ref:{pressConferenceId:c.id},subject:`Press conference request · ${c.title}`,text:`${speaker?.name||'The press office'} has requested a ${c.title.toLowerCase()}. ${(c.questions||[]).length} journalists are seated and the questions are based on current club events. Enter the press room from this letter to take them one at a time, or decline the invitation.`});}
 function open(s,type,context={},id){const state=mediaState(s);s.pressConferences||=[];const key=id||`${type}:${s.day}:${s.club?.name||s.profile?.name}`;let c=s.pressConferences.find(x=>x.id===key);if(c)return c;if(activeConference(s)&&type!=='appointment')return null;if(type!=='appointment'&&s.day-(state.lastInviteDay??-99)<4)return null;const recent=s.pressConferences.filter(x=>['answered','delegated','ended'].includes(x.status)).slice(-8).reverse();c=Media.create(key,type,{...context,day:s.day},recent);c.id=key;c.outlet=context.outlet||outlet(s,c.nation||s.profile?.nation,key);s.pressConferences.push(c);s.pressConferences=s.pressConferences.slice(-80);state.lastInviteDay=s.day;notifyConference(s,c);return c;}
 function publishConference(s,c){if(!c||c.coverage||!c.answers?.length)return null;const d=desk(s),answers=c.answers,lead=answers.find(a=>['provocative','critical'].includes(a.tone))||answers.find(a=>a.comment)||answers[0],q=c.questions.find(x=>x.id===lead.questionId),j=Media.byId[lead.journalistId],headline=lead.tone==='provocative'?'Manager fires warning at '+(c.context.opponent||'rivals'):lead.tone==='critical'?'Manager sets a hard standard after '+(c.context.opponent?'the '+c.context.opponent+' match':'the latest performance'):lead.tone==='supportive'?'Manager backs '+(c.context.performer?.name||c.context.player?.name||'the squad'):c.type==='appointment'?'Manager responds to '+(c.club||'job')+' approach':c.type==='trophy'?'Manager reflects on '+(c.context.trophy||'silverware'):c.type==='signing'?'Manager welcomes '+(c.context.player?.name||'new signing'):c.type==='postmatch'?'Manager gives verdict on '+(c.context.opponent||'match'):c.title;
  const key='conference:'+c.id,article={key,n:c.nation||s.profile.nation,title:headline,text:`${s.profile.name} told ${j?.name||'reporters'} of ${j?.publication||c.outlet}: ${q?.prompt||'What is your message?'} ${lead.quote}${answers.length>1?` The manager answered ${answers.length} questions at the ${c.title.toLowerCase()}.`:''}`,art:'pressroom',day:s.day,pair:null,topic:'Media',source:j?.publication||c.outlet,entities:[{type:'manager',id:`user:${s.id}`,name:s.profile.name},...(c.club?[{type:'club',name:c.club}]:[]),...((c.context.performer||c.context.player)?[{type:'player',id:(c.context.performer||c.context.player).id,name:(c.context.performer||c.context.player).name}]:[])]};
@@ -31725,9 +31793,17 @@ function publishConference(s,c){if(!c||c.coverage||!c.answers?.length)return nul
 function answer(s,id,choice,comment=''){const c=(s.pressConferences||[]).find(x=>x.id===id&&x.status==='invited');if(!c)throw Error('This press conference is no longer open.');const result=Media.apply(s,c,choice,comment,g.TLManagerLife?.pool||[]);if(result.complete){mediaState(s).history||=[];if(c.type==='appointment'){const first=c.answers[0];c.answer=first?.optionId==='interested'?'interested':first?.optionId==='measured'?'measured':first?.optionId==='exclusive'?'no-comment':first?.optionId==='deny'?'no-comment':'measured';}publishConference(s,c);if(!s.mail.some(m=>m.id==='media-coverage:'+c.id))s.mail.unshift({id:'media-coverage:'+c.id,day:s.day,from:'Press office',topic:'Media',conferenceId:c.id,subject:c.headline,text:`${s.profile.name} completed a ${c.title.toLowerCase()}. Coverage: ${c.headline}.`});}return result;}
 function delegate(s,id){const c=(s.pressConferences||[]).find(x=>x.id===id&&x.status==='invited');if(!c)throw Error('This press conference is no longer open.');const staff=g.TLStaffOffice?.read(s),assistant=staff&&Object.values(staff.members).find(x=>x&&/Assistant coach|Head coach/.test(x.role||'')),name=assistant?.name||'Assistant Manager',skill=assistant?.skill||55;while((c.cursor||0)<c.questions.length){const q=c.questions[c.cursor||0],preferred=q.options.find(o=>['honest','diplomatic','analytical'].includes(o.tone)&&o.truth>=0)||q.options.find(o=>o.truth>=0)||q.options[0];Media.apply(s,c,preferred.id,`${name} handled this question with the club’s interests in mind.`,g.TLManagerLife?.pool||[]);}c.status='delegated';c.delegatedTo=name;c.completed=true;c.answeredDay=s.day;c.delegateSkill=skill;if(c.type==='appointment')c.answer='measured';publishConference(s,c);return {name,skill,headline:c.headline};}
 function endConference(s,id){const c=(s.pressConferences||[]).find(x=>x.id===id&&x.status==='invited');if(!c)throw Error('This press conference is no longer open.');c.status='ended';c.completed=false;c.endedDay=s.day;publishConference(s,c);return c;}
+/* The room the manager is in. `pressFocus` is what the letter set when he walked in; if it is
+   not there (an old save, or the invitation has closed) the newest open invitation is the room. */
+function enter(s,id){const c=(s.pressConferences||[]).find(x=>x.id===id);if(!c)throw Error('That press conference is no longer on file.');s.pressFocus=c.id;return c;}
+function leave(s){s.pressFocus=null;return null;}
+function focus(s){const list=s.pressConferences||[],held=list.find(x=>x.id===s.pressFocus);if(held&&held.status!=='withdrawn')return held;const invited=list.filter(x=>x.status==='invited');return invited[invited.length-1]||null;}
+/* Declining is a real answer and is recorded as one: the room stays shut, the session is filed
+   as declined, and the one outlet that asked notes the absence. No questions are invented. */
+function decline(s,id){const c=(s.pressConferences||[]).find(x=>x.id===id&&x.status==='invited');if(!c)throw Error('This press conference is no longer open.');const state=mediaState(s);c.status='declined';c.completed=false;c.declinedDay=s.day;c.cursor=c.cursor||0;state.history||=[];if(!state.history.some(x=>x.id===c.id))state.history.unshift({id:c.id,title:c.title,type:c.type,day:c.day,status:'declined',declinedDay:s.day,headline:`${s.profile.name} declined the ${c.title.toLowerCase()}`,questions:c.questions,answers:c.answers||[],club:c.club,opponent:c.context?.opponent||null});state.history=state.history.slice(0,80);state.reputation=Math.max(0,(state.reputation??50)-1);if(s.pressFocus===c.id)delete s.pressFocus;const outlet=c.outlet||'Press office';try{(g.TLMailEnvelope||require('./mail-envelope')).write(s,{from:'Press office',kind:'notice',topic:'Media',subject:`Declined · ${c.title}`,text:`The invitation from ${outlet} was declined on ${g.TLManagerLife?.date?.(s.day)||'day '+s.day}. The room was not opened and no answers were recorded. ${outlet} noted the absence.`});}catch{}return c;}
 function displayMode(s){const m=mediaState(s);m.mode=m.mode==='room'?'conversation':'room';return m.mode;}
-function conferencePanel(s,c){if(!c)return '';const e=g.TLClubUI?.esc||((x)=>String(x??'')),m=mediaState(s),/* What the house is costing is stated in the room, before the first answer. */
-strain=(()=>{try{return (g.TLHousehold||require('./household')).strain(s);}catch(err){return {level:0,composure:0,label:''};}})(),strainNote=strain.level?`<p class="media-home">A heavy week at home · ${e(String(strain.label).toLowerCase())}. A positive answer earns ${strain.composure} less in this room; the questions are unchanged.</p>`:'',ui=g.TLClubUI,art=ui?.art||(()=>''),progress=c.cursor||0,q=c.questions[progress],history=(c.answers||[]).map(a=>{const item=c.questions.find(x=>x.id===a.questionId),j=Media.byId[a.journalistId];return `<article class="media-transcript"><small>${e(j?.name||'Reporter')} · ${e(j?.publication||'Press')}</small><p><b>${e(item?.prompt||'Question')}</b></p><blockquote>${e(a.quote)}</blockquote>${a.strain?`<small class="media-home">Carried from home: ${e(a.strain)}</small>`:''}</article>`;}).join(''),reporter=q&&Media.byId[q.journalistId],rel=reporter?(m.journalists[reporter.id]?.score||0):0,answered=c.status!=='invited';return `<section class="media-conference ${m.mode==='conversation'?'media-conversation':''}" data-media-mode="${e(m.mode)}"><header class="media-room-hero">${art('pressroom','Press conference room')}<div><small>MEDIA ROOM · ${e(c.type.replace(/-/g,' ').toUpperCase())}</small><h2>${e(c.title)}</h2><p>${e(c.club||s.club?.name||s.profile.name)}${c.context.opponent?` v ${e(c.context.opponent)}`:''} · ${e(g.TLManagerLife?.date(c.day)||c.day)}</p></div></header>${strainNote}<div class="media-progress"><span>Conference progress · ${progress} of ${c.questions.length}</span><progress max="${c.questions.length}" value="${progress}" aria-label="Conference progress"></progress>${!answered?`<button data-life="mediaMode" data-v="">${m.mode==='room'?'Use compact conversation view':'Use press-room view'}</button>`:''}</div>${history?`<details class="media-history" open><summary>Questions already answered (${progress})</summary>${history}</details>`:''}${q?`<article class="media-current-question"><div class="media-presenter"><span class="media-avatar">${e(s.profile.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</span><div><small>MANAGER</small><b>${e(s.profile.name)}</b></div><span class="media-arrow">with</span><span class="media-avatar media-reporter">${e(reporter.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</span><div><small>${e(reporter.publication)}</small><b>${e(reporter.name)}</b><em>${e(reporter.specialty)} · ${e(reporter.personality)} · relationship ${rel>0?'+':''}${rel}</em></div></div><p class="media-question-label">QUESTION ${progress+1} / ${c.questions.length} · ${e(reporter.publication)}</p><blockquote class="media-question">${e(q.prompt)}</blockquote><label class="media-comment-label">Optional additional comment<textarea maxlength="180" data-media-comment placeholder="Add a brief clarification (optional)"></textarea></label><h3>Choose your response</h3><div class="media-response-list">${q.options.map((o,i)=>`<button class="media-response" data-life="mediaAnswer" data-v="${e(JSON.stringify({id:c.id,choice:o.id}))}"><small>0${i+1} · ${e(o.tone)}</small><span>${e(o.label)}</span></button>`).join('')}</div><div class="media-actions"><button data-life="mediaDelegate" data-v="${e(c.id)}">Delegate remaining questions</button><button class="media-end" data-life="mediaEnd" data-v="${e(c.id)}">End conference</button></div></article>`:`<article class="media-complete"><h3>${c.status==='delegated'?'Assistant’s report':c.status==='ended'?'Conference ended':'Conference complete'}</h3><p>${c.status==='delegated'?`${e(c.delegatedTo)} handled the remaining questions. `:''}${c.status==='ended'?'The unfinished session is preserved in your media history. ':''}${c.coverage?`Coverage: ${e(c.headline)}.`:'No answers were recorded.'}</p><p>Media reputation ${m.reputation}/100 · Board confidence ${m.boardTrust}/100 · Supporter confidence ${m.supporterTrust}/100 · Dressing-room trust ${m.dressingRoom}/100</p><strong>Emerging media personality: ${e(Media.personality(m))}</strong></article>`}</section>`;}
+function conferencePanel(s,c,opts={}){if(!c)return '';const e=g.TLClubUI?.esc||((x)=>String(x??'')),m=mediaState(s),/* What the house is costing is stated in the room, before the first answer. */
+strain=(()=>{try{return (g.TLHousehold||require('./household')).strain(s);}catch(err){return {level:0,composure:0,label:''};}})(),strainNote=strain.level?`<p class="media-home">A heavy week at home · ${e(String(strain.label).toLowerCase())}. A positive answer earns ${strain.composure} less in this room; the questions are unchanged.</p>`:'',ui=g.TLClubUI,art=ui?.art||(()=>''),progress=c.cursor||0,q=c.questions[progress],history=(c.answers||[]).map(a=>{const item=c.questions.find(x=>x.id===a.questionId),j=Media.byId[a.journalistId];return `<article class="media-transcript"><small>${e(j?.name||'Reporter')} · ${e(j?.publication||'Press')}</small><p><b>${e(item?.prompt||'Question')}</b></p><blockquote>${e(a.quote)}</blockquote>${a.strain?`<small class="media-home">Carried from home: ${e(a.strain)}</small>`:''}</article>`;}).join(''),reporter=q&&Media.byId[q.journalistId],rel=reporter?(m.journalists[reporter.id]?.score||0):0,answered=c.status!=='invited';return `<section class="media-conference ${m.mode==='conversation'?'media-conversation':''}" data-media-mode="${e(m.mode)}">${opts.hero===false?'':`<header class="media-room-hero">${art('pressroom','Press conference room')}<div><small>MEDIA ROOM · ${e(c.type.replace(/-/g,' ').toUpperCase())}</small><h2>${e(c.title)}</h2><p>${e(c.club||s.club?.name||s.profile.name)}${c.context.opponent?` v ${e(c.context.opponent)}`:''} · ${e(g.TLManagerLife?.date(c.day)||c.day)}</p></div></header>`}${strainNote}<div class="media-progress"><span>Conference progress · ${progress} of ${c.questions.length}</span><progress max="${c.questions.length}" value="${progress}" aria-label="Conference progress"></progress>${!answered?`<button data-life="mediaMode" data-v="">${m.mode==='room'?'Use compact conversation view':'Use press-room view'}</button>`:''}</div>${history?`<details class="media-history" open><summary>Questions already answered (${progress})</summary>${history}</details>`:''}${q?`<article class="media-current-question"><div class="media-presenter"><span class="media-avatar">${e(s.profile.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</span><div><small>MANAGER</small><b>${e(s.profile.name)}</b></div><span class="media-arrow">with</span><span class="media-avatar media-reporter">${e(reporter.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</span><div><small>${e(reporter.publication)}</small><b>${e(reporter.name)}</b><em>${e(reporter.specialty)} · ${e(reporter.personality)} · relationship ${rel>0?'+':''}${rel}</em></div></div><p class="media-question-label">QUESTION ${progress+1} / ${c.questions.length} · ${e(reporter.publication)}</p><blockquote class="media-question">${e(q.prompt)}</blockquote><label class="media-comment-label">Optional additional comment<textarea maxlength="180" data-media-comment placeholder="Add a brief clarification (optional)"></textarea></label><h3>Choose your response</h3><div class="media-response-list">${q.options.map((o,i)=>`<button class="media-response" data-life="mediaAnswer" data-v="${e(JSON.stringify({id:c.id,choice:o.id}))}"><small>0${i+1} · ${e(o.tone)}</small><span>${e(o.label)}</span></button>`).join('')}</div><div class="media-actions"><button data-life="mediaDelegate" data-v="${e(c.id)}">Delegate remaining questions</button><button class="media-end" data-life="mediaEnd" data-v="${e(c.id)}">End conference</button></div></article>`:`<article class="media-complete"><h3>${c.status==='delegated'?'Assistant’s report':c.status==='ended'?'Conference ended':'Conference complete'}</h3><p>${c.status==='delegated'?`${e(c.delegatedTo)} handled the remaining questions. `:''}${c.status==='ended'?'The unfinished session is preserved in your media history. ':''}${c.coverage?`Coverage: ${e(c.headline)}.`:'No answers were recorded.'}</p><p>Media reputation ${m.reputation}/100 · Board confidence ${m.boardTrust}/100 · Supporter confidence ${m.supporterTrust}/100 · Dressing-room trust ${m.dressingRoom}/100</p><strong>Emerging media personality: ${e(Media.personality(m))}</strong></article>`}</section>`;}
 /* ---- Reputation travels through people, not numbers -------------------------------------------
    How a bad run is reported is decided by the relationships you have actually built: every answer
    at a conference moves one reporter's score, and those scores, weighted by how much the outlet is
@@ -31791,7 +31867,179 @@ function transfers(s){const press=desk(s);for(const m of (s.moves||[]).slice().r
 function close(s,archive,retired,pool=[]){desk(s);const managedAward=Object.values(archive.nations||{}).some(rec=>rec.table?.[0]?.[0]===s.club?.name)|| (archive.cupAwards||[]).some(a=>a.club===s.club?.name);if(s.club&&managedAward&&!activeConference(s))open(s,'trophy',{club:s.club.name,nation:s.profile.nation,trophy:'a league title or cup'},'trophy:'+archive.year+':'+s.club.name);for(const [n,rec] of Object.entries(archive.nations)){const youth=(rec.honours||[]).find(x=>x.title==='Young Player of the Season');if(youth)publish(s,'youth'+archive.year+n,n,'Youth watch: '+youth.name,`${youth.club} · ${youth.title}, ${youth.level}. ${youth.evidence}.`,'training');}const awards=Object.values(archive.nations).flatMap(x=>x.honours||[]);for(const r of Object.values(s.press.pairs)){if(r.status!=='Active')continue;const wins=awards.filter(x=>r.ids.includes(x.id)&&['Golden Boot','Player of the Season'].includes(x.title));if(wins.length)milestone(s,r,'honours'+archive.year,'Season honours settled',wins.map(x=>`${x.name}: ${x.title} (${x.level}, ${x.evidence})`).join(' · '),'silverware');for(const c of archive.cupAwards||[]){if(!c.club||!r.clubs.includes(c.club))continue;milestone(s,r,'cup'+archive.year+c.level+c.title,'Silverware for '+c.club,`${c.title}: ${c.evidence}. ${r.names[r.clubs.indexOf(c.club)]} is registered with the winning club at season close.`,'silverware');}const gone=retired.filter(p=>r.ids.includes(p.id));if(gone.length){r.status='Archive';milestone(s,r,'retirement','End of an era',`${gone.map(p=>p.name).join(' and ')} retired. The record covers ${r.seasons.length} close scoring campaign(s) between ${r.names.join(' and ')}.`,'terrace');}}}
 function render(s,tab,home,story,by,link){const d=s.press||{posts:[],pairs:{}}, {esc:e,art}=g.TLClubUI,W=g.TLManagerLife,posts=[...d.posts,...vacancies(s)].filter(p=>s.day>=p.day&&s.day-p.day<7).filter(p=>g.TLWorldService.visible(s,'wire:'+p.key,p.topic||(p.pair?'Rivalries':'Football'))).filter(p=>tab==='Local'?p.n===home:tab==='World'?p.n!==home:true).sort((a,b)=>b.day-a.day||Number(!!b.pair)-Number(!!a.pair)||Number(b.n===home)-Number(a.n===home)).slice(0,8);return posts.map(p=>{const topic=p.topic||(p.pair?'Rivalries':'Football'),role=topic==='Careers'?(p.vacancy?'Vacancy desk':'Media desk'):p.pair?'Rivalry watch':'Match reporter',action=p.vacancy?link('jobs','View vacancies'):topic==='Careers'?link('jobs','Manage applications'):link(p.pair?'rivalryBook':'league',p.pair?'Rivalry archive':'Competition centre'),byline=topic==='Careers'?by('MW',p.source||'Touchline Wire',`${role} · ${p.n}`,W.date(p.day)):by(p.pair?'RW':'FT',role,p.n,W.date(p.day));return story('wire:'+p.key,byline+(p.art?`<div class="pulse-photo">${art(p.art)}<span>${p.vacancy?'MANAGER VACANCY':topic==='Careers'?'MANAGER SEARCH':'RIVALRY WATCH'}</span></div>`:'')+`<h3>${e(p.title)}</h3>${p.text&&p.text!==p.title?`<p>${e(p.text)}</p>`:''}${(p.entities||[]).map(x=>x.type==='player'?`<button data-league-player="${e(x.id)}">Open ${e(x.name)}’s dossier</button>`:x.type==='club'?`<button data-world-club="${e(x.name)}">Open ${e(x.name)} dossier</button>`:x.type==='manager'?`<button data-world-manager="${e(x.id)}">Open ${e(x.name)}’s record</button>`:'').join('')}`,action,p.n,topic,p.title);}).join('');}
 function book(s,chosen){const {esc:e,art}=g.TLClubUI,W=g.TLManagerLife,rs=Object.values(s.press?.pairs||{}).sort((a,b)=>b.history[0].day-a.history[0].day),r=rs.find(x=>x.id===chosen)||rs[0];return `<section class="org"><header class="org-cover">${art('terrace')}<div><small>TOUCHLINE WIRE · SPECIAL REPORTS</small><h2>Player rivalries</h2></div></header>${!r?'<article class="org-agenda"><h3>The first race is still ahead</h3><p>Comparisons appear when players from different clubs challenge for the scoring lead.</p></article>':`<div class="rival-reader"><nav aria-label="Choose rivalry">${rs.map(x=>`<button data-rival-read="${e(x.id)}" aria-pressed="${x===r}"><small>${e(x.n)} · ${e(x.status)}</small><strong>${x.names.map(e).join(' v ')}</strong></button>`).join('')}</nav><article style="--news-h:${g.TLWorldService.hue(r.n)}"><small>${e(r.n)} · ${r.seasons.length} close campaigns</small><h3>${r.names.map(e).join(' v ')}</h3><p>First compared ${W.date(r.since)}</p>${r.ids.map((id,i)=>W.pool.some(p=>p.id===id)?`<button data-league-player="${e(id)}">${e(r.names[i])}</button>`:'').join(' ')}${r.history.map(p=>`<section class="rival-chapter"><small>${W.date(p.day)}</small><h4>${e(p.title)}</h4><p>${e(p.text)}</p></section>`).join('')}</article></div>`}</section>`;}
-const api={observe,matchday,beforeMatch,transfers,close,render,book,vacancies,rumour,response,withdraw,outlet,open,answer,delegate,endConference,displayMode,conferencePanel,mediaDesk,goodwill,narrative,narrativeCard,pressRun,publishConference,activeConference};g.TLPress=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
+const api={observe,matchday,beforeMatch,transfers,close,render,book,vacancies,rumour,response,withdraw,outlet,open,answer,delegate,endConference,enter,leave,focus,decline,displayMode,conferencePanel,mediaDesk,goodwill,narrative,narrativeCard,pressRun,publishConference,activeConference};g.TLPress=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
+
+;
+/* ===== press-room.js ===== */
+/* The press room.
+
+   A conference is not a letter: the panel is seated, the questions come one at a time from the
+   journalist who thought of them, and the manager answers out loud or leaves the room. This page
+   is the room itself - the masthead, the row of reporters waiting their turn, the question on the
+   floor, the answers already given, and one way out, back to the inbox.
+
+   It owns no state of its own. The conference lives in the save (`s.pressConferences`, written by
+   `football-press.js` and `media-conference.js`), the answers are recorded by `mediaAnswer`, and
+   the room simply shows whatever the save says is happening. */
+(function (g) {
+  'use strict';
+
+  const Press = () => g.TLPress || require('./football-press.js');
+  const Media = () => g.TLMediaConference || require('./media-conference.js');
+  const e = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const date = d => {
+    try { return g.TLManagerLife?.date ? g.TLManagerLife.date(d) : 'Day ' + d; } catch { return 'Day ' + d; }
+  };
+  const initials = name => String(name || '').split(/\s+/).filter(Boolean).map(x => x[0]).slice(0, 2).join('').toUpperCase();
+
+  const TYPE_LABEL = {
+    appointment: 'Managerial application', 'pre-match': 'Pre-match briefing', postmatch: 'Post-match conference',
+    signing: 'New signing', injury: 'Medical update', contract: 'Contract talks', trophy: 'Trophy presentation',
+    deadline: 'Transfer deadline', draw: 'Competition draw', breaking: 'Breaking news'
+  };
+
+  function stateOf(s) {
+    const m = s.media || {};
+    return {
+      reputation: m.reputation ?? 50, board: m.boardTrust ?? 50, supporters: m.supporterTrust ?? 50,
+      dressing: m.dressingRoom ?? 50, journalists: m.journalists || {}
+    };
+  }
+
+  /* Who is in the room: every journalist with a question, in the order they will ask, with the
+     relationship the manager has actually built with them. A reporter may hold more than one
+     question, so a seat is only finished when every question that reporter has is answered. */
+  function panel(s, c) {
+    const rows = [], byId = new Map();
+    const answered = new Set((c.answers || []).map(a => a.questionId));
+    for (const q of c.questions || []) {
+      const who = Media().byId[q.journalistId];
+      if (!who) continue;
+      if (!byId.has(who.id)) {
+        const row = { who, rel: stateOf(s).journalists[who.id] || { score: 0, interactions: 0 }, questions: [], order: rows.length + 1 };
+        byId.set(who.id, row);
+        rows.push(row);
+      }
+      byId.get(who.id).questions.push(q);
+    }
+    for (const row of rows) {
+      row.open = row.questions.filter(q => !answered.has(q.id));
+      row.done = row.open.length === 0;
+    }
+    return rows;
+  }
+
+  function seatedPanel(s, c) {
+    const rows = panel(s, c), asking = (c.questions || [])[c.cursor || 0];
+    return `<aside class="pr-panel" aria-label="The seated panel">
+      <header><small>SEATED PANEL</small><span>${rows.length} journalist${rows.length === 1 ? '' : 's'}</span></header>
+      <ol class="pr-seats">${rows.map(({ who, rel, order, open, done }) => {
+        const now = asking && asking.journalistId === who.id;
+        const standing = rel.score ? (rel.score > 0 ? '+' : '') + rel.score : 'new';
+        return `<li class="pr-seat${now ? ' is-asking' : ''}${done ? ' is-done' : ''}">
+          <span class="pr-seat-avatar" aria-hidden="true">${e(initials(who.name))}</span>
+          <span class="pr-seat-copy"><b>${e(who.name)}</b><small>${e(who.publication)} · ${e(who.specialty)}</small></span>
+          <span class="pr-seat-meta">${now ? 'asking now' : done ? 'answered' : open.length > 1 ? `${open.length} questions` : `question ${order}`}</span>
+          <span class="pr-seat-rel" title="${rel.interactions} earlier exchange${rel.interactions === 1 ? '' : 's'} · relationship ${rel.score}">${standing}</span>
+        </li>`;
+      }).join('')}</ol>
+    </aside>`;
+  }
+
+  function masthead(s, c, state) {
+    const ctx = c.context || {};
+    const club = c.club || s.club?.name || s.profile?.name;
+    const line = [
+      ctx.opponent ? `${club} v ${ctx.opponent}` : club,
+      ctx.competition,
+      date(c.day)
+    ].filter(Boolean).join(' · ');
+    const closed = c.status !== 'invited';
+    const status = c.status === 'declined' ? 'Declined' : c.status === 'delegated' ? 'Assistant took it' :
+      c.status === 'ended' ? 'Ended early' : c.status === 'answered' ? 'Session complete' : 'Panel seated';
+    return `<header class="pr-hero" data-pr-state="${e(c.status)}">
+      <div class="pr-hero-copy">
+        <small>THE PRESS ROOM · ${e(c.outlet || 'Touchline Wire')}</small>
+        <h2>${e(c.title || TYPE_LABEL[c.type] || 'Press conference')}</h2>
+        <p>${e(line)}</p>
+      </div>
+      <div class="pr-hero-state"><span class="pr-chip${closed ? ' is-closed' : ''}">${e(status)}</span>
+        <small>${(c.questions || []).length} question${(c.questions || []).length === 1 ? '' : 's'} · ${e(TYPE_LABEL[c.type] || 'Media conference')}</small></div>
+    </header>`;
+  }
+
+  /* The way out. A session still open can be left - the answers so far are kept and the invitation
+     stays in the inbox - and a closed one is simply exited, back to the letters. */
+  function exit(s, c) {
+    const open = c.status === 'invited', at = c.cursor || 0, total = (c.questions || []).length;
+    if (open) {
+      return `<footer class="pr-exit">
+        <p>${at ? `${at} of ${total} answered. ` : ''}Leaving does not cancel the invitation: it stays in the inbox until you finish it or decline.</p>
+        <div class="pr-exit-actions">
+          <button type="button" class="pr-btn is-quiet" data-life="go" data-v="inbox">Leave the room</button>
+          ${at ? `<button type="button" class="pr-btn is-quiet" data-life="mediaEnd" data-v="${e(c.id)}">End the session now</button>` : ''}
+        </div>
+      </footer>`;
+    }
+    return `<footer class="pr-exit is-closed">
+      <p>The room is closed. Every question and answer stays in your media record.</p>
+      <div class="pr-exit-actions">
+        <button type="button" class="pr-btn" data-life="mediaLeave">Exit the room</button>
+        ${c.coverage ? '<button type="button" class="pr-btn is-quiet" data-life="go" data-v="social">Read the coverage</button>' : ''}
+      </div>
+    </footer>`;
+  }
+
+  function lastSession(s) {
+    const done = (s.pressConferences || []).filter(c => ['answered', 'delegated', 'ended', 'declined'].includes(c.status));
+    return done[done.length - 1] || null;
+  }
+
+  /* Nobody is waiting: say so, show the last session and the room's own numbers, and offer the
+     two places a manager would go next. */
+  function empty(s) {
+    const st = stateOf(s), last = lastSession(s);
+    const personality = (() => { try { return Media().personality(s.media); } catch { return 'Still emerging'; } })();
+    return `<section class="press-room" data-pr-state="empty">
+      <header class="pr-hero is-empty">
+        <div class="pr-hero-copy"><small>THE PRESS ROOM</small><h2>Nobody is waiting</h2>
+          <p>Conferences are called for significant events: a result worth explaining, a signing, a trophy, a job. When one is called, the invitation arrives in your inbox with two answers: enter, or decline.</p></div>
+        <div class="pr-hero-state"><span class="pr-chip is-closed">Room empty</span><small>Media personality · ${e(personality)}</small></div>
+      </header>
+      <div class="pr-empty-grid">
+        <article><small>MEDIA REPUTATION</small><b>${st.reputation}/100</b><p>What the press think of you, built answer by answer.</p></article>
+        <article><small>RELATIONSHIPS</small><b>${Object.keys(st.journalists).length} reporters</b><p>Every journalist in this room remembers how you answered them.</p></article>
+        <article><small>LAST SESSION</small>${last ? `<b>${e(last.title)}</b><p>${e(last.headline || 'Closed without answers.')} · ${e(date(last.answeredDay || last.declinedDay || last.day))}</p>` : '<b>None yet</b><p>No conference has been held in this career.</p>'}</article>
+      </div>
+      <footer class="pr-exit"><p>The next invitation will be written to you.</p>
+        <div class="pr-exit-actions"><button type="button" class="pr-btn" data-life="go" data-v="inbox">Back to the inbox</button>
+        <button type="button" class="pr-btn is-quiet" data-life="go" data-v="social">News &amp; social</button></div>
+      </footer>
+    </section>`;
+  }
+
+  function render(s) {
+    if (!s || !s.profile) return empty(s || {});
+    const conference = Press().focus(s);
+    if (!conference) return empty(s);
+    const open = conference.status === 'invited';
+    return `<section class="press-room" data-pr-state="${e(conference.status)}" data-pr-id="${e(conference.id)}">
+      ${masthead(s, conference, stateOf(s))}
+      <div class="pr-floor">
+        ${seatedPanel(s, conference)}
+        <div class="pr-questions">${Press().conferencePanel(s, conference, { hero: false })}</div>
+      </div>
+      ${exit(s, conference)}
+      ${open ? '' : '<p class="pr-after">The room is closed. Your media record keeps every question and every answer.</p>'}
+    </section>`;
+  }
+
+  /* The response buttons live in `conferencePanel` and are dispatched by the desk, so the room
+     has nothing of its own to bind. */
+  const api = { render, panel, empty, masthead, exit, TYPE_LABEL };
+  g.TLPressRoom = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
 
 ;
 /* ===== touchline-life.js ===== */
@@ -35444,7 +35692,7 @@ case 'committeeAttend':(g.TLFounders||require('./founders-committee')).attend(s)
  case 'declineJobOffer':{const offer=s.mail.find(m=>m.offerClub===v&&!m.offerHandled);require(offer,'That job offer is no longer open.');offer.offerHandled='declined';const application=(s.jobApplications||[]).find(a=>a.id===offer.applicationId);if(application){application.status='rejected';application.resultDay=s.day;}mail(offer.from,`You declined the managerial offer from ${v}. The vacancy remains open on the job market.`);break;}
  case 'apply':{const gate=Path().leagueGate(s);require(!gate,gate||'');const nation=Object.keys(nations).find(n=>nations[n].includes(v));require(!s.club&&!s.draft&&!!nation&&(s.worldVersion?!B.office(s,v,nation,nations[nation]).coach:nations[nation][0]===v)&&(!s.applications[v]||s.applications[v]<=s.day),'This vacancy is not open to you right now.');const application={id:`job-${s.day}-${s.applicationSeq=(s.applicationSeq||0)+1}`,club:v,nation,appliedDay:s.day,status:'submitted'};(s.jobApplications||=[]).unshift(application);s.jobApplications=s.jobApplications.slice(0,60);s.applications[v]=s.day+14;queue('application',v,2);s.plans.at(-1).applicationId=application.id;Press.rumour(s,application);queue('pressConference',v,1);s.plans.at(-1).applicationId=application.id;break;}
  case 'answer':{require(s.interview&&!s.club,'No open interview.');const values=typeof v==='string'?v.split('|'):[],priority=v&&typeof v==='object'?v.priority:values[0],motivation=v&&typeof v==='object'?v.motivation:(values[1]||'private');require(['academy','promotion','budget'].includes(priority)&&['transparent','ambitious','exclusive','noncommittal','private'].includes(motivation),'Choose a valid board response.');const club=s.interview,application=(s.jobApplications||[]).find(a=>a.club===club&&a.status==='interview'),others=(s.jobApplications||[]).filter(a=>a.id!==application?.id&&s.day-a.appliedDay<=28&&s.day>=a.appliedDay&&a.status!=='withdrawn'),response={applicationId:application?.id||null,priority,motivation,otherCount:others.length,otherClubs:others.map(a=>a.club),press:s.pressConferences?.find(c=>c.club===club&&c.status==='answered')?.answer||null};queue('decision',club+'|'+priority,1);s.plans.at(-1).interviewResponse=response;if(application){application.status='decision';application.interviewResponse=response;}s.interview=null;const next=(s.interviewQueue||[]).shift();if(next)s.interview=typeof next==='string'?next:next.club;break;}
- case 'mediaAnswer':{const value=typeof v==='string'?JSON.parse(v):v;require(value&&typeof value.id==='string'&&typeof value.choice==='string','Choose a response to the current question.');Press.answer(s,value.id,value.choice,value.comment||'');for(const m of s.mail)if(m.pressConferenceId===value.id)m.pressConferenceHandled=true;break;}case 'mediaDelegate':{const id=typeof v==='string'?v:v?.id;Press.delegate(s,id);for(const m of s.mail)if(m.pressConferenceId===id)m.pressConferenceHandled=true;mail('Press office','The assistant has completed the remaining questions. A conference report is available in your media history.');break;}case 'mediaEnd':{const id=typeof v==='string'?v:v?.id;Press.endConference(s,id);for(const m of s.mail)if(m.pressConferenceId===id)m.pressConferenceHandled=true;mail('Press office','The unfinished conference was closed and saved to your history.');break;}case 'mediaMode':Press.displayMode(s);break;case 'pressAnswer':{const [conferenceId,pressAnswer]=typeof v==='string'?v.split('|'):[v?.id,v?.answer],conference=(s.pressConferences||[]).find(c=>c.id===conferenceId&&c.status==='invited');require(conference&&['interested','measured','no-comment'].includes(pressAnswer),'This press request is no longer open.');conference.status='answered';conference.answer=pressAnswer;conference.answeredDay=s.day;for(const m of s.mail)if(m.pressConferenceId===conferenceId)m.pressConferenceHandled=true;Press.response(s,conference);break;}
+ case 'mediaAnswer':{const value=typeof v==='string'?JSON.parse(v):v;require(value&&typeof value.id==='string'&&typeof value.choice==='string','Choose a response to the current question.');Press.answer(s,value.id,value.choice,value.comment||'');for(const m of s.mail)if(m.pressConferenceId===value.id)m.pressConferenceHandled=true;break;}case 'mediaDelegate':{const id=typeof v==='string'?v:v?.id;Press.delegate(s,id);for(const m of s.mail)if(m.pressConferenceId===id)m.pressConferenceHandled=true;mail('Press office','The assistant has completed the remaining questions. A conference report is available in your media history.');break;}case 'mediaEnd':{const id=typeof v==='string'?v:v?.id;Press.endConference(s,id);for(const m of s.mail)if(m.pressConferenceId===id)m.pressConferenceHandled=true;mail('Press office','The unfinished conference was closed and saved to your history.');break;}case 'mediaMode':Press.displayMode(s);break;case 'mediaEnter':{const id=String(v==null?'':typeof v==='object'?v.id:v);const conference=Press.enter(s,id);for(const m of s.mail)if(m.pressConferenceId===conference.id)m.opened=true;break;}case 'mediaLeave':Press.leave(s);break;case 'mediaDecline':{const id=String(v==null?'':typeof v==='object'?v.id:v);Press.decline(s,id);for(const m of s.mail)if(m.pressConferenceId===id)m.pressConferenceHandled=true;break;}case 'pressAnswer':{const [conferenceId,pressAnswer]=typeof v==='string'?v.split('|'):[v?.id,v?.answer],conference=(s.pressConferences||[]).find(c=>c.id===conferenceId&&c.status==='invited');require(conference&&['interested','measured','no-comment'].includes(pressAnswer),'This press request is no longer open.');conference.status='answered';conference.answer=pressAnswer;conference.answeredDay=s.day;for(const m of s.mail)if(m.pressConferenceId===conferenceId)m.pressConferenceHandled=true;Press.response(s,conference);break;}
  case 'withdrawApplication':{const application=(s.jobApplications||[]).find(a=>a.id===v&&['submitted','interview','decision'].includes(a.status));require(application&&!s.club,'There is no active application to withdraw.');application.status='withdrawn';s.plans=s.plans.filter(plan=>plan.applicationId!==application.id);if(s.interview===application.club){s.interview=null;const next=(s.interviewQueue||[]).shift();if(next)s.interview=typeof next==='string'?next:next.club;}else s.interviewQueue=(s.interviewQueue||[]).filter(item=>(typeof item==='string'?item:item.club)!==application.club);for(const conference of s.pressConferences||[])if(conference.id===application.id&&conference.status==='invited')conference.status='withdrawn';mail(application.club,'You withdrew your application. The board and media have been notified.');Press.withdraw(s,application);break;}
  case 'faLicence':FAOffice.apply(s);break;case 'faAppeal':FAOffice.appeal(s,v.id,v.grounds);break;case 'faPay':FAOffice.pay(s,v);break;case 'register':{const issues=FA.blockers(s,v,emblems);require(!issues.length,issues.join(' '));s.faWorksheet={name:v.name,nick:v.nick,emblem:v.emblem};s.fund-=5000;Books.spend(s,'bills',5000);s.draft={fee:5000,name:v.name.trim().slice(0,48),nick:v.nick.trim().slice(0,32),emblem:v.emblem,kind:'founding'};if(s.worldVersion)s.draft.hearing=FA.hearing(s);queue('founding',s.draft.name,s.draft.hearing?s.draft.hearing.due-s.day:3);mail('National FA',`${s.draft.name}: founding application received. Filing fee L5,000 paid. Hearing on ${date(s.draft.hearing?.due??s.day+3)}. We will write with the decision.`);break;}
  case 'eventChoice':{const E=g.TLEvents||require('./event-deck');E.answer(s,String(v));break;}case 'pathGoal':{const P=g.TLCareerPath||require('./career-path');P.choose(s,v);break;}case 'pathDrop':{const P=g.TLCareerPath||require('./career-path');P.drop(s,v);break;}
@@ -36952,7 +37200,7 @@ const DESKS={
   'Commercial office':['finance','View club account'],'Club office':['club','Open the club hub'],
   'Club liaison':['clubPromises','Review evidence'],
 };
-function classify(m){if(m.offerClub)return ['Manager job offer','briefing','Careers','jobs','Review offer'];if(m.pressConferenceId)return ['Press conference request','pressroom','Careers','inbox','Answer media request'];if(isTrial(m))return ['Trial request','supporters','Social','social','Review request on Terrace'];if(/Application received for the|taken on as|adopted by the|filed and not used|^Monthly review|ended your post|^Your post/.test(String(m.text||'')))return ['Staff career','case','Career office','career','Open the staff desk'];
+function classify(m){if(m.offerClub)return ['Manager job offer','briefing','Careers','jobs','Review offer'];if(m.pressConferenceId)return ['Press conference request','pressroom','Media','inbox','Read the invitation'];if(isTrial(m))return ['Trial request','supporters','Social','social','Review request on Terrace'];if(/Application received for the|taken on as|adopted by the|filed and not used|^Monthly review|ended your post|^Your post/.test(String(m.text||'')))return ['Staff career','case','Career office','career','Open the staff desk'];
 if(m.topic==='path')return ['Career goal','terrace','Career office','career','Open the career desk'];
 if(m.topic==='staff'||m.text.endsWith('My work record is in Staff.'))return ['Staff pay review','briefing','Staff','staff','Review staff'];if(m.from==='Club accountant'||m.from==='Club accounts')return ['Payroll update','briefing','Finance','finance','Club account'];if(m.from==='Competition office')return ['Competition award','silverware','Competitions','league','Competition centre'];if(m.from==='Family & home')return ['Family news','briefing','Private life','household','Open household'];if(m.from==='Club secretary'&&(m.text.includes('Renew in the player file')||/(is|are) off the payroll\.$/.test(m.text)))return ['Player contract','briefing','Squad','squad','Open squad'];if(m.from==='Supporters Network')return ['Profile verified','supporters','Social','social','Open news and social'];if(m.preview)return ['Match preview','floodlights','Matchday','tactics','Prepare team selection'];if(m.from==='Scouting notebook')return ['Field report','training','Recruitment','scouting','Open scouting'];if(m.topic==='scouting')return ['Scouting contact','training','Recruitment','scouting','Open scouting'];if(m.from==='Player representative'||m.from==='Transfer desk'&&!m.topic)return ['Player business','briefing','Transfers','transfers','Review transfers'];if(m.from==='Club commercial desk')return ['Sponsor payment','briefing','Finance','finance','View club account'];if(m.from==='Personal account')return ['Account update','briefing','Finance','finance','View accounts'];if(m.from==='Registration office')return [m.kit?m.kit+' filing deadline':'Squad filing','dressing','Registration','kitOffice','Review registration'];if(m.topic==='neighbourhood')return ['District notebook','quayside','Community','neighbourhood','Beyond matchday'];if(m.topic==='footballMemory')return ['Club promise','briefing','Club record','clubPromises','Review evidence'];if(m.topic==='transferBid')return ['Transfer approach','briefing','Club business','bids','Open negotiation table'];if(m.topic==='legacy')return ['Career journal','terrace','Private record','legacy','Open journal'];if(m.topic==='household')return ['A note from home','briefing','Private life','household','Open household'];if(m.topic==='people')return ['A personal message','supporters','District contact','people','People & promises'];if(m.topic==='localbusiness')return ['District paper','terrace','Community','district','Travel in the district'];if(m.topic==='pressrun')return ['Press narrative','pressroom','News desk','social','Open news and social'];if(m.from==='Cup office')return ['Cup result','silverware','Cup office','league','Competition centre'];if(m.from==='League office')return ['League result','floodlights','Matchday','league','View standings'];if(m.from==='Board secretary')return ['Boardroom correspondence','briefing','Governance','vision','Open boardroom'];if(['Founding members','Club directors'].includes(m.from))return ['First-month review','briefing','Club office','vision','Board and ownership'];if(m.from==='Managers’ desk'&&m.text.startsWith('You stepped down'))return ['Career handover','briefing','Career history','succession','Open career history'];if(m.from==='Managers’ desk'&&/application|vacanc/i.test(m.text))return ['Manager market update','briefing','Careers','jobs','Open job market'];if(m.from==='Managers’ desk')return ['Dugout bulletin','briefing','Manager market','league','Competition centre'];if(m.from==='Season office')return ['Annual season review','silverware','Season office','league','Competitions'];if(m.from==='District office')return ['Welcome to the district','briefing','Career office','home','Open career desk'];if(m.from==='Touchline Wire')return ['District football briefing','terrace','News desk','league','View standings'];if(m.from==='National FA licensing manager'||m.from==='Independent National FA appeals panel'||m.from==='National FA disciplinary committee')return ['Licensing & disciplinary correspondence','pressroom','National FA','faOffice','Open FA licensing & discipline'];if(m.from==='National FA')return ['Club registration decision','pressroom','Association','create','Registration desk'];if(m.text.startsWith('Interview invitation'))return ['Board interview','briefing','Careers','interviewDesk','Open interview desk'];if(/appointed|application/i.test(m.text))return ['Board decision','briefing','Careers','interviewDesk','Open interview desk'];if(/invitation|join at this time/.test(m.text))return ['Your player approach','dressing','Recruitment','scouting','Open recruitment'];if(m.from==='Club secretary')return ['Staff appointment','briefing','Club office','staff','View staff'];if(m.from==='Training ground')return ['Training report','training','Training','training','Training ground'];if(m.report?.score||['Match commissioner','Match correspondent','Preseason','Community ground'].includes(m.from))return ['Match report','floodlights','Matchday','fixtures','Match diary'];if(DESKS[m.from])return ['Correspondence','briefing','Manager’s office',DESKS[m.from][0],DESKS[m.from][1]];
 return ['Correspondence','briefing','Manager’s office','home','Open the Manager’s Office'];
@@ -37046,7 +37294,10 @@ const moneyText=v=>g.TLLuma?.inText(v)??v;
 function trimHead(v){const t=String(v||'').trim();if(t.length<=96)return t;const cut=t.slice(0,96);const at=cut.lastIndexOf(' ');return (at>40?cut.slice(0,at):cut).replace(/[,;:.]$/,'')+'…';}
 function headline(m,c){return moneyText(m.subject||(isTrial(m)?'Trial request · '+m.text.split(' replied to your ')[0]:null)||m.report?.title||trimHead(m.text.split(/(?<=[.!?])\s/)[0])||c[0]);}
 function dossier(m){if(m.report)return m.report;if(m.kit||m.entry)return {facts:[['Club',m.club],['File by',W.date(m.end)]],body:[m.kit?'The list decides who can play in this competition. Compare your preferred side with the filed names, then check the players left out. A shirt change or an omission may need a personal conversation.':'League entry admits the club, not the individual players. Check the squad meets the entry requirements before submitting the application.']};return {facts:[],body:[]};}
-function pressBriefing(s,m){const c=conferenceFor(s,m);if(!c)return '';const journalists=(c.questions||[]).map(q=>g.TLMediaConference?.byId?.[q.journalistId]).filter(Boolean),ctx=c.context||{};return `<section class="press-briefing"><header><div><span class="fm-kicker">PRESS ROOM · ${e(c.type||'PRE-MATCH')}</span><h3>Press conference briefing</h3><p>${e(c.title||'Media conference')} · ${journalists.length} journalists invited</p></div><span class="press-status">${pending(s,m)?'RESPONSE REQUIRED':'COMPLETED'}</span></header><div class="press-brief-grid"><div><span class="fm-kicker">LIKELY TALKING POINTS</span><ul>${(c.questions||[]).slice(0,3).map(q=>`<li>${e(q.prompt)}</li>`).join('')}</ul></div><div><span class="fm-kicker">JOURNALISTS IN ATTENDANCE</span><div class="press-journalists">${journalists.slice(0,4).map(j=>`<div><span class="journalist-avatar">${e(j.name.split(' ').map(x=>x[0]).join(''))}</span><span><b>${e(j.name)}</b><small>${e(j.publication)}</small></span></div>`).join('')}</div></div><div class="press-match-context"><span class="fm-kicker">MATCH PREVIEW</span><b>${e(ctx.opponent||ctx.upcoming||'Upcoming fixture')}</b><small>${ctx.score?`Last result ${e(ctx.score.join('·'))}`:'Preparation and selection remain under review.'}</small></div></div>${pending(s,m)?`<footer class="press-response-footer"><div><strong>Response Required</strong><small>Choose who represents the club at this press conference.</small></div><div class="press-response-actions"><button data-life="mediaMode">Attend Press Conference</button><button data-life="mediaDelegate" data-v="${e(c.id)}">Send Assistant</button><button data-life="mediaDelegate" data-v="${e(c.id)}">Delegate</button></div></footer>`:''}</section>`;}
+/* The two answers an invitation has: decline it, or walk into the room. Both are commands the
+   rest of the game already knows, so they are asked for from the one vocabulary in the envelope. */
+function pressAnswers(s,m){const E=g.TLMailEnvelope||(typeof require==='function'?require('./mail-envelope'):null);if(!E)return '';return E.buttons(s,m,{page:'inbox',reply:true}).map(b=>`<button data-life="${e(b.cmd)}" data-v="${e(b.v)}">${e(b.label)}</button>`).join('');}
+function pressBriefing(s,m){const c=conferenceFor(s,m);if(!c)return '';const journalists=(c.questions||[]).map(q=>g.TLMediaConference?.byId?.[q.journalistId]).filter(Boolean),seated=(c.questions||[]).map(q=>q.journalistId).filter((id,i,a)=>a.indexOf(id)===i).length,ctx=c.context||{};return `<section class="press-briefing"><header><div><span class="fm-kicker">PRESS ROOM · ${e(c.type||'PRE-MATCH')}</span><h3>Press conference briefing</h3><p>${e(c.title||'Media conference')} · ${journalists.length} journalists invited</p></div><span class="press-status">${pending(s,m)?'RESPONSE REQUIRED':c.status==='declined'?'DECLINED':c.status==='ended'?'ENDED':c.status==='delegated'?'ASSISTANT TOOK IT':'COMPLETED'}</span></header><div class="press-brief-grid"><div><span class="fm-kicker">LIKELY TALKING POINTS</span><ul>${(c.questions||[]).slice(0,3).map(q=>`<li>${e(q.prompt)}</li>`).join('')}</ul></div><div><span class="fm-kicker">JOURNALISTS IN ATTENDANCE</span><div class="press-journalists">${journalists.slice(0,4).map(j=>`<div><span class="journalist-avatar">${e(j.name.split(' ').map(x=>x[0]).join(''))}</span><span><b>${e(j.name)}</b><small>${e(j.publication)}</small></span></div>`).join('')}</div></div><div class="press-match-context"><span class="fm-kicker">MATCH PREVIEW</span><b>${e(ctx.opponent||ctx.upcoming||'Upcoming fixture')}</b><small>${ctx.score?`Last result ${e(ctx.score.join('·'))}`:'Preparation and selection remain under review.'}</small></div></div>${pending(s,m)?`<footer class="press-response-footer"><div><strong>The panel is seated</strong><small>${seated} journalist${seated===1?'':'s'} waiting with ${(c.questions||[]).length} question${(c.questions||[]).length===1?'':'s'}. Walk in, or decline the invitation.</small></div><div class="press-response-actions">${pressAnswers(s,m)}</div></footer>`:''}</section>`;}
 /* ---- the routing slip and the side column -------------------------------
    Every post arrives as paperwork: who sent it, who it is for, when it landed,
    and which desk owns it. The desk code is the same one the feed uses, so a
@@ -37180,7 +37431,9 @@ function mailActions(s,m,c,target){
   /* One vocabulary, from src/mail-envelope.js: the letter says what it is, and the envelope says
      what can be pressed. The three attribute-family buttons below keep their own handlers. */
   const E=g.TLMailEnvelope||(typeof require==='function'?require('./mail-envelope'):null);
-  const list=E?E.buttons(s,m,{page:c[3],label:c[4],reply:pending(s,m)}):(c[3]?[{cmd:'go',v:c[3],label:c[4]}]:[]);
+  /* A conference letter prints its own two answers in the briefing block above this row, so the
+     row itself stays quiet rather than offering the same pair twice. */
+  const list=E?E.buttons(s,m,{page:c[3],label:c[4],reply:pending(s,m)&&!m.pressConferenceId}):(c[3]?[{cmd:'go',v:c[3],label:c[4]}]:[]);
   const life=list.map(b=>`<button data-life="${e(b.cmd)}" data-v="${e(b.v)}">${e(b.label)}</button>`).join('');
   const player=m.playerId?`<button data-league-player="${e(m.playerId)}">Open player file</button>`:'';
   const kit=m.kit&&s.club?.name===m.club?`<button data-kit-jump="${e(m.kit)}">Review ${e(m.kit)} list</button>`:'';
@@ -37188,7 +37441,7 @@ function mailActions(s,m,c,target){
   return life+player+kit+social;
 }
 function letter(s,{m,c}){const report=dossier(m),target=isTrial(m)?trialTarget(s,m):null;return `<button class="mail-close" data-mail="list">All messages</button><header class="sender-bar">${senderImage(s,m,c)}<div><small>${e(c[2])}</small><strong>${e(m.from)}</strong></div><time>${W.date(m.day)}</time></header><div class="dispatch-paper"><small class="dispatch-slug">${e(c[2])}　/　 MANAGER’S COPY</small><h2>${e(headline(m,c))}</h2><div class="dispatch-columns"><div class="dispatch-story">${(m.report||m.preview)&&art(c[1])?`<figure class="dispatch-photo">${art(c[1])}</figure>`:''}<p>${e(moneyText(m.text))}</p>${(report.body||[]).map(text=>`<p>${e(moneyText(text))}</p>`).join('')}${m.pressConferenceId?pressBriefing(s,m):''}</div><aside class="dispatch-rail">${report.score?`<div class="report-score"><span>${shield(report.score.home)}${e(report.score.home)}</span><b>${e(report.score.line)}</b><span>${shield(report.score.away)}${e(report.score.away)}</span></div>`:''}<dl>${(report.facts?.length?report.facts:[['Desk',c[2]],['Received',W.date(m.day)],['Status',pending(s,m)?'Needs response':m.opened?'Read':'Unread']]).map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(moneyText(v))}</dd></div>`).join('')}</dl>${report.star?`<small>PLAYER OF THE MATCH</small>${face(report.star.id||report.star.name)}<p><b>${e(report.star.name)}</b><br>${e(report.star.rating)} match rating</p>`:''}</aside></div></div><div class="dispatch-actions org-actions">${mailActions(s,m,c,target)}</div>`;}
-g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,mailActions};})(window);
+g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,mailActions,pressBriefing,pressAnswers};})(window);
 
 ;
 /* ===== inbox-newsroom.js ===== */
@@ -40886,7 +41139,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       ['faOffice', 'Licensing & discipline'], ['create', 'Club founding']] },
     { id: 'world', label: 'World', items: [
       ['world', 'Overview'], ['district', 'Explore district'], ['neighbourhood', 'Community'],
-      ['social', 'News & social'], ['atlas', 'Atlas']] },
+      ['social', 'News & social'], ['pressroom', 'Press room'], ['atlas', 'Atlas']] },
     { id: 'life', label: 'Life', items: [
       ['life', 'Overview'], ['household', 'Household'], ['personal', 'Personal accounts'], ['profile', 'Manager profile'],
       ['legacy', 'Health & legacy']] },
@@ -40940,6 +41193,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     neighbourhood: { go: 'people', label: 'Open people' },
     people: { go: 'social', label: 'Open news & social' },
     social: { go: 'neighbourhood', label: 'Open the community' },
+    pressroom: { go: 'inbox', label: 'Back to the inbox' },
     atlas: { go: 'scouting', label: 'Open scouting' },
 
     household: { go: 'personal', label: 'Open personal accounts' },
@@ -47913,6 +48167,7 @@ function views(updates=[]){const p=s.profile,roster=s.roster.map(id=>W.pool.find
  case 'personal':return g.TLPersonalAccounts.render(s,accountView);
  case 'profile':return g.TLManagerProfile.render(s,profileView);case 'worldManager':return g.TLManagerProfile.renderWorld(s,worldManager,worldManagerClub);case 'worldClub':return g.TLClubProfile.renderWorld(s,worldClub);
  case 'inbox':return g.TLOfficeOrganiser.inbox(s,organiser);
+ case 'pressroom':return g.TLPressRoom.render(s);
  case 'social':case 'news':return g.TLMeridianFeed.render(s,feedTab,terraceClub);
  case 'contracts':return g.TLContractQueue.render(s,roster);case 'kitOffice':return g.TLKit.render(s,W.pool);case 'squad':return g.TLManagersSquad.render(s,roster);case 'squadPlayer':return g.TLSquadRoom.render(s,roster,squadId,squadCompare,squadTab);
  case 'planner':return g.TLSquadRoom.planner(s,roster);case 'groundPass':return g.TLDistrictView.invitation(s,true);case 'transfers':return g.TLTransferCentre.render(s,transferView,updates);
@@ -47985,7 +48240,7 @@ function start({navigation,closeMore}){if(!s)return false;navigation();const roo
  async function continueCareer(){if(advancing||playDue())return;advancing=true;const clock=g.TLCareerClock,dialog=document.createElement('dialog');dialog.className='continue-screen';dialog.setAttribute('aria-label','Processing the career calendar');dialog.innerHTML='<div data-week><header><small>TOUCHLINE　/　CAREER CALENDAR</small><h2>Opening your diary</h2></header></div><footer><span class="clock-indicator" aria-hidden="true"></span><p role="status"></p><button type="button">Stop here</button></footer>';document.body.append(dialog);let cancelled=false,due=null,openMail=false,appointment=false;const stopAtBooking=()=>{if(!g.TLOfficePlanner.today(s))return false;appointment=true;change('arriveTime');return true;};const pause=ms=>new Promise(r=>setTimeout(r,ms)),paint=task=>{dialog.querySelector('[data-week]').innerHTML=g.TLContinueCalendar.render(s,task);dialog.querySelector('[role=status]').textContent=W.date(s.day)+' · '+(task?'Preparing today’s activity':'Processing calendar');};dialog.querySelector('button').onclick=()=>{cancelled=true;};dialog.oncancel=e=>{e.preventDefault();cancelled=true;};dialog.showModal();
  try{await pause(30);if(!cancelled&&!stopAtBooking()){const task=g.TLGuide.decision(s,clock.matchday)||(s.day===(s.startDay||0)&&!s.club&&!s.draft&&!s.plans.length&&!s.appointments?.length?['first','Plan your first day','Visit the job market for work. Choose Leave it for now if you want to pass time instead.','jobs']:null);if(task&&skipped!==task[0]+':'+s.day)due=task;paint(due);await pause(650);}const limit=s.day+28;while(!cancelled&&!due&&!appointment&&s.day<limit){const old=s,next=W.act(old,'advance');slots=slots.map(c=>c.id===next.id?next:c);s=next;save();if(s.leagueSession||clock.matchday(s)){due=['match','Matchday','Enter the ground','day'];break;}if(stopAtBooking())break;const why=clock.stop(next,old,clock.matchday);due=g.TLGuide.decision(s,clock.matchday);paint(due);if(why||due){notice=why||due[2];dialog.querySelector('[role=status]').textContent=W.date(s.day)+' · '+notice;openMail=!due&&s.mail.some(m=>m.day===s.day);await pause(480);break;}notice='Calendar catch-up complete.';await pause(190);}if(cancelled)notice='Calendar paused on '+W.date(s.day)+'.';}catch(err){due=null;openMail=false;notice='Calendar stopped: '+err.message;}finally{advancing=false;dialog.close();dialog.remove();if(appointment){page='day';organiser.day=s.day;if(notice==='Recorded in your career.')notice='Scheduled appointment · '+g.TLOfficePlanner.time(g.TLOfficePlanner.today(s).hour);}if(openMail&&!cancelled){page='inbox';organiser.mail=null;}draw();if(due&&!cancelled&&!playDue())promptTask(due);}}
  function showEncounter(){const markup=g.TLHousehold.sceneView(s);let d=document.querySelector('dialog[data-encounter]');if(!markup){if(d){d.close();d.remove();}return;}if(!d){d=document.createElement('dialog');d.dataset.encounter='';d.className='clock-run';document.body.append(d);d.addEventListener('cancel',ev=>{ev.preventDefault();change('houseScene',s.household?.scene?'bye':'close');});d.onclick=ev=>{const b=ev.target.closest('[data-scene]');if(b)change('houseScene',b.dataset.scene);};}d.innerHTML=markup;if(!d.open)d.showModal();}
- function change(cmd,v){if(cmd==='advance'&&playDue())return;try{const next=prune(W.act(s,cmd,v));slots=slots.map(x=>x.id===s.id?next:x);s=next;if(cmd==='careerRetire')page='legacy';if(cmd==='houseScene'&&v==='contact')page='household';if(['boardVisit','answer','pressAnswer'].includes(cmd))page='interviewDesk';notice=cmd==='apply'?'Application submitted. Follow Touchline Wire for the rumour and press response.':['houseScene','houseText','houseCommit','houseEnd'].includes(cmd)?next.activity:cmd==='register'?'Application submitted. See your hearing receipt below.':cmd==='advance'?'A new day has begun. Check your inbox.':['personalInvest','funding','districtJob','districtTravel','districtMeet','districtWait','districtRest'].includes(cmd)?next.activity:'Recorded in your career.';try{save();}catch{notice='Not saved to this device. Keep this session open.';}}catch(e){notice=e.message;}draw();showEncounter();}
+ function change(cmd,v){if(cmd==='advance'&&playDue())return;try{const next=prune(W.act(s,cmd,v));slots=slots.map(x=>x.id===s.id?next:x);s=next;if(cmd==='careerRetire')page='legacy';if(cmd==='houseScene'&&v==='contact')page='household';if(cmd==='mediaEnter')page='pressroom';if(cmd==='mediaLeave'||cmd==='mediaDecline')page='inbox';if(['boardVisit','answer','pressAnswer'].includes(cmd))page='interviewDesk';notice=cmd==='apply'?'Application submitted. Follow Touchline Wire for the rumour and press response.':['houseScene','houseText','houseCommit','houseEnd'].includes(cmd)?next.activity:cmd==='register'?'Application submitted. See your hearing receipt below.':cmd==='advance'?'A new day has begun. Check your inbox.':['personalInvest','funding','districtJob','districtTravel','districtMeet','districtWait','districtRest'].includes(cmd)?next.activity:'Recorded in your career.';if(cmd==='mediaEnter')notice='You take your seat. The panel is waiting.';if(cmd==='mediaAnswer')notice='Answer on the record.';if(cmd==='mediaDelegate')notice='The assistant has taken the remaining questions.';if(cmd==='mediaEnd')notice='The session is closed.';if(cmd==='mediaDecline')notice='Invitation declined. The press office has been told.';if(cmd==='mediaLeave')notice='You leave the press room.';try{save();}catch{notice='Not saved to this device. Keep this session open.';}}catch(e){notice=e.message;}draw();showEncounter();}
  root.addEventListener('input',ev=>{if(ev.target.hasAttribute('data-kit-search')){const q=ev.target.value.trim().toLowerCase(),rows=Array.from(root.querySelectorAll('.kit-grid tbody tr'));let shown=0;for(const row of rows){const hit=!q||row.textContent.toLowerCase().includes(q);row.hidden=!hit;if(hit)shown++;}const count=root.querySelector('[data-kit-search-count]');if(count)count.textContent=q?`Showing ${shown} of ${rows.length} players`:`Showing all ${rows.length} players`;return;}if(ev.target.id==='globalEntitySearch'){renderGlobalSearch(root,ev.target.value);return;}if(ev.target.matches('[data-vacancy-search]')){const q=ev.target.value.toLowerCase().trim();for(const item of root.querySelectorAll('[data-vacancy-card]'))item.hidden=!!q&&!item.dataset.vacancyText.toLowerCase().includes(q);return;}if(ev.target.matches('[data-guide-search]'))root.querySelector('.guide-results').innerHTML=g.TLWorldGuide.results(ev.target.value);});
  root.addEventListener('keydown',e=>{if(e.target.id==='globalEntitySearch'){if(e.key==='ArrowDown'){const first=root.querySelector('#globalSearchResults [data-global-result]');if(first){e.preventDefault();first.focus();}}else if(e.key==='Enter'){const first=root.querySelector('#globalSearchResults [data-global-result]');if(first){e.preventDefault();openSearchResult(first,root);}}else if(e.key==='Escape'){e.preventDefault();closeGlobalSearch(root,false);}return;}if(e.target.matches('#globalSearchResults [data-global-result]')){if(e.key==='Escape'){e.preventDefault();closeGlobalSearch(root,false);root.querySelector('#globalEntitySearch')?.focus();return;}if(e.key==='ArrowDown'||e.key==='ArrowUp'){const items=[...root.querySelectorAll('#globalSearchResults [data-global-result]')],at=items.indexOf(e.target),step=e.key==='ArrowDown'?1:-1,next=items[(at+step+items.length)%items.length];if(next){e.preventDefault();next.focus();}}}});
  function chooseCountry(code){atlasCode=code;atlasTown=null;draw();}
@@ -48045,7 +48300,7 @@ g.TLManagerDesk={install,start};})(window);
     ['Front Office',[['Club Info','shield','club'],['Club Vision','case','vision'],['Finances','money','finance']]]
   ];
   const routes={
-    home:['Home','home'], inbox:['Inbox','inbox','messages'], social:['Social Feed','inbox','social'], news:['News','inbox','news'], squad:['Squad','squad'], planner:['Squad Planner','planner'],
+    home:['Home','home'], inbox:['Inbox','inbox','messages'], social:['Social Feed','inbox','social'], pressroom:['Press room','pressroom'], news:['News','inbox','news'], squad:['Squad','squad'], planner:['Squad Planner','planner'],
     dynamics:['Dynamics','dynamics'], tactics:['Tactics','tactics'], staff:['Staff','staff'], medical:['Medical Centre','medical'], training:['Training','training'],
     fixtures:['Schedule & fixtures','schedule'], league:['Competitions & league table','competitions','competitions','PD'], day:['Calendar Desk','day','today'],
     scouting:['Scouting','scouting'], transfers:['Transfers','transfers'], club:['Club information','club'], vision:['Club Vision','vision'],

@@ -17,7 +17,7 @@
     ['Front Office',[['Club Info','shield','club'],['Club Vision','case','vision'],['Finances','money','finance']]]
   ];
   const routes={
-    home:['Home','home'], inbox:['Inbox','inbox','messages'], social:['Social Feed','inbox','social'], news:['News','inbox','news'], squad:['Squad','squad'], planner:['Squad Planner','planner'],
+    home:['Home','home'], inbox:['Inbox','inbox','messages'], social:['Social Feed','inbox','social'], pressroom:['Press room','pressroom'], news:['News','inbox','news'], squad:['Squad','squad'], planner:['Squad Planner','planner'],
     dynamics:['Dynamics','dynamics'], tactics:['Tactics','tactics'], staff:['Staff','staff'], medical:['Medical Centre','medical'], training:['Training','training'],
     fixtures:['Schedule & fixtures','schedule'], league:['Competitions & league table','competitions','competitions','PD'], day:['Calendar Desk','day','today'],
     scouting:['Scouting','scouting'], transfers:['Transfers','transfers'], club:['Club information','club'], vision:['Club Vision','vision'],

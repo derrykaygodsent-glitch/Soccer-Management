@@ -58,6 +58,12 @@
     };
   }
 
+  /* A letter is only waiting if the conference behind it is still open. */
+  function awaitsConference(s, m) {
+    const c = (s.pressConferences || []).find(x => x.id === m.pressConferenceId);
+    return !!c && c.status === 'invited';
+  }
+
   /* The live bid a bid letter is about, by reference first and by the named club second. */
   function liveBid(s, m) {
     const bids = Object.values(s.bids || {}).filter(b => b && b.status === 'open');
@@ -78,9 +84,11 @@
       add('acceptJobOffer', m.offerClub, 'Accept job offer');
       add('declineJobOffer', m.offerClub, 'Decline offer');
     }
-    if (k === 'press' && ctx.reply && m.pressConferenceId) {
-      [['interested', 'Confirm interest'], ['measured', 'Give a measured reply'], ['no-comment', 'Decline to comment']]
-        .forEach(([answer, label]) => add('pressAnswer', m.pressConferenceId + '|' + answer, label));
+    /* A conference is not answered in the letter: the manager walks into the room, or declines.
+       Both are real commands, and both leave the letter. */
+    if (k === 'press' && ctx.reply && m.pressConferenceId && awaitsConference(s, m)) {
+      add('mediaDecline', m.pressConferenceId, 'Decline');
+      add('mediaEnter', m.pressConferenceId, 'Enter press room');
     }
     if (k === 'interview' && ctx.reply) {
       [['budget', 'Prioritise budget'], ['academy', 'Prioritise academy'], ['promotion', 'Prioritise promotion']]

@@ -2148,3 +2148,63 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 /* no rule under a summary, and no rule above a pager, anywhere in the life screens */
 #homeScreen .district-life>details.dl-diary>summary{border-bottom:0;margin-bottom:0}
 #homeScreen .tl-flat .wire-pager{border-top:0;padding-top:0;margin-top:18px}
+/* ---- the press room -----------------------------------------------------
+   Its own screen, not a card in the media desk: the panel is seated along the
+   left, the floor and the question on the right, and one door back to the
+   inbox. The room is dark because a conference room is lit from the top. */
+#homeScreen .press-room{--pr-ink:#eef2f1;--pr-muted:#b6c4c1;--pr-edge:rgba(206,222,224,.16);display:grid;gap:16px;color:var(--pr-ink)}
+#homeScreen .press-room .pr-hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:clamp(18px,3vw,28px);border:1px solid var(--pr-edge);border-radius:16px;background:linear-gradient(115deg,#211619,#171214 58%,#251a1d);box-shadow:0 18px 42px rgba(4,12,14,.28)}
+#homeScreen .press-room .pr-hero:before{content:'';position:absolute;inset:0;background:radial-gradient(120% 100% at 6% -10%,rgba(200,29,41,.30),transparent 62%);pointer-events:none}
+#homeScreen .press-room .pr-hero-copy,#homeScreen .press-room .pr-hero-state{position:relative;z-index:1;min-width:0}
+#homeScreen .press-room .pr-hero small{display:block;font:700 .68rem/1.4 var(--ui-font-ui);letter-spacing:.16em;color:#cbb8aa;text-transform:uppercase}
+#homeScreen .press-room .pr-hero h2{margin:.4rem 0 .3rem;font:650 clamp(1.4rem,2.6vw,2rem)/1.12 var(--ui-font-ui);letter-spacing:-.02em}
+#homeScreen .press-room .pr-hero p{margin:0;color:var(--pr-muted);font-size:.88rem}
+#homeScreen .press-room .pr-hero-state{display:grid;gap:8px;justify-items:end;text-align:right}
+#homeScreen .press-room .pr-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid rgba(126,214,164,.4);background:rgba(74,164,110,.18);font:700 .72rem/1 var(--ui-font-ui);letter-spacing:.1em;text-transform:uppercase;color:#d8f3e2}
+#homeScreen .press-room .pr-chip:before{content:'';width:7px;height:7px;border-radius:50%;background:#6fd398;box-shadow:0 0 0 3px rgba(111,211,152,.18)}
+#homeScreen .press-room .pr-chip.is-closed{border-color:var(--pr-edge);background:rgba(255,255,255,.06);color:var(--pr-muted)}
+#homeScreen .press-room .pr-chip.is-closed:before{background:#8b9a98;box-shadow:none}
+#homeScreen .press-room .pr-floor{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:16px;align-items:start}
+#homeScreen .press-room .pr-panel{border:1px solid var(--pr-edge);border-radius:14px;background:rgba(255,255,255,.035);overflow:hidden}
+#homeScreen .press-room .pr-panel>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:13px 15px;border-bottom:1px solid var(--pr-edge);background:rgba(0,0,0,.16)}
+#homeScreen .press-room .pr-panel>header small{font:700 .66rem/1 var(--ui-font-ui);letter-spacing:.14em;color:#cbb8aa}
+#homeScreen .press-room .pr-panel>header span{color:var(--pr-muted);font-size:.74rem}
+#homeScreen .press-room .pr-seats{list-style:none;margin:0;padding:0}
+#homeScreen .press-room .pr-seat{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:'av copy rel' 'met met met';gap:6px 10px;align-items:center;padding:11px 15px;border-top:1px solid rgba(206,222,224,.08)}
+#homeScreen .press-room .pr-seat:first-child{border-top:0}
+#homeScreen .press-room .pr-seat-avatar{grid-area:av;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#d9bd8e,#65513c);color:#1a1214;font:800 .72rem/1 var(--ui-font-ui);border:1px solid rgba(230,244,232,.34)}
+#homeScreen .press-room .pr-seat-copy{grid-area:copy;display:grid;gap:2px;min-width:0}
+#homeScreen .press-room .pr-seat-copy b{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#homeScreen .press-room .pr-seat-copy small{color:var(--pr-muted);font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#homeScreen .press-room .pr-seat-rel{grid-area:rel;font:700 .72rem/1 var(--ui-font-ui);font-variant-numeric:tabular-nums;color:#a9d8bd}
+#homeScreen .press-room .pr-seat-meta{grid-area:met;color:#8fa19e;font:700 .6rem/1 var(--ui-font-ui);letter-spacing:.12em;text-transform:uppercase;padding-left:44px}
+#homeScreen .press-room .pr-seat.is-asking{background:rgba(200,29,41,.14);box-shadow:inset 3px 0 0 #c81d29}
+#homeScreen .press-room .pr-seat.is-asking .pr-seat-meta{color:#ffb3b8}
+#homeScreen .press-room .pr-seat.is-done{opacity:.62}
+#homeScreen .press-room .pr-questions{min-width:0}
+#homeScreen .press-room .pr-questions .media-conference{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+#homeScreen .press-room .media-room-hero{display:none}
+#homeScreen .press-room .media-response-list{grid-template-columns:1fr}
+#homeScreen .press-room .media-question{background:rgba(255,255,255,.07)}
+#homeScreen .press-room .pr-exit{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--pr-edge);border-radius:14px;background:rgba(255,255,255,.04)}
+#homeScreen .press-room .pr-exit p{margin:0;color:var(--pr-muted);font-size:.86rem;max-width:70ch}
+#homeScreen .press-room .pr-exit.is-closed{border-color:rgba(111,211,152,.3);background:rgba(74,164,110,.1)}
+#homeScreen .press-room .pr-exit-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+#homeScreen .press-room .pr-btn{border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:10px 16px;background:#c81d29;color:#fff;font:700 .82rem/1 var(--ui-font-ui);letter-spacing:.02em;cursor:pointer}
+#homeScreen .press-room .pr-btn:hover,#homeScreen .press-room .pr-btn:focus-visible{background:#df2733}
+#homeScreen .press-room .pr-btn.is-quiet{background:rgba(255,255,255,.07);color:var(--pr-ink)}
+#homeScreen .press-room .pr-btn.is-quiet:hover,#homeScreen .press-room .pr-btn.is-quiet:focus-visible{background:rgba(255,255,255,.14)}
+#homeScreen .press-room .pr-after{margin:0;color:#8fa19e;font-size:.78rem}
+#homeScreen .press-room .pr-empty-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#homeScreen .press-room .pr-empty-grid article{padding:15px 17px;border:1px solid var(--pr-edge);border-radius:13px;background:rgba(255,255,255,.04);display:grid;gap:6px}
+#homeScreen .press-room .pr-empty-grid b{font:650 1.05rem/1.2 var(--ui-font-ui)}
+#homeScreen .press-room .pr-empty-grid p{margin:0;color:var(--pr-muted);font-size:.82rem;line-height:1.5}
+@media (max-width:900px){
+ #homeScreen .press-room .pr-floor{grid-template-columns:1fr}
+ #homeScreen .press-room .pr-hero{flex-direction:column;align-items:flex-start}
+ #homeScreen .press-room .pr-hero-state{justify-items:start;text-align:left}
+}
+
+/* on an invitation, declining is the quieter of the two answers and walking in is the point */
+.press-response-actions button:first-child{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.42);color:#ffe9ec}
+.press-response-actions button:last-child{background:#c81d29;border-color:#ef7a84;box-shadow:0 8px 18px rgba(0,0,0,.28)}
