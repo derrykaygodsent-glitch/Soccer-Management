@@ -29,24 +29,32 @@ test('every flag is a field plus its emblem, and nothing spills off the canvas',
   }
 });
 
-test('the details that were wrong are now right', () => {
-  /* United States: a canton the same colour as the field is a hole, not a canton */
-  const ard = byName('United States');
-  assert.notEqual(ard.flag.canton, ard.flag.bands[0]);
-  /* Germany: a Nordic cross is offset toward the hoist, not centred at 15 */
-  const nor = G.flagSvg(byName('Germany'));
-  const bar = nor.match(/x="([0-9.]+)" y="0" width="([0-9.]+)"/);
-  assert.ok(bar, 'the cross has a vertical bar');
-  assert.ok(Number(bar[1]) < 11, `the cross sits at ${bar[1]}, toward the hoist`);
-  /* Saudi Arabia: the crescent carries a mark in its mouth, drawn from the spec, not dropped */
-  const nam = G.flagSvg(byName('Saudi Arabia'));
-  assert.ok(nam.includes(byName('Saudi Arabia').flag.inner), 'the inner mark is drawn');
-  assert.equal((nam.match(/<polygon/g) || []).length, 1, 'as one star');
-  /* Kenya: the crescent cut takes the field it sits on */
-  const zey = byName('Kenya');
-  const zeySvg = G.flagSvg(zey);
-  assert.ok(zeySvg.includes(`fill="${zey.flag.bg}"`), 'the cut is painted in the field colour');
-  assert.ok(G.flagAudit(zey).every((i) => !i.includes('straddle')));
+test('the flags are the real ones: England’s cross, Japan’s disc, the Tricolour and the Stars and Stripes', () => {
+  /* England: a white field, one centred red cross */
+  const eng = byName('England');
+  assert.equal(eng.flag.emblem, 'cross');
+  assert.equal(eng.flag.crossStyle, 'centred');
+  assert.match(G.flagSvg(eng), /#c8102e/);
+  /* Germany: three horizontal bands, black over red over gold */
+  const ger = byName('Germany');
+  assert.deepEqual(ger.flag.bands, ['#111111', '#dd0000', '#ffce00']);
+  assert.equal(ger.flag.dir, 'h');
+  /* Japan: a red disc on white, drawn as a circle */
+  const jpn = G.flagSvg(byName('Japan'));
+  assert.match(jpn, /<circle/);
+  assert.match(jpn, /#bc002d/);
+  /* The United States: a canton in its own colour, stars inside it, stripes across the field */
+  const usa = byName('United States');
+  assert.notEqual(usa.flag.canton, usa.flag.bands[0], 'a canton the colour of the field is a hole, not a canton');
+  assert.ok(usa.flag.stripes && usa.flag.emblem === 'stars');
+  /* Ghana: the black star sits over red, gold and green */
+  const gha = byName('Ghana');
+  assert.deepEqual(gha.flag.bands, ['#ce1126', '#fcd116', '#006b3f']);
+  assert.equal(gha.flag.emblem, 'star');
+  /* Saudi Arabia: a green field with a white bar, the shahada line */
+  const sau = byName('Saudi Arabia');
+  assert.equal(sau.flag.emblem, 'bar');
+  assert.ok(G.flagSvg(sau).includes(sau.flag.emblemColor));
 });
 
 test('the audit actually catches the mistakes it is there for', () => {

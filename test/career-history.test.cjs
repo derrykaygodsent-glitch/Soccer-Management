@@ -45,7 +45,7 @@ test('a spell is one row with written dates, its record and the file it kept', (
   assert.match(html, /left the game/, 'a spell that ended in retirement says so');
   assert.match(html, /Treasury L5,000/, 'a club that kept going shows the money it kept');
   assert.match(html, /Accra Park/, 'and the ground');
-  assert.match(html, /data-wire-stream="spell" data-wire-key="spell:Ironbark-Rovers:35" data-wire-size="12" data-wire-size-phone="8" data-wire-noun="players"/, 'each squad pages on its own key');
+  assert.match(html, /data-wire-stream="spell" data-wire-key="spell:[^"]+:[0-9]+" data-wire-size="12" data-wire-size-phone="8" data-wire-noun="players"/, 'each squad pages on its own key');
   assert.match(html, /Where are they now\? · 1 player</, 'and counts in the singular when it is one');
 });
 

@@ -21,7 +21,7 @@ test('the atlas opens as a country index, not a poster: every nation is one row 
     a.match(html, new RegExp(`${c.members.length} clubs`), `${c.name} counts its registered clubs`);
     a.match(html, new RegExp(`data-world-league="${c.name}"`), `${c.name} reaches its league in one press`);
   }
-  a.equal((html.match(/class="atlas-major"/g) || []).length, 0, 'no major badge when the season layer is absent');
+  a.equal((html.match(/class="atlas-major"/g) || []).length, A.countries.length, 'every nation in the atlas plays its real league');
 });
 
 test('continent pills carry their real counts and the major badge only marks nations that have one', () => {

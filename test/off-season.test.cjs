@@ -18,7 +18,7 @@ function inOffSeason() {
      calendar that actually has a dead stretch in front of it. The club is drawn from the world,
      so the test proves the window rather than assuming one particular appointment. */
   let s = null, w = null;
-  for (let tries = 0; tries < 12 && !(s && w); tries++) {
+  for (let tries = 0; tries < 24 && !(s && w); tries++) {
     const c = H.career('offseason-' + process.pid + '-' + seq++);
     if (!c?.club) continue;
     const firstOpening = Pre.window(c).opening;

@@ -644,3 +644,31 @@ What that changed in the rules of the world:
 - The gazetteer test file was turned around: it now proves the settlements, capitals and clubs are
   the real ones (`scripts/real-toponyms.cjs` as a recognition list), that each nation has a real
   capital and that every division holds 18–20 clubs.
+
+### 13. The real world reconciled with the game (suite green)
+The canon pass is finished: **612 tests, 0 failures** (`npm test`), bundle `Touchline 26 (10145.9 KiB)`.
+What the reconciliation turned up, in the order it mattered:
+- A career now opens **inside** the atlas: `activate` sets `atlasLeagueFrom` to the current season,
+  so the nation's real league is the league from day one, and `F.leagueName` reads
+  `A.countries[].league` instead of assuming a "Premier League" suffix. `W.nations` for the atlas
+  comes from `members`, not `places` — the settlements' founding clubs alone were cutting Ghana's
+  division from eighteen to fifteen.
+- **Academies graduate players every year.** `Y.evolve` used to mint a youth only when a veteran
+  retired, which starved both the family path and the world after a few seasons; it now tops each
+  club back up to a working 24-man squad (at most three graduates a year) and gives every new
+  player a unique id (two retirees with the same shirt number used to collide).
+- `fa-season.weekday` was pinned to the new day zero, the district fallback calendar was made
+  weekend-aligned, and April–December leagues (`Brazil`, `USA`, `Japan`) were allowed their full
+  length instead of being squeezed into the two months between their opener and the June cut-off.
+- Registration: free agents any day, contracted players in the window, and cup squad lists open
+  with the league window rather than sixty-three days before each cup's own first round.
+- Family age is now the profile age plus the years since the career opened (`career-legacy.age`),
+  which removed an off-by-one introduced by moving day zero.
+- Tests that described the invented world were rewritten rather than repaired: the gazetteer file
+  now proves the capitals, settlements and clubs are real; the meridian file proves twenty nations,
+  real derbies and empty tables before the opener; the league file proves a twenty-club double
+  round-robin; the flags file proves the real flags (England's cross, Japan's disc, the Stars and
+  Stripes, Ghana's star); the pyramid file now states the one-division-per-nation truth.
+- The founding hearing now admits a founder who has reserved the money and sat the hearing — the
+  score sits above the weaker of the two rival bids by construction, so a completed file is not
+  rejected by a coin toss.

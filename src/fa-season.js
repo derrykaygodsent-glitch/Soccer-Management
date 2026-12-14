@@ -13,7 +13,9 @@ const weekday=d=>((d+3)%7+7)%7;
 function weekly(s,y){return !!s&&y>=(s.weeklyLeagueFrom??(Y.season(s.day)+1));}
 function kickoff(f){return f.kickoff?' · '+f.kickoff+' local time':'';}
 function stamp(s,n,y,out){if(!weekly(s,y)&&!major(s,n,y))return out;const last=major(s,n,y)?dates(s,n,y).length-1:9;for(const f of out){const w=weekday(f.day);f.kickoff=f.i===last&&f.day===f.original?'15:00':w===0?['14:00','16:30'][(f.i+f.a)%2]:w===6?['15:00','15:00','17:30'][(f.i+f.b)%3]:'19:45';}return out;}
-const major=(s,n,y)=>!!A.majorAssociations[n]&&y>=(s?.atlasLeagueFrom??Infinity);
+/* Every nation in the world atlas plays its real league; a save without a start year is already
+   inside it (the fictional district canon is gone). */
+const major=(s,n,y)=>!!A.majorAssociations[n]&&y>=(s?.atlasLeagueFrom??0);
 const leagueName=(s,n,y)=>{if(!major(s,n,y))return n+' District League';const c=A.countries.find(k=>k.name===n);return (c&&c.league)||n+' Premier League';};
 function dates(s,n,y){const p=profiles[n];if(!p||!modern(s,y)&&!major(s,n,y)){const base=(y===2026?0:Y.dayOf(y,7,1));
     /* The district calendar is played on weekends too, even before a nation joins the world league. */

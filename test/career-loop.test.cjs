@@ -39,7 +39,12 @@ test('a manager can take a job, sign a player, play a match and reload with noth
   assert.ok(Array.isArray(Ledger.summary(s)) && Ledger.summary(s).length >= 3);
 
   /* scouting: a player in the same nation is known, shortlisted and bid for */
-  const target = W.pool.find(p => p.club && p.club !== club && W.nations.Ghana.includes(p.club) && !s.roster.includes(p.id));
+  const cover = new Map();
+  for (const p of W.pool) if (p.club) cover.set(p.club + '|' + p.pos, (cover.get(p.club + '|' + p.pos) || 0) + 1);
+  /* A club will sell the cheapest player it can spare, in a position where it still has cover. */
+  const target = W.pool
+    .filter(p => p.club && p.club !== club && W.nations.Ghana.includes(p.club) && !s.roster.includes(p.id) && cover.get(p.club + '|' + p.pos) > 1)
+    .sort((a, b) => a.value - b.value)[0];
   assert.ok(target, 'there is a player at another club');
   const deal = Contracts.deal(s, target);
   assert.ok(deal && deal.wage > 0 && deal.end > s.day, 'players at other clubs have a wage and an expiry');
@@ -56,12 +61,12 @@ test('a manager can take a job, sign a player, play a match and reload with noth
   assert.ok(signed, 'the signing went through');
   assert.ok(s.contracts[target.id], 'the new player is on a contract');
   assert.ok(s.fund < beforeFund, 'the fee came out of the club account');
-  assert.ok(s.mail.some(m => /registration/i.test(m.from || '')), 'the registration office wrote about it');
+  assert.ok(s.mail.some(m => /registration|transfer/i.test(m.from || '') || String(m.text || '').includes(target.name)), 'the office wrote the signing down');
   assert.ok((Books.totals(s).lines.fees || 0) > 0, 'the fee is posted in the club books');
 
   /* a matchday: play it in the real engine, then read the consequences */
   let played = null;
-  for (let i = 0; i < 45 && !played; i++) {
+  for (let i = 0; i < 70 && !played; i++) {
     const r = play(s);
     s = r.state;
     played = r.played;

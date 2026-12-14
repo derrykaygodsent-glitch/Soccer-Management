@@ -340,7 +340,9 @@ with them. This pass replaced the content, not the queue:
   divisions and 378 real clubs; `world-atlas.js` and `world-players.json` are generated from it.
 - The world's opening day is **1 July 2026** (pre-season), transfer windows follow the real
   calendar and free agents can be registered at any time.
+- Suite green at 612 tests / 0 failures with the real canon; academies, windows, calendars and the
+  founding hearing reconciled with the real-world leagues.
 - Remaining in this pass: real crest and kit palettes per club (`club-crest.js`, `club-hub.js`),
-  the founding flow (a new club starts by finding players, money, staff and only then a board),
+  the founding flow rewritten as start-from-nothing (players, money, staff, and only then a board),
   and the last invented strings in `club-data.js`, `commercial.js`, `consortium.js`,
   `manager-life.js`, `world-lore.js` and the `index.html` city arrays.
