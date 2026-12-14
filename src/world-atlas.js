@@ -17,7 +17,7 @@
   'use strict';
 
   /* [code, nation, adjective, continent, flag, places, clubs, tribes]
-     flag: {bands, dir, emblem, emblemColor, bg, canton, stripes, inner}
+     flag: {bands, dir, emblem, emblemColor, emblemPos, bg, canton, stripes, inner}
      tribes: [tribe, [given...], [family...]] */
   const NATIONS = [
     ['VAS', 'Vasmark', 'Vasmarki', 'Europe',
@@ -39,7 +39,7 @@
         ['Terne', ['Amelie', 'Chloe', 'Elise', 'Ines', 'Juliette', 'Lucie', 'Manon', 'Zoe'], ['Barre', 'Clery', 'Dore', 'Germain', 'Joubert', 'Lemoine', 'Pichon', 'Sabatier']],
       ]],
     ['CAL', 'Caltera', 'Calteran', 'Europe',
-      { bands: ['#0f6b3f', '#f4efe4', '#c8102e'], dir: 'h', emblem: 'disc', emblemColor: '#f4efe4' },
+      { bands: ['#0f6b3f', '#f4efe4', '#c8102e'], dir: 'h', emblem: 'disc', emblemColor: '#0f6b3f' },
       ['Veltorna', 'Portovento', 'Velmara', 'Sorrenta', 'Vellano'],
       ['Azure Sporting', 'Olivegrove United', 'Harbourlight FC', 'Terracotta Athletic', 'Marinaro'],
       [
@@ -67,7 +67,7 @@
       ]],
 
     ['AMB', 'Ambara', 'Ambaran', 'Africa',
-      { bands: ['#0f7a4a', '#f0b429'], dir: 'h', emblem: 'wheel', emblemColor: '#111111' },
+      { bands: ['#0f7a4a', '#f0b429'], dir: 'h', emblem: 'wheel', emblemColor: '#111111', emblemAt: [8, 5] },
       ['Zanara', 'Kessu', 'Dubara', 'Tandri', 'Selo'],
       ['Golden Coast United', 'Ironbark Rovers', 'Saltmarket Athletic', 'Harbour Guild', 'Freedom Stars'],
       [
@@ -85,7 +85,7 @@
         ['Sefo', ['Kato', 'Milo', 'Pelo', 'Rudo', 'Simba', 'Tendai', 'Vusa', 'Wandi'], ['Sefo', 'Mbatha', 'Chirwa', 'Kamau', 'Njoroge', 'Otieno', 'Wanjala', 'Kip']],
       ]],
     ['SON', 'Sondala', 'Sondalan', 'Africa',
-      { bands: ['#c8102e', '#f4efe4', '#111111'], dir: 'v', emblem: 'diamond', emblemColor: '#f0b429' },
+      { bands: ['#c8102e', '#f4efe4', '#111111'], dir: 'v', emblem: 'diamond', emblemColor: '#f0b429', emblemPos: 'hoist' },
       ['Mbanzale', 'Mbara', 'Tolo', 'Nyasera', 'Kadura'],
       ['Savannah United', 'Red Dust Rovers', 'Acacia Athletic', 'Longhorn FC', 'Sunstone Sporting'],
       [
@@ -103,7 +103,7 @@
         ['Rif', ['Amina', 'Dalal', 'Hana', 'Iman', 'Layla', 'Nadia', 'Salma', 'Yasmin'], ['Rifi', 'Benali', 'Chaoui', 'Hamdi', 'Jaziri', 'Larbi', 'Moujahid', 'Tazi']],
       ]],
     ['MAR', 'Marenya', 'Marenyan', 'Africa',
-      { bands: ['#111111', '#f0b429', '#0f7a4a', '#f4efe4'], dir: 'h', emblem: 'sun', emblemColor: '#c8102e' },
+      { bands: ['#111111', '#f0b429', '#0f7a4a', '#f4efe4'], dir: 'h', emblem: 'sun', emblemColor: '#f4efe4', emblemAt: [7.6, 12.6] },
       ['Ankoro', 'Kiro', 'Tegu', 'Ambosa', 'Riftu'],
       ['Highland Rovers', 'Coffee Belt United', 'Lakeview Athletic', 'Stonegate FC', 'Highland Stars'],
       [
@@ -113,7 +113,7 @@
       ]],
 
     ['ARD', 'Ardenia', 'Ardenian', 'North America',
-      { bands: ['#1b2a6b', '#f4efe4', '#c8102e'], dir: 'h', canton: '#1b2a6b', stripes: true, emblem: 'stars', emblemColor: '#f4efe4' },
+      { bands: ['#1b2a6b', '#f4efe4', '#c8102e'], dir: 'h', canton: '#111111', stripes: true, emblem: 'stars', emblemColor: '#f4efe4' },
       ['New Arden', 'Colehaven', 'Wesford', 'Ridgeholt', 'Port Sable'],
       ['Liberty United', 'Steelport Athletic', 'Ironline FC', 'Northshore Rovers', 'Harborview Sporting'],
       [
@@ -131,7 +131,7 @@
         ['Sanz', ['Alba', 'Beatriz', 'Caridad', 'Dulce', 'Estrella', 'Lucia', 'Marisol', 'Pilar'], ['Sanz', 'Arroyo', 'Bello', 'Casas', 'Herrera', 'Marin', 'Ponce', 'Vidal']],
       ]],
     ['VES', 'Vespara', 'Vesparan', 'North America',
-      { bands: ['#111111', '#f4efe4', '#c8102e', '#f4efe4'], dir: 'h', emblem: 'star', emblemColor: '#111111' },
+      { bands: ['#111111', '#f4efe4', '#c8102e', '#f4efe4'], dir: 'h', emblem: 'star', emblemColor: '#111111', emblemAt: [8, 7.4] },
       ['Vespra', 'Pardela', 'Lirena', 'Northmere', 'Drycreek'],
       ['Prairie United', 'Iron Rail FC', 'Cattlemen Rovers', 'Big Sky Athletic', 'Wheatfield Sporting'],
       [
@@ -140,7 +140,7 @@
         ['Lirena', ['Ana', 'Clara', 'Elena', 'Irene', 'Julia', 'Laura', 'Nora', 'Sara'], ['Lirena', 'Bravo', 'Calvo', 'Diez', 'Iglesias', 'Mora', 'Paz', 'Soto']],
       ]],
     ['ISL', 'Islena', 'Isleno', 'North America',
-      { bands: ['#0f6b3f', '#f0b429'], dir: 'v', emblem: 'sun', emblemColor: '#f4efe4' },
+      { bands: ['#0f6b3f', '#f0b429'], dir: 'v', emblem: 'sun', emblemColor: '#f4efe4', emblemPos: 'hoist' },
       ['Puerto Islena', 'Cruzamar', 'Mendara', 'Palmora', 'Cayo'],
       ['Island Star FC', 'Tradewind United', 'Reef Rovers', 'Coral Coast Athletic', 'Palmline Sporting'],
       [
@@ -178,7 +178,7 @@
       ]],
 
     ['VER', 'Verdanza', 'Verdanzan', 'South America',
-      { bands: ['#0f6b3f', '#f0b429'], dir: 'h', emblem: 'diamond', emblemColor: '#1b2a6b' },
+      { bands: ['#0f6b3f', '#f0b429'], dir: 'h', emblem: 'diamond', emblemColor: '#1b2a6b', emblemAt: [8, 5] },
       ['Puerto Verde', 'Salvera', 'Roca', 'Altavia', 'Bahia'],
       ['Verde United', 'Coffee Mountain FC', 'Emerald Rovers', 'Plata Athletic', 'Old Harbour Sporting'],
       [
@@ -187,7 +187,7 @@
         ['Roca', ['Bento', 'Cesar', 'Dario', 'Iago', 'Lucas', 'Nuno', 'Tiago', 'Vasco'], ['Roca', 'Braga', 'Couto', 'Freitas', 'Gomes', 'Neves', 'Pinto', 'Soares']],
       ]],
     ['ALT', 'Altamira', 'Altamiran', 'South America',
-      { bands: ['#c8102e', '#f4efe4', '#c8102e'], dir: 'h', emblem: 'sun', emblemColor: '#f0b429' },
+      { bands: ['#c8102e', '#f4efe4', '#c8102e'], dir: 'h', emblem: 'sun', emblemColor: '#c8102e' },
       ['Alta Mira', 'Quirande', 'Penara', 'Cordil', 'Sierra'],
       ['High Range United', 'Cordil FC', 'Silver Road Rovers', 'Condor Athletic', 'Miners United'],
       [

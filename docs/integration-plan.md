@@ -574,6 +574,17 @@ from the same `TLClubHub.kitOf` the badge and the pitch kit use, passed at all t
 (`managers-office` header, `manager-desk` avatar, `manager-profile` hero). Remaining in Phase 4:
 the flag accuracy pass.
 
+### 24. Phase 4 closed: the flags are audited, not eyeballed
+
+`flagAudit` derives its answers from `flagField`, the same rectangle list the renderer paints, so
+"does this flag read" is a question the build can ask. It found six faults and every one was a
+drawing mistake rather than a taste: a cream disc on a cream band, gold on cream, red on green, a
+canton painted in its own field colour, and two suns that vanished. The crescent now cuts with the
+field colour instead of a hardcoded cream and draws its `inner` mark; the Nordic cross moved to the
+hoist. `emblemPos`/`emblemAt` let a specification choose the band that can hold its emblem. All 20
+are clean, and `test/flags-audit` (4) fails if the audit ever stops catching planted mistakes.
+Phase 4 is complete.
+
 ### Known, not fixed yet
 - Only a scouting trip leaves a contact with a club. A district conversation with a person who
   already works at a club (`s.people[id]`) does not yet name that club, so the training-ground

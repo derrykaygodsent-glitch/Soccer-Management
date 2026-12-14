@@ -239,8 +239,21 @@ What is left:
       `TLClubHub.kitOf(s)`'s shirt, trim and pin, and the Manager's Office header, the desk avatar
       and the dossier hero all pass it, so the manager wears the colours of the badge in the room.
       `test/portrait-age.test.cjs` (4), which loads the real page script in a window sandbox.
-- [ ] Flag accuracy pass: check each of the 20 against the real design and fix the details
+- [x] Flag accuracy pass: check each of the 20 against the real design and fix the details
       (star placement, crescent orientation, canton size).
+      The pass is now a function, not a promise: `TLWorldGuide.flagAudit(c)` reads the same
+      `flagField` the renderer draws from and reports (a) bands falling off the 30×20 canvas,
+      (b) an emblem whose ink does not clear 1.9:1 against the band it sits on, (c) an emblem
+      centred on the seam between two bands, (d) an emblem within 4.5 units of the edge, (e) a
+      canton the same colour as its field, (f) an `inner` mark with nothing to sit in, (g) a
+      nation with no specification. It found six real faults, all fixed in `world-atlas.js`:
+      Caltera's cream disc on a cream band, Sondala's gold diamond on the cream stripe, Marenya's
+      red sun on the green band, Ardenia's canton lost in its own navy field, Islena and Altamira's
+      suns washing out. Rendering fixes: the crescent's cut is painted in whatever field it sits on
+      (not a guessed cream) and carries its `inner` star (Namsan, which used to drop it), a Nordic
+      cross now sits toward the hoist instead of dead centre (Norvenne), and `emblemPos` /
+      `emblemAt` let a spec put its emblem on the band that can carry it. All twenty pass with
+      zero issues; `test/flags-audit.test.cjs` (4) also proves the audit catches planted faults.
 
 ## Phase 5 — clubs with real accounts
 
