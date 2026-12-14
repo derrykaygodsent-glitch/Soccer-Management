@@ -217,8 +217,9 @@ What is left:
       never depends on a font loading and looks identical everywhere. Compact badges drop the
       ring lettering and the device so a league table can draw forty of them cheaply.
       Wired into the Manager's Office, the match chrome, the club hub, the career hub and the
-      world guide. `docs/crest-preview.html` shows 80 real clubs at both sizes;
-      `test/club-crest.test.cjs` (7 tests).
+      world guide. `docs/crest-preview.html` is generated from the whole book — every club at
+      both sizes — by `npm run crest-preview` (`scripts/crest-preview.cjs`);
+      `test/club-crest.test.cjs` (12 tests).
 - [x] Kit colours derived from the crest tinctures, so a club's identity is one decision.
       `TLClubCrest.kit(name, opts)` returns the worn version of the same design — shirt, shorts,
       socks, trim, collar and the number ink — from the identical two colours the badge uses, so
@@ -230,6 +231,19 @@ What is left:
       date the change, so the badge on every screen, the kit on the pitch and the collar in the
       manager's portrait all move at once — and the *District Voice* reports the new strip.
       `test/club-kit-colours.test.cjs` (3).
+- [x] **The crest book** (`src/world-crests.js`, `TLWorldCrests`). Every one of the 378 clubs
+      carries `[primary, secondary, shape, pattern, charge]` in its own colours: Arsenal's cannon,
+      Kotoko's porcupine, Liverpool's bird, United's ship, Newcastle's castle, Wolves' wolf,
+      Boca's and River's sash, Hearts of Oak's tree. Thirty-five charges are drawn in the same
+      24×24 one-ink vocabulary (cannon, ship, castle, tower, lion, eagle, bull, elephant,
+      porcupine, cockerel, palm, rose, crown, hammer, anchor, flame, drum…), so a club reads the
+      same at 18 pixels and at 90. A charge sits on a light boss above the band, which is what
+      makes a castle legible on black-and-white stripes; `TLClubCrest.design()` prefers the book
+      and falls back to the name-seeded palette, so a created club still gets arms and no booked
+      club inherits someone else's red. Booked colours are worn faithfully — the ink only changes
+      when the pair cannot read (claret beside navy, sky beside white) — and nothing is traced
+      from a real badge. The club hub's first swatch is now the club's own pair, and `-1` hands it
+      back after a change. `test/club-crest.test.cjs` (12), `test/club-kit-colours.test.cjs` (3).
 - [x] Avatar polish: age, hair, facial hair, expression, and a club-coloured collar.
       `ageLook(p)` turns the manager's real age into grey at the temple (a gradient mixed toward
       silver, so 34 is not 62) and 0–3 sets of lines — crow's feet, forehead, nose fold, temples —
@@ -254,6 +268,18 @@ What is left:
       cross now sits toward the hoist instead of dead centre (Germany), and `emblemPos` /
       `emblemAt` let a spec put its emblem on the band that can carry it. All twenty pass with
       zero issues; `test/flags-audit.test.cjs` (4) also proves the audit catches planted faults.
+
+- [x] **The towns, not only the grounds.** `world-crests.js` carries 12–24 football towns for each
+      of the twenty nations — Obuasi, Tamale, Takoradi, Cape Coast, Ho, Koforidua, Techiman, Wa,
+      Bolgatanga, Sekondi for Ghana; Norwich, Ipswich, Hull, Oxford, Preston for England — and
+      `world-atlas.js` files them as `towns` beside the `places` that host a club, with
+      `settlements` as the two together (575 ids, no duplicates, names unique inside a nation:
+      Córdoba in Spain and Córdoba in Argentina is the world being the world). A town is a place:
+      it answers to the field guide's search as a settlement, it appears as a pin on the atlas map
+      ("a football town with no club in the twenty"), and it is a place a career can be born in.
+      `places` keep every club-hosting meaning they had, so no table, fixture or squad changed.
+      `test/world-gazetteer.test.cjs` (7) proves the towns are real, distinct from the club cities
+      and never doubled.
 
 ## Phase 5 — clubs with real accounts
 
@@ -320,8 +346,10 @@ with them. This pass replaced the content, not the queue:
   landmarks like `andean` and `colmar`), `test/world-gazetteer.test.cjs` fails on any nation,
   settlement or club that reuses one, and the sweep renamed 32 settlements and one club with their
   lore prose. Both gazetteer files are development-only and are not bundled.
-- [ ] Nation names that collide (Brazil, Saudi Arabia, Argentina) need a saved-career migration before
-  they can be renamed; the test lists them so nothing new hides behind them.
+- [x] ~~Nation names that collide (Brazil, Saudi Arabia, Argentina) need a saved-career migration
+  before they can be renamed.~~ Closed as obsolete: the list of collisions belonged to the
+  invented canon, and with real nations a gazetteer hit is the *point* rather than a failure. No
+  saved career is keyed on a nation name that has since changed.
 - [x] `test/off-season.test.cjs` proves the dead stretch on whatever club the harness appoints
   instead of assuming one particular appointment, which is what made it flaky.
 
@@ -330,9 +358,11 @@ with them. This pass replaced the content, not the queue:
 - [ ] `docs/integration-plan.md` and this file are updated in the same commit as the work.
 - [ ] A flaky appointment in the headless harness (a career occasionally gets no job) — the
   harness retries; the root cause is worth a look.
-- [ ] Keep the bundle budget: 9.54 MB at the start of Phase 4, 9.62 MB after it — Phase 4 added
-      84 KB (crest kit, portrait age/expression, flag audit), inside the 100 KB it was given. The
-      floor for Phase 5 is 9.62 MB (9,623.8 KiB), and Phase 5 must add less than 150 KB.
+- [ ] Keep the bundle budget. The numbers in this line had drifted three passes behind the code
+      (it still claimed a 9.62 MB floor while the real canon, 7,304 player rows and the crest book
+      had moved the build on). Re-baselined: **10,190 KiB** at `27c0550`, of which the crest book,
+      the towns and the Ligue 1 starter season added 44 KiB. Phase 5 starts from 10,190 KiB and
+      must add less than 150 KB; anything that adds art or data must say so here.
 
 ## Real-world canon (current pass)
 
@@ -340,9 +370,14 @@ with them. This pass replaced the content, not the queue:
   divisions and 378 real clubs; `world-atlas.js` and `world-players.json` are generated from it.
 - The world's opening day is **1 July 2026** (pre-season), transfer windows follow the real
   calendar and free agents can be registered at any time.
-- Suite green at 612 tests / 0 failures with the real canon; academies, windows, calendars and the
-  founding hearing reconciled with the real-world leagues.
-- Remaining in this pass: real crest and kit palettes per club (`club-crest.js`, `club-hub.js`),
-  the founding flow rewritten as start-from-nothing (players, money, staff, and only then a board),
-  and the last invented strings in `club-data.js`, `commercial.js`, `consortium.js`,
-  `manager-life.js`, `world-lore.js` and the `index.html` city arrays.
+- Suite green at **619 tests / 0 failures** with the real canon and the crest book; academies,
+  windows, calendars and the founding hearing reconciled with the real-world leagues.
+- Done since: real crest and kit palettes per club (`world-crests.js`, `club-crest.js`,
+  `club-hub.js`); the football towns of all twenty nations; the starter season rewritten as Ligue 1
+  with eight real clubs, their real grounds and Rennes' real honours; and the invented strings
+  cleared out of `club-data.js` (leagues, headlines, colours), `commercial.js` (shops are family
+  businesses now), `career-entry.js` (real languages) and the demo catalogue's cities and
+  stadiums. `test/world-gazetteer.test.cjs` guards the retired names so none of them can come back.
+- Still carrying an old name on purpose: `manager-life.js`'s `legacy` map (Ovela, Nerava, Istren)
+  is the tombstone a pre-`worldVersion` save loads through. It is never shown to a career that has
+  the real world, and deleting it would strand those saves.

@@ -6,14 +6,15 @@ the world answer, save, reload, and lose nothing.
 
 ## 1. What the codebase actually is
 
-- **141 modules** in `src/`, no framework, no runtime dependencies. `build.cjs`
-  concatenates them into one `index.html` (9.4 MB with art and player data embedded)
-  that runs offline.
+- **155 modules** in `src/` (154 of them in the bundle; `offline-worker.js` is shipped
+  beside it), no framework, no runtime dependencies. `build.cjs` concatenates them into
+  one `index.html` (10.19 MB / 10,190 KiB with art, the crest book and 7,304 player rows
+  embedded) that runs offline.
 - **One career.** The whole save is a plain object `s` in `localStorage`
   (`touchline.careers.v2`), beside two world stores: `pool` (every player) and
   `nations` (every club per country). Screens are pure render functions over `s`:
   `TLManagerDesk` mounts one page at a time from `s` and a small page-state object.
-- **516 node tests** (`npm test`), plus Playwright probes under `/tmp` and `scripts/`.
+- **619 node tests** (`npm test`), plus Playwright probes under `/tmp` and `scripts/`.
 - There is no per-screen store, no Redux, no React. The brief's "typed data
   structures, React components, separate integration branch" describes a different
   codebase. Adopting it would be a rewrite, and a rewrite is how we lose the match
@@ -674,3 +675,40 @@ What the reconciliation turned up, in the order it mattered:
   rejected by a coin toss.
 - The house paper is no longer called the *Meridian Wire*: it is the **Touchline Wire**, and the
   consortium's brand list is a set of real airlines and energy names rather than invented ones.
+
+### 25. The crests are the clubs' own, and the map has towns
+
+The badge generator was already honest heraldry, but it was heraldry drawn from a hash: Arsenal
+could come out in claret, and a charge was a star, a crescent or a blank. `src/world-crests.js`
+is the missing book. All 378 clubs carry `[primary, secondary, shape, pattern, charge]` in their
+own colours, and thirty-five charges were added to the 24×24 one-ink vocabulary so a club can say
+*cannon*, *ship*, *castle*, *porcupine*, *cockerel*, *palm* or *drum*. `TLClubCrest.design()`
+prefers the book and falls back to the name-seeded palette, which is why a created club still gets
+stable arms and no booked club inherits someone else's red.
+
+Two drawing problems surfaced once real colours arrived. A charge painted straight onto a striped
+field disappeared (Newcastle's castle on black and white), so every charge now sits on a light boss
+above the band and is clipped to the silhouette. And a faithful pair can be unreadable (claret
+beside navy, sky beside white), so booked clubs keep their field and only the ink changes, by
+contrast ratio — never by mixing the club's colour into a washed tint. The kit reads the same pair,
+so the badge, shirt, shorts, socks, collar and number cannot disagree; the club hub offers the
+club's own colours as the first swatch and `-1` hands them back after a change.
+
+The world also stopped being a list of grounds. `world-crests.js` carries 12–24 football towns per
+nation — Obuasi, Tamale, Takoradi, Cape Coast, Ho, Koforidua, Wa, Bolgatanga, Sekondi for Ghana;
+Norwich, Ipswich, Hull, Oxford for England — and the atlas files them as `towns` beside the
+club-hosting `places`, with `settlements` as the two together. A town answers to the field guide's
+search, appears as a pin on the atlas map and can be a manager's birthplace; `places` keep every
+meaning they had, so no table, fixture or squad moved. Deduplication is accent-folded, so İzmir is
+not added twice and Córdoba in Spain and Córdoba in Argentina are two settlements in two nations.
+
+The last invented content went with it. The starter season is Ligue 1 — Rennes, Paris
+Saint-Germain, Lyon, Nantes, Lens, Strasbourg, Toulouse, Monaco, at their real grounds, with
+Rennes' real founding year, capacity and honours — the "leagues in focus" tables are the Premier
+League, the Bundesliga and the Ghana Premier League with real colours from the book, career entry
+offers real languages, corner shops carry the family's name, and `test/world-gazetteer` fails if
+any retired name comes back into `src/` or the bundle.
+
+One robustness fix came out of the same week: a pre-season friendly against a club the player pool
+has no squad for used to reach the engine with eleven empty slots and crash at kick-off.
+`league-matchday` now tops a short squad up, so every fixture starts with eleven players.
