@@ -145,8 +145,17 @@ come from. Each line is a two-way coupling, football ↔ life.
       command in `manager-life`. The other direction: a completed signing from a club you were let
       into drops the contact three points of trust, turns them `Cooling` for 42 days and stops the
       ground until `morning` brings them round. `test/scouting-social.test.cjs` (4).
-- [ ] **The house is the manager's battery.** Household strain (bills, a partner's patience,
+- [x] **The house is the manager's battery.** Household strain (bills, a partner's patience,
       a sick parent) costs preparation: sharpness and press composure, never a random "you lose".
+      `TLHousehold.strain(s)` weighs five states that already existed - essentials unpaid, an
+      account thinner than the next bill, no slack in the manager's own wallet, a partner keeping
+      score, three weeks without making time - and adds the one that did not: a parent falling ill
+      once per career on a seeded date, for 21 days, announced by letter and over on the date it
+      said. The result is a level, the factors that made it, and two numbers: sharpness (taken off
+      what a training session adds, `team-dynamics`) and composure (taken off every positive press
+      answer, `media-conference`, with the reason recorded on the answer). Nothing rolls a die. It
+      is shown where it costs: the Household overview panel, the development screen's advice, and
+      a line in the press room before the first question. `test/house-battery.test.cjs` (4).
 - [ ] **The committee is a board.** Founders' clubs are governed by the people who lent you the
       pitch; their trust replaces board trust and is earned by turning up.
 - [ ] **Local business is the club's money.** The shop on the corner is a sponsor; a good

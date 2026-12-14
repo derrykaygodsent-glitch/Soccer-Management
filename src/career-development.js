@@ -62,6 +62,9 @@
     if (v?.knock) return 'Recover first. Development sessions resume when the knock clears.';
     if (p.age <= 19 && mins < 300) return 'Give minutes in the district side or a friendly to turn potential into progress.';
     if (p.age <= 21 && !(s.staffGrowth?.[p.id]?.sessions||0)) return 'No staff-led development session is recorded yet. Assign a Youth development coach or Academy manager in Staff.';
+    /* A low sharpness figure has a cause, and the house is one of them: say which. */
+    const house = (() => { try { return (g.TLHousehold || require('./household')).strain(s); } catch (err) { return { sharpness: 0, label: '', level: 0 }; } })();
+    if (v && v.sharp < 75 && house.sharpness) return `Sessions are adding ${house.sharpness} fewer points while the house is heavy (${house.label.toLowerCase()}). Fix what the Household page lists before adding more training.`;
     if (v && v.sharp < 65) return 'Schedule team practice. Sharpness is the quickest lever on match performance.';
     if (c - a <= 4) return 'Close to the estimated ceiling. Senior minutes or a new challenge may matter more than additional coaching.';
     return 'On track. Keep training and rotate him into the first team when the schedule allows.';

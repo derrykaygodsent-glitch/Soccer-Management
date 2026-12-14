@@ -494,6 +494,37 @@ Tests: `test/scouting-social.test.cjs` (4 - the kept name and the panel button, 
 club and its four-week cooldown, the signing that cools the contact and the calendar that repairs
 it, and the negative cases with the wiring asserted by source). 581 total, 9,581.5 KiB.
 
+### 20. The house is the manager's battery (Phase 3, second bullet)
+
+Household life was a parallel game: it cost money and time but never touched the football. Now the
+private week is the thing the manager prepares with.
+
+- `TLHousehold.strain(s)` is a ledger, not a die roll: `bills` (essentials unpaid, up to 4),
+  `reserve` (the account thinner than the next bill), `wallet` (no slack in the manager's own
+  pocket), `partner` (trust at 3 or below, doubled once she has said it), `time` (three weeks
+  without making time together), `care` (a parent unwell) and `newborn` (a child born in the last
+  60 days). Every factor carries the detail a screen shows - "3 weeks short of L23" - and the sum
+  is the level. `sharpness` (cap 4) and `composure` (cap 2) are read straight off it.
+- `TLDynamics.train` gives `6 + coachBonus - strain.sharpness` per session, floored at 2: the same
+  training adds less, and the sharpness figure on the development screen is where it shows.
+  `TLMediaConference.effect` cuts every *positive* answer by `composure` and stamps the answer with
+  `strain`/`flat`, so a good answer lands shorter instead of becoming a bad one - strain can never
+  take trust away on its own. The press room states it before the first question and the transcript
+  keeps it on the answer.
+- The one new piece of state: a parent falls ill once per career. `morning` sets the date on the
+  household (seeded, `90 + seed % 420`), and only for a career that has a household with a partner
+  or children. It lasts 21 days, arrives as a letter, shows as a named strain factor for exactly
+  that long, and ends with a letter that says the house is lighter. `careOver` stops it returning.
+- Legibility was the point of the bullet, so it is said in three places: the Household overview
+  ("THE HOUSE IS THE BATTERY", the factor list with weights and the two costs, plus the button that
+  mends money or the one that mends the relationship), the development advice line when a player's
+  sharpness is low for household reasons, and the press room warning.
+
+Tests: `test/house-battery.test.cjs` (4 - the ledger and its page, the training cut compared
+player-by-player against a calm house, the same answer in the same room with and without strain,
+and the parent's illness arriving once, lasting exactly 21 days and never returning). 585 total,
+9,587.5 KiB.
+
 ### Known, not fixed yet
 - Only a scouting trip leaves a contact with a club. A district conversation with a person who
   already works at a club (`s.people[id]`) does not yet name that club, so the training-ground

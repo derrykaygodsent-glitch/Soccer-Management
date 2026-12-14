@@ -93,11 +93,14 @@ function effect(s,c,q,opt,comment='',players=[]){
  const journalist=byId[q.journalistId],rel=m.journalists[q.journalistId]||(m.journalists[q.journalistId]={score:0,interactions:0,stories:[]});
  let truth=opt.truth||0;const trust=truth>0?1:truth<0?-1:0, styleFit=journalist?.personality==='provocative'&&opt.tone==='evasive'?-1:journalist?.personality==='supportive'&&opt.tone==='supportive'?1:opt.tone==='honest'||opt.tone==='diplomatic'?1:0;
  rel.score=clamp(rel.score+trust+styleFit,-10,10);rel.interactions++;rel.lastDay=s.day;rel.lastTopic=q.topic;
- const amount=(key,v)=>m[key]=clamp((m[key]??50)+v,0,100);
+ const strain=(()=>{try{return (g.TLHousehold||require('./household')).strain(s);}catch(err){return {level:0,coverage:0,composure:0,label:''};}})();
+ const flat=strain.composure||0;
+ /* A heavy week at home does not make a good answer bad, it makes it land shorter. */
+ const amount=(key,v)=>m[key]=clamp((m[key]??50)+(v>0?Math.max(0,v-flat):v),0,100);
  amount('reputation',truth>0?1:truth<0?-2:0);amount('boardTrust',opt.board||0);amount('supporterTrust',opt.supporters||0);amount('dressingRoom',opt.dressing||0);
  const trait=opt.tone==='provocative'?'provocative':opt.tone==='analytical'?'analytical':opt.tone==='supportive'?'supportive':opt.tone==='evasive'?'evasive':opt.tone==='honest'?'honest':opt.tone==='confident'?'confident':'diplomatic';m.personality[trait]=(m.personality[trait]||0)+1;
  if(q.targetPlayerId&&opt.playerMood){const p=players.find(x=>x.id===q.targetPlayerId);if(p){const Room=g.TLDynamics,r=s.dressing&&s.dressing.club===(s.club?.name||'Independent')?s.dressing:(s.dressing={club:s.club?.name||'Independent',people:{},ties:{},diary:[]});const v=Room?.state?Room.state(s,p,r):r.people[p.id]||{mood:65,settled:65,fitness:100,sharp:72};v.mood=clamp(v.mood+opt.playerMood,0,100);v.reason=opt.playerMood>0?'Publicly backed by the manager.':'Public criticism from the manager.';r.people[p.id]=v;r.diary||=[];r.diary.unshift({day:s.day,text:`${p.name}: ${v.reason}`});r.diary=r.diary.slice(0,24);}}
- const answer={questionId:q.id,journalistId:q.journalistId,optionId:opt.id,tone:opt.tone,label:opt.label,quote:opt.line+(comment?` ${comment}`:''),comment,day:s.day,accuracy:truth,relationship:rel.score};q.answers.push(answer);return answer;
+ const answer={questionId:q.id,journalistId:q.journalistId,optionId:opt.id,tone:opt.tone,label:opt.label,quote:opt.line+(comment?` ${comment}`:''),comment,day:s.day,accuracy:truth,relationship:rel.score,...(flat?{strain:strain.label,flat}:{})};q.answers.push(answer);return answer;
 }
 function apply(s,c,choice,comment='',players=[]){const q=c.questions[c.cursor||0];if(!q||c.status!=='invited')throw Error('This press conference is no longer taking responses.');const opt=q.options.find(o=>o.id===choice);if(!opt)throw Error('Choose one of the responses offered to this question.');const answer=effect(s,c,q,opt,String(comment||'').trim().slice(0,180),players);c.answers.push(answer);c.cursor=(c.cursor||0)+1;if(c.type==='appointment'&&c.cursor===1)c.answer=choice==='interested'?'interested':choice==='measured'?'measured':choice==='exclusive'?'no-comment':choice==='deny'?'no-comment':choice;
  if(c.cursor>=c.questions.length){c.status='answered';c.answeredDay=s.day;c.completed=true;}return {answer,complete:c.status==='answered',personality:personality(s.media)};}
