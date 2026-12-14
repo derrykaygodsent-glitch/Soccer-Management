@@ -78,7 +78,7 @@ test('where you live decides the weekly household bill, and it is the number the
 
 test('the front door offers all six beginnings and the rail names the four steps', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'career-entry.js'), 'utf8');
-  assert.ok(src.includes("AMB.list.map(a=>"), 'the screen draws its cards from the ambition list, not from copy written into the screen');
+  assert.ok(src.includes("AMB.list.map((a,n)=>"), 'the screen draws its cards, numbered, from the ambition list, not from copy written into the screen');
   assert.ok(src.includes("['Starting ambition','Create manager','Starting circumstances','Confirm and start']"), 'the four steps are named');
   assert.ok(src.includes('class="entry-ambition-bar"'), 'the screen carries its own bar with the rail and Back');
   assert.ok(src.includes('entry-ambition-tick'), 'every card carries the tick circle');

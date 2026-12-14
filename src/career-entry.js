@@ -201,13 +201,13 @@ function open({panel,slots,enter,create}){let ambition='own',circ={money:'steady
     <h1 class="entry-ambition-title"><span>Choose your</span><span>Starting <em>ambition</em></span></h1>
     <p class="entry-ambition-lead">How do you want to begin your journey in the Touchline world? Your choice sets your starting point, your challenges and your early opportunities.</p>
    </div>
-   <div class="entry-ambitions" role="radiogroup" aria-label="Starting ambition">${AMB.list.map(a=>`<button type="button" class="entry-ambition${a.id===id?' is-chosen':''}" data-entry="pickAmbition" data-id="${esc(a.id)}" role="radio" aria-checked="${a.id===id}"><span class="entry-ambition-photo">${art(a.photo)}<i class="entry-ambition-tick" aria-hidden="true">${icon('check')}</i></span><span class="entry-ambition-body"><b>${esc(a.label)}</b><span>${esc(a.line)}</span>${a.reach?`<em>${esc(a.reach)}</em>`:''}</span></button>`).join('')}</div>
+   <div class="entry-ambitions" role="radiogroup" aria-label="Starting ambition">${AMB.list.map((a,n)=>`<button type="button" class="entry-ambition${a.id===id?' is-chosen':''}" data-entry="pickAmbition" data-id="${esc(a.id)}" role="radio" aria-checked="${a.id===id}"><span class="entry-ambition-photo">${art(a.photo)}<i class="entry-ambition-num" aria-hidden="true">0${n+1}</i><i class="entry-ambition-tick" aria-hidden="true">${icon('check')}</i></span><span class="entry-ambition-body"><b>${esc(a.label)}</b><span>${esc(a.line)}</span>${a.reach?`<em>${esc(a.reach)}</em>`:''}</span></button>`).join('')}</div>
    <div class="entry-ambition-foot">
-    <p class="entry-ambition-note">${icon('help')}<span><b>You can still change paths later.</b> Your ambition sets your starting point, not a fixed end. You can move between roles, clubs and even industries as your story grows.<em data-ambition-reach${chosenAmbition().reach?'':' hidden'}>${esc(chosenAmbition().reach||'')}</em></span></p>
+    <p class="entry-ambition-note">${icon('help')}<span><b>You can still change paths later.</b> Your ambition sets your starting point, not a fixed end. You can move between roles, clubs and even industries as your story grows.</span></p>
     <div class="entry-actions">${button('customStart','Custom start','class="entry-secondary"')}${button('chooseAmbition','Continue','class="entry-next"')}</div>
    </div>`,{bare:true,head:false});
  }
- function markAmbition(id){for(const b of panel.querySelectorAll('[data-entry="pickAmbition"]')){const on=b.dataset.id===id;b.classList.toggle('is-chosen',on);b.setAttribute('aria-checked',String(on));}const reach=panel.querySelector('[data-ambition-reach]'),a=AMB.ambition(id);if(reach&&a){reach.textContent=a.reach||'';reach.hidden=!a.reach;}}
+ function markAmbition(id){for(const b of panel.querySelectorAll('[data-entry="pickAmbition"]')){const on=b.dataset.id===id;b.classList.toggle('is-chosen',on);b.setAttribute('aria-checked',String(on));}}
  function optionRow(set,key,title){return `<fieldset class="entry-choice"><legend>${title}</legend><div>${set.map(o=>`<label class="entry-option"><input type="radio" name="${key}" value="${esc(o.id)}"${circ[key]===o.id?' checked':''}><span><b>${esc(o.label)}</b><small>${esc(o.line)}</small></span></label>`).join('')}</div></fieldset>`;}
 /* ---- Starting circumstances, drawn to the reference sheet ---------------- */
 const CSI={

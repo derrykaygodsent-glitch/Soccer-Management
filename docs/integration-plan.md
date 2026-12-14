@@ -886,3 +886,31 @@ own sections belong in the bar, the four ways into a career belong in the cards.
 `test/front-door-doors.test.cjs` and `test/front-door.test.cjs` hold the new shape: the bar is
 the four sections in order, the cards are the four doors in order, and no `fd-foot`/`fd-tile`/
 `fd-bell` markup can come back. 662 tests, 10,250.3 KiB.
+
+### 31. The six beginnings read before they decorate
+
+The owner's note on the new-career page was that the cards and the photograph were crowded and
+unreadable, and asked how anyone was meant to find beauty in a choice. Both halves of that were
+true: six cards in one row were 210 px wide with 0.68 rem copy, the photograph competed with them
+across the whole window, and the chosen path's promise was printed twice — on its card and again
+in the footnote.
+
+- **The cards are doors, three across and two down.** Each one is a panel with a portrait of the
+  world it opens at its shoulder, the words on the right, and the numeral 01–06 to hold the order.
+  The photograph fades into the panel rather than ending on a seam; the panel carries a hairline
+  and a shadow so it sits on the photograph instead of sinking into it.
+- **The type is chosen to be read.** Titles at 1.04–1.3 rem, the line at 0.84–1 rem, the promise
+  at 0.74–0.83 rem over a hairline rule, with the body padded clear of the picture. Hover lifts
+  the card and pushes its photograph; the chosen card holds a red ring, a filled tick and a warm
+  panel, and the tick stays visible on every card so the state is never a guess.
+- **The photograph is lit, not busy.** It is pulled back 8–14% in brightness and saturation and
+  lit in three bands — shadow behind the bar and headline, a calm band where the choices sit, and
+  the foot falling back into the dark — so the page reads as a stage with six panels on it.
+- **The footnote says one thing once.** It keeps the promise that paths can change and no longer
+  repeats the chosen card's own line; the card is where that promise belongs now.
+- **It narrows without squeezing.** Three across above 1150 px, two across to 1150, one column of
+  full-width rows on the phone with the picture at the left and the sentence kept — where the old
+  layout hid the sentence entirely and left each card a mostly empty block.
+
+`test/ambitions.test.cjs` still holds the screen to its list and its commands. 662 tests,
+10,252.4 KiB.
