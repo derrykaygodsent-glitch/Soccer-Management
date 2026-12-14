@@ -65,10 +65,56 @@
     const rows = safe(() => W().table(nation, s.day), []) || [];
     return { rows, row: rows.find((r) => r.name === s.club?.name) || null };
   }
+  /* One decision. The manager's choice wins, then the world atlas, then the crest's own seeded pair -
+     never the old demo catalogue, which is why a world club used to be drawn in the wrong red. */
   function colours(s) {
-    const clubs = safe(() => g.TLData?.CLUBS, []) || [];
-    const found = clubs.find((c) => c.name === s.club?.name);
-    return { primary: found?.primary || '#c81d29', secondary: found?.secondary || '#f6eee3' };
+    const name = s.club?.name || s.name || 'Club';
+    const crest = safe(() => (g.TLClubCrest || require('./club-crest')), null);
+    const seeded = crest ? safe(() => crest.design(name), null) : null;
+    return {
+      primary: s.club?.primary || seeded?.primary || '#c81d29',
+      secondary: s.club?.secondary || seeded?.secondary || '#f6eee3',
+      source: s.club?.primary ? 'chosen' : 'seeded',
+    };
+  }
+  function kitOf(s, opts = {}) {
+    const c = colours(s);
+    const crest = safe(() => (g.TLClubCrest || require('./club-crest')), null);
+    if (!crest) return { shirt: c.primary, shorts: '#12100f', socks: '#12100f', trim: c.secondary, collar: c.secondary, number: '#f8f3e7' };
+    return crest.kit(s.club?.name || s.name || 'Club', { primary: c.primary, secondary: c.secondary, ...opts });
+  }
+  function swatch(hex, label) {
+    return `<span class="chb-swatch" style="--sw:${esc(hex)}" title="${esc(label)}"><i></i></span>`;
+  }
+  function shirtArt(k) {
+    /* a small flat shirt, drawn here so the colours are literally the same strings as the crest */
+    return `<svg class="chb-kit-shirt" viewBox="0 0 64 64" role="img" aria-label="Home kit">
+      <path d="M22 6h20l14 8-6 10-6-3v37H20V21l-6 3-6-10Z" fill="${k.shirt}" stroke="#0b0709" stroke-width="1.6"/>
+      <path d="M22 6h20l-3 5a7 7 0 0 1-14 0Z" fill="${k.collar}" stroke="#0b0709" stroke-width="1.4"/>
+      <path d="M20 21l-6 3-6-10" fill="none" stroke="${k.trim}" stroke-width="3"/>
+      <path d="M44 21l6 3 6-10" fill="none" stroke="${k.trim}" stroke-width="3"/>
+      <path d="M38 40h8v26h-8Z" fill="${k.shorts}" opacity=".92"/>
+      <text x="32" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="${k.number}" font-family="system-ui,sans-serif">9</text>
+    </svg>`;
+  }
+  function kitCard(s) {
+    const c = colours(s), k = kitOf(s);
+    const pal = safe(() => (g.TLClubCrest || require('./club-crest')).PALETTE, []) || [];
+    const picked = pal.findIndex((p) => p[0] === c.primary);
+    const where = c.source === 'chosen' ? 'Your choice' : 'Drawn from the badge';
+    return `<section class="chb-card chb-kit">
+      <header class="chb-card-head"><h3>${ico('shirt')}Colours</h3></header>
+      <div class="chb-kit-body">${shirtArt(k)}
+        <div class="chb-kit-text">
+          <p class="chb-kit-note">${esc(where)} — the badge, the shirts and the shorts all come from these two.</p>
+          <p class="chb-kit-sw">${swatch(k.shirt, 'Shirt')}${swatch(k.shorts, 'Shorts')}${swatch(k.socks, 'Socks')}${swatch(k.collar, 'Collar')}</p>
+        </div>
+      </div>
+      <div class="chb-kit-picks" role="group" aria-label="Club colours">
+        ${pal.map((p, i) => `<button type="button" class="chb-kit-pick" data-life="kitColours" data-v="${i}" aria-pressed="${i === picked ? 'true' : 'false'}" title="${esc(`Colours ${i + 1}`)}"><i style="--a:${p[0]};--b:${p[1]}"></i></button>`).join('')}
+      </div>
+      <p class="chb-kit-foot">Changing them changes the badge on every screen, the kit on the pitch and the collar in your own portrait. Nothing else needs setting.</p>
+    </section>`;
   }
   function honours(s) {
     const club = s.club;
@@ -345,6 +391,7 @@
       ${financeCard(ctx)}
       ${objectivesCard(ctx)}
       ${identityCard(s, ctx)}
+      ${kitCard(s)}
       ${nextMatchCard(ctx)}
       ${resultsCard(ctx)}
       ${fixturesCard(ctx)}
@@ -586,7 +633,7 @@
     });
   }
 
-  const api = { render, bind, set, reset, view };
+  const api = { render, bind, set, reset, view, colours, kitOf, kitCard };
   g.TLClubHub = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);

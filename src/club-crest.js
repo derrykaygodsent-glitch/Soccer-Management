@@ -187,6 +187,17 @@
     };
   }
 
+  /* The kit is the crest, worn. One decision - the club's two colours - decides the badge, the
+     shirts, the shorts, the socks, the collar and the number, so no screen can disagree. */
+  function kit(name, opts = {}) {
+    const d = design(name, opts);
+    const shirt = d.pattern === 'solid' ? d.dark : d.primary;
+    const shorts = d.dark === shirt ? mix(d.dark, '#0b0709', 0.35) : d.dark;
+    const socks = shorts;
+    const number = lum(shirt) > 0.45 ? '#12100f' : '#f8f3e7';
+    return { shirt, shorts, socks, trim: d.light, collar: d.light, number, primary: d.primary, secondary: d.secondary, dark: d.dark, light: d.light, pattern: d.pattern };
+  }
+
   function svg(name, opts = {}) {
     const d = design(name, opts);
     const shape = SHAPES[d.shape];
@@ -232,7 +243,7 @@
 
   const badge = (name, opts = {}) => `<span class="tl-badge${opts.size ? ' is-' + opts.size : ''}" aria-hidden="true">${svg(name, opts)}</span>`;
 
-  const api = { svg, badge, design, monogram, shortName, word, ringWord, hash, SHAPES, PATTERNS, MARKS, GLYPHS: G };
+  const api = { svg, badge, design, kit, monogram, shortName, word, ringWord, hash, PALETTE, SHAPES, PATTERNS, MARKS, GLYPHS: G };
   g.TLClubCrest = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);

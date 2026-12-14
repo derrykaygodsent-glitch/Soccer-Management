@@ -219,9 +219,17 @@ What is left:
       Wired into the Manager's Office, the match chrome, the club hub, the career hub and the
       world guide. `docs/crest-preview.html` shows 80 real clubs at both sizes;
       `test/club-crest.test.cjs` (7 tests).
-- [ ] Kit colours derived from the crest tinctures, so a club's identity is one decision.
-      (Half done: the crest already reads `club.primary` / `club.secondary`; the kit desk does
-      not yet take the crest as its source.)
+- [x] Kit colours derived from the crest tinctures, so a club's identity is one decision.
+      `TLClubCrest.kit(name, opts)` returns the worn version of the same design — shirt, shorts,
+      socks, trim, collar and the number ink — from the identical two colours the badge uses, so
+      no two screens can disagree. `TLClubHub.colours(s)` now reads the manager's own choice, then
+      the crest's seeded pair; the old lookup against the demo catalogue is gone, which is why a
+      world club used to appear in someone else's red. The club hub grows a **Colours** card: the
+      shirt drawn from the live pair, the four swatches, and the twenty crest palettes as one-tap
+      buttons (`data-life="kitColours"`, a real command) that write `s.club.primary/secondary` and
+      date the change, so the badge on every screen, the kit on the pitch and the collar in the
+      manager's portrait all move at once — and the *District Voice* reports the new strip.
+      `test/club-kit-colours.test.cjs` (3).
 - [ ] Avatar polish: age, hair, facial hair, expression, and a club-coloured collar.
 - [ ] Flag accuracy pass: check each of the 20 against the real design and fix the details
       (star placement, crescent orientation, canton size).

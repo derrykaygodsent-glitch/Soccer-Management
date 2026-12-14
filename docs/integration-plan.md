@@ -552,6 +552,17 @@ Tests: `founders-committee` (4), `local-business` (4), `press-narrative` (4), `o
 600 total, 9,611.4 KiB. The bundle budget note in the Housekeeping list needs revisiting: Phase 3
 added ~57 KB against a note that assumed 9.54 MB was the floor.
 
+### 22. Phase 4 opened: one decision makes the badge and the kit
+
+`TLClubCrest.kit` is the crest worn - shirt, shorts, socks, trim, collar, number ink - derived from
+the same two tinctures `design()` uses, with a lightness guard so shirt and shorts never collide.
+`TLClubHub.colours` lost its dependency on `TLData.CLUBS` (the demo catalogue that painted every
+world club in the same red) and now prefers the manager's choice, then the crest's seeded pair. The
+club hub's new Colours card draws the shirt from that live pair, shows the four swatches and offers
+the twenty palettes as buttons; `kitColours` writes the pair onto `s.club`, dates it, and drops a
+*District Voice* line into the inbox. `test/club-kit-colours` (3). Remaining in Phase 4: avatar
+polish and the flag accuracy pass.
+
 ### Known, not fixed yet
 - Only a scouting trip leaves a contact with a club. A district conversation with a person who
   already works at a club (`s.people[id]`) does not yet name that club, so the training-ground
