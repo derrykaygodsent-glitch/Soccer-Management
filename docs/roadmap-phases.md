@@ -156,13 +156,43 @@ come from. Each line is a two-way coupling, football ↔ life.
       answer, `media-conference`, with the reason recorded on the answer). Nothing rolls a die. It
       is shown where it costs: the Household overview panel, the development screen's advice, and
       a line in the press room before the first question. `test/house-battery.test.cjs` (4).
-- [ ] **The committee is a board.** Founders' clubs are governed by the people who lent you the
+- [x] **The committee is a board.** Founders' clubs are governed by the people who lent you the
       pitch; their trust replaces board trust and is earned by turning up.
-- [ ] **Local business is the club's money.** The shop on the corner is a sponsor; a good
+      `src/founders-committee.js` (`TLFounders`): an owner's club gets three named founders — the
+      one who lent the ground, the one who paid for the first kit, the one who keeps the minutes —
+      each on trust 0–10. `boardTrust(s)` is their average, and it is the number
+      `TLConfidence.status`, the career hub, the relationships hub and the board demand now read,
+      so a founders' club is judged by its committee rather than by a press answer. They sit every
+      four weeks; `committeeAttend` (a real command, offered from the governance page for the three
+      days before the date) gives one point to everyone and two to the founder who set the agenda,
+      and a meeting that passes unattended takes one from everyone and two from the one who asked.
+      The minutes arrive as letters. `test/founders-committee.test.cjs` (4).
+- [x] **Local business is the club's money.** The shop on the corner is a sponsor; a good
       relationship is a shirt deal; a bad one is a story in the district paper.
-- [ ] **Reputation travels through people, not numbers.** A journalist's goodwill changes how a
+      `TLCommercial.shops(s)` names three businesses at places the district already has (the
+      hardware shop at the market, the bakery at the café, the printers at the office).
+      `standing(s, shop)` is read from real state: district trust, whether you know someone who
+      works there, minus a grudge. `pitch` turns a standing of 4 into a shirt deal — four weeks of
+      real club income through `club-books` — and renews itself while the relationship holds.
+      Signing an exclusive partner over the top drops the shop, costs supporter trust and produces
+      a story in the *District Voice*, which the inbox files under Community. `test/local-business.test.cjs` (4).
+- [x] **Reputation travels through people, not numbers.** A journalist's goodwill changes how a
       bad run is reported, which feeds board patience.
-- [ ] Surface it: a "who is helping you this week" strip on the office, drawn from real state.
+      `TLFootballPress.goodwill/narrative` weigh every reporter's score (moved by the answers you
+      actually gave) by that outlet's credibility: *In your corner*, *Fair but watching*, *Looking
+      for a slip*, *Hostile*. `pressRun` fires once a fortnight, and only on a bad run
+      (`TLConfidence.formPoints`): a hostile paper takes three points of board trust, a grumbling
+      one, a friendly one adds one, a neutral one reports it plainly. At a founders' club the
+      committee does not read the paper, so the same story costs the supporters instead. The mood
+      is a card on the press desk with the reporters who make it. `test/press-narrative.test.cjs` (4).
+- [x] Surface it: a "who is helping you this week" strip on the office, drawn from real state.
+      `TLManagersOffice.helpers(s)` builds the rows from the desks themselves — the house (with this
+      week's strain and the factor behind it), the founders' committee (standing and the date they
+      sit), the most recent kept contact and the training ground it opens, the shop on the shirts or
+      the one that would take them, the paper's mood, and the street's trust. Every row names a
+      place to open and says why it is there; a row that has nothing true to say does not appear,
+      so an early career gets a short strip rather than a wall of zeros.
+      `test/office-helpers.test.cjs` (3).
 
 ## Phase 4 — visual identity: crests, avatars, flags
 

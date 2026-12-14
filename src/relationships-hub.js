@@ -138,8 +138,8 @@
     if (s.club) {
       list.push({
         id: 'board', name: 'The board', role: s.club.board || 'Elected directors', group: 'colleagues',
-        pct: clamp(media.boardTrust || 50, 0, 100), metric: 'Confidence', tone: (media.boardTrust || 50) >= 60 ? 'good' : 'mid',
-        facts: [['Board', s.club.board || 'Elected directors'], ['Confidence', `${media.boardTrust || 50} of 100`], ['Mandate', s.club.promise && s.club.promise.answer ? s.club.promise.answer : '—']],
+        pct: clamp((() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (media.boardTrust || 50), 0, 100), metric: 'Confidence', tone: ((() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (media.boardTrust || 50)) >= 60 ? 'good' : 'mid',
+        facts: [['Board', s.club.owner ? 'Founders’ committee' : (s.club.board || 'Elected directors')], ['Confidence', `${(() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (media.boardTrust || 50)} of 100`], ['Mandate', s.club.promise && s.club.promise.answer ? s.club.promise.answer : '—']],
         bio: `The board holds the mandate: ${s.club.promise && s.club.promise.target ? `top ${s.club.promise.target} this season` : 'targets reviewed each month'}. Confidence moves with results and promises kept.`,
         log: []
       });

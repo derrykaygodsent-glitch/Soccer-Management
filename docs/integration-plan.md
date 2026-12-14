@@ -525,6 +525,33 @@ player-by-player against a calm house, the same answer in the same room with and
 and the parent's illness arriving once, lasting exactly 21 days and never returning). 585 total,
 9,587.5 KiB.
 
+### 21. Phase 3 closed: committee, street, paper, strip
+
+The four remaining bullets of Phase 3, each a two-way coupling and each surfacing where it costs.
+
+- `src/founders-committee.js` (`TLFounders`). An owner's club has three named founders with a trust
+  of 0-10 each. `boardTrust(s)` is their average and now feeds `TLConfidence.status`, the career
+  hub's Board confidence, the relationships hub's "The board" entry and `TLCareerPath.boardDemand`,
+  so a founders' club cannot be flattered by a press answer. They sit every four weeks; attending
+  (`committeeAttend`) is worth one point to everyone and two to whoever set the agenda - the
+  founder who is least convinced, which is how the question rotates - and a missed meeting costs
+  the same in reverse. Minutes arrive as letters through the envelope.
+- `TLCommercial` local business. Three named shops at district places; `standing` comes from
+  district trust, a personal acquaintance and any grudge; `pitch` buys a four-week shirt deal at a
+  standing of 4 and pays real club income through `club-books`; a deal renews while the
+  relationship holds and a bigger exclusive partner signed over the top produces a *District Voice*
+  story that costs supporter trust.
+- `TLFootballPress` narrative. `goodwill`/`narrative` read the reporter scores the conferences
+  already move, weighted by credibility; `pressRun` writes a fortnightly story about a bad run
+  whose tone decides the board cost (-3 hostile to +1 friendly), and at a founders' club costs the
+  supporters instead. The mood is a card on the press desk, with the reporters who made it.
+- `TLManagersOffice.helpers` - the "Who is helping you this week" strip. Six possible rows, each
+  from live state, each opening the desk that answers it; nothing invented and nothing padded.
+
+Tests: `founders-committee` (4), `local-business` (4), `press-narrative` (4), `office-helpers` (3).
+600 total, 9,611.4 KiB. The bundle budget note in the Housekeeping list needs revisiting: Phase 3
+added ~57 KB against a note that assumed 9.54 MB was the floor.
+
 ### Known, not fixed yet
 - Only a scouting trip leaves a contact with a club. A district conversation with a person who
   already works at a club (`s.people[id]`) does not yet name that club, so the training-ground

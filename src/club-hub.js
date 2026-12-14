@@ -445,6 +445,7 @@
         <ul class="chb-objectives-list">${ctx.objectives.map((o) => `<li data-done="${o.done ? 1 : 0}"><span class="chb-tick">${ico(o.done ? 'check' : 'dot')}</span><span class="chb-obj-text">${esc(o.text)}<small>${esc(o.note)}</small></span></li>`).join('')}</ul>
       </section>
       ${confidenceCard(ctx)}
+      ${g.TLFounders?.card?.(s) || ''}
       <section class="chb-card chb-wide">
         ${cardHead('Board report', 'shield')}
         <p class="chb-copy">${esc(ctx.club?.report || 'The board has not written a report yet. Results, the balance sheet and the squad plan all feed its next review.')}</p>

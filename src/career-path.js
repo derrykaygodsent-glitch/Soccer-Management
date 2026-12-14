@@ -218,7 +218,7 @@
     const r = rank(s), total = of(s);
     const want = safe(() => Conf().expectation(s, r || total, total), 0);
     if (!want) return null;
-    const trust = Math.round(s.media?.boardTrust || 50);
+    const trust = Math.round((() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (s.media?.boardTrust || 50));
     return {
       want, rank: r || null, of: total || null, trust,
       text: `The board expects ${ordinal(want)} or better${total ? ` of ${total}` : ''}.`,

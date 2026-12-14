@@ -89,7 +89,7 @@
   }
   /* Plain language for the board screen and for the season letter. */
   function status(s) {
-    const trust = Number(s.media?.boardTrust ?? 50);
+    const trust = Number((g.TLFounders || require('./founders-committee')).boardTrust(s));
     if (trust >= 75) return { label: 'Delighted', tone: 'good' };
     if (trust >= 60) return { label: 'Satisfied', tone: 'good' };
     if (trust >= 42) return { label: 'Stable', tone: 'muted' };

@@ -390,7 +390,7 @@
   function repCard(s, ctx) {
     const media = s.media || {};
     const rows = [
-      ['Board confidence', media.boardTrust || 50],
+      ['Board confidence', (() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (media.boardTrust || 50)],
       ['Supporter trust', media.supporterTrust || 50],
       ['Dressing room', media.dressingRoom || 50],
       ['Media reputation', media.reputation || 50]

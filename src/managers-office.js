@@ -665,10 +665,66 @@
             </section>
           </div>
           ${stats(s)}
+          ${helpersCard(s)}
           ${pathCard(s)}
           ${opportunity(s)}
         </div>
       </div>
+    </section>`;
+  }
+
+  /* ---------- who is helping you this week ----------
+     One strip, drawn entirely from state other desks already keep: the house, the committee, the
+     paper, the shops on the corner, the people you know and the street you live on. Nothing here
+     is invented and nothing is hidden: a row appears when there is something to say, and every
+     row opens the desk where it can be answered. */
+  function helpers(s) {
+    const rows = [];
+    const push = (icon, label, note, page, why) => rows.push({ icon, label, note, page, why });
+    let house = null;
+    try { house = (g.TLHousehold || require('./household')).strain(s); } catch { house = null; }
+    if (house) {
+      const partner = s.household && s.household.partner;
+      push('heart', partner ? `${partner.name.split(' ')[0]} at home` : 'Your own place',
+        house.level ? `costing you ${house.sharpness} this week` : 'nothing in the way',
+        'household', house.level ? house.factors.map(f => f.label).join(' · ') : 'The house is steady.');
+    }
+    let committee = null;
+    try { committee = (g.TLFounders || require('./founders-committee')); } catch { committee = null; }
+    if (committee && committee.state(s)) {
+      const plan = committee.pending(s);
+      const next = plan && plan.due >= (Number(s.day) || 0) ? ` · sit ${g.TLManagerLife ? g.TLManagerLife.date(plan.due) : plan.due}` : '';
+      push('shield', 'The founders’ committee', `${committee.trust(s)}/100${next}`, 'vision', 'Their trust is the club’s board confidence. Turn up.');
+    }
+    const contacts = (s.connections && s.connections.people) || [];
+    if (contacts.length) {
+      const recent = contacts.slice().sort((a, b) => (b.lastContact || 0) - (a.lastContact || 0))[0];
+      push('team', recent.name, recent.club ? `training ground at ${recent.club}` : recent.role || 'in your notebook', 'connections', recent.lastOutcome || recent.source || 'A name you kept.');
+    }
+    let deal = null, shopRow = null;
+    try {
+      const C = g.TLCommercial || require('./commercial');
+      deal = C.deal(s);
+      if (deal) shopRow = deal;
+      else if (s.club) {
+        const best = C.shops(s).map(shop => ({ shop, st: C.standing(s, shop) })).sort((a, b) => b.st - a.st)[0];
+        if (best && best.st >= 4) shopRow = { shop: best.shop.name, weekly: null, st: best.st };
+      }
+    } catch { shopRow = null; }
+    if (shopRow) push('money', shopRow.shop, deal ? `${(g.TLLuma || require('./luma')).format(deal.weekly)} a week on the shirts` : 'would take the shirts', 'clubCommercial', deal ? `Shirt deal to ${g.TLManagerLife ? g.TLManagerLife.date(deal.end) : deal.end}.` : 'Local trust is enough to ask.');
+    let mood = null;
+    try { mood = (g.TLFootballPress || require('./football-press')).narrative(s); } catch { mood = null; }
+    if (mood && mood.known) push('news', 'The paper', `${mood.label} · ${mood.score > 0 ? '+' : ''}${mood.score}`, 'social', 'How a bad run gets written.');
+    const trust = Number(s.districtLife && s.districtLife.trust) || 0;
+    if (trust) push('pin', 'The street', `local trust ${trust}`, 'district', 'Every point here opens a door on the corner.');
+    return rows.slice(0, 6);
+  }
+  function helpersCard(s) {
+    const rows = helpers(s);
+    if (!rows.length) return '';
+    return `<section class="mof-card mof-helpers" aria-label="Who is helping you this week">
+      <header class="mof-card-head"><span class="mof-chip">${ico('team')}</span><h2>Who is helping you this week</h2></header>
+      <ul>${rows.map(r => `<li><button type="button" data-hc-open="${esc(r.page)}" title="${esc(r.why)}"><span class="mof-helpers-icon">${ico(r.icon)}</span><span class="mof-helpers-text"><b>${esc(r.label)}</b><small>${esc(r.note)}</small></span></button></li>`).join('')}</ul>
     </section>`;
   }
 
@@ -701,7 +757,7 @@
     try { return (g.TLEvents || require('./event-deck')).card(s) || ''; } catch { return ''; }
   }
 
-  const api = { render, mount, chrome, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture, pathCard, eventsCard };
+  const api = { render, mount, chrome, crest, initials, stamp, kickoff, toDo, lifeRows, headlines, nextFixture, pathCard, eventsCard, helpers, helpersCard };
   g.TLManagersOffice = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);
