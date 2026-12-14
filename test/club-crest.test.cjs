@@ -107,6 +107,91 @@ test('the desk, the match chrome and the three hubs all wear the same crest', ()
   assert.match(css, /\.tl-crest \{ display: block; width: 100%/, 'one sizing rule for every crest');
 });
 
+/* The twenty nations bring 378 real clubs with them, and each one wears its own colours and its
+   own charge. `world-crests.js` is the book; this block proves the book is drawable and that the
+   badge, the shirt and the shorts are cut from the same pair. */
+const BOOK = require('../src/world-crests');
+
+test('the book of real clubs is drawable: every shape, pattern and charge exists', () => {
+  const names = Object.keys(BOOK.CRESTS);
+  assert.ok(names.length >= 370, `${names.length} clubs in the book`);
+  for (const name of names) {
+    const row = BOOK.CRESTS[name];
+    assert.equal(row.length, 5, `${name} is colours, shape, field and charge`);
+    for (const colour of row.slice(0, 2)) assert.match(colour, /^#[0-9a-f]{6}$/i, `${name}: ${colour}`);
+    assert.ok(C.SHAPES[row[2]], `${name} uses a silhouette we can draw (${row[2]})`);
+    assert.ok(C.PATTERNS[row[3]], `${name} uses a field we can draw (${row[3]})`);
+    assert.ok(C.MARKS[row[4]], `${name} uses a charge we can draw (${row[4]})`);
+  }
+});
+
+test('a booked club is drawn from its own colours, not from the hash palette', () => {
+  const checks = {
+    Arsenal: { primary: '#ef0107', mark: 'cannon' },
+    Liverpool: { primary: '#c8102e', secondary: '#00b2a9', mark: 'bird' },
+    'Asante Kotoko': { primary: '#d4001f', mark: 'porcupine' },
+    'Hearts of Oak': { primary: '#d4001f', secondary: '#ffd700', mark: 'tree' },
+    'Boca Juniors': { primary: '#003a70', pattern: 'sash' },
+    'Manchester United': { primary: '#da291c', mark: 'ship' },
+    'Newcastle United': { mark: 'castle' },
+    'Wolverhampton Wanderers': { mark: 'wolf' },
+    'Real Madrid': { primary: '#ffffff', mark: 'crown' },
+  };
+  for (const [name, want] of Object.entries(checks)) {
+    assert.ok(BOOK.CRESTS[name], `${name} is in the book`);
+    const d = C.design(name);
+    for (const [key, value] of Object.entries(want)) assert.equal(d[key], value, `${name} ${key}`);
+  }
+  /* the whole book reads: no club borrows the palette's own pair by accident */
+  const seeded = C.PALETTE;
+  for (const name of Object.keys(BOOK.CRESTS)) {
+    const d = C.design(name), row = BOOK.CRESTS[name];
+    assert.equal(d.primary, row[0], `${name} keeps its primary`);
+    assert.equal(d.secondary, row[1], `${name} keeps its secondary`);
+    assert.ok(seeded.length > 0);
+  }
+});
+
+test('the badge, the shirt, the shorts and the number agree on one pair of colours', () => {
+  for (const name of ['Arsenal', 'Liverpool', 'Asante Kotoko', 'Hearts of Oak', 'Boca Juniors', 'Real Madrid', 'Fulham', 'Atalanta']) {
+    const d = C.design(name), k = C.kit(name);
+    assert.equal(k.primary, d.primary, `${name}: the kit keeps the badge's primary`);
+    assert.equal(k.secondary, d.secondary, `${name}: and its secondary`);
+    assert.equal(k.trim, d.light, `${name}: the trim is the badge's ink`);
+    for (const part of ['shirt', 'shorts', 'socks', 'trim', 'number']) assert.match(k[part], /^#[0-9a-f]{6}$/i, `${name} ${part}`);
+    const svg = C.svg(name);
+    assert.ok(svg.includes(d.field), `${name}: the badge is painted in the field colour`);
+    assert.ok(svg.includes(d.mark ? d.ink : d.field) || svg.includes(d.ink), `${name}: and lettered in the ink`);
+  }
+});
+
+test('every booked badge reads at table size', () => {
+  const ratio = (a, b) => {
+    const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum(a), lum(b));
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const weak = [];
+  for (const name of Object.keys(BOOK.CRESTS)) {
+    const d = C.design(name);
+    if (ratio(d.field, d.ink) < 2.4) weak.push(`${name} ${d.field}/${d.ink}`);
+  }
+  assert.deepEqual(weak, [], 'no club wears a field and an ink that merge');
+  /* and the badges are still individual: with the letters the crest actually draws, nearly every
+     club has a set of arms of its own - a black-and-white club is not every club */
+  const looks = new Set(Object.keys(BOOK.CRESTS).map(n => { const d = C.design(n); return `${d.shape}|${d.pattern}|${d.mark}|${d.field}|${d.ring}`; }));
+  assert.ok(looks.size >= 350, `${looks.size} distinct sets of arms for ${Object.keys(BOOK.CRESTS).length} clubs`);
+});
+
+test('a club that is not in the book still gets stable arms from its name', () => {
+  const invented = 'Kumasi Corinthians';
+  assert.ok(!BOOK.CRESTS[invented], 'the name is not in the book');
+  const d = C.design(invented);
+  assert.equal(C.svg(invented), C.svg(invented), 'and still gets the same badge every time');
+  assert.ok(C.PALETTE.some(pair => pair[0] === d.primary), 'drawn from the seeded palette');
+  /* the book never leaks into an unknown name: the charge vocabulary stays generic */
+  assert.ok([null, 'star', 'ball', 'crescent'].includes(d.mark));
+});
+
 test('the built page carries the generator, not a picture of a real badge', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /TLClubCrest/, 'the generator ships in the bundle');

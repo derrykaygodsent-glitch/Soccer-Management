@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="639f80760f6445ef8232">
+  <meta name="tl-build" content="7cacf5a2d56638dce487">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -19380,7 +19380,508 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   <div id="toast" class="toast" role="status" hidden></div>
   </div>
   <noscript><p class="noscript">Enable JavaScript to open your club and play Touchline 26.</p></noscript>
-  <script>/* ===== world-real.js ===== */
+  <script>/* ===== world-crests.js ===== */
+/* Every club's own colours and badge habits, and the towns around them.
+
+   The badge itself is drawn by `club-crest.js` - this file only says what the badge is made of:
+   the club's two real colours, the silhouette a supporter would recognise at a glance (a shield
+   for Arsenal, a roundel for Internazionale), the way the colours divide (halves, stripes, hoops,
+   a sash) and the one charge that stands for the club (the cannon, the lion, the porcupine).
+
+   Format: [primary, secondary, shape, pattern, mark]
+     shape   shield | roundel | pennant | banner
+     pattern solid | halvesV | halvesH | quarters | hoops | stripes | sash | chief
+     mark    a key in club-crest.js MARKS, or null
+
+   The colours are the clubs' real kit colours, taken to the nearest readable pair - a badge is
+   read at 18 pixels in a league table, so contrast wins over exactness.
+
+   Towns are the football towns that do not host one of the twenty listed clubs: Obuasi, Tamale,
+   Cape Coast, Norwich, Málaga, Kaiserslautern. They are places on the map and in the guide, with
+   no club of their own, because a country is more than the twenty grounds in its top division. */
+(function (g) {
+  'use strict';
+
+  const CRESTS = {
+    /* ---------- England ---------- */
+    'Arsenal': ['#ef0107', '#ffffff', 'shield', 'solid', 'cannon'],
+    'Aston Villa': ['#670e36', '#95bfe5', 'shield', 'halvesV', 'lion'],
+    'Bournemouth': ['#da291c', '#000000', 'shield', 'stripes', 'ball'],
+    'Brentford': ['#e30613', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Brighton & Hove Albion': ['#0057b8', '#ffffff', 'shield', 'stripes', 'bird'],
+    'Burnley': ['#6c1d45', '#99d6ea', 'shield', 'halvesV', 'rose'],
+    'Chelsea': ['#034694', '#ffffff', 'roundel', 'solid', 'lion'],
+    'Crystal Palace': ['#1b458f', '#c4122e', 'shield', 'stripes', 'eagle'],
+    'Everton': ['#003399', '#ffffff', 'shield', 'solid', 'tower'],
+    'Fulham': ['#ffffff', '#000000', 'shield', 'halvesV', 'ball'],
+    'Leeds United': ['#ffffff', '#1d428a', 'shield', 'solid', 'rose'],
+    'Liverpool': ['#c8102e', '#00b2a9', 'shield', 'solid', 'bird'],
+    'Manchester City': ['#6cabdd', '#1c2c5b', 'roundel', 'solid', 'ship'],
+    'Manchester United': ['#da291c', '#fbe122', 'shield', 'solid', 'ship'],
+    'Newcastle United': ['#241f20', '#ffffff', 'shield', 'stripes', 'castle'],
+    'Nottingham Forest': ['#dd0000', '#ffffff', 'roundel', 'solid', 'tree'],
+    'Sunderland': ['#eb172b', '#ffffff', 'shield', 'stripes', 'lion'],
+    'Tottenham Hotspur': ['#ffffff', '#132257', 'shield', 'solid', 'cockerel'],
+    'West Ham United': ['#7a263a', '#1bb1e7', 'shield', 'sash', 'hammer'],
+    'Wolverhampton Wanderers': ['#fdb913', '#231f20', 'shield', 'solid', 'wolf'],
+
+    /* ---------- Spain ---------- */
+    'Real Madrid': ['#ffffff', '#00529f', 'roundel', 'solid', 'crown'],
+    'Barcelona': ['#a50044', '#004d98', 'shield', 'stripes', 'ball'],
+    'Atlético Madrid': ['#cb3524', '#ffffff', 'shield', 'stripes', 'bull'],
+    'Athletic Club': ['#ee2523', '#ffffff', 'shield', 'stripes', 'lion'],
+    'Villarreal': ['#ffe667', '#005187', 'shield', 'solid', 'ball'],
+    'Real Betis': ['#00954c', '#ffffff', 'shield', 'stripes', 'tree'],
+    'Real Sociedad': ['#0067b1', '#ffffff', 'shield', 'stripes', 'crown'],
+    'Sevilla': ['#ffffff', '#d81920', 'shield', 'solid', 'ball'],
+    'Valencia': ['#ffffff', '#ee3524', 'shield', 'solid', 'bird'],
+    'Celta Vigo': ['#8ac3ee', '#ffffff', 'shield', 'solid', 'wave'],
+    'Rayo Vallecano': ['#ffffff', '#e53027', 'shield', 'sash', 'arrow'],
+    'Osasuna': ['#0a346f', '#d91a21', 'shield', 'halvesV', 'lion'],
+    'Getafe': ['#005999', '#ffffff', 'shield', 'solid', 'ball'],
+    'Mallorca': ['#e20613', '#000000', 'shield', 'stripes', 'rose'],
+    'Girona': ['#cd2534', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Alavés': ['#0761af', '#ffffff', 'shield', 'stripes', 'lion'],
+    'Espanyol': ['#0072bc', '#ffffff', 'shield', 'stripes', 'bird'],
+    'Elche': ['#05642c', '#ffffff', 'shield', 'stripes', 'palm'],
+    'Levante': ['#004fa3', '#b4053f', 'shield', 'stripes', 'bird'],
+    'Real Oviedo': ['#003a70', '#ffffff', 'shield', 'halvesV', 'cross'],
+
+    /* ---------- Italy ---------- */
+    'Inter': ['#0068a8', '#000000', 'roundel', 'solid', 'star'],
+    'Milan': ['#fb090b', '#000000', 'shield', 'stripes', 'cross'],
+    'Juventus': ['#000000', '#ffffff', 'shield', 'stripes', 'star'],
+    'Napoli': ['#12a0d7', '#ffffff', 'roundel', 'solid', 'ball'],
+    'Roma': ['#8e1f2f', '#f0bc42', 'shield', 'halvesV', 'wolf'],
+    'Lazio': ['#87d8f7', '#ffffff', 'shield', 'solid', 'eagle'],
+    'Atalanta': ['#1e71b8', '#000000', 'shield', 'stripes', 'ball'],
+    'Fiorentina': ['#592c82', '#ffffff', 'shield', 'solid', 'rose'],
+    'Bologna': ['#a21c26', '#1a2f48', 'shield', 'stripes', 'ball'],
+    'Torino': ['#7b1a26', '#ffffff', 'shield', 'solid', 'bull'],
+    'Udinese': ['#000000', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Genoa': ['#c8102e', '#003e7e', 'shield', 'halvesV', 'lion'],
+    'Como': ['#005ca9', '#ffffff', 'shield', 'solid', 'wave'],
+    'Cagliari': ['#c8102e', '#003e7e', 'shield', 'halvesV', 'ball'],
+    'Parma': ['#ffe400', '#003399', 'shield', 'quarters', 'cross'],
+    'Lecce': ['#f2c500', '#d2001c', 'shield', 'stripes', 'wolf'],
+    'Sassuolo': ['#00a752', '#000000', 'shield', 'stripes', 'ball'],
+    'Hellas Verona': ['#ffe500', '#003399', 'shield', 'halvesV', 'tower'],
+    'Cremonese': ['#a6192e', '#808285', 'shield', 'stripes', 'ball'],
+    'Pisa': ['#000000', '#0057a8', 'shield', 'halvesV', 'tower'],
+
+    /* ---------- Germany ---------- */
+    'Bayern Munich': ['#dc052d', '#0066b2', 'roundel', 'solid', 'star'],
+    'Borussia Dortmund': ['#fde100', '#000000', 'shield', 'solid', 'ball'],
+    'Bayer Leverkusen': ['#e32219', '#000000', 'shield', 'halvesV', 'lion'],
+    'RB Leipzig': ['#dd0741', '#001f47', 'shield', 'solid', 'bull'],
+    'Eintracht Frankfurt': ['#000000', '#e1000f', 'shield', 'solid', 'eagle'],
+    'VfB Stuttgart': ['#ffffff', '#e32219', 'shield', 'solid', 'ball'],
+    'SC Freiburg': ['#000000', '#e2001a', 'shield', 'solid', 'rose'],
+    'Werder Bremen': ['#1d9053', '#ffffff', 'shield', 'solid', 'wave'],
+    'Union Berlin': ['#eb1923', '#ffffff', 'shield', 'solid', 'hammer'],
+    'Borussia Mönchengladbach': ['#000000', '#ffffff', 'shield', 'halvesV', 'ball'],
+    'VfL Wolfsburg': ['#65b32e', '#ffffff', 'shield', 'solid', 'wolf'],
+    'Mainz 05': ['#c3141e', '#ffffff', 'shield', 'solid', 'sun'],
+    'Augsburg': ['#ba3733', '#46714d', 'shield', 'halvesV', 'ball'],
+    'Hoffenheim': ['#1961b5', '#ffffff', 'shield', 'solid', 'ball'],
+    'St. Pauli': ['#613915', '#ffffff', 'shield', 'solid', 'anchor'],
+    'Hamburger SV': ['#0a3f86', '#ffffff', 'roundel', 'solid', 'castle'],
+    'Heidenheim': ['#e2001a', '#003a70', 'shield', 'solid', 'ball'],
+    'FC Köln': ['#ed1c24', '#ffffff', 'shield', 'solid', 'bull'],
+
+    /* ---------- France ---------- */
+    'Paris Saint-Germain': ['#004170', '#da291c', 'roundel', 'solid', 'tower'],
+    'Marseille': ['#2faee0', '#ffffff', 'shield', 'solid', 'ship'],
+    'Monaco': ['#e51b22', '#ffffff', 'shield', 'sash', 'crown'],
+    'Lyon': ['#ffffff', '#003da5', 'shield', 'solid', 'lion'],
+    'Lille': ['#e01e13', '#0d1b3e', 'shield', 'solid', 'ball'],
+    'Nice': ['#ed1c24', '#000000', 'shield', 'halvesV', 'eagle'],
+    'Lens': ['#ffe500', '#d81e05', 'shield', 'stripes', 'ball'],
+    'Rennes': ['#e2323a', '#000000', 'shield', 'stripes', 'ball'],
+    'Strasbourg': ['#009fe3', '#ffffff', 'shield', 'solid', 'ball'],
+    'Nantes': ['#ffd400', '#0f8a4a', 'shield', 'solid', 'ball'],
+    'Toulouse': ['#6a1b7a', '#ffffff', 'shield', 'solid', 'cross'],
+    'Brest': ['#e2001a', '#ffffff', 'shield', 'stripes', 'anchor'],
+    'Auxerre': ['#ffffff', '#0055a4', 'shield', 'solid', 'ball'],
+    'Angers': ['#000000', '#ffffff', 'shield', 'solid', 'ball'],
+    'Le Havre': ['#7ab3e8', '#002d62', 'shield', 'stripes', 'anchor'],
+    'Metz': ['#7a1b2e', '#ffffff', 'shield', 'solid', 'ball'],
+    'Lorient': ['#f47b20', '#000000', 'shield', 'stripes', 'ball'],
+    'Paris FC': ['#004a99', '#ffffff', 'shield', 'halvesV', 'tower'],
+
+    /* ---------- Netherlands ---------- */
+    'Ajax': ['#d2122e', '#ffffff', 'shield', 'solid', 'arrow'],
+    'PSV Eindhoven': ['#ed1c24', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Feyenoord': ['#e2001a', '#ffffff', 'shield', 'halvesV', 'ball'],
+    'AZ Alkmaar': ['#e2001a', '#ffffff', 'shield', 'halvesV', 'castle'],
+    'Twente': ['#e2001a', '#ffffff', 'shield', 'solid', 'bull'],
+    'Utrecht': ['#e2001a', '#ffffff', 'shield', 'sash', 'castle'],
+    'Go Ahead Eagles': ['#e2001a', '#ffe500', 'shield', 'stripes', 'eagle'],
+    'NEC Nijmegen': ['#e2001a', '#00843d', 'shield', 'halvesV', 'ball'],
+    'Sparta Rotterdam': ['#e2001a', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Heerenveen': ['#005ca9', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Groningen': ['#00a94f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Fortuna Sittard': ['#ffe500', '#00843d', 'shield', 'halvesV', 'lion'],
+    'Heracles Almelo': ['#000000', '#ffffff', 'shield', 'stripes', 'ball'],
+    'PEC Zwolle': ['#005ca9', '#ffffff', 'shield', 'halvesV', 'ball'],
+    'NAC Breda': ['#ffe500', '#000000', 'shield', 'halvesV', 'ball'],
+    'Excelsior': ['#e2001a', '#000000', 'shield', 'stripes', 'ball'],
+    'Telstar': ['#ffffff', '#005ca9', 'shield', 'stripes', 'ball'],
+    'Volendam': ['#ff6a13', '#000000', 'shield', 'stripes', 'ball'],
+
+    /* ---------- Portugal ---------- */
+    'Benfica': ['#da291c', '#ffffff', 'shield', 'solid', 'eagle'],
+    'Porto': ['#004494', '#ffffff', 'shield', 'stripes', 'dragon'],
+    'Sporting CP': ['#008057', '#ffffff', 'shield', 'stripes', 'lion'],
+    'Braga': ['#d4001f', '#ffffff', 'shield', 'solid', 'ball'],
+    'Vitória Guimarães': ['#ffffff', '#d4001f', 'shield', 'solid', 'crown'],
+    'Famalicão': ['#005ca9', '#ffffff', 'shield', 'halvesV', 'ball'],
+    'Moreirense': ['#00843d', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Arouca': ['#ffe500', '#000000', 'shield', 'halvesV', 'ball'],
+    'Estoril': ['#ffd700', '#0057a8', 'shield', 'stripes', 'ball'],
+    'Rio Ave': ['#00843d', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Gil Vicente': ['#d4001f', '#000000', 'shield', 'solid', 'ball'],
+    'Nacional': ['#000000', '#ffffff', 'shield', 'solid', 'ball'],
+    'Santa Clara': ['#d4001f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Estrela Amadora': ['#d4001f', '#ffffff', 'shield', 'halvesV', 'star'],
+    'Casa Pia': ['#000000', '#ffffff', 'shield', 'solid', 'ball'],
+    'Alverca': ['#ffe500', '#000000', 'shield', 'stripes', 'ball'],
+    'AVS': ['#005ca9', '#ffffff', 'shield', 'halvesV', 'ball'],
+    'Tondela': ['#00843d', '#ffe500', 'shield', 'stripes', 'ball'],
+
+    /* ---------- Turkey ---------- */
+    'Galatasaray': ['#fdb912', '#a90432', 'shield', 'halvesV', 'lion'],
+    'Fenerbahçe': ['#ffed00', '#00296b', 'shield', 'stripes', 'anchor'],
+    'Beşiktaş': ['#000000', '#ffffff', 'shield', 'stripes', 'eagle'],
+    'Trabzonspor': ['#b3000c', '#0d5eaf', 'shield', 'halvesV', 'ball'],
+    'Başakşehir': ['#f36f21', '#143c8c', 'shield', 'halvesV', 'ball'],
+    'Samsunspor': ['#e2001a', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Konyaspor': ['#00a94f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Kayserispor': ['#ffd700', '#e2001a', 'shield', 'stripes', 'ball'],
+    'Antalyaspor': ['#e2001a', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Alanyaspor': ['#f36f21', '#00843d', 'shield', 'halvesV', 'ball'],
+    'Gaziantep FK': ['#000000', '#e2001a', 'shield', 'halvesV', 'ball'],
+    'Göztepe': ['#ffd700', '#e2001a', 'shield', 'halvesV', 'ball'],
+    'Kasımpaşa': ['#005ca9', '#ffffff', 'shield', 'stripes', 'anchor'],
+    'Rizespor': ['#00843d', '#005ca9', 'shield', 'halvesV', 'ball'],
+    'Kocaelispor': ['#00843d', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Eyüpspor': ['#7a1b2e', '#ffffff', 'shield', 'solid', 'ball'],
+    'Karagümrük': ['#e2001a', '#000000', 'shield', 'halvesV', 'ball'],
+    'Gençlerbirliği': ['#e2001a', '#000000', 'shield', 'solid', 'ball'],
+
+    /* ---------- Poland ---------- */
+    'Legia Warsaw': ['#00693e', '#ffffff', 'shield', 'solid', 'star'],
+    'Lech Poznań': ['#ffffff', '#0055a4', 'shield', 'solid', 'ball'],
+    'Raków Częstochowa': ['#e2001a', '#0055a4', 'shield', 'halvesV', 'eagle'],
+    'Pogoń Szczecin': ['#ffffff', '#0055a4', 'shield', 'solid', 'anchor'],
+    'Jagiellonia Białystok': ['#ffe500', '#e2001a', 'shield', 'halvesV', 'ball'],
+    'Górnik Zabrze': ['#0055a4', '#ffffff', 'shield', 'stripes', 'hammer'],
+    'Wisła Kraków': ['#e2001a', '#ffffff', 'shield', 'solid', 'star'],
+    'Cracovia': ['#e2001a', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Zagłębie Lubin': ['#d4001f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Piast Gliwice': ['#0055a4', '#e2001a', 'shield', 'halvesV', 'ball'],
+    'Widzew Łódź': ['#e2001a', '#ffffff', 'shield', 'solid', 'ball'],
+    'Motor Lublin': ['#ffe500', '#0055a4', 'shield', 'halvesV', 'ball'],
+    'Radomiak Radom': ['#00843d', '#ffffff', 'shield', 'solid', 'ball'],
+    'Korona Kielce': ['#ffe500', '#e2001a', 'shield', 'stripes', 'crown'],
+    'Lechia Gdańsk': ['#00843d', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Arka Gdynia': ['#ffd700', '#0055a4', 'shield', 'halvesV', 'anchor'],
+    'GKS Katowice': ['#ffe500', '#0055a4', 'shield', 'halvesV', 'ball'],
+    'Bruk-Bet Termalica': ['#ffe500', '#e2001a', 'shield', 'solid', 'ball'],
+
+    /* ---------- Brazil ---------- */
+    'Flamengo': ['#c52613', '#000000', 'shield', 'stripes', 'bird'],
+    'Palmeiras': ['#006437', '#ffffff', 'shield', 'solid', 'ball'],
+    'Corinthians': ['#000000', '#ffffff', 'shield', 'solid', 'anchor'],
+    'São Paulo': ['#d4001f', '#000000', 'shield', 'stripes', 'cross'],
+    'Fluminense': ['#7a1b2e', '#00843d', 'shield', 'stripes', 'ball'],
+    'Botafogo': ['#000000', '#ffffff', 'shield', 'stripes', 'star'],
+    'Grêmio': ['#0d80bf', '#000000', 'shield', 'stripes', 'arrow'],
+    'Internacional': ['#d4001f', '#ffffff', 'shield', 'solid', 'ball'],
+    'Cruzeiro': ['#005ca9', '#ffffff', 'shield', 'solid', 'cross'],
+    'Atlético Mineiro': ['#000000', '#ffffff', 'shield', 'stripes', 'cockerel'],
+    'Bahia': ['#005ca9', '#d4001f', 'shield', 'stripes', 'ball'],
+    'Fortaleza': ['#005ca9', '#d4001f', 'shield', 'halvesV', 'ball'],
+    'Vasco da Gama': ['#000000', '#ffffff', 'shield', 'sash', 'cross'],
+    'Santos': ['#ffffff', '#000000', 'shield', 'solid', 'ball'],
+    'Red Bull Bragantino': ['#ffffff', '#000000', 'shield', 'stripes', 'bull'],
+    'Athletico Paranaense': ['#d4001f', '#000000', 'shield', 'stripes', 'ball'],
+    'Juventude': ['#00843d', '#ffffff', 'shield', 'solid', 'ball'],
+    'Ceará': ['#000000', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Sport Recife': ['#d4001f', '#000000', 'shield', 'stripes', 'lion'],
+    'Vitória': ['#d4001f', '#000000', 'shield', 'stripes', 'ball'],
+
+    /* ---------- Argentina ---------- */
+    'River Plate': ['#ffffff', '#d4001f', 'shield', 'sash', 'ball'],
+    'Boca Juniors': ['#003a70', '#ffd700', 'shield', 'sash', 'ball'],
+    'Racing Club': ['#7ab3e8', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Independiente': ['#d4001f', '#ffffff', 'shield', 'solid', 'ball'],
+    'San Lorenzo': ['#003a70', '#d4001f', 'shield', 'stripes', 'ball'],
+    'Vélez Sarsfield': ['#ffffff', '#003a70', 'shield', 'solid', 'ball'],
+    'Estudiantes': ['#d4001f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Gimnasia La Plata': ['#ffffff', '#003a70', 'shield', 'stripes', 'wolf'],
+    'Huracán': ['#ffffff', '#d4001f', 'shield', 'solid', 'ball'],
+    'Lanús': ['#7a1b2e', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Banfield': ['#00843d', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Talleres': ['#003a70', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Belgrano': ['#7ab3e8', '#ffffff', 'shield', 'stripes', 'ball'],
+    "Newell's Old Boys": ['#d4001f', '#000000', 'shield', 'stripes', 'ball'],
+    'Rosario Central': ['#003a70', '#ffd700', 'shield', 'stripes', 'ball'],
+    'Colón': ['#d4001f', '#000000', 'shield', 'stripes', 'ball'],
+    'Unión': ['#d4001f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Argentinos Juniors': ['#d4001f', '#ffffff', 'shield', 'solid', 'ball'],
+    'Defensa y Justicia': ['#ffe500', '#00843d', 'shield', 'stripes', 'ball'],
+    'Godoy Cruz': ['#003a70', '#ffffff', 'shield', 'stripes', 'ball'],
+
+    /* ---------- Colombia ---------- */
+    'Atlético Nacional': ['#00843d', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Millonarios': ['#003a70', '#ffffff', 'shield', 'solid', 'ball'],
+    'América de Cali': ['#d4001f', '#ffffff', 'shield', 'solid', 'ball'],
+    'Deportivo Cali': ['#00843d', '#ffffff', 'shield', 'solid', 'ball'],
+    'Junior': ['#d4001f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Independiente Medellín': ['#d4001f', '#003a70', 'shield', 'stripes', 'ball'],
+    'Santa Fe': ['#d4001f', '#ffffff', 'shield', 'solid', 'lion'],
+    'Once Caldas': ['#ffffff', '#000000', 'shield', 'solid', 'ball'],
+    'Deportes Tolima': ['#ffe500', '#7a1b2e', 'shield', 'stripes', 'ball'],
+    'Atlético Bucaramanga': ['#ffe500', '#00843d', 'shield', 'stripes', 'ball'],
+    'La Equidad': ['#00843d', '#ffffff', 'shield', 'solid', 'ball'],
+    'Envigado': ['#ffe500', '#000000', 'shield', 'stripes', 'ball'],
+    'Boyacá Chicó': ['#ffffff', '#d4001f', 'shield', 'halvesV', 'ball'],
+    'Jaguares': ['#00843d', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Patriotas': ['#d4001f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Unión Magdalena': ['#d4001f', '#003a70', 'shield', 'stripes', 'ball'],
+    'Fortaleza CEIF': ['#d4001f', '#000000', 'shield', 'stripes', 'castle'],
+    'Alianza': ['#00843d', '#ffffff', 'shield', 'halvesV', 'ball'],
+    'Cúcuta Deportivo': ['#d4001f', '#000000', 'shield', 'stripes', 'ball'],
+    'Real Cartagena': ['#ffe500', '#003a70', 'shield', 'stripes', 'ball'],
+
+    /* ---------- United States ---------- */
+    'LA Galaxy': ['#00245d', '#ffd200', 'shield', 'halvesV', 'star'],
+    'LAFC': ['#000000', '#c39e6d', 'shield', 'solid', 'bird'],
+    'Seattle Sounders': ['#005595', '#5d9741', 'shield', 'solid', 'ball'],
+    'Portland Timbers': ['#00482b', '#d69a00', 'shield', 'sash', 'tree'],
+    'San Jose Earthquakes': ['#0051ba', '#000000', 'shield', 'stripes', 'ball'],
+    'Colorado Rapids': ['#8b1b2f', '#9bc1e5', 'shield', 'stripes', 'mountain'],
+    'Real Salt Lake': ['#b30838', '#f4c430', 'shield', 'solid', 'mountain'],
+    'Minnesota United': ['#8cd2f4', '#231f20', 'shield', 'solid', 'ball'],
+    'Sporting Kansas City': ['#91b0d5', '#002f65', 'shield', 'stripes', 'ball'],
+    'FC Dallas': ['#e81f3e', '#0033a0', 'shield', 'stripes', 'bull'],
+    'Austin FC': ['#00b140', '#000000', 'shield', 'solid', 'tree'],
+    'Houston Dynamo': ['#f68c1f', '#000000', 'shield', 'stripes', 'ball'],
+    'Chicago Fire': ['#0e1e2e', '#e2001a', 'shield', 'solid', 'flame'],
+    'Columbus Crew': ['#fff200', '#000000', 'shield', 'solid', 'star'],
+    'Inter Miami': ['#f7b5cd', '#000000', 'shield', 'solid', 'bird'],
+    'New York City FC': ['#6cabdd', '#003a70', 'shield', 'solid', 'ball'],
+    'New York Red Bulls': ['#e2001a', '#003a70', 'shield', 'solid', 'bull'],
+    'Philadelphia Union': ['#002d55', '#b19b69', 'shield', 'solid', 'ball'],
+    'Atlanta United': ['#80000a', '#000000', 'shield', 'stripes', 'ball'],
+    'Nashville SC': ['#ece83a', '#1d1c3f', 'shield', 'solid', 'ball'],
+
+    /* ---------- Mexico ---------- */
+    'América': ['#ffd700', '#003a70', 'shield', 'solid', 'eagle'],
+    'Guadalajara': ['#d4001f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Cruz Azul': ['#003a70', '#d4001f', 'shield', 'solid', 'cross'],
+    'Pumas UNAM': ['#003a70', '#ffd700', 'shield', 'halvesV', 'ball'],
+    'Tigres UANL': ['#ffd700', '#003a70', 'shield', 'stripes', 'ball'],
+    'Monterrey': ['#ffffff', '#003a70', 'shield', 'stripes', 'ball'],
+    'Toluca': ['#d4001f', '#ffffff', 'shield', 'solid', 'ball'],
+    'Santos Laguna': ['#00843d', '#ffffff', 'shield', 'solid', 'ball'],
+    'León': ['#00843d', '#ffffff', 'shield', 'stripes', 'lion'],
+    'Pachuca': ['#003a70', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Atlas': ['#d4001f', '#ffffff', 'shield', 'solid', 'ball'],
+    'Necaxa': ['#d4001f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Puebla': ['#ffffff', '#003a70', 'shield', 'stripes', 'ball'],
+    'Querétaro': ['#000000', '#003a70', 'shield', 'stripes', 'ball'],
+    'Mazatlán': ['#7a1b2e', '#000000', 'shield', 'solid', 'ball'],
+    'Tijuana': ['#d4001f', '#000000', 'shield', 'stripes', 'ball'],
+    'Juárez': ['#00843d', '#ffffff', 'shield', 'solid', 'ball'],
+    'Atlético San Luis': ['#d4001f', '#003a70', 'shield', 'stripes', 'ball'],
+
+    /* ---------- Japan ---------- */
+    'Kashima Antlers': ['#c8102e', '#000000', 'shield', 'stripes', 'bull'],
+    'Urawa Red Diamonds': ['#d4001f', '#000000', 'shield', 'stripes', 'ball'],
+    'Yokohama F. Marinos': ['#003a70', '#ffffff', 'shield', 'solid', 'anchor'],
+    'Kawasaki Frontale': ['#6cabdd', '#000000', 'shield', 'solid', 'ball'],
+    'Vissel Kobe': ['#7a1b2e', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Gamba Osaka': ['#003a70', '#000000', 'shield', 'stripes', 'ball'],
+    'Cerezo Osaka': ['#f36f21', '#003a70', 'shield', 'stripes', 'ball'],
+    'Nagoya Grampus': ['#d4001f', '#003a70', 'shield', 'stripes', 'ball'],
+    'Sanfrecce Hiroshima': ['#5b3a8e', '#ffffff', 'shield', 'solid', 'ball'],
+    'FC Tokyo': ['#003a70', '#d4001f', 'shield', 'stripes', 'ball'],
+    'Kashiwa Reysol': ['#ffe500', '#000000', 'shield', 'stripes', 'ball'],
+    'Shimizu S-Pulse': ['#ff6a13', '#000000', 'shield', 'stripes', 'wave'],
+    'Avispa Fukuoka': ['#003a70', '#d4001f', 'shield', 'solid', 'bird'],
+    'Kyoto Sanga': ['#5b3a8e', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Shonan Bellmare': ['#00843d', '#ffffff', 'shield', 'solid', 'wave'],
+    'Machida Zelvia': ['#003a70', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Albirex Niigata': ['#ff6a13', '#003a70', 'shield', 'stripes', 'ball'],
+    'Yokohama FC': ['#005ca9', '#ffffff', 'shield', 'halvesV', 'ball'],
+    'Tokyo Verdy': ['#00843d', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Fagiano Okayama': ['#d4001f', '#003a70', 'shield', 'stripes', 'ball'],
+
+    /* ---------- Saudi Arabia ---------- */
+    'Al Hilal': ['#005ca9', '#ffffff', 'shield', 'stripes', 'crescent'],
+    'Al Nassr': ['#ffd700', '#003a70', 'shield', 'stripes', 'eagle'],
+    'Al Ittihad': ['#000000', '#ffd700', 'shield', 'stripes', 'ball'],
+    'Al Ahli': ['#00843d', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Al Shabab': ['#ffffff', '#000000', 'shield', 'stripes', 'ball'],
+    'Al Ettifaq': ['#ffd700', '#00843d', 'shield', 'halvesV', 'ball'],
+    'Al Taawoun': ['#ffffff', '#005ca9', 'shield', 'stripes', 'ball'],
+    'Al Fateh': ['#00843d', '#ffffff', 'shield', 'halvesV', 'ball'],
+    'Al Fayha': ['#003a70', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Al Khaleej': ['#ffffff', '#00843d', 'shield', 'stripes', 'wave'],
+    'Al Riyadh': ['#ffffff', '#000000', 'shield', 'halvesV', 'ball'],
+    'Al Wehda': ['#d4001f', '#ffffff', 'shield', 'solid', 'ball'],
+    'Al Okhdood': ['#ffffff', '#000000', 'shield', 'stripes', 'ball'],
+    'Al Raed': ['#d4001f', '#000000', 'shield', 'stripes', 'ball'],
+    'Damac': ['#ffffff', '#005ca9', 'shield', 'stripes', 'ball'],
+    'Abha': ['#00843d', '#ffffff', 'shield', 'stripes', 'mountain'],
+    'Al Hazem': ['#ffe500', '#00843d', 'shield', 'stripes', 'ball'],
+    'Al Orubah': ['#ffffff', '#d4001f', 'shield', 'stripes', 'ball'],
+
+    /* ---------- Ghana ---------- */
+    'Asante Kotoko': ['#d4001f', '#ffffff', 'shield', 'solid', 'porcupine'],
+    'Hearts of Oak': ['#d4001f', '#ffd700', 'shield', 'stripes', 'tree'],
+    'Aduana Stars': ['#ffd700', '#00843d', 'shield', 'solid', 'star'],
+    'Medeama': ['#ffd700', '#005ca9', 'shield', 'solid', 'ball'],
+    'Berekum Chelsea': ['#003a70', '#ffffff', 'shield', 'solid', 'lion'],
+    'Bechem United': ['#00843d', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Dreams FC': ['#ffffff', '#003a70', 'shield', 'solid', 'star'],
+    'Karela United': ['#ffd700', '#000000', 'shield', 'stripes', 'ball'],
+    'Great Olympics': ['#ffffff', '#000000', 'shield', 'solid', 'ball'],
+    'Legon Cities': ['#ffd700', '#003a70', 'shield', 'solid', 'ball'],
+    'Heart of Lions': ['#ffd700', '#d4001f', 'shield', 'halvesV', 'lion'],
+    'Nsoatreman': ['#00843d', '#ffd700', 'shield', 'stripes', 'ball'],
+    'Samartex': ['#00843d', '#ffffff', 'shield', 'solid', 'tree'],
+    'Nations FC': ['#d4001f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Vision FC': ['#005ca9', '#ffffff', 'shield', 'solid', 'ball'],
+    'Young Apostles': ['#ffffff', '#00843d', 'shield', 'solid', 'ball'],
+    'Basake Holy Stars': ['#ffd700', '#005ca9', 'shield', 'solid', 'star'],
+    'Bibiani Gold Stars': ['#ffd700', '#000000', 'shield', 'solid', 'star'],
+
+    /* ---------- Nigeria ---------- */
+    'Enyimba': ['#005ca9', '#ffffff', 'shield', 'stripes', 'elephant'],
+    'Rangers International': ['#d4001f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Remo Stars': ['#005ca9', '#ffffff', 'shield', 'solid', 'star'],
+    'Shooting Stars': ['#ffd700', '#005ca9', 'shield', 'solid', 'star'],
+    'Rivers United': ['#005ca9', '#ffffff', 'shield', 'solid', 'wave'],
+    'Kano Pillars': ['#ffd700', '#00843d', 'shield', 'stripes', 'tower'],
+    'Plateau United': ['#00843d', '#ffd700', 'shield', 'solid', 'mountain'],
+    'Bendel Insurance': ['#ffd700', '#00843d', 'shield', 'stripes', 'ball'],
+    'Lobi Stars': ['#00843d', '#ffffff', 'shield', 'solid', 'star'],
+    'Sunshine Stars': ['#ffd700', '#000000', 'shield', 'solid', 'sun'],
+    'Kwara United': ['#00843d', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Niger Tornadoes': ['#d4001f', '#ffffff', 'shield', 'solid', 'ball'],
+    'Abia Warriors': ['#d4001f', '#000000', 'shield', 'stripes', 'spear'],
+    'El Kanemi Warriors': ['#00843d', '#ffffff', 'shield', 'solid', 'spear'],
+    'Bayelsa United': ['#005ca9', '#ffffff', 'shield', 'stripes', 'wave'],
+    'Akwa United': ['#ffd700', '#005ca9', 'shield', 'stripes', 'ball'],
+    'Heartland': ['#005ca9', '#d4001f', 'shield', 'solid', 'ball'],
+    'Katsina United': ['#ffd700', '#00843d', 'shield', 'halvesV', 'ball'],
+    'Ikorodu City': ['#005ca9', '#ffffff', 'shield', 'solid', 'ball'],
+    'Nasarawa United': ['#ffd700', '#00843d', 'shield', 'stripes', 'ball'],
+
+    /* ---------- Egypt ---------- */
+    'Al Ahly': ['#d4001f', '#ffffff', 'shield', 'solid', 'eagle'],
+    'Zamalek': ['#ffffff', '#d4001f', 'shield', 'solid', 'ball'],
+    'Pyramids FC': ['#005ca9', '#ffd700', 'shield', 'solid', 'mountain'],
+    'Ismaily': ['#ffd700', '#d4001f', 'shield', 'halvesV', 'ball'],
+    'Al Masry': ['#00843d', '#ffffff', 'shield', 'stripes', 'eagle'],
+    'ENPPI': ['#005ca9', '#ffffff', 'shield', 'solid', 'ball'],
+    'Ceramica Cleopatra': ['#ff6a13', '#003a70', 'shield', 'stripes', 'sun'],
+    'Future FC': ['#00843d', '#ffffff', 'shield', 'solid', 'star'],
+    'Smouha': ['#005ca9', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Al Ittihad Alexandria': ['#ffd700', '#00843d', 'shield', 'stripes', 'ball'],
+    'El Gouna': ['#005ca9', '#ff6a13', 'shield', 'solid', 'wave'],
+    'National Bank of Egypt': ['#003a70', '#ffd700', 'shield', 'solid', 'key'],
+    'Pharco': ['#ffd700', '#000000', 'shield', 'solid', 'ball'],
+    'Zed FC': ['#00843d', '#ffd700', 'shield', 'halvesV', 'ball'],
+    'Petrojet': ['#005ca9', '#ffd700', 'shield', 'stripes', 'flame'],
+    'Modern Sport': ['#003a70', '#ffffff', 'shield', 'solid', 'ball'],
+    'Baladeyet El Mahalla': ['#ffd700', '#00843d', 'shield', 'stripes', 'ball'],
+    'Haras El Hodoud': ['#ffffff', '#005ca9', 'shield', 'solid', 'anchor'],
+
+    /* ---------- Kenya ---------- */
+    'Gor Mahia': ['#00843d', '#ffffff', 'shield', 'stripes', 'eagle'],
+    'AFC Leopards': ['#005ca9', '#ffffff', 'shield', 'stripes', 'lion'],
+    'Tusker': ['#ffd700', '#00843d', 'shield', 'solid', 'ball'],
+    'Bandari': ['#005ca9', '#ffffff', 'shield', 'solid', 'anchor'],
+    'Kariobangi Sharks': ['#005ca9', '#ffffff', 'shield', 'solid', 'wave'],
+    'Ulinzi Stars': ['#00843d', '#ffd700', 'shield', 'solid', 'star'],
+    'Sofapaka': ['#ffd700', '#005ca9', 'shield', 'stripes', 'ball'],
+    'Kakamega Homeboyz': ['#00843d', '#ffffff', 'shield', 'solid', 'ball'],
+    'Posta Rangers': ['#d4001f', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Nairobi City Stars': ['#005ca9', '#ffffff', 'shield', 'solid', 'star'],
+    'Kenya Commercial Bank': ['#00843d', '#005ca9', 'shield', 'solid', 'key'],
+    'Talanta': ['#ffd700', '#000000', 'shield', 'solid', 'ball'],
+    'Bidco United': ['#00843d', '#ffd700', 'shield', 'stripes', 'ball'],
+    'Muhoroni Youth': ['#ffd700', '#00843d', 'shield', 'halvesV', 'ball'],
+    'Nzoia Sugar': ['#005ca9', '#ffffff', 'shield', 'stripes', 'ball'],
+    'Shabana': ['#00843d', '#ffffff', 'shield', 'solid', 'ball'],
+    'Muranga Seal': ['#ffd700', '#000000', 'shield', 'solid', 'ball'],
+    'Nairobi United': ['#005ca9', '#ffffff', 'shield', 'stripes', 'ball'],
+  };
+
+  /* Towns with football in them that the twenty listed clubs do not play in. */
+  const TOWNS = {
+    ENG: ['Oxford', 'Cambridge', 'Norwich', 'Ipswich', 'Portsmouth', 'Plymouth', 'Hull', 'Stoke-on-Trent',
+      'Derby', 'Coventry', 'Preston', 'Blackpool', 'Bolton', 'Swindon', 'Luton', 'Reading', 'Bristol',
+      'Exeter', 'Carlisle', 'York', 'Scunthorpe', 'Barnsley', 'Rotherham', 'Doncaster'],
+    ESP: ['Málaga', 'Zaragoza', 'Gijón', 'Santander', 'Valladolid', 'Huesca', 'Albacete', 'Murcia',
+      'Salamanca', 'Cádiz', 'Almería', 'Burgos', 'Ponferrada', 'Lugo', 'Santa Cruz de Tenerife', 'Las Palmas',
+      'Córdoba', 'Granada', 'Huelva', 'Badajoz'],
+    ITA: ['Palermo', 'Bari', 'Siena', 'Perugia', 'Ancona', 'Catania', 'Messina', 'Modena',
+      'Reggio Emilia', 'Salerno', 'Frosinone', 'Ascoli Piceno', 'Cesena', 'Vicenza', 'Padova', 'Trieste',
+      'Taranto', 'Potenza', 'Cosenza', 'Avellino'],
+    GER: ['Kaiserslautern', 'Nürnberg', 'Düsseldorf', 'Hannover', 'Karlsruhe', 'Bochum', 'Duisburg',
+      'Aachen', 'Magdeburg', 'Rostock', 'Kiel', 'Bielefeld', 'Darmstadt', 'Ingolstadt', 'Dresden',
+      'Leipzig', 'Chemnitz', 'Erfurt', 'Jena', 'Cottbus'],
+    FRA: ['Saint-Étienne', 'Nîmes', 'Sochaux', 'Montpellier', 'Caen', 'Reims', 'Grenoble', 'Valenciennes',
+      'Amiens', 'Troyes', 'Ajaccio', 'Bastia', 'Laval', 'Niort', 'Le Mans', 'Châteauroux', 'Orléans',
+      'Rouen', 'Dijon', 'Clermont-Ferrand'],
+    NED: ['Rotterdam', 'Eindhoven', 'Tilburg', 'Arnhem', 'Dordrecht', 'Maastricht', 'Deventer', 'Enschede',
+      'Venlo', 'Kerkrade', 'The Hague', 'Almere', 'Leeuwarden', '’s-Hertogenbosch', 'Helmond', 'Emmen'],
+    POR: ['Setúbal', 'Leiria', 'Coimbra', 'Aveiro', 'Funchal', 'Faro', 'Portimão', 'Viseu', 'Beja',
+      'Chaves', 'Penafiel', 'Santa Maria da Feira', 'Guarda', 'Bragança', 'Portalegre', 'Santarém'],
+    TUR: ['Izmir', 'Bursa', 'Adana', 'Sivas', 'Erzurum', 'Diyarbakır', 'Mersin', 'Şanlıurfa', 'Malatya',
+      'Elazığ', 'Aydın', 'Denizli', 'Adapazarı', 'Ordu', 'Manisa', 'Balıkesir'],
+    POL: ['Wrocław', 'Bydgoszcz', 'Toruń', 'Opole', 'Rzeszów', 'Olsztyn', 'Chorzów', 'Sosnowiec',
+      'Gdynia', 'Płock', 'Częstochowa', 'Bielsko-Biała', 'Gliwice', 'Zabrze', 'Lubin', 'Radom'],
+    BRA: ['Curitiba', 'Goiânia', 'Manaus', 'Belém', 'Campinas', 'Florianópolis', 'Maceió', 'Natal',
+      'João Pessoa', 'Cuiabá', 'Santos', 'Uberlândia', 'Londrina', 'Juiz de Fora', 'Niterói', 'Ribeirão Preto'],
+    ARG: ['Córdoba', 'Mendoza', 'Mar del Plata', 'Salta', 'San Miguel de Tucumán', 'Santa Fe', 'Paraná',
+      'Bahía Blanca', 'Neuquén', 'Resistencia', 'San Salvador de Jujuy', 'Río Cuarto', 'Olavarría', 'Tandil'],
+    COL: ['Barranquilla', 'Manizales', 'Pereira', 'Armenia', 'Ibagué', 'Neiva', 'Pasto', 'Villavicencio',
+      'Popayán', 'Montería', 'Sincelejo', 'Tunja', 'Valledupar', 'Cartagena', 'Bello', 'Palmira',
+      'Buenaventura', 'Tuluá', 'Riohacha', 'Quibdó', 'Yopal', 'Florencia', 'Ipiales', 'Duitama',
+      'Sogamoso', 'Barrancabermeja', 'Girardot', 'Magangué'],
+    USA: ['Boston', 'Denver', 'Phoenix', 'Detroit', 'Tampa', 'Orlando', 'Sacramento', 'Indianapolis',
+      'Charlotte', 'Cincinnati', 'St. Louis', 'Baltimore', 'San Diego', 'Raleigh', 'Salt Lake City', 'Kansas City'],
+    MEX: ['Oaxaca', 'Veracruz', 'Morelia', 'Irapuato', 'Celaya', 'Durango', 'Zacatecas', 'Mérida',
+      'Culiacán', 'Hermosillo', 'Cancún', 'Acapulco de Juárez', 'Aguascalientes', 'San Luis Potosí', 'Tepic', 'Colima'],
+    JPN: ['Sapporo', 'Sendai', 'Kanazawa', 'Matsuyama', 'Oita', 'Kumamoto', 'Kagoshima', 'Nagasaki',
+      'Gifu', 'Yamagata', 'Mito', 'Fukushima', 'Toyama', 'Nara', 'Wakayama', 'Takamatsu'],
+    SAU: ['Jeddah', 'Dammam', 'Mecca', 'Medina', 'Buraidah', 'Tabuk', 'Ha’il', 'Najran', 'Jizan',
+      'Khobar', 'Al Hofuf', 'Al Kharj', 'Yanbu', 'Arar', 'Sakaka', 'Al Bahah'],
+    GHA: ['Obuasi', 'Tamale', 'Takoradi', 'Cape Coast', 'Ho', 'Koforidua', 'Techiman', 'Wa',
+      'Bolgatanga', 'Sekondi', 'Konongo', 'Nkawkaw', 'Wenchi', 'Goaso', 'Kintampo', 'Yendi'],
+    NGA: ['Lagos', 'Ibadan', 'Abuja', 'Port Harcourt', 'Benin City', 'Enugu', 'Kaduna', 'Jos',
+      'Uyo', 'Owerri', 'Warri', 'Makurdi', 'Ilorin', 'Abeokuta', 'Onitsha', 'Asaba',
+      'Kano', 'Zaria', 'Sokoto', 'Katsina', 'Bauchi', 'Gombe', 'Yola', 'Maiduguri', 'Minna',
+      'Lokoja', 'Akure', 'Ado Ekiti', 'Calabar', 'Umuahia', 'Aba', 'Osogbo', 'Ilesa'],
+    EGY: ['Giza', 'Port Said', 'Suez', 'Ismailia', 'Mansoura', 'Tanta', 'Zagazig', 'Aswan', 'Luxor',
+      'Damietta', 'Assiut', 'Sohag', 'Minya', 'Banha', 'Kafr El Sheikh', 'Faiyum'],
+    KEN: ['Mombasa', 'Kisumu', 'Nakuru', 'Eldoret', 'Thika', 'Machakos', 'Nyeri', 'Meru', 'Kitale',
+      'Garissa', 'Malindi', 'Kericho', 'Bungoma', 'Embu', 'Naivasha', 'Nanyuki'],
+  };
+
+  const api = { CRESTS, TOWNS };
+  g.TLWorldCrests = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+;
+/* ===== world-real.js ===== */
 /* The real world, as the game's canon.
 
    Touchline used to be played in twenty invented nations. It is not any more: these are the
@@ -19727,7 +20228,11 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
     EGY: ['Egypt Cup', 'Egyptian Super Cup', 'League Cup'], KEN: ['FKF Cup', 'Super Cup', 'Super Eight'],
   };
 
-  const world = { version: '4.0', NATIONS: NATIONS_ALL, DERBIES, CONTINENTS, CUPS, LEAGUES };
+  /* The clubs' own colours, badge habits and the football towns around them (`world-crests.js`). */
+  const extras = g.TLWorldCrests || require('./world-crests');
+
+  const world = { version: '4.0', NATIONS: NATIONS_ALL, DERBIES, CONTINENTS, CUPS, LEAGUES,
+    CRESTS: extras.CRESTS, TOWNS: extras.TOWNS };
   g.TLWorldReal = world;
   if (typeof module !== 'undefined') module.exports = world;
 })(typeof window === 'undefined' ? globalThis : window);
@@ -19758,12 +20263,14 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   const NATIONS = REAL.NATIONS;
 
   const continents = REAL.CONTINENTS.map(([name, identity, competition]) => ({ name, identity, competition }));
+  /* two spellings of one town (İzmir and Izmir, São Paulo and Sao Paulo) are one place */
+  const placeKey = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
   const slug = s => String(s).toLowerCase().replaceAll(' ', '-').replace(/[^a-z0-9-]/g, '');
 
   /* A club line is "Club Name|City". Places are made from the clubs themselves, so every place has
      a club and no club is invented to fill a table. */
   const countries = NATIONS.map(([code, name, adjective, continent, flag, capital, association, clubs, tribes, derby]) => {
-    const byCity = new Map(), places = [], members = [];
+    const byCity = new Map(), byKey = new Map(), places = [], members = [];
     for (const line of clubs) {
       const cut = line.lastIndexOf('|');
       const clubName = line.slice(0, cut).trim(), city = line.slice(cut + 1).trim();
@@ -19771,14 +20278,26 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
       if (!place) {
         place = { id: code + '-' + slug(city), name: city, capital: city === capital, club: null };
         byCity.set(city, place);
+        byKey.set(placeKey(city), place);
         places.push(place);
       }
       const member = { id: code + '-' + slug(clubName), name: clubName, home: place.id };
       if (!place.club) place.club = member;
       members.push(member);
     }
+    /* The rest of the country: the football towns that do not host one of the twenty (Obuasi,
+       Tamale, Cape Coast, Norwich, Málaga). They are settlements on the map and in the field
+       guide, with no club of ours - a place is allowed to be a place. */
+    const towns = [];
+    for (const town of (REAL.TOWNS && REAL.TOWNS[code]) || []) {
+      const key = placeKey(town);
+      if (byKey.has(key)) continue;
+      const place = { id: code + '-' + slug(town), name: town, capital: false, club: null };
+      byKey.set(key, place);
+      towns.push(place);
+    }
     return {
-      code, name, adjective, continent, capital, places, flag, association,
+      code, name, adjective, continent, capital, places, towns, settlements: places.concat(towns), flag, association,
       tribes: tribes.map(([tribe, given, family]) => [tribe, String(given).split(/\s+/), String(family).split(/\s+/)]),
       members,
       cups: REAL.CUPS[code] || [],
@@ -28461,6 +28980,10 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
   };
   const LIGHT = '#fbf6ec';
   const DARK = '#141010';
+  const contrast = (a, b) => {
+    const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum(a), lum(b));
+    return (hi + 0.05) / (lo + 0.05);
+  };
   const inkOn = (bg, prefer) => (prefer && Math.abs(lum(bg) - lum(prefer)) > 0.3 ? prefer : lum(bg) > 0.28 ? DARK : LIGHT);
 
   /* ---------- block capitals: strokes in a 10 wide x 14 tall box ---------- */
@@ -28556,12 +29079,46 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
     chief: alt => `<rect x="0" y="0" width="64" height="12" fill="${alt}"/>`,
   };
 
-  /* Marks are drawn in a 24 x 24 box. */
+  /* Marks are drawn in a 24 x 24 box. One charge, one ink: the shapes a badge is built around -
+     the cannon of Arsenal, the porcupine of Asante Kotoko, the ship of Manchester United. */
   const MARKS = {
-    ball: ink => `<circle cx="12" cy="12" r="11" fill="${ink}"/><path d="M12 5.6l5.6 4.1-2.1 6.6H8.5L6.4 9.7Z" fill="#00000038"/><g fill="none" stroke="#00000033" stroke-width="1.1"><path d="M12 1v4.6M1 12h5.4M17.6 12H23M6.4 9.7 2.2 8.6M17.6 9.7l4.2-1.1M8.5 16.3 6 20.2M15.5 16.3l2.5 3.9"/></g>`,
+    /* a football drawn in one ink: the seams are the drawing, so it works on a pale boss and on a
+       dark roundel alike */
+    ball: ink => `<g fill="none" stroke="${ink}" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.4"/><path d="M12 4.4 18 9.2l-2.3 7.4H8.3L6 9.2Z"/><path d="M12 1.4v3M1.4 12h4.6M17.6 9.2h5M8.3 16.6l-3.1 3.6M15.7 16.6l3.1 3.6M12 22.6v-3"/></g>`,
     star: ink => `<path d="M12 1.6 15 8.9l7.7.6-5.9 5.1 1.8 7.5L12 18.1l-6.6 4 1.8-7.5-5.9-5.1 7.7-.6Z" fill="${ink}"/>`,
     crescent: ink => `<path d="M15.4 2.4a10.5 10.5 0 1 0 0 19.2 11.9 11.9 0 1 1 0-19.2Z" fill="${ink}"/>`,
     ballLine: ink => `<g fill="none" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"><circle cx="12" cy="12" r="9.4"/><path d="M12 4.4 18 9.2l-2.3 7.4H8.3L6 9.2Z"/></g>`,
+    cannon: ink => `<g fill="${ink}"><rect x="2" y="8.4" width="13" height="4.4" rx="1.6"/><circle cx="7.6" cy="16.2" r="3.4"/><rect x="14" y="6.4" width="3.6" height="8.4" rx="1.2"/><path d="M5.6 8.4 8.6 4h4.2l-2.2 4.4Z"/></g>`,
+    ship: ink => `<g fill="${ink}"><path d="M2 14.6h20l-3.2 5.6H5.2Z"/><rect x="11.1" y="2.4" width="1.9" height="12.2"/><path d="M13.4 4h6.2l-6.2 4.4ZM10.6 5.8H4.6l6 4.2Z"/></g>`,
+    castle: ink => `<path d="M3 21V9.4h2.6V6h2.4v3.4h2.4V6h3.2v3.4h2.4V6H19v3.4h2V21Z" fill="${ink}"/>`,
+    tower: ink => `<g fill="${ink}"><path d="M6.4 8 12 2.4 17.6 8Z"/><rect x="8.4" y="8" width="7.2" height="13"/></g>`,
+    rose: ink => `<g fill="${ink}"><circle cx="12" cy="12" r="4.2"/><g fill="none" stroke="${ink}" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.6c2.4 0 3.8 1.8 3.2 3.8M12 21.4c-2.4 0-3.8-1.8-3.2-3.8M2.6 12c0-2.4 1.8-3.8 3.8-3.2M21.4 12c0 2.4-1.8 3.8-3.8 3.2M5.2 5.2c1.7-1.7 3.9-.9 4.6.9M18.8 18.8c-1.7 1.7-3.9.9-4.6-.9M18.8 5.2c1.7 1.7.9 3.9-.9 4.6M5.2 18.8c-1.7-1.7-.9-3.9.9-4.6"/></g></g>`,
+    tree: ink => `<g fill="${ink}"><rect x="10.7" y="12" width="2.6" height="9"/><path d="M12 2.4 5.2 12h13.6ZM12 6.6 7.4 13.4h9.2Z"/></g>`,
+    palm: ink => `<g fill="${ink}"><rect x="11.2" y="10" width="1.8" height="11"/><path d="M12 3c3-1 6 .4 7.4 3-3-1.4-5.4-.8-7.4 1-2-1.8-4.4-2.4-7.4-1C6 3.4 9 2 12 3Z"/></g>`,
+    crown: ink => `<path d="M3 18.4h18l-1.7-9.6-4.5 4.1L12 4.6l-2.8 8.3-4.5-4.1Z" fill="${ink}"/>`,
+    cockerel: ink => `<g fill="${ink}"><path d="M9.2 3.4c1 0 1.8.8 1.8 1.8 0 .5-.2 1-.5 1.3l3.3 2.4-3.5.8 2.6 4.6-3.2-.8-1.6 3.3-1.4-3.3-3 .8 2.4-4.6-3.3-1 3.4-2.4c-.3-.4-.4-.8-.4-1.3 0-1 .8-1.8 1.8-1.8Z"/><path d="M9.2 12.6c2.6 0 4.4 1.6 4.4 4 0 2.6-2 4.6-4.4 4.6s-4.4-2-4.4-4.6c0-2.4 1.8-4 4.4-4Z" opacity=".55"/></g>`,
+    bird: ink => `<path d="M2 13.6c4 1.2 6.4-.8 8.4-3C12.4 8.6 14.4 5.6 17.4 5.6c2.6 0 4.2 1.8 4.2 4 0 3.2-2.2 5.2-5.4 5.2l3.2 4.4-4.4-1.2-2 3.4-.9-3.6-4.3 1 1.1-3.2C6 15.6 3.8 15 2 13.6Z" fill="${ink}"/>`,
+    lion: ink => `<g fill="${ink}"><path d="M12 3l2 1.6 2.6-.6 1 2.6 2.4 1.4-.8 2.6.8 2.6-2.4 1.4-1 2.6-2.6-.6L12 21l-2-1.6-2.6.6-1-2.6L4 15.4l.8-2.6L4 10.2l2.4-1.4 1-2.6 2.6.6Z"/><circle cx="12" cy="12" r="3.9"/></g>`,
+    wolf: ink => `<path d="M12 2.6l4.2 3.2 4.2-.6-2.2 4.6 2.2 3.4-3.6 1-1.8 5.2-3-3-3 3L7.2 14.2 3.6 13.2l2.2-3.4L3.6 5.2l4.2.6Z" fill="${ink}"/>`,
+    eagle: ink => `<path d="M12 3.6c1.5 0 2.3 1 2.5 2.3l7.3 2.5-5.2 2.1 3.1 3.6-4.6-.6L12 20.4l-3.1-6.9-4.6.6 3.1-3.6-5.2-2.1 7.3-2.5c.2-1.3 1-2.3 2.5-2.3Z" fill="${ink}"/>`,
+    bull: ink => `<path d="M3.6 5.6c0 3.4 2.2 5.6 4.6 6.2v2.4c0 3.2 1.7 5.2 3.8 5.2s3.8-2 3.8-5.2v-2.4c2.4-.6 4.6-2.8 4.6-6.2l-2.4 1.2-1.2 2.6-2.2-1.4H9.4L7.2 9.4 6 6.8Z" fill="${ink}"/>`,
+    dragon: ink => `<path d="M3 18.6c3.4.5 5.6-1 6.6-3.2l-2.2-1 1.1-3.3-3.3.7 2.2-4 4.4.7 1.1-3.4 3.3 2.3 4.4-1.1-1.1 3.3 2.2 3.3-3.3 1.1 1.1 3.3-4.4-1.1-2.2 4.4-2.2-3.3Z" fill="${ink}"/>`,
+    porcupine: ink => `<path d="M12 2.4l1.5 3.1 2.7-2.1-.7 3.4 3.2-1.1-.7 3.3 3.3-.4-1.7 2.9 3.3.6-2.6 2.2 2.6 2.2-3.3.6 1.7 2.9-3.3-.4.7 3.3-3.2-1.1.7 3.4-2.7-2.1L12 21.6l-1.5-3.5-2.7 2.1.7-3.4-3.2 1.1.7-3.3-3.3.4 1.7-2.9L2 10.5l2.6-2.2L2 6.1l3.3-.6-1.7-2.9 3.3.4-.7-3.3 3.2 1.1-.7-3.4 2.7 2.1Z" fill="${ink}"/>`,
+    elephant: ink => `<path d="M4 17.6c0-5.4 3.2-9.6 8.4-9.6 4.2 0 6.6 2.2 6.6 5.4v3l2 1v3.2h-3.2l-1-3.2h-2.2l1 3.2h-2.2l-1-3.2H8.4l-1.2 3.2H4Z" fill="${ink}"/>`,
+    horse: ink => `<path d="M6 21V11l3-5.4 1.6 1.6L12 4l2.6 3.6L18 9l1.4 4-2.4-.6-1.4 2.2V21h-3v-4.4h-2.2V21Z" fill="${ink}"/>`,
+    mountain: ink => `<path d="M1.6 20.4 9 6.8l4.2 7.4 2-3.2 5.2 9.4Z" fill="${ink}"/>`,
+    sun: ink => `<g fill="${ink}"><circle cx="12" cy="12" r="5"/><g stroke="${ink}" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.6v3M12 19.4v3M1.6 12h3M19.4 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M19.2 4.8l-2.1 2.1M6.9 17.1l-2.1 2.1"/></g></g>`,
+    wave: ink => `<g fill="${ink}"><path d="M1.4 9.6c2.8-2.8 4.6-2.8 7.4 0s4.6 2.8 7.4 0 4.4-2.8 6.4-.6v4c-2-2.2-3.6-2.2-6.4.6s-4.6 2.8-7.4 0-4.6-2.8-7.4 0Z"/><path d="M1.4 16c2.8-2.8 4.6-2.8 7.4 0s4.6 2.8 7.4 0 4.4-2.8 6.4-.6v3.4c-2-2.2-3.6-2.2-6.4.6s-4.6 2.8-7.4 0-4.6-2.8-7.4 0Z"/></g>`,
+    anchor: ink => `<g fill="none" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="4.4" r="2.2"/><path d="M12 6.6v13.8M7.4 12h9.2M4.4 13.6c.6 4 3.6 6.4 7.6 6.4s7-2.4 7.6-6.4"/></g>`,
+    key: ink => `<g fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"><circle cx="7.2" cy="7.2" r="4.2"/><path d="M10.2 10.2 20.2 20.2M16.6 16.6l2.4-2.4M13.4 13.4l2.4-2.4"/></g>`,
+    hammer: ink => `<g fill="${ink}"><rect x="10.4" y="9" width="3.2" height="13" rx="1"/><path d="M4 4h11.2c2.8 0 4.8 1.4 4.8 3.4S18.6 11 15.6 11H9.2l-1.4-2.6h7.4c1 0 1.6-.4 1.6-1s-.6-1-1.6-1H4Z"/></g>`,
+    flame: ink => `<path d="M12 2.2c3.2 4.2 6 5.4 6 9.4a6 6 0 0 1-12 0c0-3 2-4.2 3.2-6.2.8 2 1.6 2.6 2.8 3.2 0-2.2 0-4.4 0-6.4Z" fill="${ink}"/>`,
+    arrow: ink => `<g fill="${ink}"><rect x="2.6" y="10.6" width="13" height="2.8" rx="1"/><path d="M14.6 5.8 21.6 12l-7 6.2Z"/></g>`,
+    cross: ink => `<path d="M9.7 2h4.6v7.7H22v4.6h-7.7V22H9.7v-7.7H2V9.7h7.7Z" fill="${ink}"/>`,
+    spear: ink => `<g fill="${ink}"><rect x="11.1" y="6.4" width="1.8" height="15.2" rx=".8"/><path d="M12 1.4 15.4 8h-6.8Z"/></g>`,
+    drum: ink => `<g fill="${ink}"><ellipse cx="12" cy="7" rx="8" ry="3.2"/><path d="M4 7v9.4c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V7c0 1.8-3.6 3.2-8 3.2S4 8.8 4 7Z"/></g>`,
+    boot: ink => `<path d="M3 6.4h6l1 5.8 6 2c3 1 5 2 5 4v2.4H3Z" fill="${ink}"/>`,
+    starLine: ink => `<path d="M12 2.4 15.2 9l7.2.6-5.5 4.8 1.7 7.1L12 17.6 5.4 21.5l1.7-7.1L1.6 9.6 8.8 9Z" fill="none" stroke="${ink}" stroke-width="2"/>`,
   };
 
   const GLYPH_OK = ch => ch === ' ' || Object.hasOwn(G, ch.toUpperCase());
@@ -28585,22 +29142,50 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
     ['#1f4d2b', '#f4f0d0'], ['#2b2b6b', '#f2d98d'], ['#8a2f4a', '#ffe6ee'], ['#0d3a4d', '#ffe9b8'],
     ['#6a1b4d', '#ffe8f3'], ['#123c6b', '#f4d9a0'], ['#3d5c1f', '#f7f2d6'], ['#7a2140', '#ffeede']];
 
+  /* The real clubs carry their own colours and charges (`world-crests.js`): a cannon for Arsenal,
+     a porcupine for Asante Kotoko, blue and white stripes for Athletic. Anything not in that book
+     (a created club, a rival the player invents) still gets a stable design from the name. */
+  let crestBook = null;
+  function crestOf(name) {
+    if (crestBook === null) {
+      const src = (typeof g !== 'undefined' && g.TLWorldCrests) || (typeof require === 'function' ? safeRequire() : null);
+      crestBook = (src && src.CRESTS) || {};
+    }
+    const row = crestBook[String(name || '')];
+    return Array.isArray(row) ? row : null;
+  }
+  function safeRequire() {
+    try { return require('./world-crests.js'); } catch (e) { return null; }
+  }
+
   function design(name, opts = {}) {
     const h = hash(name);
+    const real = crestOf(name);
     const pair = PALETTE[h % PALETTE.length];
-    const primary = opts.primary || pair[0];
-    const secondary = opts.secondary || pair[1];
+    const primary = opts.primary || (real && real[0]) || pair[0];
+    const secondary = opts.secondary || (real && real[1]) || pair[1];
     /* one colour has to be clearly darker than the other, or the badge turns to mush */
     let dark = primary, light = secondary;
     if (lum(dark) > lum(light)) [dark, light] = [light, dark];
-    if (lum(dark) > 0.42) dark = mix(dark, '#0b0709', 0.55);
-    if (lum(light) < 0.55) light = mix(light, '#ffffff', 0.55);
-    /* a washed-out pair reads as cardboard: give the light colour a little more life */
-    if (Math.abs(rgb(light)[0] - rgb(light)[2]) < 12 && Math.abs(rgb(light)[1] - rgb(light)[2]) < 12) light = '#f7efdf';
-    const shapeKey = opts.shape || ['roundel', 'shield', 'shield', 'roundel', 'shield', 'pennant', 'roundel', 'shield', 'banner', 'shield'][(h >>> 3) % 10];
-    const pattern = PATTERNS[opts.pattern] ? opts.pattern : ['solid', 'solid', 'halvesV', 'quarters', 'hoops', 'stripes', 'solid', 'sash'][(h >>> 7) % 8];
-    const wantsMark = ['shield', 'pennant', 'banner'].includes(shapeKey) ? (h >>> 11) % 10 < 5 : false;
-    const markKey = opts.glyph || !wantsMark ? null : ['star', 'ball', 'crescent'][(h >>> 13) % 3];
+    /* the book's own pair (or a manager who happened to pick exactly it) is worn faithfully */
+    const faithful = !!real && (!opts.primary || opts.primary === real[0]) && (!opts.secondary || opts.secondary === real[1]);
+    if (faithful) {
+      /* A real club keeps its own colours, but a badge still has to read. Claret beside navy
+         (Barcelona) or sky beside white (Lazio) keeps the field and swaps the ink for a neutral:
+         a pale shield takes dark lettering, a deep one takes cream. */
+      if (contrast(dark, light) < 3.2) light = inkOn(dark);
+      if (contrast(dark, light) < 3.2) { dark = mix(dark, '#0b0709', 0.4); light = inkOn(dark); }
+    } else {
+      if (lum(dark) > 0.42) dark = mix(dark, '#0b0709', 0.55);
+      if (lum(light) < 0.55) light = mix(light, '#ffffff', 0.55);
+      /* a washed-out pair reads as cardboard: give the light colour a little more life */
+      if (Math.abs(rgb(light)[0] - rgb(light)[2]) < 12 && Math.abs(rgb(light)[1] - rgb(light)[2]) < 12) light = '#f7efdf';
+    }
+    const shapeKey = opts.shape || (real && SHAPES[real[2]] && real[2]) || ['roundel', 'shield', 'shield', 'roundel', 'shield', 'pennant', 'roundel', 'shield', 'banner', 'shield'][(h >>> 3) % 10];
+    const pattern = (opts.pattern && PATTERNS[opts.pattern] && opts.pattern) || (real && PATTERNS[real[3]] && real[3]) || ['solid', 'solid', 'halvesV', 'quarters', 'hoops', 'stripes', 'solid', 'sash'][(h >>> 7) % 8];
+    const realMark = real && MARKS[real[4]] ? real[4] : null;
+    const wantsMark = realMark ? true : ['shield', 'pennant', 'banner'].includes(shapeKey) ? (h >>> 11) % 10 < 5 : false;
+    const markKey = opts.glyph ? null : realMark || (!wantsMark ? null : ['star', 'ball', 'crescent'][(h >>> 13) % 3]);
     return {
       name: String(name || 'Club'),
       primary, secondary, dark, light,
@@ -28642,18 +29227,28 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
       if (d.ring.length >= 3 && !d.compact) boxes.push(ringWord(d.ring, ringInk, x, y, r - 4.3, 4.8, -152, -28));
       boxes.push(`<circle cx="${x}" cy="${y}" r="${inner}" fill="${d.light}"/>`);
       boxes.push(`<circle cx="${x}" cy="${y}" r="${inner}" fill="none" stroke="${d.dark}" stroke-width="1.5"/>`);
-      boxes.push(word(letters, d.field, x, y + 0.4, inner * (letters.length > 1 ? 0.8 : 1.04), letters.length > 1 ? 0.8 : 0));
+      if (d.mark && !d.glyph && !d.compact) {
+        /* the charge sits in the middle of the roundel; the club's letters ride the ring around it */
+        const size = inner * 1.55;
+        boxes.push(`<g transform="translate(${(x - size / 2).toFixed(2)} ${(y - size / 2 + 0.4).toFixed(2)}) scale(${(size / 24).toFixed(3)})">${MARKS[d.mark](d.field)}</g>`);
+      } else {
+        boxes.push(word(letters, d.field, x, y + 0.4, inner * (letters.length > 1 ? 0.8 : 1.04), letters.length > 1 ? 0.8 : 0));
+      }
     } else {
       const band = shape.band;
       boxes.push(`<path d="${shape.outer}" fill="${rim}"/>`);
       boxes.push(`<g transform="translate(32 36) scale(0.945) translate(-32 -36)"><path d="${shape.outer}" fill="${d.dark}"/><g clip-path="url(#${d.id})">${paint}</g><path d="${shape.outer}" fill="none" stroke="${d.light}" stroke-opacity=".33" stroke-width="2.2"/></g>`);
       /* the band: flat light strip, thin dark keylines, letters in the dark colour */
       boxes.push(`<g clip-path="url(#${d.id})"><rect x="0" y="${band.y}" width="64" height="${band.h}" fill="${d.light}"/><rect x="0" y="${band.y}" width="64" height="1.6" fill="${d.dark}" fill-opacity=".55"/><rect x="0" y="${band.y + band.h - 1.6}" width="64" height="1.6" fill="${d.dark}" fill-opacity=".55"/></g>`);
+      /* The charge sits on a light boss above the band, so it reads whether the field under it is
+         solid, striped or halved: a castle on black-and-white stripes is a castle, not a gap. */
       const markAbove = d.mark && !d.glyph && !d.compact;
       if (markAbove) {
-        const top = 5, room = band.y - top - 3.4;
-        const size = Math.max(9, Math.min(18, room));
-        boxes.push(`<g transform="translate(${(32 - size / 2).toFixed(2)} ${(top + (room - size) / 2 + 0.8).toFixed(2)}) scale(${(size / 24).toFixed(3)})">${MARKS[d.mark](d.light)}</g>`);
+        const top = 4.6, room = band.y - top;
+        const size = Math.max(9, Math.min(19, room)), cx = 32, cy = top + room / 2 + 0.2;
+        const plate = Math.min(size * 0.6, room / 2 + 1.2);
+        boxes.push(`<g clip-path="url(#${d.id})"><circle cx="${cx}" cy="${cy.toFixed(2)}" r="${plate.toFixed(2)}" fill="${d.light}"/>` +
+          `<g transform="translate(${(cx - size / 2).toFixed(2)} ${(cy - size / 2 + 0.2).toFixed(2)}) scale(${(size / 24).toFixed(3)})">${MARKS[d.mark](d.dark)}</g></g>`);
       }
       const bandLetters = letters.length > 2 ? letters.slice(0, 2) : letters;
       boxes.push(word(bandLetters, d.field, 32, band.y + band.h / 2 + 0.5, band.h * (bandLetters.length > 1 ? 0.84 : 0.94), bandLetters.length > 1 ? 0.7 : 0));
@@ -28679,7 +29274,7 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
 /* Optional manual handoff. No network access until a manager signs in. */
 (function(global){
   'use strict';
-  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"726e35ba6f146f46d569aaf058965c0625a090a4c71355e5f6e3cd72d779501b"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
+  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"3516fdd40cf7b49a4edfa9bfc70f12a31bbee2ef2cb2f3bae52cd21ff468c6c4"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
   const sessionKey='touchline.manager.cloud.tab';
   function init(game){
     let token,user,link;function currentLink(){try{return JSON.parse(localStorage.getItem(linkKey)||'{}')[game.current()?.id]||null;}catch{return null;}}
@@ -28796,7 +29391,7 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
 /* ===== world-guide.js ===== */
 /* An orientation layer over canonical names; no new IDs or career state. */
 (function(g){'use strict';const world=g.TLMeridian||require('./meridian'),regions=world.countries,esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const rows=regions.flatMap(c=>[{type:'Country',name:c.name,c,t:null},...c.places.flatMap(t=>[{type:t.capital?'Capital city':'Settlement',name:t.name,c,t},...c.members.filter(m=>m.home===t.id).map(m=>({type:'Football club',name:m.name,c,t}))])]);
+const rows=regions.flatMap(c=>[{type:'Country',name:c.name,c,t:null},...[...c.places,...(c.towns||[])].flatMap(t=>[{type:t.capital?'Capital city':'Settlement',name:t.name,c,t},...c.members.filter(m=>m.home===t.id).map(m=>({type:'Football club',name:m.name,c,t}))])]);
 function search(q){const needle=norm(q.trim());return needle?rows.filter(r=>norm(r.name).includes(needle)||r.type==='Country'&&r.c.code.toLowerCase()===needle).sort((a,b)=>Number(norm(b.name)===needle)-Number(norm(a.name)===needle)):[];}
 /* Each nation's flag is drawn from its own spec: bands, a canton and one emblem.
    The audit at the bottom of this block is the point: a flag that puts a black star on a black
@@ -28926,7 +29521,8 @@ const regions=world.continents.flatMap(k=>{
     const arc=t=>Array.from({length:steps+1},(_,s)=>{const a=a0+(a1-a0)*s/steps;return [cx+Math.cos(a)*rx*t,cy+Math.sin(a)*ry*t];});
     const outer=arc(1),inner=arc(0.42);
     const polygon=[...outer,...inner.reverse()];
-    const towns=c.places.map((p,j)=>{
+    /* every settlement, not only the ones with a ground: the pins are the country's towns */
+    const towns=[...c.places,...(c.towns||[])].map((p,j)=>{
       const t=0.58+0.28*(((j*2)%5)/4),a=a0+(a1-a0)*(0.22+0.56*(((j*3)%5)/4));
       return {...p,x:cx+Math.cos(a)*rx*t,y:cy+Math.sin(a)*ry*t};
     });
@@ -28934,9 +29530,9 @@ const regions=world.continents.flatMap(k=>{
   });
 });
 function mapView(code,townId){const c=regions.find(r=>r.code===code)||regions[0],town=c.towns.find(t=>t.id===townId)||c.towns[0];const points=r=>r.polygon.map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' ');
- const derby=world.rivalries.find(r=>r.clubs.includes(town.club.id)),rival=derby&&c.places.find(p=>p.club.id!==town.club.id&&derby.clubs.includes(p.club.id));
- return `<section class="atlas-sheet"><header><small>TOUCHLINE CARTOGRAPHIC OFFICE　 /　 WORLD ATLAS</small><h2>Football atlas</h2><p>Select a country to inspect its grounds and neighbours.</p></header><svg class="atlas-world" viewBox="0 0 700 380" role="group" aria-label="Interactive map of the twenty Meridian nations"><defs><pattern id="atlas-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#acc9be" opacity=".12"/></pattern></defs><rect width="700" height="380" fill="url(#atlas-grid)"/>${regions.map(r=>`<g data-atlas-code="${r.code}" tabindex="0" role="button" aria-label="${r.name}" aria-pressed="${r===c}"><polygon points="${points(r)}" fill="${r.colour}"/><text x="${r.towns[0].x}" y="${r.towns[0].y}">${r.code}</text></g>`).join('')}<text class="atlas-water" x="525" y="285">TOUCHLINE SEA</text></svg><nav class="atlas-coasts" aria-label="Browse continents">${world.continents.map(k=>{const group=regions.filter(r=>r.continent===k.name),all=group.flatMap(r=>r.polygon),xs=all.map(q=>q[0]),ys=all.map(q=>q[1]),x=Math.min(...xs),y=Math.min(...ys);return `<button type="button" data-atlas-code="${group.find(r=>r===c)?.code||group[0].code}" aria-pressed="${c.continent===k.name}"><svg aria-hidden="true" viewBox="${x-5} ${y-5} ${Math.max(...xs)-x+10} ${Math.max(...ys)-y+10}">${group.map(r=>`<polygon fill="${r.colour}" points="${points(r)}"/>`).join('')}</svg><b>${k.name}</b></button>`;}).join('')}</nav><div class="atlas-pickers"><label>Country<select data-atlas-country>${world.continents.map(k=>`<optgroup label="${k.name}">${regions.filter(r=>r.continent===k.name).map(r=>`<option value="${r.code}" ${r===c?'selected':''}>${r.name}</option>`).join('')}</optgroup>`).join('')}</select></label><label>Settlement<select data-atlas-town>${c.towns.map(t=>`<option value="${t.id}" ${t===town?'selected':''}>${t.name}${t.capital?' (capital)':''}</option>`).join('')}</select></label></div><article><small>${c.continent.toUpperCase()}　 /　 ${c.code}</small><h3>${town.name}, ${c.name}</h3><p>${(g.TLFASeason||require('./fa-season')).identity(c.name,town.name)} · ${(g.TLFASeason||require('./fa-season')).profiles[c.name][5]}.</p><p>Home of <b>${town.club.name}</b>. ${town.capital?'National capital.':`National capital: ${c.capital}.`}</p>${rival?`<p>${derby.name}: ${town.club.name} v ${rival.club.name} (${rival.name}).</p>`:''}<p>Across the border: ${c.neighbours.map(n=>regions.find(r=>r.code===n).name).join(' and ')}.</p><details open><summary>Settlement map</summary>${localMap(c,town)}</details></article><footer>Draft geography · straight-line positions, not a transport timetable</footer></section>`;}
-function localMap(c,town){const xs=c.polygon.map(p=>p[0]),ys=c.polygon.map(p=>p[1]),x=Math.min(...xs)-5,y=Math.min(...ys)-5,w=Math.max(...xs)-x+5,h=Math.max(...ys)-y+5;return `<svg class="atlas-local" viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="Locations of the five settlements in ${c.name}"><polygon points="${c.polygon.map(p=>p.join(',')).join(' ')}" fill="${c.colour}"/>${c.towns.map((t,i)=>`<circle cx="${t.x}" cy="${t.y}" r="${t===town?4:2.8}" fill="${t===town?'#d7f889':'#fff'}"/><text x="${t.x}" y="${t.y+1.1}" text-anchor="middle" font-size="3.6">${i+1}</text>`).join('')}</svg><ol>${c.towns.map(t=>`<li>${t.name} · ${c.members.filter(m=>m.home===t.id).map(m=>m.name).join(' · ')}</li>`).join('')}</ol>`;}
+ const derby=town.club&&world.rivalries.find(r=>r.clubs.includes(town.club.id)),rival=derby&&c.places.find(p=>p.club.id!==town.club.id&&derby.clubs.includes(p.club.id));
+ return `<section class="atlas-sheet"><header><small>TOUCHLINE CARTOGRAPHIC OFFICE　 /　 WORLD ATLAS</small><h2>Football atlas</h2><p>Select a country to inspect its grounds and neighbours.</p></header><svg class="atlas-world" viewBox="0 0 700 380" role="group" aria-label="Interactive map of the twenty Meridian nations"><defs><pattern id="atlas-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#acc9be" opacity=".12"/></pattern></defs><rect width="700" height="380" fill="url(#atlas-grid)"/>${regions.map(r=>`<g data-atlas-code="${r.code}" tabindex="0" role="button" aria-label="${r.name}" aria-pressed="${r===c}"><polygon points="${points(r)}" fill="${r.colour}"/><text x="${r.towns[0].x}" y="${r.towns[0].y}">${r.code}</text></g>`).join('')}<text class="atlas-water" x="525" y="285">TOUCHLINE SEA</text></svg><nav class="atlas-coasts" aria-label="Browse continents">${world.continents.map(k=>{const group=regions.filter(r=>r.continent===k.name),all=group.flatMap(r=>r.polygon),xs=all.map(q=>q[0]),ys=all.map(q=>q[1]),x=Math.min(...xs),y=Math.min(...ys);return `<button type="button" data-atlas-code="${group.find(r=>r===c)?.code||group[0].code}" aria-pressed="${c.continent===k.name}"><svg aria-hidden="true" viewBox="${x-5} ${y-5} ${Math.max(...xs)-x+10} ${Math.max(...ys)-y+10}">${group.map(r=>`<polygon fill="${r.colour}" points="${points(r)}"/>`).join('')}</svg><b>${k.name}</b></button>`;}).join('')}</nav><div class="atlas-pickers"><label>Country<select data-atlas-country>${world.continents.map(k=>`<optgroup label="${k.name}">${regions.filter(r=>r.continent===k.name).map(r=>`<option value="${r.code}" ${r===c?'selected':''}>${r.name}</option>`).join('')}</optgroup>`).join('')}</select></label><label>Settlement<select data-atlas-town>${c.towns.map(t=>`<option value="${t.id}" ${t===town?'selected':''}>${t.name}${t.capital?' (capital)':''}</option>`).join('')}</select></label></div><article><small>${c.continent.toUpperCase()}　 /　 ${c.code}</small><h3>${town.name}, ${c.name}</h3><p>${(g.TLFASeason||require('./fa-season')).identity(c.name,town.name)} · ${(g.TLFASeason||require('./fa-season')).profiles[c.name][5]}.</p><p>${town.club?`Home of <b>${town.club.name}</b>.`:'A football town with no club in the twenty: the terraces follow the game from afar.'} ${town.capital?'National capital.':`National capital: ${c.capital}.`}</p>${rival?`<p>${derby.name}: ${town.club.name} v ${rival.club.name} (${rival.name}).</p>`:''}<p>Across the border: ${c.neighbours.map(n=>regions.find(r=>r.code===n).name).join(' and ')}.</p><details open><summary>Settlement map</summary>${localMap(c,town)}</details></article><footer>Draft geography · straight-line positions, not a transport timetable</footer></section>`;}
+function localMap(c,town){const xs=c.polygon.map(p=>p[0]),ys=c.polygon.map(p=>p[1]),x=Math.min(...xs)-5,y=Math.min(...ys)-5,w=Math.max(...xs)-x+5,h=Math.max(...ys)-y+5;return `<svg class="atlas-local" viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="Locations of the settlements of ${c.name}"><polygon points="${c.polygon.map(p=>p.join(',')).join(' ')}" fill="${c.colour}"/>${c.towns.map((t,i)=>`<circle cx="${t.x}" cy="${t.y}" r="${t===town?4:2.8}" fill="${t===town?'#d7f889':'#fff'}"/><text x="${t.x}" y="${t.y+1.1}" text-anchor="middle" font-size="3.6">${i+1}</text>`).join('')}</svg><ol>${c.towns.map(t=>`<li>${t.name} · ${c.members.filter(m=>m.home===t.id).map(m=>m.name).join(' · ')}</li>`).join('')}</ol>`;}
 const api={regions,mapView};g.TLAtlasMap=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);
 
@@ -29239,7 +29835,7 @@ function dates(s,n,y){const p=profiles[n];if(!p||!modern(s,y)&&!major(s,n,y)){co
     season must be allowed to run its full length instead of being squeezed into two months. */
  const last=Math.max(Y.dayOf(y+1,5,18),first+Math.ceil(rounds/1.5)*7),weekends=Math.min(rounds,1+Math.floor((last-first)/7)),midweeks=rounds-weekends;
  const days=[];for(let w=0;w<weekends;w++){days.push(first+w*7);if(w<weekends-1&&Math.floor((w+1)*midweeks/(weekends-1))>Math.floor(w*midweeks/(weekends-1)))days.push(first+w*7+4);}return days;}return Array.from({length:10},(_,i)=>start+i*p[2]*7);}
-function clubs(s,n,y){const c=A.countries.find(c=>c.name===n),list=major(s,n,y)?c.members.map(m=>m.name):c?.places.map(t=>t.club.name)||[];if(s?.entries?.[y]?.nation===n&&list.length<20&&!list.includes(s.entries[y].name))list.push(s.entries[y].name);return list;}
+function clubs(s,n,y){const c=A.countries.find(c=>c.name===n),list=major(s,n,y)?c.members.map(m=>m.name):c?.places.filter(t=>t.club).map(t=>t.club.name)||[];if(s?.entries?.[y]?.nation===n&&list.length<20&&!list.includes(s.entries[y].name))list.push(s.entries[y].name);return list;}
 // Inaugural standings seed the ladder. Stable atlas indices keep match and player IDs portable.
 function divisions(s,n,y){if(major(s,n,y))return null;const upper=s?.ladders?.[y]?.[n];if(!upper)return null;const list=clubs(s,n,y);return [list.filter(k=>upper.includes(k)),list.filter(k=>!upper.includes(k))];}
 function seal(s,n,y,rows,archive,mail){if(major(s,n,y))return;const prior=divisions(s,n,y-1),ranked=rows.map(r=>r.name);let upper;if(prior){const top=ranked.filter(k=>prior[0].includes(k)),lower=ranked.filter(k=>prior[1].includes(k)),down=top.at(-1),up=lower[0];if(!up||!down)return;upper=top.slice(0,-1).concat(up);archive.divisions=[top,lower];archive.movement={up,down};if(n===s.profile.nation||[up,down].includes(s.club?.name))mail('League office',`${up} promoted to Division One. ${down} relegated to Division Two.`);for(const [club,amount] of [[up,salary(n,16000)],[down,salary(n,4000)]]){if(club===s.club?.name){s.fund+=amount;mail('League office',`${club} received ${showMoney(amount)}: ${club===up?'promotion grant':'one-off relegation relief'}.`);}else{const funds=s.marketFunds||={},D=g.TLData||require('./data');funds[club]=(funds[club]??65000+D.seedFor(club)%180000)+amount;}}}else{upper=ranked.slice(0,3);archive.qualification=upper;if(n===s.profile.nation)mail('League office',`Inaugural classification complete: ${upper.join(', ')} qualify for Division One. Other admitted clubs enter Division Two.`);}((s.ladders||={})[y]||={})[n]=upper;}
@@ -34179,7 +34775,7 @@ function act(old,cmd,v){const s=JSON.parse(JSON.stringify(old)),p=s.profile;s.bo
  const install=(name,owner)=>{if(s.staffPost)delete s.staffPost;s.club={name,owner,appointed:s.day,nick:owner?s.draft.nick:'The first team',emblem:owner?s.draft.emblem:'◆',board:owner?'Founding members':'Elected directors'};};const appoint=(name,response={})=>{install(name,false);const nation=Object.keys(nations).find(n=>nations[n].includes(name));try{Path().moved(s,nation);}catch{}s.roster=[...new Set([...s.roster,...pool.filter(x=>x.club===name||nations===legacy&&x.nation===nation&&!x.local).map(x=>x.id)])];const terms=B.office(s,name,nation,nations[nation]);if(!Succ.restore(s,name))s.fund+=s.worldVersion?(s.marketFunds?.[name]??terms.budget):1200;try{Estate.adopt(s);Contracts.inherit(s,pool);}catch{}if(s.worldVersion)B.record(s,name,{id:'user:'+s.id,name:p.name,style:'direct'},'Manager appointed');s.club.promise={maker:p.name,answer:response.priority||'academy',reserve:Math.ceil(s.fund*.75),nation,target:terms.target,day:s.day};queue('mandate',name,28);mail(name,'You have been appointed manager. Your squad and club budget are ready.');};
  Legacy.guard(s,cmd);if(s.legacy?.exit&&cmd==='bookDiary'&&v.task==='shift')throw Error('You have retired.');
  if(s.trip&&['shift','personChoice','neighbourChoice','districtTravel','districtMeet','districtJob','districtPractice','streetInvite','requestFriendly'].includes(cmd))throw Error('You are scouting abroad until '+date(s.trip.end)+'.');
- switch(cmd){case 'bookTime':Planner.book(s,v);break;case 'cancelTime':Planner.cancel(s,v);break;case 'arriveTime':Planner.arrive(s);break;case 'attendTime':{const a=Planner.today(s);require(a&&a.hour===v&&District.state(s).hour>=v,'This appointment is not due.');if(a.id.startsWith('shift:')){require(!s.trip&&!s.legacy?.exit&&District.state(s).hour===v,'This shift is no longer available.');Legacy.guard(s,'districtJob');District.act(s,'districtJob',a.id.slice(6));}else if(District.state(s).hour===v){(s.districtLife||={...District.state(s)}).hour=v+1;}Planner.cancel(s,a);break;}case 'networkInvite':case 'networkFollow':case 'networkPost':case 'networkRepost':case 'networkJoin':case 'networkVerify':case 'networkReply':Network.act(s,cmd,v,pool);if(cmd==='networkReply')s.networkFocus=v.id;break;case 'sponsorSign':Commercial.sign(s,v);break;case 'sponsorAppear':Commercial.appear(s);break;case 'shopPitch':Commercial.pitch(s,String(v));break;case 'kitFile':Kit.file(s,pool,v);break;case 'kitExplain':Kit.explain(s,pool,v);break;case 'fileEntry':{const info=F.windowInfo(s,p.nation);require(!F.major(s,p.nation,info.year)||F.clubs(s,p.nation,info.year).length<20,'The league has reached its 20-club limit.');require(s.club?.owner&&s.day>=info.open&&s.day<=info.lock,'The entry window is not open.');require(s.entryFiled?.year!==info.year&&s.entries?.[info.year]?.name!==s.club.name,'Your league entry is already on file.');const squad=pool.filter(x=>s.roster.includes(x.id));require(squad.some(x=>x.pos==='GK')&&squad.filter(x=>x.pos!=='GK').length>=10,'Recruit one goalkeeper and ten outfield players first.');s.entryFiled={year:info.year,day:s.day,name:s.club.name};if(s.day===info.lock){(s.entries||={})[info.year]={nation:p.nation,name:s.club.name,ids:squad.map(p=>p.id)};mail('National FA','Application approved on deadline day. Your team is entered.');}else mail('National FA','Application received. Final squad checks take place on '+date(info.lock)+'.');break;}case 'requestFriendly':Field.request(s,v,pool);break;case 'bookFlight':{const [n,days]=String(v).split('|');Field.book(s,n,+days,pool);break;}case 'talentConnection':Talent.connection(s,String(v),pool,mail);break;case 'trainingGround':Talent.session(s,String(v),pool,mail);break;case 'kitColours':{const pal=Badge.PALETTE;const i=Math.max(0,Math.min(pal.length-1,Number(v)||0));if(!s.club)throw new Error('You have no club to colour');const before=s.club.primary||'';s.club.primary=pal[i][0];s.club.secondary=pal[i][1];s.club.kitSet=s.day;if(before!==s.club.primary){try{const k=Badge.kit(s.club.name,{primary:s.club.primary,secondary:s.club.secondary});mail('District Voice',`${s.club.name} will wear ${k.shirt==s.club.primary?'those':'new'} colours from this week: shirts and shorts cut from the same two as the badge. The shop on the corner has the first run.`);}catch{}}break}
+ switch(cmd){case 'bookTime':Planner.book(s,v);break;case 'cancelTime':Planner.cancel(s,v);break;case 'arriveTime':Planner.arrive(s);break;case 'attendTime':{const a=Planner.today(s);require(a&&a.hour===v&&District.state(s).hour>=v,'This appointment is not due.');if(a.id.startsWith('shift:')){require(!s.trip&&!s.legacy?.exit&&District.state(s).hour===v,'This shift is no longer available.');Legacy.guard(s,'districtJob');District.act(s,'districtJob',a.id.slice(6));}else if(District.state(s).hour===v){(s.districtLife||={...District.state(s)}).hour=v+1;}Planner.cancel(s,a);break;}case 'networkInvite':case 'networkFollow':case 'networkPost':case 'networkRepost':case 'networkJoin':case 'networkVerify':case 'networkReply':Network.act(s,cmd,v,pool);if(cmd==='networkReply')s.networkFocus=v.id;break;case 'sponsorSign':Commercial.sign(s,v);break;case 'sponsorAppear':Commercial.appear(s);break;case 'shopPitch':Commercial.pitch(s,String(v));break;case 'kitFile':Kit.file(s,pool,v);break;case 'kitExplain':Kit.explain(s,pool,v);break;case 'fileEntry':{const info=F.windowInfo(s,p.nation);require(!F.major(s,p.nation,info.year)||F.clubs(s,p.nation,info.year).length<20,'The league has reached its 20-club limit.');require(s.club?.owner&&s.day>=info.open&&s.day<=info.lock,'The entry window is not open.');require(s.entryFiled?.year!==info.year&&s.entries?.[info.year]?.name!==s.club.name,'Your league entry is already on file.');const squad=pool.filter(x=>s.roster.includes(x.id));require(squad.some(x=>x.pos==='GK')&&squad.filter(x=>x.pos!=='GK').length>=10,'Recruit one goalkeeper and ten outfield players first.');s.entryFiled={year:info.year,day:s.day,name:s.club.name};if(s.day===info.lock){(s.entries||={})[info.year]={nation:p.nation,name:s.club.name,ids:squad.map(p=>p.id)};mail('National FA','Application approved on deadline day. Your team is entered.');}else mail('National FA','Application received. Final squad checks take place on '+date(info.lock)+'.');break;}case 'requestFriendly':Field.request(s,v,pool);break;case 'bookFlight':{const [n,days]=String(v).split('|');Field.book(s,n,+days,pool);break;}case 'talentConnection':Talent.connection(s,String(v),pool,mail);break;case 'trainingGround':Talent.session(s,String(v),pool,mail);break;case 'kitColours':{const pal=Badge.PALETTE;const raw=Math.round(Number(v)||0),i=Math.max(-1,Math.min(pal.length-1,raw));if(!s.club)throw new Error('You have no club to colour');const before=s.club.primary||'';/* -1 is the club's own colours: the pair the badge is drawn from, straight out of the book */if(i<0){delete s.club.primary;delete s.club.secondary;}else{s.club.primary=pal[i][0];s.club.secondary=pal[i][1];}s.club.kitSet=s.day;if(before!==(s.club.primary||'')){try{const k=Badge.kit(s.club.name,s.club.primary?{primary:s.club.primary,secondary:s.club.secondary}:{});mail('District Voice',`${s.club.name} will wear ${k.shirt==s.club.primary?'those':'new'} colours from this week: shirts and shorts cut from the same two as the badge. The shop on the corner has the first run.`);}catch{}}break}
 case 'committeeAttend':(g.TLFounders||require('./founders-committee')).attend(s);break;case 'roomTalk' :Room.intervene(s,pool.filter(p=>s.roster.includes(p.id)),v);break;case 'kitScope':require(!v||Kit.current(s).some(r=>r.title===v),'Unknown filed list.');s.kitScope=v;break;case 'matchBoard':{const scope=Kit.current(s).find(r=>r.title===s.kitScope);const squad=pool.filter(p=>s.roster.includes(p.id));Boards.update(s,v,scope?squad.filter(p=>scope.numbers[p.id]):squad,squad);break;}case 'personalInvest':Enterprise.invest(s,v);break;case 'funding':Guide.funds(s,v);break;case 'neighbourChoice':Neighbour.act(s,v);break;case 'clubResign':Succ.leave(s,pool);refresh(s);break;case 'clubRestore':if(!Succ.restore(s,v))throw Error('Finish your current job before returning to an old club.');refresh(s);break;case 'promiseSelection':Memory.selection(s,v);break;case 'footballPromise':{const [n,id]=String(v).split('|');Memory.create(s,pool.find(p=>p.id===id),Number(n));break;}case 'bidReply':Market.bargain(s,v);break;case 'marketOrder':{const [kind,id]=String(v).split('|');require(Field.known(s,pool.find(x=>x.id===id)),'Travel there to scout this player first.');Market.order(s,pool.find(x=>x.id===id),pool,kind);break;}case 'contractOffer':{const [mode,id]=String(v).split('|');require(Field.known(s,pool.find(x=>x.id===id)),'Travel there to scout this player first.');const player=pool.find(p=>p.id===id);if(mode==='ask')Contracts.brief(s,player);else if(mode==='leave')Contracts.leave(s,player);else Contracts.offer(s,player,mode);break;}case 'staffApply':{StaffJob().apply(s,v);break;}case 'staffTake':{StaffJob().take(s,v);break;}case 'staffPush':{StaffJob().push(s);break;}case 'staffLeave':{StaffJob().leave(s);break;}case 'mailAllRead':{for(const m of s.mail||[])m.opened=true;break;}case 'careerRetire':Legacy.retire(s);Succ.retire(s,pool);break;case 'legacyMortality':Legacy.permission(s,v);break;case 'homeMove':case 'homeProperty':case 'familyGrow':case 'childSupport':Family.act(s,cmd,v);break;case 'houseIntro':case 'houseBacking':case 'houseText':case 'houseScene':case 'houseMeet':case 'houseCommit':case 'houseEnd':case 'houseDeposit':case 'houseBudget':House.act(s,cmd,v);break;case 'personChoice':People.act(s,pool,v);break;case 'districtTravel':{const bus=!s.neighbourhood?.car?.driving&&District.route(s,v).fare>0;District.act(s,cmd,v);if(bus)District.noticeGame(s,pool);House.encounter(s);break;}case 'districtWait':case 'districtMeet':case 'districtJob':case 'districtRest':case 'districtPractice':District.act(s,cmd,v);break;case 'shareBuy':case 'boardDividend':case 'estateMotion':case 'groundMotion':case 'directorOffer':Board.apply(s,cmd,v);break;case 'advance':require(!Planner.today(s),'Review today’s appointment in the calendar first.');require(!s.leagueSession,'Finish the match before advancing.');require(!(s.practice&&Y.season(s.day)!==Y.season(s.day+1)),'Finish your district practice before season turnover.');Press.matchday(s,s.day,district);Estate.gate(s,s.day);Memory.collect(s,s.day,(n,key,side)=>{const ids=district(n,s.day,false,key).starters?.[side]||[];if(s.preferredStarter&&ids.length===11){((s.promiseLineups||={})[s.day]||={})[s.club.name]=ids;}return ids;});Kit.seal(s,pool);roomMatchday(s);try{(g.TLLeagueMatchday||require('./league-matchday')).absent(s);}catch{}s.day++;try{(g.TLPreSeason||require('./pre-season')).morning(s);}catch{}try{(g.TLCareerPath||require('./career-path')).morning(s);}catch{}try{StaffJob().morning(s);}catch{}try{(g.TLFounders||require('./founders-committee')).morning(s);}catch{}try{Commercial.morning(s);}catch{}try{Press.pressRun(s,mail);}catch{}try{(g.TLEvents||require('./event-deck')).morning(s);}catch{}Legacy.morning(s);District.morning(s);if(s.worldVersion)Consortium.morning(s,Succ.countries(s,nations),mail);Planner.wake(s);if(s.legacy.status!=='Memorial')House.morning(s);refresh(s);Press.beforeMatch(s);break;
  case 'bookDiary':case 'shift':case 'family':case 'date':{const task=cmd==='bookDiary'?v.task:cmd,due=cmd==='bookDiary'?v.day:s.day+1;require(['shift','family','date'].includes(task)&&Number.isInteger(due)&&due>s.day,'Choose a future day.');require(!s.plans.some(x=>x.kind==='diary'&&x.due===due),'You already have plans that day.');if(task==='date'){require(s.cash>=20,'A night out costs L20.');s.cash-=20;}queue('diary',task,due-s.day);if(task!=='shift')House.book(s,s.plans.at(-1));break;}
  case 'deposit':{const amount=Number(v||100);require(Number.isSafeInteger(amount)&&amount>0&&s.cash>=amount,'Choose a contribution within your personal balance.');s.cash-=amount;s.fund+=amount;break;}
@@ -34711,7 +35307,7 @@ const CV_JOB_NOTES={Unemployed:'No club, no salary. You begin with time on your 
  'Community coach':'Years on local pitches, and a licence to build.'};
 let cvTab='preset',cvSection='personal';
 function cvCountry(name){return W.atlas.countries.find(c=>c.name===name)||W.atlas.countries[0];}
-function cvPlaces(name){return (cvCountry(name).places||[]).map(x=>x.name);}
+function cvPlaces(name){const c=cvCountry(name);return (c.settlements||c.places||[]).map(x=>x.name);}
 function cvAge(){const b=p.dob||{d:14,m:3,y:1998},now=new Date(Date.UTC(2026,6,1));let a=now.getUTCFullYear()-b.y;const m=now.getUTCMonth()+1;if(m<b.m||(m===b.m&&now.getUTCDate()<b.d))a--;return a;}
 function cvSeed(){
  p.lang=p.lang||cvTongue(p.nation);
@@ -41013,7 +41609,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     const c = colours(s);
     const crest = safe(() => (g.TLClubCrest || require('./club-crest')), null);
     if (!crest) return { shirt: c.primary, shorts: '#12100f', socks: '#12100f', trim: c.secondary, collar: c.secondary, number: '#f8f3e7' };
-    return crest.kit(s.club?.name || s.name || 'Club', { primary: c.primary, secondary: c.secondary, ...opts });
+    return crest.kit(s.club?.name || s.name || 'Club', { ...(c.source === 'chosen' ? { primary: c.primary, secondary: c.secondary } : {}), ...opts });
   }
   function swatch(hex, label) {
     return `<span class="chb-swatch" style="--sw:${esc(hex)}" title="${esc(label)}"><i></i></span>`;
@@ -41032,8 +41628,11 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
   function kitCard(s) {
     const c = colours(s), k = kitOf(s);
     const pal = safe(() => (g.TLClubCrest || require('./club-crest')).PALETTE, []) || [];
-    const picked = pal.findIndex((p) => p[0] === c.primary);
-    const where = c.source === 'chosen' ? 'Your choice' : 'Drawn from the badge';
+    /* the first swatch is always the club's own pair, so a manager can hand the badge its colours
+       back after trying something else */
+    const own = safe(() => (g.TLClubCrest || require('./club-crest')).design(s.club?.name || s.name || 'Club'), null);
+    const picked = own && c.primary === own.primary && c.secondary === own.secondary ? -1 : pal.findIndex((p) => p[0] === c.primary);
+    const where = c.source === 'chosen' && picked >= 0 ? 'Your choice' : 'The club\'s own colours';
     return `<section class="chb-card chb-kit">
       <header class="chb-card-head"><h3>${ico('shirt')}Colours</h3></header>
       <div class="chb-kit-body">${shirtArt(k)}
@@ -41043,7 +41642,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
         </div>
       </div>
       <div class="chb-kit-picks" role="group" aria-label="Club colours">
-        ${pal.map((p, i) => `<button type="button" class="chb-kit-pick" data-life="kitColours" data-v="${i}" aria-pressed="${i === picked ? 'true' : 'false'}" title="${esc(`Colours ${i + 1}`)}"><i style="--a:${p[0]};--b:${p[1]}"></i></button>`).join('')}
+        ${own ? `<button type="button" class="chb-kit-pick" data-life="kitColours" data-v="-1" aria-pressed="${picked === -1 ? 'true' : 'false'}" title="Club colours"><i style="--a:${own.primary};--b:${own.secondary}"></i></button>` : ''}${pal.map((p, i) => `<button type="button" class="chb-kit-pick" data-life="kitColours" data-v="${i}" aria-pressed="${i === picked ? 'true' : 'false'}" title="${esc(`Colours ${i + 1}`)}"><i style="--a:${p[0]};--b:${p[1]}"></i></button>`).join('')}
       </div>
       <p class="chb-kit-foot">Changing them changes the badge on every screen, the kit on the pitch and the collar in your own portrait. Nothing else needs setting.</p>
     </section>`;
@@ -41158,7 +41757,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     const c = colours(s);
     const name = s.club?.name || s.name || 'Club';
     let art;
-    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, { primary: c.primary, secondary: c.secondary, compact: size !== 'lg' }); }
+    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, { ...(c.source === 'chosen' ? { primary: c.primary, secondary: c.secondary } : {}), compact: size !== 'lg' }); }
     catch { art = `<b>${esc(initials(name))}</b>`; }
     return `<span class="chb-crest${size === 'lg' ? ' is-lg' : ''}" aria-hidden="true">${art}</span>`;
   }

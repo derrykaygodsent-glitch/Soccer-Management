@@ -462,7 +462,7 @@ const CV_JOB_NOTES={Unemployed:'No club, no salary. You begin with time on your 
  'Community coach':'Years on local pitches, and a licence to build.'};
 let cvTab='preset',cvSection='personal';
 function cvCountry(name){return W.atlas.countries.find(c=>c.name===name)||W.atlas.countries[0];}
-function cvPlaces(name){return (cvCountry(name).places||[]).map(x=>x.name);}
+function cvPlaces(name){const c=cvCountry(name);return (c.settlements||c.places||[]).map(x=>x.name);}
 function cvAge(){const b=p.dob||{d:14,m:3,y:1998},now=new Date(Date.UTC(2026,6,1));let a=now.getUTCFullYear()-b.y;const m=now.getUTCMonth()+1;if(m<b.m||(m===b.m&&now.getUTCDate()<b.d))a--;return a;}
 function cvSeed(){
  p.lang=p.lang||cvTongue(p.nation);

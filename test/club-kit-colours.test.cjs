@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Crest = require('../src/club-crest');
+const BOOK = require('../src/world-crests');
 const Hub = require('../src/club-hub');
 const W = require('../src/manager-life');
 
@@ -54,9 +55,18 @@ test('changing the colours is one command, and everything follows it', () => {
   /* and it is written into the markup the button lives in */
   const html = Hub.kitCard(after);
   assert.match(html, /data-life="kitColours"/);
-  assert.equal((html.match(/data-life="kitColours"/g) || []).length, Crest.PALETTE.length);
+  /* one swatch per palette pair, plus the club's own colours at -1 so a manager can hand them back */
+  assert.equal((html.match(/data-life="kitColours"/g) || []).length, Crest.PALETTE.length + 1);
+  assert.match(html, /data-life="kitColours" data-v="-1"/);
   assert.match(html, new RegExp(after.club.primary));
   assert.match(html, /aria-pressed="true"/);
+  /* handing the badge its own colours back clears the override */
+  const restored = W.act(before, 'kitColours', -1);
+  assert.equal(restored.club.primary, undefined, 'the chosen primary is gone');
+  assert.equal(restored.club.secondary, undefined, 'and the chosen secondary with it');
+  const own = Crest.design('Kyoto Sanga');
+  assert.equal(Hub.kitOf(restored).shirt, Crest.kit('Kyoto Sanga').shirt, 'the shirt is the badge again');
+  assert.equal(own.primary, BOOK.CRESTS['Kyoto Sanga'][0]);
   /* a career with no club cannot colour one */
   assert.throws(() => W.act({ ...before, club: undefined }, 'kitColours', 1), /no club to colour/);
   /* an out-of-range index clamps rather than throwing */

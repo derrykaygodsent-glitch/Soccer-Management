@@ -1,6 +1,6 @@
 /* An orientation layer over canonical names; no new IDs or career state. */
 (function(g){'use strict';const world=g.TLMeridian||require('./meridian'),regions=world.countries,esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const rows=regions.flatMap(c=>[{type:'Country',name:c.name,c,t:null},...c.places.flatMap(t=>[{type:t.capital?'Capital city':'Settlement',name:t.name,c,t},...c.members.filter(m=>m.home===t.id).map(m=>({type:'Football club',name:m.name,c,t}))])]);
+const rows=regions.flatMap(c=>[{type:'Country',name:c.name,c,t:null},...[...c.places,...(c.towns||[])].flatMap(t=>[{type:t.capital?'Capital city':'Settlement',name:t.name,c,t},...c.members.filter(m=>m.home===t.id).map(m=>({type:'Football club',name:m.name,c,t}))])]);
 function search(q){const needle=norm(q.trim());return needle?rows.filter(r=>norm(r.name).includes(needle)||r.type==='Country'&&r.c.code.toLowerCase()===needle).sort((a,b)=>Number(norm(b.name)===needle)-Number(norm(a.name)===needle)):[];}
 /* Each nation's flag is drawn from its own spec: bands, a canton and one emblem.
    The audit at the bottom of this block is the point: a flag that puts a black star on a black

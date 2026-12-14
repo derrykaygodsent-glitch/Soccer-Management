@@ -35,12 +35,45 @@ test('every club plays at home in a settlement of its own nation', () => {
 
 test('the world keeps its shape: twenty nations, every club unique, no phantom places', () => {
   assert.equal(atlas.countries.length, 20);
-  const places = atlas.countries.flatMap(c => c.places.map(p => p.name));
-  assert.equal(new Set(places).size, places.length, 'settlements are unique across the world');
+  const ids = atlas.countries.flatMap(c => c.settlements.map(p => p.id));
+  assert.equal(new Set(ids).size, ids.length, 'settlement ids are unique across the world');
+  for (const country of atlas.countries) {
+    /* one Córdoba in Spain and one in Argentina is the world being the world: names must be
+       unique inside a nation, not across continents. */
+    const names = country.settlements.map(p => p.name);
+    assert.equal(new Set(names).size, names.length, `${country.name} names each settlement once`);
+  }
   const clubs = atlas.countries.flatMap(c => c.members.map(m => m.name));
   assert.equal(new Set(clubs).size, clubs.length, 'club names stay unique');
-  const ids = atlas.countries.flatMap(c => c.members.map(m => m.id));
-  assert.equal(new Set(ids).size, ids.length, 'club ids stay unique');
+  const clubIds = atlas.countries.flatMap(c => c.members.map(m => m.id));
+  assert.equal(new Set(clubIds).size, clubIds.length, 'club ids stay unique');
+});
+
+/* The reference list is a GeoNames extract, not the whole atlas of the world: real towns such as
+   Obuasi, Gifu or Reggio Emilia are missing from it. So the towns are checked for recognition in
+   bulk, and the football towns the game cannot do without are named one by one. */
+test('the map carries the football towns as well as the grounds: Obuasi, Tamale, Norwich', () => {
+  let total = 0, recognised = 0;
+  const unknown = [];
+  for (const country of atlas.countries) {
+    assert.ok(country.towns.length >= 10, `${country.name} lists its other towns (${country.towns.length})`);
+    assert.equal(country.settlements.length, country.places.length + country.towns.length);
+    /* a town is never a second copy of a city that already has a ground */
+    const norm = name => name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const cities = new Set(country.places.map(p => norm(p.name)));
+    for (const town of country.towns) {
+      assert.equal(town.club, null, `${town.name} hosts no club of the twenty`);
+      assert.ok(!cities.has(norm(town.name)), `${town.name} is not doubled`);
+      total += 1;
+      if (gazetteer.hit(town.name)) recognised += 1; else unknown.push(town.name);
+    }
+  }
+  assert.ok(recognised / total > 0.9, `${recognised} of ${total} towns are in the gazetteer; outside it: ${unknown.join(', ')}`);
+  const town = code => atlas.byName[code].towns.map(t => t.name);
+  for (const name of ['Obuasi', 'Tamale', 'Cape Coast', 'Sekondi', 'Techiman', 'Bolgatanga']) assert.ok(town('Ghana').includes(name), `Ghana's map names ${name}`);
+  for (const name of ['Norwich', 'Ipswich', 'Hull', 'Oxford', 'Preston', 'Blackpool']) assert.ok(town('England').includes(name), `England's map names ${name}`);
+  assert.equal(atlas.byName.Ghana.places.find(p => p.name === 'Obuasi'), undefined, 'Obuasi is a town on the map, not a club city');
+  assert.ok(atlas.byName.Ghana.towns.find(t => t.name === 'Obuasi'), 'Obuasi is on the map');
 });
 
 test('every division is a real-sized league of eighteen to twenty clubs', () => {

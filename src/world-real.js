@@ -344,7 +344,11 @@
     EGY: ['Egypt Cup', 'Egyptian Super Cup', 'League Cup'], KEN: ['FKF Cup', 'Super Cup', 'Super Eight'],
   };
 
-  const world = { version: '4.0', NATIONS: NATIONS_ALL, DERBIES, CONTINENTS, CUPS, LEAGUES };
+  /* The clubs' own colours, badge habits and the football towns around them (`world-crests.js`). */
+  const extras = g.TLWorldCrests || require('./world-crests');
+
+  const world = { version: '4.0', NATIONS: NATIONS_ALL, DERBIES, CONTINENTS, CUPS, LEAGUES,
+    CRESTS: extras.CRESTS, TOWNS: extras.TOWNS };
   g.TLWorldReal = world;
   if (typeof module !== 'undefined') module.exports = world;
 })(typeof window === 'undefined' ? globalThis : window);

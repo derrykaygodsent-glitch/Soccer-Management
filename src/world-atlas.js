@@ -22,12 +22,14 @@
   const NATIONS = REAL.NATIONS;
 
   const continents = REAL.CONTINENTS.map(([name, identity, competition]) => ({ name, identity, competition }));
+  /* two spellings of one town (İzmir and Izmir, São Paulo and Sao Paulo) are one place */
+  const placeKey = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
   const slug = s => String(s).toLowerCase().replaceAll(' ', '-').replace(/[^a-z0-9-]/g, '');
 
   /* A club line is "Club Name|City". Places are made from the clubs themselves, so every place has
      a club and no club is invented to fill a table. */
   const countries = NATIONS.map(([code, name, adjective, continent, flag, capital, association, clubs, tribes, derby]) => {
-    const byCity = new Map(), places = [], members = [];
+    const byCity = new Map(), byKey = new Map(), places = [], members = [];
     for (const line of clubs) {
       const cut = line.lastIndexOf('|');
       const clubName = line.slice(0, cut).trim(), city = line.slice(cut + 1).trim();
@@ -35,14 +37,26 @@
       if (!place) {
         place = { id: code + '-' + slug(city), name: city, capital: city === capital, club: null };
         byCity.set(city, place);
+        byKey.set(placeKey(city), place);
         places.push(place);
       }
       const member = { id: code + '-' + slug(clubName), name: clubName, home: place.id };
       if (!place.club) place.club = member;
       members.push(member);
     }
+    /* The rest of the country: the football towns that do not host one of the twenty (Obuasi,
+       Tamale, Cape Coast, Norwich, Málaga). They are settlements on the map and in the field
+       guide, with no club of ours - a place is allowed to be a place. */
+    const towns = [];
+    for (const town of (REAL.TOWNS && REAL.TOWNS[code]) || []) {
+      const key = placeKey(town);
+      if (byKey.has(key)) continue;
+      const place = { id: code + '-' + slug(town), name: town, capital: false, club: null };
+      byKey.set(key, place);
+      towns.push(place);
+    }
     return {
-      code, name, adjective, continent, capital, places, flag, association,
+      code, name, adjective, continent, capital, places, towns, settlements: places.concat(towns), flag, association,
       tribes: tribes.map(([tribe, given, family]) => [tribe, String(given).split(/\s+/), String(family).split(/\s+/)]),
       members,
       cups: REAL.CUPS[code] || [],

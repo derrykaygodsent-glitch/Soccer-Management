@@ -35,6 +35,10 @@
   };
   const LIGHT = '#fbf6ec';
   const DARK = '#141010';
+  const contrast = (a, b) => {
+    const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum(a), lum(b));
+    return (hi + 0.05) / (lo + 0.05);
+  };
   const inkOn = (bg, prefer) => (prefer && Math.abs(lum(bg) - lum(prefer)) > 0.3 ? prefer : lum(bg) > 0.28 ? DARK : LIGHT);
 
   /* ---------- block capitals: strokes in a 10 wide x 14 tall box ---------- */
@@ -130,12 +134,46 @@
     chief: alt => `<rect x="0" y="0" width="64" height="12" fill="${alt}"/>`,
   };
 
-  /* Marks are drawn in a 24 x 24 box. */
+  /* Marks are drawn in a 24 x 24 box. One charge, one ink: the shapes a badge is built around -
+     the cannon of Arsenal, the porcupine of Asante Kotoko, the ship of Manchester United. */
   const MARKS = {
-    ball: ink => `<circle cx="12" cy="12" r="11" fill="${ink}"/><path d="M12 5.6l5.6 4.1-2.1 6.6H8.5L6.4 9.7Z" fill="#00000038"/><g fill="none" stroke="#00000033" stroke-width="1.1"><path d="M12 1v4.6M1 12h5.4M17.6 12H23M6.4 9.7 2.2 8.6M17.6 9.7l4.2-1.1M8.5 16.3 6 20.2M15.5 16.3l2.5 3.9"/></g>`,
+    /* a football drawn in one ink: the seams are the drawing, so it works on a pale boss and on a
+       dark roundel alike */
+    ball: ink => `<g fill="none" stroke="${ink}" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.4"/><path d="M12 4.4 18 9.2l-2.3 7.4H8.3L6 9.2Z"/><path d="M12 1.4v3M1.4 12h4.6M17.6 9.2h5M8.3 16.6l-3.1 3.6M15.7 16.6l3.1 3.6M12 22.6v-3"/></g>`,
     star: ink => `<path d="M12 1.6 15 8.9l7.7.6-5.9 5.1 1.8 7.5L12 18.1l-6.6 4 1.8-7.5-5.9-5.1 7.7-.6Z" fill="${ink}"/>`,
     crescent: ink => `<path d="M15.4 2.4a10.5 10.5 0 1 0 0 19.2 11.9 11.9 0 1 1 0-19.2Z" fill="${ink}"/>`,
     ballLine: ink => `<g fill="none" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"><circle cx="12" cy="12" r="9.4"/><path d="M12 4.4 18 9.2l-2.3 7.4H8.3L6 9.2Z"/></g>`,
+    cannon: ink => `<g fill="${ink}"><rect x="2" y="8.4" width="13" height="4.4" rx="1.6"/><circle cx="7.6" cy="16.2" r="3.4"/><rect x="14" y="6.4" width="3.6" height="8.4" rx="1.2"/><path d="M5.6 8.4 8.6 4h4.2l-2.2 4.4Z"/></g>`,
+    ship: ink => `<g fill="${ink}"><path d="M2 14.6h20l-3.2 5.6H5.2Z"/><rect x="11.1" y="2.4" width="1.9" height="12.2"/><path d="M13.4 4h6.2l-6.2 4.4ZM10.6 5.8H4.6l6 4.2Z"/></g>`,
+    castle: ink => `<path d="M3 21V9.4h2.6V6h2.4v3.4h2.4V6h3.2v3.4h2.4V6H19v3.4h2V21Z" fill="${ink}"/>`,
+    tower: ink => `<g fill="${ink}"><path d="M6.4 8 12 2.4 17.6 8Z"/><rect x="8.4" y="8" width="7.2" height="13"/></g>`,
+    rose: ink => `<g fill="${ink}"><circle cx="12" cy="12" r="4.2"/><g fill="none" stroke="${ink}" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.6c2.4 0 3.8 1.8 3.2 3.8M12 21.4c-2.4 0-3.8-1.8-3.2-3.8M2.6 12c0-2.4 1.8-3.8 3.8-3.2M21.4 12c0 2.4-1.8 3.8-3.8 3.2M5.2 5.2c1.7-1.7 3.9-.9 4.6.9M18.8 18.8c-1.7 1.7-3.9.9-4.6-.9M18.8 5.2c1.7 1.7.9 3.9-.9 4.6M5.2 18.8c-1.7-1.7-.9-3.9.9-4.6"/></g></g>`,
+    tree: ink => `<g fill="${ink}"><rect x="10.7" y="12" width="2.6" height="9"/><path d="M12 2.4 5.2 12h13.6ZM12 6.6 7.4 13.4h9.2Z"/></g>`,
+    palm: ink => `<g fill="${ink}"><rect x="11.2" y="10" width="1.8" height="11"/><path d="M12 3c3-1 6 .4 7.4 3-3-1.4-5.4-.8-7.4 1-2-1.8-4.4-2.4-7.4-1C6 3.4 9 2 12 3Z"/></g>`,
+    crown: ink => `<path d="M3 18.4h18l-1.7-9.6-4.5 4.1L12 4.6l-2.8 8.3-4.5-4.1Z" fill="${ink}"/>`,
+    cockerel: ink => `<g fill="${ink}"><path d="M9.2 3.4c1 0 1.8.8 1.8 1.8 0 .5-.2 1-.5 1.3l3.3 2.4-3.5.8 2.6 4.6-3.2-.8-1.6 3.3-1.4-3.3-3 .8 2.4-4.6-3.3-1 3.4-2.4c-.3-.4-.4-.8-.4-1.3 0-1 .8-1.8 1.8-1.8Z"/><path d="M9.2 12.6c2.6 0 4.4 1.6 4.4 4 0 2.6-2 4.6-4.4 4.6s-4.4-2-4.4-4.6c0-2.4 1.8-4 4.4-4Z" opacity=".55"/></g>`,
+    bird: ink => `<path d="M2 13.6c4 1.2 6.4-.8 8.4-3C12.4 8.6 14.4 5.6 17.4 5.6c2.6 0 4.2 1.8 4.2 4 0 3.2-2.2 5.2-5.4 5.2l3.2 4.4-4.4-1.2-2 3.4-.9-3.6-4.3 1 1.1-3.2C6 15.6 3.8 15 2 13.6Z" fill="${ink}"/>`,
+    lion: ink => `<g fill="${ink}"><path d="M12 3l2 1.6 2.6-.6 1 2.6 2.4 1.4-.8 2.6.8 2.6-2.4 1.4-1 2.6-2.6-.6L12 21l-2-1.6-2.6.6-1-2.6L4 15.4l.8-2.6L4 10.2l2.4-1.4 1-2.6 2.6.6Z"/><circle cx="12" cy="12" r="3.9"/></g>`,
+    wolf: ink => `<path d="M12 2.6l4.2 3.2 4.2-.6-2.2 4.6 2.2 3.4-3.6 1-1.8 5.2-3-3-3 3L7.2 14.2 3.6 13.2l2.2-3.4L3.6 5.2l4.2.6Z" fill="${ink}"/>`,
+    eagle: ink => `<path d="M12 3.6c1.5 0 2.3 1 2.5 2.3l7.3 2.5-5.2 2.1 3.1 3.6-4.6-.6L12 20.4l-3.1-6.9-4.6.6 3.1-3.6-5.2-2.1 7.3-2.5c.2-1.3 1-2.3 2.5-2.3Z" fill="${ink}"/>`,
+    bull: ink => `<path d="M3.6 5.6c0 3.4 2.2 5.6 4.6 6.2v2.4c0 3.2 1.7 5.2 3.8 5.2s3.8-2 3.8-5.2v-2.4c2.4-.6 4.6-2.8 4.6-6.2l-2.4 1.2-1.2 2.6-2.2-1.4H9.4L7.2 9.4 6 6.8Z" fill="${ink}"/>`,
+    dragon: ink => `<path d="M3 18.6c3.4.5 5.6-1 6.6-3.2l-2.2-1 1.1-3.3-3.3.7 2.2-4 4.4.7 1.1-3.4 3.3 2.3 4.4-1.1-1.1 3.3 2.2 3.3-3.3 1.1 1.1 3.3-4.4-1.1-2.2 4.4-2.2-3.3Z" fill="${ink}"/>`,
+    porcupine: ink => `<path d="M12 2.4l1.5 3.1 2.7-2.1-.7 3.4 3.2-1.1-.7 3.3 3.3-.4-1.7 2.9 3.3.6-2.6 2.2 2.6 2.2-3.3.6 1.7 2.9-3.3-.4.7 3.3-3.2-1.1.7 3.4-2.7-2.1L12 21.6l-1.5-3.5-2.7 2.1.7-3.4-3.2 1.1.7-3.3-3.3.4 1.7-2.9L2 10.5l2.6-2.2L2 6.1l3.3-.6-1.7-2.9 3.3.4-.7-3.3 3.2 1.1-.7-3.4 2.7 2.1Z" fill="${ink}"/>`,
+    elephant: ink => `<path d="M4 17.6c0-5.4 3.2-9.6 8.4-9.6 4.2 0 6.6 2.2 6.6 5.4v3l2 1v3.2h-3.2l-1-3.2h-2.2l1 3.2h-2.2l-1-3.2H8.4l-1.2 3.2H4Z" fill="${ink}"/>`,
+    horse: ink => `<path d="M6 21V11l3-5.4 1.6 1.6L12 4l2.6 3.6L18 9l1.4 4-2.4-.6-1.4 2.2V21h-3v-4.4h-2.2V21Z" fill="${ink}"/>`,
+    mountain: ink => `<path d="M1.6 20.4 9 6.8l4.2 7.4 2-3.2 5.2 9.4Z" fill="${ink}"/>`,
+    sun: ink => `<g fill="${ink}"><circle cx="12" cy="12" r="5"/><g stroke="${ink}" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.6v3M12 19.4v3M1.6 12h3M19.4 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M19.2 4.8l-2.1 2.1M6.9 17.1l-2.1 2.1"/></g></g>`,
+    wave: ink => `<g fill="${ink}"><path d="M1.4 9.6c2.8-2.8 4.6-2.8 7.4 0s4.6 2.8 7.4 0 4.4-2.8 6.4-.6v4c-2-2.2-3.6-2.2-6.4.6s-4.6 2.8-7.4 0-4.6-2.8-7.4 0Z"/><path d="M1.4 16c2.8-2.8 4.6-2.8 7.4 0s4.6 2.8 7.4 0 4.4-2.8 6.4-.6v3.4c-2-2.2-3.6-2.2-6.4.6s-4.6 2.8-7.4 0-4.6-2.8-7.4 0Z"/></g>`,
+    anchor: ink => `<g fill="none" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="4.4" r="2.2"/><path d="M12 6.6v13.8M7.4 12h9.2M4.4 13.6c.6 4 3.6 6.4 7.6 6.4s7-2.4 7.6-6.4"/></g>`,
+    key: ink => `<g fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"><circle cx="7.2" cy="7.2" r="4.2"/><path d="M10.2 10.2 20.2 20.2M16.6 16.6l2.4-2.4M13.4 13.4l2.4-2.4"/></g>`,
+    hammer: ink => `<g fill="${ink}"><rect x="10.4" y="9" width="3.2" height="13" rx="1"/><path d="M4 4h11.2c2.8 0 4.8 1.4 4.8 3.4S18.6 11 15.6 11H9.2l-1.4-2.6h7.4c1 0 1.6-.4 1.6-1s-.6-1-1.6-1H4Z"/></g>`,
+    flame: ink => `<path d="M12 2.2c3.2 4.2 6 5.4 6 9.4a6 6 0 0 1-12 0c0-3 2-4.2 3.2-6.2.8 2 1.6 2.6 2.8 3.2 0-2.2 0-4.4 0-6.4Z" fill="${ink}"/>`,
+    arrow: ink => `<g fill="${ink}"><rect x="2.6" y="10.6" width="13" height="2.8" rx="1"/><path d="M14.6 5.8 21.6 12l-7 6.2Z"/></g>`,
+    cross: ink => `<path d="M9.7 2h4.6v7.7H22v4.6h-7.7V22H9.7v-7.7H2V9.7h7.7Z" fill="${ink}"/>`,
+    spear: ink => `<g fill="${ink}"><rect x="11.1" y="6.4" width="1.8" height="15.2" rx=".8"/><path d="M12 1.4 15.4 8h-6.8Z"/></g>`,
+    drum: ink => `<g fill="${ink}"><ellipse cx="12" cy="7" rx="8" ry="3.2"/><path d="M4 7v9.4c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V7c0 1.8-3.6 3.2-8 3.2S4 8.8 4 7Z"/></g>`,
+    boot: ink => `<path d="M3 6.4h6l1 5.8 6 2c3 1 5 2 5 4v2.4H3Z" fill="${ink}"/>`,
+    starLine: ink => `<path d="M12 2.4 15.2 9l7.2.6-5.5 4.8 1.7 7.1L12 17.6 5.4 21.5l1.7-7.1L1.6 9.6 8.8 9Z" fill="none" stroke="${ink}" stroke-width="2"/>`,
   };
 
   const GLYPH_OK = ch => ch === ' ' || Object.hasOwn(G, ch.toUpperCase());
@@ -159,22 +197,50 @@
     ['#1f4d2b', '#f4f0d0'], ['#2b2b6b', '#f2d98d'], ['#8a2f4a', '#ffe6ee'], ['#0d3a4d', '#ffe9b8'],
     ['#6a1b4d', '#ffe8f3'], ['#123c6b', '#f4d9a0'], ['#3d5c1f', '#f7f2d6'], ['#7a2140', '#ffeede']];
 
+  /* The real clubs carry their own colours and charges (`world-crests.js`): a cannon for Arsenal,
+     a porcupine for Asante Kotoko, blue and white stripes for Athletic. Anything not in that book
+     (a created club, a rival the player invents) still gets a stable design from the name. */
+  let crestBook = null;
+  function crestOf(name) {
+    if (crestBook === null) {
+      const src = (typeof g !== 'undefined' && g.TLWorldCrests) || (typeof require === 'function' ? safeRequire() : null);
+      crestBook = (src && src.CRESTS) || {};
+    }
+    const row = crestBook[String(name || '')];
+    return Array.isArray(row) ? row : null;
+  }
+  function safeRequire() {
+    try { return require('./world-crests.js'); } catch (e) { return null; }
+  }
+
   function design(name, opts = {}) {
     const h = hash(name);
+    const real = crestOf(name);
     const pair = PALETTE[h % PALETTE.length];
-    const primary = opts.primary || pair[0];
-    const secondary = opts.secondary || pair[1];
+    const primary = opts.primary || (real && real[0]) || pair[0];
+    const secondary = opts.secondary || (real && real[1]) || pair[1];
     /* one colour has to be clearly darker than the other, or the badge turns to mush */
     let dark = primary, light = secondary;
     if (lum(dark) > lum(light)) [dark, light] = [light, dark];
-    if (lum(dark) > 0.42) dark = mix(dark, '#0b0709', 0.55);
-    if (lum(light) < 0.55) light = mix(light, '#ffffff', 0.55);
-    /* a washed-out pair reads as cardboard: give the light colour a little more life */
-    if (Math.abs(rgb(light)[0] - rgb(light)[2]) < 12 && Math.abs(rgb(light)[1] - rgb(light)[2]) < 12) light = '#f7efdf';
-    const shapeKey = opts.shape || ['roundel', 'shield', 'shield', 'roundel', 'shield', 'pennant', 'roundel', 'shield', 'banner', 'shield'][(h >>> 3) % 10];
-    const pattern = PATTERNS[opts.pattern] ? opts.pattern : ['solid', 'solid', 'halvesV', 'quarters', 'hoops', 'stripes', 'solid', 'sash'][(h >>> 7) % 8];
-    const wantsMark = ['shield', 'pennant', 'banner'].includes(shapeKey) ? (h >>> 11) % 10 < 5 : false;
-    const markKey = opts.glyph || !wantsMark ? null : ['star', 'ball', 'crescent'][(h >>> 13) % 3];
+    /* the book's own pair (or a manager who happened to pick exactly it) is worn faithfully */
+    const faithful = !!real && (!opts.primary || opts.primary === real[0]) && (!opts.secondary || opts.secondary === real[1]);
+    if (faithful) {
+      /* A real club keeps its own colours, but a badge still has to read. Claret beside navy
+         (Barcelona) or sky beside white (Lazio) keeps the field and swaps the ink for a neutral:
+         a pale shield takes dark lettering, a deep one takes cream. */
+      if (contrast(dark, light) < 3.2) light = inkOn(dark);
+      if (contrast(dark, light) < 3.2) { dark = mix(dark, '#0b0709', 0.4); light = inkOn(dark); }
+    } else {
+      if (lum(dark) > 0.42) dark = mix(dark, '#0b0709', 0.55);
+      if (lum(light) < 0.55) light = mix(light, '#ffffff', 0.55);
+      /* a washed-out pair reads as cardboard: give the light colour a little more life */
+      if (Math.abs(rgb(light)[0] - rgb(light)[2]) < 12 && Math.abs(rgb(light)[1] - rgb(light)[2]) < 12) light = '#f7efdf';
+    }
+    const shapeKey = opts.shape || (real && SHAPES[real[2]] && real[2]) || ['roundel', 'shield', 'shield', 'roundel', 'shield', 'pennant', 'roundel', 'shield', 'banner', 'shield'][(h >>> 3) % 10];
+    const pattern = (opts.pattern && PATTERNS[opts.pattern] && opts.pattern) || (real && PATTERNS[real[3]] && real[3]) || ['solid', 'solid', 'halvesV', 'quarters', 'hoops', 'stripes', 'solid', 'sash'][(h >>> 7) % 8];
+    const realMark = real && MARKS[real[4]] ? real[4] : null;
+    const wantsMark = realMark ? true : ['shield', 'pennant', 'banner'].includes(shapeKey) ? (h >>> 11) % 10 < 5 : false;
+    const markKey = opts.glyph ? null : realMark || (!wantsMark ? null : ['star', 'ball', 'crescent'][(h >>> 13) % 3]);
     return {
       name: String(name || 'Club'),
       primary, secondary, dark, light,
@@ -216,18 +282,28 @@
       if (d.ring.length >= 3 && !d.compact) boxes.push(ringWord(d.ring, ringInk, x, y, r - 4.3, 4.8, -152, -28));
       boxes.push(`<circle cx="${x}" cy="${y}" r="${inner}" fill="${d.light}"/>`);
       boxes.push(`<circle cx="${x}" cy="${y}" r="${inner}" fill="none" stroke="${d.dark}" stroke-width="1.5"/>`);
-      boxes.push(word(letters, d.field, x, y + 0.4, inner * (letters.length > 1 ? 0.8 : 1.04), letters.length > 1 ? 0.8 : 0));
+      if (d.mark && !d.glyph && !d.compact) {
+        /* the charge sits in the middle of the roundel; the club's letters ride the ring around it */
+        const size = inner * 1.55;
+        boxes.push(`<g transform="translate(${(x - size / 2).toFixed(2)} ${(y - size / 2 + 0.4).toFixed(2)}) scale(${(size / 24).toFixed(3)})">${MARKS[d.mark](d.field)}</g>`);
+      } else {
+        boxes.push(word(letters, d.field, x, y + 0.4, inner * (letters.length > 1 ? 0.8 : 1.04), letters.length > 1 ? 0.8 : 0));
+      }
     } else {
       const band = shape.band;
       boxes.push(`<path d="${shape.outer}" fill="${rim}"/>`);
       boxes.push(`<g transform="translate(32 36) scale(0.945) translate(-32 -36)"><path d="${shape.outer}" fill="${d.dark}"/><g clip-path="url(#${d.id})">${paint}</g><path d="${shape.outer}" fill="none" stroke="${d.light}" stroke-opacity=".33" stroke-width="2.2"/></g>`);
       /* the band: flat light strip, thin dark keylines, letters in the dark colour */
       boxes.push(`<g clip-path="url(#${d.id})"><rect x="0" y="${band.y}" width="64" height="${band.h}" fill="${d.light}"/><rect x="0" y="${band.y}" width="64" height="1.6" fill="${d.dark}" fill-opacity=".55"/><rect x="0" y="${band.y + band.h - 1.6}" width="64" height="1.6" fill="${d.dark}" fill-opacity=".55"/></g>`);
+      /* The charge sits on a light boss above the band, so it reads whether the field under it is
+         solid, striped or halved: a castle on black-and-white stripes is a castle, not a gap. */
       const markAbove = d.mark && !d.glyph && !d.compact;
       if (markAbove) {
-        const top = 5, room = band.y - top - 3.4;
-        const size = Math.max(9, Math.min(18, room));
-        boxes.push(`<g transform="translate(${(32 - size / 2).toFixed(2)} ${(top + (room - size) / 2 + 0.8).toFixed(2)}) scale(${(size / 24).toFixed(3)})">${MARKS[d.mark](d.light)}</g>`);
+        const top = 4.6, room = band.y - top;
+        const size = Math.max(9, Math.min(19, room)), cx = 32, cy = top + room / 2 + 0.2;
+        const plate = Math.min(size * 0.6, room / 2 + 1.2);
+        boxes.push(`<g clip-path="url(#${d.id})"><circle cx="${cx}" cy="${cy.toFixed(2)}" r="${plate.toFixed(2)}" fill="${d.light}"/>` +
+          `<g transform="translate(${(cx - size / 2).toFixed(2)} ${(cy - size / 2 + 0.2).toFixed(2)}) scale(${(size / 24).toFixed(3)})">${MARKS[d.mark](d.dark)}</g></g>`);
       }
       const bandLetters = letters.length > 2 ? letters.slice(0, 2) : letters;
       boxes.push(word(bandLetters, d.field, 32, band.y + band.h / 2 + 0.5, band.h * (bandLetters.length > 1 ? 0.84 : 0.94), bandLetters.length > 1 ? 0.7 : 0));

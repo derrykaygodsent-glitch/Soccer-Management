@@ -81,7 +81,7 @@
     const c = colours(s);
     const crest = safe(() => (g.TLClubCrest || require('./club-crest')), null);
     if (!crest) return { shirt: c.primary, shorts: '#12100f', socks: '#12100f', trim: c.secondary, collar: c.secondary, number: '#f8f3e7' };
-    return crest.kit(s.club?.name || s.name || 'Club', { primary: c.primary, secondary: c.secondary, ...opts });
+    return crest.kit(s.club?.name || s.name || 'Club', { ...(c.source === 'chosen' ? { primary: c.primary, secondary: c.secondary } : {}), ...opts });
   }
   function swatch(hex, label) {
     return `<span class="chb-swatch" style="--sw:${esc(hex)}" title="${esc(label)}"><i></i></span>`;
@@ -100,8 +100,11 @@
   function kitCard(s) {
     const c = colours(s), k = kitOf(s);
     const pal = safe(() => (g.TLClubCrest || require('./club-crest')).PALETTE, []) || [];
-    const picked = pal.findIndex((p) => p[0] === c.primary);
-    const where = c.source === 'chosen' ? 'Your choice' : 'Drawn from the badge';
+    /* the first swatch is always the club's own pair, so a manager can hand the badge its colours
+       back after trying something else */
+    const own = safe(() => (g.TLClubCrest || require('./club-crest')).design(s.club?.name || s.name || 'Club'), null);
+    const picked = own && c.primary === own.primary && c.secondary === own.secondary ? -1 : pal.findIndex((p) => p[0] === c.primary);
+    const where = c.source === 'chosen' && picked >= 0 ? 'Your choice' : 'The club\'s own colours';
     return `<section class="chb-card chb-kit">
       <header class="chb-card-head"><h3>${ico('shirt')}Colours</h3></header>
       <div class="chb-kit-body">${shirtArt(k)}
@@ -111,7 +114,7 @@
         </div>
       </div>
       <div class="chb-kit-picks" role="group" aria-label="Club colours">
-        ${pal.map((p, i) => `<button type="button" class="chb-kit-pick" data-life="kitColours" data-v="${i}" aria-pressed="${i === picked ? 'true' : 'false'}" title="${esc(`Colours ${i + 1}`)}"><i style="--a:${p[0]};--b:${p[1]}"></i></button>`).join('')}
+        ${own ? `<button type="button" class="chb-kit-pick" data-life="kitColours" data-v="-1" aria-pressed="${picked === -1 ? 'true' : 'false'}" title="Club colours"><i style="--a:${own.primary};--b:${own.secondary}"></i></button>` : ''}${pal.map((p, i) => `<button type="button" class="chb-kit-pick" data-life="kitColours" data-v="${i}" aria-pressed="${i === picked ? 'true' : 'false'}" title="${esc(`Colours ${i + 1}`)}"><i style="--a:${p[0]};--b:${p[1]}"></i></button>`).join('')}
       </div>
       <p class="chb-kit-foot">Changing them changes the badge on every screen, the kit on the pitch and the collar in your own portrait. Nothing else needs setting.</p>
     </section>`;
@@ -226,7 +229,7 @@
     const c = colours(s);
     const name = s.club?.name || s.name || 'Club';
     let art;
-    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, { primary: c.primary, secondary: c.secondary, compact: size !== 'lg' }); }
+    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, { ...(c.source === 'chosen' ? { primary: c.primary, secondary: c.secondary } : {}), compact: size !== 'lg' }); }
     catch { art = `<b>${esc(initials(name))}</b>`; }
     return `<span class="chb-crest${size === 'lg' ? ' is-lg' : ''}" aria-hidden="true">${art}</span>`;
   }
