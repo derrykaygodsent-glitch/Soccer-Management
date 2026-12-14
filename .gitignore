@@ -12,3 +12,6 @@ image-search/
 .cache/
 screens/*
 !screens/.keep
+
+# regenerated badge contact sheet (npm run crest-preview writes the html; this is a render)
+docs/crest-sheet.png
