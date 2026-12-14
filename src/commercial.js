@@ -14,15 +14,16 @@ const SHOPS=[
  {id:'bakery',kind:'Bakery',place:'cafe',week:700},
  {id:'printers',kind:'Printers',place:'office',week:600}
 ];
+/* A corner business carries the family's name over the door, the way corner businesses do: Mensah
+   Hardware, Soro & Sons Bakery. No invented high streets. */
 const givenNames=['Mensah','Soro','Varela','Bell','Okoro','Rivas','Novak','Arden','Silva','Mendes','Neri','Ito'];
-const shopNames=['Saltmire','Bellview','Riverside','Kestrel','Old Mill','Harbour','Lantern','Copper','Willow','Gable'];
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const dateOf=day=>{const M=g.TLManagerLife;return M&&M.date?M.date(day):String(day);};
 const envelope=()=>g.TLMailEnvelope||(typeof require==='function'?require('./mail-envelope'):null);
 function note(s,letter){const E=envelope();if(E)return E.write(s,{from:letter.from,text:letter.text,kind:'notice',topic:letter.topic||'localbusiness',subject:letter.subject});return (s.mail||(s.mail=[])).unshift({day:s.day,from:letter.from,text:letter.text,topic:letter.topic||'localbusiness'});}
 function shops(s){
   const seedId=s.id;
-  return SHOPS.map(seat=>{const r=Dlike(seedId+':shop:'+seat.id);const name=shopNames[Math.floor(r()*shopNames.length)]+' '+(seat.id==='bakery'?'Bakery':seat.id==='printers'?'Printers':'Hardware');return {...seat,name};});
+  return SHOPS.map(seat=>{const r=Dlike(seedId+':shop:'+seat.id);const family=givenNames[Math.floor(r()*givenNames.length)];const name=family+(r()<.5?' & Sons ':' ')+(seat.id==='bakery'?'Bakery':seat.id==='printers'?'Printers':'Hardware');return {...seat,name};});
 }
 function Dlike(key){const D=g.TLData;if(D?.mulberry32&&D?.seedFor)return D.mulberry32(D.seedFor(key));let h=2166136261;for(const c of String(key))h=Math.imul(h^c.charCodeAt(0),16777619);return ()=>{h=Math.imul(h^h>>>15,2246822507);return (h>>>0)/4294967296;};}
 function books(s){return s.localShops||={};}

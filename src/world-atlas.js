@@ -7,7 +7,7 @@
    its own naming habits and its own football culture.
 
    Clubs are named the way football clubs are named - United, Rovers, Athletic, Sporting, FC -
-   but never after a city. A supporter says "I follow Ironhollow", not "I follow the team from
+   but never after a city. A supporter says "I follow Kotoko", not "I follow the team from
    Nordhavn". Places exist for grounds, maps and news; they do not name the clubs.
 
    Names come in tribes, because that is how a real country's surnames cluster: a Kavoran

@@ -453,8 +453,9 @@ const CV_PRESETS=[
 /* Languages are the world's own. A manager speaks the tongue of the country they came up in,
    and the list offers the five football languages a club will ask about. */
 const CV_TONGUES={England:'English',Spain:'Spanish',Italy:'Italian',Germany:'German',France:'French',Netherlands:'Dutch',Portugal:'Portuguese',Turkey:'Turkish',Poland:'Polish',Brazil:'Portuguese',Argentina:'Spanish',Colombia:'Spanish',"United States":'English',Mexico:'Spanish',Japan:'Japanese',"Saudi Arabia":'Arabic',Ghana:'English',Nigeria:'English',Egypt:'Arabic',Kenya:'Swahili'};
-const cvTongue=name=>CV_TONGUES[name]||'Avrenni';
-const CV_LANGS=['Avrenni','Vasmarki','Calteran','Kaitani','Zeyran'];
+const cvTongue=name=>CV_TONGUES[name]||'English';
+/* The tongues a dressing room actually speaks, not five invented ones. */
+const CV_LANGS=['English','French','Spanish','Portuguese','German','Italian','Dutch','Polish','Turkish','Japanese','Arabic','Twi'];
 const CV_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const CV_JOB_NOTES={Unemployed:'No club, no salary. You begin with time on your hands.',
  'Former footballer':'A playing career behind you and a name the game already knows.',

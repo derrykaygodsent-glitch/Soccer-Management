@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="7cacf5a2d56638dce487">
+  <meta name="tl-build" content="a21cf47bd4506ab79953">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -20248,7 +20248,7 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
    its own naming habits and its own football culture.
 
    Clubs are named the way football clubs are named - United, Rovers, Athletic, Sporting, FC -
-   but never after a city. A supporter says "I follow Ironhollow", not "I follow the team from
+   but never after a city. A supporter says "I follow Kotoko", not "I follow the team from
    Nordhavn". Places exist for grounds, maps and news; they do not name the clubs.
 
    Names come in tribes, because that is how a real country's surnames cluster: a Kavoran
@@ -20351,14 +20351,14 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 
    Two rules make the world feel like a world rather than twenty national teams.
 
-   One: people move. A club in England is not twenty-two Vasmarki. Most of its squad is local,
+   One: people move. A club in England is not twenty-two Englishmen. Most of its squad is local,
    a good share arrived from the same continent, and the rest came from anywhere - exactly how
    a real league looks. The name follows the person's heritage, not their shirt: a Kavoran
    family three generations in United States still names its sons from Kavoran pools, and the player
    reads `foreign-born` because the game cares where he was formed.
 
    Two: names cluster in tribes. Every nation carries three naming traditions, each with its own
-   given names and surnames, so a Vasmarki squad reads Norse, a Japan squad reads Japan, and a
+   given names and surnames, so a Ghana squad reads Ghanaian, a Japan squad reads Japan, and a
    mixed dressing room reads mixed without anybody having to explain it.
 
    Breadth: twenty nations x twenty-four given names x twenty-four surnames is 576 name shapes
@@ -20439,7 +20439,7 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
     /* `atlas.clubNation` is keyed by club name and holds the nation's name, so it has to be
        resolved back to a code: every caller expects a code, and heritage weights are keyed by
        one. Returning the name here made a named club fall back to a random country, which is
-       how a Vasmarki club ended up with no Vasmarki in it. */
+       how a Ghanaian club ended up with no Ghanaian in it. */
     const named = atlas.clubNation;
     if (named && named[club]) { const code = nationOf(named[club]); if (code) return code; }
     const c = countries.find(c => (c.members || []).some(x => x.name === club));
@@ -21265,6 +21265,9 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   const D = node ? require('./data.js') : global.TLData;
   const A = node ? require('./world-atlas.js') : global.TLWorldAtlas;
   const P = node ? require('./world-people.js') : global.TLWorldPeople;
+  /* The clubs' own colours come from the crest book, so a leader table cannot print Arsenal in navy. */
+  const BOOK = node ? require('./world-crests.js') : global.TLWorldCrests;
+  const pairOf = (name, fallback) => (BOOK && BOOK.CRESTS && BOOK.CRESTS[name]) || null;
   const at = (m, d, h = 15, min = 0) => Date.UTC(2026, m - 1, d, h, min);
   const by = rows => Object.fromEntries(rows.map(row => [row.id, row]));
   /* Nationalities are the atlas, not a list: a code printed beside a player is one of the
@@ -21399,18 +21402,18 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
     ['rank','Premier Division','Oakfield’s defence put to the test',null,'oak',null,'Rovers look to reset after a tough week','The table remains tight behind the leaders'],
     ['scout','Recruitment','The recruitment desk completes its October review',null,'rvr','scout','Latest arrivals on the scouting list','Reports from England and Ghana']
   ].map(([id,category,title,art,club,message,...bullets])=>({id,category,title,art,club,message,bullets}));
-  const makeLeague = (id,name,clubs,headlines) => ({id,name,headlines, rows: clubs.map(([name,played,gd,pts,primary],i)=>({id:`${id}-${i}`,name,short:name.split(' ').slice(0,2).map(s=>s[0]).join('').toUpperCase(), played,gd,pts,primary,secondary:'#f2ebdc'})).sort((a,b)=>b.pts-a.pts||b.gd-a.gd)});
+  const makeLeague = (id,name,clubs,headlines) => ({id,name,headlines, rows: clubs.map(([name,played,gd,pts,primary],i)=>{ const book=pairOf(name); return {id:`${id}-${i}`,name,short:name.split(' ').slice(0,2).map(s=>s[0]).join('').toUpperCase(), played,gd,pts,primary:book?book[0]:primary,secondary:book?book[1]:'#f2ebdc'}; }).sort((a,b)=>b.pts-a.pts||b.gd-a.gd)});
   const leagues = [
     { id:'premier', name:H.division, rows:H.standings, headlines:stories.filter(x=>['run','hat','title','rank','cup'].includes(x.id)) },
-    makeLeague('vasmarki','Vasmarki First Division',[
+    makeLeague('vasmarki','Premier League',[
       ['Arsenal',10,16,25,'#123a63'],['Aston Villa',10,14,24,'#7f1d2b'],['Bournemouth',10,15,23,'#2d6180'],['Brentford',10,9,20,'#c9a24a'],['Brighton & Hove Albion',10,6,18,'#f4efe4'],['Burnley',10,1,16,'#3b3f6b'],['Chelsea',10,2,15,'#1f6b5a'],['Crystal Palace',10,-4,14,'#9fb6c9'],['Everton',10,-2,13,'#8a3b2a']
-    ], [['Arsenal','Ironhollow edge it at the top'],['Aston Villa','Rovers stretch home winning run'],['Bournemouth','Athletic find a late winner in Bournemouth'],['Brighton & Hove Albion','Wintervale hold on for a point'],['Brentford','Fjordgate’s academy pair make their mark']]),
-    makeLeague('norvenni','Germany Premier',[
+    ], [['Arsenal','Arsenal edge it at the top'],['Aston Villa','Villa stretch their home winning run'],['Bournemouth','Bournemouth find a late winner at home'],['Brighton & Hove Albion','Brighton hold on for a point'],['Brentford','Brentford’s academy pair make their mark']]),
+    makeLeague('norvenni','Bundesliga',[
       ['Bayern Munich',9,11,21,'#2b4a7d'],['Borussia Dortmund',9,10,20,'#4a4a55'],['Bayer Leverkusen',9,8,18,'#7d1b22'],['RB Leipzig',9,7,17,'#9fc4d8'],['Eintracht Frankfurt',9,4,17,'#20704f'],['VfB Stuttgart',9,6,16,'#5b3a7d'],['SC Freiburg',9,3,15,'#26364d'],['Werder Bremen',9,-1,13,'#b8862b'],['Union Berlin',9,-3,12,'#38626b']
-    ], [['Bayern Munich','United hold top spot after tight away win'],['Bayer Leverkusen','Summit back to winning ways'],['RB Leipzig','Snowline rue chances on the road'],['Eintracht Frankfurt','Alpine move closer to top six'],['Borussia Dortmund','Granite’s strong defence sets the pace']]),
-    makeLeague('ambaran','Ghana Championship',[
+    ], [['Bayern Munich','Bayern hold top spot after a tight away win'],['Bayer Leverkusen','Leverkusen back to winning ways'],['RB Leipzig','Leipzig rue their chances on the road'],['Eintracht Frankfurt','Frankfurt move closer to the top six'],['Borussia Dortmund','Dortmund’s defence sets the pace']]),
+    makeLeague('ambaran','Ghana Premier League',[
       ['Asante Kotoko',9,14,23,'#0f7a4a'],['Hearts of Oak',9,13,22,'#7a4a1f'],['Aduana Stars',9,8,19,'#c8102e'],['Medeama',9,7,17,'#1c3f6e'],['Berekum Chelsea',9,4,16,'#28221f'],['Bechem United',9,3,15,'#4b2d63'],['Dreams FC',9,3,14,'#f0b429'],['Karela United',9,1,13,'#176b8a'],['Great Olympics',9,-3,12,'#8a3b2a']
-    ], [['Asante Kotoko','Golden Coast remain unbeaten in the league'],['Great Olympics','Kilnvale sit deep to hold Ironbark'],['Aduana Stars','Saltmarket find three on the road'],['Medeama','Guild turn pressure into points'],['Bechem United','Late equaliser lifts Twilight']])
+    ], [['Asante Kotoko','Kotoko remain unbeaten in the league'],['Great Olympics','Olympics sit deep to hold Hearts'],['Aduana Stars','Aduana find three on the road'],['Medeama','Medeama turn pressure into points'],['Bechem United','A late equaliser lifts Bechem']])
   ];
 
   const comps = [
@@ -29274,7 +29277,7 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
 /* Optional manual handoff. No network access until a manager signs in. */
 (function(global){
   'use strict';
-  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"3516fdd40cf7b49a4edfa9bfc70f12a31bbee2ef2cb2f3bae52cd21ff468c6c4"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
+  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"1cdd82c5c44719631fa0c001b276698075713c7892b0cebe59e5f85aa63e2b50"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
   const sessionKey='touchline.manager.cloud.tab';
   function init(game){
     let token,user,link;function currentLink(){try{return JSON.parse(localStorage.getItem(linkKey)||'{}')[game.current()?.id]||null;}catch{return null;}}
@@ -31425,15 +31428,16 @@ const SHOPS=[
  {id:'bakery',kind:'Bakery',place:'cafe',week:700},
  {id:'printers',kind:'Printers',place:'office',week:600}
 ];
+/* A corner business carries the family's name over the door, the way corner businesses do: Mensah
+   Hardware, Soro & Sons Bakery. No invented high streets. */
 const givenNames=['Mensah','Soro','Varela','Bell','Okoro','Rivas','Novak','Arden','Silva','Mendes','Neri','Ito'];
-const shopNames=['Saltmire','Bellview','Riverside','Kestrel','Old Mill','Harbour','Lantern','Copper','Willow','Gable'];
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const dateOf=day=>{const M=g.TLManagerLife;return M&&M.date?M.date(day):String(day);};
 const envelope=()=>g.TLMailEnvelope||(typeof require==='function'?require('./mail-envelope'):null);
 function note(s,letter){const E=envelope();if(E)return E.write(s,{from:letter.from,text:letter.text,kind:'notice',topic:letter.topic||'localbusiness',subject:letter.subject});return (s.mail||(s.mail=[])).unshift({day:s.day,from:letter.from,text:letter.text,topic:letter.topic||'localbusiness'});}
 function shops(s){
   const seedId=s.id;
-  return SHOPS.map(seat=>{const r=Dlike(seedId+':shop:'+seat.id);const name=shopNames[Math.floor(r()*shopNames.length)]+' '+(seat.id==='bakery'?'Bakery':seat.id==='printers'?'Printers':'Hardware');return {...seat,name};});
+  return SHOPS.map(seat=>{const r=Dlike(seedId+':shop:'+seat.id);const family=givenNames[Math.floor(r()*givenNames.length)];const name=family+(r()<.5?' & Sons ':' ')+(seat.id==='bakery'?'Bakery':seat.id==='printers'?'Printers':'Hardware');return {...seat,name};});
 }
 function Dlike(key){const D=g.TLData;if(D?.mulberry32&&D?.seedFor)return D.mulberry32(D.seedFor(key));let h=2166136261;for(const c of String(key))h=Math.imul(h^c.charCodeAt(0),16777619);return ()=>{h=Math.imul(h^h>>>15,2246822507);return (h>>>0)/4294967296;};}
 function books(s){return s.localShops||={};}
@@ -35298,8 +35302,9 @@ const CV_PRESETS=[
 /* Languages are the world's own. A manager speaks the tongue of the country they came up in,
    and the list offers the five football languages a club will ask about. */
 const CV_TONGUES={England:'English',Spain:'Spanish',Italy:'Italian',Germany:'German',France:'French',Netherlands:'Dutch',Portugal:'Portuguese',Turkey:'Turkish',Poland:'Polish',Brazil:'Portuguese',Argentina:'Spanish',Colombia:'Spanish',"United States":'English',Mexico:'Spanish',Japan:'Japanese',"Saudi Arabia":'Arabic',Ghana:'English',Nigeria:'English',Egypt:'Arabic',Kenya:'Swahili'};
-const cvTongue=name=>CV_TONGUES[name]||'Avrenni';
-const CV_LANGS=['Avrenni','Vasmarki','Calteran','Kaitani','Zeyran'];
+const cvTongue=name=>CV_TONGUES[name]||'English';
+/* The tongues a dressing room actually speaks, not five invented ones. */
+const CV_LANGS=['English','French','Spanish','Portuguese','German','Italian','Dutch','Polish','Turkish','Japanese','Arabic','Twi'];
 const CV_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const CV_JOB_NOTES={Unemployed:'No club, no salary. You begin with time on your hands.',
  'Former footballer':'A playing career behind you and a name the game already knows.',

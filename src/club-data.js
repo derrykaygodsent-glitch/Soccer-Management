@@ -6,6 +6,9 @@
   const D = node ? require('./data.js') : global.TLData;
   const A = node ? require('./world-atlas.js') : global.TLWorldAtlas;
   const P = node ? require('./world-people.js') : global.TLWorldPeople;
+  /* The clubs' own colours come from the crest book, so a leader table cannot print Arsenal in navy. */
+  const BOOK = node ? require('./world-crests.js') : global.TLWorldCrests;
+  const pairOf = (name, fallback) => (BOOK && BOOK.CRESTS && BOOK.CRESTS[name]) || null;
   const at = (m, d, h = 15, min = 0) => Date.UTC(2026, m - 1, d, h, min);
   const by = rows => Object.fromEntries(rows.map(row => [row.id, row]));
   /* Nationalities are the atlas, not a list: a code printed beside a player is one of the
@@ -140,18 +143,18 @@
     ['rank','Premier Division','Oakfield’s defence put to the test',null,'oak',null,'Rovers look to reset after a tough week','The table remains tight behind the leaders'],
     ['scout','Recruitment','The recruitment desk completes its October review',null,'rvr','scout','Latest arrivals on the scouting list','Reports from England and Ghana']
   ].map(([id,category,title,art,club,message,...bullets])=>({id,category,title,art,club,message,bullets}));
-  const makeLeague = (id,name,clubs,headlines) => ({id,name,headlines, rows: clubs.map(([name,played,gd,pts,primary],i)=>({id:`${id}-${i}`,name,short:name.split(' ').slice(0,2).map(s=>s[0]).join('').toUpperCase(), played,gd,pts,primary,secondary:'#f2ebdc'})).sort((a,b)=>b.pts-a.pts||b.gd-a.gd)});
+  const makeLeague = (id,name,clubs,headlines) => ({id,name,headlines, rows: clubs.map(([name,played,gd,pts,primary],i)=>{ const book=pairOf(name); return {id:`${id}-${i}`,name,short:name.split(' ').slice(0,2).map(s=>s[0]).join('').toUpperCase(), played,gd,pts,primary:book?book[0]:primary,secondary:book?book[1]:'#f2ebdc'}; }).sort((a,b)=>b.pts-a.pts||b.gd-a.gd)});
   const leagues = [
     { id:'premier', name:H.division, rows:H.standings, headlines:stories.filter(x=>['run','hat','title','rank','cup'].includes(x.id)) },
-    makeLeague('vasmarki','Vasmarki First Division',[
+    makeLeague('vasmarki','Premier League',[
       ['Arsenal',10,16,25,'#123a63'],['Aston Villa',10,14,24,'#7f1d2b'],['Bournemouth',10,15,23,'#2d6180'],['Brentford',10,9,20,'#c9a24a'],['Brighton & Hove Albion',10,6,18,'#f4efe4'],['Burnley',10,1,16,'#3b3f6b'],['Chelsea',10,2,15,'#1f6b5a'],['Crystal Palace',10,-4,14,'#9fb6c9'],['Everton',10,-2,13,'#8a3b2a']
-    ], [['Arsenal','Ironhollow edge it at the top'],['Aston Villa','Rovers stretch home winning run'],['Bournemouth','Athletic find a late winner in Bournemouth'],['Brighton & Hove Albion','Wintervale hold on for a point'],['Brentford','Fjordgate’s academy pair make their mark']]),
-    makeLeague('norvenni','Germany Premier',[
+    ], [['Arsenal','Arsenal edge it at the top'],['Aston Villa','Villa stretch their home winning run'],['Bournemouth','Bournemouth find a late winner at home'],['Brighton & Hove Albion','Brighton hold on for a point'],['Brentford','Brentford’s academy pair make their mark']]),
+    makeLeague('norvenni','Bundesliga',[
       ['Bayern Munich',9,11,21,'#2b4a7d'],['Borussia Dortmund',9,10,20,'#4a4a55'],['Bayer Leverkusen',9,8,18,'#7d1b22'],['RB Leipzig',9,7,17,'#9fc4d8'],['Eintracht Frankfurt',9,4,17,'#20704f'],['VfB Stuttgart',9,6,16,'#5b3a7d'],['SC Freiburg',9,3,15,'#26364d'],['Werder Bremen',9,-1,13,'#b8862b'],['Union Berlin',9,-3,12,'#38626b']
-    ], [['Bayern Munich','United hold top spot after tight away win'],['Bayer Leverkusen','Summit back to winning ways'],['RB Leipzig','Snowline rue chances on the road'],['Eintracht Frankfurt','Alpine move closer to top six'],['Borussia Dortmund','Granite’s strong defence sets the pace']]),
-    makeLeague('ambaran','Ghana Championship',[
+    ], [['Bayern Munich','Bayern hold top spot after a tight away win'],['Bayer Leverkusen','Leverkusen back to winning ways'],['RB Leipzig','Leipzig rue their chances on the road'],['Eintracht Frankfurt','Frankfurt move closer to the top six'],['Borussia Dortmund','Dortmund’s defence sets the pace']]),
+    makeLeague('ambaran','Ghana Premier League',[
       ['Asante Kotoko',9,14,23,'#0f7a4a'],['Hearts of Oak',9,13,22,'#7a4a1f'],['Aduana Stars',9,8,19,'#c8102e'],['Medeama',9,7,17,'#1c3f6e'],['Berekum Chelsea',9,4,16,'#28221f'],['Bechem United',9,3,15,'#4b2d63'],['Dreams FC',9,3,14,'#f0b429'],['Karela United',9,1,13,'#176b8a'],['Great Olympics',9,-3,12,'#8a3b2a']
-    ], [['Asante Kotoko','Golden Coast remain unbeaten in the league'],['Great Olympics','Kilnvale sit deep to hold Ironbark'],['Aduana Stars','Saltmarket find three on the road'],['Medeama','Guild turn pressure into points'],['Bechem United','Late equaliser lifts Twilight']])
+    ], [['Asante Kotoko','Kotoko remain unbeaten in the league'],['Great Olympics','Olympics sit deep to hold Hearts'],['Aduana Stars','Aduana find three on the road'],['Medeama','Medeama turn pressure into points'],['Bechem United','A late equaliser lifts Bechem']])
   ];
 
   const comps = [
