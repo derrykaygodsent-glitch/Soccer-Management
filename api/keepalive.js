@@ -40,10 +40,16 @@ async function count(table, filter = '') {
   return Array.isArray(body) ? body.length : 0;
 }
 
-/* The last seven days are all a paused-project guard needs; older beats are noise. */
+/* The last seven days are all a paused-project guard needs; older beats are noise.
+   A plain `delete` from this key matches nothing - the heartbeat table has no delete policy
+   and must not have one, or any visitor could empty it - so the prune goes through the one
+   bounded function the database exposes, and reports how many rows it removed. */
 async function prune() {
-  const cutoff = new Date(Date.now() - 7 * 864e5).toISOString();
-  await rest(`/rest/v1/touchline_heartbeat?at=lt.${cutoff}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+  const { body } = await rest('/rest/v1/rpc/touchline_prune_heartbeats', {
+    method: 'POST',
+    body: JSON.stringify({ keep_days: 7 }),
+  });
+  return Number(body) || 0;
 }
 
 module.exports = async function keepalive(req, res) {
@@ -66,7 +72,7 @@ module.exports = async function keepalive(req, res) {
       body: JSON.stringify({ source: 'cron', note: `vercel cron ${new Date().toISOString().slice(0, 10)}` }),
     });
     const heartbeats = await count('touchline_heartbeat');
-    await prune().catch(() => {});
+    out.pruned = await prune().catch(() => null);
     out.ok = true;
     out.heartbeats = heartbeats;
     out.recent = recent;

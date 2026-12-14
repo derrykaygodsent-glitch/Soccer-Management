@@ -35,7 +35,7 @@ test('the keep-alive reads the world, writes one beat and reports exact counts',
     ['touchline_leaderboard', () => reply([{ career_id: 'c' }], '0-0/2')],
     ['touchline_heartbeat?select=*&limit=1&at=gt.', () => reply([], '0-0/0')],
     ['touchline_heartbeat?select=*&limit=1', () => reply([{ id: 7 }], '0-0/7')],
-    ['touchline_heartbeat?at=lt.', () => reply([], null)],
+    ['touchline_prune_heartbeats', () => reply(3, null)],
     ['touchline_heartbeat', () => reply([{ id: 8 }])],
   ]);
   const res = await run();
@@ -52,7 +52,12 @@ test('the keep-alive reads the world, writes one beat and reports exact counts',
   assert.ok(write, 'a real write happens');
   assert.equal(JSON.parse(write.body).source, 'cron');
   assert.ok(write.headers.apikey && write.headers.Authorization.startsWith('Bearer '), 'the publishable key is sent both ways');
-  assert.ok(calls.some(c => c.method === 'DELETE' && c.url.includes('touchline_heartbeat?at=lt.')), 'old beats are pruned, so the table cannot grow forever');
+  const prune = calls.find(c => c.url.includes('/rest/v1/rpc/touchline_prune_heartbeats'));
+  assert.ok(prune, 'old beats are pruned, so the table cannot grow forever');
+  assert.equal(prune.method, 'POST');
+  assert.deepEqual(JSON.parse(prune.body), { keep_days: 7 }, 'the prune keeps the last week');
+  assert.equal(res.json.pruned, 3, 'the endpoint reports what the prune removed');
+  assert.ok(!calls.some(c => c.method === 'DELETE'), 'the browser key never deletes a row: there is no delete policy');
   assert.equal(res.headers['Cache-Control'], 'no-store, max-age=0', 'a cached answer would not keep anything awake');
 });
 

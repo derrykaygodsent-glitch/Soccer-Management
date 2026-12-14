@@ -311,9 +311,21 @@ What is left:
 - [x] `touchline_save` writes the slot, three revisions of history and a public ladder row.
 - [x] `/api/keepalive` reads the world, writes a heartbeat, prunes old beats; daily Vercel cron.
 - [x] The locker shows the world ladder.
-- [ ] Nightly ladder refresh in the game (read the ladder when the locker opens, cache it).
+- [x] Nightly ladder refresh in the game: `src/world-ladder.js` holds the last board read in
+  `localStorage` with the time it was read, serves it instantly, and reads the world at most
+  once a day (or when a manager presses **Read the ladder now**). Offline keeps the last board.
+- [x] The ladder is on the career hub, not only behind the locker: a **World Ladder** card with
+  the manager's own position on it, so the world is visible without signing in.
+- [x] The world database is in the repository: `supabase/migrations/202611250002_world_database.sql`
+  rebuilds `touchline_leaderboard`, `touchline_heartbeat` and `touchline_career_history` with their
+  policies, grants and the save function that writes them, from an empty project.
+- [x] The heartbeat prune works: the daily cron's `delete` matched nothing (no delete policy, and
+  there should be none), so the world now exposes one bounded
+  `touchline_prune_heartbeats(keep_days)` function and `/api/keepalive` calls it.
 - [ ] If the pause notice returns: move the cron to every six hours and add a second endpoint
-  that writes a small "world tick" row.
+  that writes a small "world tick" row. **Not started: the pause notice has not returned**
+  (the project has had a heartbeat since the keep-alive shipped), so the daily cron and the
+  GitHub Actions heartbeat stay as they are.
 
 ## Phase 7 — 3D (gated, see `docs/3d-and-art-plan.md`)
 
@@ -386,7 +398,7 @@ with them. This pass replaced the content, not the queue:
   divisions and 378 real clubs; `world-atlas.js` and `world-players.json` are generated from it.
 - The world's opening day is **1 July 2026** (pre-season), transfer windows follow the real
   calendar and free agents can be registered at any time.
-- Suite green at **632 tests / 0 failures** with the real canon, the crest book and the club account; academies,
+- Suite green at **651 tests / 0 failures** with the real canon, the crest book and the club account; academies,
   windows, calendars and the founding hearing reconciled with the real-world leagues.
 - Done since: real crest and kit palettes per club (`world-crests.js`, `club-crest.js`,
   `club-hub.js`); the football towns of all twenty nations; the starter season rewritten as Ligue 1

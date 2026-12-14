@@ -430,6 +430,17 @@
     </article>`;
   }
   const R = (v) => (v ? '1' : '0');
+  /* The world ladder: the one public board a career writes to on save. The card shows the
+     copy this device already holds; reading it is a daily, explicit act, never a blank panel. */
+  function worldCard(s, ctx) {
+    const L = g.TLWorldLadder;
+    const body = L ? L.render(s, { refresh: true }) : '<p class="crh-note">The ladder cache is unavailable in this build. Local saves still work.</p>';
+    return `<article class="crh-card crh-world" data-ladder-card data-ladder-me="${esc((s.profile && s.profile.name) || '')}">
+      ${cardHead('World Ladder', 'trophy')}
+      ${body}
+    </article>`;
+  }
+
   function historyCard(s, ctx) {
     const spells = ctx.career.spells.slice().reverse();
     const rows = spells.slice(0, 2).map((sp) => `<li><span class="crh-hist-copy"><b>${esc(sp.club)}</b><small>${esc(dayText(sp.from))} – ${esc(dayText(sp.until))} · ${esc(sp.nation)}${sp.founder ? ' · Founder' : ''}</small></span>${chip('Completed', 'good')}</li>`);
@@ -457,6 +468,7 @@
       ${repCard(s, ctx)}
       ${perfCard(s, ctx)}
       ${historyCard(s, ctx)}
+      ${worldCard(s, ctx)}
     </div>`;
   }
 
@@ -647,6 +659,23 @@
       if (!b) return;
       view.tab = b.dataset.crhTab;
       draw();
+    });
+    /* A read of the ladder happens here, with the button that says so, not in the background. */
+    root.addEventListener('click', async (ev) => {
+      const b = ev.target.closest && ev.target.closest('[data-ladder-refresh]');
+      if (!b) return;
+      const card = b.closest('[data-ladder-card]'), L = g.TLWorldLadder;
+      if (!card || !L || b.disabled) return;
+      b.disabled = true;
+      b.textContent = 'Reading…';
+      let error = '';
+      try {
+        const back = await L.refresh(() => g.TLCloud.board(), { force: true });
+        error = back.error || '';
+      } catch (err) {
+        error = err && err.message ? err.message : 'Ladder unavailable.';
+      }
+      if (card.isConnected) card.innerHTML = cardHead('World Ladder', 'trophy') + L.render({ profile: { name: card.dataset.ladderMe } }, { refresh: true, error });
     });
   }
 
