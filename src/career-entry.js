@@ -128,7 +128,7 @@ function visualChoice(key,title,values,p){const swatches=['#f0c4a3','#c18b66','#
  return `<fieldset class="look-picker"><legend>${title}</legend><div style="--n:${values.length}">${values.map((v,i)=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile">${key==='skin'?`<i class="skin-sample" style="background:${swatches[i]}"></i>`:['face','hair','beard','accessory'].includes(key)?portrait({...p,[key]:v},'head'):icon(marks[v]||'team')}<b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
 /* Text chips for short lists: no native dropdowns in the studio. */
 function chips(key,title,values,p){return `<fieldset class="look-picker look-chips"><legend>${title}</legend><div>${values.map(v=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile"><b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
-function open({panel,slots,enter,create}){let ambition='own',circ={money:'steady',home:'rented',situation:'modest',difficulty:'balanced'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
+function open({panel,slots,enter,create}){let ambition='own',club='',league='',circ={money:'steady',home:'rented',situation:'modest',difficulty:'balanced'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
  const start=document.getElementById('careerStart');
  const buttons=document.querySelectorAll('[data-fullscreen]');
  function displayState(){for(const b of buttons){b.hidden=!document.fullscreenEnabled;b.textContent=document.fullscreenElement?'Exit full screen':'Full screen';}}
@@ -199,13 +199,57 @@ function open({panel,slots,enter,create}){let ambition='own',circ={money:'steady
    </header>
    <div class="entry-ambition-head">
     <h1 class="entry-ambition-title"><span>Choose your</span><span>Starting <em>ambition</em></span></h1>
-    <p class="entry-ambition-lead">How do you want to begin your journey in the Touchline world? Your choice sets your starting point, your challenges and your early opportunities.</p>
+    <p class="entry-ambition-lead">Three ways into the same world. Take over a club that is already playing, or start one of your own. The third door is not open yet: a staff career is being built, and it will not pretend otherwise.</p>
    </div>
-   <div class="entry-ambitions" role="radiogroup" aria-label="Starting ambition">${AMB.list.map((a,n)=>`<button type="button" class="entry-ambition${a.id===id?' is-chosen':''}" data-entry="pickAmbition" data-id="${esc(a.id)}" role="radio" aria-checked="${a.id===id}"><span class="entry-ambition-photo">${art(a.photo)}<i class="entry-ambition-num" aria-hidden="true">0${n+1}</i><i class="entry-ambition-tick" aria-hidden="true">${icon('check')}</i></span><span class="entry-ambition-body"><b>${esc(a.label)}</b><span>${esc(a.line)}</span>${a.reach?`<em>${esc(a.reach)}</em>`:''}</span></button>`).join('')}</div>
+   <div class="entry-ambitions" role="radiogroup" aria-label="Starting ambition">${AMB.list.map(a=>`<button type="button" class="entry-ambition${a.id===id?' is-chosen':''}${a.locked?' is-locked':''}" data-entry="pickAmbition" data-id="${esc(a.id)}" role="radio" aria-checked="${a.id===id}"${a.locked?' aria-disabled="true"':''}><span class="entry-ambition-photo">${art(a.photo)}<i class="entry-ambition-tick" aria-hidden="true">${icon('check')}</i>${a.locked?`<i class="entry-ambition-later" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.6" y="10.2" width="14.8" height="9.6" rx="2.2"/><path d="M8.2 10.2V7.6a3.8 3.8 0 0 1 7.6 0v2.6"/></svg>Not yet</i>`:''}</span><span class="entry-ambition-body"><b>${esc(a.label)}</b><span>${esc(a.line)}</span>${a.note?`<em>${esc(a.note)}</em>`:''}</span></button>`).join('')}</div>
    <div class="entry-ambition-foot">
-    <p class="entry-ambition-note">${icon('help')}<span><b>You can still change paths later.</b> Your ambition sets your starting point, not a fixed end. You can move between roles, clubs and even industries as your story grows.</span></p>
+    <p class="entry-ambition-note">${icon('help')}<span><b>Your ambition sets where you start, not where you end.</b> No club on these cards is graded for you. Strength, budget and patience are things you find out from the inside.</span></p>
     <div class="entry-actions">${button('customStart','Custom start','class="entry-secondary"')}${button('chooseAmbition','Continue','class="entry-next"')}</div>
    </div>`,{bare:true,head:false});
+ }
+ /* The club door. Every club in every league, and not one of them graded: the board's
+    patience, the squad and the table the appointment lands in are the only signals. */
+ function leagueNow(){return W.atlas.countries.find(c=>c.name===league)||W.atlas.countries.find(c=>c.name===p.nation)||W.atlas.countries[0];}
+ function crestTag(name){try{return g.TLClubCrest.svg(name);}catch{return '';}}
+ function clubCards(country){
+  const city=id=>country.places?.find(t=>t.id===id)?.name||country.name;
+  return country.members.map(m=>`<button type="button" class="entry-club${m.name===club?' is-chosen':''}" data-entry="pickClub" data-club="${esc(m.name)}" role="radio" aria-checked="${m.name===club}"><span class="entry-club-crest" aria-hidden="true">${crestTag(m.name)}</span><span class="entry-club-copy"><b>${esc(m.name)}</b><small>${esc(city(m.home))}</small></span></button>`).join('');
+ }
+ function clubPanel(country){
+  return `<p class="entry-club-head"><b>${esc(country.league)}</b><small>${country.members.length} clubs · ${esc(country.name)}</small></p><div class="entry-clubs" role="radiogroup" aria-label="Clubs in ${esc(country.league)}">${clubCards(country)}</div><p class="entry-club-foot">No ratings, no budgets, no forecast. Whatever the badge promises, the table will be the one to tell you.</p>`;
+ }
+ function clubPick(){
+  const country=leagueNow();
+  const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
+  const chips=stepName.map((name,n)=>`<li${n===0?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true">${n+1}</span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
+  paint('clubs','Career setup / Choose a club','Choose the club you will take over',`<div class="entry-ambitions-scene entry-club-scene" aria-hidden="true">${art('club')}</div>
+   <header class="entry-ambition-bar">
+    <span class="entry-ambition-brand">${mark(30)}<span><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
+    <ol class="entry-steps" aria-label="Career setup">${chips}</ol>
+    ${button('menu','Back','class="entry-ghost entry-back"')}
+   </header>
+   <div class="entry-ambition-head entry-club-tagline">
+    <h1 class="entry-ambition-title"><span>Take over</span><span>any <em>club</em></span></h1>
+    <p class="entry-ambition-lead">Every club in every league is on this list, and none of them is graded for you: no stars, no budget, no forecast. Pick a badge in December and find out what you have inherited, because the board has just sacked its manager and hired a name nobody knows.</p>
+   </div>
+   <div class="entry-club-body">
+    <nav class="entry-club-leagues" aria-label="Leagues">${W.atlas.countries.map(c=>`<button type="button" data-entry="pickLeague" data-nation="${esc(c.name)}" aria-pressed="${c.name===country.name}"><span class="entry-club-flag">${g.TLWorldGuide.flag(c)}</span><span><b>${esc(c.name)}</b><small>${esc(c.league)}</small></span></button>`).join('')}</nav>
+    <div class="entry-club-panel" data-club-panel>${clubPanel(country)}</div>
+   </div>
+   <div class="entry-ambition-foot">
+    <p class="entry-ambition-note">${icon('help')}<span><b data-club-note>${club?'You will take over '+esc(club)+'.':'No club chosen yet.'}</b> You arrive mid-season, the board's appointment out of nowhere, and the table you inherit is the world's own.</span></p>
+    <div class="entry-actions">${button('ambitions','Back','class="entry-secondary"')}${button('takeClub','Continue','class="entry-next"'+ (club?'':' disabled'))}</div>
+   </div>`,{bare:true,head:false});
+ }
+ function clubPaint(){
+  const country=leagueNow();
+  for(const b of panel.querySelectorAll('[data-entry="pickLeague"]'))b.setAttribute('aria-pressed',String(b.dataset.nation===country.name));
+  const host=panel.querySelector('[data-club-panel]');
+  if(host)host.innerHTML=clubPanel(country);
+  const note=panel.querySelector('[data-club-note]');
+  if(note)note.textContent=club?'You will take over '+club+'.':'No club chosen yet.';
+  const next=panel.querySelector('[data-entry="takeClub"]');
+  if(next)next.disabled=!club;
  }
  function markAmbition(id){for(const b of panel.querySelectorAll('[data-entry="pickAmbition"]')){const on=b.dataset.id===id;b.classList.toggle('is-chosen',on);b.setAttribute('aria-checked',String(on));}}
  function optionRow(set,key,title){return `<fieldset class="entry-choice"><legend>${title}</legend><div>${set.map(o=>`<label class="entry-option"><input type="radio" name="${key}" value="${esc(o.id)}"${circ[key]===o.id?' checked':''}><span><b>${esc(o.label)}</b><small>${esc(o.line)}</small></span></label>`).join('')}</div></fieldset>`;}
@@ -362,10 +406,10 @@ function confirmScreen(){
      <div class="cf2-grid">
       <div class="cf2-col">
        <article class="cf2-panel cf2-ambition">
-        <div class="cf2-card-photo" aria-hidden="true">${art('ground')}</div>
+        <div class="cf2-card-photo" aria-hidden="true">${art(a.id==='existing'?'club':'ground')}</div>
         <h2>${cfIcon('aim',21)}Starting Ambition</h2>
         <b>${esc(a.label)}</b>
-        <small>${esc(a.short||a.line||'')}</small>
+        <small>${club&&a.id==='existing'?`Taking over ${esc(club)}. `:''}${esc(a.short||a.line||'')}</small>
        </article>
        <article class="cf2-panel cf2-sit">
         <div class="cf2-card-photo" aria-hidden="true">${art('household')}</div>
@@ -634,7 +678,7 @@ function cvRandomise(){
   }
   if(n==='money'||n==='home'){circ[n]=v;const arrival=panel.querySelector('[data-arrival]');if(arrival)arrival.textContent=W.money(missionMoney());return;}});
  panel.addEventListener('submit',e=>{e.preventDefault();const form=e.target,status=form.querySelector('[role=status]');
-  if(screen==='confirm'){try{create({...p,path:chosenAmbition().path,ambition:chosenAmbition().id,circumstances:{...circ}});}catch(err){status.textContent=err.message;}return;}
+  if(screen==='confirm'){try{create({...p,path:chosenAmbition().path,ambition:chosenAmbition().id,takeover:chosenAmbition().id==='existing'?club:null,circumstances:{...circ}});}catch(err){status.textContent=err.message;}return;}
   if(screen==='editor'){const name=form.querySelector('[name=name]');p.age=cvAge();
    if(!String(p.name||'').trim()){status.textContent='Give the manager a name.';name.focus();return;}
    if(!(p.age>=18&&p.age<=90)){status.textContent='Enter a date of birth between the ages of 18 and 90.';const y=form.querySelector('[name=dobY]');if(y)y.focus();return;}
@@ -650,8 +694,8 @@ if(['life','careerDesk','clubDesk'].includes(cmd)){
  const page={life:'household',careerDesk:'jobs',clubDesk:'club'}[cmd];
  enter(slot,{view:{page}});
  return;
-}if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return ambitions();if(cmd==='paths')return ambitions();if(['found','apply'].includes(cmd))return ambitions(cmd==='found'?'own':'staff');if(cmd==='pickAmbition'){ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='chooseAmbition')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});
-if(cmd==='customStart')return prepare(chosenAmbition().path);if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='csDiff'){circ.difficulty=b.dataset.id;csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvTab'){cvTab=b.dataset.tab;cvLookRefresh();return;}if(cmd==='cvPick'){const k=b.dataset.key,val=b.dataset.val;if(k==='preset'){Object.assign(p,CV_PRESETS[+val],{preset:+val});}else{p[k]=val;p.preset=-1;}cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();return;}if(cmd==='cvScroll'){const strip=panel.querySelector('[data-cv-strip]');if(strip){const tile=strip.querySelector('.cv2-tile'),w=tile?tile.getBoundingClientRect().width+8:100;strip.scrollBy({left:+b.dataset.dir*w*2,behavior:'smooth'});}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
+}if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return ambitions();if(cmd==='ambitions')return ambitions();if(cmd==='paths')return ambitions();if(['found','apply'].includes(cmd))return ambitions(cmd==='found'?'own':'staff');if(cmd==='pickAmbition'){const a=AMB.ambition(b.dataset.id);if(!a||a.locked)return;ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='pickLeague'){league=b.dataset.nation;club='';clubPaint();return;}if(cmd==='pickClub'){club=b.dataset.club;for(const x of panel.querySelectorAll('[data-entry="pickClub"]')){const on=x.dataset.club===club;x.classList.toggle('is-chosen',on);x.setAttribute('aria-checked',String(on));}const note=panel.querySelector('[data-club-note]');if(note)note.textContent='You will take over '+club+'.';const next=panel.querySelector('[data-entry="takeClub"]');if(next)next.disabled=false;return;}if(cmd==='takeClub')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});if(cmd==='chooseAmbition'){if(chosenAmbition().id==='existing')return clubPick();return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});}
+if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='csDiff'){circ.difficulty=b.dataset.id;csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvTab'){cvTab=b.dataset.tab;cvLookRefresh();return;}if(cmd==='cvPick'){const k=b.dataset.key,val=b.dataset.val;if(k==='preset'){Object.assign(p,CV_PRESETS[+val],{preset:+val});}else{p[k]=val;p.preset=-1;}cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();return;}if(cmd==='cvScroll'){const strip=panel.querySelector('[data-cv-strip]');if(strip){const tile=strip.querySelector('.cv2-tile'),w=tile?tile.getBoundingClientRect().width+8:100;strip.scrollBy({left:+b.dataset.dir*w*2,behavior:'smooth'});}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
  let introTimer,revealing=false,splashArmed=false;
  /* The door takes Space, Enter, or a click anywhere on it. The listeners exist only while the

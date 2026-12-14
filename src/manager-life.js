@@ -110,6 +110,40 @@ case 'committeeAttend':(g.TLFounders||require('./founders-committee')).attend(s)
  case 'relocateInvite':case 'scout':{const target=pool.find(x=>x.id===v);require(Field.known(s,target),'Visit that country first to meet this player.');require(!(s.people?.[v]?.until>s.day),'This player is away on a club trial.');require(!s.plans.some(e=>e.kind==='contractTalk'&&e.id===v)&&target?.local&&!target.club&&(!s.approached[v]||s.revisit?.[v]<=s.day)&&!s.roster.includes(v),'Player is not available.');const relocation=cmd==='relocateInvite';if(relocation)require(target.nation!==p.nation,'This is a local player.');const fare=target.nation===p.nation?0:(p.job==='Former footballer'?30:120)+(relocation?Field.quote(s,target.nation,3).flight:0);require(s.cash>=fare,'Not enough travel money.');s.cash-=fare;s.approached[v]=true;if(s.revisit)delete s.revisit[v];queue('reply',v,2);if(relocation)s.plans.at(-1).relocation=true;break;}
  case 'staffHire':case 'staffBudget':case 'staffDuty':case 'staffTarget':case 'staffRenew':case 'staffDismiss':case 'staffRaise':StaffOffice.act(s,cmd,v);break;case 'staffApprove':StaffOffice.approve(s,v,pool);break;
  case 'hire':require(s.club&&jobs.includes(v)&&!s.staff.includes(v)&&s.fund>=2500,'A registered club and L2,500 club funds are required.');s.fund-=2500;Books.spend(s,'fees',2500);s.staff.push(v);mail('Club secretary',v+' joined the staff.');break;
+ /* The takeover. A club already playing its season sacks its manager and hands the job to
+    somebody nobody has heard of. The table the player inherits is the world's own, so what
+    the club really is can stay hidden on the badge until the first press conference. */
+ case 'takeClub':{
+  require(!s.club,'You are already in charge of a club.');
+  const club=String(v||'').trim(),nationN=Object.keys(nations).find(n=>(nations[n]||[]).includes(club));
+  require(!!nationN,'That club is not playing in this world.');
+  const year=Y.season(s.day),rounds=F.dates(s,nationN,year);
+  /* The board moves with enough season left to be judged on it: a December sacking, not an exit. */
+  s.day=rounds[Math.max(3,Math.min(rounds.length-4,Math.floor(rounds.length*.45)))];
+  s.startDay=s.day;
+  if(s.mail[0])s.mail[0].day=s.day;
+  s.boardIntroductions=false;s.interview=null;s.jobApplications=[];s.pressConferences=[];s.approached={};
+  /* The man in the dugout before you is the one the board has just dismissed. */
+  const before=B.office(s,club,nationN,nations[nationN],s.day-1);
+  if(before.coach)B.record(s,club,null,'Dismissed',before.coach);
+  appoint(club,{priority:'academy'});
+  const seated=B.office(s,club,nationN,nations[nationN]),rows=table(nationN,s.day),row=rows.find(r=>r.name===club),
+   rank=row?.rank||rows.length,of=rows.length,target=s.club.promise?.target||seated.target,
+   brief=takeoverBrief({rank,of,target}),former=before.coach?.name||'the previous manager';
+  /* An unknown arrives with no credit in the bank: the board's patience is the club's own. */
+  s.media.boardTrust=Math.max(18,Math.min(72,brief.trust-Math.max(0,rank-brief.par)*2));
+  s.media.supporterTrust=Math.max(20,Math.min(70,brief.trust+6));
+  s.media.dressingRoom=46;
+  s.club.expectation={rank,of,points:row?.pts??0,played:row?.p??0,target,brief:brief.board,par:brief.par};
+  s.club.takeover={day:s.day,club,rank,of,former,target};
+  /* the file-opening note was written for a manager with no club; the board's letter replaces it */
+  s.mail=s.mail.filter(m=>m.from!=='District office');
+  try{(g.TLBoardroom||require('./boardroom')).charter(s);}catch{}
+  mail('Board',`${club} have dismissed ${former} and appointed you until the end of the season. ${brief.board} You take over ${rank}${ordinal(rank)} of ${of} with ${row?.pts??0} points from ${row?.p??0} matches.`);
+  mail('Touchline Press',`${p.name}, and nobody in the game has heard of you. ${club} are ${rank}${ordinal(rank)} in the table and the board has handed the season to a manager with no record to read. ${brief.press}`);
+  mail('Supporters’ club',`${brief.supporters} We will give you the first month, but ${club} are ${rank}${ordinal(rank)} and the mood here turns quickly.`);
+  queue('pressEcho',club,9);queue('pressEcho',club,23);
+  break;}
  case 'train':require(s.roster.length&&!s.plans.some(x=>x.kind==='training'),'Recruit someone first, or finish the planned session.');queue('training','Team practice',1);break;
  case 'style':require(Object.hasOwn(styles,v),'Unknown style.');s.style=v;break;
  case 'mentality':require(Object.hasOwn(mentalities,v),'Unknown mentality.');s.mentality=v;break;
@@ -120,6 +154,12 @@ case 'committeeAttend':(g.TLFounders||require('./founders-committee')).attend(s)
  if(e.kind==='stadiumWorks'||e.kind==='stadiumLease')Estate.settle(s,e.kind);if(e.kind==='loanBill')Guide.bill(s);if(e.kind==='pressReview')Neighbour.review(s);if(e.kind==='director')Board.apply(s,'directorReply',e.id);
  if(e.kind==='foundersMeeting'&&s.club?.owner){s.club.report=`First month: ${s.roster.length} players, ${s.staff.length} staff and ${L.format(s.fund)} in the club account.`;mail('Founding members',s.club.report+' You decide the next investment.');}
  if(e.kind==='mandate'&&s.club?.promise){const m=s.club.promise,rank=table(m.nation,s.day).find(r=>r.name===s.club.name)?.rank||0,young=pool.filter(p=>s.roster.includes(p.id)&&p.age<=21).length,met=m.answer==='budget'?s.fund>=m.reserve:m.answer==='academy'?young>0&&s.trained>=m.day:rank>0&&rank<=m.target;s.club.report=(met?'On track':'Below target')+' · '+(m.answer==='budget'?`Club reserve ${L.format(s.fund)} / ${L.format(m.reserve)}.`:m.answer==='academy'?`${young} under-22 players; team training ${s.trained>=m.day?'completed':'still due'}.`:`League position ${rank}; target top ${m.target}.`);(s.boardMemory||=[]).push({day:s.day,maker:m.maker||s.profile.name,club:s.club.name,report:s.club.report});mail('Club directors',s.club.report);}
+ /* The appointment stays a story for weeks: the press comes back to the table, not the name. */
+ if(e.kind==='pressEcho'&&s.club){const n=Object.keys(nations).find(k=>(nations[k]||[]).includes(s.club.name));
+  if(n&&s.club.name===e.id){const rows=table(n,s.day),row=rows.find(r=>r.name===s.club.name),rank=row?.rank||rows.length,of=rows.length,par=s.club.expectation?.par||Math.round(of/2);
+   mail('Touchline Press',rank<=par-4?`${s.club.name} are ${rank}${ordinal(rank)} and the appointment nobody understood is starting to look like the board's best decision.`:
+    rank>=par+4?`${s.club.name} are ${rank}${ordinal(rank)}. The manager with no history is running out of the benefit of the doubt.`:
+    `${s.club.name} sit ${rank}${ordinal(rank)}. The story has stopped being the sacking and started being the work.`);}}
  if(e.kind==='friendlyReply')Field.reply(s,e,pool,mail);if(e.kind==='training'){Room.train(s,pool.filter(p=>s.roster.includes(p.id)));s.trained=s.day;s.boardReps=Boards.learn(s.boardReps,Boards.sheet(s.tactic,Boards.active(s),pool.filter(p=>s.roster.includes(p.id))).slots);mail('Training ground','Team practice completed.');s.mail[0].report=(g.TLOfficeReports||reports()).training(s,pool.filter(x=>s.roster.includes(x.id)));}
  if(e.kind==='application'){const application=(s.jobApplications||[]).find(a=>a.id===e.applicationId);if(s.club||application?.status==='withdrawn'){if(application&&application.status!=='withdrawn')application.status='withdrawn';continue;}if(roll<(p.job==='Former footballer'||p.job==='Community coach'?85:45)){if(application){application.status='interview';application.interviewDay=s.day;}const invite={club:e.id,applicationId:application?.id||null};if(!s.interview)s.interview=e.id;else (s.interviewQueue||=[]).push(invite);mail(e.id,'Interview invitation: the board wants to hear how you would lead the club.');}else{if(application){application.status='rejected';application.resultDay=s.day;}mail(e.id,'Your application was unsuccessful. You can apply again in two weeks.');}}
  if(e.kind==='pressConference'){const application=(s.jobApplications||[]).find(a=>a.id===e.applicationId);if(application&&application.status!=='withdrawn'&&!(s.pressConferences||[]).some(c=>c.id===application.id)){const source=Press.outlet(s,application.nation,application.id);Press.open(s,'appointment',{club:application.club,nation:application.nation,outlet:source,applicationId:application.id},application.id);}}
@@ -132,6 +172,25 @@ case 'committeeAttend':(g.TLFounders||require('./founders-committee')).attend(s)
  if(e.kind==='reply'){const x=pool.find(x=>x.id===e.id);if(x?.club){mail(x.name,'I am now registered with a club and cannot join as an amateur.');continue;}if(!x){mail('District office','The player you approached has left playing football.');continue;}if(roll<(x.nation===p.nation?70:40+Mind.personality(x).adaptability+(e.relocation?20:0))+5*(s.people?.[e.id]?.trust||0)){if(x.age<18&&D.seedFor(s.id+':guardian:'+x.id)%5===0){(s.revisit||={})[e.id]=s.day+28;mail(x.name,'I would like to play, but my family cannot agree to the arrangement right now.');continue;}if(!s.roster.includes(x.id))s.roster.push(x.id);(s.amateurOrigins||={})[x.id]={day:s.day,club:s.club?.name||null,guardian:x.age<18,source:s.districtLife?.street?.ids.includes(x.id)?'Neighbourhood game':'Personal invitation'};mail(x.name,x.age<18?'My family and I agree. Count me in as an amateur.':'I believe in the project. Count me in as an amateur · no wages agreed.');}else{(s.revisit||={})[e.id]=s.day+21;mail(x.name,Field.delay(s,x)+' You may check back on '+date(s.revisit[e.id])+'.');}}}
  s.plans=s.plans.filter(e=>e.due>s.day);const expiring=Object.keys(s.contracts||{}).filter(id=>s.contracts[id].end<=s.day&&pool.find(p=>p.id===id)?.club===s.club?.name);Contracts.morning(s);Estate.upkeep(s);for(const id of expiring)Market.move(s,{id},s.club.name,null);if(expiring.length)refresh(s);if(Succ.step(s,pool,table))refresh(s);const count=s.moves?.length;Market.rivals(s,pool);if(s.moves?.length!==count)refresh(s);Neighbour.morning(s);Market.scoutBids(s,pool);Press.transfers(s);if(s.worldVersion){F.update(s,pool,mail);Kit.remind(s,pool);if(s.club&&!s.legacy?.exit){const n=s.club.owner?s.profile.nation:Object.keys(nations).find(k=>nations[k].includes(s.club.name));if(n){const f=F.fixtures(s,n,Y.season(s.day+1)).find(f=>f.day===s.day+1&&[f.team,f.host].includes(s.club.name));if(f)(g.TLOfficeReports||reports()).preview(s,f,table(n,s.day),pool);}}}}if(s.club?.name&&!s.terraceClubs?.['club:'+s.club.name])(g.TLTerraceWorld||require('./terrace-world')).ensure(s,s.club.name);Room.sync(old,s,pool);L.record(old,s,cmd);Profile.capture(old,s,cmd,v);ensureMailIds(s);return s;}
 function developmentRecord(s,tracked){const people=pool.filter(p=>tracked.has(p.id)),states=Room.snapshot(s,people).players,team=people.filter(p=>s.roster.includes(p.id)),teamCohesion=team.length?Math.round(team.reduce((n,p)=>n+((states[p.id]?.mood||65)+(states[p.id]?.settled||65))/2,0)/team.length):50,blank=()=>({minutes:0,appearances:0,sessions:0,coached:0,ground:0,injuryDays:0});return Object.fromEntries([...tracked].map(id=>{const state=states[id]||{},links=Object.entries(s.dressing?.ties||{}).filter(([key])=>key.split('|').includes(id)).map(([,value])=>50+value*6.25),chemistry=links.length?Math.round(links.reduce((n,v)=>n+v,0)/links.length):50,ratings=state.matchRatings||[],matchRating=ratings.length?Math.round(10*ratings.reduce((n,v)=>n+v,0)/ratings.length)/10:null;return [id,{...blank(),...(s.dressing?.workload?.[id]||{}),sharpness:state.sharp??72,mood:state.mood??65,settled:state.settled??65,teamCohesion,chemistry,matchRating}];}));}
+/* What a club's own board expects of a new manager, read off the board's long-standing target
+   (1 title, 2 top half, 3 survival) and the table the appointment lands in. The grade itself is
+   never shown: it is the difference between a title chase and a relegation fight. */
+function ordinal(n){const v=n%100;if(v>=11&&v<=13)return 'th';return {1:'st',2:'nd',3:'rd'}[n%10]||'th';}
+function takeoverBrief({rank,of,target}){
+ const par=target===1?1:target===2?Math.round(of/2):of-5,sliding=rank>par+3,over=rank<=par-4;
+ if(target===1)return {par,trust:44,
+  board:sliding?'The board expects the title. You are being asked to stop a slide, not to rebuild.':'The board expects the title. Anything below second is a bad season here.',
+  press:sliding?'A club built to win it all, hiring a stranger to repair a season. The phone-ins have already decided.':'A club that expects to win the league has hired a manager nobody can name. That is the story.',
+  supporters:sliding?'We were promised a title. We are watching a manager with no history try to save one.':'We expect the title whoever is in the dugout.'};
+ if(target===2)return {par,trust:52,
+  board:sliding?'The board expects the top half, and the table is already below it. Turn it round quickly.':'The board expects the top half. That is the brief, no more and no less.',
+  press:over?'A side at the top of the table with a manager nobody knows. The board says it saw something.':'A mid-table club has swapped one unknown for another. The press is not sure this is a plan.',
+  supporters:over?'We are higher than anyone expected. Do not be the one who breaks it.':'We want a team that turns up. The table can look after itself.'};
+ return {par,trust:58,
+  board:over?'The board expected survival and you inherit a side well above it. Keep it that way.':'The board expects survival. That is the whole of your brief.',
+  press:'A club fighting the drop has handed its season to a manager with no record at all. Nobody can say whether that is brave or desperate.',
+  supporters:'We have been in trouble all year. Whoever the board picks, we will be there.'};
+}
 /* The season pays out. Prize money follows the final table, and the board's own view
    of the year is written down before the new one starts, so confidence carries over. */
 function prizeMoney(s, archive, year, mail) {
@@ -152,9 +211,28 @@ function prizeMoney(s, archive, year, mail) {
   s.media.lastSeason = { year, rank, of: rows.length, prize };
   mail('National FA', `Prize money for finishing ${rank} of ${rows.length} in ${year - 1}/${String(year).slice(-2)}: ${L.format(prize)}. The board's end-of-season review reads ${status.label.toLowerCase()}.`);
   if (rank === 1) mail('Board', `Champions. The board has put its review in writing: ${status.label.toLowerCase()}.`);
+  /* The bottom three pay for it. The world's major leagues are single tier: there is no second
+     division to be relegated into, and dropping a club out of a twenty club ring would break the
+     fixture list it shares with nineteen others. So the drop is priced instead of played, and the
+     last three are billed at the end of the season. District leagues keep their real ladders. */
+  const ladder = (() => { try { return F.divisions(s, nation, year - 1)?.length ? true : false; } catch { return false; } })();
+  const fromBottom = rows.length - rank;
+  if (!ladder && fromBottom < 3) {
+    const rate = [0.22, 0.15, 0.09][fromBottom] ?? 0.09;
+    const wanted = Math.round(Math.max(4000, Math.max(0, s.fund) * rate) / 100) * 100;
+    const paid = Math.min(Math.max(0, s.fund), wanted);
+    s.fund -= paid;
+    (g.TLBooks || require('./club-books')).spend(s, 'fines', paid);
+    s.media.boardTrust = Math.max(0, Math.round((s.media.boardTrust ?? 50) - (fromBottom === 0 ? 18 : 11)));
+    s.media.lastSeason = { ...(s.media.lastSeason || {}), fine: paid, bottom: fromBottom + 1 };
+    mail('Board', `${s.club.name}: the club finished in the bottom three and the league's failure levy is ${L.format(paid)}, taken out of the football account today. ${fromBottom === 0 ? 'Last place pays the most.' : 'Only the bottom club pays more.'} The board has written the season off and expects a different one.`);
+  }
 }
 function closeSeason(old,s,mail){if(activeKey!==s.id)activate(old);const year=Y.season(s.day),archive={year:year-1,nations:{}},tracked=new Set([...old.roster,...Object.keys(old.dressing?.workload||{})]),stats={};for(const n of Object.keys(nations)){const {rows,players,results}=district(n,old.day,true),top=players.sort((a,b)=>b.goals-a.goals)[0];for(const p of players)if(tracked.has(p.id))stats[p.id]=[p.goals,p.assists,p.sheets];archive.nations[n]={clubs:F.clubs(old,n,year-1),results,table:rows.map(r=>[r.name,r.p,r.gd,r.pts]),honours:Honours.ballot(rows,players,pool,n),boot:top&&[top.name,top.club,top.goals]};Honours.coaches(old,n,archive.nations[n].honours,old.day,nations[n]);if(s.profile.name){F.seal(s,n,year,rows,archive.nations[n],mail);Memory.redraw(s,year,n);}}
 archive.development=developmentRecord(old,tracked);if(s.dressing)delete s.dressing.workload;
 const oldBase=base.filter(p=>p.id.startsWith('m1:')||p.id.startsWith('y1:')),other=pool.filter(p=>!p.id.startsWith('m1:')&&!p.id.startsWith('y1:')),result=Y.evolve(oldBase,s.id,year,archive.development);const after=new Map(result.next.map(p=>[p.id,p]));for(const p of pool){const row=archive.development[p.id];if(!row)continue;row.stats=stats[p.id]||[0,0,0];row.club=p.club||(old.roster.includes(p.id)?old.club?.name:null);row.change=after.get(p.id)?.change||{};const deal=old.contracts?.[p.id];if(deal)row.contractEnd=deal.end;}Family.intake(s,result,year);const gone=new Set(result.retired.map(p=>p.id));s.roster=s.roster.filter(id=>!gone.has(id));s.shortlist=(s.shortlist||[]).filter(id=>!gone.has(id));for(const p of result.intake)if(p.club&&p.club===s.club?.name)s.roster.push(p.id);archive.departures=result.retired.map(p=>[p.name,p.club||'',p.nation,p.pos,p.age]);archive.intake=result.intake.length;const completedCups=(g.TLCups||require('./cup-circuit')).circuit(old,pool);archive.worldAwards=Honours.globalAwards(archive);archive.cupAwards=Honours.cups(completedCups);Honours.settle(s,archive);Press.close(s,archive,result.retired);archive.cupHonours=completedCups.filter(c=>c.winner).map(c=>[c.scope,c.title,c.winner]);(s.seasonBook||=[]).push(archive);(s.seasonYears||=[]).push(year);base=result.next.concat(other);if(year===s.atlasLeagueFrom){nations=senior;base=base.concat(additions);mail('National FA','Ghana, Mexico and Japan now run major domestic leagues. See Competitions for clubs and fixtures.');}prizeMoney(s,archive,year,mail);try{(g.TLPreSeason||require('./pre-season')).arrange(s);}catch{}refresh(s);mail('Season office',`${year-1}/${String(year).slice(-2)} is complete. ${result.retired.length} players retired and ${result.intake.length} youngsters entered district football. Open the season book in Competitions.`);}
-const api={invited,money:L.format,styles,mentalities,create,act,date,iso,ensureMailIds,interviewChance,get nations(){return nations;},careers,get pool(){return pool;},activate,developmentRecord,atlas,table,district,faces,skins,emblems,jobs};g.TLManagerLife=api;if(typeof module!=='undefined')module.exports=api;
+/* A career that begins with a takeover: the club is chosen in the front door, the state is
+   then handed to the same appointment path a board interview uses. */
+function takeover(s,club){activate(s);return act(s,'takeClub',String(club||''));}
+const api={takeover,takeoverBrief,ordinal,prizeMoney,invited,money:L.format,styles,mentalities,create,act,date,iso,ensureMailIds,interviewChance,get nations(){return nations;},careers,get pool(){return pool;},activate,developmentRecord,atlas,table,district,faces,skins,emblems,jobs};g.TLManagerLife=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);

@@ -23,6 +23,7 @@
     bills: ['cost', 'Club bills'],
     travel: ['cost', 'Travel'],
     agents: ['cost', 'Agent fees'],
+    fines: ['cost', 'League fines'],
     ground: ['cost', 'Ground and estate'],
     capital: ['finance-in', 'Owner and shareholder capital'],
     loan: ['finance-in', 'Directors’ loans'],

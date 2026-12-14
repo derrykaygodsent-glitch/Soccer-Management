@@ -14,12 +14,16 @@ function career(ambition, path = 'apply', extra = {}) {
     name: 'Gate ' + (++seq), age: 34, gender: 'Male', nation: 'England', job: 'Unemployed',
     marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path, ambition, ...extra,
   }, 'gate-' + seq);
+  /* The front door now opens three doors, and the staff road is shut while it is built.
+     The survival and travelling paths still exist for careers made before that change, so
+     the tests reach them the way a stored save does: by carrying the old beginning's name. */
+  if (['unemployed', 'global', 'grassroots'].includes(ambition)) s.profile.ambition = ambition;
   W.activate(s);
   return s;
 }
 
 test('a founder cannot be hired into the league until he has founded a club', () => {
-  const s = career('grassroots', 'found');
+  const s = career('own', 'found');
   assert.equal(CP.familyOf(s), 'founders');
   assert.equal(CP.hasFounded(s), false);
   const club = W.nations.England[0];

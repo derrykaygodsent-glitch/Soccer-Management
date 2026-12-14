@@ -914,3 +914,45 @@ in the footnote.
 
 `test/ambitions.test.cjs` still holds the screen to its list and its commands. 662 tests,
 10,252.4 KiB.
+
+### 32. Three doors, and the takeover made real
+
+The owner cut the opening down to what he actually wants to build: **Manage an Existing Club**,
+**Start Your Own Club**, and **Find a Job in Football**, which is designed but not yet playable and
+now says so on its own card. Grassroots, Start Unemployed and the Global Journey are deleted
+rather than hidden: each was a different wallet on the same apply road, and a card nobody can play
+is worse than no card.
+
+- **No numerals.** The 01–06 corner is gone with the six-beginning set it numbered. Three cards
+  stand in one row, each a photograph over its own words, and the rail still numbers the four
+  steps of the wizard because that is a sequence, not a choice.
+- **The shut door looks shut.** `locked: true` on the ambition gives the card a grayscale
+  photograph, a `Not yet` chip with a lock, an `aria-disabled` announcement and a click that does
+  nothing; the copy keeps the vision (analyst, scout, coach, targets set above you) and the note
+  names what it is waiting for: its own desks, departmental budgets and a sporting director.
+- **The takeover is a club picker over the whole atlas.** Every league in `TLMeridian` is a rail on
+  the left and its twenty (or eighteen) clubs a grid on the right, each with its crest and its
+  city. Nothing is graded: no stars, no budgets, no forecast, and a foot line says so out loud.
+  The league rail scrolls with a fade, the grid fills its panel on a desktop and scrolls inside it
+  on a phone, and the screen is a sub-page of step one, so Back returns to the three cards.
+- **The appointment is real, not copy.** `TLManagerLife.takeover(career, club)` moves the calendar
+  to about 45% of the fixture list (a December sacking), records the man in the dugout as
+  `Dismissed`, runs the same `appoint` path a board interview uses (squad, budget, bench record,
+  mandate event, boardroom charter), and then writes the story into the inbox: the board's letter
+  naming the manager they sacked and the position inherited, the press asking who this stranger is,
+  and the supporters' club giving him a month. Two `pressEcho` events bring the press back at nine
+  and twenty-three days, and the board books its mandated review at twenty-eight.
+- **What a club is stays hidden behind its badge.** The brief is read from the board's own
+  long-standing target (1 title, 2 top half, 3 survival) and the real table the appointment lands
+  in: a giant in the bottom half is told to stop a slide, a small club overachieving is told not
+  to break it, and the board's patience is the club's own rather than a number on a card. The
+  player's standing drops to 33, because nobody has heard of him.
+- **Relegation is priced, not played.** The world's major leagues are single tier: there is no
+  second division to be relegated into and dropping a club out of a twenty-club ring would break
+  the fixture list it shares with nineteen others. So at the season's payout the bottom three are
+  billed a failure levy — 22% of the football account for last place, 15% for nineteenth, 9% for
+  eighteenth, all of it posted to the ledger as `League fines` — and the board writes the season
+  off. District leagues keep their real ladders through `F.seal`.
+
+`test/ambitions.test.cjs` is rewritten for the three doors and `test/takeover.test.cjs` holds the
+appointment, the brief, the press echoes, the levy and the refusal cases. 670 tests, 10,271.2 KiB.

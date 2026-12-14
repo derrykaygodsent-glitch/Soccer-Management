@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="28fda7c8c74c9ae43b13">
+  <meta name="tl-build" content="3f32a2505114efde1336">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -8695,28 +8695,37 @@ summary,
 .entry-ambition-title span{text-transform:uppercase}
 .entry-ambition-title em{display:inline-block;font-style:italic;transform:skewX(-9deg);color:var(--ui-accent);text-transform:uppercase;letter-spacing:.01em}
 .entry-ambition-lead{margin:0;max-width:62ch;color:#d3e4da;font-size:clamp(.82rem,1vw,.94rem);line-height:1.45}
-/* Two rows of three wide doors. Each one is a panel: a portrait of the world it opens
-   at its shoulder, the words on the right, a number to hold the order. */
-.entry-ambitions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.05vw,16px);flex:1 1 auto;min-height:0;align-content:center;grid-auto-rows:auto}
-#careerEntry .entry-ambition{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);align-items:stretch;min-height:clamp(140px,16.8vh,172px);padding:0;font:inherit;text-align:left;border:0;border-radius:12px;background:linear-gradient(180deg,#171112f7,#110c0dfa);color:#f7ece2;cursor:pointer;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff26,inset 0 0 0 1px #ffffff1c,0 18px 40px #0b080996;transition:box-shadow .18s ease,transform .18s ease,background .18s ease}
+/* Three doors, one row, each one a full-bleed picture over its own words. The card is the
+   choice and the tick is the state; the third door is shut and says so rather than lying. */
+.entry-ambitions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.15vw,18px);flex:1 1 auto;min-height:0;align-content:center;grid-auto-rows:auto}
+#careerEntry .entry-ambition{display:grid;grid-template-rows:minmax(96px,1.05fr) auto;align-items:stretch;min-height:clamp(232px,31vh,318px);padding:0;font:inherit;text-align:left;border:0;border-radius:14px;background:linear-gradient(180deg,#171112f7,#110c0dfa);color:#f7ece2;cursor:pointer;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff26,inset 0 0 0 1px #ffffff1c,0 18px 40px #0b080996;transition:box-shadow .18s ease,transform .18s ease,background .18s ease}
 #careerEntry .entry-ambition-photo{position:relative;display:block;min-width:0;overflow:hidden;background:#0d0a0b}
 #careerEntry .entry-ambition-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.03) brightness(1.04);transition:transform .46s cubic-bezier(.2,.7,.3,1),filter .22s ease}
-/* the photograph's right edge is a fade into the panel, so the seam is never a line */
-#careerEntry .entry-ambition-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#110c0d00 58%,#110c0dcc 90%,#110c0df5 100%)}
-#careerEntry .entry-ambition-num{position:absolute;left:clamp(8px,.75vw,11px);top:clamp(8px,.75vw,11px);padding:3px 6px;border-radius:4px;background:#0b0809a8;backdrop-filter:blur(4px);font:700 .58rem/1 var(--ui-font-ui);font-style:normal;letter-spacing:.18em;color:#f9efe6}
-#careerEntry .entry-ambition-tick{position:absolute;top:clamp(8px,.75vw,11px);right:clamp(8px,.75vw,11px);display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1.5px solid #ffffffd6;background:#0b0809c4;color:#0d0f13;font-style:normal;backdrop-filter:blur(6px);box-shadow:0 2px 10px #0b0809a6;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+/* the photograph's lower edge is a fade into the panel, so the seam is never a line */
+#careerEntry .entry-ambition-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#110c0d00 52%,#110c0dcc 84%,#110c0df5 100%)}
+#careerEntry .entry-ambition-tick{position:absolute;top:clamp(9px,.8vw,12px);right:clamp(9px,.8vw,12px);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid #ffffffd6;background:#0b0809c4;color:#0d0f13;font-style:normal;backdrop-filter:blur(6px);box-shadow:0 2px 10px #0b0809a6;transition:background .16s ease,border-color .16s ease,transform .16s ease}
 #careerEntry .entry-ambition-tick svg{width:13px;height:13px;opacity:0;transition:opacity .14s ease}
-#careerEntry .entry-ambition-body{display:flex;flex-direction:column;justify-content:center;gap:.32rem;min-width:0;padding:clamp(12px,1.05vw,17px) clamp(13px,1.15vw,19px) clamp(12px,1.05vw,17px) clamp(12px,1.2vw,20px)}
-#careerEntry .entry-ambition-body b{font:700 clamp(1.04rem,1.28vw,1.3rem)/1.1 var(--ui-font-display);letter-spacing:.006em;overflow-wrap:anywhere}
-#careerEntry .entry-ambition-body span{color:#dccdc0;font-size:clamp(.84rem,1vw,1rem);line-height:1.44}
-#careerEntry .entry-ambition-body em{margin-top:.12rem;padding-top:.38rem;border-top:1px solid #ffffff17;color:#bda99a;font-size:clamp(.74rem,.8vw,.83rem);line-height:1.36;font-style:italic}
+#careerEntry .entry-ambition-later{position:absolute;left:clamp(9px,.8vw,12px);top:clamp(9px,.8vw,12px);display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:99px;background:#0b0809cd;backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px #ffffff2b;font:700 .6rem/1 var(--ui-font-ui);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#efe1d5}
+#careerEntry .entry-ambition-later svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#careerEntry .entry-ambition-body{display:flex;flex-direction:column;justify-content:flex-start;gap:.34rem;min-width:0;padding:clamp(9px,1vw,14px) clamp(14px,1.2vw,20px) clamp(14px,1.3vw,20px)}
+#careerEntry .entry-ambition-body b{font:700 clamp(1.12rem,1.42vw,1.44rem)/1.08 var(--ui-font-display);letter-spacing:.004em;overflow-wrap:anywhere}
+#careerEntry .entry-ambition-body span{color:#dccdc0;font-size:clamp(.84rem,1vw,.98rem);line-height:1.45;max-width:38ch}
+#careerEntry .entry-ambition-body em{margin-top:.18rem;padding-top:.42rem;border-top:1px solid #ffffff17;color:#bda99a;font-size:clamp(.72rem,.78vw,.82rem);line-height:1.4;font-style:italic;max-width:40ch}
 #careerEntry .entry-ambition:hover{transform:translateY(-3px);background:linear-gradient(180deg,#1d1618fa,#150f10fc);box-shadow:inset 0 1px 0 #ffffff30,inset 0 0 0 1px #ffffff2e,0 26px 54px #0b0809b8}
 #careerEntry .entry-ambition:hover .entry-ambition-photo img{transform:scale(1.05)}
 #careerEntry .entry-ambition.is-chosen{transform:none;background:linear-gradient(180deg,#1c1416fb,#140e0ffd);box-shadow:inset 0 0 0 2px var(--ui-accent),0 22px 50px #0b0809c4,0 0 30px #e0242f26}
 #careerEntry .entry-ambition.is-chosen .entry-ambition-photo img{filter:saturate(1.06) brightness(1.04)}
 #careerEntry .entry-ambition.is-chosen .entry-ambition-tick{background:var(--ui-accent-strong);border-color:var(--ui-accent);transform:scale(1.04)}
-#careerEntry .entry-ambition.is-chosen .entry-ambition-tick svg{opacity:1}
+#careerEntry .entry-ambition.is-chosen .entry-ambition-tick{color:#fff}
+#careerEntry .entry-ambition.is-chosen .entry-ambition-tick svg{opacity:1;width:14px;height:14px;stroke-width:2.6}
 #careerEntry .entry-ambition.is-chosen .entry-ambition-body b{color:#fdf1e8}
+/* A door that is not open: it keeps its place and its words, and it stops being a choice. */
+#careerEntry .entry-ambition.is-locked{cursor:default;background:linear-gradient(180deg,#141011f2,#0f0b0cf5);box-shadow:inset 0 0 0 1px #ffffff12,0 12px 28px #0b080980}
+#careerEntry .entry-ambition.is-locked .entry-ambition-photo img{filter:grayscale(1) brightness(.5) contrast(.95)}
+#careerEntry .entry-ambition.is-locked .entry-ambition-body b,#careerEntry .entry-ambition.is-locked .entry-ambition-body span{color:#b3a396}
+#careerEntry .entry-ambition.is-locked .entry-ambition-body em{color:#95887d}
+#careerEntry .entry-ambition.is-locked:hover{transform:none;background:linear-gradient(180deg,#141011f2,#0f0b0cf5);box-shadow:inset 0 0 0 1px #ffffff12,0 12px 28px #0b080980}
+#careerEntry .entry-ambition.is-locked:hover .entry-ambition-photo img{transform:none}
 #careerEntry .entry-ambition:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
 .entry-ambition-foot{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,28px);flex-wrap:wrap;margin-top:auto}
 .entry-ambition-note{display:flex;gap:10px;align-items:flex-start;margin:0;max-width:74ch;color:#e6d8cc;font-size:clamp(.74rem,.86vw,.86rem);line-height:1.42}
@@ -8727,30 +8736,91 @@ summary,
 #careerEntry .entry-actions .entry-secondary{background:#181213e0;border-color:#37272a;padding:.78em 1.35em}
 #careerEntry .entry-actions .entry-secondary:hover{background:#1c1416}
 #careerEntry .entry-actions .entry-next{display:inline-flex;align-items:center;gap:.55em;margin-left:0;background:var(--ui-accent-strong);color:var(--ui-accent-ink);border-color:transparent;font-weight:750;padding:.78em 1.5em}
+#careerEntry .entry-actions .entry-next[disabled]{opacity:.45;cursor:not-allowed;background:#5a3a3d}
 #careerEntry .entry-actions .entry-next .hc-icon{width:15px;height:15px}
 #careerEntry .entry-actions .entry-next:hover{background:#e0242f}
-/* Under a laptop's width the words need the room, so the doors stand two across and
-   the page is allowed to run a little past the fold rather than squeeze the copy. */
-@media (max-width:1150px){#careerEntry .entry-ambitions{grid-template-columns:repeat(2,minmax(0,1fr));flex:0 1 auto;align-content:start}#careerEntry .entry-ambition{min-height:clamp(132px,15.5vh,160px)}}
+/* Under a laptop's width the three doors stack into one column of full-width rows:
+   a picture at the shoulder, the words beside it, and the page allowed to run. */
+@media (max-width:980px){
+ #careerEntry .entry-ambitions{grid-template-columns:minmax(0,1fr);gap:9px;flex:0 1 auto;align-content:start}
+ #careerEntry .entry-ambition{grid-template-columns:clamp(104px,20vw,150px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;border-radius:11px}
+ #careerEntry .entry-ambition-photo::after{background:linear-gradient(90deg,#110c0d00 58%,#110c0dcc 90%,#110c0df5 100%)}
+ #careerEntry .entry-ambition-body{padding:clamp(10px,1.4vw,14px) clamp(13px,1.6vw,18px)}
+ #careerEntry .entry-ambition-body b{font-size:clamp(1rem,1.6vw,1.14rem)}
+ #careerEntry .entry-ambition-body span{font-size:.82rem;line-height:1.4}
+}
 @media (max-width:760px){
  #careerStart[data-entry=ambitions] #careerEntry{gap:10px}
  .entry-ambition-bar{flex-wrap:wrap}
  .entry-steps{order:3;flex:1 0 100%;justify-content:flex-start;flex-wrap:wrap;white-space:normal;font-size:.64rem;gap:4px 8px}
  .entry-steps .entry-step-join{display:none}
  .entry-back{margin-left:auto}
- /* one column, each choice a full width row: a picture, a name, and what it means */
- #careerEntry .entry-ambitions{grid-template-columns:minmax(0,1fr);gap:8px;flex:0 1 auto;align-content:start}
  #careerEntry .entry-ambitions-scene img{object-position:58% 8%}
- #careerEntry .entry-ambition{grid-template-columns:clamp(84px,23vw,104px) minmax(0,1fr);min-height:0;border-radius:10px}
- #careerEntry .entry-ambition-body{gap:2px;padding:11px 13px 11px 10px}
- #careerEntry .entry-ambition-body b{font-size:1rem}
- #careerEntry .entry-ambition-body span{font-size:.77rem;line-height:1.36}
+ #careerEntry .entry-ambition{grid-template-columns:clamp(88px,25vw,108px) minmax(0,1fr)}
+ #careerEntry .entry-ambition-body{gap:2px;padding:11px 13px 11px 11px}
+ #careerEntry .entry-ambition-body b{font-size:.96rem}
+ #careerEntry .entry-ambition-body span{font-size:.76rem;line-height:1.36}
  #careerEntry .entry-ambition-body em{display:none}
- #careerEntry .entry-ambition-num{font-size:.56rem;letter-spacing:.2em}
+ #careerEntry .entry-ambition-later{font-size:.54rem;padding:3px 6px;letter-spacing:.1em}
  #careerEntry .entry-ambition-tick{width:20px;height:20px}
  .entry-ambition-foot{margin-top:0}
  #careerEntry .entry-ambition-foot .entry-actions{width:100%}
  #careerEntry .entry-ambition-foot .entry-actions button{flex:1}
+}
+
+/* ============================================================================
+   The club door. Four hundred clubs, no ratings: a league rail on the left, the
+   clubs of that league on the right, and a foot that says what happens next.
+   ========================================================================== */
+#careerStart[data-entry=clubs] #careerEntry{max-width:none;display:flex;flex-direction:column;gap:clamp(10px,1.5vh,18px);padding:clamp(10px,1.6vw,20px) 0 clamp(54px,7vh,68px)}
+#careerEntry>.entry-club-scene{position:fixed;inset:0;z-index:-1;pointer-events:none;padding:0;margin:0;width:100%;height:100%}
+#careerEntry .entry-club-scene img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:saturate(.92) brightness(.72)}
+#careerEntry .entry-club-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0a0708f0 0%,#0a0708c4 22%,#0a07087a 40%,#0a070860 58%,#0a0708cc 84%,#0a0708f2 100%)}
+.entry-club-tagline{max-width:64rem}
+.entry-club-body{display:grid;grid-template-columns:clamp(198px,17vw,262px) minmax(0,1fr);gap:clamp(10px,1.1vw,16px);flex:0 0 auto;height:clamp(320px,45vh,410px);min-height:0}
+.entry-club-leagues{display:flex;flex-direction:column;gap:4px;overflow-y:auto;height:100%;min-height:0;padding:2px 4px 2px 2px;scrollbar-width:thin;scrollbar-color:#5a4640 transparent;
+ mask-image:linear-gradient(180deg,#000 0,#000 92%,#0000 100%);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 92%,#0000 100%)}
+.entry-club-leagues button{display:flex;align-items:center;gap:9px;padding:6px 9px;border-radius:8px;border:1px solid #ffffff14;background:#14100fc2;color:#e8dbcf;font:inherit;text-align:left;cursor:pointer;flex:none}
+.entry-club-leagues button:hover{background:#1b1416;border-color:#ffffff2b}
+.entry-club-leagues button{scroll-margin:6px}
+.entry-club-leagues button[aria-pressed=true]{background:linear-gradient(180deg,#211518,#170f11);border-color:var(--ui-accent);color:#fff9f4;box-shadow:inset 0 0 0 1px #e0242f40}
+.entry-club-leagues b{display:block;font:650 .82rem/1.16 var(--ui-font-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entry-club-leagues small{display:block;font-size:.66rem;color:#b0a094;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entry-club-flag{flex:none;width:22px;height:15px;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #ffffff26;background:#2a2223}
+.entry-club-flag svg{display:block;width:100%;height:100%}
+.entry-club-panel{display:flex;flex-direction:column;min-height:0;padding:clamp(9px,1vw,14px);border-radius:12px;background:#0f0b0cd4;box-shadow:inset 0 0 0 1px #ffffff17;backdrop-filter:blur(3px)}
+.entry-club-head{display:flex;align-items:baseline;gap:10px;margin:0 0 9px;padding:0 2px;color:#f7ece2}
+.entry-club-head b{font:700 clamp(.9rem,1.05vw,1.08rem)/1 var(--ui-font-display);letter-spacing:.01em}
+.entry-club-head small{color:#b9a89a;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+.entry-clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:6px;overflow-y:auto;max-height:none;flex:1 1 auto;align-content:stretch;grid-auto-rows:minmax(0,1fr);padding:2px 4px 2px 2px;scrollbar-width:thin;scrollbar-color:#5a4640 transparent}
+.entry-club-foot{margin:auto 0 0;padding:9px 2px 0;border-top:1px solid #ffffff14;color:#9e8f83;font-size:.72rem;line-height:1.4;font-style:italic}
+.entry-club{display:flex;align-items:center;gap:9px;min-width:0;padding:6px 10px;border-radius:9px;border:1px solid #ffffff12;background:#151011b4;color:#eee0d4;font:inherit;text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.entry-club:hover{background:#1e1618;border-color:#ffffff2e}
+.entry-club.is-chosen{border-color:var(--ui-accent);background:#241419;box-shadow:inset 0 0 0 1px var(--ui-accent),0 8px 20px #0b080980}
+.entry-club-crest{flex:none;display:grid;place-items:center;width:26px;height:30px}
+.entry-club-crest svg{display:block;width:100%;height:100%}
+.entry-club-copy{min-width:0}
+.entry-club-copy b{display:block;font:650 .84rem/1.18 var(--ui-font-ui);overflow-wrap:anywhere}
+.entry-club-copy small{display:block;font-size:.68rem;color:#a99a8d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:900px){
+ #careerStart[data-entry=clubs] #careerEntry{gap:9px}
+ /* four hundred clubs are longer than any phone, so the list scrolls inside its own
+    panel and the way out stays where it is */
+ #careerStart[data-entry=clubs] .entry-club-body{height:auto}
+ #careerStart[data-entry=clubs] .entry-clubs{max-height:min(38vh,340px);grid-auto-rows:auto;align-content:start}
+ #careerStart[data-entry=clubs] .entry-club-foot{margin-top:8px}
+ .entry-club-body{grid-template-columns:minmax(0,1fr);gap:8px;height:auto}
+ .entry-club-leagues{height:auto;mask-image:none;-webkit-mask-image:none}
+ .entry-club-clubs{max-height:none}
+ .entry-club-leagues{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;padding:2px 0}
+ .entry-club-leagues button{max-width:190px}
+ .entry-club-leagues small{display:none}
+ .entry-clubs{max-height:none}
+ .entry-club-head{margin-bottom:7px}
+}
+@media (max-width:520px){
+ .entry-clubs{grid-template-columns:minmax(0,1fr)}
+ .entry-club{padding:7px 10px}
 }
 
 /* ============================================================================
@@ -20609,6 +20679,7 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
     bills: ['cost', 'Club bills'],
     travel: ['cost', 'Travel'],
     agents: ['cost', 'Agent fees'],
+    fines: ['cost', 'League fines'],
     ground: ['cost', 'Ground and estate'],
     capital: ['finance-in', 'Owner and shareholder capital'],
     loan: ['finance-in', 'Directors’ loans'],
@@ -29604,7 +29675,7 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
 /* Optional manual handoff. No network access until a manager signs in. */
 (function(global){
   'use strict';
-  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"a1d5e72b393a853eede9f254d7917cccf63b4ab063cbbe4caa3c63fad40fedd2"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
+  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"9c422815ea3b1fc54717672f0fa2ec64b19ce43bcccfd9601eebcd9e1b5471a7"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
   const sessionKey='touchline.manager.cloud.tab';
   /* the public board every career writes to on save; read through the game's cache */
   const LADDER='/rest/v1/touchline_leaderboard?select=manager,club,day,season,matches,board_trust&order=day.desc&limit=12';
@@ -30926,36 +30997,23 @@ const api={details,portrait,lines,step,network,reputation,tier,exchange,availabi
 
 ;
 /* ===== ambitions.js ===== */
-/* Six ways into one world. An ambition sets money, standing and who already knows your name.
-   The two beginnings that need systems the game does not have yet say so on the card. */
+/* Three doors into one world, and one of them is still being built. An ambition sets the
+   money you arrive with, the standing you are given and whether a board already knows your name. */
 (function(g){'use strict';
 const list=[
- {id:'grassroots',label:'Start from the Grassroots',eyebrow:'Beginning one',photo:'pitch',
-  line:'Begin with limited resources in local and community football. Work your way up.',
-  path:'found',cash:0.6,reputation:44,intro:false,
-  short:'A district pitch and a name nobody knows.'},
- {id:'staff',label:'Find a Job in Football',eyebrow:'Beginning two',photo:'job',
-  line:'Start as a staff member, as an analyst, a scout or a coach, and build your reputation.',
-  path:'apply',cash:0.8,reputation:46,intro:true,
-  short:'Ask a club for work and learn the trade.',
-  reach:'Analysis, scouting and coaching desks are open now: produce work the department can use, and the manager’s job at that club is the way out.'},
- {id:'unemployed',label:'Start Unemployed',eyebrow:'Beginning three',photo:'roads',
-  line:'Begin with no job, money or status. Create opportunities, make ends meet and find your way into football.',
-  path:'apply',cash:0.55,reputation:40,intro:true,
-  short:'An open calendar and every door still shut.'},
- {id:'existing',label:'Manage an Existing Club',eyebrow:'Beginning four',photo:'club',
-  line:'Take charge of a club right away and chase success from day one.',
-  path:'apply',cash:1.25,reputation:58,intro:true,
-  short:'A badge and a board already waiting.'},
- {id:'own',label:'Start Your Own Club',eyebrow:'Beginning five',photo:'ground',
-  line:'Build a club from the ground up. Choose a location, build facilities, recruit people and create your own legacy.',
-  path:'found',cash:1,reputation:50,intro:false,
+ {id:'existing',label:'Manage an Existing Club',photo:'club',path:'apply',cash:1.25,reputation:33,intro:false,
+  line:'Take over a club that is already playing its season. A board, a squad and a table you did not build.',
+  short:'Any club, any league. What it is really worth is not written on the door.'},
+ {id:'own',label:'Start Your Own Club',photo:'ground',path:'found',cash:1,reputation:50,intro:false,
+  line:'Build a club from the ground up: a place to play, a badge, a first squad and a legacy that is yours.',
   short:'Name it, badge it, sign the first players.'},
- {id:'global',label:'The Global Journey',eyebrow:'Beginning six',photo:'world',
-  line:'Start with freedom. Travel, explore opportunities, take short term roles and see where life takes you.',
-  path:'apply',cash:1.5,reputation:52,intro:true,
-  short:'Begin anywhere and move when the call comes.',
-  reach:'Short term contracts abroad open later. This begins with the world already in play.'}
+ /* The staff road is designed but not built: it needs analyst, scouting and coaching desks,
+    departmental budgets and a sporting director who sets the targets. The door stays shut
+    and says so, rather than opening onto a manager's job with a different job title. */
+ {id:'staff',label:'Find a Job in Football',photo:'job',path:'apply',cash:0.8,reputation:46,intro:true,locked:true,
+  line:'Learn the trade as an analyst, a scout or a coach, with targets set by the people above you.',
+  short:'A department, a budget and a boss who sets the target.',
+  note:'Opens later. A staff career needs its own desks, departmental budgets and a sporting director to answer to.'}
 ];
 const money=[
  {id:'thin',label:'Thin',line:'A little put by, nothing spare.',factor:0.7},
@@ -31000,7 +31058,7 @@ function conditions(id,path){
  const id2=match?a.id:(road==='apply'?'existing':'own');
  return {id:id2,label:match?a.label:(road==='apply'?'A manager job':'Your own club'),path:road,
   cash:match?a.cash:fallback.cash,reputation:match?a.reputation:fallback.reputation,
-  intro:road==='apply',reach:match?(a.reach||''):''};
+  intro:match?a.intro:road==='apply',reach:match?(a.reach||''):''};
 }
 const moneyOption=id=>find(money,id)||find(money,'steady');
 const homeOption=id=>find(home,id)||find(home,'rented');
@@ -35655,6 +35713,40 @@ case 'committeeAttend':(g.TLFounders||require('./founders-committee')).attend(s)
  case 'relocateInvite':case 'scout':{const target=pool.find(x=>x.id===v);require(Field.known(s,target),'Visit that country first to meet this player.');require(!(s.people?.[v]?.until>s.day),'This player is away on a club trial.');require(!s.plans.some(e=>e.kind==='contractTalk'&&e.id===v)&&target?.local&&!target.club&&(!s.approached[v]||s.revisit?.[v]<=s.day)&&!s.roster.includes(v),'Player is not available.');const relocation=cmd==='relocateInvite';if(relocation)require(target.nation!==p.nation,'This is a local player.');const fare=target.nation===p.nation?0:(p.job==='Former footballer'?30:120)+(relocation?Field.quote(s,target.nation,3).flight:0);require(s.cash>=fare,'Not enough travel money.');s.cash-=fare;s.approached[v]=true;if(s.revisit)delete s.revisit[v];queue('reply',v,2);if(relocation)s.plans.at(-1).relocation=true;break;}
  case 'staffHire':case 'staffBudget':case 'staffDuty':case 'staffTarget':case 'staffRenew':case 'staffDismiss':case 'staffRaise':StaffOffice.act(s,cmd,v);break;case 'staffApprove':StaffOffice.approve(s,v,pool);break;
  case 'hire':require(s.club&&jobs.includes(v)&&!s.staff.includes(v)&&s.fund>=2500,'A registered club and L2,500 club funds are required.');s.fund-=2500;Books.spend(s,'fees',2500);s.staff.push(v);mail('Club secretary',v+' joined the staff.');break;
+ /* The takeover. A club already playing its season sacks its manager and hands the job to
+    somebody nobody has heard of. The table the player inherits is the world's own, so what
+    the club really is can stay hidden on the badge until the first press conference. */
+ case 'takeClub':{
+  require(!s.club,'You are already in charge of a club.');
+  const club=String(v||'').trim(),nationN=Object.keys(nations).find(n=>(nations[n]||[]).includes(club));
+  require(!!nationN,'That club is not playing in this world.');
+  const year=Y.season(s.day),rounds=F.dates(s,nationN,year);
+  /* The board moves with enough season left to be judged on it: a December sacking, not an exit. */
+  s.day=rounds[Math.max(3,Math.min(rounds.length-4,Math.floor(rounds.length*.45)))];
+  s.startDay=s.day;
+  if(s.mail[0])s.mail[0].day=s.day;
+  s.boardIntroductions=false;s.interview=null;s.jobApplications=[];s.pressConferences=[];s.approached={};
+  /* The man in the dugout before you is the one the board has just dismissed. */
+  const before=B.office(s,club,nationN,nations[nationN],s.day-1);
+  if(before.coach)B.record(s,club,null,'Dismissed',before.coach);
+  appoint(club,{priority:'academy'});
+  const seated=B.office(s,club,nationN,nations[nationN]),rows=table(nationN,s.day),row=rows.find(r=>r.name===club),
+   rank=row?.rank||rows.length,of=rows.length,target=s.club.promise?.target||seated.target,
+   brief=takeoverBrief({rank,of,target}),former=before.coach?.name||'the previous manager';
+  /* An unknown arrives with no credit in the bank: the board's patience is the club's own. */
+  s.media.boardTrust=Math.max(18,Math.min(72,brief.trust-Math.max(0,rank-brief.par)*2));
+  s.media.supporterTrust=Math.max(20,Math.min(70,brief.trust+6));
+  s.media.dressingRoom=46;
+  s.club.expectation={rank,of,points:row?.pts??0,played:row?.p??0,target,brief:brief.board,par:brief.par};
+  s.club.takeover={day:s.day,club,rank,of,former,target};
+  /* the file-opening note was written for a manager with no club; the board's letter replaces it */
+  s.mail=s.mail.filter(m=>m.from!=='District office');
+  try{(g.TLBoardroom||require('./boardroom')).charter(s);}catch{}
+  mail('Board',`${club} have dismissed ${former} and appointed you until the end of the season. ${brief.board} You take over ${rank}${ordinal(rank)} of ${of} with ${row?.pts??0} points from ${row?.p??0} matches.`);
+  mail('Touchline Press',`${p.name}, and nobody in the game has heard of you. ${club} are ${rank}${ordinal(rank)} in the table and the board has handed the season to a manager with no record to read. ${brief.press}`);
+  mail('Supporters’ club',`${brief.supporters} We will give you the first month, but ${club} are ${rank}${ordinal(rank)} and the mood here turns quickly.`);
+  queue('pressEcho',club,9);queue('pressEcho',club,23);
+  break;}
  case 'train':require(s.roster.length&&!s.plans.some(x=>x.kind==='training'),'Recruit someone first, or finish the planned session.');queue('training','Team practice',1);break;
  case 'style':require(Object.hasOwn(styles,v),'Unknown style.');s.style=v;break;
  case 'mentality':require(Object.hasOwn(mentalities,v),'Unknown mentality.');s.mentality=v;break;
@@ -35665,6 +35757,12 @@ case 'committeeAttend':(g.TLFounders||require('./founders-committee')).attend(s)
  if(e.kind==='stadiumWorks'||e.kind==='stadiumLease')Estate.settle(s,e.kind);if(e.kind==='loanBill')Guide.bill(s);if(e.kind==='pressReview')Neighbour.review(s);if(e.kind==='director')Board.apply(s,'directorReply',e.id);
  if(e.kind==='foundersMeeting'&&s.club?.owner){s.club.report=`First month: ${s.roster.length} players, ${s.staff.length} staff and ${L.format(s.fund)} in the club account.`;mail('Founding members',s.club.report+' You decide the next investment.');}
  if(e.kind==='mandate'&&s.club?.promise){const m=s.club.promise,rank=table(m.nation,s.day).find(r=>r.name===s.club.name)?.rank||0,young=pool.filter(p=>s.roster.includes(p.id)&&p.age<=21).length,met=m.answer==='budget'?s.fund>=m.reserve:m.answer==='academy'?young>0&&s.trained>=m.day:rank>0&&rank<=m.target;s.club.report=(met?'On track':'Below target')+' · '+(m.answer==='budget'?`Club reserve ${L.format(s.fund)} / ${L.format(m.reserve)}.`:m.answer==='academy'?`${young} under-22 players; team training ${s.trained>=m.day?'completed':'still due'}.`:`League position ${rank}; target top ${m.target}.`);(s.boardMemory||=[]).push({day:s.day,maker:m.maker||s.profile.name,club:s.club.name,report:s.club.report});mail('Club directors',s.club.report);}
+ /* The appointment stays a story for weeks: the press comes back to the table, not the name. */
+ if(e.kind==='pressEcho'&&s.club){const n=Object.keys(nations).find(k=>(nations[k]||[]).includes(s.club.name));
+  if(n&&s.club.name===e.id){const rows=table(n,s.day),row=rows.find(r=>r.name===s.club.name),rank=row?.rank||rows.length,of=rows.length,par=s.club.expectation?.par||Math.round(of/2);
+   mail('Touchline Press',rank<=par-4?`${s.club.name} are ${rank}${ordinal(rank)} and the appointment nobody understood is starting to look like the board's best decision.`:
+    rank>=par+4?`${s.club.name} are ${rank}${ordinal(rank)}. The manager with no history is running out of the benefit of the doubt.`:
+    `${s.club.name} sit ${rank}${ordinal(rank)}. The story has stopped being the sacking and started being the work.`);}}
  if(e.kind==='friendlyReply')Field.reply(s,e,pool,mail);if(e.kind==='training'){Room.train(s,pool.filter(p=>s.roster.includes(p.id)));s.trained=s.day;s.boardReps=Boards.learn(s.boardReps,Boards.sheet(s.tactic,Boards.active(s),pool.filter(p=>s.roster.includes(p.id))).slots);mail('Training ground','Team practice completed.');s.mail[0].report=(g.TLOfficeReports||reports()).training(s,pool.filter(x=>s.roster.includes(x.id)));}
  if(e.kind==='application'){const application=(s.jobApplications||[]).find(a=>a.id===e.applicationId);if(s.club||application?.status==='withdrawn'){if(application&&application.status!=='withdrawn')application.status='withdrawn';continue;}if(roll<(p.job==='Former footballer'||p.job==='Community coach'?85:45)){if(application){application.status='interview';application.interviewDay=s.day;}const invite={club:e.id,applicationId:application?.id||null};if(!s.interview)s.interview=e.id;else (s.interviewQueue||=[]).push(invite);mail(e.id,'Interview invitation: the board wants to hear how you would lead the club.');}else{if(application){application.status='rejected';application.resultDay=s.day;}mail(e.id,'Your application was unsuccessful. You can apply again in two weeks.');}}
  if(e.kind==='pressConference'){const application=(s.jobApplications||[]).find(a=>a.id===e.applicationId);if(application&&application.status!=='withdrawn'&&!(s.pressConferences||[]).some(c=>c.id===application.id)){const source=Press.outlet(s,application.nation,application.id);Press.open(s,'appointment',{club:application.club,nation:application.nation,outlet:source,applicationId:application.id},application.id);}}
@@ -35677,6 +35775,25 @@ case 'committeeAttend':(g.TLFounders||require('./founders-committee')).attend(s)
  if(e.kind==='reply'){const x=pool.find(x=>x.id===e.id);if(x?.club){mail(x.name,'I am now registered with a club and cannot join as an amateur.');continue;}if(!x){mail('District office','The player you approached has left playing football.');continue;}if(roll<(x.nation===p.nation?70:40+Mind.personality(x).adaptability+(e.relocation?20:0))+5*(s.people?.[e.id]?.trust||0)){if(x.age<18&&D.seedFor(s.id+':guardian:'+x.id)%5===0){(s.revisit||={})[e.id]=s.day+28;mail(x.name,'I would like to play, but my family cannot agree to the arrangement right now.');continue;}if(!s.roster.includes(x.id))s.roster.push(x.id);(s.amateurOrigins||={})[x.id]={day:s.day,club:s.club?.name||null,guardian:x.age<18,source:s.districtLife?.street?.ids.includes(x.id)?'Neighbourhood game':'Personal invitation'};mail(x.name,x.age<18?'My family and I agree. Count me in as an amateur.':'I believe in the project. Count me in as an amateur · no wages agreed.');}else{(s.revisit||={})[e.id]=s.day+21;mail(x.name,Field.delay(s,x)+' You may check back on '+date(s.revisit[e.id])+'.');}}}
  s.plans=s.plans.filter(e=>e.due>s.day);const expiring=Object.keys(s.contracts||{}).filter(id=>s.contracts[id].end<=s.day&&pool.find(p=>p.id===id)?.club===s.club?.name);Contracts.morning(s);Estate.upkeep(s);for(const id of expiring)Market.move(s,{id},s.club.name,null);if(expiring.length)refresh(s);if(Succ.step(s,pool,table))refresh(s);const count=s.moves?.length;Market.rivals(s,pool);if(s.moves?.length!==count)refresh(s);Neighbour.morning(s);Market.scoutBids(s,pool);Press.transfers(s);if(s.worldVersion){F.update(s,pool,mail);Kit.remind(s,pool);if(s.club&&!s.legacy?.exit){const n=s.club.owner?s.profile.nation:Object.keys(nations).find(k=>nations[k].includes(s.club.name));if(n){const f=F.fixtures(s,n,Y.season(s.day+1)).find(f=>f.day===s.day+1&&[f.team,f.host].includes(s.club.name));if(f)(g.TLOfficeReports||reports()).preview(s,f,table(n,s.day),pool);}}}}if(s.club?.name&&!s.terraceClubs?.['club:'+s.club.name])(g.TLTerraceWorld||require('./terrace-world')).ensure(s,s.club.name);Room.sync(old,s,pool);L.record(old,s,cmd);Profile.capture(old,s,cmd,v);ensureMailIds(s);return s;}
 function developmentRecord(s,tracked){const people=pool.filter(p=>tracked.has(p.id)),states=Room.snapshot(s,people).players,team=people.filter(p=>s.roster.includes(p.id)),teamCohesion=team.length?Math.round(team.reduce((n,p)=>n+((states[p.id]?.mood||65)+(states[p.id]?.settled||65))/2,0)/team.length):50,blank=()=>({minutes:0,appearances:0,sessions:0,coached:0,ground:0,injuryDays:0});return Object.fromEntries([...tracked].map(id=>{const state=states[id]||{},links=Object.entries(s.dressing?.ties||{}).filter(([key])=>key.split('|').includes(id)).map(([,value])=>50+value*6.25),chemistry=links.length?Math.round(links.reduce((n,v)=>n+v,0)/links.length):50,ratings=state.matchRatings||[],matchRating=ratings.length?Math.round(10*ratings.reduce((n,v)=>n+v,0)/ratings.length)/10:null;return [id,{...blank(),...(s.dressing?.workload?.[id]||{}),sharpness:state.sharp??72,mood:state.mood??65,settled:state.settled??65,teamCohesion,chemistry,matchRating}];}));}
+/* What a club's own board expects of a new manager, read off the board's long-standing target
+   (1 title, 2 top half, 3 survival) and the table the appointment lands in. The grade itself is
+   never shown: it is the difference between a title chase and a relegation fight. */
+function ordinal(n){const v=n%100;if(v>=11&&v<=13)return 'th';return {1:'st',2:'nd',3:'rd'}[n%10]||'th';}
+function takeoverBrief({rank,of,target}){
+ const par=target===1?1:target===2?Math.round(of/2):of-5,sliding=rank>par+3,over=rank<=par-4;
+ if(target===1)return {par,trust:44,
+  board:sliding?'The board expects the title. You are being asked to stop a slide, not to rebuild.':'The board expects the title. Anything below second is a bad season here.',
+  press:sliding?'A club built to win it all, hiring a stranger to repair a season. The phone-ins have already decided.':'A club that expects to win the league has hired a manager nobody can name. That is the story.',
+  supporters:sliding?'We were promised a title. We are watching a manager with no history try to save one.':'We expect the title whoever is in the dugout.'};
+ if(target===2)return {par,trust:52,
+  board:sliding?'The board expects the top half, and the table is already below it. Turn it round quickly.':'The board expects the top half. That is the brief, no more and no less.',
+  press:over?'A side at the top of the table with a manager nobody knows. The board says it saw something.':'A mid-table club has swapped one unknown for another. The press is not sure this is a plan.',
+  supporters:over?'We are higher than anyone expected. Do not be the one who breaks it.':'We want a team that turns up. The table can look after itself.'};
+ return {par,trust:58,
+  board:over?'The board expected survival and you inherit a side well above it. Keep it that way.':'The board expects survival. That is the whole of your brief.',
+  press:'A club fighting the drop has handed its season to a manager with no record at all. Nobody can say whether that is brave or desperate.',
+  supporters:'We have been in trouble all year. Whoever the board picks, we will be there.'};
+}
 /* The season pays out. Prize money follows the final table, and the board's own view
    of the year is written down before the new one starts, so confidence carries over. */
 function prizeMoney(s, archive, year, mail) {
@@ -35697,11 +35814,30 @@ function prizeMoney(s, archive, year, mail) {
   s.media.lastSeason = { year, rank, of: rows.length, prize };
   mail('National FA', `Prize money for finishing ${rank} of ${rows.length} in ${year - 1}/${String(year).slice(-2)}: ${L.format(prize)}. The board's end-of-season review reads ${status.label.toLowerCase()}.`);
   if (rank === 1) mail('Board', `Champions. The board has put its review in writing: ${status.label.toLowerCase()}.`);
+  /* The bottom three pay for it. The world's major leagues are single tier: there is no second
+     division to be relegated into, and dropping a club out of a twenty club ring would break the
+     fixture list it shares with nineteen others. So the drop is priced instead of played, and the
+     last three are billed at the end of the season. District leagues keep their real ladders. */
+  const ladder = (() => { try { return F.divisions(s, nation, year - 1)?.length ? true : false; } catch { return false; } })();
+  const fromBottom = rows.length - rank;
+  if (!ladder && fromBottom < 3) {
+    const rate = [0.22, 0.15, 0.09][fromBottom] ?? 0.09;
+    const wanted = Math.round(Math.max(4000, Math.max(0, s.fund) * rate) / 100) * 100;
+    const paid = Math.min(Math.max(0, s.fund), wanted);
+    s.fund -= paid;
+    (g.TLBooks || require('./club-books')).spend(s, 'fines', paid);
+    s.media.boardTrust = Math.max(0, Math.round((s.media.boardTrust ?? 50) - (fromBottom === 0 ? 18 : 11)));
+    s.media.lastSeason = { ...(s.media.lastSeason || {}), fine: paid, bottom: fromBottom + 1 };
+    mail('Board', `${s.club.name}: the club finished in the bottom three and the league's failure levy is ${L.format(paid)}, taken out of the football account today. ${fromBottom === 0 ? 'Last place pays the most.' : 'Only the bottom club pays more.'} The board has written the season off and expects a different one.`);
+  }
 }
 function closeSeason(old,s,mail){if(activeKey!==s.id)activate(old);const year=Y.season(s.day),archive={year:year-1,nations:{}},tracked=new Set([...old.roster,...Object.keys(old.dressing?.workload||{})]),stats={};for(const n of Object.keys(nations)){const {rows,players,results}=district(n,old.day,true),top=players.sort((a,b)=>b.goals-a.goals)[0];for(const p of players)if(tracked.has(p.id))stats[p.id]=[p.goals,p.assists,p.sheets];archive.nations[n]={clubs:F.clubs(old,n,year-1),results,table:rows.map(r=>[r.name,r.p,r.gd,r.pts]),honours:Honours.ballot(rows,players,pool,n),boot:top&&[top.name,top.club,top.goals]};Honours.coaches(old,n,archive.nations[n].honours,old.day,nations[n]);if(s.profile.name){F.seal(s,n,year,rows,archive.nations[n],mail);Memory.redraw(s,year,n);}}
 archive.development=developmentRecord(old,tracked);if(s.dressing)delete s.dressing.workload;
 const oldBase=base.filter(p=>p.id.startsWith('m1:')||p.id.startsWith('y1:')),other=pool.filter(p=>!p.id.startsWith('m1:')&&!p.id.startsWith('y1:')),result=Y.evolve(oldBase,s.id,year,archive.development);const after=new Map(result.next.map(p=>[p.id,p]));for(const p of pool){const row=archive.development[p.id];if(!row)continue;row.stats=stats[p.id]||[0,0,0];row.club=p.club||(old.roster.includes(p.id)?old.club?.name:null);row.change=after.get(p.id)?.change||{};const deal=old.contracts?.[p.id];if(deal)row.contractEnd=deal.end;}Family.intake(s,result,year);const gone=new Set(result.retired.map(p=>p.id));s.roster=s.roster.filter(id=>!gone.has(id));s.shortlist=(s.shortlist||[]).filter(id=>!gone.has(id));for(const p of result.intake)if(p.club&&p.club===s.club?.name)s.roster.push(p.id);archive.departures=result.retired.map(p=>[p.name,p.club||'',p.nation,p.pos,p.age]);archive.intake=result.intake.length;const completedCups=(g.TLCups||require('./cup-circuit')).circuit(old,pool);archive.worldAwards=Honours.globalAwards(archive);archive.cupAwards=Honours.cups(completedCups);Honours.settle(s,archive);Press.close(s,archive,result.retired);archive.cupHonours=completedCups.filter(c=>c.winner).map(c=>[c.scope,c.title,c.winner]);(s.seasonBook||=[]).push(archive);(s.seasonYears||=[]).push(year);base=result.next.concat(other);if(year===s.atlasLeagueFrom){nations=senior;base=base.concat(additions);mail('National FA','Ghana, Mexico and Japan now run major domestic leagues. See Competitions for clubs and fixtures.');}prizeMoney(s,archive,year,mail);try{(g.TLPreSeason||require('./pre-season')).arrange(s);}catch{}refresh(s);mail('Season office',`${year-1}/${String(year).slice(-2)} is complete. ${result.retired.length} players retired and ${result.intake.length} youngsters entered district football. Open the season book in Competitions.`);}
-const api={invited,money:L.format,styles,mentalities,create,act,date,iso,ensureMailIds,interviewChance,get nations(){return nations;},careers,get pool(){return pool;},activate,developmentRecord,atlas,table,district,faces,skins,emblems,jobs};g.TLManagerLife=api;if(typeof module!=='undefined')module.exports=api;
+/* A career that begins with a takeover: the club is chosen in the front door, the state is
+   then handed to the same appointment path a board interview uses. */
+function takeover(s,club){activate(s);return act(s,'takeClub',String(club||''));}
+const api={takeover,takeoverBrief,ordinal,prizeMoney,invited,money:L.format,styles,mentalities,create,act,date,iso,ensureMailIds,interviewChance,get nations(){return nations;},careers,get pool(){return pool;},activate,developmentRecord,atlas,table,district,faces,skins,emblems,jobs};g.TLManagerLife=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);
 
 ;
@@ -35836,7 +35972,7 @@ function visualChoice(key,title,values,p){const swatches=['#f0c4a3','#c18b66','#
  return `<fieldset class="look-picker"><legend>${title}</legend><div style="--n:${values.length}">${values.map((v,i)=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile">${key==='skin'?`<i class="skin-sample" style="background:${swatches[i]}"></i>`:['face','hair','beard','accessory'].includes(key)?portrait({...p,[key]:v},'head'):icon(marks[v]||'team')}<b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
 /* Text chips for short lists: no native dropdowns in the studio. */
 function chips(key,title,values,p){return `<fieldset class="look-picker look-chips"><legend>${title}</legend><div>${values.map(v=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile"><b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
-function open({panel,slots,enter,create}){let ambition='own',circ={money:'steady',home:'rented',situation:'modest',difficulty:'balanced'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
+function open({panel,slots,enter,create}){let ambition='own',club='',league='',circ={money:'steady',home:'rented',situation:'modest',difficulty:'balanced'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
  const start=document.getElementById('careerStart');
  const buttons=document.querySelectorAll('[data-fullscreen]');
  function displayState(){for(const b of buttons){b.hidden=!document.fullscreenEnabled;b.textContent=document.fullscreenElement?'Exit full screen':'Full screen';}}
@@ -35907,13 +36043,57 @@ function open({panel,slots,enter,create}){let ambition='own',circ={money:'steady
    </header>
    <div class="entry-ambition-head">
     <h1 class="entry-ambition-title"><span>Choose your</span><span>Starting <em>ambition</em></span></h1>
-    <p class="entry-ambition-lead">How do you want to begin your journey in the Touchline world? Your choice sets your starting point, your challenges and your early opportunities.</p>
+    <p class="entry-ambition-lead">Three ways into the same world. Take over a club that is already playing, or start one of your own. The third door is not open yet: a staff career is being built, and it will not pretend otherwise.</p>
    </div>
-   <div class="entry-ambitions" role="radiogroup" aria-label="Starting ambition">${AMB.list.map((a,n)=>`<button type="button" class="entry-ambition${a.id===id?' is-chosen':''}" data-entry="pickAmbition" data-id="${esc(a.id)}" role="radio" aria-checked="${a.id===id}"><span class="entry-ambition-photo">${art(a.photo)}<i class="entry-ambition-num" aria-hidden="true">0${n+1}</i><i class="entry-ambition-tick" aria-hidden="true">${icon('check')}</i></span><span class="entry-ambition-body"><b>${esc(a.label)}</b><span>${esc(a.line)}</span>${a.reach?`<em>${esc(a.reach)}</em>`:''}</span></button>`).join('')}</div>
+   <div class="entry-ambitions" role="radiogroup" aria-label="Starting ambition">${AMB.list.map(a=>`<button type="button" class="entry-ambition${a.id===id?' is-chosen':''}${a.locked?' is-locked':''}" data-entry="pickAmbition" data-id="${esc(a.id)}" role="radio" aria-checked="${a.id===id}"${a.locked?' aria-disabled="true"':''}><span class="entry-ambition-photo">${art(a.photo)}<i class="entry-ambition-tick" aria-hidden="true">${icon('check')}</i>${a.locked?`<i class="entry-ambition-later" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.6" y="10.2" width="14.8" height="9.6" rx="2.2"/><path d="M8.2 10.2V7.6a3.8 3.8 0 0 1 7.6 0v2.6"/></svg>Not yet</i>`:''}</span><span class="entry-ambition-body"><b>${esc(a.label)}</b><span>${esc(a.line)}</span>${a.note?`<em>${esc(a.note)}</em>`:''}</span></button>`).join('')}</div>
    <div class="entry-ambition-foot">
-    <p class="entry-ambition-note">${icon('help')}<span><b>You can still change paths later.</b> Your ambition sets your starting point, not a fixed end. You can move between roles, clubs and even industries as your story grows.</span></p>
+    <p class="entry-ambition-note">${icon('help')}<span><b>Your ambition sets where you start, not where you end.</b> No club on these cards is graded for you. Strength, budget and patience are things you find out from the inside.</span></p>
     <div class="entry-actions">${button('customStart','Custom start','class="entry-secondary"')}${button('chooseAmbition','Continue','class="entry-next"')}</div>
    </div>`,{bare:true,head:false});
+ }
+ /* The club door. Every club in every league, and not one of them graded: the board's
+    patience, the squad and the table the appointment lands in are the only signals. */
+ function leagueNow(){return W.atlas.countries.find(c=>c.name===league)||W.atlas.countries.find(c=>c.name===p.nation)||W.atlas.countries[0];}
+ function crestTag(name){try{return g.TLClubCrest.svg(name);}catch{return '';}}
+ function clubCards(country){
+  const city=id=>country.places?.find(t=>t.id===id)?.name||country.name;
+  return country.members.map(m=>`<button type="button" class="entry-club${m.name===club?' is-chosen':''}" data-entry="pickClub" data-club="${esc(m.name)}" role="radio" aria-checked="${m.name===club}"><span class="entry-club-crest" aria-hidden="true">${crestTag(m.name)}</span><span class="entry-club-copy"><b>${esc(m.name)}</b><small>${esc(city(m.home))}</small></span></button>`).join('');
+ }
+ function clubPanel(country){
+  return `<p class="entry-club-head"><b>${esc(country.league)}</b><small>${country.members.length} clubs · ${esc(country.name)}</small></p><div class="entry-clubs" role="radiogroup" aria-label="Clubs in ${esc(country.league)}">${clubCards(country)}</div><p class="entry-club-foot">No ratings, no budgets, no forecast. Whatever the badge promises, the table will be the one to tell you.</p>`;
+ }
+ function clubPick(){
+  const country=leagueNow();
+  const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
+  const chips=stepName.map((name,n)=>`<li${n===0?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true">${n+1}</span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
+  paint('clubs','Career setup / Choose a club','Choose the club you will take over',`<div class="entry-ambitions-scene entry-club-scene" aria-hidden="true">${art('club')}</div>
+   <header class="entry-ambition-bar">
+    <span class="entry-ambition-brand">${mark(30)}<span><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
+    <ol class="entry-steps" aria-label="Career setup">${chips}</ol>
+    ${button('menu','Back','class="entry-ghost entry-back"')}
+   </header>
+   <div class="entry-ambition-head entry-club-tagline">
+    <h1 class="entry-ambition-title"><span>Take over</span><span>any <em>club</em></span></h1>
+    <p class="entry-ambition-lead">Every club in every league is on this list, and none of them is graded for you: no stars, no budget, no forecast. Pick a badge in December and find out what you have inherited, because the board has just sacked its manager and hired a name nobody knows.</p>
+   </div>
+   <div class="entry-club-body">
+    <nav class="entry-club-leagues" aria-label="Leagues">${W.atlas.countries.map(c=>`<button type="button" data-entry="pickLeague" data-nation="${esc(c.name)}" aria-pressed="${c.name===country.name}"><span class="entry-club-flag">${g.TLWorldGuide.flag(c)}</span><span><b>${esc(c.name)}</b><small>${esc(c.league)}</small></span></button>`).join('')}</nav>
+    <div class="entry-club-panel" data-club-panel>${clubPanel(country)}</div>
+   </div>
+   <div class="entry-ambition-foot">
+    <p class="entry-ambition-note">${icon('help')}<span><b data-club-note>${club?'You will take over '+esc(club)+'.':'No club chosen yet.'}</b> You arrive mid-season, the board's appointment out of nowhere, and the table you inherit is the world's own.</span></p>
+    <div class="entry-actions">${button('ambitions','Back','class="entry-secondary"')}${button('takeClub','Continue','class="entry-next"'+ (club?'':' disabled'))}</div>
+   </div>`,{bare:true,head:false});
+ }
+ function clubPaint(){
+  const country=leagueNow();
+  for(const b of panel.querySelectorAll('[data-entry="pickLeague"]'))b.setAttribute('aria-pressed',String(b.dataset.nation===country.name));
+  const host=panel.querySelector('[data-club-panel]');
+  if(host)host.innerHTML=clubPanel(country);
+  const note=panel.querySelector('[data-club-note]');
+  if(note)note.textContent=club?'You will take over '+club+'.':'No club chosen yet.';
+  const next=panel.querySelector('[data-entry="takeClub"]');
+  if(next)next.disabled=!club;
  }
  function markAmbition(id){for(const b of panel.querySelectorAll('[data-entry="pickAmbition"]')){const on=b.dataset.id===id;b.classList.toggle('is-chosen',on);b.setAttribute('aria-checked',String(on));}}
  function optionRow(set,key,title){return `<fieldset class="entry-choice"><legend>${title}</legend><div>${set.map(o=>`<label class="entry-option"><input type="radio" name="${key}" value="${esc(o.id)}"${circ[key]===o.id?' checked':''}><span><b>${esc(o.label)}</b><small>${esc(o.line)}</small></span></label>`).join('')}</div></fieldset>`;}
@@ -36070,10 +36250,10 @@ function confirmScreen(){
      <div class="cf2-grid">
       <div class="cf2-col">
        <article class="cf2-panel cf2-ambition">
-        <div class="cf2-card-photo" aria-hidden="true">${art('ground')}</div>
+        <div class="cf2-card-photo" aria-hidden="true">${art(a.id==='existing'?'club':'ground')}</div>
         <h2>${cfIcon('aim',21)}Starting Ambition</h2>
         <b>${esc(a.label)}</b>
-        <small>${esc(a.short||a.line||'')}</small>
+        <small>${club&&a.id==='existing'?`Taking over ${esc(club)}. `:''}${esc(a.short||a.line||'')}</small>
        </article>
        <article class="cf2-panel cf2-sit">
         <div class="cf2-card-photo" aria-hidden="true">${art('household')}</div>
@@ -36342,7 +36522,7 @@ function cvRandomise(){
   }
   if(n==='money'||n==='home'){circ[n]=v;const arrival=panel.querySelector('[data-arrival]');if(arrival)arrival.textContent=W.money(missionMoney());return;}});
  panel.addEventListener('submit',e=>{e.preventDefault();const form=e.target,status=form.querySelector('[role=status]');
-  if(screen==='confirm'){try{create({...p,path:chosenAmbition().path,ambition:chosenAmbition().id,circumstances:{...circ}});}catch(err){status.textContent=err.message;}return;}
+  if(screen==='confirm'){try{create({...p,path:chosenAmbition().path,ambition:chosenAmbition().id,takeover:chosenAmbition().id==='existing'?club:null,circumstances:{...circ}});}catch(err){status.textContent=err.message;}return;}
   if(screen==='editor'){const name=form.querySelector('[name=name]');p.age=cvAge();
    if(!String(p.name||'').trim()){status.textContent='Give the manager a name.';name.focus();return;}
    if(!(p.age>=18&&p.age<=90)){status.textContent='Enter a date of birth between the ages of 18 and 90.';const y=form.querySelector('[name=dobY]');if(y)y.focus();return;}
@@ -36358,8 +36538,8 @@ if(['life','careerDesk','clubDesk'].includes(cmd)){
  const page={life:'household',careerDesk:'jobs',clubDesk:'club'}[cmd];
  enter(slot,{view:{page}});
  return;
-}if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return ambitions();if(cmd==='paths')return ambitions();if(['found','apply'].includes(cmd))return ambitions(cmd==='found'?'own':'staff');if(cmd==='pickAmbition'){ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='chooseAmbition')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});
-if(cmd==='customStart')return prepare(chosenAmbition().path);if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='csDiff'){circ.difficulty=b.dataset.id;csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvTab'){cvTab=b.dataset.tab;cvLookRefresh();return;}if(cmd==='cvPick'){const k=b.dataset.key,val=b.dataset.val;if(k==='preset'){Object.assign(p,CV_PRESETS[+val],{preset:+val});}else{p[k]=val;p.preset=-1;}cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();return;}if(cmd==='cvScroll'){const strip=panel.querySelector('[data-cv-strip]');if(strip){const tile=strip.querySelector('.cv2-tile'),w=tile?tile.getBoundingClientRect().width+8:100;strip.scrollBy({left:+b.dataset.dir*w*2,behavior:'smooth'});}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
+}if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return ambitions();if(cmd==='ambitions')return ambitions();if(cmd==='paths')return ambitions();if(['found','apply'].includes(cmd))return ambitions(cmd==='found'?'own':'staff');if(cmd==='pickAmbition'){const a=AMB.ambition(b.dataset.id);if(!a||a.locked)return;ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='pickLeague'){league=b.dataset.nation;club='';clubPaint();return;}if(cmd==='pickClub'){club=b.dataset.club;for(const x of panel.querySelectorAll('[data-entry="pickClub"]')){const on=x.dataset.club===club;x.classList.toggle('is-chosen',on);x.setAttribute('aria-checked',String(on));}const note=panel.querySelector('[data-club-note]');if(note)note.textContent='You will take over '+club+'.';const next=panel.querySelector('[data-entry="takeClub"]');if(next)next.disabled=false;return;}if(cmd==='takeClub')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});if(cmd==='chooseAmbition'){if(chosenAmbition().id==='existing')return clubPick();return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});}
+if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='csDiff'){circ.difficulty=b.dataset.id;csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvTab'){cvTab=b.dataset.tab;cvLookRefresh();return;}if(cmd==='cvPick'){const k=b.dataset.key,val=b.dataset.val;if(k==='preset'){Object.assign(p,CV_PRESETS[+val],{preset:+val});}else{p[k]=val;p.preset=-1;}cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();return;}if(cmd==='cvScroll'){const strip=panel.querySelector('[data-cv-strip]');if(strip){const tile=strip.querySelector('.cv2-tile'),w=tile?tile.getBoundingClientRect().width+8:100;strip.scrollBy({left:+b.dataset.dir*w*2,behavior:'smooth'});}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
  let introTimer,revealing=false,splashArmed=false;
  /* The door takes Space, Enter, or a click anywhere on it. The listeners exist only while the
@@ -37350,7 +37530,9 @@ function seasonSpan(s){
       if(days.length){start=Math.min(...days);end=Math.max(...days);}
       const mine=club?all.filter(f=>f.team===club||f.host===club):[];
       played=mine.filter(f=>f.result).length;fixtures=mine.length;
-      try{league=F.leagueName?F.leagueName(s,nation,seasonNo):'';}catch(e){league='';}
+      /* the football year, not the career's season count: a Premier League club must not be
+         told it plays in a district league because it is the manager's first season */
+      try{league=F.leagueName?F.leagueName(s,nation,year??seasonNo):'';}catch(e){league='';}
     }
     const out={start,end,season:seasonNo,nation,league,played,fixtures,next:nextFixture(s)};
     spanMemo={key,value:out};
@@ -48130,7 +48312,7 @@ const save=()=>localStorage.setItem(key,JSON.stringify(slots));
  function prune(next){try{const R=g.TLMailRetention,O=g.TLOfficeOrganiser;if(!R||typeof O?.pending!=='function'||!Array.isArray(next?.mail))return next;R.apply(next,{isPending:m=>O.pending(next,m),protect:[organiser.mail]});}catch{}return next;}
 function enter(career,resume){transferView={};profileView={};dossierView={tab:'players',query:'',selected:''};worldClub='';worldManager='';worldManagerClub='';page=career.boardIntroductions&&!career.club?'interviewDesk':'home';if(resume?.view){const v=resume.view;page=v.page||page;squadId=v.squadId;worldClub=v.worldClub||'';worldManager=v.worldManager||'';worldManagerClub=v.worldManagerClub||'';atlasCode=v.atlasCode;atlasTown=v.atlasTown;atlasView=v.atlasView||'list';atlasContinent=v.atlasContinent||'';feedTab=v.feedTab||'Discussions';for(const [dest,src] of [[recruitment,v.recruitment],[competition,v.competition],[organiser,v.organiser],[profileView,v.profileView],[transferView,v.transferView],[dossierView,v.dossierView]])Object.assign(dest,src);}
  try{localStorage.setItem('touchline.recent.v2',career.id);}catch{}W.activate(career);s=prune(career);$('careerStart').hidden=true;$('homeScreen').hidden=false;start(deskConfig);if(resume?.top)$('clubPage').scrollTop=resume.top;$('homeTitle').focus({preventScroll:true});}
-function install(config){deskConfig=config;g.TLCloud.init({current:()=>s||slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'))||slots.at(-1),find:id=>slots.find(x=>x.id===id),import(c){const next=slots.filter(x=>x.id!==c.id).concat(c);localStorage.setItem(key,JSON.stringify(next));slots=next;localStorage.setItem('touchline.recent.v2',c.id);}});panel=$('careerEntry');$('newManager').onclick=()=>{history.replaceState({careerMenu:true},'');location.reload();};let resumeId;try{resumeId=sessionStorage.getItem('touchline.cloud.resumeOnce');sessionStorage.removeItem('touchline.cloud.resumeOnce');}catch{}let last=history.state;try{const mark=JSON.parse(sessionStorage.getItem('touchline.desk.place'));if(last?.token&&mark?.token===last.token&&mark?.view?.page===last.view?.page)last={...last,top:mark.top};}catch{}let recent;try{recent=localStorage.getItem('touchline.recent.v2');}catch{}const id=resumeId||(!last?.careerMenu&&(last?.careerId||recent)),restored=slots.find(x=>x.id===id);if(restored){enter(restored,last?.careerId===id?last:null);return;}g.TLCareerEntry.open({panel,slots,enter,create(p){const n=g.TLFieldwork.startDate(W.create(p,crypto.randomUUID?.()||String(Date.now())));slots.push(n);try{save();localStorage.setItem('touchline.recent.v2',n.id);}catch{notice='Storage unavailable. Keep this session open.';}enter(n);}});}
+function install(config){deskConfig=config;g.TLCloud.init({current:()=>s||slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'))||slots.at(-1),find:id=>slots.find(x=>x.id===id),import(c){const next=slots.filter(x=>x.id!==c.id).concat(c);localStorage.setItem(key,JSON.stringify(next));slots=next;localStorage.setItem('touchline.recent.v2',c.id);}});panel=$('careerEntry');$('newManager').onclick=()=>{history.replaceState({careerMenu:true},'');location.reload();};let resumeId;try{resumeId=sessionStorage.getItem('touchline.cloud.resumeOnce');sessionStorage.removeItem('touchline.cloud.resumeOnce');}catch{}let last=history.state;try{const mark=JSON.parse(sessionStorage.getItem('touchline.desk.place'));if(last?.token&&mark?.token===last.token&&mark?.view?.page===last.view?.page)last={...last,top:mark.top};}catch{}let recent;try{recent=localStorage.getItem('touchline.recent.v2');}catch{}const id=resumeId||(!last?.careerMenu&&(last?.careerId||recent)),restored=slots.find(x=>x.id===id);if(restored){enter(restored,last?.careerId===id?last:null);return;}g.TLCareerEntry.open({panel,slots,enter,create(p){const raw=W.create(p,crypto.randomUUID?.()||String(Date.now())),n=p.takeover?W.takeover(raw,p.takeover):g.TLFieldwork.startDate(raw);slots.push(n);try{save();localStorage.setItem('touchline.recent.v2',n.id);}catch{notice='Storage unavailable. Keep this session open.';}enter(n);}});}
 const profile=()=>`${esc(s.profile.name)} · ${g.TLLegacy.age(s.legacy?.endDay?{...s,day:s.legacy.endDay}:s)} · ${s.profile.nation} · ${s.profile.job}`;
 function clubKit(){try{const k=(g.TLClubHub&&g.TLClubHub.kitOf)?g.TLClubHub.kitOf(s):null;return k?{club:k}:undefined;}catch{return undefined;}}
 function avatar(){const p=s.profile,art=g.TLCareerEntry?.portrait?g.TLCareerEntry.portrait(p,'head',clubKit()):'';

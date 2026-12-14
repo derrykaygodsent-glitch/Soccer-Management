@@ -62,8 +62,10 @@ test('confirm your journey follows the reference sheet', () => {
 
 test('the last press starts the career it just reviewed', () => {
   const at = entry.indexOf("if(screen==='confirm')");
-  const submit = entry.slice(at, at + 260);
-  assert.ok(submit.includes('create({...p,path:chosenAmbition().path,ambition:chosenAmbition().id,circumstances:{...circ}}'), 'the confirmed state is the career that gets created');
+  const submit = entry.slice(at, at + 420);
+  assert.ok(submit.includes('create({...p,path:chosenAmbition().path,ambition:chosenAmbition().id'), 'the confirmed state is the career that gets created');
+  assert.ok(submit.includes('takeover:chosenAmbition().id===\'existing\'?club:null'), 'a takeover career carries the club that was chosen on the way in');
+  assert.ok(submit.includes('circumstances:{...circ}'), 'and the circumstances it reviewed');
   assert.ok(entry.includes("if(screen==='circumstances')return confirmScreen();"), 'the circumstances page opens the confirm screen');
   assert.ok(block.includes('cf2-body') && css.includes('.cf2-foot{'), 'the foot sits below the review, not inside it');
 });

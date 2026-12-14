@@ -1,33 +1,20 @@
-/* Six ways into one world. An ambition sets money, standing and who already knows your name.
-   The two beginnings that need systems the game does not have yet say so on the card. */
+/* Three doors into one world, and one of them is still being built. An ambition sets the
+   money you arrive with, the standing you are given and whether a board already knows your name. */
 (function(g){'use strict';
 const list=[
- {id:'grassroots',label:'Start from the Grassroots',eyebrow:'Beginning one',photo:'pitch',
-  line:'Begin with limited resources in local and community football. Work your way up.',
-  path:'found',cash:0.6,reputation:44,intro:false,
-  short:'A district pitch and a name nobody knows.'},
- {id:'staff',label:'Find a Job in Football',eyebrow:'Beginning two',photo:'job',
-  line:'Start as a staff member, as an analyst, a scout or a coach, and build your reputation.',
-  path:'apply',cash:0.8,reputation:46,intro:true,
-  short:'Ask a club for work and learn the trade.',
-  reach:'Analysis, scouting and coaching desks are open now: produce work the department can use, and the manager’s job at that club is the way out.'},
- {id:'unemployed',label:'Start Unemployed',eyebrow:'Beginning three',photo:'roads',
-  line:'Begin with no job, money or status. Create opportunities, make ends meet and find your way into football.',
-  path:'apply',cash:0.55,reputation:40,intro:true,
-  short:'An open calendar and every door still shut.'},
- {id:'existing',label:'Manage an Existing Club',eyebrow:'Beginning four',photo:'club',
-  line:'Take charge of a club right away and chase success from day one.',
-  path:'apply',cash:1.25,reputation:58,intro:true,
-  short:'A badge and a board already waiting.'},
- {id:'own',label:'Start Your Own Club',eyebrow:'Beginning five',photo:'ground',
-  line:'Build a club from the ground up. Choose a location, build facilities, recruit people and create your own legacy.',
-  path:'found',cash:1,reputation:50,intro:false,
+ {id:'existing',label:'Manage an Existing Club',photo:'club',path:'apply',cash:1.25,reputation:33,intro:false,
+  line:'Take over a club that is already playing its season. A board, a squad and a table you did not build.',
+  short:'Any club, any league. What it is really worth is not written on the door.'},
+ {id:'own',label:'Start Your Own Club',photo:'ground',path:'found',cash:1,reputation:50,intro:false,
+  line:'Build a club from the ground up: a place to play, a badge, a first squad and a legacy that is yours.',
   short:'Name it, badge it, sign the first players.'},
- {id:'global',label:'The Global Journey',eyebrow:'Beginning six',photo:'world',
-  line:'Start with freedom. Travel, explore opportunities, take short term roles and see where life takes you.',
-  path:'apply',cash:1.5,reputation:52,intro:true,
-  short:'Begin anywhere and move when the call comes.',
-  reach:'Short term contracts abroad open later. This begins with the world already in play.'}
+ /* The staff road is designed but not built: it needs analyst, scouting and coaching desks,
+    departmental budgets and a sporting director who sets the targets. The door stays shut
+    and says so, rather than opening onto a manager's job with a different job title. */
+ {id:'staff',label:'Find a Job in Football',photo:'job',path:'apply',cash:0.8,reputation:46,intro:true,locked:true,
+  line:'Learn the trade as an analyst, a scout or a coach, with targets set by the people above you.',
+  short:'A department, a budget and a boss who sets the target.',
+  note:'Opens later. A staff career needs its own desks, departmental budgets and a sporting director to answer to.'}
 ];
 const money=[
  {id:'thin',label:'Thin',line:'A little put by, nothing spare.',factor:0.7},
@@ -72,7 +59,7 @@ function conditions(id,path){
  const id2=match?a.id:(road==='apply'?'existing':'own');
  return {id:id2,label:match?a.label:(road==='apply'?'A manager job':'Your own club'),path:road,
   cash:match?a.cash:fallback.cash,reputation:match?a.reputation:fallback.reputation,
-  intro:road==='apply',reach:match?(a.reach||''):''};
+  intro:match?a.intro:road==='apply',reach:match?(a.reach||''):''};
 }
 const moneyOption=id=>find(money,id)||find(money,'steady');
 const homeOption=id=>find(home,id)||find(home,'rented');

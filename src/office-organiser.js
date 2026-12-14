@@ -201,7 +201,9 @@ function seasonSpan(s){
       if(days.length){start=Math.min(...days);end=Math.max(...days);}
       const mine=club?all.filter(f=>f.team===club||f.host===club):[];
       played=mine.filter(f=>f.result).length;fixtures=mine.length;
-      try{league=F.leagueName?F.leagueName(s,nation,seasonNo):'';}catch(e){league='';}
+      /* the football year, not the career's season count: a Premier League club must not be
+         told it plays in a district league because it is the manager's first season */
+      try{league=F.leagueName?F.leagueName(s,nation,year??seasonNo):'';}catch(e){league='';}
     }
     const out={start,end,season:seasonNo,nation,league,played,fixtures,next:nextFixture(s)};
     spanMemo={key,value:out};
