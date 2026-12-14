@@ -31,7 +31,7 @@
     return { ...p, position, bestPos, role, ability, potential, goals, assists, rating, appearances: [13,3,11,14,7,10,13,8,10,11,14,12,15,9,15,12,11,16][i],
       pass: p.id === leaders.captain ? 94 : 76 + i * 7 % 17,
       yellow: p.id === leaders.vice ? 5 : i * 5 % 4, redCards: p.id === leaders.captain ? 1 : 0, awards: p.id === leaders.forward ? 7 : i % 3,
-      nation: ['NOR','VAS','AVR','VAS','AMB','AVR','CAL','AVR','KAI','KAI','ZEY','BEL','AVR','AVR','VAS','CAL','AMB','AVR'][i],
+      nation: ['GER','ENG','FRA','ENG','GHA','FRA','ESP','FRA','JPN','JPN','KEN','NED','FRA','FRA','ENG','ESP','GHA','FRA'][i],
       playing: p.id === leaders.forward || i === 3 || i === 14 ? 'Important Player' : i % 4 === 0 ? 'Regular Starter' : p.age < 21 ? 'Future Prospect' : 'Squad Player',
       value: Math.round((ability ** 2 * 2.4 + Math.max(0, 28-p.age)*2.1) * (1 + i % 4 * .07)) * 1e6,
       injury: injury[p.id] || null
@@ -73,16 +73,16 @@
      country, the country decides the name, and the numbers are the same kind of numbers the desk
      has always printed. Nothing here is a fixed pool of footballers. */
   const prospectRows = [
-    ['marin', 'Ironhollow United', 25, 'ST', 'B', 63000000, 145000, 3.5, 4, 'Completed report', ['Finishing','Technique','Consistency','Movement off the ball'], ['Needs time to learn a new system','Limited defensive contribution','High wage demands']],
-    ['ribeiro', 'Azure Sporting', 22, 'CM', 'A', 41000000, 89000, 4, 4.5, 'Requested report', ['Passing range','Vision','Composure'], ['Can tire late in games','Will want regular starts']],
-    ['aaltio', 'Windmill Athletic', 21, 'W', 'A−', 12700000, 43000, 3.5, 4.5, 'Recruitment focus', ['Acceleration','Dribbling','Two-footed'], ['Final ball','Needs time to adapt']],
-    ['velden', 'Highpeak United', 24, 'DC', 'B+', 28500000, 71000, 3.5, 4, 'Recommended', ['Aerial ability','Anticipation','Professional'], ['Turning speed','Expensive release clause']],
-    ['correia', 'Golden Coast United', 20, 'ST', 'B', 8500000, 28000, 3, 4.5, 'Recruitment focus', ['Pace','Finishing','Potential'], ['Inconsistent','Needs senior minutes']],
-    ['lehto', 'Green Forest United', 26, 'FB', 'B+', 6400000, 36000, 3.5, 3.5, 'Recruitment focus', ['Crossing','Work rate','Availability'], ['Aerial duels','Limited resale upside']],
-    ['steen', 'Red Dust Rovers', 27, 'DM', 'B', 13900000, 48000, 3.5, 3.5, 'Recommended', ['Tackling','Balance','Teamwork'], ['Limited attacking output']],
-    ['borges', 'Crescent United', 19, 'AM', 'A−', 17900000, 35500, 3, 5, 'Recruitment focus', ['First touch','Creativity','Potential'], ['May need a loan','End product']],
-    ['raes', 'Eastern Light United', 23, 'GK', 'B−', 9200000, 36000, 3.5, 4, 'Recommended', ['Reflexes','Claiming crosses'], ['Distribution under pressure']],
-    ['lund', 'Steelport Athletic', 22, 'W', 'B+', 11800000, 39500, 3.5, 4, 'Recommended', ['Crossing','Energy','Versatility'], ['Possession decisions']]
+    ['marin', 'Arsenal', 25, 'ST', 'B', 63000000, 145000, 3.5, 4, 'Completed report', ['Finishing','Technique','Consistency','Movement off the ball'], ['Needs time to learn a new system','Limited defensive contribution','High wage demands']],
+    ['ribeiro', 'Real Madrid', 22, 'CM', 'A', 41000000, 89000, 4, 4.5, 'Requested report', ['Passing range','Vision','Composure'], ['Can tire late in games','Will want regular starts']],
+    ['aaltio', 'PSV Eindhoven', 21, 'W', 'A−', 12700000, 43000, 3.5, 4.5, 'Recruitment focus', ['Acceleration','Dribbling','Two-footed'], ['Final ball','Needs time to adapt']],
+    ['velden', 'Bayern Munich', 24, 'DC', 'B+', 28500000, 71000, 3.5, 4, 'Recommended', ['Aerial ability','Anticipation','Professional'], ['Turning speed','Expensive release clause']],
+    ['correia', 'Asante Kotoko', 20, 'ST', 'B', 8500000, 28000, 3, 4.5, 'Recruitment focus', ['Pace','Finishing','Potential'], ['Inconsistent','Needs senior minutes']],
+    ['lehto', 'Enyimba', 26, 'FB', 'B+', 6400000, 36000, 3.5, 3.5, 'Recruitment focus', ['Crossing','Work rate','Availability'], ['Aerial duels','Limited resale upside']],
+    ['steen', 'Zamalek', 27, 'DM', 'B', 13900000, 48000, 3.5, 3.5, 'Recommended', ['Tackling','Balance','Teamwork'], ['Limited attacking output']],
+    ['borges', 'Gor Mahia', 19, 'AM', 'A−', 17900000, 35500, 3, 5, 'Recruitment focus', ['First touch','Creativity','Potential'], ['May need a loan','End product']],
+    ['raes', 'Kashima Antlers', 23, 'GK', 'B−', 9200000, 36000, 3.5, 4, 'Recommended', ['Reflexes','Claiming crosses'], ['Distribution under pressure']],
+    ['lund', 'LAFC', 22, 'W', 'B+', 11800000, 39500, 3.5, 4, 'Recommended', ['Crossing','Energy','Versatility'], ['Possession decisions']]
   ];
   const prospects = prospectRows.map(([id, club, age, pos, grade, value, wage, ability, potential, source, pros, cons], i) => {
     const who = P.person('prospect:' + id, { club });
@@ -129,7 +129,7 @@
     ['budget',10,24,10,0,'Nadia Arch','Finance Director','Club','October budget statement','simple',false],
     ['preview',10,24,8,15,namedStaff['Chief Scout'],'Chief Scout','Scouting','Harbourport Town: opponent preview','simple',false]
   ].map(([id,m,d,h,min,from,role,category,subject,type,unread])=>({id,date:at(m,d,h,min),from,role,category,subject,type,unread}));
-  const journalists = [ ['Stefan Miles','Planet Football','Worldwide','Great respect'], ['Paul Adjei','Touchline Sports','National','Good'], ['Florence Shaw','Saturday Review','National','Great respect'], ['Dina Brooks','The Avrinne Ledger','Local','Great respect'], ['Jack Hale','The Evening Desk','National','Neutral'] ];
+  const journalists = [ ['Stefan Miles','Planet Football','Worldwide','Great respect'], ['Paul Adjei','Touchline Sports','National','Good'], ['Florence Shaw','Saturday Review','National','Great respect'], ['Dina Brooks','The Paris Ledger','Local','Great respect'], ['Jack Hale','The Evening Desk','National','Neutral'] ];
   const stories = [
     ['injury','Injury update','Riverside lose Lombardi to a hamstring problem','terrace','rvr','fitness','Dani Lombardi will miss the next match','Training load monitored ahead of busy week'],
     ['cup','League Cup','Cup test awaits Harbourport at Quayside Park','floodlights','hpt','fixture','Riverside preparing for a home draw','Hartley weighs his attacking options'],
@@ -138,20 +138,20 @@
     ['media','Press room','After the whistle: reaction from Eastvale','pressroom','efc','media','Six league wins spark discussion','What the press want to ask'],
     ['title','Premier Division','Northbridge keep the pressure on',null,'nbu',null,`${leagueGap} points separate the leading pair`,'Their game in hand remains to be played'],
     ['rank','Premier Division','Oakfield’s defence put to the test',null,'oak',null,'Rovers look to reset after a tough week','The table remains tight behind the leaders'],
-    ['scout','Recruitment','The recruitment desk completes its October review',null,'rvr','scout','Latest arrivals on the scouting list','Reports from Vasmark and Ambara']
+    ['scout','Recruitment','The recruitment desk completes its October review',null,'rvr','scout','Latest arrivals on the scouting list','Reports from England and Ghana']
   ].map(([id,category,title,art,club,message,...bullets])=>({id,category,title,art,club,message,bullets}));
   const makeLeague = (id,name,clubs,headlines) => ({id,name,headlines, rows: clubs.map(([name,played,gd,pts,primary],i)=>({id:`${id}-${i}`,name,short:name.split(' ').slice(0,2).map(s=>s[0]).join('').toUpperCase(), played,gd,pts,primary,secondary:'#f2ebdc'})).sort((a,b)=>b.pts-a.pts||b.gd-a.gd)});
   const leagues = [
     { id:'premier', name:H.division, rows:H.standings, headlines:stories.filter(x=>['run','hat','title','rank','cup'].includes(x.id)) },
     makeLeague('vasmarki','Vasmarki First Division',[
-      ['Ironhollow United',10,16,25,'#123a63'],['Northgate Rovers',10,14,24,'#7f1d2b'],['Coldwater Athletic',10,15,23,'#2d6180'],['Fjordgate Sporting',10,9,20,'#c9a24a'],['Wintervale FC',10,6,18,'#f4efe4'],['Longnight United',10,1,16,'#3b3f6b'],['North Sound FC',10,2,15,'#1f6b5a'],['Icefield Athletic',10,-4,14,'#9fb6c9'],['Emberfen County',10,-2,13,'#8a3b2a']
-    ], [['Ironhollow United','Ironhollow edge it at the top'],['Northgate Rovers','Rovers stretch home winning run'],['Coldwater Athletic','Athletic find a late winner in Isvik'],['Wintervale FC','Wintervale hold on for a point'],['Fjordgate Sporting','Fjordgate’s academy pair make their mark']]),
-    makeLeague('norvenni','Norvenne Premier',[
-      ['Highpeak United',9,11,21,'#2b4a7d'],['Granite Rovers',9,10,20,'#4a4a55'],['Summit Athletic',9,8,18,'#7d1b22'],['Snowline FC',9,7,17,'#9fc4d8'],['Alpine Sporting',9,4,17,'#20704f'],['Bramblewick Rovers',9,6,16,'#5b3a7d'],['Coldharrow City',9,3,15,'#26364d'],['Brightmire Thistle',9,-1,13,'#b8862b'],['Marshvale Wanderers',9,-3,12,'#38626b']
-    ], [['Highpeak United','United hold top spot after tight away win'],['Summit Athletic','Summit back to winning ways'],['Snowline FC','Snowline rue chances on the road'],['Alpine Sporting','Alpine move closer to top six'],['Granite Rovers','Granite’s strong defence sets the pace']]),
-    makeLeague('ambaran','Ambara Championship',[
-      ['Golden Coast United',9,14,23,'#0f7a4a'],['Ironbark Rovers',9,13,22,'#7a4a1f'],['Saltmarket Athletic',9,8,19,'#c8102e'],['Harbour Guild',9,7,17,'#1c3f6e'],['Freedom Stars',9,4,16,'#28221f'],['Twilight Rovers',9,3,15,'#4b2d63'],['Unity FC',9,3,14,'#f0b429'],['Cape Athletic',9,1,13,'#176b8a'],['Kilnvale City',9,-3,12,'#8a3b2a']
-    ], [['Golden Coast United','Golden Coast remain unbeaten in the league'],['Kilnvale City','Kilnvale sit deep to hold Ironbark'],['Saltmarket Athletic','Saltmarket find three on the road'],['Harbour Guild','Guild turn pressure into points'],['Twilight Rovers','Late equaliser lifts Twilight']])
+      ['Arsenal',10,16,25,'#123a63'],['Aston Villa',10,14,24,'#7f1d2b'],['Bournemouth',10,15,23,'#2d6180'],['Brentford',10,9,20,'#c9a24a'],['Brighton & Hove Albion',10,6,18,'#f4efe4'],['Burnley',10,1,16,'#3b3f6b'],['Chelsea',10,2,15,'#1f6b5a'],['Crystal Palace',10,-4,14,'#9fb6c9'],['Everton',10,-2,13,'#8a3b2a']
+    ], [['Arsenal','Ironhollow edge it at the top'],['Aston Villa','Rovers stretch home winning run'],['Bournemouth','Athletic find a late winner in Bournemouth'],['Brighton & Hove Albion','Wintervale hold on for a point'],['Brentford','Fjordgate’s academy pair make their mark']]),
+    makeLeague('norvenni','Germany Premier',[
+      ['Bayern Munich',9,11,21,'#2b4a7d'],['Borussia Dortmund',9,10,20,'#4a4a55'],['Bayer Leverkusen',9,8,18,'#7d1b22'],['RB Leipzig',9,7,17,'#9fc4d8'],['Eintracht Frankfurt',9,4,17,'#20704f'],['VfB Stuttgart',9,6,16,'#5b3a7d'],['SC Freiburg',9,3,15,'#26364d'],['Werder Bremen',9,-1,13,'#b8862b'],['Union Berlin',9,-3,12,'#38626b']
+    ], [['Bayern Munich','United hold top spot after tight away win'],['Bayer Leverkusen','Summit back to winning ways'],['RB Leipzig','Snowline rue chances on the road'],['Eintracht Frankfurt','Alpine move closer to top six'],['Borussia Dortmund','Granite’s strong defence sets the pace']]),
+    makeLeague('ambaran','Ghana Championship',[
+      ['Asante Kotoko',9,14,23,'#0f7a4a'],['Hearts of Oak',9,13,22,'#7a4a1f'],['Aduana Stars',9,8,19,'#c8102e'],['Medeama',9,7,17,'#1c3f6e'],['Berekum Chelsea',9,4,16,'#28221f'],['Bechem United',9,3,15,'#4b2d63'],['Dreams FC',9,3,14,'#f0b429'],['Karela United',9,1,13,'#176b8a'],['Great Olympics',9,-3,12,'#8a3b2a']
+    ], [['Asante Kotoko','Golden Coast remain unbeaten in the league'],['Great Olympics','Kilnvale sit deep to hold Ironbark'],['Aduana Stars','Saltmarket find three on the road'],['Medeama','Guild turn pressure into points'],['Bechem United','Late equaliser lifts Twilight']])
   ];
 
   const comps = [
@@ -169,7 +169,7 @@
     ['Qualify for the Continental Cup','Maintain first-team wage structure','Develop two first-team prospects'], ['Challenge for the Premier Division title','Establish an academy graduate in the XI','Grow commercial revenue'],
     ['Win a domestic trophy','Improve the academy facilities','Keep a positive operating balance'], ['Become regular title contenders','Reach the latter stages in Europe','Build a sustainable pathway to the first team']
   ].map(arr => arr.map((name,i) => [name,i===0?'Required':'Preferred','Not judging']))];
-  const club = { nickname:'The Quaysiders', founded:1896, nation:'Avrenne', region:'Europe', status:'Professional', chair:'Eleanor Voss',
+  const club = { nickname:'The Quaysiders', founded:1896, nation:'France', region:'Europe', status:'Professional', chair:'Eleanor Voss',
     ground: { capacity:43218, surface:'Hybrid grass', condition:'Very good', pitch:'105 m × 68 m', built:1924, tickets:28440, seasonPrice:795, matchPrice:46 },
     rivals:[['Northbridge derby',['nbu']],['Fierce rivals',['kgd','hpt']],['Other rivals',['oak','efc','swl']]],
     legacy:[['Legends',[['Nathan Holt','Player'],['Ben Osei','Player'],['Danny Caldwell','Player and manager'],['Vince Parkin','Player']]],['Icons',[['Elijah Morton','Player'],['Frank Wilder','Manager'],['Tomas Lund','Player']]],['Favoured personnel',[[players[leaders.captain].name,'Player'],[players[leaders.forward].name,'Player'],['Mara Bennett','Staff']]]],

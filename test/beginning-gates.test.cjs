@@ -11,7 +11,7 @@ const CP = require('../src/career-path.js');
 let seq = 0;
 function career(ambition, path = 'apply', extra = {}) {
   const s = W.create({
-    name: 'Gate ' + (++seq), age: 34, gender: 'Male', nation: 'Vasmark', job: 'Unemployed',
+    name: 'Gate ' + (++seq), age: 34, gender: 'Male', nation: 'England', job: 'Unemployed',
     marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path, ambition, ...extra,
   }, 'gate-' + seq);
   W.activate(s);
@@ -22,7 +22,7 @@ test('a founder cannot be hired into the league until he has founded a club', ()
   const s = career('grassroots', 'found');
   assert.equal(CP.familyOf(s), 'founders');
   assert.equal(CP.hasFounded(s), false);
-  const club = W.nations.Vasmark[0];
+  const club = W.nations.England[0];
   assert.match(CP.leagueGate(s), /founder earns the league/);
   assert.throws(() => W.act(s, 'apply', club), /founder earns the league/);
   assert.throws(() => W.act(s, 'boardVisit', club), /founder earns the league/);
@@ -51,7 +51,7 @@ test('a survival household that cannot pay three weeks running ends the career; 
   assert.equal(L.read(s).exit.collapsed, 'household');
   assert.ok(s.mail.some(m => /household could not cover its bills/.test(m.text)));
   assert.ok(!s.plans.some(p => p.kind === 'houseBill'), 'the bill stops with the home');
-  assert.throws(() => W.act(s, 'apply', W.nations.Vasmark[0]), /retired/);
+  assert.throws(() => W.act(s, 'apply', W.nations.England[0]), /retired/);
 
   /* the same shortfall in another family pauses the payments and keeps the career alive */
   let other = broke(career('existing', 'apply'));
@@ -64,10 +64,10 @@ test('a survival household that cannot pay three weeks running ends the career; 
 test('a travelling manager pays to move country, and cannot accept a move he cannot afford', () => {
   const s = career('global', 'apply');
   assert.equal(CP.familyOf(s), 'travelling');
-  const club = W.nations.Kaitan[0];
-  const move = CP.relocation(s, 'Kaitan');
-  assert.ok(move && move.cost > 0 && move.to === 'Kaitan');
-  assert.equal(CP.relocation(s, 'Vasmark'), null, 'staying at home costs nothing');
+  const club = W.nations.Japan[0];
+  const move = CP.relocation(s, 'Japan');
+  assert.ok(move && move.cost > 0 && move.to === 'Japan');
+  assert.equal(CP.relocation(s, 'England'), null, 'staying at home costs nothing');
 
   const offer = () => ({ day: s.day, from: 'Board', text: 'We would like you to take charge.', offerClub: club, offerHandled: false });
   const poor = { ...s, cash: 0, household: { ...HH.read(s), reserve: 0 }, mail: [offer(), ...s.mail] };
@@ -78,12 +78,12 @@ test('a travelling manager pays to move country, and cannot accept a move he can
   assert.equal(next.club.name, club);
   assert.ok(next.cash < 5000, 'the fare came out of personal money');
   assert.equal(next.cash, 5000 - move.cost);
-  assert.ok(next.mail.some(m => /Relocation to Kaitan/.test(m.text)), 'and is written down');
-  assert.deepEqual(next.lastPost.nation, 'Kaitan');
+  assert.ok(next.mail.some(m => /Relocation to Japan/.test(m.text)), 'and is written down');
+  assert.deepEqual(next.lastPost.nation, 'Japan');
 
   /* a manager who is not travelling pays nothing for the same appointment */
   const settled = career('existing', 'apply');
-  const home = W.nations.Vasmark[1];
+  const home = W.nations.England[1];
   const settledNext = W.act({ ...settled, cash: 5000, mail: [{ day: settled.day, from: 'Board', text: '', offerClub: home, offerHandled: false }, ...settled.mail] }, 'acceptJobOffer', home);
   assert.equal(settledNext.cash, 5000);
   assert.ok(!settledNext.mail.some(m => /Relocation/.test(m.text)));

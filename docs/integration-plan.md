@@ -197,7 +197,7 @@ players to take up position), how to get a career to a job, and how to get to a 
 `scripts/season-probe.cjs` plays a full season and prints the ledger, the books and the
 save/reload checks.
 
-### Measured, full season (Golden Coast United, season 2026)
+### Measured, full season (Asante Kotoko, season 2026)
 36 matches through the engine, 64 goals, 98 s headless, no errors. Save/reload mid-season
 identical on day, table, fund, contracts, mail and books. Rollover to 2027 archived the
 table, paid £2,000 prize money for 18th of 19, and the next season's fixture was reachable
@@ -319,8 +319,8 @@ one nationality per country. Replaced wholesale:
 - `src/world-people.js` - seed a person, get a name, a nationality and a tribe. Clubs abroad field
   mixed squads (55% local, 20% same continent, 25% from anywhere); the name follows family origin,
   not the shirt; 439 given names x 453 surnames scale past millions with no fixed pool.
-- `src/meridian.js` - now only assembles the atlas (`clubNation`, `majorAssociations` for Ambara,
-  Costera and Kaitan, and the playable-club list per season).
+- `src/meridian.js` - now only assembles the atlas (`clubNation`, `majorAssociations` for Ghana,
+  Mexico and Japan, and the playable-club list per season).
 - The founding catalogue: `scripts/seed-atlas.cjs` generates
   `supabase/migrations/202611250001_world_players_v2.sql`; `scripts/export-catalogue.cjs` exports
   `src/world-players.json` from it. 2,880 people, 24 per founding club plus trialists, nation and
@@ -614,3 +614,33 @@ Phase 4 is complete.
   a screen that exists. Nothing on the deck needs a new panel to be felt.
 - The early off-season (rollover to the first friendly, ~50 days) is filled by the board
   review, the youth intake, renewals and district life rather than by football.
+
+### 12. The world is Earth (real-world canon, in progress)
+The invented canon is gone. `src/world-real.js` is the single source of truth: twenty real
+nations (England, Spain, Italy, Germany, France, Netherlands, Portugal, Turkey, Poland, Brazil,
+Argentina, Colombia, the United States, Mexico, Japan, Saudi Arabia, Ghana, Nigeria, Egypt,
+Kenya), each with its real top division (`LEAGUES`), 18–20 real clubs, real grounds, real
+conurbations, real flags and real derby pairs. `src/world-atlas.js` builds the places, members,
+cups, rivalries and pools from it; `src/world-players.json` was regenerated from the atlas
+(7,304 rows: 28 players per club across 378 clubs plus 25 unattached trialists per nation, names
+drawn from the nation's own name pools).
+
+What that changed in the rules of the world:
+- **Every division is a real league of 18–20 clubs** and plays a double round-robin. A nation's
+  competition name comes from the atlas (`A.countries[].league`), so a match card reads
+  "Ghana Premier League", not "Ghana District League".
+- **The world opens in pre-season.** Day zero moved from 26 October 2026 to **1 July 2026**
+  (`season-turnover`, `calendar-desk`, `career-legacy`, `family-paths`, `manager-life`), so a new
+  career starts with a transfer window open and a season ahead of it instead of ten rounds into
+  somebody else's. `fa-season.weekday` was pinned to the new epoch (0 = Sunday, day zero =
+  Wednesday) and the district fallback calendar is weekend-aligned like the real one.
+- **Registration is real football.** A free agent can be registered on any day; buying a
+  contracted player still waits for the window (`[opening − 60, opening + 10]` and the mid-season
+  `[+95, +125]`). Squads file per competition.
+- April-to-December leagues (Brazil, the USA, Japan) are allowed their full length instead of
+  being squeezed between their April opener and the June cut-off.
+- `pre-season.arrange` now accepts a window whose season has not formally turned over yet, and
+  puts four friendlies in whatever gap is left rather than insisting on a 100-day summer.
+- The gazetteer test file was turned around: it now proves the settlements, capitals and clubs are
+  the real ones (`scripts/real-toponyms.cjs` as a recognition list), that each nation has a real
+  capital and that every division holds 18–20 clubs.

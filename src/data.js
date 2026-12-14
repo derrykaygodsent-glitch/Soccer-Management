@@ -33,9 +33,9 @@
     { id: 'oak', name: 'Oakfield Rovers', short: 'OAK', city: 'Oakfield', rep: 68, primary: '#15803d', secondary: '#e9f2e5', gk: '#c084fc', stadium: 'The Acorn', style: 'defend' },
     { id: 'crl', name: 'Cinderlane FC', short: 'CRL', city: 'Cinderlane', rep: 64, primary: '#334155', secondary: '#f97316', gk: '#a3e635', stadium: 'Ember Lane', style: 'counter' }
   ];
-  /* The starter league is one Avrenne division: its clubs are local institutions, so their
-     squads are mostly Avrenne-born with a diaspora from the rest of the world. */
-  for (const club of CLUBS) club.nation = club.nation || 'Avrenne';
+  /* The starter league is one France division: its clubs are local institutions, so their
+     squads are mostly France-born with a diaspora from the rest of the world. */
+  for (const club of CLUBS) club.nation = club.nation || 'France';
 
   // role archetypes: key attributes weighted
   const ARCH = {

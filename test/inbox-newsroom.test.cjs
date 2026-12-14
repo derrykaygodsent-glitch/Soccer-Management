@@ -11,11 +11,11 @@ const rows = [
   { rank: 3, name: 'Vale', tier: 0, p: 5, w: 2, d: 1, l: 2, gs: 5, gc: 6, gd: -1, pts: 7, form: ['L', 'W', 'D', 'L', 'W'] }
 ];
 const pool = [
-  { id: 'p1', name: 'Ari Soro', pos: 'DC', age: 24, nation: 'Vasmark', club: 'Port', value: 52000, attrs: { pace: 11, passing: 10, shooting: 4, tackling: 14, positioning: 13, composure: 9, stamina: 12, workRate: 13 } },
-  { id: 'p2', name: 'Luca Marina', pos: 'MC', age: 19, nation: 'Vasmark', club: 'Vale', value: 31000, attrs: { pace: 13, passing: 15, shooting: 8, tackling: 9, positioning: 11, composure: 12, stamina: 14, workRate: 10 } },
-  { id: 'p3', name: 'Ivo Kone', pos: 'FW', age: 27, nation: 'Vasmark', club: 'Bay', value: 61000, attrs: { pace: 15, passing: 9, shooting: 16, tackling: 3, positioning: 14, composure: 13, stamina: 11, workRate: 9 } },
-  { id: 'p4', name: 'Nico Varela', pos: 'DC', age: 31, nation: 'Vasmark', club: 'Port', value: 12000, attrs: { pace: 7, passing: 9, shooting: 2, tackling: 12, positioning: 11, composure: 10, stamina: 8, workRate: 11 } },
-  { id: 'p5', name: 'Sol Daro', pos: 'GK', age: 22, nation: 'Vasmark', club: 'Port', value: 18000, attrs: { pace: 6, passing: 8, shooting: 1, tackling: 4, positioning: 15, composure: 12, stamina: 9, workRate: 8 } }
+  { id: 'p1', name: 'Ari Soro', pos: 'DC', age: 24, nation: 'England', club: 'Port', value: 52000, attrs: { pace: 11, passing: 10, shooting: 4, tackling: 14, positioning: 13, composure: 9, stamina: 12, workRate: 13 } },
+  { id: 'p2', name: 'Luca Marina', pos: 'MC', age: 19, nation: 'England', club: 'Vale', value: 31000, attrs: { pace: 13, passing: 15, shooting: 8, tackling: 9, positioning: 11, composure: 12, stamina: 14, workRate: 10 } },
+  { id: 'p3', name: 'Ivo Kone', pos: 'FW', age: 27, nation: 'England', club: 'Bay', value: 61000, attrs: { pace: 15, passing: 9, shooting: 16, tackling: 3, positioning: 14, composure: 13, stamina: 11, workRate: 9 } },
+  { id: 'p4', name: 'Nico Varela', pos: 'DC', age: 31, nation: 'England', club: 'Port', value: 12000, attrs: { pace: 7, passing: 9, shooting: 2, tackling: 12, positioning: 11, composure: 10, stamina: 8, workRate: 11 } },
+  { id: 'p5', name: 'Sol Daro', pos: 'GK', age: 22, nation: 'England', club: 'Port', value: 18000, attrs: { pace: 6, passing: 8, shooting: 1, tackling: 4, positioning: 15, composure: 12, stamina: 9, workRate: 8 } }
 ];
 
 function boot(opts = {}) {
@@ -29,7 +29,7 @@ function boot(opts = {}) {
       date: d => `D${d}`,
       money: v => `L${v}`,
       pool,
-      nations: { Vasmark: ['Bay', 'Port', 'Vale'] },
+      nations: { England: ['Bay', 'Port', 'Vale'] },
       table: () => opts.noTable ? [] : rows
     },
     TLClubProfile: { ability: p => Math.round(Object.values(p.attrs).reduce((n, v) => n + v, 0) * 1.2) },
@@ -43,7 +43,7 @@ function boot(opts = {}) {
 const state = {
   day: 40,
   club: { name: 'Port', stadium: 'Dock Road' },
-  profile: { name: 'Derry Ankomah', nation: 'Vasmark' },
+  profile: { name: 'Derry Ankomah', nation: 'England' },
   roster: ['p1', 'p4', 'p5'],
   fund: 24000,
   mail: [],
@@ -68,15 +68,15 @@ function helpers(g, extra = {}) {
     isTrial: m => m.topic === 'terraceTrial',
     trial: () => null,
     briefing: () => '<section class="press-briefing">briefing</section>',
-    standings: () => ({ nation: 'Vasmark', rows }),
+    standings: () => ({ nation: 'England', rows }),
     ...extra
   };
 }
 
 const cases = {
-  news: [{ from: 'Meridian Wire', text: 'Bay sit first in the Vasmark district table on 10 points.', day: 38 }, ['', '', 'News desk']],
-  match: [{ from: 'Match correspondent', day: 39, text: 'Full time at Dock Road.', preview: 'f1', report: { title: 'Port chase Bay into matchday', facts: [['Competition', 'Vasmark District']], body: ['The teams are level on points.'] } }, ['', '', 'Matchday']],
-  report: [{ from: 'Match correspondent', day: 39, text: 'Result entered in the district table.', report: { title: 'Port 2 · 1 Bay', score: { home: 'Port', away: 'Bay', line: '2 · 1' }, facts: [['Competition', 'Vasmark District'], ['Attendance', '1,240']], body: ['Port came from behind.'], star: { id: 'p1', name: 'Ari Soro', rating: 8.4 } } }, ['', '', 'Matchday']],
+  news: [{ from: 'Meridian Wire', text: 'Bay sit first in the England district table on 10 points.', day: 38 }, ['', '', 'News desk']],
+  match: [{ from: 'Match correspondent', day: 39, text: 'Full time at Dock Road.', preview: 'f1', report: { title: 'Port chase Bay into matchday', facts: [['Competition', 'England District']], body: ['The teams are level on points.'] } }, ['', '', 'Matchday']],
+  report: [{ from: 'Match correspondent', day: 39, text: 'Result entered in the district table.', report: { title: 'Port 2 · 1 Bay', score: { home: 'Port', away: 'Bay', line: '2 · 1' }, facts: [['Competition', 'England District'], ['Attendance', '1,240']], body: ['Port came from behind.'], star: { id: 'p1', name: 'Ari Soro', rating: 8.4 } } }, ['', '', 'Matchday']],
   board: [{ from: 'Board secretary', day: 30, text: 'The board has reviewed the quarterly accounts. Reserves are healthy.', reference: 'BR-14' }, ['', '', 'Governance']],
   transfer: [{ from: 'Transfer desk', day: 36, playerId: 'p3', topic: 'transferBid', text: 'Bay have asked about Nico Varela.', report: { facts: [['Fee', 'L900,000'], ['Wage', 'L1,200']] } }, ['', '', 'Transfers']],
   contract: [{ from: 'Player representative', day: 35, playerId: 'p1', text: 'Ari Soro declined the shorter deal and wants L900 per week.', report: { title: 'Ari Soro · contract decision', facts: [['Player wage', 'L640 / week']] } }, ['', '', 'Transfers']],
@@ -84,13 +84,13 @@ const cases = {
   scouting: [{ from: 'Scouting notebook', day: 33, text: 'District trial: Luca Marina · winger at Vale; Ivo Kone · forward at Bay. Open the player file for the report.' }, ['', '', 'Recruitment']],
   staff: [{ from: 'Coach', day: 32, topic: 'staff', text: 'My work record is in Staff.', report: { facts: [['Role', 'Coach']] } }, ['', '', 'Staff']],
   career: [{ from: 'Vale United', day: 31, offerClub: 'Vale', text: 'Vale want you as their next manager. The board has approved a two-year plan.' }, ['', '', 'Careers']],
-  press: [{ from: 'The Avrinne Sporting Post', day: 30, pressConferenceId: 'pc1', subject: 'Press conference request · New signing conference', text: 'Kofi Adjei has requested a new signing conference. The questions are based on club events.' }, ['', '', 'Careers']],
+  press: [{ from: 'The Paris Sporting Post', day: 30, pressConferenceId: 'pc1', subject: 'Press conference request · New signing conference', text: 'Kofi Adjei has requested a new signing conference. The questions are based on club events.' }, ['', '', 'Careers']],
   registration: [{ from: 'Registration office', day: 29, kit: 'League', club: 'Port', start: 26, end: 29, text: 'League: the amendment window closes today. Review your list and shirt numbers.' }, ['', '', 'Registration']],
   trial: [{ from: 'Terrace · Trial requests', day: 28, topic: 'terraceTrial', applicantId: 'app1', text: 'Luca Marina replied to your trial post.' }, ['', '', 'Social']]
 };
 
 function run(g, m, c, s = state, extra) {
-  return g.TLInboxNewsroom.render(s, { m, c, id: 'mail-1', actions: '<button data-life="go" data-v="squad">Open squad</button>', others: [{ id: 'mail-2', m: { from: 'Meridian Wire', day: 20, text: 'Bay sit first in the Vasmark district table.' }, c, from: 'Meridian Wire', day: 20, headline: 'Bay sit first' }] }, helpers(g, extra));
+  return g.TLInboxNewsroom.render(s, { m, c, id: 'mail-1', actions: '<button data-life="go" data-v="squad">Open squad</button>', others: [{ id: 'mail-2', m: { from: 'Meridian Wire', day: 20, text: 'Bay sit first in the England district table.' }, c, from: 'Meridian Wire', day: 20, headline: 'Bay sit first' }] }, helpers(g, extra));
 }
 
 test('every kind of post prints its own page', () => {
@@ -114,7 +114,7 @@ test('a news brief carries reporting, not a repeated headline', () => {
   const body = html.split('class="nws-prose"')[1].split('</div>')[0];
   a.ok((body.match(/<p[ >]/g) || []).length >= 3, 'at least three paragraphs of body');
   a.ok((body.match(/<h2/g) || []).length >= 2, 'section headings in the body');
-  a.ok(!body.includes('Bay sit first in the Vasmark district table on 10 points.'), 'the headline sentence is not repeated in the body');
+  a.ok(!body.includes('Bay sit first in the England district table on 10 points.'), 'the headline sentence is not repeated in the body');
   a.ok(html.includes('nws-table'), 'the live table is printed');
 });
 
@@ -192,7 +192,7 @@ test('a missing player does not break the player file', () => {
    reader expects them, and nothing printed that the match did not record. */
 const story = {
   v: 1,
-  competition: 'Vasmark District',
+  competition: 'England District',
   venue: 'Dock Road',
   line: 'Port 1 · 2 Bay',
   deck: 'Port led; Bay answered and took it late.',
@@ -228,7 +228,7 @@ const resultMail = {
   report: {
     title: 'Port 1·2 Bay',
     score: { home: 'Port', away: 'Bay', line: '1-2' },
-    facts: [['Competition', 'Vasmark District'], ['Venue', 'Dock Road'], ['Final score', '1-2']],
+    facts: [['Competition', 'England District'], ['Venue', 'Dock Road'], ['Final score', '1-2']],
     body: ['Bay take three points.'],
     star: { id: 'p1', name: 'Dani Lombardi', rating: 9.2 },
     story

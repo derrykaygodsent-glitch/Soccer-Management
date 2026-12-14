@@ -1,6 +1,6 @@
 /* Children and housing belong to this career, never the shared founding catalogue. */
 (function(g){'use strict';const D=g.TLData||require('./data'),F=g.TLFASeason||require('./fa-season'),Y=g.TLTurnover||require('./season-turnover');
-const date=d=>new Date(Date.UTC(2026,9,26+d)),year=d=>date(d).getUTCFullYear();
+const date=d=>new Date(Date.UTC(2026,6,1+d)),year=d=>date(d).getUTCFullYear();
 function age(k,day){const b=date(k.born),t=date(day);return t.getUTCFullYear()-b.getUTCFullYear()-Number(t.getUTCMonth()*32+t.getUTCDate()<b.getUTCMonth()*32+b.getUTCDate());}
 function child(s,i,sex,born){const id=s.id+':child:'+i,r=D.mulberry32(D.seedFor(id)),names=(sex==='Girl'?'Ama Inés Noa Elia Lina Sora Amara Nia':'Kofi Ari Emil Luca Niko Tari Joël Ren').split(' '),name=names[(i+Math.floor(r()*names.length))%names.length]+' '+s.profile.name.trim().split(/\s+/).at(-1),interest=['football','design','mechanics','science'][Math.floor(r()*4)];return {id,name,sex,born:born??-Math.floor(r()*365*(1+Math.max(0,Math.min(16,s.profile.age-18)))),interest,path:'Growing up',support:[],notes:[]};}
 function read(s){return s.familyLife||{home:'cousin',owned:null,building:null,kids:(s.profile.children||[]).map((sex,i)=>child(s,i,sex)),news:[]};}

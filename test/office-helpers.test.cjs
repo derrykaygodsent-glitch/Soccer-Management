@@ -11,11 +11,11 @@ global.TLClubUI = { esc: v => String(v), art: () => '', icon: () => '' };
 
 const start = (id = 'helpers') => {
   const s = W.create({
-    name: 'Nia Bell', age: 33, gender: 'Female', nation: 'Ambara', job: 'Community coach',
+    name: 'Nia Bell', age: 33, gender: 'Female', nation: 'Ghana', job: 'Community coach',
     marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'found',
   }, id);
   W.activate(s);
-  s.club = { name: W.nations.Ambara[0], owner: true, appointed: 0 };
+  s.club = { name: W.nations.Ghana[0], owner: true, appointed: 0 };
   s.fund = 50000;
   s.districtLife = { place: 'market', hour: 10, energy: 100, trust: 12, contacts: [], done: [], history: [] };
   s.media = { boardTrust: 50, supporterTrust: 50, dressingRoom: 50, journalists: {}, personality: {}, history: [] };
@@ -27,7 +27,7 @@ test('the office strip is drawn from desks that already exist, row by row', () =
   Founders.morning(s);
   C.pitch(s, C.shops(s)[0].id);
   s.media.journalists['maren-solberg'] = { score: 5, interactions: 2 };
-  s.connections = { people: [{ id: 'trip:Kaitan', name: 'Mina Rivas', role: 'Academy coach', club: 'Rushvale Wanderers', nation: 'Kaitan', lastContact: s.day, status: 'Active' }], countries: [], history: [], credibility: 0 };
+  s.connections = { people: [{ id: 'trip:Japan', name: 'Mina Rivas', role: 'Academy coach', club: 'Kyoto Sanga', nation: 'Japan', lastContact: s.day, status: 'Active' }], countries: [], history: [], credibility: 0 };
 
   const rows = Office.helpers(s);
   const byLabel = Object.fromEntries(rows.map(r => [r.label, r]));

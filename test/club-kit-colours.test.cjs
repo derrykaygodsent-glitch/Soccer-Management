@@ -8,7 +8,7 @@ const W = require('../src/manager-life');
 global.TLClubUI = { esc: v => String(v), art: () => '', icon: () => '' };
 
 test('the kit is the crest, worn: one pair of colours decides both', () => {
-  const name = 'Rushvale Wanderers';
+  const name = 'Kyoto Sanga';
   const k = Crest.kit(name);
   const d = Crest.design(name);
   assert.equal(k.primary, d.primary);
@@ -25,10 +25,10 @@ test('the kit is the crest, worn: one pair of colours decides both', () => {
 });
 
 test('the hub reads colours from the club, or from the badge - never the demo catalogue', () => {
-  const s = { name: 'Nia Bell', day: 40, club: { name: 'Rushvale Wanderers' }, profile: { nation: 'Ambara' } };
+  const s = { name: 'Nia Bell', day: 40, club: { name: 'Kyoto Sanga' }, profile: { nation: 'Ghana' } };
   const auto = Hub.colours(s);
   assert.equal(auto.source, 'seeded');
-  assert.equal(auto.primary, Crest.design('Rushvale Wanderers').primary);
+  assert.equal(auto.primary, Crest.design('Kyoto Sanga').primary);
   s.club.primary = '#0f4c81'; s.club.secondary = '#eaf3ff';
   const chosen = Hub.colours(s);
   assert.equal(chosen.primary, '#0f4c81');
@@ -38,11 +38,11 @@ test('the hub reads colours from the club, or from the badge - never the demo ca
 
 test('changing the colours is one command, and everything follows it', () => {
   const before = W.create({
-    name: 'Nia Bell', age: 33, gender: 'Female', nation: 'Ambara', job: 'Community coach',
+    name: 'Nia Bell', age: 33, gender: 'Female', nation: 'Ghana', job: 'Community coach',
     marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'found',
   }, 'kit-colours');
   W.activate(before);
-  before.club = { name: 'Rushvale Wanderers', owner: true, appointed: 0 };
+  before.club = { name: 'Kyoto Sanga', owner: true, appointed: 0 };
   const pick = 3;
   const after = W.act(before, 'kitColours', pick);
   assert.equal(after.club.primary, Crest.PALETTE[pick][0]);

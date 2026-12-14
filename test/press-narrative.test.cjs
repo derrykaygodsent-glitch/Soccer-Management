@@ -13,11 +13,11 @@ const source = file => fs.readFileSync(path.join(__dirname, '..', 'src', file), 
 
 const start = (id, owner = false) => {
   const s = W.create({
-    name: 'Nia Bell', age: 33, gender: 'Female', nation: 'Ambara', job: 'Community coach',
+    name: 'Nia Bell', age: 33, gender: 'Female', nation: 'Ghana', job: 'Community coach',
     marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'found',
   }, id);
   W.activate(s);
-  s.club = { name: W.nations.Ambara[0], owner, appointed: 0 };
+  s.club = { name: W.nations.Ghana[0], owner, appointed: 0 };
   s.press = { posts: [], pairs: {} };
   s.leagueScores ||= {};
   return s;

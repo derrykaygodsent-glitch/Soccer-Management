@@ -6,14 +6,14 @@
 
    Two rules make the world feel like a world rather than twenty national teams.
 
-   One: people move. A club in Vasmark is not twenty-two Vasmarki. Most of its squad is local,
+   One: people move. A club in England is not twenty-two Vasmarki. Most of its squad is local,
    a good share arrived from the same continent, and the rest came from anywhere - exactly how
    a real league looks. The name follows the person's heritage, not their shirt: a Kavoran
-   family three generations in Ardenia still names its sons from Kavoran pools, and the player
+   family three generations in United States still names its sons from Kavoran pools, and the player
    reads `foreign-born` because the game cares where he was formed.
 
    Two: names cluster in tribes. Every nation carries three naming traditions, each with its own
-   given names and surnames, so a Vasmarki squad reads Norse, a Kaitan squad reads Kaitan, and a
+   given names and surnames, so a Vasmarki squad reads Norse, a Japan squad reads Japan, and a
    mixed dressing room reads mixed without anybody having to explain it.
 
    Breadth: twenty nations x twenty-four given names x twenty-four surnames is 576 name shapes

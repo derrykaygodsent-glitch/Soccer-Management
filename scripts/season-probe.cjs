@@ -10,13 +10,13 @@ const Y = require(path.join(__dirname, '..', 'src', 'season-turnover'));
 const Book = require(path.join(__dirname, '..', 'src', 'season-ledger'));
 
 const profile = {
-  name: 'Ari Mensah', age: 30, gender: 'Male', nation: 'Ambara', job: 'Community coach',
+  name: 'Ari Mensah', age: 30, gender: 'Male', nation: 'Ghana', job: 'Community coach',
   marital: 'Single', children: [], face: 'Oval', skin: 'Brown',
   path: 'apply', ambition: 'existing', circumstances: 'modest',
 };
 
 function appoint(state) {
-  for (const club of W.nations.Ambara.slice(0, 6)) {
+  for (const club of W.nations.Ghana.slice(0, 6)) {
     try { state = W.act(state, 'apply', club); } catch { continue; }
     for (let i = 0; i < 12 && !state.interview; i++) state = W.act(state, 'advance');
     if (!state.interview) continue;

@@ -1,5 +1,5 @@
 /* Pure career-local evolution. Store the seed and season count, not a second 2,880-player database. */
-(function(g){'use strict';const D=g.TLData||require('./data');const epoch=Date.UTC(2026,9,26),dayOf=(y,m,d)=>Math.round((Date.UTC(y,m,d)-epoch)/86400000);
+(function(g){'use strict';const D=g.TLData||require('./data');const epoch=Date.UTC(2026,6,1),dayOf=(y,m,d)=>Math.round((Date.UTC(y,m,d)-epoch)/86400000);
 function season(day){const d=new Date(epoch+day*86400000);return d.getUTCFullYear()-(d.getUTCMonth()<6?1:0);}
 function round(day,count){const y=season(day),max=count===5?10:6;return Math.max(0,Math.min(max,y===2026?3+Math.floor(day/7):Math.floor((day-dayOf(y,7,1))/21)+1));}
 const ratio=(value,max)=>Math.max(0,Math.min(1,(Number(value)||0)/max)),signal=value=>{const n=Number(value);return Math.max(-1,Math.min(1,((Number.isFinite(n)?n:50)-50)/50))};

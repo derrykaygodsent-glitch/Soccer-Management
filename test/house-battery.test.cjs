@@ -10,11 +10,11 @@ global.TLClubUI = { esc: v => String(v), art: () => '' };
 
 const start = (id = 'house-battery') => {
   const s = W.create({
-    name: 'Nia Bell', age: 34, gender: 'Female', nation: 'Ambara', job: 'Community coach',
+    name: 'Nia Bell', age: 34, gender: 'Female', nation: 'Ghana', job: 'Community coach',
     marital: 'Married', children: ['Girl'], face: 'Oval', skin: 'Brown', path: 'found',
   }, id);
   W.activate(s);
-  s.club = { name: W.nations.Ambara[0], owner: true, appointed: 0 };
+  s.club = { name: W.nations.Ghana[0], owner: true, appointed: 0 };
   s.roster = W.pool.filter(p => p.club === s.club.name).slice(0, 18).map(p => p.id);
   s.household = JSON.parse(JSON.stringify(H.read(s)));
   if (!s.household.partner) s.household.partner = { id: 'h0', name: 'Amara Bell', age: 33, work: 'Schoolteacher' };
@@ -79,7 +79,7 @@ test('a heavy week lands flatter in the press room, and the answer says why', ()
   const strained = heavy(start('battery-press-heavy'));
   /* The same room, the same journalist and the same words: only the house differs. */
   const answer = s => {
-    const conference = Media.create('pc-shared-room', 'postmatch', { club: 'Golden Coast United', day: 4 });
+    const conference = Media.create('pc-shared-room', 'postmatch', { club: 'Asante Kotoko', day: 4 });
     const question = conference.questions[0];
     const option = question.options.find(o => o.truth > 0 && o.board > 0) || question.options[0];
     return { result: Media.apply(s, conference, option.id).answer, media: s.media, conference, question, option };

@@ -11,12 +11,12 @@ const E = require('../src/event-deck');
 const O = require('../src/managers-office');
 
 const BASE = {
-  name: 'Ari Mensah', age: 30, gender: 'Male', nation: 'Ambara', job: 'Community coach',
+  name: 'Ari Mensah', age: 30, gender: 'Male', nation: 'Ghana', job: 'Community coach',
   marital: 'Single', children: [], face: 'Oval', skin: 'Brown', circumstances: 'modest',
 };
 const career = (id) => {
   const s = W.create({ ...BASE, ambition: 'existing', path: 'apply' }, id);
-  s.club = { name: 'Golden Coast United', owner: false };
+  s.club = { name: 'Asante Kotoko', owner: false };
   s.roster = W.pool.slice(0, 16).map(p => p.id);
   s.contracts = Object.fromEntries(s.roster.map((id2, i) => [id2, { wage: 120 + i * 15, until: 900 }]));
   return s;

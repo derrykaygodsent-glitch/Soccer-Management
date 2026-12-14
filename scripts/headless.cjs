@@ -10,7 +10,7 @@ const L = src('league-matchday');
 const F = src('fa-season'), Y = src('season-turnover');
 
 const PROFILE = (name = 'Ari Mensah') => ({
-  name, age: 30, gender: 'Male', nation: 'Ambara', job: 'Community coach',
+  name, age: 30, gender: 'Male', nation: 'Ghana', job: 'Community coach',
   marital: 'Single', children: [], face: 'Oval', skin: 'Brown',
   path: 'apply', ambition: 'existing', circumstances: 'modest',
 });
@@ -73,17 +73,25 @@ function playable(state, nation, club) {
 function appoint(state) {
   const home = state.profile?.nation;
   const order = [home, ...W.atlas.countries.map(c => c.name).filter(n => n !== home)];
+  /* Knock on every door in the nation, smallest club first: an unqualified manager is turned down
+     by the biggest board in the country and hired by the one that needs him. */
   for (const nation of order) {
-    for (const club of (W.nations[nation] || []).filter(c => playable(state, nation, c)).slice(0, 8)) {
-      try { state = W.act(state, 'apply', club); } catch { continue; }
-      for (let i = 0; i < 14 && !state.interview && !state.club; i++) state = W.act(state, 'advance');
-      if (state.club) return state;
-      if (!state.interview) continue;
-      try { state = W.act(state, 'answer', 'budget|transparent'); } catch { continue; }
-      for (let i = 0; i < 4; i++) {
-        state = W.act(state, 'advance');
-        const offer = state.mail.find(m => m.offerClub && !m.offerHandled);
-        if (offer) return W.act(state, 'acceptJobOffer', offer.offerClub);
+    const clubs = (W.nations[nation] || []).filter(c => playable(state, nation, c)).slice().reverse();
+    for (const club of clubs) {
+      for (const answer of ['budget|transparent', 'academy|transparent', 'promotion|transparent']) {
+        let next = state;
+        try { next = W.act(next, 'apply', club); } catch { break; }
+        for (let i = 0; i < 14 && !next.interview && !next.club; i++) next = W.act(next, 'advance');
+        if (next.club) return next;
+        if (!next.interview) break;
+        try { next = W.act(next, 'answer', answer); } catch { break; }
+        for (let i = 0; i < 4; i++) {
+          next = W.act(next, 'advance');
+          const offer = next.mail.find(m => m.offerClub && !m.offerHandled);
+          if (offer) return W.act(next, 'acceptJobOffer', offer.offerClub);
+          if (next.club) return next;
+          if (!next.interview) break;
+        }
       }
     }
   }

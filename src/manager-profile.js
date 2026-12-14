@@ -43,7 +43,7 @@
     const spells = [...(s.careerSpells || [])];
     if(s.club) spells.push({club:s.club.name,from:s.club.appointed,until:s.legacy?.exit?.day??s.day});
     for(const season of s.seasonBook||[]){
-      const day=(Date.UTC(season.year+1,5,30)-Date.UTC(2026,9,26))/86400000;
+      const day=(Date.UTC(season.year+1,5,30)-Date.UTC(2026,6,1))/86400000;
       if(day<since)continue;
       const spell=spells.find(c=>c.from<=day&&day<=c.until);
       if(!spell)continue;

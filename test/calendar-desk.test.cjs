@@ -7,8 +7,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'src', 'calendar-desk.js'), 'utf8');
-const iso = day => new Date(Date.UTC(2026, 9, 26) + day * 864e5).toISOString().slice(0, 10);
-const DAY = 90;
+const iso = day => new Date(Date.UTC(2026, 6, 1) + day * 864e5).toISOString().slice(0, 10);
+const DAY = 88;
 
 global.TLClubUI = {
   esc: value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]),
@@ -20,18 +20,18 @@ const JOBS = { porter: ['Market porter', 'market', 'porter', 4, 22] };
 
 global.TLManagerLife = {
   money: n => `L${Math.round(Number(n) || 0).toLocaleString('en-US')}`,
-  date: d => new Date(Date.UTC(2026, 9, 26) + d * 864e5).toISOString().slice(0, 10),
+  date: d => new Date(Date.UTC(2026, 6, 1) + d * 864e5).toISOString().slice(0, 10),
   iso,
   pool: [{ id: 'p1', name: 'Player 1', club: 'Kay FC' }],
-  nations: { Ambara: ['Kay FC', 'Dubara Teachers'] },
+  nations: { Ghana: ['Kay FC', 'Dormaa Ahenkro Teachers'] },
   act: {},
 };
 
 global.TLFASeason = {
   fixtures: (s, nation, year) => (year === 2027
-    ? [{ day: DAY, team: 'Dubara Teachers', host: 'Kay FC', key: 'k0', kickoff: '16:00' }]
+    ? [{ day: DAY, team: 'Dormaa Ahenkro Teachers', host: 'Kay FC', key: 'k0', kickoff: '16:00' }]
     : []),
-  leagueName: () => 'Ambara Premier League',
+  leagueName: () => 'Ghana Premier League',
   windowInfo: () => ({ year: 2027, open: DAY + 20, lock: DAY + 80, opening: DAY + 90 }),
   rate: (s, nation, base) => 40,
 };
@@ -63,7 +63,7 @@ const Desk = require('../src/calendar-desk');
 const save = (over = {}) => ({
   day: DAY,
   cash: 1860,
-  profile: { nation: 'Ambara', name: 'Derrick' },
+  profile: { nation: 'Ghana', name: 'Derrick' },
   club: { name: 'Kay FC', owner: false, stadium: 'Kay Park' },
   roster: ['p1'],
   contracts: { p1: { name: 'Player 1', club: 'Kay FC', end: DAY + 20, wage: 400 } },
@@ -97,10 +97,10 @@ test('the month shows the time, the type and the order of a day, matchday first'
   const cell = cellFor(out, DAY);
   assert.match(cell, /cd-label[^>]*data-kind="fixture"/);
   assert.match(cell, /16:00/);                       // the kick-off is on the month, not only a dot
-  assert.match(cell, /Dubara Teachers v Kay FC/);
+  assert.match(cell, /Dormaa Ahenkro Teachers v Kay FC/);
   assert.match(cell, /cd-count">4</);                // four commitments on the date
   // the fixture outranks the board review that sits on the same date
-  assert.ok(cell.indexOf('Dubara Teachers v Kay FC') < cell.indexOf('Board progress review'));
+  assert.ok(cell.indexOf('Dormaa Ahenkro Teachers v Kay FC') < cell.indexOf('Board progress review'));
   assert.match(out, /Matchdays, deadlines, bookings and commitments/);
 });
 
@@ -163,9 +163,9 @@ test('the detail card reads the save: fixture, booking and deadline', () => {
   const fixture = Desk.events(s).find(e => e.kind === 'fixture');
   const booking = Desk.events(s).find(e => e.kind === 'booking');
   const fixCard = html(s, { calView: 'day', day: DAY, ev: fixture.id });
-  assert.match(fixCard, /Ambara Premier League/);
+  assert.match(fixCard, /Ghana Premier League/);
   assert.match(fixCard, /Kay Park/);
-  assert.match(fixCard, /Dubara Teachers · at home/);
+  assert.match(fixCard, /Dormaa Ahenkro Teachers · at home/);
   assert.match(fixCard, /Team sheet and tactics/);
   const bookCard = html(s, { calView: 'day', day: DAY, ev: booking.id });
   assert.match(bookCard, /Leave 09:00 · 1h · L12 fare/);

@@ -22,7 +22,7 @@ function entry() {
 }
 const CE = entry();
 const norm = (svg) => svg.replace(/(jk|lap|hair|neck|face)\d+/g, '$1N');
-const profile = (extra = {}) => ({ name: 'Nia Bell', age: 34, gender: 'Female', nation: 'Ambara', job: 'Manager',
+const profile = (extra = {}) => ({ name: 'Nia Bell', age: 34, gender: 'Female', nation: 'Ghana', job: 'Manager',
   skin: 'Brown', face: 'Oval', hair: 'Short crop', beard: 'None', build: 'Average', attire: 'Track jacket',
   accessory: 'None', ...extra });
 
@@ -53,7 +53,7 @@ test('expression is four mouths and four brows, and it defaults to steady', () =
 });
 
 test('the collar is the club: the two badge colours reach the portrait', () => {
-  const kit = Crest.kit('Rushvale Wanderers');
+  const kit = Crest.kit('Kyoto Sanga');
   const plain = CE.portrait(profile(), 'head');
   const dressed = CE.portrait(profile(), 'head', { club: kit });
   assert.equal(plain.includes(kit.shirt), false, 'unclubbed portrait is the neutral shirt');
@@ -61,7 +61,7 @@ test('the collar is the club: the two badge colours reach the portrait', () => {
   assert.ok(dressed.includes(kit.trim), 'the collar carries the trim');
   /* and the same pair comes through the hub, which is what the call sites pass */
   const Hub = require('../src/club-hub');
-  const s = { name: 'Nia Bell', day: 12, club: { name: 'Rushvale Wanderers' }, profile: { nation: 'Ambara' } };
+  const s = { name: 'Nia Bell', day: 12, club: { name: 'Kyoto Sanga' }, profile: { nation: 'Ghana' } };
   const viaHub = CE.portrait(profile(), 'head', { club: Hub.kitOf(s) });
   assert.ok(viaHub.includes(Hub.kitOf(s).shirt));
 });

@@ -27,7 +27,7 @@
     /* Three associations run a full national league from the first season - the richest, and the
        ones whose history the world tells first. The rest begin as district fields and grow into
        theirs. The value is only ever tested for truth. */
-    majorAssociations: Object.fromEntries(['Ambara', 'Costera', 'Kaitan'].map(n => [n, n + ' Premier League'])),
+    majorAssociations: Object.fromEntries(atlas.countries.map(c => [c.name, c.league])),
   };
 
   g.TLMeridian = universe;

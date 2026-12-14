@@ -1,13 +1,13 @@
 /* Context-first press conference data, journalistic identities and persistent consequences. */
 (function(g){'use strict';
 const journalists=[
- {id:'maren-solberg',name:'Maren Solberg',publication:'Meridian Wire',nation:'Vasmark',specialty:'tactics',personality:'curious',style:'Analytical; asks for evidence behind your plan.',credibility:86},
- {id:'bastien-aubert',name:'Bastien Aubert',publication:'The Football Chronicle',nation:'Avrenne',specialty:'results',personality:'direct',style:'Direct questions about results and expectations.',credibility:82},
- {id:'efua-darko',name:'Efua Darko',publication:'Touchline Sports',nation:'Ambara',specialty:'players',personality:'supportive',style:'Interested in player development and dressing-room trust.',credibility:78},
- {id:'kwesi-owusu',name:'Kwesi Owusu',publication:'Saturday Review',nation:'Kavora',specialty:'transfers',personality:'sceptical',style:'Tests the evidence behind recruitment and spending.',credibility:88},
- {id:'rosalind-hale',name:'Rosalind Hale',publication:'The Sporting Post',nation:'Ardenia',specialty:'supporters',personality:'community',style:'Asks what decisions mean for the club’s people.',credibility:80},
- {id:'tomas-reyes',name:'Tomas Reyes',publication:'The Evening Desk',nation:'Costera',specialty:'controversy',personality:'provocative',style:'Looks for a clear answer when pressure rises.',credibility:74},
- {id:'priya-menon',name:'Priya Menon',publication:'Harbour Chronicle',nation:'Soraya',specialty:'club',personality:'local',style:'Local reporting, focused on club identity and supporters.',credibility:76},
+ {id:'maren-solberg',name:'Maren Solberg',publication:'Meridian Wire',nation:'England',specialty:'tactics',personality:'curious',style:'Analytical; asks for evidence behind your plan.',credibility:86},
+ {id:'bastien-aubert',name:'Bastien Aubert',publication:'The Football Chronicle',nation:'France',specialty:'results',personality:'direct',style:'Direct questions about results and expectations.',credibility:82},
+ {id:'efua-darko',name:'Efua Darko',publication:'Touchline Sports',nation:'Ghana',specialty:'players',personality:'supportive',style:'Interested in player development and dressing-room trust.',credibility:78},
+ {id:'kwesi-owusu',name:'Kwesi Owusu',publication:'Saturday Review',nation:'Nigeria',specialty:'transfers',personality:'sceptical',style:'Tests the evidence behind recruitment and spending.',credibility:88},
+ {id:'rosalind-hale',name:'Rosalind Hale',publication:'The Sporting Post',nation:'United States',specialty:'supporters',personality:'community',style:'Asks what decisions mean for the club’s people.',credibility:80},
+ {id:'tomas-reyes',name:'Tomas Reyes',publication:'The Evening Desk',nation:'Mexico',specialty:'controversy',personality:'provocative',style:'Looks for a clear answer when pressure rises.',credibility:74},
+ {id:'priya-menon',name:'Priya Menon',publication:'Harbour Chronicle',nation:'Argentina',specialty:'club',personality:'local',style:'Local reporting, focused on club identity and supporters.',credibility:76},
  {id:'lars-vaart',name:'Lars Vaart',publication:'Planet Football',nation:'International',specialty:'managers',personality:'theatrical',style:'Big-picture questions about reputation and rivalries.',credibility:84}
 ];
 const byId=Object.fromEntries(journalists.map(x=>[x.id,x]));

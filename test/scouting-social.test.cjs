@@ -14,7 +14,7 @@ global.TLClubUI = { esc: v => String(v), art: () => '' };
 const source = file => fs.readFileSync(path.join(__dirname, '..', 'src', file), 'utf8');
 const start = (id = 'scouting-social') => {
   const s = W.create({
-    name: 'Nia Bell', age: 31, gender: 'Female', nation: 'Ambara', job: 'Community coach',
+    name: 'Nia Bell', age: 31, gender: 'Female', nation: 'Ghana', job: 'Community coach',
     marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'found',
   }, id);
   W.activate(s);
@@ -32,15 +32,15 @@ const tripTo = (s, nation, days) => {
 
 test('a scouting trip leaves a named contact at a real club, and the notebook offers that training ground', () => {
   const s = start();
-  tripTo(s, 'Kaitan', 3);
+  tripTo(s, 'Japan', 3);
   assert.equal(s.trip, null, 'the trip is over');
   const kept = s.connections.people.filter(c => c.club);
   assert.equal(kept.length, 1, 'one name is kept per country, not a list of strangers');
   const [contact] = kept;
-  assert.equal(contact.nation, 'Kaitan');
+  assert.equal(contact.nation, 'Japan');
   assert.equal(contact.role, 'Academy coach');
   assert.equal(contact.status, 'Active');
-  assert.ok(F.clubs(s, 'Kaitan', Y.season(s.day)).includes(contact.club), 'the club is a real club in that country');
+  assert.ok(F.clubs(s, 'Japan', Y.season(s.day)).includes(contact.club), 'the club is a real club in that country');
   assert.equal(contact.organisation, contact.club);
   const letter = s.mail.find(m => m.subject === 'A name kept from the trip');
   assert.ok(letter, 'the kept name arrives as a letter');
@@ -59,7 +59,7 @@ test('a scouting trip leaves a named contact at a real club, and the notebook of
 
 test('a training ground reports on that club only, through the command the panel renders', () => {
   const s = start();
-  tripTo(s, 'Kaitan', 3);
+  tripTo(s, 'Japan', 3);
   const club = s.connections.people[0].club;
   const next = W.act(s, 'trainingGround', club);
   const found = next.worldTalentReports;
@@ -77,7 +77,7 @@ test('a training ground reports on that club only, through the command the panel
 
 test('signing a player from a club you were let into cools the contact, and time repairs it', () => {
   const s = start();
-  tripTo(s, 'Kaitan', 3);
+  tripTo(s, 'Japan', 3);
   const club = s.connections.people[0].club;
   s.club = { name: 'Harbour FC', owner: true, appointed: 0 };
   s.fund = 500000;
@@ -120,10 +120,10 @@ test('no contact means no ground, and the whole coupling is wired to real comman
   s.fund = 500000;
   s.legacy = {};
   assert.deepEqual(Talent.grounds(s), []);
-  assert.throws(() => Talent.session(s, 'Rushvale Wanderers', W.pool), /no contact at that club/);
+  assert.throws(() => Talent.session(s, 'Kyoto Sanga', W.pool), /no contact at that club/);
   // Signing from a club nobody opened cools nothing.
-  const stranger = W.pool.find(p => p.club === 'Rushvale Wanderers');
-  Market.settle(s, { kind: 'marketDeal', id: stranger.id, from: 'Rushvale Wanderers', to: s.club.name, price: 1000, type: 'buy', wage: 400 }, stranger, W.pool);
+  const stranger = W.pool.find(p => p.club === 'Kyoto Sanga');
+  Market.settle(s, { kind: 'marketDeal', id: stranger.id, from: 'Kyoto Sanga', to: s.club.name, price: 1000, type: 'buy', wage: 400 }, stranger, W.pool);
   assert.deepEqual(s.connections.people, []);
   // And the pieces are joined: the panel's button is a handled command, and the desks call these functions.
   const has = (file, text) => assert.ok(source(file).includes(text), file + ' should contain ' + text);

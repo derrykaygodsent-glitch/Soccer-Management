@@ -22,16 +22,16 @@ function inOffSeason() {
     const c = H.career('offseason-' + process.pid + '-' + seq++);
     if (!c?.club) continue;
     const firstOpening = Pre.window(c).opening;
-    const moved = { ...c, day: firstOpening + 240, leagueSession: null };
+    const moved = { ...c, day: firstOpening + 420, leagueSession: null };
     const candidate = Pre.window(moved);
-    if (!candidate || candidate.days <= 100) continue;
-    moved.day = candidate.opening - 100;
-    if (Y.season(moved.day) !== candidate.season) continue;
+    if (!candidate || candidate.days <= 60) continue;
+    moved.day = candidate.opening - 60;
+    if (![candidate.season, candidate.season - 1].includes(Y.season(moved.day))) continue;
     s = moved; w = candidate;
   }
   assert.ok(s?.club, 'a job to run the pre-season from');
-  assert.ok(w && w.days > 100, 'the season has finished and the next one is months away');
-  assert.equal(Y.season(s.day), w.season, 'the new season has already turned over: nothing is being played');
+  assert.ok(w && w.days > 60, 'the season has finished and the next one is months away');
+  assert.ok(Y.season(s.day) <= w.season, 'nothing is being played while the club waits for the opener');
   return s;
 }
 

@@ -24,7 +24,9 @@
   }
   /* Three dates inside the ten-week window, never on a league matchday. */
   function dates(s, n, season, opening) {
-    const spacing = [84, 63, 42, 14].map(back => opening - back);
+    /* Four dates in whatever pre-season is left, never later than a week before the opener. */
+    const gap = Math.max(21, opening - s.day);
+    const spacing = [0.9, 0.65, 0.4, 0.15].map(share => opening - Math.max(7, Math.round(gap * share)));
     const fixtures = F().fixtures(s, n, season);
     return spacing.filter(day => day > s.day && !fixtures.some(f => f.day === day && (f.team === s.club?.name || f.host === s.club?.name)));
   }
@@ -53,7 +55,7 @@
   function arrange(s) {
     if (!s.club || s.legacy?.exit) return s;
     const w = window(s);
-    if (!w || w.season !== Y().season(s.day)) return s;
+    if (!w || w.season < Y().season(s.day)) return s;
     if (s.preSeason && s.preSeason.opening === w.opening) return s;
     const days = dates(s, w.n, w.season, w.opening);
     const hosts = opponents(s, w.n, w.season, days.length);

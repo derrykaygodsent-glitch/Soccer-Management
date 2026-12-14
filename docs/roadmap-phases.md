@@ -247,11 +247,11 @@ What is left:
       centred on the seam between two bands, (d) an emblem within 4.5 units of the edge, (e) a
       canton the same colour as its field, (f) an `inner` mark with nothing to sit in, (g) a
       nation with no specification. It found six real faults, all fixed in `world-atlas.js`:
-      Caltera's cream disc on a cream band, Sondala's gold diamond on the cream stripe, Marenya's
-      red sun on the green band, Ardenia's canton lost in its own navy field, Islena and Altamira's
+      Spain's cream disc on a cream band, Egypt's gold diamond on the cream stripe, Nigeria's
+      red sun on the green band, United States's canton lost in its own navy field, Italy and Brazil's
       suns washing out. Rendering fixes: the crescent's cut is painted in whatever field it sits on
-      (not a guessed cream) and carries its `inner` star (Namsan, which used to drop it), a Nordic
-      cross now sits toward the hoist instead of dead centre (Norvenne), and `emblemPos` /
+      (not a guessed cream) and carries its `inner` star (Saudi Arabia, which used to drop it), a Nordic
+      cross now sits toward the hoist instead of dead centre (Germany), and `emblemPos` /
       `emblemAt` let a spec put its emblem on the band that can carry it. All twenty pass with
       zero issues; `test/flags-audit.test.cjs` (4) also proves the audit catches planted faults.
 
@@ -304,13 +304,13 @@ with them. This pass replaced the content, not the queue:
 - [x] The legacy club-office demo (`src/club-data.js`) stopped carrying real football: its
   nationality table is the atlas, its scouting prospects are generated from atlas clubs (name
   follows the club's country), its scouting regions are the five continents, its three foreign
-  league tables are Vasmarki, Norvenne and Ambaran, and the starter club plays in Avrenne. The
+  league tables are Vasmarki, Germany and Ambaran, and the starter club plays in France. The
   `England` fallbacks in `club-identity.js` and `club-inbox.js` read the club's nation instead.
 - [x] A diaspora bug the cleanup exposed: `clubNation()` in `world-people.js` returned a country
   *name* for named clubs but a *code* elsewhere, so "most of the squad is local" silently became
   "none of it is" — a Vasmarki club fielded no Vasmarki. It now resolves to a code, `genSquad`
   passes the club's country as `home`, and a founding club reads 55% local again.
-- [x] Words that were still real: Belcrest's copy no longer names real regions or a real language,
+- [x] Words that were still real: Netherlands's copy no longer names real regions or a real language,
   the manager's spoken language comes from the invented world, six atlas club names that echoed
   real geography (a river, a mountain range, two plains, a blossom, a trade route) were renamed,
   and the catalogue migration, `src/world-players.json` and `docs/crest-preview.html` were
@@ -320,7 +320,7 @@ with them. This pass replaced the content, not the queue:
   landmarks like `andean` and `colmar`), `test/world-gazetteer.test.cjs` fails on any nation,
   settlement or club that reuses one, and the sweep renamed 32 settlements and one club with their
   lore prose. Both gazetteer files are development-only and are not bundled.
-- [ ] Nation names that collide (Altamira, Namsan, Soraya) need a saved-career migration before
+- [ ] Nation names that collide (Brazil, Saudi Arabia, Argentina) need a saved-career migration before
   they can be renamed; the test lists them so nothing new hides behind them.
 - [x] `test/off-season.test.cjs` proves the dead stretch on whatever club the harness appoints
   instead of assuming one particular appointment, which is what made it flaky.
@@ -333,3 +333,14 @@ with them. This pass replaced the content, not the queue:
 - [ ] Keep the bundle budget: 9.54 MB at the start of Phase 4, 9.62 MB after it — Phase 4 added
       84 KB (crest kit, portrait age/expression, flag audit), inside the 100 KB it was given. The
       floor for Phase 5 is 9.62 MB (9,623.8 KiB), and Phase 5 must add less than 150 KB.
+
+## Real-world canon (current pass)
+
+- `src/world-real.js` replaces the invented canon with twenty real nations, their real top
+  divisions and 378 real clubs; `world-atlas.js` and `world-players.json` are generated from it.
+- The world's opening day is **1 July 2026** (pre-season), transfer windows follow the real
+  calendar and free agents can be registered at any time.
+- Remaining in this pass: real crest and kit palettes per club (`club-crest.js`, `club-hub.js`),
+  the founding flow (a new club starts by finding players, money, staff and only then a board),
+  and the last invented strings in `club-data.js`, `commercial.js`, `consortium.js`,
+  `manager-life.js`, `world-lore.js` and the `index.html` city arrays.

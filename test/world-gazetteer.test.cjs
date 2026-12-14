@@ -1,50 +1,52 @@
-/* A name that is also a real town leaks Earth into an invented world: a reader from that region
-   reads it as their own place, and the fiction turns into a stand-in for real football. The atlas
-   is hand-written, so the check cannot be a review — it is this test, run against a generated
-   list of real place names (see `scripts/gazetteer.cjs`). */
+/* The world is Earth now, so the old guard has been turned around: instead of proving no
+   settlement is a real town, these tests prove the settlements, capitals and clubs a player
+   meets really are the ones on the map. `scripts/real-toponyms.cjs` is still the reference
+   list (over fifty thousand settlements); it is now used to confirm recognition, not to
+   forbid it. */
 const test = require('node:test');
 const assert = require('node:assert');
 const atlas = require('../src/world-atlas.js');
 const gazetteer = require('../scripts/real-toponyms.cjs');
 
-/* A nation's name is a key inside every saved career (`profile.nation`, `nations[...]`, the
-   catalogue's nation column), so renaming one is a migration, not an edit. These are the names
-   that collide, kept deliberately and listed here so a new collision cannot hide among them. */
-const NATIONS_KEPT = ['Altamira'];
-
-test('the collision check still recognises a borrowed name and still allows invented ones', () => {
-  assert.equal(gazetteer.hit('Ibarra'), 'ibarra', 'a real city is caught');
-  assert.equal(gazetteer.hit('Andean FC'), 'andean', 'a borrowed word inside a club is caught');
-  assert.equal(gazetteer.hit('Ironhollow United'), null, 'an invented club is allowed');
-  assert.equal(gazetteer.hit('Albion'), 'albion', 'a bare real place name is still a place');
-  assert.equal(gazetteer.hit('Thornvale Albion'), null, 'but a football suffix may use the word');
+test('the reference list still recognises a real place and still leaves a made-up one alone', () => {
+  assert.equal(gazetteer.hit('Ibarra'), 'ibarra', 'a real city is found');
+  assert.equal(gazetteer.hit('Nowhere Vale'), null, 'an invented name is not in the gazetteer');
   assert.ok(gazetteer.size > 50000, 'the list is a gazetteer, not a handful of names');
 });
 
-test('no settlement or club in the atlas reuses a real place name', () => {
-  const hits = [];
+test('every nation is a real country with a real capital city', () => {
   for (const country of atlas.countries) {
-    for (const place of country.places) {
-      const why = gazetteer.hit(place.name);
-      if (why) hits.push(`settlement ${place.name} (${country.name}) collides with "${why}"`);
-    }
+    assert.ok(country.name && country.code, 'the country is named and coded');
+    assert.ok(gazetteer.hit(country.capital), `the capital of ${country.name} is a real place`);
+    for (const place of country.places.filter(p => p.capital)) assert.equal(place.name, country.capital, 'a flagged capital is the nation\'s capital');
+  }
+});
+
+test('every club plays at home in a settlement of its own nation', () => {
+  for (const country of atlas.countries) {
+    const homes = new Map(country.places.map(p => [p.id, p]));
     for (const club of country.members) {
-      const why = gazetteer.hit(club.name);
-      if (why) hits.push(`club ${club.name} (${country.name}) collides with "${why}"`);
+      const place = homes.get(club.home);
+      assert.ok(place, `${club.name} has a ground in ${country.name}`);
+      assert.equal(atlas.clubNation[club.name], country.name, `${club.name} is filed under ${country.name}`);
     }
   }
-  assert.deepEqual(hits, [], 'rename the settlement or club, then run scripts/gazetteer.cjs again');
 });
 
-test('nation names are clean apart from the ones saved careers still carry', () => {
-  const collisions = atlas.countries.filter(country => gazetteer.hit(country.name)).map(country => country.name);
-  assert.deepEqual(collisions.sort(), NATIONS_KEPT.slice().sort());
-});
-
-test('a renamed settlement keeps its nation\'s shape and stays unique', () => {
-  const names = atlas.countries.flatMap(country => country.places.map(place => place.name));
-  assert.equal(names.length, 100);
-  assert.equal(new Set(names).size, 100, 'settlements are unique across the world');
-  const clubs = atlas.countries.flatMap(country => country.members.map(club => club.name));
+test('the world keeps its shape: twenty nations, every club unique, no phantom places', () => {
+  assert.equal(atlas.countries.length, 20);
+  const places = atlas.countries.flatMap(c => c.places.map(p => p.name));
+  assert.equal(new Set(places).size, places.length, 'settlements are unique across the world');
+  const clubs = atlas.countries.flatMap(c => c.members.map(m => m.name));
   assert.equal(new Set(clubs).size, clubs.length, 'club names stay unique');
+  const ids = atlas.countries.flatMap(c => c.members.map(m => m.id));
+  assert.equal(new Set(ids).size, ids.length, 'club ids stay unique');
+});
+
+test('every division is a real-sized league of eighteen to twenty clubs', () => {
+  for (const country of atlas.countries) {
+    const size = country.members.length;
+    assert.ok(size >= 18 && size <= 20, `${country.name} fields ${size} clubs`);
+    assert.ok(country.league && country.league.length > 3, `${country.name} names its league`);
+  }
 });

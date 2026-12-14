@@ -17,19 +17,19 @@ const search = require('../src/global-search');
 
 function career() {
   return W.create({
-    name: 'Nia Bell', age: 31, gender: 'Female', nation: 'Vasmark',
+    name: 'Nia Bell', age: 31, gender: 'Female', nation: 'England',
     job: 'Community coach', marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'apply',
   }, 'global-search-tests');
 }
 
 test('global search indexes and ranks real player and club IDs as well as names', () => {
-  const s = career(), player = W.pool.find(person => person.club === W.nations.Vasmark[0]);
+  const s = career(), player = W.pool.find(person => person.club === W.nations.England[0]);
   const playerResult = search.search(s, player.id)[0];
   assert.equal(playerResult.type, 'Player');
   assert.equal(playerResult.target.id, player.id);
   assert.match(search.results(s, player.id), new RegExp(`ID ${player.id}`));
   assert.match(search.results(s, player.name), new RegExp(`data-search-club-squad="${player.club}"`));
-  const country = global.TLMeridian.countries.find(item => item.name === 'Vasmark');
+  const country = global.TLMeridian.countries.find(item => item.name === 'England');
   const club = country.members.find(item => item.id);
   const clubResult = search.search(s, club.id).find(result => result.type === 'Club');
   assert.equal(clubResult.target.name, club.name);
@@ -40,10 +40,10 @@ test('global search covers agents, managers, nations, competitions, settlements 
   const s = career(), player = W.pool[0], agent = search.search(s, 'Agency Test').find(row => row.type === 'Agent');
   assert.ok(agent);
   assert.match(search.agentPanel(s, 'Agency Test'), new RegExp(`data-(?:squad|league)-player="${player.id}"`));
-  assert.ok(search.search(s, 'manager:Vasmark:')[0]?.type === 'Manager');
-  assert.ok(search.search(s, 'VAS')[0]?.type === 'Nation');
-  assert.ok(search.search(s, 'Vasmark League')[0]?.type === 'Competition');
-  assert.ok(search.search(s, 'VAS-nordhavn')[0]?.type === 'Settlement');
+  assert.ok(search.search(s, 'manager:England:')[0]?.type === 'Manager');
+  assert.ok(search.search(s, 'ENG')[0]?.type === 'Nation');
+  assert.ok(search.search(s, 'England League')[0]?.type === 'Competition');
+  assert.ok(search.search(s, 'ENG-london')[0]?.type === 'Settlement');
   assert.ok(search.search(s, 'scouting centre')[0]?.target.page === 'scouting');
 });
 

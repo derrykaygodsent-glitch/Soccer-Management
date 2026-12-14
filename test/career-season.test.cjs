@@ -30,7 +30,7 @@ test('a played season reaches the table, the account, the board and the next sea
   assert.equal(results.length, 5, 'five matches were played');
 
   /* the table is built from the matches that were actually played */
-  const row = W.table('Ambara', s.day).find(r => r.name === club);
+  const row = W.table('Ghana', s.day).find(r => r.name === club);
   assert.equal(row.p, 5, 'the table counted every played match');
   const points = results.reduce((n, r) => n + (r.score[0] > r.score[1] ? 3 : r.score[0] === r.score[1] ? 1 : 0), 0);
   assert.equal(row.pts, points, 'the points in the table are the points won');
@@ -69,7 +69,7 @@ test('a played season reaches the table, the account, the board and the next sea
   assert.ok(s.seasonBook.length >= 1, 'the finished season is archived');
   const archive = s.seasonBook.at(-1);
   assert.equal(archive.year, season);
-  assert.ok(archive.nations.Ambara.table.some(r => r[0] === club), 'the archive holds the final table');
+  assert.ok(archive.nations.Ghana.table.some(r => r[0] === club), 'the archive holds the final table');
   assert.ok(s.media.lastSeason && s.media.lastSeason.rank >= 1, 'the finish is written down');
   assert.ok((s.books[season] || Books.book(s, season)).prize > 0, 'prize money was paid into the account');
   assert.ok(Object.keys(s.contracts).length > 0, 'contracts carry into the new season');
@@ -94,6 +94,6 @@ test('a played season reaches the table, the account, the board and the next sea
   }
   assert.ok(played, 'a match in the new season was played');
   assert.ok((s.friendlyHistory || []).length >= 1, 'the dead stretch was filled with pre-season friendlies');
-  const newRow = W.table('Ambara', s.day).find(r => r.name === club);
+  const newRow = W.table('Ghana', s.day).find(r => r.name === club);
   assert.equal(newRow.p, 1, 'the new season table starts counting again');
 });

@@ -10,10 +10,10 @@ const M = require('../src/transfer-market');
 
 const read = name => fs.readFileSync(path.join(__dirname, '..', 'src', name), 'utf8');
 
-const target = (over = {}) => ({ id: 'tgt-1', name: 'Kofi Boateng', age: 24, pos: 'MC', nation: 'Ambara', club: 'Dubara Harbour', value: 41000, attrs: {}, ...over });
+const target = (over = {}) => ({ id: 'tgt-1', name: 'Kofi Boateng', age: 24, pos: 'MC', nation: 'Ghana', club: 'Dormaa Ahenkro Harbour', value: 41000, attrs: {}, ...over });
 
 test('the market records one set of terms per player and never re-rolls them', () => {
-  const s = { id: 'career-1', day: 40, club: { name: 'Golden Coast United' }, roster: [], contracts: {}, plans: [], mail: [] };
+  const s = { id: 'career-1', day: 40, club: { name: 'Asante Kotoko' }, roster: [], contracts: {}, plans: [], mail: [] };
   const p = target();
   const first = C.deal(s, p);
   const second = C.deal(s, { ...p });
@@ -26,16 +26,16 @@ test('the market records one set of terms per player and never re-rolls them', (
 
 test('our own contracts win over the market record, so a signed player keeps his deal', () => {
   const p = target();
-  const s = { id: 'career-2', day: 40, club: { name: 'Golden Coast United' }, roster: [p.id], plans: [], mail: [] };
+  const s = { id: 'career-2', day: 40, club: { name: 'Asante Kotoko' }, roster: [p.id], plans: [], mail: [] };
   C.deal(s, p);
-  const market = { ...s.marketDeals['Dubara Harbour|tgt-1'] };
+  const market = { ...s.marketDeals['Dormaa Ahenkro Harbour|tgt-1'] };
   s.contracts = { [p.id]: { wage: market.wage + 100, end: market.end + 30 } };
   assert.deepEqual(C.deal(s, p), s.contracts[p.id], 'the contract on file is the record');
   assert.notDeepEqual(C.deal(s, p), market);
 });
 
 test('the negotiation desk quotes from the stored record rather than inventing a second number', () => {
-  const s = { id: 'career-3', day: 40, club: { name: 'Golden Coast United', owner: 'Ama' }, profile: { nation: 'Ambara' }, roster: [], contracts: {}, plans: [], mail: [], worldVersion: 1 };
+  const s = { id: 'career-3', day: 40, club: { name: 'Asante Kotoko', owner: 'Ama' }, profile: { nation: 'Ghana' }, roster: [], contracts: {}, plans: [], mail: [], worldVersion: 1 };
   const p = target();
   const record = C.deal(s, p);
   const terms = M.ambition(s, p, []);

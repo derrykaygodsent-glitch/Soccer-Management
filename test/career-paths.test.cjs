@@ -12,7 +12,7 @@ const O = require('../src/managers-office');
 
 const read = name => fs.readFileSync(path.join(__dirname, '..', 'src', name), 'utf8');
 const BASE = {
-  name: 'Ari Mensah', age: 30, gender: 'Male', nation: 'Ambara', job: 'Community coach',
+  name: 'Ari Mensah', age: 30, gender: 'Male', nation: 'Ghana', job: 'Community coach',
   marital: 'Single', children: [], face: 'Oval', skin: 'Brown', circumstances: 'modest',
 };
 let seq = 0;
@@ -37,7 +37,7 @@ test('what is on the table comes from the situation, not from the beginning', ()
   assert.ok(!idleIds.includes('profit'), 'nor own targets');
 
   const hired = make('existing', 'apply');
-  hired.club = { name: 'Golden Coast United', owner: false };
+  hired.club = { name: 'Asante Kotoko', owner: false };
   const hiredIds = P.offer(hired).map(o => o.id);
   assert.ok(hiredIds.includes('boardTarget'), 'a hired manager has the board’s target on the table');
   assert.ok(!hiredIds.includes('profit'), 'and not the owner’s questions');
@@ -53,7 +53,7 @@ test('two careers do not see the same list on the same day', () => {
   const lists = [];
   for (let i = 0; i < 12; i++) {
     const s = make('existing', 'apply');
-    s.club = { name: 'Golden Coast United', owner: false };
+    s.club = { name: 'Asante Kotoko', owner: false };
     s.day = 30;
     lists.push(P.offer(s).map(o => o.id).join(','));
   }
@@ -62,7 +62,7 @@ test('two careers do not see the same list on the same day', () => {
 
 test('the board sets a target for a hired manager and nobody sets one for an owner', () => {
   const hired = make('existing', 'apply');
-  hired.club = { name: 'Golden Coast United', owner: false };
+  hired.club = { name: 'Asante Kotoko', owner: false };
   const demand = P.boardDemand(hired);
   assert.ok(demand, 'there is a demand');
   assert.ok(demand.want >= 1, 'with a real target read from the club');
@@ -100,7 +100,7 @@ test('a goal is met when the career meets it, and lapses when the world moves on
   P.choose(s, 'job');
   const goal = s.pathGoals.find(g => g.id === 'job');
   assert.equal(goal.value, 0);
-  s.club = { name: 'Dubara Harbour', owner: false };
+  s.club = { name: 'Dormaa Ahenkro Harbour', owner: false };
   P.morning(s);
   assert.ok(s.pathHistory.some(h => h.id === 'job' && h.done), 'the job closes the goal and frees the slot');
   assert.equal(s.pathGoals.length, 0, 'the list is his again');
@@ -110,7 +110,7 @@ test('a goal is met when the career meets it, and lapses when the world moves on
   assert.equal(s.mail.length, mails, 'and is never announced twice');
 
   const t = make('existing', 'apply');
-  t.club = { name: 'Golden Coast United', owner: false };
+  t.club = { name: 'Asante Kotoko', owner: false };
   P.choose(t, 'boardTarget');
   assert.equal(t.pathGoals.length, 1);
   t.club = null;                      /* the job ends */

@@ -452,7 +452,7 @@ const CV_PRESETS=[
  {skin:'Brown',face:'Round',hair:'Bun',beard:'None',accessory:'Glasses'}];
 /* Languages are the world's own. A manager speaks the tongue of the country they came up in,
    and the list offers the five football languages a club will ask about. */
-const CV_TONGUES={Avrenne:'Avrenni',Vasmark:'Vasmarki',Caltera:'Calteran',Norvenne:'Norvenni',Belcrest:'Belcresti',Ambara:'Ambari',Kavora:'Kavori',Sondala:'Sondali',Zeyra:'Zeyran',Marenya:'Marenyi',Ardenia:'Ardeni',Costera:'Costeri',Vespara:'Vespan',Islena:'Isleni',Kaitan:'Kaitani',Soraya:'Sorayan',Namsan:'Namsani',Verdanza:'Verdanzi',Altamira:'Altamiri',Pampura:'Pampuri'};
+const CV_TONGUES={England:'English',Spain:'Spanish',Italy:'Italian',Germany:'German',France:'French',Netherlands:'Dutch',Portugal:'Portuguese',Turkey:'Turkish',Poland:'Polish',Brazil:'Portuguese',Argentina:'Spanish',Colombia:'Spanish',"United States":'English',Mexico:'Spanish',Japan:'Japanese',"Saudi Arabia":'Arabic',Ghana:'English',Nigeria:'English',Egypt:'Arabic',Kenya:'Swahili'};
 const cvTongue=name=>CV_TONGUES[name]||'Avrenni';
 const CV_LANGS=['Avrenni','Vasmarki','Calteran','Kaitani','Zeyran'];
 const CV_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];

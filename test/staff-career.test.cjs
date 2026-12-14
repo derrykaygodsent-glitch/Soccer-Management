@@ -9,7 +9,7 @@ const CP = require('../src/career-path.js');
 let seq = 0;
 function career(id) {
   const s = W.create({
-    name: 'Desk ' + (++seq), age: 33, gender: 'Female', nation: 'Vasmark', job: 'Unemployed',
+    name: 'Desk ' + (++seq), age: 33, gender: 'Female', nation: 'England', job: 'Unemployed',
     marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'apply', ambition: 'staff',
   }, id || 'staff-' + seq);
   W.activate(s);

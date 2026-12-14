@@ -19,9 +19,9 @@ const pages = new Set([...desk.matchAll(/case '([a-zA-Z]+)'/g)].map(m => m[1]));
 const commands = new Set([...life.matchAll(/case '([a-zA-Z]+)'/g)].map(m => m[1]));
 
 function career(extra) {
-  const s = W.create({ name: 'Envelope', age: 35, gender: 'Male', nation: 'Vasmark', job: 'Unemployed', marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'apply', ambition: 'existing' }, 'envelope-1');
+  const s = W.create({ name: 'Envelope', age: 35, gender: 'Male', nation: 'England', job: 'Unemployed', marital: 'Single', children: [], face: 'Oval', skin: 'Brown', path: 'apply', ambition: 'existing' }, 'envelope-1');
   W.activate(s);
-  return { ...s, club: { name: W.nations.Vasmark[0], owner: false }, bids: {}, ...extra };
+  return { ...s, club: { name: W.nations.England[0], owner: false }, bids: {}, ...extra };
 }
 
 test('transfer bids, board notes and press requests reach the same envelope', () => {
@@ -49,7 +49,7 @@ test('the club desks write through the one writer', () => {
     assert.match(src, /TLMailEnvelope/, `${file} must write its mail through the envelope`);
   }
   const s = career({ day: 30 });
-  s.bids = { 'p1': { name: 'Rui Sallo', from: s.club.name, to: 'Larkspur City', status: 'open', deadline: 20, price: 4000, cap: 5000, opened: 10, log: [] } };
+  s.bids = { 'p1': { name: 'Rui Sallo', from: s.club.name, to: 'Girona', status: 'open', deadline: 20, price: 4000, cap: 5000, opened: 10, log: [] } };
   Market.scoutBids(s, []);
   assert.equal(s.mail[0].kind, 'bid', 'the transfer desk stamps its letters');
   assert.equal(s.mail[0].topic, 'transferBid', 'and keeps the field the rest of the game reads');
@@ -59,13 +59,13 @@ test('the club desks write through the one writer', () => {
 test('the vocabulary is the inbox’s: offers, bids, press, interviews and pages, every one real', () => {
   const s = career({
     day: 40,
-    interview: 'Ironhollow United',
+    interview: 'Arsenal',
     pressConferences: [{ id: 'pc1', status: 'invited', questions: [] }],
-    bids: { p1: { id: 'p1', name: 'Rui Sallo', from: W.nations.Vasmark[0], to: 'Larkspur City', status: 'open', deadline: 50, price: 4000, cap: 5000, opened: 10, log: [] } },
+    bids: { p1: { id: 'p1', name: 'Rui Sallo', from: W.nations.England[0], to: 'Girona', status: 'open', deadline: 50, price: 4000, cap: 5000, opened: 10, log: [] } },
   });
   const buttons = (m, ctx = {}) => E.buttons(s, m, { page: 'bids', label: 'Open negotiation table', reply: true, ...ctx });
 
-  const bid = { from: 'Transfer desk', topic: 'transferBid', text: 'Larkspur City offered L4,000 for Rui Sallo.' };
+  const bid = { from: 'Transfer desk', topic: 'transferBid', text: 'Girona offered L4,000 for Rui Sallo.' };
   assert.deepEqual(buttons(bid).map(b => b.cmd + ':' + b.v), ['bidReply:accept|p1', 'bidReply:reject|p1', 'go:bids'], 'a bid can be answered where it is read');
 
   /* a bid that is no longer live falls back to the negotiation table instead of a dead button */
@@ -79,12 +79,12 @@ test('the vocabulary is the inbox’s: offers, bids, press, interviews and pages
   assert.deepEqual(buttons(press, { page: 'inbox' }).map(b => b.cmd), ['pressAnswer', 'pressAnswer', 'pressAnswer']);
   assert.deepEqual(buttons(press, { page: 'inbox', reply: false }).map(b => b.cmd + ':' + b.v), ['go:social'], 'a finished press request still opens the news desk');
 
-  const offer = { from: 'Ironhollow United', offerClub: 'Ironhollow United', text: 'The job is yours.' };
+  const offer = { from: 'Arsenal', offerClub: 'Arsenal', text: 'The job is yours.' };
   assert.deepEqual(buttons(offer).map(b => b.cmd), ['acceptJobOffer', 'declineJobOffer']);
   const handled = { ...offer, offerHandled: 'accepted' };
   assert.deepEqual(buttons(handled).map(b => b.cmd + ':' + b.v), ['go:jobs'], 'a settled offer opens the job market');
 
-  const interview = { from: 'Ironhollow United', text: 'Interview invitation: the board is ready.' };
+  const interview = { from: 'Arsenal', text: 'Interview invitation: the board is ready.' };
   assert.deepEqual(buttons(interview).map(b => b.cmd), ['answer', 'answer', 'answer', 'go']);
 
   /* every command and page the vocabulary can produce exists elsewhere in the game */

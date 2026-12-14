@@ -30,20 +30,20 @@ test('every flag is a field plus its emblem, and nothing spills off the canvas',
 });
 
 test('the details that were wrong are now right', () => {
-  /* Ardenia: a canton the same colour as the field is a hole, not a canton */
-  const ard = byName('Ardenia');
+  /* United States: a canton the same colour as the field is a hole, not a canton */
+  const ard = byName('United States');
   assert.notEqual(ard.flag.canton, ard.flag.bands[0]);
-  /* Norvenne: a Nordic cross is offset toward the hoist, not centred at 15 */
-  const nor = G.flagSvg(byName('Norvenne'));
+  /* Germany: a Nordic cross is offset toward the hoist, not centred at 15 */
+  const nor = G.flagSvg(byName('Germany'));
   const bar = nor.match(/x="([0-9.]+)" y="0" width="([0-9.]+)"/);
   assert.ok(bar, 'the cross has a vertical bar');
   assert.ok(Number(bar[1]) < 11, `the cross sits at ${bar[1]}, toward the hoist`);
-  /* Namsan: the crescent carries a mark in its mouth, drawn from the spec, not dropped */
-  const nam = G.flagSvg(byName('Namsan'));
-  assert.ok(nam.includes(byName('Namsan').flag.inner), 'the inner mark is drawn');
+  /* Saudi Arabia: the crescent carries a mark in its mouth, drawn from the spec, not dropped */
+  const nam = G.flagSvg(byName('Saudi Arabia'));
+  assert.ok(nam.includes(byName('Saudi Arabia').flag.inner), 'the inner mark is drawn');
   assert.equal((nam.match(/<polygon/g) || []).length, 1, 'as one star');
-  /* Zeyra: the crescent cut takes the field it sits on */
-  const zey = byName('Zeyra');
+  /* Kenya: the crescent cut takes the field it sits on */
+  const zey = byName('Kenya');
   const zeySvg = G.flagSvg(zey);
   assert.ok(zeySvg.includes(`fill="${zey.flag.bg}"`), 'the cut is painted in the field colour');
   assert.ok(G.flagAudit(zey).every((i) => !i.includes('straddle')));

@@ -48,7 +48,7 @@ function played(opts = {}) {
       ]
   };
 }
-const fixture = { team: 'Vasmark', host: 'Nordhavn', key: 'k1', day: 40, own: 0, competition: 'District league' };
+const fixture = { team: 'England', host: 'London', key: 'k1', day: 40, own: 0, competition: 'District league' };
 const prose = story => story.paragraphs.join(' ');
 
 test('a match report is several paragraphs of analysis, not a summary', () => {
@@ -110,7 +110,7 @@ test('a match the engine has not recorded produces no story', () => {
 test('the office report carries the story and keeps its old shape', () => {
   const report = Reports.match(fixture, played(), null, { manager: 'Marco Silvestri', venue: 'Dock Road' });
   a.ok(report.story, 'the story rides with the report');
-  a.equal(report.title, 'Vasmark 1·2 Nordhavn');
+  a.equal(report.title, 'England 1·2 London');
   a.equal(report.score.line, '1-2');
   a.ok(report.facts.some(([k, v]) => k === 'Venue' && v === 'Dock Road'), 'the ground is a fact');
   a.ok(report.star && report.star.rating, 'the star man is kept');

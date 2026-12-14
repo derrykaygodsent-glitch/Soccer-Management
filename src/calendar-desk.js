@@ -5,7 +5,7 @@
   'use strict';
   const W = g.TLManagerLife, U = g.TLClubUI;
   const esc = U.esc;
-  const MS = 864e5, EPOCH = Date.UTC(2026, 9, 26);
+  const MS = 864e5, EPOCH = Date.UTC(2026, 6, 1);
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const MONTH3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
