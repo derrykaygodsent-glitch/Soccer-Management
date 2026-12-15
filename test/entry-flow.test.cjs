@@ -41,7 +41,7 @@ test('the onboarding fits a phone: nothing floats on top of the panels', () => {
 test('every stacked screen can scroll its whole content', () => {
   for (const screen of ['circumstances', 'confirm']) {
     assert.ok(css.includes(`#careerStart[data-entry=${screen}]{overflow:auto}`), `${screen} scrolls`);
-    assert.ok(css.includes(`#careerStart[data-entry=${screen}] #careerEntry{height:auto}`), `${screen} is allowed to grow`);
+    assert.match(css, new RegExp(`#careerStart\\[data-entry=${screen}\\] #careerEntry\\{[^}]*height:auto`), `${screen} is allowed to grow`);
   }
   assert.ok(css.includes('.cf2-body{grid-template-columns:minmax(0,1fr)'), 'the review stacks');
   assert.ok(css.includes('.cs2-body{grid-template-columns:minmax(0,1fr)'), 'the circumstances stack');

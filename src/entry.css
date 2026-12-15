@@ -934,10 +934,14 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
    situation, location and difficulty panels at the right, the promise bar and
    the start button at the foot.
    ========================================================================== */
-#careerStart[data-entry=confirm]{overflow:hidden}
-#careerStart[data-entry=confirm] #careerEntry{display:block;max-width:none;gap:0;padding:0;min-height:0;height:100%}
+/* Let the cards set the review height. The outer screen scrolls instead of
+   shrinking the review into the footer on short or zoomed windows. */
+#careerStart[data-entry=confirm]{overflow:auto}
+#careerStart[data-entry=confirm] #careerEntry{display:block;max-width:none;gap:0;padding:0;height:auto}
 #careerStart[data-entry=confirm] #careerEntry>.cv2{padding-inline:0}
-.cf2-body{flex:1;display:grid;grid-template-columns:40.5fr 59.5fr;gap:clamp(10px,1.4vw,26px);padding:clamp(4px,1.6vh,20px) clamp(24px,3.4vw,58px) 0 var(--pad-x);min-height:0}
+.cv2.cf2{position:relative;inset:auto;min-height:100dvh}
+.cv2.cf2 .cf2-form{--cf2-right:clamp(16px,3.4vw,58px);height:auto;padding-bottom:clamp(24px,5vh,56px)}
+.cf2-body{display:grid;grid-template-columns:minmax(0,40.5fr) minmax(0,59.5fr);gap:clamp(10px,1.4vw,26px);padding:clamp(4px,1.6vh,20px) var(--cf2-right) 0 var(--pad-x)}
 .cf2-intro{display:flex;flex-direction:column;min-width:0;padding:clamp(4px,1.6vh,18px) 5% 0 38.5%}
 #careerEntry .cf2-intro h1{margin:0;font-family:var(--ui-font-display);font-weight:700;font-size:clamp(24px,min(6.5vh,3.5vw),62px);line-height:.92;letter-spacing:.002em;text-transform:uppercase;color:#fff}
 .cf2-intro h1 span{display:block;white-space:nowrap;transform:skewX(-9deg);transform-origin:left bottom}
@@ -963,7 +967,8 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 
 .cf2-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.7vh,24px);min-height:0}
 .cf2-col{display:flex;flex-direction:column;gap:clamp(8px,1.7vh,24px);min-width:0;min-height:0}
-.cf2-col>.cf2-panel:last-child{flex:1}
+.cf2-col>.cf2-panel{flex-shrink:0}
+.cf2-col>.cf2-panel:last-child{flex:1 0 auto}
 .cf2-panel h2{display:flex;align-items:center;gap:clamp(6px,.55vw,11px);margin:0 0 clamp(3px,.6vh,8px);font:700 clamp(12.5px,2.2vh,22px)/1.1 var(--ui-font-ui);color:#fff}
 .cf2-panel h2 svg{flex:none}
 .cf2-card-photo{position:absolute;top:0;right:0;bottom:0;width:34%;overflow:hidden;opacity:.95;-webkit-mask-image:linear-gradient(to left,#000 50%,transparent 100%);mask-image:linear-gradient(to left,#000 50%,transparent 100%)}
@@ -991,12 +996,13 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .cf2-dlevel{display:flex;align-items:center;gap:clamp(6px,.6vw,12px);margin:clamp(2px,.6vh,8px) 0 clamp(3px,.6vh,7px)}
 .cf2-dlevel svg{flex:none;color:var(--ui-accent)}
 .cf2-dlevel b{font:700 clamp(12.5px,2.1vh,21px)/1.1 var(--ui-font-ui);color:var(--ui-accent)}
-.cf2-terms{overflow:visible}
 .cf2-terms h2{font-size:clamp(11px,1.75vh,17px)}
 .cf2-diff small,.cf2-terms small{color:#e5d7cb;font-size:max(10px,min(1.55vh,.78vw));line-height:1.35}
 
-.cf2-foot{margin:0 clamp(24px,3.4vw,58px) clamp(30px,7vh,80px) clamp(60px,25.4vw,430px);padding:clamp(8px,1.2vh,14px) clamp(14px,1.6vw,26px);min-height:clamp(58px,9.2vh,92px);gap:clamp(12px,1.5vw,22px)}
-.cf2-foot p{font-size:max(11.5px,min(1.95vh,.94vw))}
+/* Separate action row with a minimum clear gap from the review, even with wrapped chips. */
+.cf2-form .cf2-foot{flex:none;flex-wrap:nowrap;margin:clamp(24px,3.5vh,40px) var(--cf2-right) 0 var(--pad-x);padding:0;gap:clamp(12px,1.5vw,22px)}
+.cf2-form .entry-status:empty{display:none}
+.cf2-foot p{min-width:0;font-size:max(11.5px,min(1.95vh,.94vw))}
 .cf2-foot .cv2-footico svg{width:clamp(20px,3.2vh,32px);height:auto}
 .cf2-go{height:clamp(40px,6.2vh,60px);min-width:clamp(180px,21vw,360px);justify-content:center;gap:clamp(8px,.8vw,14px);font-size:max(13px,min(2.35vh,1.1vw));padding:0 clamp(18px,2.4vw,34px)}
 .cf2-play{display:grid;place-items:center;width:clamp(15px,2.1vh,22px);height:clamp(15px,2.1vh,22px)}
@@ -1018,23 +1024,17 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
  .cf2-wrows div{font-size:max(9.5px,min(1.55vh,1.5vw))}
 }
 @media (max-width:1080px){
- #careerStart[data-entry=confirm]{overflow:auto}
- #careerStart[data-entry=confirm] #careerEntry{height:auto}
- .cv2.cf2{position:relative;min-height:100%;overflow:visible}
- .cv2.cf2 .cf2-form{height:auto;min-height:100%}
- .cf2-body{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:10px}
+ .cf2-body{grid-template-columns:minmax(0,1fr);gap:12px}
  .cf2-intro{padding:2px 0 0 4px}
  #careerEntry .cf2-intro h1{font-size:clamp(26px,4.6vw,40px)}
  .cf2-intro h1 span{white-space:normal}
  .cf2-grid{grid-template-columns:minmax(0,1fr)}
- .cf2-foot{margin-left:clamp(12px,2.6vw,32px)}
 }
 @media (max-width:620px){
  .cf2-manager{flex-wrap:wrap}
  .cf2-crest{display:none}
  .cf2-ambition,.cf2-life,.cf2-sit,.cf2-world,.cf2-diff,.cf2-terms{padding-right:clamp(10px,1.2vw,20px)}
  .cf2-card-photo{display:none}
- .cf2-foot{flex-wrap:wrap}
  .cf2-go{min-width:0;width:100%}
  .cf2-facts div{grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr)}
 }
