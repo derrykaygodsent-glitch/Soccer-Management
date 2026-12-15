@@ -3,7 +3,7 @@
 const W=g.TLManagerLife,{esc,art,icon}=g.TLClubUI,AMB=g.TLAmbitions;
 const steps=['Personal','Appearance'];
 const JOURNEY=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
-const defaults={name:'',age:28,gender:'Male',expression:'Steady',nation:W.atlas.countries[0].name,job:'Unemployed',marital:'Single',children:[],skin:'Brown',face:'Oval',hair:'Short crop',beard:'None',height:174,build:'Medium',attire:'Track jacket',accessory:'None',faceId:''};
+const defaults={name:'',age:28,gender:'Male',expression:'Steady',nation:W.atlas.countries[0].name,job:'Unemployed',marital:'Single',children:[],skin:'Brown',face:'Oval',hair:'Short crop',beard:'None',height:174,build:'Medium',attire:'Track jacket',accessory:'None',faceId:'',temperament:'steady',pressManner:'open'};
 const kit={Blazer:'#364361','Training top':'#347c77','Track jacket':'#16494e'};
 const marks={Unemployed:'search','Former footballer':'ball','Former international':'star','Corporate official':'case','Community coach':'cone',Single:'star',Married:'heart'};
 /* The record says "unemployed" because that is what a licence form says. A man between jobs reads
@@ -21,10 +21,13 @@ let portraitTag=0;
 function portrait(p,bust,opts){
  const bank=g.TLManagerFaces,face=bank&&bank.of(p);
  if(!face)return '';
- const view=bust==='head'?'46 18 328 416':'0 0 420 560';
+ /* The square a face owns in its own portrait (frames.json, cut with the crop). Every face is
+    cut so the head sits in the same place, so a thumbnail frames every man and woman alike. */
+ const frame=face.frame||[40,18,340];
+ const view=bust==='head'?`${frame[0]} ${frame[1]} ${frame[2]} ${frame[2]}`:'0 0 420 560';
  /* On the create screen the bust sits inside the dressing room, so the studio behind it is
     burned down to nothing: the light falls off the frame and only the man is left. */
- const burn=bust&&bust!=='head'?`<defs><radialGradient id="burn${++portraitTag}" cx=".5" cy=".42" r=".62"><stop offset=".34" stop-color="#0b0807" stop-opacity="0"/><stop offset=".72" stop-color="#0b0807" stop-opacity=".42"/><stop offset="1" stop-color="#0a0706" stop-opacity=".97"/></radialGradient></defs><rect width="420" height="560" fill="url(#burn${portraitTag})"/>`:'';
+ const burn=bust&&bust!=='head'?`<defs><radialGradient id="burn${++portraitTag}" cx=".5" cy=".40" r=".58"><stop offset=".26" stop-color="#0b0807" stop-opacity="0"/><stop offset=".52" stop-color="#0b0807" stop-opacity=".28"/><stop offset=".74" stop-color="#0b0807" stop-opacity=".72"/><stop offset=".92" stop-color="#0a0706" stop-opacity=".96"/><stop offset="1" stop-color="#0a0706"/></radialGradient></defs><rect width="420" height="560" fill="url(#burn${portraitTag})"/>`:'';
  return `<svg class="tl-face" viewBox="${view}" role="img" aria-label="Manager portrait"><image href="${face.src}" width="420" height="560" preserveAspectRatio="xMidYMid slice"/>${burn}</svg>`;
 }
 /* Expression and age still describe the man on the form; the portrait is the face itself. */
@@ -452,7 +455,7 @@ function cvPersonal(){
  return `<div class="cv2-panel-head">${cvIcon('panel',20)}Personal Details</div>
  <div class="cv2-fields">
   ${cvRow('Full Name',`<span class="cv2-namewrap"><input class="cv2-input" name="name" value="${esc(p.name)}" maxlength="48" autocomplete="off" placeholder="Enter your name" aria-label="Full name"><i class="cv2-pencil" aria-hidden="true">${cvIcon('pencil',15)}</i></span>`)}
-  ${cvRow('Preferred Language',`<select class="cv2-input" name="lang" aria-label="Preferred language">${CV_LANGS.map(v=>`<option${p.lang===v?' selected':''}>${v}</option>`).join('')}</select>`)}
+  ${cvRow('Preferred Language',`<select class="cv2-input" name="lang" aria-label="Preferred language" title="The language your manager works in - it is what a dressing room has to speak back. The game itself is written in English.">${CV_LANGS.map(v=>`<option${p.lang===v?' selected':''}>${v}</option>`).join('')}</select>`)}
   ${cvRow('Nationality',cvNationSelect('nation',p.nation))}
   ${cvRow('Home Nation <button type="button" class="cv2-info" data-entry="countries" title="Explore countries" aria-label="Explore countries">'+cvIcon('info',15)+'</button>',cvNationSelect('homeNation',p.homeNation))}
   ${cvRow('Date of Birth',cvDob())}
@@ -476,6 +479,7 @@ function cvProfilePanel(){
   <div><dt>Place of birth</dt><dd>${esc(p.place)}</dd></div>
   <div><dt>Beginning</dt><dd>${esc(chosenAmbition().label)}</dd></div>
   <div><dt>Qualification</dt><dd>None (to be earned)</dd></div>
+  <div><dt>Language</dt><dd>${esc(p.lang)}</dd></div>
   <div><dt>Reputation</dt><dd>Unknown</dd></div>
  </dl>`;
 }
@@ -486,17 +490,29 @@ function cvLife(){
   <div class="cv2-family" data-family ${p.marital==='Single'?'hidden':''}><span class="cv2-flabel">Children</span><input class="cv2-input cv2-count" type="number" name="count" value="${p.children.length}" min="0" max="12" aria-label="Children"><div data-children class="cv2-kids"></div></div>
  </div>`;
 }
+/* Personality used to be a locked tab with nothing behind it: the game only knew a manager's style
+   after a dozen press answers. It is now two choices that move the four readings a career opens
+   with - and the press room still decides what he becomes after that. */
+function cvCharacter(){
+ const C=g.TLManagerCharacter;
+ if(!C)return `<div class="cv2-panel-head">${cvIcon('head',20)}Personality</div>`;
+ const group=(name,title,lead,list,cur)=>`<fieldset class="cv2-choice cv2-traits"><legend>${title}</legend><p class="cv2-trait-lead">${lead}</p><div class="cv2-trait-list">${list.map(x=>`<label class="cv2-job"><input type="radio" name="${name}" value="${x.id}"${cur===x.id?' checked':''}><span><b>${esc(x.label)}</b><small>${esc(x.line)}</small><em class="cv2-trait-note">${esc(C.noteText(x.note))}</em></span><i class="cv2-jobtick" aria-hidden="true">${cvIcon('check',15)}</i></label>`).join('')}</div></fieldset>`;
+ return `<div class="cv2-panel-head">${cvIcon('head',20)}Personality</div>
+ <div class="cv2-life">
+  ${group('temperament','How you carry the job','Both choices move the readings you open with. Neither fixes what you become - the press room decides that.',C.TEMPERAMENTS,p.temperament)}
+  ${group('pressManner','How you take the microphone','The same answer reads differently depending on the man giving it.',C.PRESS_MANNER,p.pressManner)}
+ </div>`;
+}
 function cvSectionPanel(){
  if(cvSection==='background')return cvBackground();
  if(cvSection==='profile')return cvProfilePanel();
+ if(cvSection==='personality')return cvCharacter();
  if(cvSection==='life')return cvLife();
  return cvPersonal();
 }
 function cvNav(){
  const items=[['personal','Personal Details','person'],['background','Background','book'],['profile','Manager Profile','chart'],['personality','Personality','head'],['life','Life & Interests','heart']];
- return items.map(([k,label,ic])=>k==='personality'
-  ?`<button type="button" class="cv2-navbtn" data-entry="cvLater" disabled>${cvIcon(ic,20)}${label}</button>`
-  :`<button type="button" class="cv2-navbtn" data-entry="cvSection" data-section="${k}" aria-current="${cvSection===k}">${cvIcon(ic,20)}${label}</button>`).join('');
+ return items.map(([k,label,ic])=>`<button type="button" class="cv2-navbtn" data-entry="cvSection" data-section="${k}" aria-current="${cvSection===k}">${cvIcon(ic,20)}${label}</button>`).join('');
 }
 function cvFaces(){const bank=g.TLManagerFaces;return bank?bank.list(p.gender):[];}
 function cvPickFace(id){p.faceId=id;}
@@ -506,7 +522,7 @@ function cvLookPanel(){
  return `<div class="cv2-look-head">${cvIcon('person',20)}Appearance<span class="cv2-look-count">${faces.length} on file</span><button type="button" class="cv2-shuffle" data-entry="cvRandom" title="Another face" aria-label="Another face">${cvIcon('shuffle',16)}</button></div>
  <div class="cv2-faces" role="radiogroup" aria-label="Face">${faces.map(f=>{
   const on=p.faceId===f.id;
-  return `<button type="button" class="cv2-face${on?' is-on':''}" data-entry="cvPickFace" data-id="${esc(f.id)}" role="radio" aria-checked="${on}" aria-label="${esc(f.label)}"><span class="cv2-faceimg">${portrait({...p,faceId:f.id},'head')}</span><i class="cv2-facetick" aria-hidden="true">${cvIcon('check',13)}</i></button>`;
+  return `<button type="button" class="cv2-face${on?' is-on':''}" data-entry="cvPickFace" data-id="${esc(f.id)}" role="radio" aria-checked="${on}" aria-label="${esc(f.label)}"><span class="cv2-faceimg">${portrait({...p,faceId:f.id},'bust')}</span><i class="cv2-facetick" aria-hidden="true">${cvIcon('check',13)}</i></button>`;
  }).join('')}</div>`;
 }
 function cvBust(){return `<svg class="cv2-bustsvg" viewBox="0 0 64 78" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="32" cy="24" r="13"/><path d="M8 74c3.6-16 12.4-23 24-23s20.4 7 24 23"/></svg>`;}
@@ -514,7 +530,7 @@ function cvSummaryRow(ic,label,value){return `<div class="cv2-row">${cvIcon(ic,2
 function cvSummary(){const c=cvCountry(p.nation);
  return `<h2>Profile Summary</h2>
  <div class="cv2-id"><span class="cv2-bust">${portrait(p,'head')}</span><div class="cv2-idcopy"><b data-cv-name>${esc(p.name)||'Unnamed manager'}</b><small>${g.TLWorldGuide.flag(c)} ${esc(c.name)} <i>|</i> Age <span data-cv-age2>${p.age}</span></small></div><span class="cv2-shield" aria-hidden="true">${cvIcon('shield',64)}<em>TL26</em></span></div>
- <div class="cv2-rows">${cvSummaryRow('cap','Qualification','None (to be earned)')}${cvSummaryRow('star','Past Experience',jobLabel(p.job))}${cvSummaryRow('team','Starting Status',chosenAmbition().label)}</div>
+ <div class="cv2-rows">${cvSummaryRow('cap','Qualification','None (to be earned)')}${cvSummaryRow('star','Past Experience',jobLabel(p.job))}${cvSummaryRow('head','Personality',g.TLManagerCharacter?g.TLManagerCharacter.labelOf(p):'Even-handed')}${cvSummaryRow('team','Starting Status',chosenAmbition().label)}</div>
  <button type="button" class="cv2-reuse" data-entry="loadManager">${cvIcon('person',18)}Load a saved manager</button>`;
 }
 function cvRail(current){
@@ -532,7 +548,7 @@ function cvBar(current){
 }
 /* The file is walked in order, not guessed at: Next moves through Personal Details, Background,
    Manager Profile and Life & Interests, and only then is Continue the way on. */
-const CV_FILE=['personal','background','profile','life'];
+const CV_FILE=['personal','background','profile','personality','life'];
 function cvNextSection(){const i=CV_FILE.indexOf(cvSection);return i>=0&&i<CV_FILE.length-1?CV_FILE[i+1]:null;}
 function cvFoot(){
  const next=cvNextSection();

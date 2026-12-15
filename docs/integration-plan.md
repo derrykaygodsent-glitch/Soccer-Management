@@ -1312,3 +1312,55 @@ The confirm screen used to print the manager's *standing* under his age - "Not k
 a verdict handed down before the career has started. That line is now his background ("Between
 clubs"), and no screen in the flow judges the file at all: `TLManagerStanding` is still there, still
 what the office reads once there is a record to read.
+
+## 41. Ten faces, one crop; and the form stops lying about two fields
+
+§40 turned the manager into a photograph, and the photograph was wrong. The crop measured each head
+with a brightness silhouette against a near-black studio background, which is exactly the case where
+that measurement fails: dark hair disappears into the backdrop, shoulders merge into it, and the ten
+crops drifted by up to a fifth of the frame. Some faces filled the frame with chin against the edge,
+some sat small in it, and two of the women lost the top of the head in the thumbnail. The user's
+report was precise - "the second image in particular has a half face; the female faces do not show
+complete like the men" - and the cause was one detector trying to be clever about ten photographs.
+
+Ten photographs do not need a detector. They need ten numbers. `scripts/crop-faces.cjs` now carries a
+`RECIPE` table: for each portrait, the hair line, the jaw and the middle of the head, as fractions of
+the source. From those it cuts the same 420x560 bust every time - hair top 6% down the frame, chin at
+62%, the head centred - clamped to whatever the source can actually give. It also writes
+`frames.json`: the square each face owns in its own portrait, carried by the build into the bank, so a
+thumbnail frames the head the way the head actually sits rather than through one fixed window. The
+face strip on the create screen now shows the whole bust (a 3:4 tile holding a 3:4 photograph, no
+cropping at all), and the big figure in the dressing room got a stronger burn gradient and more
+headroom, so his whole head clears the panel below instead of being cut by it.
+
+Two fields on the create form were decoration, and the user asked about both.
+
+**Preferred language** was recorded on the profile and read by nothing, and it does not and will not
+change the language of the interface: the game is written in English. What it can do is the thing
+football does - a dressing room speaks one language. `src/manager-character.js` maps each country to
+its tongue; the first appointment compares it with the manager's, and moves dressing-room trust by
+four (`LANGUAGE_AT_HOME`) or three (`LANGUAGE_FOREIGN`), with a line in the post either way: *"The
+dressing room speaks Spanish; you work in French. Your first talks go through the assistant until the
+words land."* The select carries a title saying exactly that, so nobody buys a translation that is
+not for sale.
+
+**Personality** was a locked tab, because the game only knew a manager's style after a dozen press
+answers and there was nothing honest to put behind the lock. It is now a real section with two
+choices - how he carries the job (players / board / press / even-handed) and how he takes the
+microphone (open / guarded / straight) - and each states the readings it moves at kick-off. The
+numbers are the three the career already keeps and the press room already moves: board confidence,
+supporter confidence and dressing-room trust. Media reputation is deliberately not on the list: that
+is what a record has earned (`manager-standing.js`), and a form cannot award it. The two tests that
+guard that sentence caught the first draft trying to, which is the system working.
+
+**The face leaves the create screen.** It was already in the office header and the manager file. It
+is now in the press room - the conference presenter and the press-desk header - and on the news wire:
+a story filed under the manager's own name carries his portrait in the byline badge instead of a
+desk initial, so "Ama Mensah has stepped down as manager of Harbour FC" is illustrated by the man it
+happened to. `test/manager-face-surfaces.test.cjs` pins the bank, the frames, the press room and the
+wire.
+
+Not done: the bank is six men and four women, because image generation is capped at ten per turn. Two
+more portraits would even the set, and `m4`/`m5` were shot tighter than the rest (66% of the frame
+against 56%), so their heads still read a shade larger than the others - the frame table absorbs it in
+thumbnails, but a re-shoot would fix it properly.
