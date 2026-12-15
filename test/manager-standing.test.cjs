@@ -93,12 +93,11 @@ test('loading a saved manager brings the identity and nothing else', () => {
   assert.equal(A.list.length, 3, 'the doors are untouched by loading a file');
 });
 
-test('the Create Manager screen shows the standing and offers an existing manager', () => {
+test('the Create Manager screen offers a manager file without reading out a standing', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'career-entry.js'), 'utf8');
   const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'entry.css'), 'utf8');
-  assert.ok(src.includes('STANDING.of(p).label'), 'the profile summary reads the standing from the background');
-  assert.ok(src.includes('data-cv-standing'), 'the background panel carries a live standing line');
-  assert.ok(src.includes('function cvStanding()'), 'one helper writes those words');
+  assert.ok(!src.includes('data-cv-standing'), 'no standing line is printed on the create desk');
+  assert.ok(!src.includes('cvStanding'), 'and the helper that wrote it is gone, not hidden');
   assert.ok(src.includes('data-entry="loadManager"'), 'the screen offers a saved manager');
   assert.ok(src.includes("if(cmd==='loadManager')return managerPicker();"), 'and the command is wired');
   assert.ok(src.includes("if(cmd==='useManager')"), 'picking a file loads it');
@@ -106,5 +105,5 @@ test('the Create Manager screen shows the standing and offers an existing manage
   assert.ok(src.includes('data-entry="useManager"'), 'each saved file is a card');
   assert.ok(src.includes('Former international'), 'the background that reaches the international band exists');
   assert.ok(css.includes('.entry-managers') && css.includes('.entry-manager{'), 'the loader has its own layout');
-  assert.ok(css.includes('.cv2-standing'), 'and the standing line is styled');
+  assert.ok(!css.includes('.cv2-standing{'), 'and its style is gone with it');
 });

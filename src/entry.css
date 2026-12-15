@@ -507,7 +507,7 @@
 .cv2-photo,.cv2-shade{position:absolute;inset:0;pointer-events:none}
 .cv2-photo img,.cv2-photo .entry-art{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) sepia(.14) brightness(1.05)}
 .cv2-shade{background:linear-gradient(180deg,#0e090ac9 0%,#0e090a70 26%,#0e090a47 52%,#0d0809e0 88%,#0d0809f7 100%),linear-gradient(96deg,#0d0809cc 0%,#0d08096b 46%,#0d08092e 72%,#0d08098f 100%)}
-.cv2-figure{position:absolute;left:46%;bottom:clamp(230px,40vh,430px);transform:translateX(-50%);height:min(54vh,500px);pointer-events:none;filter:drop-shadow(0 26px 60px #000a);z-index:1}
+.cv2-figure{position:absolute;left:44%;bottom:clamp(280px,40vh,400px);transform:translateX(-50%);height:min(50vh,470px);pointer-events:none;filter:drop-shadow(0 26px 60px #000a);z-index:1;-webkit-mask-image:radial-gradient(58% 68% at 50% 42%,#000 58%,#0000 100%);mask-image:radial-gradient(58% 68% at 50% 42%,#000 58%,#0000 100%)}
 .cv2-figure svg{display:block;height:100%;width:auto}
 .cv2-form{position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(6px,1.1vh,14px);height:100%;width:100%;max-width:none;margin:0;padding:0;--pad-x:clamp(16px,2.6vw,44px);--pad-r:clamp(16px,4.4vw,74px)}
 
@@ -528,6 +528,9 @@
 .cv2-step.is-active b{font-weight:700}
 .cv2-join{display:flex;align-items:center}
 .cv2-join i{display:block;width:4px;height:4px;border-radius:50%;background:#ad9a8c}
+.cv2-baracts{display:flex;align-items:center;gap:clamp(6px,.8vw,10px);justify-self:end}
+.cv2-load{display:flex;align-items:center;gap:7px;height:clamp(32px,4.6vh,44px);padding:0 clamp(10px,1.2vw,16px);border-radius:10px;border:1px solid #dbcbbe66;background:#110d0db8;color:#f9f0e8;font:600 clamp(11px,1.5vh,14px)/1 var(--ui-font-ui);white-space:nowrap}
+.cv2-load:hover{background:#191214e0}
 .cv2-back{display:flex;align-items:center;gap:8px;height:clamp(32px,4.6vh,44px);padding:0 clamp(12px,1.4vw,20px);border-radius:10px;border:1px solid #dbcbbe66;background:#110d0db8;color:#f9f0e8;font:600 clamp(11px,1.5vh,14px)/1 var(--ui-font-ui)}
 .cv2-back:hover{background:#191214e0;border-color:#f1e5da99}
 .cv2-ico{flex:none}
@@ -590,12 +593,8 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .cv2-radio input:checked + i{border-color:var(--ui-accent);background:radial-gradient(circle,#3a1015 0 34%,var(--ui-accent) 36%)}
 .cv2-radio input:focus-visible + i{outline:2px solid var(--ui-accent);outline-offset:2px}
 .cv2-note{margin:-4px 0 clamp(8px,1.4vh,14px);color:#e5d7cb;font-size:clamp(10.5px,1.35vh,13.5px);line-height:1.5;max-width:60ch}
-/* The background is the only record the game can read, so what it says about standing is
-   printed under the choices, in the same voice, and changes as the choice does. */
-.cv2-standing{margin:clamp(8px,1.3vh,13px) 0 0;padding:clamp(7px,1.1vh,11px) clamp(9px,1vw,13px);border-radius:9px;background:#0e0909b8;box-shadow:inset 0 0 0 1px #ffffff1a,inset 3px 0 0 var(--ui-accent-strong);color:#dccfc3;font-size:clamp(10px,1.28vh,12.8px);line-height:1.45}
-.cv2-standing b{color:#fff4ea;font-weight:750}
-.cf2-standing{display:inline-flex;align-items:center;gap:6px;margin-top:2px;color:#d8c8ba;font-size:clamp(9.5px,1.24vh,12.4px)}
-.cf2-standing::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--ui-accent)}
+.cf2-sub{display:inline-flex;align-items:center;gap:6px;margin-top:2px;color:#d8c8ba;font-size:clamp(9.5px,1.24vh,12.4px)}
+.cf2-sub::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--ui-accent)}
 .cv2-jobs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.1vh,12px)}
 .cv2-job{display:flex;align-items:center;gap:10px;padding:clamp(7px,1.2vh,13px) clamp(9px,1vw,14px);border-radius:10px;border:1px solid #bba99b30;background:#0e090aa6;cursor:pointer}
 .cv2-job input{position:absolute;opacity:0;width:0;height:0}
@@ -640,15 +639,29 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .cv2-row b{flex:1;min-width:0;text-align:right;font-weight:500;color:#ddcdc0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* promise bar */
-.cv2-foot{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);margin:0 var(--pad-r) clamp(38px,5vh,62px) var(--pad-x);padding:clamp(8px,1.4vh,15px) clamp(12px,1.5vw,22px);background:#110c0cd9;border:1px solid #bba99b3d;border-radius:12px;box-shadow:0 20px 50px #00000080;backdrop-filter:blur(12px)}
+.cv2-foot{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.6vw,22px);margin:0 var(--pad-r) clamp(38px,5vh,62px) var(--pad-x);padding:clamp(8px,1.4vh,15px) clamp(12px,1.5vw,22px);background:#110c0cd9;border:1px solid #bba99b3d;border-radius:12px;box-shadow:0 20px 50px #00000080;backdrop-filter:blur(12px)}
 .cv2-footico{display:grid;place-items:center;color:#f6ece3;flex:none}
-.cv2-foot p{flex:1;margin:0;min-width:0;color:#f5eae1;font-size:clamp(10.5px,1.45vh,15px);line-height:1.45}
+.cv2-foot .cv2-ghost:disabled{opacity:.5;cursor:default}
 .cv2-ghost{display:flex;align-items:center;gap:9px;flex:none;height:clamp(34px,5vh,50px);padding:0 clamp(12px,1.6vw,24px);border-radius:10px;border:1px solid #dbcbbe66;background:#110d0db8;color:#f9f0e8;font:600 clamp(11px,1.5vh,15px)/1 var(--ui-font-ui)}
-.cv2-ghost:hover{background:#191214e0}
+.cv2-ghost:hover:not(:disabled){background:#191214e0}
+.cv2-shuffle{margin-left:8px;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;color:#dccfc3}
+.cv2-shuffle:hover{background:#ffffff14;color:#fff}
 .cv2-go{display:flex;align-items:center;gap:10px;flex:none;height:clamp(34px,5vh,50px);padding:0 clamp(16px,2vw,30px);border-radius:10px;border:0;background:linear-gradient(180deg,#e0242f,#b81824);color:#fff4f1;font:700 clamp(11.5px,1.6vh,16px)/1 var(--ui-font-ui);box-shadow:0 10px 26px #b7e84c33,inset 0 1px 0 #ffffff9e}
 .cv2-go:hover{filter:brightness(1.04)}
 .cv2 .entry-status{margin:0 var(--pad-r) 0 var(--pad-x)}
 #careerStart[data-entry=editor] .cv2 .entry-status:empty{display:none}
+#careerStart[data-entry=editor] .display-controls{display:none}
+
+/* The face bank: real portraits, shot the same way, so the row reads as one studio. */
+.cv2-look-count{margin-left:auto;color:#9d8d81;font:600 clamp(9px,1.2vh,11px)/1 var(--ui-font-ui);letter-spacing:.09em;text-transform:uppercase}
+.cv2-faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,.7vw,9px)}
+.cv2-face{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#0d0909;border:2px solid #ffffff26;padding:0;display:block}
+.cv2-faceimg,.cv2-faceimg svg,.cv2-faceimg image{display:block;width:100%;height:100%}
+.cv2-face.is-on{border-color:var(--ui-accent);box-shadow:0 0 0 1px #00000000,0 6px 18px #000a}
+.cv2-facetick{position:absolute;right:3px;bottom:3px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--ui-accent);color:#1d1305;opacity:0}
+.cv2-face.is-on .cv2-facetick{opacity:1}
+.cv2-bust{width:clamp(38px,4.4vw,50px);aspect-ratio:3/4;overflow:hidden;border-radius:8px;display:block;flex:none}
+.cv2-bust svg{display:block;width:100%;height:100%}
 
 /* the room fits smaller desktops and short windows before it stacks */
 @media (max-height:820px){
@@ -677,8 +690,9 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
  .cv2-nav{flex-direction:row;flex-wrap:wrap}
  .cv2-navbtn{flex:1 1 44%;justify-content:flex-start}
  .cv2-figure{display:none}
- .cv2-foot{flex-wrap:wrap;margin-bottom:clamp(46px,7vh,70px)}
- .cv2-foot p{flex:1 1 100%}
+ .cv2-foot{position:sticky;bottom:0;z-index:6;flex-wrap:wrap;margin-bottom:0;border-radius:12px 12px 0 0}
+ .cv2-baracts{grid-column:2;justify-self:end}
+ .cv2-faces{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:620px){
  .cv2-fields,.cv2-jobs,.cv2-profile{grid-template-columns:1fr}
@@ -686,6 +700,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
  .cv2-step{font-size:10px}
  .cv2-brandtype b{font-size:16px}
  .cv2-foot .cv2-ghost,.cv2-foot .cv2-go{flex:1 1 46%;justify-content:center}
+ .cv2-baracts{grid-column:1/-1;justify-self:flex-end}
 }
 
 /* The panel keeps its own rounded, quiet buttons: the shell's pill rules stop at .cv2. */
@@ -698,6 +713,8 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 #careerEntry .cv2 .cv2-navbtn{padding:0 clamp(8px,1vw,14px);border:1px solid #bba99b30;background:#110c0cc4;border-radius:10px}
 #careerEntry .cv2 .cv2-navbtn[aria-current=true]{background:linear-gradient(180deg,#e0242f,#b81824);border-color:#00000000}
 #careerEntry .cv2 .cv2-back{padding:0 clamp(12px,1.4vw,20px);border:1px solid #dbcbbe66;background:#110d0db8;border-radius:10px}
+#careerEntry .cv2 .cv2-load{padding:0 clamp(10px,1.2vw,16px);border:1px solid #dbcbbe66;background:#110d0db8;border-radius:10px}
+#careerEntry .cv2 .cv2-shuffle{border-radius:7px}
 #careerEntry .cv2 .cv2-arrow{padding:0;border:0;background:none;border-radius:8px}
 #careerEntry .cv2 .cv2-ghost{padding:0 clamp(12px,1.6vw,24px);border:1px solid #dbcbbe66;background:#110d0db8;border-radius:10px}
 #careerEntry .cv2 .cv2-go{padding:0 clamp(16px,2vw,30px);border:0;background:linear-gradient(180deg,#e0242f,#b81824);border-radius:10px}

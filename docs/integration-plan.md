@@ -1262,3 +1262,53 @@ Measured over twenty-two full ninety-minute matches, with the plan and the match
 The goals run about eight per cent high, which is inside the error on a sample this size; if it
 holds up over more matches the knob is `SIEGE_CAP_PULL` in `engine.js` and the honest way to turn it
 is to re-run `scripts/engine-audit.cjs` with more matches, not to trim it by eye.
+
+## 40. The man on the file: create-a-manager, rebuilt
+
+The create-a-manager screen was the one part of the game that did not look like the rest of it. A
+player could not see how to move on, could not see where a saved manager was loaded, was made to
+guess at five tabs of the file, was read a line of commentary about his own media standing, and was
+introduced as "Unemployed" while every other line on the card was football language. Five changes,
+all of them in `src/career-entry.js` and `src/entry.css`.
+
+**The face.** The portrait was an inline SVG caricature: a shaded bust with painted-on features.
+At the size the create screen shows (about 470px tall) it read as a toy. It is now a photograph:
+ten portraits were shot in one studio, on one light, framed one way, and each is cut to the same
+3:4 bust by `crop.cjs` (silhouette, then the head measured from its own width, then a fixed crop).
+`src/manager-faces.js` holds the bank and decides which face a profile wears; `build.cjs` inlines
+the ten JPEGs into the single HTML, so the game is still one file and still works offline. The
+bank adds ~365KB to the build.
+
+A profile that predates the bank has no face id, and none is invented for it: the same name, nation
+and background always resolve to the same portrait, by hash. The Appearance panel is now the bank
+itself - a row of real faces, the chosen one ticked, the shuffle offering another - instead of six
+tabs of vector parts (preset / face / hair / beard / mood / extras). The `skin`, `face`, `hair`,
+`beard`, `expression` and `accessory` fields stay on the record for older saves and for the small
+portraits the desks draw, but the create screen no longer pretends those sliders change the face.
+
+**Getting to the end of the file.** "Randomise" sat where a player expects to move on, and it only
+re-rolled the appearance. It is now **Next**: it walks Personal Details, Background, Manager Profile
+and Life & Interests in order, one click each, and disappears on the last section so Continue is
+the only way on. The shuffle moved into the Appearance header where it belongs.
+
+**Finding the load path.** "Load a saved manager" only appeared in the summary when the device
+already had one, which is exactly when a player does not need to be told where it is. It is now a
+permanent button in the summary and a permanent "Saved managers" action in the top bar, and the
+picker's empty state says there is no file on this device yet. On stacked layouts the footer is
+sticky, so Continue is never below the fold (it was 735px below it at 390x844).
+
+**The commentary.** The background panel used to print a live line under the choices: "Media
+standing - Not known in football. No record, no club, no name in the game yet." That sentence, the
+summary row it echoed, the four-line promise under the footer and the notes on each background are
+gone; what is left is what the game knows. The standing machinery itself is untouched - it is still
+what a real record is measured with once there is a record.
+
+**"Unemployed".** The record still stores the value the licence form uses, but the create screen
+prints **Between clubs**, in the same register as Former footballer and Former international. One
+helper (`jobLabel`) does the translation, so the background list, the summary, the saved-manager
+cards, the starting-circumstances card and the confirm screen cannot drift apart.
+
+The confirm screen used to print the manager's *standing* under his age - "Not known in football",
+a verdict handed down before the career has started. That line is now his background ("Between
+clubs"), and no screen in the flow judges the file at all: `TLManagerStanding` is still there, still
+what the office reads once there is a record to read.

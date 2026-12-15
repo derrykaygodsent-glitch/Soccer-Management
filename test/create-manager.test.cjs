@@ -19,18 +19,20 @@ test('create manager follows the reference sheet', () => {
   assert.ok(entry.includes('<span>Create your</span><em>Manager</em>'), 'the headline is the two line statement from the sheet');
   assert.ok(css.includes('.cv2-rule{'), 'the red rule under the headline exists');
 
-  // Appearance panel: five tabs and a carousel of portraits.
-  for (const tab of ['Preset', 'Face', 'Hair', 'Beard', 'Extras']) assert.ok(entry.includes(`data-tab="${tab.toLowerCase()}"`) || entry.includes(`'${tab.toLowerCase()}','${tab}'`), `${tab} is a tab`);
-  assert.ok(entry.includes('data-entry="cvScroll"'), 'the carousel has arrows');
-  assert.ok(entry.includes('cv2-tick'), 'the chosen look carries the tick');
+  // Appearance panel: the face bank, one real portrait per face, the chosen one ticked.
+  assert.ok(entry.includes('cvFaces()'), 'the panel reads the bank');
+  assert.ok(entry.includes("data-entry=\"cvPickFace\""), 'each face is a choice');
+  assert.ok(entry.includes('class="cv2-facetick"'), 'the chosen face carries the tick');
+  assert.ok(entry.includes('role="radiogroup"'), 'the row is a radio group');
 
   // Left file nav, the personal details panel and the summary.
   for (const label of ['Personal Details', 'Background', 'Manager Profile', 'Personality', 'Life & Interests']) assert.ok(entry.includes(label), `${label} is in the file nav`);
   assert.ok(entry.includes('Profile Summary') && entry.includes("cvSummaryRow('cap','Qualification'"), 'the summary lists qualification, experience, reputation and status');
   assert.ok(entry.includes("cvSummaryRow('team','Starting Status'"), 'the starting status comes from the chosen ambition');
 
-  // The promise bar with Randomise and Continue.
-  assert.ok(entry.includes('data-entry="cvRandom"'), 'Randomise is wired');
+  // The bar walks the file, then continues.
+  assert.ok(entry.includes('data-entry="cvNext"'), 'Next walks the sections');
+  assert.ok(entry.includes('data-entry="cvRandom"'), 'another face is one click away');
   assert.ok(entry.includes('class="cv2-go"') && entry.includes('type="submit"'), 'Continue submits the file');
 
   // Everything still arrives in the same career: name, nation, birth, background.
