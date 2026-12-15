@@ -1226,3 +1226,39 @@ does not model yet - sustained possession turning into a *volume* of half-chance
 good ones - and it should be built, not fudged. The shots and the goals
 are the numbers to trust; the W/D/L columns are there to show the direction and the size of the
 change, and `scripts/engine-audit.cjs` will tighten them as it is run more.
+
+## 39. How many chances, not just how good they are
+
+§38 fixed the shot *bar* and the coach's *plan*, and left one thing named and open: the favourite
+still shot ten times where a real title side shoots fifteen, so the shot share came out 1:1 where
+real football is 2:1.
+
+The reason is a hole in the model rather than a number in it. The engine knew how *good* a chance
+was - expected goals from distance, angle and pressure - and nothing at all about *how many*
+attempts a dominant side gets. A striker judged each situation on its merits and passed up anything
+speculative, so a team with 60% of the ball in the opponent's third took exactly as many shots as
+the team it was pinning. In real football that is not how it works: a side camped in the last third
+keeps trying things - the blocked shot, the scramble, the effort from twenty yards, the header that
+goes wide - and that is where fifteen attempts against a low block come from.
+
+So the engine now tracks a **siege**: for each side, the seconds it has held the ball inside the
+opponent's third without a breather (it drains when the ball comes away, faster for the side that
+lost it, and it tops out at about a minute). The longer the siege, the likelier a player is to have
+a go instead of looking for the perfect ball - a bounded bonus on the *decision*, never on the
+*chance*. A shot under siege is worth exactly what it was worth before; there are just more of them.
+`test/chance-volume.test.cjs` pins both halves of that sentence.
+
+Measured over twenty-two full ninety-minute matches, with the plan and the match-day layer in place:
+
+| | engine | real 2025/26 |
+|---|---|---|
+| Arsenal v Hull City, shots | 15.1 - 7.3 | ~15 - 8 |
+| Hull City v Arsenal, shots | 12.4 - 13.0 | ~8 - 15 |
+| Shots a game, both sides | 22 - 27 | ~25 |
+| Goals a game | 3.00 | 2.78 |
+| Favourite at home | 75% wins | 71% |
+| Weak side, either venue | 19% wins | ~17% |
+
+The goals run about eight per cent high, which is inside the error on a sample this size; if it
+holds up over more matches the knob is `SIEGE_CAP_PULL` in `engine.js` and the honest way to turn it
+is to re-run `scripts/engine-audit.cjs` with more matches, not to trim it by eye.

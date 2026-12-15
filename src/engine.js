@@ -30,6 +30,7 @@
      two or three attempts in ninety minutes, which is not football and is why it could never steal
      a result. Calibrated in scripts/engine-audit.cjs; see docs/integration-plan.md §38. */
   const SHOT_RANGE = 28, SHOT_FLOOR = .068, SHOT_THRESHOLD = .20, SHOT_WEIGHT = .26;
+  const SIEGE_DEPTH = 70, SIEGE_CAP = 45, SIEGE_PULL = .006, SIEGE_CAP_PULL = .16;
 
   const TXT = {
     goal: [
@@ -80,6 +81,11 @@
       this.season = !!opts.lineups;
       this.injuryRnd = this.season ? D.mulberry32(this.seed ^ 0x2e95160b) : null;
       this.possessionTurn = -Infinity;
+      /* Seconds each side has spent holding the ball in the opponent's third, without a breather.
+         A team camped in the last third keeps trying things - the blocked shot, the second ball,
+         the effort from twenty yards - and that is where a title side's fifteen attempts against a
+         low block come from. See SIEGE_* below and docs/integration-plan.md §39. */
+      this.siege = [0, 0];
       this.onSnapshot = opts.onSnapshot || null;
       this.snapEvery = 2; this.snapCount = 0;
       this.events = [];
@@ -787,6 +793,7 @@
         this.t = this.elapsed = this.practiceSeconds; this.phase = 'fulltime';
         this.say('ft', { h:this.shortName(0), a:this.shortName(1), hs:this.teams[0].score, as:this.teams[1].score }, {key:true}); return;
       }
+      this.trackSiege(h);
       const period = this.half - 1;
       if (!this.addedAnnounced[period] && this.t >= 2700) {
         this.addedAnnounced[period] = true;
@@ -1617,6 +1624,9 @@
            standing weight against the pass that was always preferred. Every penalty above still
            applies on top, so a closing defender still turns a shot into a touch-and-go. */
         shot += SHOT_WEIGHT;
+        /* Under sustained pressure a side keeps having a go: the volume comes from the siege, the
+           quality still comes from the chance itself, so this buys attempts, not goals. */
+        shot += Math.min(SIEGE_CAP_PULL, this.siege[p.team] * SIEGE_PULL);
         if (shot > SHOT_THRESHOLD) opts.push({ kind: 'shot', score: shot, first });
       }
       let safeOutlet = 0;
@@ -1710,6 +1720,19 @@
         // A sprint touch stays in the dribbler's lane, not a recorded pass.
         const s = this.speed(p), aimX = clamp(p.x + Math.cos(p.dir) * 3.3, 1, L - 1), aimY = clamp(p.y + Math.sin(p.dir) * 3.3, 1, W - 1);
         this.kick(p, aimX, aimY, { kind: 'carry', technique: 'touch', intended: p }, { arrival: s * .75 });
+      }
+    }
+
+    /* Territory, held. Not possession - pressure: the ball being in the last third, for the same
+       side, for longer than a single move lasts. */
+    trackSiege(h) {
+      const b = this.ball;
+      if (!b) return;
+      const o = b.owner;
+      for (const team of this.teams) {
+        const i = team.idx, depth = team.attackDir > 0 ? b.x : L - b.x;
+        if (o && o.team === i && depth > SIEGE_DEPTH) this.siege[i] = Math.min(SIEGE_CAP, this.siege[i] + h);
+        else this.siege[i] = Math.max(0, this.siege[i] - h * (o && o.team === i ? .35 : .8));
       }
     }
 

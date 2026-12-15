@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="37602326de8fef185810">
+  <meta name="tl-build" content="4e606d15165b29294701">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -22943,6 +22943,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
      two or three attempts in ninety minutes, which is not football and is why it could never steal
      a result. Calibrated in scripts/engine-audit.cjs; see docs/integration-plan.md §38. */
   const SHOT_RANGE = 28, SHOT_FLOOR = .068, SHOT_THRESHOLD = .20, SHOT_WEIGHT = .26;
+  const SIEGE_DEPTH = 70, SIEGE_CAP = 45, SIEGE_PULL = .006, SIEGE_CAP_PULL = .16;
 
   const TXT = {
     goal: [
@@ -22993,6 +22994,11 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
       this.season = !!opts.lineups;
       this.injuryRnd = this.season ? D.mulberry32(this.seed ^ 0x2e95160b) : null;
       this.possessionTurn = -Infinity;
+      /* Seconds each side has spent holding the ball in the opponent's third, without a breather.
+         A team camped in the last third keeps trying things - the blocked shot, the second ball,
+         the effort from twenty yards - and that is where a title side's fifteen attempts against a
+         low block come from. See SIEGE_* below and docs/integration-plan.md §39. */
+      this.siege = [0, 0];
       this.onSnapshot = opts.onSnapshot || null;
       this.snapEvery = 2; this.snapCount = 0;
       this.events = [];
@@ -23700,6 +23706,7 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
         this.t = this.elapsed = this.practiceSeconds; this.phase = 'fulltime';
         this.say('ft', { h:this.shortName(0), a:this.shortName(1), hs:this.teams[0].score, as:this.teams[1].score }, {key:true}); return;
       }
+      this.trackSiege(h);
       const period = this.half - 1;
       if (!this.addedAnnounced[period] && this.t >= 2700) {
         this.addedAnnounced[period] = true;
@@ -24530,6 +24537,9 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
            standing weight against the pass that was always preferred. Every penalty above still
            applies on top, so a closing defender still turns a shot into a touch-and-go. */
         shot += SHOT_WEIGHT;
+        /* Under sustained pressure a side keeps having a go: the volume comes from the siege, the
+           quality still comes from the chance itself, so this buys attempts, not goals. */
+        shot += Math.min(SIEGE_CAP_PULL, this.siege[p.team] * SIEGE_PULL);
         if (shot > SHOT_THRESHOLD) opts.push({ kind: 'shot', score: shot, first });
       }
       let safeOutlet = 0;
@@ -24623,6 +24633,19 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
         // A sprint touch stays in the dribbler's lane, not a recorded pass.
         const s = this.speed(p), aimX = clamp(p.x + Math.cos(p.dir) * 3.3, 1, L - 1), aimY = clamp(p.y + Math.sin(p.dir) * 3.3, 1, W - 1);
         this.kick(p, aimX, aimY, { kind: 'carry', technique: 'touch', intended: p }, { arrival: s * .75 });
+      }
+    }
+
+    /* Territory, held. Not possession - pressure: the ball being in the last third, for the same
+       side, for longer than a single move lasts. */
+    trackSiege(h) {
+      const b = this.ball;
+      if (!b) return;
+      const o = b.owner;
+      for (const team of this.teams) {
+        const i = team.idx, depth = team.attackDir > 0 ? b.x : L - b.x;
+        if (o && o.team === i && depth > SIEGE_DEPTH) this.siege[i] = Math.min(SIEGE_CAP, this.siege[i] + h);
+        else this.siege[i] = Math.max(0, this.siege[i] - h * (o && o.team === i ? .35 : .8));
       }
     }
 
@@ -29766,7 +29789,7 @@ const api={removed,remove,restore,confirm:confirmAction};g.TLCareerFiles=api;if(
 /* Optional manual handoff. No network access until a manager signs in. */
 (function(global){
   'use strict';
-  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"b17ff484dadf395549587f18574b0ca081a1ed95df2da2feb70cf8911f255947"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
+  const config={"url":"https://dainetwhnjeucsyezlgf.supabase.co","key":"sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy","engine":"b8971e5bb31b268cf46bf1fb7008f6ec703c629dc5d7beba345c01ff25b78a73"}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
   const sessionKey='touchline.manager.cloud.tab';
   /* the public board every career writes to on save; read through the game's cache */
   const LADDER='/rest/v1/touchline_leaderboard?select=manager,club,day,season,matches,board_trust&order=day.desc&limit=12';
