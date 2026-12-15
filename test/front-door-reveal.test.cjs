@@ -15,11 +15,14 @@ const entry = fs.readFileSync(path.join(root, 'src', 'career-entry.js'), 'utf8')
 const desk = fs.readFileSync(path.join(root, 'src', 'manager-desk.js'), 'utf8');
 const console_ = fs.readFileSync(path.join(root, 'src', 'console.css'), 'utf8');
 
-test('the ident plays on every arrival, not just the first', () => {
+test('the ident plays whenever the career centre opens, and nowhere else', () => {
   assert.doesNotMatch(entry, /skipIdent/, 'there is no switch that skips the door');
   assert.doesNotMatch(desk, /skipIdent/, 'and nothing asks for one');
   assert.match(entry, /armSplash\(\);\s*\n\s*introTimer=setTimeout\(revealMenu,9500\);/, 'the door arms itself and holds');
-  assert.match(entry, /\n splash\(\);\n\}/, 'opening the career centre always paints the door first');
+  /* A reload of the tab keeps whatever screen of the flow it was on; the centre is the one place
+     that opens at the door, because it is the one place the flow ends. */
+  assert.match(entry, /\n if\(!flowRead\(\)\)splash\(\);\n\}/, 'the door is painted when the tab has nowhere to come back to');
+  assert.match(entry, /if\(id==='menu'\)\{flowClear\(\);return;\}/, 'arriving at the career centre ends the flow, so the next visit starts at the door');
 });
 
 test('Space, Enter or a click anywhere ends the ident', () => {

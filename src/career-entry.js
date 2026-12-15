@@ -65,6 +65,33 @@ function visualChoice(key,title,values,p){const swatches=['#f0c4a3','#c18b66','#
 function chips(key,title,values,p){return `<fieldset class="look-picker look-chips"><legend>${title}</legend><div>${values.map(v=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile"><b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
 function open({panel,slots,enter,create}){let ambition='own',club='',league='',circ={money:'steady',home:'rented',situation:'modest'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
  const start=document.getElementById('careerStart');
+ /* A reload does not send a player back to the splash. The splash belongs to the career centre;
+    every other screen of the flow comes back exactly as it was, on the tab it was already in.
+    sessionStorage is the right scope: a reload of this tab resumes, a new tab starts at the door. */
+ const flowKey='touchline.entry.flow.v2';
+ const flowScreens=['ambitions','clubs','editor','circumstances','confirm','managers','archive','profiles','countries'];
+ function flowClear(){try{sessionStorage.removeItem(flowKey)}catch{}}
+ function flowWrite(id){
+  if(id==='menu'){flowClear();return;}
+  if(!flowScreens.includes(id))return;
+  try{sessionStorage.setItem(flowKey,JSON.stringify({screen:id,step,ambition,club,league,circ,path,p,cvSection,preview}))}catch{}
+ }
+ function flowRead(){
+  let snap=null;
+  try{snap=JSON.parse(sessionStorage.getItem(flowKey)||'null')}catch{}
+  if(!snap||!flowScreens.includes(snap.screen))return false;
+  if(snap.ambition&&AMB.ambition(snap.ambition))ambition=snap.ambition;
+  if(typeof snap.club==='string')club=snap.club;
+  if(snap.league)league=snap.league;
+  if(snap.circ&&typeof snap.circ==='object')circ={...circ,...snap.circ};
+  if(snap.path)path=snap.path;
+  if(snap.p&&typeof snap.p==='object'){p={...snap.p};p.children=[...(p.children||[])];}
+  step=Number.isInteger(snap.step)?snap.step:0;
+  if(snap.cvSection)cvSection=snap.cvSection;
+  if(snap.preview)preview=snap.preview;
+  const screenAt={ambitions:()=>ambitions(),clubs:()=>clubPick(),editor:()=>editor(),circumstances:()=>circumstances(),confirm:()=>confirmScreen(),managers:()=>managerPicker(),archive:()=>archive(),profiles:()=>profiles(),countries:()=>countries()};
+  try{screenAt[snap.screen]();return true}catch{flowClear();return false}
+ }
  /* One caption element for the whole flow. It sits outside the painted panel so a panel with
     overflow hidden (every one of them clips its own photograph) cannot swallow it. */
  const tip=document.createElement('div');
@@ -86,11 +113,16 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
  start.addEventListener('focusout',tipHide);
  start.addEventListener('click',tipHide);
  start.addEventListener('scroll',tipHide,true);
+ /* Typing is the other way a step becomes worth restoring: a name entered here and lost to a
+    reload would be a form that forgot the man's name. Writes are debounced, not per keystroke. */
+ const flowSoon=()=>setTimeout(()=>flowWrite(screen),0);
+ panel.addEventListener('input',flowSoon);
+ panel.addEventListener('change',flowSoon);
  const buttons=document.querySelectorAll('[data-fullscreen]');
  function displayState(){for(const b of buttons){b.hidden=!document.fullscreenEnabled;b.textContent=document.fullscreenElement?'Exit full screen':'Full screen';}}
  displayState();document.addEventListener('fullscreenchange',displayState);
  for(const b of buttons)b.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{b.textContent='Use the new tab link ';}};
- function paint(id,kicker,title,body,opts={}){generation++;revealing=false;screen=id;start.dataset.entry=id;panel.classList.toggle('is-splash',id==='splash');if(id!=='splash')disarmSplash();
+ function paint(id,kicker,title,body,opts={}){generation++;revealing=false;screen=id;flowWrite(id);start.dataset.entry=id;panel.classList.toggle('is-splash',id==='splash');if(id!=='splash')disarmSplash();
   const reduced=g.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(id!=='splash')for(const stale of start.querySelectorAll('.entry-curtain,.entry-wipe'))stale.remove();
   const bar=(id==='splash'||opts.bare)?'':`<header class="entry-bar"><span class="entry-brand">${mark(26)}<span class="entry-brand-type"><b>TOUCHLINE</b><em>26</em></span></span><span class="entry-kicker">${kicker}</span>${id==='menu'?'':button('menu','Main menu','class="entry-ghost"')}</header>`;
@@ -250,7 +282,7 @@ function csFacts(){
  return `<div>${csIcon('cash',19)}<span>Starting Money</span><b data-cs-money>${W.money(missionMoney())}</b></div>
  <div>${csIcon('home',19)}<span>Housing</span><b data-cs-home>${esc(AMB.homeLabel(circ))}</b></div>
  <div>${csIcon('case',19)}<span>Weekly Income</span><b data-cs-weekly>${esc(csWeekly(e))}</b></div>
- <div>${csIcon('cash',19)}<span>Arrears</span><b data-cs-owed>${esc(csOwed(e))}</b></div>
+ <div>${csIcon('alert',19)}<span>Arrears</span><b data-cs-owed>${esc(csOwed(e))}</b></div>
  <div>${csIcon('family',19)}<span>Dependants</span><b>${esc(csDependants())}</b></div>
  <div>${csIcon('whistle',19)}<span>Health</span><b>Fit</b></div>
  <div>${csIcon('pulse',19)}<span>Relationship Status</span><b>${esc(p.marital)}</b></div>
@@ -799,7 +831,7 @@ function cvShufflePerson(who){
   }
   if(n==='money'||n==='home'){circ[n]=v;const arrival=panel.querySelector('[data-arrival]');if(arrival)arrival.textContent=W.money(missionMoney());return;}});
  panel.addEventListener('submit',e=>{e.preventDefault();const form=e.target,status=form.querySelector('[role=status]');
-  if(screen==='confirm'){try{create({...p,path:chosenAmbition().path,ambition:chosenAmbition().id,takeover:chosenAmbition().id==='existing'?club:null,circumstances:{...circ}});}catch(err){status.textContent=err.message;}return;}
+  if(screen==='confirm'){try{create({...p,path:chosenAmbition().path,ambition:chosenAmbition().id,takeover:chosenAmbition().id==='existing'?club:null,circumstances:{...circ}});flowClear();}catch(err){status.textContent=err.message;}return;}
   if(screen==='editor'){const name=form.querySelector('[name=name]');p.age=cvAge();
    if(!String(p.name||'').trim()){status.textContent='Give the manager a name.';name.focus();return;}
    if(!(p.age>=18&&p.age<=90)){status.textContent='Enter a date of birth between the ages of 18 and 90.';const y=form.querySelector('[name=dobY]');if(y)y.focus();return;}
@@ -903,6 +935,6 @@ if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPi
   armSplash();
   introTimer=setTimeout(revealMenu,9500);
  }
- splash();
+ if(!flowRead())splash();
 }
 g.TLCareerEntry={open,portrait,ageLook,expressionOf};})(window);

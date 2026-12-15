@@ -90,3 +90,23 @@ a difficulty.
   screen both mark a profile saved without a career and both can **delete** it, after a question.
   Deleting a profile never touches a career: a career that has started keeps its own copy of its
   manager inside its save, and careers are deleted only from Local saves.
+
+## On a phone, and after a reload
+
+The onboarding is a desktop sheet that had to stop pretending a phone is a wide screen. At 1080px and
+below the columns stack, and the promise bar stops being sticky: it is the last thing on the page
+instead of a translucent strip lying across the panels. At 620px and below the long promise sentence
+and its icon are dropped, and the action becomes a full-width button. The cloud, full screen and new
+tab utilities are hidden everywhere in the flow; they belong to the door and the desk, not to the
+middle of a form. Fact labels are allowed a second line rather than being cut to
+"Relationship Stat...". Both the circumstances and the review scroll their whole content at every
+width, which was checked at 390x844, 768x1024, 1024x768, 1280x800 and 1440x900.
+
+Reloading is now part of the contract. The splash belongs to the career centre: it is the only place
+that opens at the door, because it is where the flow ends. Every other screen of the flow writes
+itself to `sessionStorage` under `touchline.entry.flow.v2` as it paints (and again as the player
+types), carrying the ambition, the club, the league, the circumstances, the path, the manager file and
+the section. On load, `flowRead()` puts all of it back and renders the screen that was open; only when
+there is nothing to come back to does `splash()` run. The scope is the tab: a reload of the tab
+resumes, a new tab starts at the door. Reaching the career centre, or creating the career, clears the
+record, so the next visit begins with the ident.

@@ -679,6 +679,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .cv2 .entry-status{margin:0 var(--pad-r) 0 var(--pad-x)}
 #careerStart[data-entry=editor] .cv2 .entry-status:empty{display:none}
 #careerStart[data-entry=editor] .display-controls{display:none}
+#careerStart:is([data-entry=ambitions],[data-entry=clubs],[data-entry=circumstances],[data-entry=confirm],[data-entry=managers],[data-entry=archive],[data-entry=profiles],[data-entry=countries],[data-entry=preparing]) .display-controls{display:none}
 
 /* The face bank: real portraits, shot the same way, so the row reads as one studio. */
 .cv2-look-count{margin-left:auto;color:#9d8d81;font:600 clamp(9px,1.2vh,11px)/1 var(--ui-font-ui);letter-spacing:.09em;text-transform:uppercase}
@@ -720,11 +721,15 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
  .cv2-nav{flex-direction:row;flex-wrap:wrap}
  .cv2-navbtn{flex:1 1 44%;justify-content:flex-start}
  .cv2-figure{display:none}
- .cv2-foot{position:sticky;bottom:0;z-index:6;flex-wrap:wrap;margin-bottom:0;border-radius:12px 12px 0 0}
+ .cv2-foot{position:static;z-index:auto;flex-wrap:wrap;margin:10px 0 0;border-radius:12px}
  .cv2-baracts{grid-column:2;justify-self:end}
  .cv2-faces{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:620px){
+ /* one button, the width of the screen, at the end of the page */
+ .cv2-foot{justify-content:center;gap:0;padding:10px 12px}
+ .cv2-foot p,.cv2-foot .cv2-footico{display:none}
+ .cv2-foot .cv2-go,.cv2-foot .cs2-go,.cv2-foot .cf2-go{flex:1 1 100%;width:100%;min-width:0}
  .cv2-fields,.cv2-jobs,.cv2-profile{grid-template-columns:1fr}
  .cv2-tile{flex-basis:calc((100% - 16px)/3)}
  .cv2-step{font-size:10px}
@@ -917,6 +922,9 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
  .cs2-diffs{gap:4px}
  .cs2-wrow{grid-template-columns:minmax(0,1fr)}
  .cs2-wlabel{white-space:normal}
+ /* a label is allowed two lines rather than being cut to "Relationship Stat..." */
+ .cs2-facts div{grid-template-columns:auto minmax(0,1.15fr) minmax(0,1fr)}
+ .cs2-facts span{white-space:normal;line-height:1.25}
  .cs2-go{min-width:0;width:100%}
 }
 
