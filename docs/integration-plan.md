@@ -1123,7 +1123,17 @@ node scripts/upset-audit.cjs 200   # the goals model against real football, 38,0
 node scripts/calibrate.cjs 12      # the full match engine, fixture by fixture (slow: ~45s a match)
 ```
 
-Still modelled, and named as such: clubs in countries EA does not publish, the sub-role of a man
-inside his line, and the newest division lists (promotion and relegation for 2026/27 are read by
-`report` but the atlas membership has not yet been rewritten from them — Hull City, Coventry City
-and Ipswich Town are in the real Premier League and Burnley, West Ham and Wolves are not).
+**Divisions move with the season.** `src/world-divisions.json` carries the twenty clubs each
+measured top division actually holds in 2026/27, read from the same database, and `world-atlas.js`
+takes that list as its membership: Hull City, Coventry City and Ipswich Town are in the Premier
+League with their real squads; Burnley, West Ham and Wolves are not. Spain swaps Mallorca, Girona
+and Oviedo for Deportivo, Málaga and Racing Santander; Germany brings Schalke, Paderborn and
+Elversberg up for Wolfsburg, St Pauli and Heidenheim; Italy takes Venezia, Frosinone and Monza in
+for Verona, Cremonese and Pisa; France takes Le Mans and Troyes in for Nantes and Metz. A ground
+whose club went down becomes a town on the map again, and a club that went down keeps its real
+record in `club-strength.json` (`member: false`) — the archive is not edited by relegation.
+
+Still modelled, and named as such: clubs in countries EA does not publish (Ghana, Nigeria, Kenya,
+Egypt, Japan, and the parts of South America whose leagues the mirror does not carry), the sub-role
+of a man inside his line, and the divisions of the nations outside the five measured leagues, whose
+membership is still the 2025/26 list while their squads are current.

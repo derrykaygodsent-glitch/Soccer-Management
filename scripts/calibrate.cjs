@@ -27,12 +27,14 @@ function play(home, away, seed) {
   const m = new E.Match(club(home, 0), club(away, 1), { seed, squads: [squadOf(home), squadOf(away)] });
   m.optimizeXI = D.bestXI;
   m.begin();
-  for (let i = 0; i < 6000 && m.phase !== 'fulltime'; i++) {
+  /* 90 minutes at 40 steps a second: a full match is about 216,000 steps. */
+  for (let i = 0; i < 240000 && m.phase !== 'fulltime'; i++) {
     if (m.phase === 'halftime') m.continueSecondHalf();
     m.step(1 / 40);
   }
   const score = m.teams.map(t => t.score);
-  return [score[0], score[1]];
+  const xg = m.teams.map(t => t.stats?.xG || 0);
+  return { score, xg, stats: m.teams.map(t => ({ shots: t.stats?.shots || 0, onTarget: t.stats?.onTarget || 0 })) };
 }
 
 const fixtures = process.argv.slice(3).length
@@ -40,13 +42,41 @@ const fixtures = process.argv.slice(3).length
   : [['Arsenal', 'Burnley'], ['Burnley', 'Arsenal'], ['Arsenal', 'Manchester City'], ['Chelsea', 'Burnley']];
 const runs = Number(process.argv[2]) || 40;
 
+/* The engine plays 216,000 ticks a match, so a hundred of them is a long night. What it does give
+   cheaply is expected goals: the chance quality each side actually created. From two xG numbers the
+   result distribution follows as two Poisson draws, which is the same arithmetic the league model
+   was calibrated with, so a dozen matches per fixture is enough to see whether the engine is
+   making football or a coronation. */
+function poisson(lambda, k) {
+  let p = Math.exp(-lambda);
+  for (let i = 1; i <= k; i++) p *= lambda / i;
+  return p;
+}
+function fromXg(homeXg, awayXg) {
+  let h = 0, d = 0, a = 0;
+  for (let i = 0; i <= 9; i++) for (let j = 0; j <= 9; j++) {
+    const p = poisson(homeXg, i) * poisson(awayXg, j);
+    if (i > j) h += p; else if (i === j) d += p; else a += p;
+  }
+  return { h, d, a };
+}
+
+const offset = Number(process.env.SEED_OFFSET || 0);
+const results = [];
 for (const [home, away] of fixtures) {
-  let h = 0, d = 0, a = 0, goals = 0;
+  let h = 0, d = 0, a = 0, goals = 0, homeXg = 0, awayXg = 0, shots = 0;
   for (let i = 1; i <= runs; i++) {
-    const [hg, ag] = play(home, away, 900000 + i * 7919);
+    const out = play(home, away, 900000 + offset + i * 7919);
+    const [hg, ag] = out.score;
     goals += hg + ag;
+    homeXg += out.xg[0]; awayXg += out.xg[1];
+    shots += out.stats[0].shots + out.stats[1].shots;
     if (hg > ag) h++; else if (hg === ag) d++; else a++;
   }
   const pct = n => `${Math.round((100 * n) / runs)}%`;
-  console.log(`${home} v ${away}: home ${pct(h)}  draw ${pct(d)}  away ${pct(a)}   ${(goals / runs).toFixed(2)} goals a game`);
+  const model = fromXg(homeXg / runs, awayXg / runs);
+  const line = `${home} v ${away}: home ${pct(h)}  draw ${pct(d)}  away ${pct(a)}   ${(goals / runs).toFixed(2)} goals a game   xG ${(homeXg / runs).toFixed(2)}-${(awayXg / runs).toFixed(2)} (${(shots / runs).toFixed(0)} shots)   from xG: ${Math.round(model.h * 100)}/${Math.round(model.d * 100)}/${Math.round(model.a * 100)}`;
+  console.log(line);
+  results.push({ home, away, h, d, a, runs, goals: goals / runs, xg: [homeXg / runs, awayXg / runs], model });
 }
+if (process.env.JSON) console.log('JSON ' + JSON.stringify(results));

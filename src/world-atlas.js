@@ -65,6 +65,51 @@
     };
   });
 
+  /* The season moves clubs. src/world-divisions.json is written from the current game database by
+     scripts/ea-data.cjs and says which twenty clubs each measured top division actually holds this
+     season, so a promoted side is in the league with its real squad and a relegated one is not.
+     A club the canon has never had is added with the town the file gives it. */
+  const DIVISIONS = (typeof require === 'function' ? require('./world-divisions.json') : (g.TLWorldDivisions || {})) || {};
+  for (const country of countries) {
+    const table = (DIVISIONS.countries || {})[country.code];
+    if (!table || !Array.isArray(table.clubs) || table.clubs.length < 10) continue;
+    const known = new Map(country.members.map(m => [m.name, m]));
+    const byPlace = new Map(country.places.map(p => [placeKey(p.name), p]));
+    const members = [];
+    for (const entry of table.clubs) {
+      const existing = known.get(entry.name);
+      if (existing) { members.push(existing); known.delete(entry.name); continue; }
+      const town = entry.city || entry.name;
+      let place = byPlace.get(placeKey(town));
+      if (!place) {
+        place = { id: country.code + '-' + slug(town), name: town, capital: town === country.capital, club: null };
+        byPlace.set(placeKey(town), place);
+        country.places.push(place);
+      }
+      const member = { id: country.code + '-' + slug(entry.name), name: entry.name, home: place.id };
+      if (!place.club) place.club = member;
+      members.push(member);
+    }
+    if (members.length < 10) continue;
+    country.members = members;
+    /* A ground whose club went down is a town again, not a place with a club that no longer exists. */
+    const hosted = new Map(members.map(m => [m.home, m]));
+    const kept = [], dropped = [];
+    for (const place of country.places) {
+      const member = hosted.get(place.id);
+      if (member) { place.club = member; kept.push(place); }
+      else { place.club = null; dropped.push(place); }
+    }
+    const towns = country.towns.filter(t => !kept.some(p => placeKey(p.name) === placeKey(t.name)));
+    for (const place of dropped) {
+      if (towns.some(t => placeKey(t.name) === placeKey(place.name))) continue;
+      towns.push({ ...place, capital: false, club: null });
+    }
+    country.places = kept;
+    country.towns = towns;
+    country.settlements = kept.concat(towns);
+  }
+
   /* Every nation keeps its own derby, named the way that country names it. */
   const rivalries = [];
   for (const c of countries) {

@@ -333,7 +333,7 @@ for (const country of ATLAS.countries) {
         : Math.round(modelled.level + (r() * 2 - 1) * modelled.spread);
     if (measured && measured[club.name]) {
       const rec = measured[club.name];
-      strengthOut.measured[code][club.name] = { strength, ppg: rec.ppg, lastPos: rec.lastPos, lastSeason: rec.lastSeason, seasons: rec.seasons.length };
+      strengthOut.measured[code][club.name] = { strength, ppg: rec.ppg, lastPos: rec.lastPos, lastSeason: rec.lastSeason, seasons: rec.seasons.length, member: true };
     }
     const real = eaSquad(`${code}:${club.name}`);
     const squad = real || squadFor(code, club.name, strength, seedBase);
@@ -346,6 +346,17 @@ for (const country of ATLAS.countries) {
     });
     clubCount++;
   });
+}
+
+/* A club that is not in this season's division still has its record: the table it earned is real
+   history, and a game that forgot Burnley's 2025/26 because Burnley went down would be a worse
+   archive than the league itself. */
+for (const [code, table] of Object.entries(STRENGTH)) {
+  strengthOut.measured[code] = strengthOut.measured[code] || {};
+  for (const [club, rec] of Object.entries(table)) {
+    if (strengthOut.measured[code][club]) continue;
+    strengthOut.measured[code][club] = { strength: rec.strength, ppg: rec.ppg, lastPos: rec.lastPos, lastSeason: rec.lastSeason, seasons: rec.seasons.length, member: false };
+  }
 }
 
 /* Free agents keep their fictional names: they are the people the game itself invents, and the

@@ -71,7 +71,10 @@ test('the map carries the football towns as well as the grounds: Obuasi, Tamale,
   assert.ok(recognised / total > 0.9, `${recognised} of ${total} towns are in the gazetteer; outside it: ${unknown.join(', ')}`);
   const town = code => atlas.byName[code].towns.map(t => t.name);
   for (const name of ['Obuasi', 'Tamale', 'Cape Coast', 'Sekondi', 'Techiman', 'Bolgatanga']) assert.ok(town('Ghana').includes(name), `Ghana's map names ${name}`);
-  for (const name of ['Norwich', 'Ipswich', 'Hull', 'Oxford', 'Preston', 'Blackpool']) assert.ok(town('England').includes(name), `England's map names ${name}`);
+  for (const name of ['Norwich', 'Oxford', 'Preston', 'Blackpool']) assert.ok(town('England').includes(name), `England's map names ${name}`);
+  /* a town that has been promoted into the league becomes a ground, not a town with no club */
+  const grounds = atlas.byName.England.places.map(p => p.name);
+  for (const name of ['Ipswich', 'Hull', 'Coventry']) assert.ok(grounds.includes(name), `England's map has a ground at ${name}`);
   assert.equal(atlas.byName.Ghana.places.find(p => p.name === 'Obuasi'), undefined, 'Obuasi is a town on the map, not a club city');
   assert.ok(atlas.byName.Ghana.towns.find(t => t.name === 'Obuasi'), 'Obuasi is on the map');
 });

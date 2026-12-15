@@ -82,8 +82,8 @@ test('club strength is read off the real table, season by season', () => {
 });
 
 test('scouting is the only fiction: the ratings follow the real level', () => {
-  assert.ok(ability(squad('Arsenal')) > ability(squad('Burnley')), 'a champion squad rates above a relegated one');
-  assert.ok(ability(squad('Chelsea')) > ability(squad('Wolverhampton Wanderers')), 'and Chelsea above the bottom club');
+  assert.ok(ability(squad('Arsenal')) > ability(squad('Hull City')), 'a title squad rates above a promoted one');
+  assert.ok(ability(squad('Chelsea')) > ability(squad('Coventry City')), 'and Chelsea above the bottom club');
   const keepers = W.rows.filter(r => r[4] === 'GK'), outfield = W.rows.filter(r => r[4] !== 'GK');
   const mean = (rows, key) => rows.reduce((n, r) => n + attr(r, key), 0) / rows.length;
   assert.ok(mean(keepers, 'handling') > mean(outfield, 'handling') + 4, 'keepers are the best handlers');

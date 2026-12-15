@@ -65,7 +65,12 @@ const CLUB_ALIAS = {
   'om': 'Marseille', 'olympique marseille': 'Marseille', 'ol': 'Lyon', 'olympique lyonnais': 'Lyon',
   'losc lille': 'Lille', 'losc': 'Lille', 'stade rennais': 'Rennes', 'rennes': 'Rennes', 'stade brestois': 'Brest',
   'aj auxerre': 'Auxerre', 'le havre': 'Le Havre', 'celta': 'Celta Vigo', 'oviedo': 'Real Oviedo', 'levante': 'Levante',
-  'levante ud': 'Levante', '1. fc koln': 'FC Köln', '1. fc köln': 'FC Köln', 'stade brestois 29': 'Brest', 'le havre ac': 'Le Havre',
+  'rc deportivo': 'Deportivo La Coruña', 'deportivo': 'Deportivo La Coruña', 'málaga cf': 'Málaga', 'malaga cf': 'Málaga',
+  'r. racing club': 'Racing Santander', 'racing club': 'Racing Santander', 'venezia': 'Venezia', 'frosinone': 'Frosinone',
+  'monza': 'Monza', 'fc schalke 04': 'Schalke 04', 'schalke 04': 'Schalke 04', 'sc paderborn 07': 'Paderborn',
+  'sv elversberg': 'Elversberg', 'le mans fc': 'Le Mans', 'estac troyes': 'Troyes', 'troyes': 'Troyes',
+  'paris fc': 'Paris FC', 'ipswich': 'Ipswich Town', 'hull city': 'Hull City', 'coventry city': 'Coventry City',
+  'havre ac': 'Le Havre', 'angers sco': 'Angers', 'levante ud': 'Levante', '1. fc koln': 'FC Köln', '1. fc köln': 'FC Köln', 'stade brestois 29': 'Brest', 'le havre ac': 'Le Havre',
   '1. fsv mainz 05': 'Mainz 05', 'mainz 05': 'Mainz 05', 'fc koln': 'FC Köln', 'koln': 'FC Köln', 'ca osasuna': 'Osasuna',
   'fc bayern münchen': 'Bayern Munich', 'bayern münchen': 'Bayern Munich', 'milano fc': 'Milan', 'lombardia fc': 'Inter',
   'bergamo calcio': 'Atalanta', 'latium': 'Lazio', 'napoli': 'Napoli', 'rome': 'Roma', 'internazionale': 'Inter',
@@ -213,57 +218,133 @@ function atlas() {
   return g.TLWorldAtlas;
 }
 
+/* EA club name -> the clubs this world knows. Three passes: the name itself, a written alias for
+   the clubs EA renames (Milano FC, Lombardia FC, Spurs), then a careful fuzzy pass inside the
+   same country, so "Stade Rennais" finds Rennes without "Real Madrid" finding Real Sociedad. */
+function resolver(A) {
+const byNorm = new Map();
+for (const country of A.countries) for (const member of country.members) byNorm.set(norm(member.name), { country: country.code, name: member.name });
+const canonical = name => norm(name).replace(/^(as|ac|ssc|ss|us|sv|vfb|vfl|tsg|osc|rc|ca|cd|sd|ud|rcd|sl|fc|cf|sc|afc|ol|om|ogc|bk|if|sk)/, '').replace(/(fc|cf|sc|ac|afc|calcio|1900|1909|1913|1899)$/, '');
+const byCanon = new Map();
+for (const country of A.countries) for (const member of country.members) {
+  const key = canonical(member.name);
+  if (!byCanon.has(key)) byCanon.set(key, []);
+  byCanon.get(key).push({ country: country.code, name: member.name });
+}
+const distance = (a, b) => {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return dp[a.length][b.length];
+};
+const resolve = (raw, countryHint) => {
+  const key = String(raw || '').trim();
+  if (!key) return null;
+  const direct = byNorm.get(norm(key));
+  if (direct) return direct;
+  const alias = CLUB_ALIAS[key.toLowerCase()] || CLUB_ALIAS[key.toLowerCase().replace(/\s+(fc|afc|cf|calcio)$/i, '')];
+  if (alias) { const hit = byNorm.get(norm(alias)); if (hit) return hit; }
+  const canon = canonical(key);
+  const exact = byCanon.get(canon);
+  if (exact && exact.length === 1) return exact[0];
+  if (exact && countryHint) { const same = exact.find(c => c.country === countryHint); if (same) return same; }
+  /* fuzzy: at most two edits per ten characters, and never when it is ambiguous */
+  let best = null, bestScore = 0, tied = false;
+  for (const [candidate, clubs] of byCanon) {
+    if (Math.abs(candidate.length - canon.length) > 4 || canon.length < 5) continue;
+    const ratio = 1 - distance(canon, candidate) / Math.max(canon.length, candidate.length);
+    if (ratio < 0.82) continue;
+    const score = ratio + (clubs.some(c => c.country === countryHint) ? 0.1 : 0);
+    if (score > bestScore + 1e-9) { best = clubs[0]; bestScore = score; tied = false; }
+    else if (Math.abs(score - bestScore) < 1e-9) tied = true;
+  }
+  return best && !tied ? best : null;
+};
+  return resolve;
+}
+
+/* The leagues whose 2026/27 membership this world can state as fact, with the city each promoted
+   club plays in. The city is only needed for clubs the world did not already have. */
+const LEAGUE_COUNTRY = {
+  'Premier League': 'ENG', 'LALIGA EA SPORTS': 'ESP', 'Serie A Enilive': 'ITA', 'Bundesliga': 'GER',
+  "Ligue 1 McDonald's": 'FRA', 'Eredivisie': 'NED', 'Liga Portugal': 'POR', 'Trendyol Süper Lig': 'TUR',
+  'Liga BBVA MX': 'MEX', 'Liga do Brasil': 'BRA', 'LPF': 'ARG', 'MLS': 'USA', 'Liga Colombia': 'COL',
+  'ROSHN Saudi League': 'SAU', 'PKO Bank Polski Ekstraklasa': 'POL'
+};
+const DIVISION_COUNTRY = new Set(['ENG', 'ESP', 'ITA', 'GER', 'FRA']);
+const CITY = {
+  'Hull City': 'Hull', 'Coventry City': 'Coventry', 'Ipswich Town': 'Ipswich',
+  'Deportivo La Coruña': 'A Coruña', 'Málaga': 'Málaga', 'Racing Santander': 'Santander',
+  'Venezia': 'Venice', 'Frosinone': 'Frosinone', 'Monza': 'Monza',
+  'Schalke 04': 'Gelsenkirchen', 'Paderborn': 'Paderborn', 'Elversberg': 'Spiesen-Elversberg',
+  'Le Mans': 'Le Mans', 'Troyes': 'Troyes', 'Paris FC': 'Paris',
+  'Hull City': 'Hull', 'Coventry City': 'Coventry', 'Ipswich Town': 'Ipswich', 'Ipswich': 'Ipswich',
+  'Sheffield United': 'Sheffield', 'Sheffield Wednesday': 'Sheffield', 'Norwich City': 'Norwich',
+  'Watford': 'Watford', 'Middlesbrough': 'Middlesbrough', 'Stoke City': 'Stoke-on-Trent',
+  'West Bromwich Albion': 'West Bromwich', 'Swansea City': 'Swansea', 'Cardiff City': 'Cardiff',
+  'Derby County': 'Derby', 'Preston North End': 'Preston', 'Blackburn Rovers': 'Blackburn',
+  'Queens Park Rangers': 'London', 'Millwall': 'London', 'Charlton Athletic': 'London',
+  'Portsmouth': 'Portsmouth', 'Southampton': 'Southampton', 'Leicester City': 'Leicester',
+  'Bristol City': 'Bristol', 'Oxford United': 'Oxford', 'Wrexham': 'Wrexham', 'Lincoln City': 'Lincoln',
+  'Racing Santander': 'Santander', 'Deportivo La Coruña': 'A Coruña', 'Real Zaragoza': 'Zaragoza',
+  'Sporting Gijón': 'Gijón', 'Málaga': 'Málaga', 'Granada': 'Granada', 'Almería': 'Almería',
+  'Cádiz': 'Cádiz', 'Huesca': 'Huesca', 'Mirandés': 'Miranda de Ebro', 'Eibar': 'Eibar',
+  'Castellón': 'Castellón', 'Albacete': 'Albacete', 'Burgos': 'Burgos', 'Córdoba': 'Córdoba',
+  'Elche': 'Elche', 'Getafe': 'Getafe'
+};
+
+/* Which twenty clubs each country's top division actually has this season, ordered as the source
+   lists them. A club the world does not know yet (a promoted side) is added with its city. */
+function divisions(records, A, resolve) {
+  const byLeague = new Map();
+  for (const r of records) {
+    const club = String(r.club || '').trim();
+    if (!club || !r.league) continue;
+    if (!byLeague.has(r.league)) byLeague.set(r.league, new Map());
+    byLeague.get(r.league).set(club, (byLeague.get(r.league).get(club) || 0) + 1);
+  }
+  const countries = {};
+  for (const [league, city, code] of Object.entries(LEAGUE_COUNTRY).map(([league, code]) => [league, null, code])) {
+    const clubs = byLeague.get(league);
+    if (!clubs || clubs.size < 10) continue;
+    const country = A.countries.find(c => c.code === code);
+    if (!country || !DIVISION_COUNTRY.has(code)) continue;
+    /* every club in the country has a town, not just the first club of each town */
+    const townOf = new Map(country.places.map(p => [p.id, p.name]));
+    const cityOf = new Map(country.members.map(m => [m.name, townOf.get(m.home)]).filter(([, town]) => town));
+    const list = [...clubs.entries()].sort((a, b) => b[1] - a[1]).map(([raw]) => {
+      const alias = CLUB_ALIAS[raw.toLowerCase()];
+      const known = resolve(raw, code);
+      const name = alias || (known ? known.name : raw);
+      const town = cityOf.get(name) || CITY[name] || name.replace(/\s+(FC|AFC|CF|SC|AC|City|Town|United|Utd|Club)$/i, '').trim();
+      return { name, city: town, promoted: !cityOf.has(name) };
+    });
+    countries[code] = { league, clubs: list };
+  }
+  return countries;
+}
+
 function build() {
   const file = newestCache();
   if (!file) throw new Error('no FC27 snapshot in data/ea-cache - run: node scripts/ea-data.cjs fetch');
   const { records, snapshot, edition } = load(file);
   const A = atlas();
 
-  /* EA club name -> the clubs this world knows. Three passes: the name itself, a written alias for
-     the clubs EA renames (Milano FC, Lombardia FC, Spurs), then a careful fuzzy pass inside the
-     same country, so "Stade Rennais" finds Rennes without "Real Madrid" finding Real Sociedad. */
-  const byNorm = new Map();
-  for (const country of A.countries) for (const member of country.members) byNorm.set(norm(member.name), { country: country.code, name: member.name });
-  const canonical = name => norm(name).replace(/^(as|ac|ssc|ss|us|sv|vfb|vfl|tsg|osc|rc|ca|cd|sd|ud|rcd|sl|fc|cf|sc|afc|ol|om|ogc|bk|if|sk)/, '').replace(/(fc|cf|sc|ac|afc|calcio|1900|1909|1913|1899)$/, '');
-  const byCanon = new Map();
-  for (const country of A.countries) for (const member of country.members) {
-    const key = canonical(member.name);
-    if (!byCanon.has(key)) byCanon.set(key, []);
-    byCanon.get(key).push({ country: country.code, name: member.name });
-  }
-  const distance = (a, b) => {
-    const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
-    for (let j = 0; j <= b.length; j++) dp[0][j] = j;
-    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    return dp[a.length][b.length];
-  };
-  const resolve = (raw, countryHint) => {
-    const key = String(raw || '').trim();
-    if (!key) return null;
-    const direct = byNorm.get(norm(key));
-    if (direct) return direct;
-    const alias = CLUB_ALIAS[key.toLowerCase()] || CLUB_ALIAS[key.toLowerCase().replace(/\s+(fc|afc|cf|calcio)$/i, '')];
-    if (alias) { const hit = byNorm.get(norm(alias)); if (hit) return hit; }
-    const canon = canonical(key);
-    const exact = byCanon.get(canon);
-    if (exact && exact.length === 1) return exact[0];
-    if (exact && countryHint) { const same = exact.find(c => c.country === countryHint); if (same) return same; }
-    /* fuzzy: at most two edits per ten characters, and never when it is ambiguous */
-    let best = null, bestScore = 0, tied = false;
-    for (const [candidate, clubs] of byCanon) {
-      if (Math.abs(candidate.length - canon.length) > 4 || canon.length < 5) continue;
-      const ratio = 1 - distance(canon, candidate) / Math.max(canon.length, candidate.length);
-      if (ratio < 0.82) continue;
-      const score = ratio + (clubs.some(c => c.country === countryHint) ? 0.1 : 0);
-      if (score > bestScore + 1e-9) { best = clubs[0]; bestScore = score; tied = false; }
-      else if (Math.abs(score - bestScore) < 1e-9) tied = true;
-    }
-    return best && !tied ? best : null;
-  };
+  const resolve = resolver(A);
 
   const clubs = {}, leagues = {}, unmatched = new Map(), playersByClub = new Map();
+  /* A club in a league we can name a country for belongs to that country even if this world has
+     never had it - a promoted side is a real club with a real squad, not an unknown. */
+  const clubOf = r => {
+    const known = resolve(r.club, LEAGUE_COUNTRY[r.league]);
+    if (known) return known;
+    const code = LEAGUE_COUNTRY[r.league];
+    if (!code) return null;
+    const raw = String(r.club || '').trim();
+    return raw ? { country: code, name: CLUB_ALIAS[raw.toLowerCase()] || raw } : null;
+  };
   for (const r of records) {
-    const club = resolve(r.club);
+    const club = clubOf(r);
     if (!club) {
       const name = String(r.club || '').trim();
       if (name) unmatched.set(name, (unmatched.get(name) || 0) + 1);
@@ -319,6 +400,18 @@ function build() {
     if (fs.existsSync(p)) manifest.files[name] = crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex').slice(0, 16);
   }
   fs.writeFileSync(path.join(ROOT, 'src', 'world-version.json'), JSON.stringify(manifest, null, 2));
+
+  /* The divisions the 2026/27 season is actually playing: promotion and relegation applied. */
+  const table = divisions(records, A, resolve);
+  fs.writeFileSync(path.join(ROOT, 'src', 'world-divisions.json'), JSON.stringify({ version, season: '2026/27', source: 'EA Sports FC 27 league membership', countries: table }, null, 1));
+  const moved = [];
+  for (const [code, entry] of Object.entries(table)) {
+    const before = new Set((A.countries.find(c => c.code === code)?.members || []).map(m => m.name));
+    const now = new Set(entry.clubs.map(c => c.name));
+    const promoted = [...now].filter(n => !before.has(n)), relegated = [...before].filter(n => !now.has(n));
+    if (promoted.length || relegated.length) moved.push(`${code}: in ${promoted.join(', ') || '—'} | out ${relegated.join(', ') || '—'}`);
+  }
+  if (moved.length) console.log(`divisions moved:\n  ${moved.join('\n  ')}`);
 
   const size = fs.statSync(target).size;
   console.log(`${version}: ${playerCount} players at ${Object.keys(clubs).length} clubs (${(size / 1024).toFixed(0)} KiB)`);

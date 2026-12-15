@@ -7,6 +7,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const EA = require('../src/ea-players.json');
 const V = require('../src/world-version.json');
+const DIV = require('../src/world-divisions.json');
+const A = require('../src/world-atlas.js');
+const C = require('../src/club-strength.json');
 const W = require('../src/world-players.json');
 const Life = require('../src/manager-life.js');
 require('../src/world-version.js');
@@ -57,9 +60,9 @@ test('nothing invented is left in a club the database covers', () => {
 
 test('a club plays at the level its squad is rated, and the gap is not absurd', () => {
   const level = club => squad(club).reduce((n, p) => n + p.attrs.passing + p.attrs.shooting + p.attrs.tackling + p.attrs.positioning, 0) / (squad(club).length * 4);
-  assert.ok(level('Real Madrid') > level('Burnley'), 'Madrid rate above Burnley');
-  assert.ok(level('Arsenal') > level('Wolverhampton Wanderers'), 'and Arsenal above Wolves');
-  assert.ok(level('Real Madrid') - level('Burnley') < 8, 'but the league is not two different sports');
+  assert.ok(level('Real Madrid') > level('Hull City'), 'Madrid rate above a promoted side');
+  assert.ok(level('Arsenal') > level('Coventry City'), 'and Arsenal above the promoted clubs');
+  assert.ok(level('Real Madrid') - level('Hull City') < 8, 'but the league is not two different sports');
 });
 
 test('the manifest says what the world is and where it came from', () => {
@@ -108,3 +111,39 @@ test('a career is created with its own copy of the squads', () => {
   if (palmer) assert.equal(palmer.ovr, frozen.get(palmer.id)[5], 'the save plays its own ratings');
 });
 const r0 = (map, id) => map.has(id);
+
+test('the divisions are the ones actually playing this season', () => {
+  /* promotion and relegation are facts about this season, not a setting: the 2025/26 twenty is not
+     the 2026/27 twenty, and a promoted side brings its own real squad up with it */
+  const names = code => DIV.countries[code].clubs.map(c => c.name);
+  const england = names('ENG');
+  assert.equal(england.length, 20);
+  for (const up of ['Hull City', 'Coventry City', 'Ipswich Town']) assert.ok(england.includes(up), `${up} went up`);
+  for (const down of ['Burnley', 'West Ham United', 'Wolverhampton Wanderers']) assert.ok(!england.includes(down), `${down} went down`);
+  for (const up of ['Deportivo La Coruña', 'Málaga', 'Racing Santander']) assert.ok(names('ESP').includes(up), `${up} went up in Spain`);
+  for (const up of ['Schalke 04', 'Paderborn', 'Elversberg']) assert.ok(names('GER').includes(up), `${up} went up in Germany`);
+  for (const up of ['Venezia', 'Frosinone', 'Monza']) assert.ok(names('ITA').includes(up), `${up} went up in Italy`);
+  for (const up of ['Le Mans', 'Troyes']) assert.ok(names('FRA').includes(up), `${up} went up in France`);
+
+  /* the atlas plays that list, not the previous one */
+  for (const code of ['ENG', 'ESP', 'ITA', 'GER', 'FRA']) {
+    const country = A.countries.find(r => r.code === code);
+    assert.deepEqual(country.members.map(m => m.name).slice().sort(), names(code).slice().sort(), `${code}: the league is the league`);
+    for (const member of country.members) {
+      assert.equal(A.clubNation[member.name], country.name, `${member.name} is at home in ${country.name}`);
+      assert.ok(country.places.some(p => p.id === member.home), `${member.name} has a ground`);
+    }
+  }
+
+  /* and a promoted club is a real club with real men in it, not a placeholder */
+  for (const [club, country] of [['Hull City', 'England'], ['Schalke 04', 'Germany'], ['Venezia', 'Italy'], ['Troyes', 'France']]) {
+    const rows = squad(club);
+    assert.equal(rows.length, 18, `${club}: a full squad`);
+    assert.ok(rows.every(p => Number.isFinite(p.ovr)), `${club}: with published ratings`);
+  }
+
+  /* a relegated club leaves the league but not the record: its results are still real */
+  assert.equal(squad('Burnley').length, 0, 'Burnley is not in this league');
+  assert.ok(C.measured.ENG.Burnley && C.measured.ENG.Burnley.member === false, 'but its record is kept');
+  assert.equal(C.measured.ENG.Burnley.lastSeason, '2025-26');
+});

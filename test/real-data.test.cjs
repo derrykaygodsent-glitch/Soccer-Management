@@ -100,13 +100,17 @@ test('the squads are the men who played the 2025/26 season', () => {
   assert.ok(withBirth / players > 0.6, 'most of them with a year of birth');
 });
 
-test('the ninety-four real clubs are the game\'s own clubs, spelled the same', () => {
+test('the real clubs are the game\'s own clubs, spelled the same, and the divisions are this season\'s', () => {
   const atlas = require('../src/world-atlas');
+  const D = require('../src/world-divisions.json');
   const byCode = { eng: 'ENG', esp: 'ESP', ita: 'ITA', ger: 'GER', fra: 'FRA' };
   for (const [lg, code] of Object.entries(byCode)) {
     const members = atlas.countries.find(c => c.code === code).members.map(m => m.name);
+    const division = D.countries[code].clubs.map(c => c.name);
+    assert.deepEqual(members.slice().sort(), division.slice().sort(), `${code}: the league is the league that is playing`);
+    /* a club that played the 2025/26 season and is still up is spelled exactly as it was */
     for (const club of Object.keys(S.leagues[lg].clubs)) {
-      assert.ok(members.includes(club), `${club} is a club the world knows`);
+      if (division.includes(club)) assert.ok(members.includes(club), `${club} is a club the world knows, spelled the same`);
     }
   }
 });

@@ -27,7 +27,7 @@ test('a takeover puts the manager in charge of the club that was chosen, mid sea
 });
 
 test('the manager before him was sacked, and the appointment is on the record', () => {
-  const s = W.takeover(made(), 'Chelsea'), bench = s.benches.Chelsea;
+  const s = W.takeover(made(), W.nations.England[4]), bench = s.benches[W.nations.England[4]];
   const sacking = bench.find(b => b.reason === 'Dismissed'), hiring = bench.find(b => b.coach?.id === 'user:' + s.id);
   assert.ok(sacking, 'the dismissal is recorded');
   assert.equal(sacking.coach, null, 'the dugout is empty between the two');
@@ -38,8 +38,8 @@ test('the manager before him was sacked, and the appointment is on the record', 
 });
 
 test('nothing about what he has inherited is written on the badge: it is in the table and the inbox', () => {
-  const s = W.takeover(made(), 'Chelsea'), rows = W.table('England', s.day);
-  const row = rows.find(r => r.name === 'Chelsea');
+  const s = W.takeover(made(), W.nations.England[4]), rows = W.table('England', s.day);
+  const row = rows.find(r => r.name === s.club.name);
   assert.ok(row, 'the club has its own row');
   assert.ok(row.p > 10, 'with the season already played');
   assert.equal(s.club.expectation.rank, row.rank, 'the job brief reads the real table');
@@ -54,7 +54,7 @@ test('nothing about what he has inherited is written on the badge: it is in the 
   assert.ok(!/star|rating|prestige/i.test(press.text), 'no grade is quoted at him');
   const board = s.mail.find(m => m.from === 'Board');
   assert.match(board.text, /dismissed/i);
-  assert.match(board.text, /Chelsea/);
+  assert.ok(board.text.includes(s.club.name), 'the board names the club he is taking over');
 });
 
 test('the board patience is the club\'s own: a title brief buys less rope than a survival one', () => {
