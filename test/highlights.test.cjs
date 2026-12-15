@@ -142,7 +142,10 @@ test('a cut starts at the published clock and cannot include frames from the pre
 test('the same seed and changes on the same tick give identical play under all four policies', () => {
   const n = 40 * 795, changeAt = 40 * 748;
   const simulate = policy => {
-    const m = game(342), scout = new V.Scout(m);
+    /* Seed 400, not 342: this test needs a match with a goal, a throw-in and a restart in it, and
+       the shot bar moved (§38) so the old seed now plays out goalless. The subject of the test is
+       that every playback policy reproduces the same match, not which match it is. */
+    const m = game(400), scout = new V.Scout(m);
     let ticks = 0, seen = 0;
     while (ticks < n) {
       if (ticks === changeAt) {

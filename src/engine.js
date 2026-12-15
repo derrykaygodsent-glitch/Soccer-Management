@@ -23,6 +23,13 @@
   // The 2D model uses player centres. Keep a small level tolerance for a
   // video verdict, and a wider on-field margin for a close, unflagged run.
   const OFFSIDE_LEVEL = .035, OFFSIDE_FLAG = .33, ATTACK_CHECK_WINDOW = 21;
+  /* The bar a chance has to clear to be worth striking. Real sides take twelve to fourteen shots a
+     match and most of them are poor: from range, from a bad angle, with a defender closing. The bar
+     that stood here before (.27 against the same option scoring as a pass) made almost every shot a
+     good one - six a match, one goal in four of them - and left the weaker side of a mismatch with
+     two or three attempts in ninety minutes, which is not football and is why it could never steal
+     a result. Calibrated in scripts/engine-audit.cjs; see docs/integration-plan.md §38. */
+  const SHOT_RANGE = 28, SHOT_FLOOR = .068, SHOT_THRESHOLD = .20, SHOT_WEIGHT = .26;
 
   const TXT = {
     goal: [
@@ -1595,7 +1602,7 @@
       const opts = [];
       let shot = -Infinity;
       const xg = dd < 28 ? this.estimateXG(b.x, b.y, gx, pressure) : 0;
-      if (dd < 26 && xg > .068) {
+      if (dd < SHOT_RANGE && xg > SHOT_FLOOR) {
         const lane = this.laneRisk(b.x, b.y, gx, CY, p.team, 1.5);
         shot = .038 + xg * (1.70 + p.attrs.shooting * .027) + (p.role === 'ST' ? .064 : 0)
           - lane * .43 - clamp((2.05 - pressure) * .10, 0, .14) + intent + p.reading.finish * .47;
@@ -1606,7 +1613,11 @@
         shot -= rush * (first ? .057 : .141) * (1.17 - set * .42);
         if (pressure < 1.12 && dd > 14) shot -= .19;
         if (first && face > .37 && xg > .17 && lane < .39) shot += .142 + rush * .048;
-        if (shot > .27) opts.push({ kind: 'shot', score: shot, first });
+        /* A shot is worth striking more often than this engine used to think, so it carries a
+           standing weight against the pass that was always preferred. Every penalty above still
+           applies on top, so a closing defender still turns a shot into a touch-and-go. */
+        shot += SHOT_WEIGHT;
+        if (shot > SHOT_THRESHOLD) opts.push({ kind: 'shot', score: shot, first });
       }
       let safeOutlet = 0;
       for (const pass of this.passOptions(p, {}, read)) {

@@ -1121,7 +1121,7 @@ node scripts/ea-data.cjs report    # what the file says, and which clubs changed
 node scripts/build-world.cjs       # src/world-players.json + src/club-strength.json
 node scripts/upset-audit.cjs 200   # the goals model against real football, 38,000 simulated fixtures
 node scripts/calibrate.cjs 12      # the full match engine, fixture by fixture (slow: ~45s a match)
-node scripts/engine-audit.cjs 12   # the engine's goals, shots and results, half a match at a time
+node scripts/engine-audit.cjs 12   # the engine's goals, shots and results; MINUTES=90 plays it whole
 ```
 
 **Divisions move with the season.** `src/world-divisions.json` carries the twenty clubs each
@@ -1179,3 +1179,50 @@ What it found, over Arsenal/Hull City and Chelsea/Coventry City in both directio
 So: the league model was already calibrated and stays as it was; the engine has had its home
 disadvantage removed and its afternoon added, and its remaining realism gap is documented with
 numbers rather than papered over.
+
+## 38. The weaker side gets its chances
+
+§37 left one thing open and named it: the engine starved the underdog. Two balanced 4-3-3s and a
+much better side pinned the weaker one for ninety minutes - Arsenal at home to Hull City took
+twenty-one shots to three - so a bottom-six side could never steal anything, while the real thing
+does it about once in six.
+
+Three things were wrong, and all three were measured before anything was changed.
+
+**The shot bar was set for a different game.** A shot only became an option if it scored above .27
+on the same scale as a pass, and it entered that contest carrying every penalty the situation
+deserved. The effect was that the engine took about ten shots a match between both sides (real:
+twenty-five) and converted about one in five (real: one in nine). Every shot was a good shot, and
+the sides that could not manufacture a *good* shot took none at all. The bar is now .20 and every shot
+carries a standing .26 on that same scale, so a speculative effort is a real option:
+
+- Arsenal at home to Hull City: 10.3 shots to 10.5 (was 20.7 to 2.7).
+- Hull City at home to Arsenal: 9.3 to 9.5.
+- Aston Villa v Newcastle United: 15.3 to 11.8.
+- Goals a game, measured over twenty-six full ninety-minute matches: 2.81 (real 2.78).
+
+**The coach sent out the same team against everyone.** The AI's opponent instructions came straight
+from the coach's own style, so a promoted side at the Emirates played its own open game and was
+carved apart. `src/match-plan.js` reads the two teamsheets, measures the gap in rating points, and
+sends out a plan for the opponent in front of it: eight points worse and it defends the box with a
+back five and looks to break; four points worse and it drops a line and presses less without
+changing shape; eight points better and it pushes up. The manager's own instructions are never
+touched - a plan is what the AI does, not what it does to you.
+
+- With the plan, a weak side at home to a strong one wins about one match in five (real: 17%) and
+  the favourite's shot share falls from 7:1 to about 1:1.
+
+**The pitch was not the problem.** An early reading of the numbers suggested the side attacking
+towards one end had an edge; that turned out to be the audit harness handing each team a different
+club style, not the engine. Worth recording, because it is exactly the kind of finding that gets a
+coefficient added to it.
+
+What this does not claim: with six to ten full matches a fixture the result splits carry about ten
+points either way, so the upset rate is measured to roughly ±10%, not to the point. The favourite's
+shot volume is still below real football (ten a match against a deep block, where a real title
+side takes fifteen) and the shot share is flatter than real (1:1 where real football is 2:1), which
+is why the upsets run a little high rather than a little low. The next lever is the one the engine
+does not model yet - sustained possession turning into a *volume* of half-chances rather than a few
+good ones - and it should be built, not fudged. The shots and the goals
+are the numbers to trust; the W/D/L columns are there to show the direction and the size of the
+change, and `scripts/engine-audit.cjs` will tighten them as it is run more.

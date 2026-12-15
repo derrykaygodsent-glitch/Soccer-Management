@@ -20,18 +20,27 @@ const E = require(path.join(ROOT, 'src', 'engine.js'));
 const D = require(path.join(ROOT, 'src', 'data.js'));
 const Life = require(path.join(ROOT, 'src', 'manager-life.js'));
 const Conditions = require(path.join(ROOT, 'src', 'match-conditions.js'));
+const Plan = require(path.join(ROOT, 'src', 'match-plan.js'));
 const COND = process.env.COND !== '0';
 
 const MINUTES = Number(process.env.MINUTES || 30);
 const STEPS = Math.round((MINUTES * 60) / 0.025);
 const squadOf = club => Life.pool.filter(p => p.club === club).map(p => ({ ...p, stats: {} }));
-const club = (name, i) => ({ ...D.CLUBS[i], id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name, short: name, stadium: `${name} Ground` });
+/* One neutral club record for both sides: the same style, the same everything. Only the squads
+   differ, which is the thing being measured. */
+const club = (name, i) => ({
+  ...D.CLUBS[0], id: `audit-${i}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+  name, short: name, stadium: `${name} Ground`, style: 'balanced', rep: 70, primary: '#333', secondary: '#eee'
+});
 
 function play(home, away, seed, key) {
   // The game dresses a fixture for its crowd and its day (src/match-conditions.js); COND=0 strips
   // that off, so the same fixtures can be measured with and without it.
-  const squads = COND ? Conditions.fixture([squadOf(home), squadOf(away)], { key }) : [squadOf(home), squadOf(away)];
-  const m = new E.Match(club(home, 0), club(away, 1), { seed, squads });
+  const raw = [squadOf(home), squadOf(away)];
+  const squads = COND ? Conditions.fixture(raw, { key }) : raw;
+  const rating = raw.map(Plan.strength);
+  const tactics = [0, 1].map(i => Plan.plan('balanced', { self: rating[i], opponent: rating[1 - i] }));
+  const m = new E.Match(club(home, 0), club(away, 1), { seed, squads, homeTactics: tactics[0], awayTactics: tactics[1] });
   m.optimizeXI = D.bestXI;
   m.begin();
   for (let i = 0; i < STEPS && m.phase !== 'fulltime'; i++) {
