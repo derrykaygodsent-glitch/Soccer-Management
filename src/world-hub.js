@@ -185,7 +185,7 @@
     return `<p class="whb-none">${esc(text)}</p>${to ? `<div class="whb-actions"><button type="button" class="whb-btn is-quiet" data-life="go" data-v="${to}">${esc(label || 'Open')}</button></div>` : ''}`;
   }
   function cardHead(title, icon, to) {
-    return `<header class="whb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="whb-link" data-life="go" data-v="${to}" aria-label="${esc(title)} — open">${ico('chevron')}</button>` : ''}</header>`;
+    return `<header class="whb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="whb-link" data-life="go" data-v="${to}" aria-label="${esc(title)}: open">${ico('chevron')}</button>` : ''}</header>`;
   }
 
   /* ---------- overview ---------- */
@@ -361,7 +361,7 @@
         ${cardHead('Transfer wire', 'swap', 'transfers')}
         ${rows.length ? `<table class="whb-table"><thead><tr><th scope="col">Player</th><th scope="col">Move</th><th scope="col">Type</th><th scope="col">Fee</th><th scope="col">Status</th></tr></thead><tbody>${rows.slice(0, 12).map((r) => {
           const player = safe(() => (ctx.pool || []).find((p) => p.id === r.id), null);
-          return `<tr><th scope="row">${esc(r.name || player?.name || 'A player')}</th><td>${esc([r.from, r.to].filter(Boolean).join(' to ') || '—')}</td><td>${esc(r.type || 'Move')}</td><td>${r.fee != null || r.price != null ? money(r.fee != null ? r.fee : r.price) : '—'}</td><td>${esc(r.status || 'Filed')}</td></tr>`;
+          return `<tr><th scope="row">${esc(r.name || player?.name || 'A player')}</th><td>${esc([r.from, r.to].filter(Boolean).join(' to ') || '·')}</td><td>${esc(r.type || 'Move')}</td><td>${r.fee != null || r.price != null ? money(r.fee != null ? r.fee : r.price) : '·'}</td><td>${esc(r.status || 'Filed')}</td></tr>`;
         }).join('')}</tbody></table>` : empty('No transfer has been filed in this career yet. Business appears here as clubs buy, sell and loan.', 'transfers', 'Open transfers')}
       </section>
       <section class="whb-card">

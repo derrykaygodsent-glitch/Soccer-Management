@@ -1,5 +1,5 @@
 /* The reading room: every kind of post gets its own printed presentation.
-   Presentation only — no message state, routing or actions live here.
+   Presentation only: no message state, routing or actions live here.
    Substance comes from TLInboxArticles, which reads the live save. */
 (function (g) {
   'use strict';
@@ -446,7 +446,7 @@
     const bid = H.bid(s, m);
     const status = bid ? (bid.status === 'open' ? 'Awaiting your reply' : String(bid.status || '')) : null;
     const rail = bid
-      ? `<section class="nws-panel nws-status"><h2>Negotiation</h2><dl class="nws-facts"><div><dt>Buying club</dt><dd>${esc(bid.to || '—')}</dd></div><div><dt>Status</dt><dd>${esc(status)}</dd></div></dl></section>`
+      ? `<section class="nws-panel nws-status"><h2>Negotiation</h2><dl class="nws-facts"><div><dt>Buying club</dt><dd>${esc(bid.to || '·')}</dd></div><div><dt>Status</dt><dd>${esc(status)}</dd></div></dl></section>`
       : '';
     return playerStory(s, it, H, 'transfer', {
       section: bid ? 'Incoming bid' : m.topic === 'expiry' ? 'Contracts' : m.topic === 'departure' ? 'Departures' : 'Transfers',
@@ -547,7 +547,7 @@
       <header class="nws-paper-head"><div><strong>Registration office</strong><small>Competition filings</small></div><span class="nws-paper-mark">FILING</span></header>
       <p class="nws-paper-ref">${esc(dayText(m, H))}${m.kit ? ` · ${esc(m.kit)} list` : ''}${m.club ? ` · ${esc(m.club)}` : ''}</p>
       <h1 class="nws-paper-subject">${esc(title)}</h1>
-      <dl class="nws-paper-meta">${m.kit ? `<div><dt>List</dt><dd>${esc(m.kit)}</dd></div>` : ''}<div><dt>Club</dt><dd>${esc(m.club || clubName(s) || '—')}</dd></div>${m.start != null ? `<div><dt>Window</dt><dd>${esc(H.date(m.start))} – ${esc(H.date(m.end))}</dd></div>` : ''}<div><dt>Received</dt><dd>${esc(dayText(m, H))}</dd></div></dl>
+      <dl class="nws-paper-meta">${m.kit ? `<div><dt>List</dt><dd>${esc(m.kit)}</dd></div>` : ''}<div><dt>Club</dt><dd>${esc(m.club || clubName(s) || '·')}</dd></div>${m.start != null ? `<div><dt>Window</dt><dd>${esc(H.date(m.start))} – ${esc(H.date(m.end))}</dd></div>` : ''}<div><dt>Received</dt><dd>${esc(dayText(m, H))}</dd></div></dl>
       <div class="nws-paper-body">${prose(body.length ? body : sentences(m.text), H)}</div>
       ${factList(report.facts, H, 'The filing')}
       ${actions(it)}

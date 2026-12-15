@@ -39,7 +39,8 @@ test('club-founding applications close on their own FA window while submitted he
   let window=FA.foundingWindow(s);
   s.day=window.open;W.activate(s);window=FA.foundingWindow(s);
   a.equal(window.active,true);
-  s.fund=25000;
+  s.fund=FA.terms(s).minimum;
+  s.foundingPapers={nation:s.profile.nation,due:s.day};
   a.deepEqual(FA.blockers(s,form,W.emblems),[]);
   const open=FA.application(s);
   a.match(open,/Club-founding applications are open/);

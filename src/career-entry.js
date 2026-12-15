@@ -187,15 +187,15 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
  function clubNation(){const a=W.atlas;return (a.countries.find(c=>(c.members||[]).some(m=>m.name===club))||{}).name||'';}
  function moneyNation(){return (chosenAmbition().id==='existing'&&clubNation())||p.nation;}
  function missionMoney(){return Math.round(g.TLFASeason.salary(p.nation,W.careers[p.job]||0)*chosenAmbition().cash*AMB.cashFactor(circ));}
- function journeyRail(i){return `<ol class="entry-steps" aria-label="Career setup">${JOURNEY.map((t,n)=>`<li${n===i?' aria-current="step"':''}><small>0${n+1}</small>${t}</li>`).join('')}</ol>`;}
+ function journeyRail(i){return `<ol class="entry-steps" aria-label="Career setup">${JOURNEY.map((t,n)=>`<li${n===i?' aria-current="step"':''}>${t}</li>`).join('')}</ol>`;}
  // Six beginnings, one world. The card is the choice and the tick is the state.
- // The six beginnings, laid out the way the reference asks: a numbered rail across the top,
+ // The six beginnings, laid out the way the reference asks: a progress rail across the top,
  // one row of six cards under a two tone headline, and the promise of a change of path at the foot.
  function ambitions(pick){
   if(pick&&AMB.ambition(pick))ambition=pick;
   const id=chosenAmbition().id;
   const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
-  const chips=stepName.map((name,n)=>`<li${n===0?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true">${n+1}</span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
+  const chips=stepName.map((name,n)=>`<li${n===0?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true"></span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
   paint('ambitions','','',`<div class="entry-ambitions-scene" aria-hidden="true">${art('overlook')}</div>
    <header class="entry-ambition-bar">
     <span class="entry-ambition-brand">${mark(30)}<span><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
@@ -226,7 +226,7 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
  function clubPick(){
   const country=leagueNow();
   const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
-  const chips=stepName.map((name,n)=>`<li${n===0?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true">${n+1}</span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
+  const chips=stepName.map((name,n)=>`<li${n===0?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true"></span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
   paint('clubs','Career setup / Choose a club','Choose the club you will take over',`<div class="entry-ambitions-scene entry-club-scene" aria-hidden="true">${art('club')}</div>
    <header class="entry-ambition-bar">
     <span class="entry-ambition-brand">${mark(30)}<span><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
@@ -311,7 +311,7 @@ function csRoad(){
   ?(hard?'You found the club, so nobody can sack you for a bad month. The founders and the district expect the start you promised them, and every bill is yours.':'You found the club. There is no board to answer to at the start: the founders, the district and the bills are yours.')
   :(hard?'The board appointed you on the strength of your name. That is the trade: a good squad and a short rope. A bad run costs you the dressing room first.':'The board appointed you. They carry the club, the wage bill and the expectation, and they decide how long you get.');
  return `<h2 class="cs2-panel-head">${csIcon('shield',20)}Your Road <i class="cs2-info" data-tip="${esc(own?'Starting your own club: no board above you, and no salary from one either. The founders and the district judge you instead.':'Taking over an existing club: the board above you sets the expectation and can end the job.')}" tabindex="0" role="img" aria-label="What this road means">${cvIcon('info',14)}</i></h2>
- <div class="cs2-road"><b>${esc(chosenAmbition().label)}</b><small>${esc(line)}</small></div>`;
+ <div class="cs2-road"><b>${esc(chosenAmbition().label)}</b><small>${esc(line)}</small>${own?'<small>You can also move abroad to found the club. Open Club founding after your career starts to compare countries and apply to travel.</small>':''}</div>`;
 }
 function csWorld(){
  const places=cvPlaces(p.nation),zone=W.atlas.countries.find(c=>c.name===p.nation)||W.atlas.countries[0];
@@ -365,7 +365,6 @@ function circumstances(){
    <p role="status" class="entry-status"></p>
   </form>
  </div>`,{bare:true,head:false});
- cvScrollHint();
 }
 function csRefresh(){
  /* The country sets the money, so the manager card (which names it) is redrawn with everything else. */
@@ -469,7 +468,6 @@ function confirmScreen(profileSaved){
    <p role="status" class="entry-status"></p>
   </form>
  </div>`,{bare:true,head:false});
- cvScrollHint();
 }
  async function prepare(v,then){path=v;paint('preparing','World office','Opening the world',`<div class="entry-loading">${mark(76)}<p role="status" class="entry-loading-line"></p><progress max="${Object.keys(W.nations).length}" value="0"></progress><small class="entry-loading-note">Every nation builds its own league table before you arrive.</small></div>`);const version=generation,total=Object.keys(W.nations).length;for(const [i,n] of Object.keys(W.nations).entries()){if(generation!==version)return;panel.querySelector('[role=status]').textContent=`Checking the league table in ${n}`;panel.querySelector('.entry-loading-note').textContent=`${i+1} of ${total} football nations ready`;W.table(n,0);panel.querySelector('progress').value=i+1;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}(then||profiles)();}
  const face=x=>`<span class="entry-person-face" aria-hidden="true">${portrait(x.profile,'head')}</span>`;
@@ -480,7 +478,7 @@ function confirmScreen(profileSaved){
  function managerPicker(notice=''){
   const list=savedManagers();
   const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
-  const chips=stepName.map((name,n)=>`<li${n===1?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true">${n+1}</span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
+  const chips=stepName.map((name,n)=>`<li${n===1?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true"></span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
   paint('managers','Manager file / Load a manager','Load a manager',`<div class="entry-ambitions-scene" aria-hidden="true">${art('dressing')}</div>
    <header class="entry-ambition-bar">
     <span class="entry-ambition-brand">${mark(30)}<span><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
@@ -678,11 +676,11 @@ function cvCharacter(){
  return `<div class="cv2-panel-head">${cvIcon('head',20)}Personality</div>
  <div class="cv3-character">
   <section class="cv3-act">
-   <header><small>01 · The job</small><h3>How you carry it</h3></header>
+   <header><h3>How you carry it</h3></header>
    <div class="cv3-quads" role="radiogroup" aria-label="Temperament">${quad}</div>
   </section>
   <section class="cv3-act">
-   <header><small>02 · The microphone</small><h3>How you take the press</h3></header>
+   <header><h3>How you take the press</h3></header>
    <div class="cv3-tones" role="radiogroup" aria-label="Press manner">${seg}</div>
   </section>
   <p class="cv3-footnote">${cvIcon('info',14)} Where you start, not where you end. The press room decides what you become.</p>
@@ -720,7 +718,7 @@ function cvSummary(){const c=cvCountry(p.nation);
 }
 function cvRail(current){
  const items=[['Starting Ambition'],['Create Manager'],['Starting Circumstances'],['Confirm &amp; Start']].map(([t],i)=>[t,i<current?'done':i===current?'active':'next']);
- return `<ol class="cv2-rail" aria-label="Career setup">${items.map(([t,s],i)=>`<li class="cv2-step is-${s}"${s==='active'?' aria-current="step"':''}><span class="cv2-dot">${s==='done'?cvIcon('check',14):i+1}</span>${s==='active'?`<b>${t}</b>`:`<span>${t}</span>`}</li>`).join('<li class="cv2-join" aria-hidden="true"><i></i></li>')}</ol>`;
+ return `<ol class="cv2-rail" aria-label="Career setup">${items.map(([t,s])=>`<li class="cv2-step is-${s}"${s==='active'?' aria-current="step"':''}><span class="cv2-dot" aria-hidden="true">${s==='done'?cvIcon('check',14):''}</span>${s==='active'?`<b>${t}</b>`:`<span>${t}</span>`}</li>`).join('<li class="cv2-join" aria-hidden="true"><i></i></li>')}</ol>`;
 }
 function cvBar(current){
  const steps=[['Starting Ambition'],['Create Manager'],['Starting Circumstances'],['Confirm &amp; Start']];
@@ -750,35 +748,16 @@ function editor(){
    <div class="cv2-body">
     <section class="cv2-intro"><h1><span>Create your</span><em>Manager</em></h1><i class="cv2-rule" aria-hidden="true"></i><p>Identity, background and profile.</p></section>
     <section class="cv2-look" aria-label="Appearance">${cvLookPanel()}</section>
-    <div class="cv2-mid"><nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite"><div class="cv2-scroll">${cvSectionPanel()}</div></section><aside class="cv2-summary">${cvSummary()}</aside></div>
+    <div class="cv2-mid"><nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite"><div class="cv2-scroll" tabindex="0" role="region" aria-label="Manager details">${cvSectionPanel()}</div></section><aside class="cv2-summary">${cvSummary()}</aside></div>
    </div>
    ${cvFoot()}
    <p role="status" class="entry-status"></p>
   </form>
  </div>`,{bare:true,head:false});
- cvScrollHint();
 }
 function cvMid(){
  const mid=panel.querySelector('.cv2-mid');if(!mid)return;
- mid.innerHTML=`<nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite"><div class="cv2-scroll">${cvSectionPanel()}</div></section><aside class="cv2-summary">${cvSummary()}</aside>`;
- cvScrollHint();
-}
-/* A section that is taller than the space it has says so, and moves. The panel scrolls anyway, but a
-   scrollbar you cannot see is not an affordance; this is a button, so it is one. */
-function cvScrollHint(){
- const host=panel.querySelector('.cv2-panel'),box=panel.querySelector('.cv2-scroll');
- if(!host||!box)return;
- host.querySelector('.cv2-more')?.remove();
- const room=()=>box.scrollHeight-box.clientHeight;
- const settle=()=>{if(room()<=8)host.querySelector('.cv2-more')?.remove();};
- if(room()<=8)return;
- const more=document.createElement('button');
- more.type='button';more.className='cv2-more';
- more.innerHTML=`${cvIcon('arrow',13)}<span>More below</span>`;
- more.setAttribute('aria-label','Show the rest of this section');
- more.onclick=()=>{box.scrollBy({top:Math.max(140,Math.round(box.clientHeight*.82)),behavior:'smooth'});setTimeout(settle,460);};
- host.append(more);
- box.addEventListener('scroll',settle,{passive:true});
+ mid.innerHTML=`<nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite"><div class="cv2-scroll" tabindex="0" role="region" aria-label="Manager details">${cvSectionPanel()}</div></section><aside class="cv2-summary">${cvSummary()}</aside>`;
 }
 function cvLookRefresh(){const node=panel.querySelector('.cv2-look');if(node)node.innerHTML=cvLookPanel();}
 function cvFootRefresh(){const node=panel.querySelector('.cv2-foot');if(node){node.outerHTML=cvFoot();}}

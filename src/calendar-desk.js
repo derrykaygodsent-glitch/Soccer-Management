@@ -200,6 +200,10 @@
     licence: ['club', 'FA founding review', 'The association reviews your club', 'scheduled'],
     founding: ['club', 'FA founding review', 'The association reviews your club', 'scheduled'],
     pressConference: ['career', 'Press conference', 'The media room expects you', 'scheduled'],
+    founderClearance: ['career', 'Travel paperwork decision', 'Check your founding relocation file', 'scheduled'],
+    founderDepart: ['career', 'Departure for new home', 'Airport check-in and passport control', 'booked'],
+    founderArrive: ['career', 'Arrival in new country', 'Collect luggage and reach your accommodation', 'booked'],
+    foundingPapers: ['club', 'Founding paperwork ready', 'Your local documents are ready for filing', 'scheduled'],
     flightHome: ['scouting', 'Return flight', 'You fly home from the scouting trip', 'scheduled'],
     friendlyReply: ['football', 'Friendly reply', 'A club answers your friendly request', 'scheduled']
   };
@@ -221,6 +225,8 @@
     if (who) sub = who;
     else if (['application', 'decision', 'founding', 'licence', 'mandate', 'foundersMeeting', 'director'].includes(p.kind))
       sub = String(p.id || '').split('|')[0] || sub;
+    else if (p.kind === 'founderDepart' && s.founderTravel?.depart) sub = g.TLFounderTravel.local(s.founderTravel.depart,s.founderTravel.from)+' local time';
+    else if (p.kind === 'founderArrive' && s.founderTravel?.land) sub = g.TLFounderTravel.local(s.founderTravel.land,s.founderTravel.to)+' local time';
     else if (p.kind === 'flightHome' && p.id) sub = `Back from ${p.id}`;
     return [base[0], base[1], sub, base[3]];
   }

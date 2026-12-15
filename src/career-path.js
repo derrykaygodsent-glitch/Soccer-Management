@@ -97,7 +97,7 @@
       label: () => 'Sit inside the board’s target',
       target: () => 1,
       value: s => (rank(s) && rank(s) <= safe(() => Conf().expectation(s, rank(s), of(s)), 99) && played(s) >= 5 ? 1 : 0),
-      why: s => `board wants ${safe(() => Conf().expectation(s, rank(s), of(s)), '?')}, you are ${rank(s) || 'unplaced'} of ${of(s) || '—'}`,
+      why: s => `board wants ${safe(() => Conf().expectation(s, rank(s), of(s)), '?')}, you are ${rank(s) || 'unplaced'} of ${of(s) || '·'}`,
       family: ['inheritance'],
     },
     topHalf: {
@@ -105,7 +105,7 @@
       label: () => 'Finish a season in the top half',
       target: () => 1,
       value: s => (rank(s) && played(s) >= 4 && rank(s) <= Math.ceil(of(s) / 2) ? 1 : 0),
-      why: s => `${rank(s) || '—'} of ${of(s) || '—'}`,
+      why: s => `${rank(s) || '·'} of ${of(s) || '·'}`,
       family: ['founders', 'inheritance', 'travelling'],
     },
     climb: {
@@ -129,7 +129,7 @@
       label: () => 'Go a month unbeaten',
       target: () => 1,
       value: s => (String(safe(() => Conf().formPoints(s).text, '')).includes('W') && !String(safe(() => Conf().formPoints(s).text, '')).includes('L') ? 1 : 0),
-      why: s => String(safe(() => Conf().formPoints(s).text, '—')),
+      why: s => String(safe(() => Conf().formPoints(s).text, '·')),
       family: ['inheritance', 'founders'],
     },
     wageBill: {

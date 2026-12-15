@@ -1,5 +1,5 @@
 /* The copy desk: turns a message plus the live football world into the extra
-   reporting an article needs. Every figure here is read from the save — the
+   reporting an article needs. Every figure here is read from the save: the
    table, the fixture list, contracts, the squad. Nothing is invented and no
    message is created: this only adds context to a post that already exists. */
 (function (g) {
@@ -73,7 +73,7 @@
   function seasonLine(r) {
     if (!r) return '';
     if (!r.p) return `${r.name} have not played a league match yet.`;
-    return `${r.name} have ${r.pts} point${r.pts === 1 ? '' : 's'} from ${r.p} match${r.p === 1 ? '' : 'es'} — ${r.w} won, ${r.d} drawn, ${r.l} lost, ${r.gs} scored and ${r.gc} conceded.`;
+    return `${r.name} have ${r.pts} point${r.pts === 1 ? '' : 's'} from ${r.p} match${r.p === 1 ? '' : 'es'}: ${r.w} won, ${r.d} drawn, ${r.l} lost, ${r.gs} scored and ${r.gc} conceded.`;
   }
 
   function formLine(r) {
@@ -247,7 +247,7 @@
         ? `${count} are inside the final 90 days; every deal runs to ${date(ends[0])}.`
         : `${count} are inside the final 90 days.`;
     }
-    if (kind === 'transfer' && player && !m.playerId) return `${player.name}, ${player.age}, ${player.pos} — valued at ${money(player.value)}.`;
+    if (kind === 'transfer' && player && !m.playerId) return `${player.name}, ${player.age}, ${player.pos}: valued at ${money(player.value)}.`;
     if (kind === 'career') {
       const club = m.offerClub || m.from, row = rowOf(rows, club);
       if (row?.rank) return `${club} are ${ordinal(row.rank)} in the ${nationOf(s)} table after ${row.p} match${row.p === 1 ? '' : 'es'}.`;

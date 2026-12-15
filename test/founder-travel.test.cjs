@@ -1,0 +1,61 @@
+const test=require('node:test'),a=require('node:assert/strict');
+const W=require('../src/manager-life'),A=require('../src/meridian'),Travel=require('../src/founder-travel'),Rules=require('../src/founding-rules'),F=require('../src/fa-season'),FA=require('../src/fa-hearing'),C=require('../src/currency'),Y=require('../src/season-turnover');
+const start=(nation,id)=>W.create({name:'Ama Mensah',age:30,gender:'Female',nation,homeNation:nation,job:'Community coach',marital:'Single',children:[],face:'Oval',skin:'Brown',path:'found'},id);
+const papers={passport:'yes',permission:'yes',address:'yes'};
+test('the handbook has a documented founding route and distinct paperwork for each playable association',()=>{
+ a.deepEqual(Object.keys(Rules.rules).sort(),A.countries.map(c=>c.name).sort());
+ for(const c of A.countries){
+  const rule=Rules.terms(c.name);a.notEqual(rule.league,c.league);a.ok(rule.fee>0&&rule.days>0&&rule.reserve>0);
+  a.equal(rule.papers.length,2);a.ok(rule.sources.every(link=>link.startsWith('https://')));
+ }
+ a.equal(Rules.get('Ghana').league,'Regional Division Three');
+ a.equal(Rules.get('England').league,'County or local grassroots league');
+ a.match(Rules.get('Japan').papers[0],/KICKOFF/);
+ a.equal(Rules.get('Ghana').minPlayers,18);
+});
+test('a founder in Ghana can fund, clear, book and complete an overseas move on the career calendar',()=>{
+ let s=start('Ghana','founder-relocation');W.activate(s);
+ const q=Travel.quote(s,'England');
+ a.ok(q.flight>0&&q.lodging>0&&q.transfer>0&&q.hours>3);a.equal(Travel.quote(s,'Ghana'),null);
+ a.throws(()=>W.act(s,'founderTravelApply',{to:'England'}),/checklist/);
+ a.throws(()=>W.act({...s,cash:0},'founderTravelApply',{...papers,to:'England'}),/personal wallet/);
+ s.cash=10000;const fund=s.fund=2500;
+ s=W.act(s,'founderTravelApply',{...papers,to:'England'});
+ a.equal(s.cash,10000-q.paperwork);a.equal(s.fund,fund);a.equal(s.profile.nation,'Ghana');
+ a.throws(()=>W.act(s,'founderTravelBook'),/Wait for/);
+ a.throws(()=>W.act(s,'register',{name:'Tide FC',nick:'Tide',emblem:W.emblems[0]}),/finish your move/i);
+ s=JSON.parse(JSON.stringify(s));s.day=s.founderTravel.review-1;s=W.act(s,'advance');
+ a.equal(s.founderTravel.status,'cleared');
+ a.throws(()=>W.act({...s,cash:0},'founderTravelBook'),/cannot cover/);
+ const cash=s.cash;s=W.act(s,'founderTravelBook');
+ a.equal(s.cash,cash-(q.total-q.paperwork));a.equal(s.fund,fund);a.ok(s.founderTravel.land>s.founderTravel.depart);
+ a.match(s.mail[0].text,/Accra.*local time.*London.*local time/);
+ a.throws(()=>W.act(s,'founderTravelCancel'),/unbooked/);
+ const arrival=s.plans.find(p=>p.kind==='founderArrive').due;
+ while(s.day<arrival)s=W.act(s,'advance');
+ a.equal(s.founderTravel.status,'arrived');a.equal(s.profile.nation,'England');a.equal(s.profile.homeNation,'Ghana');a.equal(s.profile.startCity,'London');a.equal(C.get(),'England');a.equal(s.fund,fund);
+ a.equal(FA.terms(s).league,Rules.get('England').league);
+});
+test('new clubs enter the simulated regional draw, not the national top flight',()=>{
+ let s=start('Ghana','founder-entry');const r=FA.terms(s),form={name:'Tide FC',nick:'Tide',emblem:W.emblems[0]};
+ s.day=FA.foundingWindow(s).open;s.foundingPapers={nation:'Ghana',due:s.day};s.fund=r.minimum;
+ s=W.act(s,'register',form);while(s.draft)s=W.act(s,'advance');
+ a.equal(s.club.foundingRoute,'Ghana');
+ const window=F.windowInfo(s,'Ghana');s.day=window.lock;W.activate(s);
+ const all=W.pool.filter(p=>!p.club&&p.nation==='Ghana'),gk=all.find(p=>p.pos==='GK'),out=all.filter(p=>p.pos!=='GK');
+ s.roster=[gk,...out.slice(0,10)].map(p=>p.id);
+ a.throws(()=>W.act(s,'fileEntry'),/18 players/);
+ s.roster=[gk,...out.slice(0,17)].map(p=>p.id);
+ const next=W.act(s,'fileEntry');
+ a.equal(next.entries[window.year].name,form.name);
+ a.equal(F.major(next,'Ghana',window.year),false);
+ a.equal(F.leagueName(next,'Ghana',window.year),'Regional Division Three');
+ const fixtures=F.fixtures(next,'Ghana',window.year);
+ a.equal(fixtures.filter(f=>[f.team,f.host].includes(form.name)).length,10);
+ a.ok(fixtures.every(f=>f.key.endsWith('|regional')&&!['Asante Kotoko','Hearts of Oak'].includes(f.team)));
+ a.equal(F.major(next,'England',Y.season(s.day)),true);
+ next.day=fixtures.find(f=>[f.team,f.host].includes(form.name)).day;W.activate(next);
+ const matchday=require('../src/league-matchday'),fixture=matchday.fixture(next);
+ a.equal(fixture.competition,'Regional Division Three');
+ a.equal(matchday.replay(fixture,next).teams.length,2);
+});

@@ -1,0 +1,41 @@
+# Founding a club abroad
+
+A manager on **Start Your Own Club** can open **Club founding** before registering a club, compare destinations, and relocate. This does not require setting the destination as the manager's original country at character creation.
+
+## The move
+
+1. Pick a destination. The quote gives the capital-to-capital route, household size, preparation time, and an itemised personal cost. It shows the total in both currencies.
+2. File the simulated travel papers: identity documents, permission to live and work or operate the club, and evidence of funds and accommodation. Filing and booking are separate payments. A visitor permission is not treated as permission to operate a club. For example, the [UK's official visitor rules](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-v-visitor) distinguish meetings and other permitted visits from work or running a business.
+3. Wait for the scheduled clearance. Work and save while the paperwork is pending. Cancel before booking if plans change; the paperwork cost is not refunded. An existing club job, outstanding founding application, current scouting trip or locally owned property can prevent a move.
+4. Book and advance the calendar. The itinerary shows check-in, departure and arrival in the relevant time zones. The move changes the local district and wallet display, but keeps the manager's original home country and stored balances. Prepaid temporary accommodation is followed by rent. A local side job or kit stall does not transfer.
+
+Costs and itineraries use game estimates, not airline fares or current immigration fees. The game does not infer real eligibility from the manager's home country. Real passport, transit, dependent, residency, occupational and business requirements vary. The founding trip is distinct from the separate scouting trip and a move for an existing-club appointment.
+
+## Local club rules
+
+The in-game handbook is backed by `src/founding-rules.js`. Each country has a source link, local office, entry route, document preparation, filing fee, minimum reserve and review timing. Fees, processing and dates are game values unless a source is explicitly described. Ghana's fee is modelled on the cited grassroots directive and converted from GH¢10,000 to the nearest game accounting unit; it is not a claim about what a district will currently charge. The documents are simulated without collecting any real identity data.
+
+| Country | First competitive route represented | What makes the local file different |
+| --- | --- | --- |
+| England | County or local grassroots league | County FA and league, officials, ground and insurance |
+| Ghana | Regional Division Three | District to regional to GFA approval, vacancy and incorporated club; 18 players for entry |
+| France | District amateur league | Declared association and district, regional league and FFF affiliation |
+| Germany | District amateur league | Club register, state association through its football district, and ground permission |
+| Spain | Territorial amateur league | Sports entity register and autonomous federation |
+| Italy | Provincial or regional amateur league | FIGC regional committee, founding deed, directors, ground and LND route |
+| Netherlands | KNVB amateur competition | Notarised statutes and multi-team membership preparations |
+| Portugal | Lowest district or regional division | FPF application through the association for the registered office, members and venue |
+| Poland | Regional amateur league | WZPN affiliation leading to PZPN membership, regional licensing |
+| Turkey | Local amateur league | Local competition application and TFF amateur licensing; exact new club admission varies |
+| Brazil | State federation competition | State affiliation before CBF registration |
+| Argentina | Local affiliated league | Nonprofit civil association and local affiliation in the Consejo Federal route; the Buenos Aires direct-affiliation structure is not reproduced |
+| Colombia | Departmental amateur league | Municipal sporting recognition and departmental affiliation, separate from professional membership |
+| Mexico | State amateur competition | State amateur association, distinct from professional FMF affiliation |
+| United States | Local adult amateur league | Local league and USASA state affiliate where applicable; not an automatic route to an MLS place |
+| Japan | Prefectural senior amateur league | Prefectural approval and JFA Category 1 KICKOFF registration |
+| Saudi Arabia | Regional Fourth Division | Ministry of Sport private club licence and SAFF membership |
+| Nigeria | State amateur league | State or FCT FA, corporate paperwork and management structure |
+| Egypt | Regional Fourth Division | Regional league and player registration; the regional new club checklist is a game abstraction |
+| Kenya | County league | Club constitution and registration certificate, FKF membership |
+
+**Registration is not a league place.** Preparing the dossier, filing within the founding window, getting the hearing decision and meeting the squad deadline are separate. The simulation plays one regional competition using fictional community sides instead of inserting the founded club into a real first division. It does not yet simulate each full lower-league pyramid, promotion to the top flight, local variations in available places, every team an association might require, or the complete corporate history of existing clubs. Existing club careers and already licensed legacy founders retain their original competition rules.

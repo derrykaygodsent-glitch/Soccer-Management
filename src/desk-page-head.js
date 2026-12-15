@@ -18,7 +18,7 @@
     create: {
       kicker: 'CLUB / FOUNDING',
       title: 'Club founding',
-      sub: 'Register a club, meet the founders panel and enter the league.'
+      sub: 'Choose where to build your club, prepare the paperwork and apply to a local league.'
     },
     personal: {
       kicker: 'LIFE / MONEY',

@@ -225,7 +225,7 @@
   function clubCard(ctx) {
     return `<article class="ast-card ast-balance is-club">
       <div class="ast-band" aria-hidden="true">${art('quayside')}</div>
-      ${head(`Club Assets <em>— ${esc(ctx.clubName)}</em>`, 'shield')}
+      ${head(`Club Assets <em> · ${esc(ctx.clubName)}</em>`, 'shield')}
       <div class="ast-balance-main">
         <b class="ast-huge">${money(ctx.clubTotal)}</b>
         <p class="ast-delta">${deltaChip(ctx.clubDelta, 'received')}</p>
@@ -544,7 +544,7 @@
           ${head('Other assets and liabilities', 'key')}
           <ul class="ast-other">
             <li><span class="ast-perf-ico">${ico('wallet')}</span><span class="ast-perf-label">Household reserve<small>Savings set aside from your wallet</small></span><b>${money(ctx.household.reserve)}</b></li>
-            <li><span class="ast-perf-ico">${ico('home')}</span><span class="ast-perf-label">Home contents and keys<small>Not valued separately</small></span><b>—</b></li>
+            <li><span class="ast-perf-ico">${ico('home')}</span><span class="ast-perf-label">Home contents and keys<small>Not valued separately</small></span><b>·</b></li>
             <li><span class="ast-perf-ico">${ico('shield')}</span><span class="ast-perf-label">Club estate estimate<small>Ground and squad, not cash</small></span><b>${money(ctx.clubTotal)}</b></li>
             <li><span class="ast-perf-ico">${ico('info')}</span><span class="ast-perf-label">Personal loan<small>${ctx.loan ? 'Outstanding balance' : 'No loan open'}</small></span><b class="${ctx.loan ? 'is-bad' : ''}">${ctx.loan ? '−' + money(ctx.loan.balance) : money(0)}</b></li>
           </ul>

@@ -109,7 +109,7 @@
       <header class="chb-card-head"><h3>${ico('shirt')}Colours</h3></header>
       <div class="chb-kit-body">${shirtArt(k)}
         <div class="chb-kit-text">
-          <p class="chb-kit-note">${esc(where)} — the badge, the shirts and the shorts all come from these two.</p>
+          <p class="chb-kit-note">${esc(where)}: the badge, the shirts and the shorts all come from these two.</p>
           <p class="chb-kit-sw">${swatch(k.shirt, 'Shirt')}${swatch(k.shorts, 'Shorts')}${swatch(k.socks, 'Socks')}${swatch(k.collar, 'Collar')}</p>
         </div>
       </div>
@@ -170,7 +170,7 @@
     if (ctx.row && ctx.target) {
       const inside = ctx.row.rank <= ctx.target;
       score += inside ? 22 : ctx.row.rank <= ctx.target + 3 ? 6 : -8;
-      lines.push({ tone: inside ? 'good' : 'warn', text: inside ? `${ordinal(ctx.row.rank)} in the league — inside the top-${ctx.target} the board asked for` : `${ordinal(ctx.row.rank)} in the league — the board asked for a top-${ctx.target} finish` });
+      lines.push({ tone: inside ? 'good' : 'warn', text: inside ? `${ordinal(ctx.row.rank)} in the league: inside the top-${ctx.target} the board asked for` : `${ordinal(ctx.row.rank)} in the league: the board asked for a top-${ctx.target} finish` });
     } else if (ctx.row) {
       score += 4;
       lines.push({ tone: 'info', text: `${ordinal(ctx.row.rank)} after ${ctx.row.p} matches, with no league target on file` });
@@ -180,10 +180,10 @@
     const fund = Number(ctx.fundNow || 0);
     if (fund >= ctx.reserve) {
       score += 12;
-      lines.push({ tone: 'good', text: `${money(fund)} in the club account — ${money(fund - ctx.reserve)} above the board's reserve` });
+      lines.push({ tone: 'good', text: `${money(fund)} in the club account: ${money(fund - ctx.reserve)} above the board's reserve` });
     } else {
       score -= 16;
-      lines.push({ tone: 'warn', text: `${money(fund)} in the club account — ${money(ctx.reserve - fund)} short of the board's reserve` });
+      lines.push({ tone: 'warn', text: `${money(fund)} in the club account: ${money(ctx.reserve - fund)} short of the board's reserve` });
     }
     if (ctx.last.length >= 3) {
       const ratio = ctx.formPoints / (ctx.last.length * 3);
@@ -195,7 +195,7 @@
     if (ctx.wages > 0) {
       const weeks = ctx.wages ? Math.floor(fund / ctx.wages) : 0;
       if (weeks >= 8) score += 6; else if (weeks < 4) score -= 10;
-      lines.push({ tone: weeks >= 8 ? 'good' : weeks >= 4 ? 'info' : 'warn', text: `${money(ctx.wages)} a week in wages — ${weeks} weeks covered by the current balance` });
+      lines.push({ tone: weeks >= 8 ? 'good' : weeks >= 4 ? 'info' : 'warn', text: `${money(ctx.wages)} a week in wages: ${weeks} weeks covered by the current balance` });
     }
     score = clamp(score, 5, 96);
     return { score, mood: score >= 70 ? 'pleased' : score >= 50 ? 'steady' : 'concerned', lines: lines.slice(0, 4) };
@@ -234,7 +234,7 @@
     return `<span class="chb-crest${size === 'lg' ? ' is-lg' : ''}" aria-hidden="true">${art}</span>`;
   }
   function cardHead(title, icon, to) {
-    return `<header class="chb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="chb-link" data-life="go" data-v="${to}" aria-label="${esc(title)} — open">${ico('chevron')}</button>` : ''}</header>`;
+    return `<header class="chb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="chb-link" data-life="go" data-v="${to}" aria-label="${esc(title)}: open">${ico('chevron')}</button>` : ''}</header>`;
   }
   function bar(pct, segs) {
     if (segs) return `<span class="chb-segs" role="img" aria-label="${Math.round(pct)} percent">${Array.from({ length: 10 }, (_, i) => `<i data-on="${i < Math.round(pct / 10) ? 1 : 0}"></i>`).join('')}</span>`;

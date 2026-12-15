@@ -39,7 +39,7 @@
       return { points, played: marks.length, text: marks.join(' ') };
     }
     const list = results(s);
-    if (!list.length) return { points: 0, played: 0, text: '—' };
+    if (!list.length) return { points: 0, played: 0, text: '·' };
     const marks = list.map(([us, them]) => (us > them ? 'W' : us === them ? 'D' : 'L'));
     const points = marks.reduce((n, m) => n + (m === 'W' ? 3 : m === 'D' ? 1 : 0), 0);
     return { points, played: marks.length, text: marks.join(' ') };

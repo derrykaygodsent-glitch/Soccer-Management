@@ -114,7 +114,7 @@
     return `<span class="lhb-bar" data-tone="${tone || 'good'}"><i style="width:${p}%"></i></span><b class="lhb-pct">${p}%</b>`;
   }
   function cardHead(title, icon, to) {
-    return `<header class="lhb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="lhb-link" data-life="go" data-v="${to}" aria-label="${esc(title)} — open">${ico('chevron')}</button>` : ''}</header>`;
+    return `<header class="lhb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="lhb-link" data-life="go" data-v="${to}" aria-label="${esc(title)}: open">${ico('chevron')}</button>` : ''}</header>`;
   }
   function empty(text, to, label) {
     return `<p class="lhb-none">${esc(text)}</p>${to ? `<div class="lhb-actions"><button type="button" class="lhb-btn is-quiet" data-life="go" data-v="${to}">${esc(label || 'Open')}</button></div>` : ''}`;
@@ -294,7 +294,7 @@
       </section>
       <section class="lhb-card">
         ${cardHead('Children', 'users', 'household')}
-        ${kids.length ? `<ul class="lhb-line-list">${kids.map((k) => `<li><span>${esc(k.name)} · age ${safe(() => g.TLFamilyPaths.age(k, s.day), '—')}</span><b>${esc(k.path || 'Growing up')}</b></li>`).join('')}</ul>` : empty('No children in this household yet.', 'household', 'Open family paths')}
+        ${kids.length ? `<ul class="lhb-line-list">${kids.map((k) => `<li><span>${esc(k.name)} · age ${safe(() => g.TLFamilyPaths.age(k, s.day), '·')}</span><b>${esc(k.path || 'Growing up')}</b></li>`).join('')}</ul>` : empty('No children in this household yet.', 'household', 'Open family paths')}
       </section>
       <section class="lhb-card lhb-wide">
         ${cardHead('This week together', 'calendar', 'day')}
@@ -380,7 +380,7 @@
     return `<div class="lhb-grid lhb-grid-2">
       <section class="lhb-card lhb-wide">
         ${cardHead('Personal Goals', 'target')}
-        <p class="lhb-note">Targets read from your own record — the board's promise, your home, your reserve and your household. Nothing here is invented.</p>
+        <p class="lhb-note">Targets read from your own record: the board's promise, your home, your reserve and your household. Nothing here is invented.</p>
         <ul class="lhb-goal-list is-rows">${list.map((x) => `<li data-done="${x.done ? 1 : 0}"><span class="lhb-tick">${ico(x.done ? 'check' : 'dot')}</span><span class="lhb-goal-copy"><b>${esc(x.title)}</b><small>${esc(x.note)}</small></span><button type="button" class="lhb-btn is-quiet" data-life="go" data-v="${x.to}">Open</button></li>`).join('')}</ul>
       </section>
       <section class="lhb-card">

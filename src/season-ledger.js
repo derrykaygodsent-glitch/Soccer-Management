@@ -20,7 +20,7 @@
     const out = {
       day: s.day, season: null, club: s.club?.name || null, nation: null,
       table: { rank: null, of: 0, played: 0, won: 0, drawn: 0, lost: 0, gd: 0, points: 0 },
-      form: { text: '—', points: 0, played: 0 },
+      form: { text: '·', points: 0, played: 0 },
       money: { fund: Math.round(s.fund || 0), moneyIn: 0, moneyOut: 0, net: 0, lines: {} },
       contracts: { total: 0, bill: 0, expiring: [] },
       wages: { budget: 0, committed: 0, over: 0, pct: 0, actual: 0, status: 'Within budget', tone: 'ok' },
@@ -70,10 +70,10 @@
     const l = ledger(s);
     const money = n => W().money(n);
     const lines = [
-      `${l.club} sit ${l.table.rank || '—'} of ${l.table.of || '—'} on ${l.table.points} points after ${l.table.played} matches (${l.form.text}).`,
+      `${l.club} sit ${l.table.rank || '·'} of ${l.table.of || '·'} on ${l.table.points} points after ${l.table.played} matches (${l.form.text}).`,
       `Money: ${money(l.money.fund)} in the account, ${money(l.money.moneyIn)} in (gate ${money(l.money.lines.gate || 0)}, prize ${money(l.money.lines.prize || 0)}) and ${money(l.money.moneyOut)} out (wages ${money(l.money.lines.wages || 0)}, upkeep ${money(l.money.lines.upkeep || 0)}).`,
       `${l.contracts.total} contracts, ${money(l.contracts.bill)} a week. ${l.contracts.expiring.length} in the final 90 days.`,
-      l.wages.budget > 0 ? `Wages: ${money(l.wages.committed)} a week against the board's ${money(l.wages.budget)} budget — ${l.wages.status.toLowerCase()}${l.wages.over > 0 ? `, ${money(l.wages.over)} a week over` : ''}.` : '',
+      l.wages.budget > 0 ? `Wages: ${money(l.wages.committed)} a week against the board's ${money(l.wages.budget)} budget: ${l.wages.status.toLowerCase()}${l.wages.over > 0 ? `, ${money(l.wages.over)} a week over` : ''}.` : '',
       `Board ${l.board.trust} (${l.board.status}), supporters ${l.board.supporters}, dressing room ${l.board.dressing}.`,
     ];
     if (l.lastSeason) lines.push(`Last season: finished ${l.lastSeason.rank} of ${l.lastSeason.of} (${l.lastSeason.year - 1}/${String(l.lastSeason.year).slice(-2)}), prize money ${money(l.lastSeason.prize)}.`);

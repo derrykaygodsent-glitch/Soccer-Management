@@ -195,6 +195,10 @@
     let urgent = null;
     try { urgent = g.TLGuide.decision(s, g.TLCareerClock?.matchday); } catch { urgent = null; }
     if (urgent) add(urgent[1], urgent[3], urgent[2]);
+    if (!club && s.profile?.path === 'found') {
+      const move=s.founderTravel;
+      add(move && move.status !== 'arrived' ? 'Check your founding relocation' : 'Explore club founding at home or abroad', 'create', 'See local rules and plan a move');
+    }
     try {
       const counts = g.TLDeskAttention.badges(s, 'home').counts || {};
       if (counts.inbox) add(`Read the board's mail (${counts.inbox})`, 'inbox', 'Unread in the office inbox');

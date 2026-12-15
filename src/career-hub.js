@@ -113,7 +113,7 @@
     const line = safe(() => W().table(ctx.nation, s.day).find((r) => r.name === s.club.name), null);
     const venue = safe(() => g.TLEstate.venue(s), null);
     const rows = [
-      { label: 'League target', met: !!(line && line.rank && promise.target && line.rank <= promise.target), note: line && line.rank ? `${line.rank}${line.rank === 1 ? 'st' : line.rank === 2 ? 'nd' : line.rank === 3 ? 'rd' : 'th'} · board target top ${promise.target || '—'}` : 'Awaiting league entry' },
+      { label: 'League target', met: !!(line && line.rank && promise.target && line.rank <= promise.target), note: line && line.rank ? `${line.rank}${line.rank === 1 ? 'st' : line.rank === 2 ? 'nd' : line.rank === 3 ? 'rd' : 'th'} · board target top ${promise.target || '·'}` : 'Awaiting league entry' },
       { label: 'Club reserve', met: (s.fund || 0) >= (promise.reserve || 0), note: `${money(s.fund || 0)} of ${money(promise.reserve || 0)} promised` },
       { label: 'Squad size', met: (s.roster || []).length >= 11, note: `${(s.roster || []).length} registered players` },
       { label: 'Home ground', met: !!venue, note: venue ? venue.name : 'No ground on file' }
@@ -198,7 +198,7 @@
       mark: owner || founded ? 'check' : s.draft ? 'clock' : 'dot',
       tone: owner || founded ? 'done' : s.draft ? 'open' : 'idle',
       title: 'Club founding charter',
-      note: owner ? `${esc(s.club.name)} · founded ${s.club.founded || '—'}` : founded ? 'Approved by the national FA' : s.draft ? `${esc(s.draft.name)} · hearing pending` : 'No founding file on record',
+      note: owner ? `${esc(s.club.name)} · founded ${s.club.founded || '·'}` : founded ? 'Approved by the national FA' : s.draft ? `${esc(s.draft.name)} · hearing pending` : 'No founding file on record',
       state: owner || founded ? 'Completed' : s.draft ? 'In review' : 'Not started'
     });
     const venue = safe(() => g.TLEstate.venue(s), null);
@@ -482,7 +482,7 @@
       ${crest({ name: v.club })}
       <div class="crh-vacancy-copy">
         <b>${esc(v.club)}</b>
-        <small>${esc(v.nation)} · board target top ${v.offer ? v.offer.target : '—'} · appointment budget ${v.offer ? money(v.offer.budget) : '—'}</small>
+        <small>${esc(v.nation)} · board target top ${v.offer ? v.offer.target : '·'} · appointment budget ${v.offer ? money(v.offer.budget) : '·'}</small>
       </div>
       ${s.club ? chip('In post', 'idle') : founderGate(s) ? chip('Found first', 'idle') : `<button type="button" class="crh-btn" data-life="apply" data-v="${esc(v.club)}">Apply</button>`}
     </li>`).join('');

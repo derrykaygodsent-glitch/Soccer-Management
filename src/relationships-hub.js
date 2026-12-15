@@ -45,7 +45,7 @@
   function hash(str) { let h = 0; const s = String(str || ''); for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
   function kidAge(s, kid) {
     const born = Number(kid.born);
-    if (!Number.isFinite(born)) return '—';
+    if (!Number.isFinite(born)) return '·';
     return Math.max(0, Math.floor(((s.day || 0) - born) / 365));
   }
   function moodOf(trust) {
@@ -120,7 +120,7 @@
       list.push({
         id, name: p.name || 'Local contact', role: `${p.status || 'In touch'} · ${p.town || 'District'}`, group: 'friends',
         pct: clamp(50 + trust * 8, 0, 100), metric: 'Trust', tone: trust >= 3 ? 'good' : trust >= 0 ? 'mid' : 'low',
-        facts: [['Town', p.town || '—'], ['Status', p.status || 'In touch'], ['Place', p.place || '—']],
+        facts: [['Town', p.town || '·'], ['Status', p.status || 'In touch'], ['Place', p.place || '·']],
         bio: trust < 0 ? 'A promise went past its deadline. Trust has to be rebuilt in person.' : 'A local contact kept in the district notebook. Pick the next step up in person.',
         log: (p.log || []).map(([day, text]) => ({ day, text }))
       });
@@ -139,7 +139,7 @@
       list.push({
         id: 'board', name: 'The board', role: s.club.board || 'Elected directors', group: 'colleagues',
         pct: clamp((() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (media.boardTrust || 50), 0, 100), metric: 'Confidence', tone: ((() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (media.boardTrust || 50)) >= 60 ? 'good' : 'mid',
-        facts: [['Board', s.club.owner ? 'Founders’ committee' : (s.club.board || 'Elected directors')], ['Confidence', `${(() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (media.boardTrust || 50)} of 100`], ['Mandate', s.club.promise && s.club.promise.answer ? s.club.promise.answer : '—']],
+        facts: [['Board', s.club.owner ? 'Founders’ committee' : (s.club.board || 'Elected directors')], ['Confidence', `${(() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (media.boardTrust || 50)} of 100`], ['Mandate', s.club.promise && s.club.promise.answer ? s.club.promise.answer : '·']],
         bio: `The board holds the mandate: ${s.club.promise && s.club.promise.target ? `top ${s.club.promise.target} this season` : 'targets reviewed each month'}. Confidence moves with results and promises kept.`,
         log: []
       });

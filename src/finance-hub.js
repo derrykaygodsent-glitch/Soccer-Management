@@ -272,7 +272,7 @@
       ${club ? `<div class="fnh-band" aria-hidden="true">${art('floodlights')}</div>` : ''}
       <header class="fnh-balance-head">
         <span class="fnh-mark">${ico(club ? 'shield' : 'wallet')}</span>
-        <h3>${club ? `Club Finance <em>— ${esc(ctx.clubName)}</em>` : 'Personal Finance'}</h3>
+        <h3>${club ? `Club Finance <em> · ${esc(ctx.clubName)}</em>` : 'Personal Finance'}</h3>
       </header>
       <div class="fnh-balance-main">
         <div>
@@ -379,7 +379,7 @@
     return `<article class="fnh-card fnh-season">
       <header class="fnh-card-head"><h3>Season ${esc(String(L.season || ''))}</h3><small>${esc(L.club)}${L.nation ? ' · ' + esc(L.nation) : ''}</small></header>
       <ul class="fnh-season-facts">
-        ${line('League position', L.table.rank ? `${L.table.rank} of ${L.table.of}` : '—', `${L.table.points} points from ${L.table.played}`)}
+        ${line('League position', L.table.rank ? `${L.table.rank} of ${L.table.of}` : '·', `${L.table.points} points from ${L.table.played}`)}
         ${line('Form', esc(form), L.form.played ? `${L.form.points} of ${L.form.played * 3} points` : '')}
         ${line('Gate receipts this season', money(L.money.lines.gate || 0), `${money(L.money.lines.wages || 0)} paid in wages`)}
         ${line('Board confidence', `${L.board.trust}`, esc(L.board.status))}

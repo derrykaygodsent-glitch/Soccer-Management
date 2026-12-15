@@ -195,8 +195,8 @@
     }
     if (view.tab === 'contract') {
       return `<dl class="sqd-facts">
-        ${[['Weekly wage', c ? money(c.wage) : 'No agreed terms'], ['Contract expires', termOf(s, p)], ['Signing bonus', c && c.bonus ? money(c.bonus) : '—'],
-          ['Agreed term', c && c.term ? `${c.term} days` : '—'], ['In arrears', c && c.arrears ? money(c.arrears) : 'Clear'],
+        ${[['Weekly wage', c ? money(c.wage) : 'No agreed terms'], ['Contract expires', termOf(s, p)], ['Signing bonus', c && c.bonus ? money(c.bonus) : '·'],
+          ['Agreed term', c && c.term ? `${c.term} days` : '·'], ['In arrears', c && c.arrears ? money(c.arrears) : 'Clear'],
           ['Status', c ? (c.arrears ? 'Payment due' : 'Paid up to date') : 'On trial terms']]
           .map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('')}
       </dl>

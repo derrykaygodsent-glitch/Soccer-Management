@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="53ed0a3d61547f3ba335">
+  <meta name="tl-build" content="61856bc4b1cb40392319">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -8932,7 +8932,7 @@ summary,
 .cv2-arrow{flex:none;display:grid;place-items:center;width:clamp(18px,2.2vw,26px);padding:0;border:0;background:none;color:#f6ece3;opacity:.9}
 .cv2-arrow:hover{opacity:1;color:#fff}
 
-.cv2-mid{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:clamp(146px,14vw,208px) minmax(0,1fr) clamp(206px,23.4vw,356px);gap:clamp(8px,1.1vw,18px);min-height:0;align-content:center;align-items:start}
+.cv2-mid{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:clamp(146px,14vw,208px) minmax(0,1fr) clamp(206px,23.4vw,356px);gap:clamp(8px,1.1vw,18px);min-height:0;align-content:stretch;align-items:start;grid-template-rows:minmax(0,1fr)}
 .cv2-nav{display:flex;flex-direction:column;gap:clamp(4px,.8vh,8px);min-width:0}
 .cv2-navbtn{display:flex;align-items:center;gap:clamp(7px,.9vw,12px);padding:0 clamp(8px,1vw,14px);height:clamp(34px,5.6vh,56px);border-radius:10px;border:1px solid #ffffff1a;background:#0d0a0ac2;color:#efe4db;font:600 clamp(10.5px,1.5vh,15px)/1.2 var(--ui-font-ui);text-align:left;transition:background .18s,border-color .18s,color .18s}
 .cv2-navbtn:hover{border-color:#ffffff33;background:#171213;color:#fff}
@@ -8942,16 +8942,10 @@ summary,
 .cv2-panel,.cv2-summary{background:#110c0cd2;border:1px solid #bba99b3d;border-radius:14px;padding:clamp(10px,1.6vh,18px) clamp(12px,1.4vw,20px);box-shadow:0 22px 55px #0000008c;backdrop-filter:blur(14px);min-width:0;overflow:hidden;align-self:start;width:100%;min-height:clamp(236px,35vh,360px)}
 /* A section can be longer than the space between the strip and the footer (Personality is). It
    scrolls inside its own panel instead of running under the Continue bar. */
-.cv2-panel{display:flex;flex-direction:column;max-height:clamp(280px,52vh,520px);overflow:hidden}
+.cv2-panel{display:flex;flex-direction:column;min-height:0;max-height:min(100%,520px);overflow:hidden}
 .cv2-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bba99b55 transparent;padding:clamp(10px,1.6vh,18px) clamp(12px,1.4vw,20px)}
 .cv2-scroll::-webkit-scrollbar{width:8px}
 .cv2-scroll::-webkit-scrollbar-thumb{background:#bba99b4d;border-radius:8px}
-/* A pinned "More" at the bottom edge of a section that has more to show. */
-#careerEntry .cv2-more{display:flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:100%;margin:0;padding:5px 8px 6px;border:0;border-radius:0;background:#1a1212;color:#e2d3c6;font:700 clamp(9.5px,1.15vh,11px)/1 var(--ui-font-ui);letter-spacing:.09em;text-transform:uppercase;box-shadow:0 -10px 20px #00000059}
-
-.cv2-more svg{transform:rotate(90deg);opacity:.75}
-#careerEntry .cv2-more:hover{background:#241717;color:#fff}
-
 .cv2-panel-head{display:flex;align-items:center;gap:10px;font:700 clamp(14px,2vh,20px)/1 var(--ui-font-ui);color:#fff;margin-bottom:clamp(8px,1.4vh,16px)}
 .cv2-fields{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.4vh,15px) clamp(14px,2vw,34px)}
 .cv2-field{display:flex;align-items:center;gap:clamp(6px,.8vw,14px);min-width:0}
@@ -9072,7 +9066,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
  .cv2-body{grid-template-rows:auto auto auto;padding-bottom:8px}
  .cv2-look{grid-column:1;grid-row:2;margin-top:10px}
  .cv2-body{grid-template-columns:minmax(0,1fr)}
- .cv2-mid{grid-template-columns:minmax(0,1fr);grid-row:3}
+ .cv2-mid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-row:3}
  .cv2-panel{max-height:none;overflow:visible}
  .cv2-scroll{overflow:visible;min-height:0}
  .cv2-look,.cv2-panel,.cv2-summary,.cv2-nav,.cv2-foot{min-width:0}
@@ -9510,6 +9504,32 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
  .cv3-tones{grid-template-columns:1fr}
  .cv3-quad{grid-template-columns:auto 1fr}
 }
+
+/* Keep the action row outside the manager panel, including in short windows. */
+#careerStart[data-entry=editor] .cv2-foot{flex:none;margin-top:10px}
+.cv2-scroll:focus-visible{outline:2px solid #e2c4b5;outline-offset:-2px;border-radius:8px}
+.entry-step-dot:empty::before,.cv2-dot:empty::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.cv3-character{gap:14px}
+.cv3-act header h3{font-size:17px;margin:0 0 8px}
+.cv3-quad,.cv3-tone{padding:9px 10px;row-gap:4px}
+.cv3-quad b,.cv3-tone b{font-size:15px}
+.cv3-quad small,.cv3-tone small,.cv3-footnote{font-size:13px;line-height:1.4}
+.cv3-delta{font-size:11px}
+.cv3-quad:has(input:focus-visible),.cv3-tone:has(input:focus-visible){outline:2px solid #ffd7c3;outline-offset:-3px}
+
+/* Founding and travel records read as forms, not numbered onboarding panels. */
+.founder-travel{border:1px solid #ffffff2b;padding:clamp(12px,2vw,22px);border-radius:12px;margin:0 0 16px;overflow-wrap:anywhere}
+.founder-travel h3,.founder-travel h4{margin:0 0 8px}
+.founder-travel select{display:block;max-width:100%;margin:6px 0 14px}
+.founder-costs{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:6px;max-width:570px}
+.founder-costs dd{margin:0;text-align:right;min-width:0}
+.founder-checklist{display:grid;gap:8px;justify-items:start;margin:12px 0}
+.founder-checklist label{display:flex;gap:8px;align-items:baseline}
+.founder-checklist input{flex:none;appearance:auto}
+.founder-travel a{text-decoration:underline}
+
+#careerEntry .cv2 .cv2-navbtn[aria-current=true]:hover:not(:disabled){background:linear-gradient(180deg,#ef2f39,#bd1723);border-color:#ff606620;color:#fff4f1}
+@media (min-width:1081px){.cv2-scroll{scrollbar-gutter:stable;scrollbar-color:#a18c7d #292020}}
 
 /* ==========================================================================
    console.css, the language from docs/console-redesign.md, applied screen by screen.
@@ -30438,13 +30458,13 @@ function grounds(s){if(!s.worldVersion)return [];return contacts(s).filter(c=>c.
    club rather than a country. */
 function session(s,club,pool,mail){if(!s.worldVersion)throw Error('World talent reports are available in Meridian careers.');const ground=grounds(s).find(x=>x.club===club);if(!ground)throw Error('You have no contact at that club. Keep a name from a scouting trip first.');if(ground.cooling)throw Error(`${ground.name} has gone quiet since you signed from ${club}. They will talk to you again from ${dateOf(ground.coolUntil)}.`);const last=s.worldTalentContacts?.[club];if(last!=null&&s.day-last<GROUND_COOLDOWN)throw Error('That training ground needs time. Next session after '+dateOf(last+GROUND_COOLDOWN)+'.');const seen=new Set(reports(s).map(r=>r.playerId)),picks=pool.filter(p=>p.club===club&&!seen.has(p.id)).map(p=>({player:p,type:(categories.find(c=>c.age(p))||categories[3]).type,ability:Z.ability(p)})).sort((a,b)=>(b.ability.ca+b.ability.pa)-(a.ability.ca+a.ability.pa)||a.player.id.localeCompare(b.player.id)).slice(0,2);if(!picks.length)throw Error(`The coaches at ${club} have nobody new for you to watch.`);(s.worldTalentContacts||={})[club]=s.day;const contact=contacts(s).find(c=>c.id===ground.id);if(contact){contact.lastContact=s.day;contact.lastOutcome=`Opened the ${club} training ground for a session.`;(contact.outcomes||=[]).push({day:s.day,text:contact.lastOutcome});}return reveal(s,picks,'Training ground · '+club,mail);}
 /* A trip home keeps one name, at a real club in the country you visited. */
-function keepContact(s,nation,pool){if(!s.worldVersion||!nation)return null;const F=g.TLFASeason||require('./fa-season'),Y=g.TLTurnover||require('./season-turnover');const clubs=F.clubs(s,nation,Y.season(s.day));if(!clubs.length)return null;const seed=D.seedFor(s.id+':tripcontact:'+nation),club=clubs[seed%clubs.length],id='trip:'+nation,existing=contacts(s).find(c=>c.id===id);if(existing){existing.club=club;existing.lastContact=s.day;existing.trust=Math.min(6,(existing.trust||0)+1);existing.status='Active';delete existing.coolUntil;existing.lastOutcome=`You came back to ${nation}; the door at ${club} is still open.`;(existing.outcomes||=[]).push({day:s.day,text:existing.lastOutcome});return existing;}const name=given[seed%given.length]+' '+family[(seed>>>3)%family.length],entry={id,name,role:'Academy coach',organisation:club,club,nation,kind:'Scouting contact',source:'Met on a scouting trip',day:s.day,lastContact:s.day,trust:2,status:'Active',outcomes:[]};contacts(s).unshift(entry);note(s,{from:'Scouting notebook',subject:'A name kept from the trip',text:`You kept a name from ${nation}: ${name}, academy coach at ${club}. That training ground is open to you now — one session on ${club}'s players every four weeks, asked for from the Scouting panel.`});return entry;}
+function keepContact(s,nation,pool){if(!s.worldVersion||!nation)return null;const F=g.TLFASeason||require('./fa-season'),Y=g.TLTurnover||require('./season-turnover');const clubs=F.clubs(s,nation,Y.season(s.day));if(!clubs.length)return null;const seed=D.seedFor(s.id+':tripcontact:'+nation),club=clubs[seed%clubs.length],id='trip:'+nation,existing=contacts(s).find(c=>c.id===id);if(existing){existing.club=club;existing.lastContact=s.day;existing.trust=Math.min(6,(existing.trust||0)+1);existing.status='Active';delete existing.coolUntil;existing.lastOutcome=`You came back to ${nation}; the door at ${club} is still open.`;(existing.outcomes||=[]).push({day:s.day,text:existing.lastOutcome});return existing;}const name=given[seed%given.length]+' '+family[(seed>>>3)%family.length],entry={id,name,role:'Academy coach',organisation:club,club,nation,kind:'Scouting contact',source:'Met on a scouting trip',day:s.day,lastContact:s.day,trust:2,status:'Active',outcomes:[]};contacts(s).unshift(entry);note(s,{from:'Scouting notebook',subject:'A name kept from the trip',text:`You kept a name from ${nation}: ${name}, academy coach at ${club}. That training ground is open to you now: one session on ${club}'s players every four weeks, asked for from the Scouting panel.`});return entry;}
 /* Poaching from a club you were let into cools the relationship that let you in. */
-function poached(s,club,player){if(!s.worldVersion||!club||!player||!s.roster?.includes(player.id)||s.club?.name===club)return null;const list=contacts(s).filter(c=>c.club===club);if(!list.length)return null;for(const c of list){c.trust=(c.trust||0)-3;c.status='Cooling';c.coolUntil=s.day+COOL;c.lastContact=s.day;c.lastOutcome=`You signed ${player.name} from ${club} without a word to me first.`;(c.outcomes||=[]).push({day:s.day,text:c.lastOutcome});}const c=list[0];note(s,{from:c.name,subject:'A cold shoulder',text:`${player.name} came from ${club} — a club I opened to you. I will not be arranging sessions there again for a while. Ask me after ${dateOf(c.coolUntil)}.`});return c;}
+function poached(s,club,player){if(!s.worldVersion||!club||!player||!s.roster?.includes(player.id)||s.club?.name===club)return null;const list=contacts(s).filter(c=>c.club===club);if(!list.length)return null;for(const c of list){c.trust=(c.trust||0)-3;c.status='Cooling';c.coolUntil=s.day+COOL;c.lastContact=s.day;c.lastOutcome=`You signed ${player.name} from ${club} without a word to me first.`;(c.outcomes||=[]).push({day:s.day,text:c.lastOutcome});}const c=list[0];note(s,{from:c.name,subject:'A cold shoulder',text:`${player.name} came from ${club}: a club I opened to you. I will not be arranging sessions there again for a while. Ask me after ${dateOf(c.coolUntil)}.`});return c;}
 /* Cooling expires on its own: time does the repair, and the contact says so. */
 function morning(s){if(!s.worldVersion)return [];const out=[];for(const c of contacts(s)){if(c.status!=='Cooling'||s.day<(c.coolUntil??0))continue;c.status='Active';c.trust=Math.max(1,c.trust||0);c.lastContact=s.day;c.lastOutcome='Time has done its work; the training ground is open again.';(c.outcomes||=[]).push({day:s.day,text:c.lastOutcome});delete c.coolUntil;note(s,{from:c.name,subject:'Water under the bridge',text:`Time has done its work. Come and watch a session at ${c.club} when you are next in ${c.nation}.`});out.push(c);}return out;}
 function badge(s,p){const r=revealed(s,p.id);if(!r)return '';return `<section class="rec-box"><small>WORLD TALENT NETWORK · ${r.source}</small><h3>${r.type}</h3><p>${r.club?'Registered at '+r.club:'Currently without a club'} · ability estimate ${r.ability}/200 · potential estimate ${r.potential}/200.</p><p>${r.type==='Wonderkid'?'A standout young player with unusual long-term potential.':r.type==='Future star'?'An emerging player whose ceiling is ahead of current level.':r.type==='Established player'?'A proven senior player with strong current ability.':'A distinctive role skill that makes this player difficult to replace.'}</p><small>Identified ${g.TLManagerLife.date(r.day)} · scouting notes are estimates, not a transfer guarantee.</small></section>`;}
-function panel(s,pool){const e=g.TLClubUI.esc,areas=connections(s,pool),yards=grounds(s),reportsNow=reports(s),locked=Object.keys(s.worldTalentContacts||{}),button=n=>`<button class="cc-btn" data-life="talentConnection" data-v="${e(n)}" ${s.worldTalentContacts?.[n]!=null&&s.day-s.worldTalentContacts[n]<28?'disabled':''}>Ask ${e(n)} contacts for a lead${s.worldTalentContacts?.[n]!=null&&s.day-s.worldTalentContacts[n]<28?' · available '+g.TLManagerLife.date(s.worldTalentContacts[n]+28):''}</button>`;return `<section class="rec-box"><small>WORLD TALENT NETWORK</small><h3>Special players, found through people and patience</h3><p>Wonderkids, future stars, established players and rare talents can be at clubs or unattached. A week of fieldwork reveals a lead; longer and repeat scouting builds a deeper notebook. Trusted local contacts can uncover one lead every four weeks. Ratings are estimates, not promises.</p>${areas.length?`<p>${areas.map(button).join(' ')}</p>`:'<p>Build a local connection or travel abroad to establish contacts.</p>'}${yards.length?`<h3>Training grounds you can open</h3><p>A contact who names a club can put you on the touchline there: two reports on that club's players, once every four weeks and without a flight. Take a player from one of those clubs without asking and the contact goes quiet for six weeks — that is the whole bargain.</p>${yards.map(y=>`<p><b>${e(y.club)}</b> · ${e(y.name)}, ${e(y.role)} · trust ${y.trust>0?'+':''}${y.trust}${y.cooling?` · cooling until ${g.TLManagerLife.date(y.coolUntil)}`:` · ${y.ready?`<button class="cc-btn" data-life="trainingGround" data-v="${e(y.club)}">Watch a session at ${e(y.club)}</button>`:`next session ${g.TLManagerLife.date(y.availableOn)}`}`}</p>`).join('')}`:''}${reportsNow.length?`<details open><summary>${reportsNow.length} identified world talents</summary>${reportsNow.slice(0,20).map(r=>`<p><button data-life="recOpen" data-v="${e(r.playerId)}">${e(r.name)}</button> · ${e(r.type)} · ${e(r.nation)} · ${r.club?e(r.club):'Without a club'} · found ${g.TLManagerLife.date(r.day)}</p>`).join('')}</details>`:'<p>No special players identified yet. Scout a country for at least a week or use a trusted contact.</p>'}</section>`;}
+function panel(s,pool){const e=g.TLClubUI.esc,areas=connections(s,pool),yards=grounds(s),reportsNow=reports(s),locked=Object.keys(s.worldTalentContacts||{}),button=n=>`<button class="cc-btn" data-life="talentConnection" data-v="${e(n)}" ${s.worldTalentContacts?.[n]!=null&&s.day-s.worldTalentContacts[n]<28?'disabled':''}>Ask ${e(n)} contacts for a lead${s.worldTalentContacts?.[n]!=null&&s.day-s.worldTalentContacts[n]<28?' · available '+g.TLManagerLife.date(s.worldTalentContacts[n]+28):''}</button>`;return `<section class="rec-box"><small>WORLD TALENT NETWORK</small><h3>Special players, found through people and patience</h3><p>Wonderkids, future stars, established players and rare talents can be at clubs or unattached. A week of fieldwork reveals a lead; longer and repeat scouting builds a deeper notebook. Trusted local contacts can uncover one lead every four weeks. Ratings are estimates, not promises.</p>${areas.length?`<p>${areas.map(button).join(' ')}</p>`:'<p>Build a local connection or travel abroad to establish contacts.</p>'}${yards.length?`<h3>Training grounds you can open</h3><p>A contact who names a club can put you on the touchline there: two reports on that club's players, once every four weeks and without a flight. Take a player from one of those clubs without asking and the contact goes quiet for six weeks: that is the whole bargain.</p>${yards.map(y=>`<p><b>${e(y.club)}</b> · ${e(y.name)}, ${e(y.role)} · trust ${y.trust>0?'+':''}${y.trust}${y.cooling?` · cooling until ${g.TLManagerLife.date(y.coolUntil)}`:` · ${y.ready?`<button class="cc-btn" data-life="trainingGround" data-v="${e(y.club)}">Watch a session at ${e(y.club)}</button>`:`next session ${g.TLManagerLife.date(y.availableOn)}`}`}</p>`).join('')}`:''}${reportsNow.length?`<details open><summary>${reportsNow.length} identified world talents</summary>${reportsNow.slice(0,20).map(r=>`<p><button data-life="recOpen" data-v="${e(r.playerId)}">${e(r.name)}</button> · ${e(r.type)} · ${e(r.nation)} · ${r.club?e(r.club):'Without a club'} · found ${g.TLManagerLife.date(r.day)}</p>`).join('')}</details>`:'<p>No special players identified yet. Scout a country for at least a week or use a trusted contact.</p>'}</section>`;}
 const api={catalog,reports,revealed,connections,discover,reveal,scout,connection,badge,panel,roleScore,grounds,session,keepContact,poached,morning,contacts,COOL,GROUND_COOLDOWN};g.TLTalentNetwork=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);
 
@@ -30472,22 +30492,22 @@ const api={market,adjust,report,panel};g.TLEconomy=api;if(typeof module!=='undef
 const stories={
 "England": "England wrote the rulebook the rest of the world still uses: the Football League began in 1888, the FA Cup in 1872, and the Premier League has been the richest division in the game since 1992. Ninety-two clubs sit in the top four divisions, every town of any size has a ground, and the Boxing Day fixture list is a national institution. England won the World Cup once, at home in 1966, and has been arguing about the next one ever since.",
 "Spain": "Spain is a two-club argument with a cast of thousands. Real Madrid have won the European Cup more often than any other club, Barcelona set the style the academies copy, and a generation of small, quick midfielders turned into a World Cup in 2010 and European titles in 2008, 2012 and 2024. La Liga runs twenty clubs, and the Copa del Rey, first played in 1903, is the oldest competition in the country.",
-"Italy": "Italy has won the World Cup four times — 1934, 1938, 1982 and 2006 — and the European Championship twice, in 1968 and 2020. Serie A runs twenty clubs, Juventus have won more league titles than anyone else, the Milan derby fills San Siro, and the country's tactical tradition, from catenaccio to the modern press, has shaped coaching everywhere it has travelled.",
-"Germany": "The Bundesliga is the cheapest ticket in Europe's big five and the loudest terrace in it: standing is legal, clubs keep control of themselves under the 50+1 rule, and Borussia Dortmund's south stand holds 25,000 on its own. Germany has won four World Cups — 1954, 1974, 1990 and 2014 — and the DFB-Pokal gives every amateur club a route into the professional game.",
+"Italy": "Italy has won the World Cup four times (1934, 1938, 1982 and 2006) and the European Championship twice, in 1968 and 2020. Serie A runs twenty clubs, Juventus have won more league titles than anyone else, the Milan derby fills San Siro, and the country's tactical tradition, from catenaccio to the modern press, has shaped coaching everywhere it has travelled.",
+"Germany": "The Bundesliga is the cheapest ticket in Europe's big five and the loudest terrace in it: standing is legal, clubs keep control of themselves under the 50+1 rule, and Borussia Dortmund's south stand holds 25,000 on its own. Germany has won four World Cups (1954, 1974, 1990 and 2014) and the DFB-Pokal gives every amateur club a route into the professional game.",
 "France": "France built the modern academy. Clairefontaine opened in 1988, and the national side has won the World Cup twice since, in 1998 and 2018, with European Championships in 1984 and 2000. Ligue 1 runs eighteen clubs and Paris Saint-Germain have taken most of the recent titles, but the Coupe de France, played since 1917, is the competition every amateur team still dreams about.",
 "Netherlands": "The Netherlands gave football total football: Johan Cruyff's Ajax of the early seventies pressed and swapped positions, and the academies have been teaching it ever since. The Eredivisie runs eighteen clubs, Ajax, PSV and Feyenoord win most of the titles, and the national team has reached three World Cup finals without winning one, plus the European Championship in 1988.",
-"Portugal": "Portugal's big three — Benfica, Porto and Sporting — have won almost every league title between them, and their academies supply half of Europe. The national side won the European Championship in 2016 and the Nations League in 2019, and the Primeira Liga's eighteen clubs are the shop window through which South America and Africa enter the European game.",
-"Turkey": "The Süper Lig is built on three Istanbul clubs — Galatasaray, Fenerbahçe and Beşiktaş — and the derbies between them are among the loudest in world football. Turkey finished third at the 2002 World Cup, the league has always attracted famous names late in their careers, and the football is played in heat, in front of crowds who do not sit down.",
-"Poland": "The Ekstraklasa runs eighteen clubs, Legia Warsaw and Lech Poznań win most of the honours, and the national side finished third at the World Cup in 1974 and again in 1982. Poland co-hosted the European Championship in 2012, built a generation of stadiums for it, and has exported strikers ever since — above all Robert Lewandowski.",
+"Portugal": "Portugal's big three (Benfica, Porto and Sporting) have won almost every league title between them, and their academies supply half of Europe. The national side won the European Championship in 2016 and the Nations League in 2019, and the Primeira Liga's eighteen clubs are the shop window through which South America and Africa enter the European game.",
+"Turkey": "The Süper Lig is built on three Istanbul clubs (Galatasaray, Fenerbahçe and Beşiktaş) and the derbies between them are among the loudest in world football. Turkey finished third at the 2002 World Cup, the league has always attracted famous names late in their careers, and the football is played in heat, in front of crowds who do not sit down.",
+"Poland": "The Ekstraklasa runs eighteen clubs, Legia Warsaw and Lech Poznań win most of the honours, and the national side finished third at the World Cup in 1974 and again in 1982. Poland co-hosted the European Championship in 2012, built a generation of stadiums for it, and has exported strikers ever since: above all Robert Lewandowski.",
 "Brazil": "Brazil has won the World Cup five times, more than anyone, and produced Pelé, Ronaldo, Ronaldinho and Neymar. The Brasileirão runs twenty clubs in Série A and more than a hundred professional teams below it, the Maracanã once held nearly 200,000 people, and Flamengo, the country's best-supported club, is treated as a national institution.",
-"Argentina": "Argentina has won the World Cup three times — 1978, 1986 and 2022 — and given the game Diego Maradona and Lionel Messi. Boca Juniors against River Plate is the Superclásico, played in the Bombonera, and the country's academies have supplied Europe for four decades. The league splits each season into two short championships, and the football is famously quick, rough and technical.",
-"Colombia": "Colombia's golden generation of the early nineties — Valderrama, Rincón, Asprilla — played the most watchable football in the world, and the country won the Copa América in 2001 and reached the quarter-finals of the World Cup in 2014. Atlético Nacional won the Copa Libertadores in 2016, Barranquilla's heat is a genuine home advantage, and the top division runs twenty clubs in two tournaments a year.",
+"Argentina": "Argentina has won the World Cup three times (1978, 1986 and 2022) and given the game Diego Maradona and Lionel Messi. Boca Juniors against River Plate is the Superclásico, played in the Bombonera, and the country's academies have supplied Europe for four decades. The league splits each season into two short championships, and the football is famously quick, rough and technical.",
+"Colombia": "Colombia's golden generation of the early nineties (Valderrama, Rincón, Asprilla) played the most watchable football in the world, and the country won the Copa América in 2001 and reached the quarter-finals of the World Cup in 2014. Atlético Nacional won the Copa Libertadores in 2016, Barranquilla's heat is a genuine home advantage, and the top division runs twenty clubs in two tournaments a year.",
 "United States": "The United States hosted the 1994 World Cup, which led directly to Major League Soccer two years later; the league now runs thirty clubs and fills grounds of 40,000 and more in Seattle, Atlanta and Portland. The women's national team has won the World Cup four times, the men reached the last sixteen in 2002 and 2010, and the country stages the 2026 World Cup with Canada and Mexico.",
 "Mexico": "Estadio Azteca is the only ground to have hosted two World Cup finals, in 1970 and 1986, and it hosts matches again in 2026, which makes Mexico the first country to stage three World Cups. Liga MX runs eighteen clubs in two short tournaments, the Apertura and the Clausura, and América and Guadalajara share the biggest following in the country.",
 "Japan": "Japan built a professional league from nothing in 1993 and it worked: J.League clubs are community-owned, the stadiums are spotless, and school and university championships feed the professional game. Japan co-hosted the 2002 World Cup, the women's team won the World Cup in 2011, and the Emperor's Cup has been played since 1921, one of the oldest competitions in Asia.",
 "Saudi Arabia": "The Saudi Pro League runs eighteen clubs, Al Hilal have won more Asian Champions League titles than any other club, and the national team's win over Argentina at the 2022 World Cup is the result the country still talks about. The league signed Cristiano Ronaldo in 2023, brought in a wave of players from Europe behind him, and the country hosts the 2034 World Cup.",
-"Ghana": "Ghana has won the Africa Cup of Nations four times — 1963, 1965, 1978 and 1982 — and reached the World Cup quarter-finals in 2010, the closest an African side has come. Asante Kotoko and Hearts of Oak are the two giants, the Premier League runs eighteen clubs, and the academies, above all the Right to Dream school, send players to Europe every year.",
-"Nigeria": "Nigeria has won the Africa Cup of Nations three times — 1980, 1994 and 2013 — and took Olympic gold in 1996. It is Africa's most populous country, with more than two hundred million people, and its football runs from the Premier Football League to pitches in every neighbourhood of Lagos. Enyimba of Aba are the only Nigerian club to have won the CAF Champions League twice.",
+"Ghana": "Ghana has won the Africa Cup of Nations four times (1963, 1965, 1978 and 1982) and reached the World Cup quarter-finals in 2010, the closest an African side has come. Asante Kotoko and Hearts of Oak are the two giants, the Premier League runs eighteen clubs, and the academies, above all the Right to Dream school, send players to Europe every year.",
+"Nigeria": "Nigeria has won the Africa Cup of Nations three times (1980, 1994 and 2013) and took Olympic gold in 1996. It is Africa's most populous country, with more than two hundred million people, and its football runs from the Premier Football League to pitches in every neighbourhood of Lagos. Enyimba of Aba are the only Nigerian club to have won the CAF Champions League twice.",
 "Egypt": "Egypt has won the Africa Cup of Nations a record seven times, and Al Ahly have won the CAF Champions League more often than any other club, twelve times. The Cairo derby against Zamalek is the biggest fixture in African club football, Mohamed Salah is the country's best-known export, and the Egyptian Premier League runs eighteen clubs.",
 "Kenya": "Kenya's football lives in the shadow of its running: the country has produced more world-record distance runners than footballers, and Nairobi's altitude, around 1,700 metres, makes it a favourite winter camp for European clubs. Gor Mahia and AFC Leopards are the two best-supported clubs, the top division is amateur in all but name, and the Harambee Stars played at the Africa Cup of Nations in 2019."
 };
@@ -30861,8 +30881,10 @@ function kickoff(f){return f.kickoff?' · '+f.kickoff+' local time':'';}
 function stamp(s,n,y,out){if(!weekly(s,y)&&!major(s,n,y))return out;const last=major(s,n,y)?dates(s,n,y).length-1:9;for(const f of out){const w=weekday(f.day);f.kickoff=f.i===last&&f.day===f.original?'15:00':w===0?['14:00','16:30'][(f.i+f.a)%2]:w===6?['15:00','15:00','17:30'][(f.i+f.b)%3]:'19:45';}return out;}
 /* Every nation in the world atlas plays its real league; a save without a start year is already
    inside it (the fictional district canon is gone). */
-const major=(s,n,y)=>!!A.majorAssociations[n]&&y>=(s?.atlasLeagueFrom??0);
-const leagueName=(s,n,y)=>{if(!major(s,n,y))return n+' District League';const c=A.countries.find(k=>k.name===n);return (c&&c.league)||n+' Premier League';};
+const regional=(s,n,y)=>!!s?.club?.owner&&s.club.foundingRoute===n&&y>=s.club.regionalFrom;
+const R=()=>g.TLFoundingRules||require('./founding-rules');
+const major=(s,n,y)=>!!A.majorAssociations[n]&&y>=(s?.atlasLeagueFrom??0)&&!regional(s,n,y);
+const leagueName=(s,n,y)=>{if(regional(s,n,y))return R().get(n).league;if(!major(s,n,y))return n+' District League';const c=A.countries.find(k=>k.name===n);return (c&&c.league)||n+' Premier League';};
 function dates(s,n,y){const p=profiles[n];if(!p||!modern(s,y)&&!major(s,n,y)){const base=(y===2026?0:Y.dayOf(y,7,1));
     /* The district calendar is played on weekends too, even before a nation joins the world league. */
     return Array.from({length:10},(_,i)=>{const start=base+(i-2)*7;return start+(6-weekday(start)+7)%7;});}const start=Y.dayOf(y+(p[0]<7?1:0),p[0]-1,p[1]);if(weekly(s,y)||major(s,n,y)){const first=start+(6-weekday(start)+7)%7;const size=major(s,n,y)?clubs(s,n,y).length:0;if(!size)return Array.from({length:10},(_,i)=>first+7*i);
@@ -30871,22 +30893,22 @@ function dates(s,n,y){const p=profiles[n];if(!p||!modern(s,y)&&!major(s,n,y)){co
     season must be allowed to run its full length instead of being squeezed into two months. */
  const last=Math.max(Y.dayOf(y+1,5,18),first+Math.ceil(rounds/1.5)*7),weekends=Math.min(rounds,1+Math.floor((last-first)/7)),midweeks=rounds-weekends;
  const days=[];for(let w=0;w<weekends;w++){days.push(first+w*7);if(w<weekends-1&&Math.floor((w+1)*midweeks/(weekends-1))>Math.floor(w*midweeks/(weekends-1)))days.push(first+w*7+4);}return days;}return Array.from({length:10},(_,i)=>start+i*p[2]*7);}
-function clubs(s,n,y){const c=A.countries.find(c=>c.name===n),list=major(s,n,y)?c.members.map(m=>m.name):c?.places.filter(t=>t.club).map(t=>t.club.name)||[];if(s?.entries?.[y]?.nation===n&&list.length<20&&!list.includes(s.entries[y].name))list.push(s.entries[y].name);return list;}
+function clubs(s,n,y){const c=A.countries.find(c=>c.name===n),list=regional(s,n,y)?c.places.slice(0,5).map(t=>t.name+' Community XI'):major(s,n,y)?c.members.map(m=>m.name):c?.places.filter(t=>t.club).map(t=>t.club.name)||[];if(s?.entries?.[y]?.nation===n&&list.length<20&&!list.includes(s.entries[y].name))list.push(s.entries[y].name);return list;}
 // Inaugural standings seed the ladder. Stable atlas indices keep match and player IDs portable.
-function divisions(s,n,y){if(major(s,n,y))return null;const upper=s?.ladders?.[y]?.[n];if(!upper)return null;const list=clubs(s,n,y);return [list.filter(k=>upper.includes(k)),list.filter(k=>!upper.includes(k))];}
-function seal(s,n,y,rows,archive,mail){if(major(s,n,y))return;const prior=divisions(s,n,y-1),ranked=rows.map(r=>r.name);let upper;if(prior){const top=ranked.filter(k=>prior[0].includes(k)),lower=ranked.filter(k=>prior[1].includes(k)),down=top.at(-1),up=lower[0];if(!up||!down)return;upper=top.slice(0,-1).concat(up);archive.divisions=[top,lower];archive.movement={up,down};if(n===s.profile.nation||[up,down].includes(s.club?.name))mail('League office',`${up} promoted to Division One. ${down} relegated to Division Two.`);for(const [club,amount] of [[up,salary(n,16000)],[down,salary(n,4000)]]){if(club===s.club?.name){s.fund+=amount;mail('League office',`${club} received ${showMoney(amount)}: ${club===up?'promotion grant':'one-off relegation relief'}.`);}else{const funds=s.marketFunds||={},D=g.TLData||require('./data');funds[club]=(funds[club]??65000+D.seedFor(club)%180000)+amount;}}}else{upper=ranked.slice(0,3);archive.qualification=upper;if(n===s.profile.nation)mail('League office',`Inaugural classification complete: ${upper.join(', ')} qualify for Division One. Other admitted clubs enter Division Two.`);}((s.ladders||={})[y]||={})[n]=upper;}
+function divisions(s,n,y){if(major(s,n,y)||regional(s,n,y))return null;const upper=s?.ladders?.[y]?.[n];if(!upper)return null;const list=clubs(s,n,y);return [list.filter(k=>upper.includes(k)),list.filter(k=>!upper.includes(k))];}
+function seal(s,n,y,rows,archive,mail){if(major(s,n,y)||regional(s,n,y))return;const prior=divisions(s,n,y-1),ranked=rows.map(r=>r.name);let upper;if(prior){const top=ranked.filter(k=>prior[0].includes(k)),lower=ranked.filter(k=>prior[1].includes(k)),down=top.at(-1),up=lower[0];if(!up||!down)return;upper=top.slice(0,-1).concat(up);archive.divisions=[top,lower];archive.movement={up,down};if(n===s.profile.nation||[up,down].includes(s.club?.name))mail('League office',`${up} promoted to Division One. ${down} relegated to Division Two.`);for(const [club,amount] of [[up,salary(n,16000)],[down,salary(n,4000)]]){if(club===s.club?.name){s.fund+=amount;mail('League office',`${club} received ${showMoney(amount)}: ${club===up?'promotion grant':'one-off relegation relief'}.`);}else{const funds=s.marketFunds||={},D=g.TLData||require('./data');funds[club]=(funds[club]??65000+D.seedFor(club)%180000)+amount;}}}else{upper=ranked.slice(0,3);archive.qualification=upper;if(n===s.profile.nation)mail('League office',`Inaugural classification complete: ${upper.join(', ')} qualify for Division One. Other admitted clubs enter Division Two.`);}((s.ladders||={})[y]||={})[n]=upper;}
 function tierGames(s,n,y,groups,list,ds){const out=[];for(const [tier,group] of groups.entries()){if(group.length<2)continue;const ring=group.map(c=>list.indexOf(c));if(ring.length%2)ring.push(-1);const cycle=ring.length-1,rounds=cycle===1?4:cycle*2;for(let i=0;i<rounds;i++){const slot=Math.round(i*9/(rounds-1));for(let j=0;j<ring.length/2;j++){let a=ring[j],b=ring[ring.length-1-j];if(a<0||b<0)continue;if(Math.floor(i/cycle)%2)[a,b]=[b,a];const key=[y,n,slot,a,b].join('|'),date=weekly(s,y)?ds[i]+(i===rounds-1?0:(j+tier+i)%2):ds[slot];out.push({key,i:slot,a,b,tier:tier+1,team:list[a],host:list[b],original:date,day:s.postponements?.[key]??date});}ring.splice(1,0,ring.pop());}}return out;}
 function fixtures(s,n,y){const list=clubs(s,n,y),ds=dates(s,n,y),ring=[0,1,2,3,4,list.length===6?5:-1],out=[],groups=divisions(s,n,y);if(major(s,n,y)){
   const field=list.map((_,i)=>i);if(field.length%2)field.push(-1);const half=field.length-1;
   for(let i=0;i<half*2;i++){for(let j=0;j<field.length/2;j++){let a=field[j],b=field[half-j];if(a<0||b<0)continue;if((i%half%2===1)!==(i>=half))[a,b]=[b,a];const key=[y,n,i,a,b].join('|'),original=ds[i]+(i===2*half-1||weekday(ds[i])!==6?0:(i+j)%2);out.push({key,i,a,b,team:list[a],host:list[b],original,day:s?.postponements?.[key]??original});}field.splice(1,0,field.pop());}return stamp(s,n,y,out);
-}if(groups)return stamp(s,n,y,tierGames(s,n,y,groups,list,ds));for(let i=0;i<10;i++){for(let j=0;j<3;j++){let a=ring[j],b=ring[5-j];if(a<0||b<0)continue;if(i>=5&&modern(s,y))[a,b]=[b,a];const key=[y,n,i,a,b].join('|'),date=ds[i]+(weekly(s,y)&&i!==9?(i+j)%2:0);out.push({key,i,a,b,team:list[a],host:list[b],original:date,day:s?.postponements?.[key]??date});}ring.splice(1,0,ring.pop());}return stamp(s,n,y,out);}
+}if(groups)return stamp(s,n,y,tierGames(s,n,y,groups,list,ds));for(let i=0;i<10;i++){for(let j=0;j<3;j++){let a=ring[j],b=ring[5-j];if(a<0||b<0)continue;if(i>=5&&modern(s,y))[a,b]=[b,a];const key=[y,n,i,a,b,...(regional(s,n,y)?['regional']:[])].join('|'),date=ds[i]+(weekly(s,y)&&i!==9?(i+j)%2:0);out.push({key,i,a,b,team:list[a],host:list[b],original:date,day:s?.postponements?.[key]??date});}ring.splice(1,0,ring.pop());}return stamp(s,n,y,out);}
 function salary(n,base){return Math.round(base*(profiles[n]?.[4]??100)/100);}
 function windowInfo(s,n){let y=Y.season(s.day);while(dates(s,n,y)[0]-7<s.day)y++;return {year:y,open:dates(s,n,y)[0]-63,lock:dates(s,n,y)[0]-7,opening:dates(s,n,y)[0]};}
-function update(s,pool,mail){const n=s.profile.nation,y=Y.season(s.day);if(!modern(s,y))return;if(s.club?.owner&&(s.startDay!=null||major(s,n,y))){const entry=windowInfo(s,n);if(s.day===entry.open||s.day===entry.lock-7&&s.entryFiled?.year!==entry.year)mail('National FA',(major(s,n,entry.year)?`${leagueName(s,n,entry.year)} · ${20-clubs(s,n,entry.year).length} open places (20-club maximum). `:'')+'League entry is open. File your application in Club licence before '+new Date(Date.UTC(2026,6,1+entry.lock)).toISOString().slice(0,10)+'.');}if(s.club?.owner&&dates(s,n,y)[0]-7===s.day){const squad=pool.filter(p=>s.roster.includes(p.id)),eligible=squad.some(p=>p.pos==='GK')&&squad.filter(p=>p.pos!=='GK').length>=10;if(eligible&&clubs(s,n,y).length<20&&(s.startDay==null||s.entryFiled?.year===y&&s.entryFiled?.name===s.club.name)){(s.entries||={})[y]={nation:n,name:s.club.name,ids:squad.map(p=>p.id)};mail('National FA',s.club.name+' admitted for the full district season. Fixtures are now in Calendar.');}else mail('National FA','Entry deadline missed: submit the application and keep one goalkeeper and ten outfield players available. Next opportunity: next season.');}
+function update(s,pool,mail){const n=s.profile.nation,y=Y.season(s.day);if(!modern(s,y))return;if(s.club?.owner&&(s.startDay!=null||major(s,n,y))){const entry=windowInfo(s,n);if(s.day===entry.open||s.day===entry.lock-7&&s.entryFiled?.year!==entry.year)mail('National FA',(major(s,n,entry.year)?`${leagueName(s,n,entry.year)} · ${20-clubs(s,n,entry.year).length} open places (20-club maximum). `:'')+'League entry is open. File your application in Club licence before '+new Date(Date.UTC(2026,6,1+entry.lock)).toISOString().slice(0,10)+'.');}if(s.club?.owner&&dates(s,n,y)[0]-7===s.day){const squad=pool.filter(p=>s.roster.includes(p.id)),eligible=R().ready(s,squad);if(eligible&&clubs(s,n,y).length<20&&(s.startDay==null&&!s.club.foundingRoute||s.entryFiled?.year===y&&s.entryFiled?.name===s.club.name)){(s.entries||={})[y]={nation:n,name:s.club.name,ids:squad.map(p=>p.id)};mail('National FA',s.club.name+' admitted for the full district season. Fixtures are now in Calendar.');}else mail('National FA','Entry deadline missed. File your entry next season. '+R().requirement(s));}
 // Confirm knockout participation before a league round; preserve both identity and original date.
 const possible=A.countries.filter(c=>dates(s,c.name,y).some(d=>d===s.day||weekly(s,y)&&d+1===s.day)||Object.keys(s.postponements||{}).some(k=>k.startsWith(y+'|'+c.name+'|')&&s.postponements[k]===s.day));if(!possible.length)return;const cups=(g.TLCups||require('./cup-circuit')).circuit(s,pool).flatMap(c=>c.rounds.flat()).filter(f=>!f.national&&f.team&&f.host);for(const c of possible){const games=fixtures(s,c.name,y);for(const f of games.filter(x=>x.day===s.day)){const overlap=x=>[x.team,x.host].some(v=>v===f.team||v===f.host);if(!cups.some(x=>x.day===s.day&&overlap(x)))continue;const gap=weekly(s,y)?3:1;let day=s.day+gap;while((gap>1&&![0,2,3,6].includes(weekday(day)))||cups.some(x=>Math.abs(x.day-day)<gap&&overlap(x))||games.some(x=>x.key!==f.key&&Math.abs(x.day-day)<gap&&overlap(x)))day++;(s.postponements||={})[f.key]=day;f.day=day;if(c.name===n||[f.team,f.host].includes(s.club?.name))mail('League office',`${f.team} v ${f.host}: cup clash. Rearranged for ${new Date(Date.UTC(2026,6,1+day)).toISOString().slice(0,10)}.`);}}}
 const rate=(s,n,base,sector)=>(g.TLEconomy||require('./world-economy')).adjust(s,n,salary(n,base),sector);
-const api={rate,major,leagueName,weekly,kickoff,seal,divisions,identity,profiles,modern,dates,clubs,fixtures,salary,windowInfo,update};g.TLFASeason=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
+const api={rate,major,regional,leagueName,weekly,kickoff,seal,divisions,identity,profiles,modern,dates,clubs,fixtures,salary,windowInfo,update};g.TLFASeason=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
 
 ;
 /* ===== technical-area.js ===== */
@@ -31043,7 +31065,7 @@ function inText(value){return String(value??'').replace(TOKEN,(_,unit,sign,digit
   if(unit==='L')return format(sign?-n:n);
   return sign+unit+digits.replace(/\B(?=(\d{3})+(?!\d))/g,',');
 });}
-const labels={shareBuy:'Personal share buyback',boardDividend:'Shareholder distribution',personalInvest:'Personal investment',sponsorSign:'Sponsor production cost',sponsorAppear:'Sponsor appearance income',estateMotion:'Club ground investment',homeProperty:'Property purchase or construction',homeMove:'First rent payment',childSupport:'Child enrichment',houseDeposit:'Transfer to household reserve',personChoice:'Personal support',districtTravel:'District travel',districtJob:'District earnings',deposit:'Personal contribution to club',register:'Club founding application fee',date:'Date night booking',bookDiary:'Diary booking',hire:'Staff appointment',scout:'Scouting travel',groundMotion:'Ground agreement',advance:'Calendar settlement'};
+const labels={founderTravelApply:'Relocation paperwork',founderTravelBook:'Relocation fare and accommodation',shareBuy:'Personal share buyback',boardDividend:'Shareholder distribution',personalInvest:'Personal investment',sponsorSign:'Sponsor production cost',sponsorAppear:'Sponsor appearance income',estateMotion:'Club ground investment',homeProperty:'Property purchase or construction',homeMove:'First rent payment',childSupport:'Child enrichment',houseDeposit:'Transfer to household reserve',personChoice:'Personal support',districtTravel:'District travel',districtJob:'District earnings',deposit:'Personal contribution to club',register:'Club founding application fee',date:'Date night booking',bookDiary:'Diary booking',hire:'Staff appointment',scout:'Scouting travel',groundMotion:'Ground agreement',advance:'Calendar settlement'};
 function record(old,s,cmd){const personal=s.cash-old.cash,club=(s.fund-old.fund)-(s.bookFlow||0);if(!personal&&!club){s.bookFlow=0;return;}const journal=s.lumaJournal||=[];journal.unshift({day:s.day,label:cmd==='districtJob'?s.activity.split(' · ')[0]:labels[cmd]||'Career transaction',personal,club});journal.length=Math.min(journal.length,90);s.bookFlow=0;}
 // The statement projects the existing journal; switching accounts never touches the save.
 function statement(s, account='all', days=3, from=null, label='', ui={}){
@@ -31860,16 +31882,220 @@ const api={state,members,trust,boardTrust,agendaOf,pending,schedule,open,attend,
 })(typeof window==='undefined'?globalThis:window);
 
 ;
+/* ===== founding-rules.js ===== */
+/* Founding a senior men's team. Source notes describe the real pathway; game fields tune the
+   playable application. Never use simulated costs or windows as legal requirements. */
+(function(g){'use strict';
+const entries = {
+ England:['County FA and local league','County or local grassroots league',['Club constitution and named officials','Home ground and team insurance'],['https://www.thefa.com/-/media/cfa/surreyfa/files/clubs/setting-up-a-club.ashx?la=en','https://grassrootsdiscipline.thefa.com/support/solutions/articles/48001239626-affiliation'],500,8000,7,11],
+ Ghana:['District FA, Regional FA and Ghana FA','Regional Division Three',['Company limited by shares or guarantee','District application and confirmation of a regional vacancy'],['https://www.ghanafa.org/directives-on-grassroots-football','https://cdn.ghanafa.org/2019/12/GFA-PREMIER-LEAGUE-REGULATIONS-Final-Approved-on-July-1-2025.pdf'],null,5000,12,18],
+ France:['District, regional league and FFF','District amateur league',['Declared association with statutes and founding minutes','Registered office and district affiliation request'],['https://www.fff.fr/3-les-clubs/88-creer-un-club.html'],400,6500,14,11],
+ Germany:['Football district and DFB state association','District amateur league',['Club statutes, board and register extract','Permission to use a ground'],['https://www.fvm.de/fileadmin/FVM/XX_Downloads/Service/service_recht_leitfaden_vereinsaufnahme.pdf'],600,8500,14,11],
+ Spain:['Autonomous federation and RFEF','Territorial amateur league',['Sports association registration certificate','Club officers and territorial affiliation request'],['https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23811'],550,7500,14,11],
+ Italy:['Regional FIGC committee and LND','Provincial or regional amateur league',['Founding deed, statutes and directors list','Availability of a suitable ground'],['https://www.figc.it/media/267912/tit2_noif_art_da14a23__-05-05-2025.pdf'],700,8000,12,11],
+ Netherlands:['KNVB amateur section','KNVB amateur competition',['Notarised association statutes and trade register entry','Pitch, changing rooms and a multi-team membership plan'],['https://www.knvb.nl/downloads/sites/bestand/knvb/21921/stappenplan-oprichting-en-toelating-veldvoetbalvereniging','https://www.knvb.nl/downloads/sites/bestand/knvb/21933/toelatingsvoorwaarden-nieuwe-vereniging-knvb'],650,9500,21,11],
+ Portugal:['District or regional association and FPF','Lowest district or regional division',['Constitution, officers and membership list','Registered office and evidence of ground access'],['https://www.fpf.pt/DownloadDocument.ashx?id=27217'],500,6500,14,11],
+ Poland:['Regional association (WZPN) and PZPN','Regional amateur league',['Club legal registration and statutes','Team entry and regional licence request'],['https://www.pzpn.pl/public/system/files/site_content/635/5370-STATUTES%20OF%20PZPN.pdf'],350,5500,10,11],
+ Turkey:['TFF amateur football office','Local amateur league',['Sports club registration file','Local competition application and player licences'],['https://www.tff.org/Resources/TFF/Auto/48cb55c374414748a79b879cb242ad44.pdf'],400,5500,14,11],
+ Brazil:['State federation and CBF registry','State federation competition',['Club legal file and operational plan','State federation affiliation and competition request'],['https://www.csmv.com.br/boletins/o-novo-regulamento-geral-de-registros-da-cbf/'],700,7500,18,11],
+ Argentina:['Local affiliated league (AFA Consejo Federal route)','Local affiliated league',['Nonprofit civil association and legal address','Local league affiliation and club statutes'],['https://assets1.afa.com.ar/Banners/Boletin-6586-Complementario-01-x-Reglamento-General-Consejo-Federal-1.pdf'],350,5000,14,11],
+ Colombia:['Municipal sports office and departmental league','Departmental amateur league',['Municipal sporting recognition','Statutes and departmental affiliation file'],['https://www.mindeporte.gov.co/atencion-y-servicio-a-la-ciudadania/pqrsd-ingrese-y-consulte-sus-peticiones/ingrese-y-consulte-sus-peticiones/preguntas-frecuentes/inspeccion-vigilancia-y-control/deporte-aficionado/reconocimiento-deportivo'],400,5500,18,11],
+ Mexico:['FMF state amateur association','State amateur competition',['State association entry request','Club identity and home venue file'],['https://fmf.mx/docs/reglamentos/63.pdf'],550,6500,14,11],
+ 'United States':['Local adult league and USASA state affiliate','Local adult amateur league',['Local league admission and field booking','Team roster and insurance arrangements'],['https://www.ussoccer.com/federation-services/resource-center/membership','https://www.aplofficial.com/affiliations'],650,10000,7,11],
+ Japan:['Prefectural FA and JFA','Prefectural senior amateur league',['Category 1 senior team file through KICKOFF','Registered manager, players and qualified referee'],['https://www.jfa.jp/registration/player_team/'],350,7000,10,11],
+ 'Saudi Arabia':['Ministry of Sport and SAFF','Regional Fourth Division',['Private club sports licence file','SAFF undertaking and MY SAFF registration'],['https://www.saff.com.sa/uploadcenter/saffFiles1566500398.pdf'],900,12000,21,11],
+ Nigeria:['State FA or FCT FA','State amateur league',['Corporate Affairs Commission registration','Club rules and management structure'],['https://barristerng.com/setting-up-and-registering-a-club-in-the-nigerian-professional-football-league-system/'],400,5500,14,11],
+ Egypt:['EFA regional branch','Regional Fourth Division',['Club identity and regional competition file','Player registration plan'],['https://english.ahram.org.eg/NewsContent/6/51/559590/Sports/Egyptian-Football/Egypt-football-association-announce-dates-of-playe.aspx','https://en.wikipedia.org/wiki/Egyptian_football_league_system'],350,5000,12,11],
+ Kenya:['FKF county branch','County league',['Club registration certificate and constitution','FKF membership and county fixture application'],['https://www.fkfleagues.co.ke/assets/resources/RULES-AND-REGULATIONS-GOVERNING-KENYAN-FOOTBALL-2019.pdf'],300,4500,10,11],
+};
+const rules=Object.fromEntries(Object.entries(entries).map(([nation,[office,league,papers,sources,fee,reserve,days,minPlayers]])=>[nation,{office,league,papers,sources,fee,reserve,days,minPlayers}]));
+const get=n=>Object.hasOwn(rules,n)?rules[n]:null;
+const currency=()=>g.TLCurrency||require('./currency');
+function terms(n){const r=get(n);return r?{...r,fee:r.fee??Math.round(10000/currency().rate(n))}:null;}
+function active(s){return s.worldVersion&&s.profile.path==='found'?terms(s.profile.nation):null;}
+function minPlayers(s){return s.club?.foundingRoute?terms(s.club.foundingRoute)?.minPlayers??11:11;}
+function ready(s,squad){return squad.length>=minPlayers(s)&&squad.some(p=>p.pos==='GK')&&squad.filter(p=>p.pos!=='GK').length>=10;}
+function requirement(s){return `Register at least ${minPlayers(s)} players, including a goalkeeper and ten outfield players.`;}
+const api={rules,get,terms,active,minPlayers,ready,requirement};g.TLFoundingRules=api;if(typeof module!=='undefined')module.exports=api;
+})(typeof window==='undefined'?globalThis:window);
+
+;
+/* ===== founder-travel.js ===== */
+/* Founder relocation is separate from a return scouting trip or a job appointment. Costs and
+   processing dates are simulation estimates. We do not infer citizenship or visa eligibility
+   from the manager's birthplace, residence or name. */
+(function(g){'use strict';
+const atlas=()=>g.TLMeridian||require('./meridian'), rules=()=>g.TLFoundingRules||require('./founding-rules'), currency=()=>g.TLCurrency||require('./currency');
+const hubs={England:[51.5,-.1,'Europe/London'],Ghana:[5.6,-.2,'Africa/Accra'],France:[48.9,2.4,'Europe/Paris'],Germany:[52.5,13.4,'Europe/Berlin'],Spain:[40.4,-3.7,'Europe/Madrid'],Italy:[41.9,12.5,'Europe/Rome'],Netherlands:[52.4,4.9,'Europe/Amsterdam'],Portugal:[38.7,-9.1,'Europe/Lisbon'],Poland:[52.2,21,'Europe/Warsaw'],Turkey:[40,32.9,'Europe/Istanbul'],Brazil:[-15.8,-47.9,'America/Sao_Paulo'],Argentina:[-34.6,-58.4,'America/Argentina/Buenos_Aires'],Colombia:[4.7,-74.1,'America/Bogota'],Mexico:[19.4,-99.1,'America/Mexico_City'],'United States':[38.9,-77,'America/New_York'],Japan:[35.7,139.7,'Asia/Tokyo'],'Saudi Arabia':[24.7,46.7,'Asia/Riyadh'],Nigeria:[9.1,7.5,'Africa/Lagos'],Egypt:[30,31.2,'Africa/Cairo'],Kenya:[-1.3,36.8,'Africa/Nairobi']};
+const epoch=Date.UTC(2026,6,1),dayMs=86400000;
+const dayOf=ms=>Math.floor((ms-epoch)/dayMs);
+const local=(ms,n)=>new Intl.DateTimeFormat('en-GB',{timeZone:hubs[n][2],dateStyle:'medium',timeStyle:'short'}).format(ms);
+const dayText=(d)=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',dateStyle:'medium'}).format(epoch+d*dayMs);
+const city=n=>atlas().byName[n]?.capital||atlas().countries.find(c=>c.name===n)?.capital;
+const foreign=(s,n)=>Object.hasOwn(hubs,n)&&n!==s.profile.nation;
+function quote(s,to){
+ if(!foreign(s,to)||!Object.hasOwn(hubs,s.profile.nation))return null;
+ const from=s.profile.nation, [a,b]=hubs[from],[c,d]=hubs[to],rad=Math.PI/180;
+ const arc=Math.sin((a-c)*rad/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin((b-d)*rad/2)**2;
+ const distance=Math.round(12742*Math.asin(Math.sqrt(Math.min(1,arc))));
+ const F=g.TLFASeason||require('./fa-season'),movingHome=to===s.profile.homeNation;
+ const paperwork=movingHome?30:distance>5500?185:95;
+ const delay=movingHome?3:distance>5500?24:14;
+ const travellers=s.profile.marital==='Married'?2+(s.profile.children?.length||0):1;
+ const flight=Math.round((110+distance*.082)*travellers), lodging=F.salary(to,210+60*(travellers-1)), transfer=F.salary(to,45+12*(travellers-1));
+ return {from,to,distance,travellers,paperwork,delay,flight,lodging,transfer,total:paperwork+flight+lodging+transfer,hours:Math.max(2,Math.ceil(distance/750)+1)};
+}
+function blocker(s){
+ if(!s.worldVersion||s.profile.path!=='found'||s.legacy?.exit)return 'Available to active careers on the club founding path.';
+ if(s.club||s.draft||s.staffPost||s.founded||Object.values(s.formerClubs||{}).some(f=>f.club?.owner))return 'Relocation is available before you register or take charge of a club.';
+ if(s.interview||s.trip||s.plans.some(p=>['application','decision','reply'].includes(p.kind)))return 'Finish your current football commitments first.';
+ if(s.familyLife?.owned||s.familyLife?.building!=null)return 'Settle your locally owned home or building project before relocating.';
+ return '';
+}
+function note(s,text){s.mail.unshift({day:s.day,from:'Travel desk',topic:'career',text});}
+const money=(n,c)=>currency().format(n,c);
+function act(s,cmd,v){
+ const t=s.founderTravel;
+ if(cmd==='founderTravelCancel'){
+  if(!t||!['review','cleared'].includes(t.status))throw Error('Only an unbooked application can be cancelled.');
+  s.plans=s.plans.filter(p=>p.kind!=='founderClearance');delete s.founderTravel;
+  note(s,'Relocation cancelled. The paperwork fee is not refunded.');return;
+ }
+ const issue=blocker(s);if(issue)throw Error(issue);
+ if(cmd==='founderTravelApply'){
+  if(t&&!['arrived'].includes(t.status))throw Error('Cancel or finish your current relocation first.');
+  const q=quote(s,v?.to);
+  if(!q||v.passport!=='yes'||v.permission!=='yes'||v.address!=='yes')throw Error('Choose a destination and complete the travel document checklist.');
+  if(s.cash<q.paperwork)throw Error('The travel paperwork fee must come from your personal wallet.');
+  s.cash-=q.paperwork;s.founderTravel={...q,status:'review',review:s.day+q.delay};
+  s.plans.push({kind:'founderClearance',id:q.to,due:s.founderTravel.review});
+  note(s,'Your simulated relocation documents for '+q.to+' are under review until '+dayText(s.founderTravel.review)+'.');
+ }else if(cmd==='founderTravelBook'){
+  if(t?.status!=='cleared')throw Error('Wait for the travel desk to clear your paperwork.');
+  const cost=t.total-t.paperwork;if(s.cash<cost)throw Error('You cannot cover the fare, transfers and first week of accommodation from your wallet.');
+  // Morning departure in UTC; display each endpoint in its own local time.
+  t.depart=epoch+(s.day+3)*dayMs+10*3600000;t.land=t.depart+t.hours*3600000;
+  t.status='booked';s.cash-=cost;
+  s.plans.push({kind:'founderDepart',id:t.to,due:dayOf(t.depart)},{kind:'founderArrive',id:t.to,due:dayOf(t.land)});
+  note(s,`Booked from ${city(t.from)} on ${local(t.depart,t.from)} local time. Arrival in ${city(t.to)}: ${local(t.land,t.to)} local time.`);
+ }
+}
+function settle(s,event){
+ const t=s.founderTravel;if(!t||event.id!==t.to)return;
+ if(event.kind==='founderClearance'&&t.status==='review'){t.status='cleared';note(s,'Your simulated permission is ready. Book your trip from Club founding when you can afford it.');}
+ if(event.kind==='founderDepart'&&t.status==='booked'){t.status='travelling';note(s,'Checked in, cleared passport control and departed for '+city(t.to)+'.');}
+ if(event.kind==='founderArrive'&&t.status==='travelling'){
+  t.status='arrived';const p=s.profile,town=city(t.to);
+  p.homeNation??=t.from;p.nation=t.to;p.place=town;p.startCity=town;p.district=town;
+  s.lastPost={nation:t.to,club:null,day:s.day};
+  delete s.faWorksheet;delete s.foundingPapers;delete s.faDecision;
+  const d=s.districtLife;if(d){d.place='home';d.hour=8;d.energy=Math.min(d.energy??85,45);d.trust=0;d.contacts=[];d.done=[];d.streak=0;delete d.street;}
+  if(s.familyLife){s.familyLife.home='studio';s.plans=s.plans.filter(p=>p.kind!=='homeRent');s.plans.push({kind:'homeRent',id:'studio',due:s.day+7});}
+  if(s.enterprise?.post||s.enterprise?.stall){(s.formerLocalWork||=[]).push({nation:t.from,day:s.day,post:s.enterprise.post,stall:s.enterprise.stall});delete s.enterprise.post;delete s.enterprise.stall;note(s,'Your old local post and stall, if held, have closed. The income does not transfer to your new home.');}
+  currency().set(t.to);
+  note(s,`Arrived in ${town}, ${t.to}. Your first week of accommodation is paid. Your home country has not changed. Open Club founding to prepare the local application.`);
+ }
+}
+function routeOptions(s){return Object.keys(rules().rules).filter(n=>foreign(s,n)).sort();}
+function render(s,selected){
+ const e=g.TLClubUI.esc,t=s.founderTravel,problem=blocker(s),choices=routeOptions(s);
+ if(t&&t.status!=='arrived'){
+  const q=t,to=city(t.to),remaining=t.total-t.paperwork;
+  return `<section class="founder-travel"><h3>Move to ${e(to)}, ${e(t.to)}</h3>${t.status==='review'?`<p>Paperwork is under review until ${dayText(t.review)}. You can earn and save while you wait.</p>`:t.status==='cleared'?`<p>Paperwork cleared. Fare ${money(t.flight,t.from)}, local transfers ${money(t.transfer,t.from)} and seven nights ${money(t.lodging,t.from)}.</p><p>Personal wallet: ${money(s.cash,t.from)}. Left to pay: ${money(remaining,t.from)} (${money(remaining,t.to)}).</p><button class="cc-btn" data-life="founderTravelBook"${problem||s.cash<remaining?' disabled':''}>Book travel</button>${problem?`<p>${e(problem)}</p>`:''}`:`<p>Check-in: ${e(city(t.from))}, ${local(t.depart-7200000,t.from)} local time.</p><p>Departure: ${e(city(t.from))}, ${local(t.depart,t.from)} local time.</p><p>Arrival: ${e(to)}, ${local(t.land,t.to)} local time.</p><p>Check in, clear passport control, collect your luggage and reach your accommodation. Advance the calendar for arrival.</p>`} ${['review','cleared'].includes(q.status)?'<button data-life="founderTravelCancel">Cancel application</button>':''} <button data-life="go" data-v="day">Open calendar</button></section>`;
+ }
+ if(problem)return s.profile.path==='found'&&!s.club?`<section class="founder-travel"><h3>Found a club abroad</h3><p>${e(problem)}</p></section>`:'';
+ const to=choices.includes(selected)?selected:'',q=quote(s,to),r=q&&rules().terms(to);
+ return `<section class="founder-travel"><h3>Found a club abroad</h3>${t?`<p>You moved from ${e(city(t.from))} to ${e(city(t.to))} on ${local(t.land,t.to)} local time.</p>`:''}<p>Move your household and apply to start a club in another country. This is a permanent move, not a scouting trip. Any local paid post or kit stall closes when you arrive.</p><label for="founder-destination">Destination</label><select id="founder-destination" data-founder-destination><option value="">Choose a country</option>${choices.map(n=>`<option${n===to?' selected':''}>${e(n)}</option>`).join('')}</select>${q?`<h4>${e(city(to))}, ${e(to)}</h4><p>First competition: ${e(r.league)}. Apply through ${e(r.office)} after arrival.</p><p>Estimated paperwork decision: ${dayText(s.day+q.delay)} if filed today. Estimated travel: ${q.hours+3} hours, including check-in and arrival formalities. Travellers: ${q.travellers}.</p><dl class="founder-costs"><dt>Paperwork</dt><dd>${money(q.paperwork,q.from)}</dd><dt>One-way fare</dt><dd>${money(q.flight,q.from)}</dd><dt>Local transfers</dt><dd>${money(q.transfer,q.from)}</dd><dt>Accommodation for seven nights</dt><dd>${money(q.lodging,q.from)}</dd><dt>Total from your personal wallet</dt><dd>${money(q.total,q.from)} (${money(q.total,to)})</dd></dl><form class="founder-checklist" data-founder-travel><input type="hidden" name="to" value="${e(to)}"><label><input type="checkbox" name="passport" value="yes" required> Valid passports or travel documents for everyone travelling</label><label><input type="checkbox" name="permission" value="yes" required> Request permission to live and work as a founder, not visitor permission</label><label><input type="checkbox" name="address" value="yes" required> Prepare proof of funds, address and supporting documents</label><button type="submit" class="cc-btn">File travel paperwork for ${money(q.paperwork,q.from)}</button></form><p><small>Simulated permissions, prices and dates. No real bookings or visa advice. Transit and destination rules depend on citizenship and itinerary.</small></p>`:''}</section>`;
+}
+const api={quote,act,settle,render,local,blocker};g.TLFounderTravel=api;if(typeof module!=='undefined')module.exports=api;
+})(typeof window==='undefined'?globalThis:window);
+
+;
 /* ===== fa-hearing.js ===== */
-(function(g){'use strict';const D=g.TLData||require('./data'),atlas=g.TLMeridian||require('./meridian'),F=g.TLFASeason||require('./fa-season');function hearing(s){const due=s.day+3+(5-(s.day+3)%7+7)%7,c=atlas.countries.find(c=>c.name===s.profile.nation);if(!c)return null;const i=Math.floor(due/7),town=c.places[i%5].name,other=c.places[(i+1)%5].name;return {due,ground:town+' Community Ground',bids:[{name:town+' Juniors',score:54+D.seedFor(s.id+due+'A')%23},{name:other+' Community AFC',score:48+D.seedFor(s.id+due+'B')%18}]};}
-// Foundation applications open 12 weeks before league entry and close two weeks before it opens.
-function foundingWindow(s){const nation=s.profile.nation,make=entry=>({year:entry.year,open:entry.open-84,close:entry.open-14,leagueOpen:entry.open,entryLock:entry.lock});let entry=F.windowInfo(s,nation),window=make(entry);if(s.day>window.close){const previousClose=window.close;entry=F.windowInfo({...s,day:entry.lock+1},nation);window={...make(entry),previousClose,closed:true};}else window={...window,closed:false};return {...window,active:s.day>=window.open&&s.day<=window.close};}
-// Shared by the form and career reducer so an enabled button is not a different set of rules.
-function blockers(s,v,emblems){const errors=[],window=foundingWindow(s);if(s.club)errors.push('You already manage a registered club.');if(s.draft)errors.push('Your founding application is already with the FA.');if(Object.values(s.formerClubs||{}).some(f=>f.club?.owner))errors.push('Your founding charter already belongs to your original club.');if(s.interview||s.plans.some(x=>['decision','application'].includes(x.kind)))errors.push('Finish your open job application or interview first.');if(!window.active)errors.push(window.closed?'Club founding window closed. Applications reopen '+g.TLManagerLife.date(window.open)+'.':'Club founding applications open on '+g.TLManagerLife.date(window.open)+'.');if(!v?.name?.trim())errors.push('Enter a club name.');if(v?.name?.trim()&&Object.values(g.TLManagerLife?.nations||{}).flat().some(n=>n.toLowerCase()===v.name.trim().toLowerCase()))errors.push('That club name is already registered.');if(!v?.nick?.trim())errors.push('Enter a nickname.');if(!emblems.includes(v?.emblem))errors.push('Choose a club emblem.');if(s.fund<25000)errors.push('Add L'+(25000-s.fund).toLocaleString('en-GB')+' to club savings. Personal cash does not count.');return errors;}
-function application(s){const W=g.TLManagerLife,e=g.TLClubUI.esc,date=W.date,last=s.faDecision;if(s.club)return `<p><b>Registered:</b> ${e(s.club.name)}</p>`;if(s.draft){const due=s.draft.hearing?.due??s.plans.find(x=>['founding','licence'].includes(x.kind))?.due;return `<section class="fa-receipt"><small>SUBMITTED · AWAITING DECISION</small><h3>${e(s.draft.emblem)} ${e(s.draft.name)}</h3><p>${e(s.draft.nick)} · Founding application fee paid: ${W.money(s.draft.fee??5000)}.</p><p>Hearing: <b>${due!=null?date(due):'Date pending'}</b>${s.draft.hearing?' at '+e(s.draft.hearing.ground):''}. Your application remains active even if the founding window closes. Advance the calendar for the FA’s decision.</p><button data-life="go" data-v="day">Open calendar</button></section>`;}const window=foundingWindow(s),v=s.faWorksheet||{name:'',nick:'',emblem:W.emblems[0]},h=s.worldVersion&&hearing(s);if(!window.active){const timing=window.closed?`The previous founding window closed on ${date(window.previousClose)}. Applications reopen on <b>${date(window.open)}</b> and close on ${date(window.close)}.`:`The next founding window opens on <b>${date(window.open)}</b> and closes on ${date(window.close)}.`;return `${last&&!last.ok?`<p class="fa-receipt"><b>Last decision · ${date(last.day)}:</b> ${e(last.reason)} Your fee was refunded.</p>`:''}<section class="fa-window-status ${window.closed?'is-closed':'is-upcoming'}"><small>NATIONAL FA · CLUB FOUNDING</small><h3>${window.closed?'Founding window closed':'Applications are not open yet'}</h3><p>${timing}</p><p>This is the seasonal application to found and register a new club. It is separate from year-round licensing applications for existing clubs and from league entry.</p>${s.faWorksheet?.name?'<p>Your draft details are saved locally, but no application has been submitted and no fee has been charged.</p>':''}</section><section class="fa-office-services"><small>WHILE THE WINDOW IS CLOSED</small><h3>Prepare for the next application period</h3><p>Build the club reserve, meet local players and plan your club identity. A founding application is separate from league entry; the league’s player requirements apply only after a club is licensed.</p><div class="cp-actions"><button data-life="go" data-v="finance">Review club savings</button><button data-life="go" data-v="scouting">Meet players</button></div></section>`;}const issues=blockers(s,v,W.emblems);return `${last&&!last.ok?`<p class="fa-receipt"><b>Last decision · ${date(last.day)}:</b> ${e(last.reason)} Your fee was refunded. Edit the application below to try again.</p>`:''}<p class="fa-open-window"><b>Club-founding applications are open.</b> Submit by ${date(window.close)}. The FA will review a submitted founding application on ${date(h?.due??s.day+3)}. This seasonal window does not govern year-round licensing applications for existing clubs or league entry.</p><p>Club savings: <b>${W.money(s.fund)}</b> / ${W.money(25000)} required. The FA takes ${W.money(5000)} on submission; the remaining ${W.money(20000)} stays with the club.</p><form id="faForm" class="life-form" novalidate><label>Club name<input name="name" required maxlength="48" value="${e(v.name)}"></label><label>Nickname<input name="nick" required maxlength="32" value="${e(v.nick)}"></label><label>Emblem<select name="emblem">${W.emblems.map(k=>`<option ${k===v.emblem?'selected':''}>${e(k)}</option>`).join('')}</select></label><p id="faStatus" role="status" tabindex="-1">${e(issues.join(' ')||'Ready to submit.')}</p><button type="submit" class="cc-btn" aria-describedby="faStatus">Submit to the FA</button></form><button data-life="go" data-v="finance">Open finances</button>`;}
-function entryStatus(s,entry){const W=g.TLManagerLife,date=W.date;if(!s.club)return 'Get your club licence first.';if(!s.club.owner)return 'League entry is handled by the existing club.';const past=Object.entries(s.entries||{}).filter(([,v])=>v.name===s.club.name).at(-1);const admitted=past?`Admitted for ${past[0]}/${Number(past[0])+1}. `:'';if(s.entries?.[entry.year]?.name===s.club.name)return admitted;if(s.entryFiled?.year===entry.year&&s.entryFiled.name===s.club.name)return `Submitted ${date(s.entryFiled.day)}. Waiting for the final squad check on ${date(entry.lock)}.`;if(s.day<entry.open)return admitted+'Closed · opens '+date(entry.open)+'.';const ps=W.pool.filter(p=>s.roster.includes(p.id)),out=ps.filter(p=>p.pos!=='GK').length,keeper=ps.some(p=>p.pos==='GK');return !keeper||out<10?`Open · not ready: ${keeper?'goalkeeper available':'one goalkeeper needed'}; ${out}/10 outfield players available.`:'<button class="cc-btn" data-life="fileEntry">File league entry</button>';}
-function render(s){if(!s.club)return '';const h=s.draft?.hearing||hearing(s),e=g.TLClubUI.esc;if(!h)return '';const F=g.TLFASeason||require('./fa-season'),entry=F.windowInfo(s,s.profile.nation);const last=s.faRecords?.at(-1);return `<article class="org-agenda"><small>NATIONAL ASSOCIATION　 /　 FOUNDERS’ PANEL</small><h3>${last&&s.club?'Last hearing':'Apply when you are ready'}</h3>${last&&s.club?`<p>${g.TLManagerLife.date(last.day)} · Founding applications approved: ${last.approved.map(e).join(' · ')}</p>`:`<p>${s.draft?'Your application will be reviewed on '+g.TLManagerLife.date(h.due):'There is no deadline to start your club. Work, save and meet players at your own pace. Once you apply, the FA picks a hearing date.'}</p><p>Other bids: ${h.bids.map(b=>e(b.name)).join(' · ')}</p><small>You need L25,000 in club savings to apply. You do not need staff or board members first.</small>`}<p><b>${F.leagueName(s,s.profile.nation,entry.year)} entry</b>${F.major(s,s.profile.nation,entry.year)?` · ${F.clubs(s,s.profile.nation,entry.year).length}/20 members`:''} · Applications run from ${g.TLManagerLife.date(entry.open)} to ${g.TLManagerLife.date(entry.lock)}. Opening round ${g.TLManagerLife.date(entry.opening)}. Your club needs a licence, one goalkeeper and ten other players. If you miss the deadline, you must wait until next season.</p><p>${entryStatus(s,entry)}</p>${s.foundingRival?`<p><b>Founding rival:</b> ${e(s.foundingRival)} · shared ground claim</p>`:''}</article>`;}
-const api={hearing,foundingWindow,render,application,blockers};g.TLFAHearing=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
+(function(g){'use strict';
+const D=g.TLData||require('./data'),atlas=g.TLMeridian||require('./meridian'),F=g.TLFASeason||require('./fa-season');
+const Rules=()=>g.TLFoundingRules||require('./founding-rules'), C=()=>g.TLCurrency||require('./currency');
+const money=(s,n)=>C().format(n,s.profile.nation);
+function terms(s){const r=Rules().active(s);return r?{...r,minimum:r.fee+r.reserve}:{fee:5000,reserve:20000,minimum:25000};}
+function hearing(s){
+ const due=s.day+3+(5-(s.day+3)%7+7)%7,c=atlas.countries.find(c=>c.name===s.profile.nation);
+ if(!c)return null;
+ const i=Math.floor(due/7),town=c.places[i%5].name,other=c.places[(i+1)%5].name;
+ return {due,hour:'10:00',ground:terms(s).office ? terms(s).office+' office' : town+' Community Ground',bids:[{name:town+' Juniors',score:54+D.seedFor(s.id+due+'A')%23},{name:other+' Community AFC',score:48+D.seedFor(s.id+due+'B')%18}]};
+}
+function foundingWindow(s){
+ const nation=s.profile.nation,make=entry=>({year:entry.year,open:entry.open-84,close:entry.open-14,leagueOpen:entry.open,entryLock:entry.lock});
+ let entry=F.windowInfo(s,nation),window=make(entry);
+ if(s.day>window.close){const previousClose=window.close;entry=F.windowInfo({...s,day:entry.lock+1},nation);window={...make(entry),previousClose,closed:true};}
+ else window={...window,closed:false};
+ return {...window,active:s.day>=window.open&&s.day<=window.close};
+}
+function moving(s){return ['review','cleared','booked','travelling'].includes(s.founderTravel?.status);}
+function prepare(s,v){
+ const r=Rules().active(s);if(!r||s.club||s.draft||moving(s))throw Error('You cannot prepare a founding file here right now.');
+ if(s.foundingPapers?.nation===s.profile.nation)throw Error('You already have a founding file here.');
+ if(r.papers.some((_,i)=>v?.['paper'+i]!=='yes'))throw Error('Complete all of the local document checks first.');
+ s.foundingPapers={nation:s.profile.nation,due:s.day+r.days};
+ s.plans.push({kind:'foundingPapers',id:s.profile.nation,due:s.foundingPapers.due});
+}
+function blockers(s,v,emblems){
+ const errors=[],window=foundingWindow(s),r=terms(s),date=g.TLManagerLife.date;
+ if(s.club)errors.push('You already manage a registered club.');
+ if(s.draft)errors.push('Your founding application is already with the FA.');
+ if(Object.values(s.formerClubs||{}).some(f=>f.club?.owner))errors.push('Your founding charter already belongs to your original club.');
+ if(s.interview||s.plans.some(x=>['decision','application'].includes(x.kind)))errors.push('Finish your open job application or interview first.');
+ if(moving(s))errors.push('Cancel or finish your move before filing a club application.');
+ if(!window.active)errors.push(window.closed?'Club founding window closed. Applications reopen '+date(window.open)+'.':'Club founding applications open on '+date(window.open)+'.');
+ if(r.papers&&s.foundingPapers?.nation!==s.profile.nation)errors.push('Prepare the local founding paperwork first.');
+ else if(r.papers&&s.day<s.foundingPapers.due)errors.push('Your founding paperwork will be ready on '+date(s.foundingPapers.due)+'.');
+ if(!v?.name?.trim())errors.push('Enter a club name.');
+ if(v?.name?.trim()&&Object.values(g.TLManagerLife?.nations||{}).flat().some(n=>n.toLowerCase()===v.name.trim().toLowerCase()))errors.push('That club name is already registered.');
+ if(!v?.nick?.trim())errors.push('Enter a nickname.');
+ if(!emblems.includes(v?.emblem))errors.push('Choose a club emblem.');
+ if(s.fund<r.minimum)errors.push(`Add ${money(s,r.minimum-s.fund)} to club savings. Personal cash does not count.`);
+ return errors;
+}
+function handbook(s){
+ const r=Rules().active(s);if(!r)return '';
+ const e=g.TLClubUI.esc, date=g.TLManagerLife.date, file=s.foundingPapers?.nation===s.profile.nation?s.foundingPapers:null;
+ return `<section class="founder-travel"><small>LOCAL FOUNDING RULES</small><h3>${e(s.profile.nation)}: ${e(r.league)}</h3><p>Apply through ${e(r.office)}. Affiliation and league entry are separate. You do not start in the top flight.</p><ul>${r.papers.map(text=>`<li>${e(text)}</li>`).join('')}</ul>${s.profile.nation==='Netherlands'?'<p>KNVB guidance also describes a multi-team membership threshold. The game represents that work in the founding file and plays only the first team.</p>':''}${file?`<p>${s.day<file.due?'Paperwork ready on '+date(file.due):'Local paperwork complete.'}</p>`:moving(s)?'<p>Finish the move before preparing local paperwork.</p>':`<form data-founder-papers class="founder-checklist">${r.papers.map((text,i)=>`<label><input type="checkbox" name="paper${i}" value="yes" required> Prepare ${e(text[0].toLowerCase()+text.slice(1))}</label>`).join('')}<button class="cc-btn" type="submit">Prepare founding file</button></form><p>Allow ${r.days} in-game days for preparation.</p>`}<p><small>Local entry route is based on published guidance. The game simulates fees, dates, document processing and the regional competition.</small></p><p>${r.sources.map((url,i)=>`<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${i?'Additional guidance':'Read source guidance'}</a>`).join(' · ')}</p></section>`;
+}
+function application(s){
+ const W=g.TLManagerLife,e=g.TLClubUI.esc,date=W.date,last=s.faDecision;
+ if(s.club)return `<p><b>Registered:</b> ${e(s.club.name)}</p>`;
+ if(s.draft){
+  const h=s.draft.hearing,due=h?.due??s.plans.find(x=>['founding','licence'].includes(x.kind))?.due;
+  return `<section class="fa-receipt"><small>SUBMITTED · AWAITING DECISION</small><h3>${e(s.draft.emblem)} ${e(s.draft.name)}</h3><p>${e(s.draft.nick)} · Founding application fee paid: ${money(s,s.draft.fee??5000)}.</p><p>Hearing: <b>${due!=null?date(due):'Date pending'}${h?.hour?' at '+e(h.hour)+' local time':''}</b>${h?.ground?', '+e(h.ground):''}. Your application remains active if the window closes. Advance the calendar for the decision.</p><button data-life="go" data-v="day">Open calendar</button></section>`;
+ }
+ const r=terms(s),window=foundingWindow(s),v=s.faWorksheet||{name:'',nick:'',emblem:W.emblems[0]},h=s.worldVersion&&hearing(s),rules=handbook(s);
+ const receipt=last&&!last.ok?`<p class="fa-receipt"><b>Last decision · ${date(last.day)}:</b> ${e(last.reason)} Your fee was refunded.</p>`:'';
+ const budget=`<p>Club savings: <b>${money(s,s.fund)}</b> / ${money(s,r.minimum)} required. Filing costs ${money(s,r.fee)}; ${money(s,r.reserve)} must stay with the club.</p>`;
+ if(!window.active){
+  const timing=window.closed?`The previous founding window closed on ${date(window.previousClose)}. Applications reopen on <b>${date(window.open)}</b> and close on ${date(window.close)}.`:`The next founding window opens on <b>${date(window.open)}</b> and closes on ${date(window.close)}.`;
+  return `${receipt}<section class="fa-window-status ${window.closed?'is-closed':'is-upcoming'}"><small>CLUB FOUNDING</small><h3>${window.closed?'Founding window closed':'Applications are not open yet'}</h3><p>${timing}</p><p>This window is separate from year-round licensing applications for existing clubs and from league entry.</p>${budget}${s.faWorksheet?.name?'<p>Your draft details are saved locally, but no application has been submitted and no fee has been charged.</p>':''}</section>${rules}<div class="cp-actions"><button data-life="go" data-v="finance">Review club savings</button><button data-life="go" data-v="scouting">Meet players</button></div>`;
+ }
+ const issues=blockers(s,v,W.emblems);
+ return `${receipt}<p class="fa-open-window"><b>Club-founding applications are open.</b> Submit by ${date(window.close)}. If filed today, the hearing is on ${date(h?.due??s.day+3)}${h?.hour?' at '+h.hour+' local time':''}. This window is separate from year-round licensing applications for existing clubs and from league entry.</p>${budget}${rules}<form id="faForm" class="life-form" novalidate><label>Club name<input name="name" required maxlength="48" value="${e(v.name)}"></label><label>Nickname<input name="nick" required maxlength="32" value="${e(v.nick)}"></label><label>Emblem<select name="emblem">${W.emblems.map(k=>`<option ${k===v.emblem?'selected':''}>${e(k)}</option>`).join('')}</select></label><p id="faStatus" role="status" tabindex="-1">${e(issues.join(' ')||'Ready to submit.')}</p><button type="submit" class="cc-btn" aria-describedby="faStatus">Submit founding application</button></form><button data-life="go" data-v="finance">Open finances</button>`;
+}
+function entryStatus(s,entry){
+ const W=g.TLManagerLife,date=W.date;
+ if(!s.club)return 'Get your club licence first.';
+ if(!s.club.owner)return 'League entry is handled by the existing club.';
+ const past=Object.entries(s.entries||{}).filter(([,v])=>v.name===s.club.name).at(-1),admitted=past?`Admitted for ${past[0]}/${Number(past[0])+1}. `:'';
+ if(s.entries?.[entry.year]?.name===s.club.name)return admitted;
+ if(s.entryFiled?.year===entry.year&&s.entryFiled.name===s.club.name)return `Submitted ${date(s.entryFiled.day)}. Waiting for the final squad check on ${date(entry.lock)}.`;
+ if(s.day<entry.open)return admitted+'Closed · opens '+date(entry.open)+'.';
+ const ps=W.pool.filter(p=>s.roster.includes(p.id));
+ return Rules().ready(s,ps)?'<button class="cc-btn" data-life="fileEntry">File league entry</button>':`Open. ${ps.length} players available. ${Rules().requirement(s)}`;
+}
+function render(s){
+ if(!s.club?.owner)return '';
+ const W=g.TLManagerLife,e=g.TLClubUI.esc,entry=F.windowInfo(s,s.profile.nation),last=s.faRecords?.at(-1);
+ return `<article class="org-agenda"><small>LEAGUE ENTRY</small><h3>${e(F.leagueName(s,s.profile.nation,entry.year))}</h3>${last?`<p>Founding applications approved on ${W.date(last.day)}: ${last.approved.map(e).join(', ')}.</p>`:''}<p>File from ${W.date(entry.open)} to ${W.date(entry.lock)}. Opening round: ${W.date(entry.opening)}. ${Rules().requirement(s)}</p><p>${entryStatus(s,entry)}</p>${s.foundingRival?`<p><b>Founding rival:</b> ${e(s.foundingRival)} · shared ground claim</p>`:''}</article>`;
+}
+const api={hearing,foundingWindow,render,application,blockers,prepare,terms,moving};g.TLFAHearing=api;
+if(typeof module!=='undefined')module.exports=api;
+})(typeof window==='undefined'?globalThis:window);
 
 ;
 /* ===== district-life.js ===== */
@@ -33486,7 +33712,7 @@ function morning(s){
 function localPanel(s){
   if(!s.club||s.legacy?.exit)return '';
   const e=g.TLClubUI?.esc||(x=>String(x??'')),current=deal(s),list=shops(s).map(shop=>{const st=standing(s,shop),b=books(s)[shop.id]||{},mine=current&&current.id===shop.id;return `<article class="org-agenda"><small>${e(shop.kind.toUpperCase())} · ${e(String(shop.place).toUpperCase())}</small><h3>${e(shop.name)}</h3><p>Standing ${st}/10${b.deals?` · ${b.deals} season${b.deals===1?'':'s'} on the shirts`:''}${b.slight?` · took its name off the shirts on ${dateOf(b.slight)}`:''}</p><p>${mine?`On the shirts until ${dateOf(current.end)} · ${showMoney(current.weekly)} a week.`:st>=4?`Would take the shirts for ${showMoney(amount(s,shop.week*4))} over four weeks.`:`Not yet. Local trust of 4 opens the conversation; you are at ${st}.`}</p>${mine?'':current?'':st>=4?`<button data-life="shopPitch" data-v="${e(shop.id)}">Pitch the shirts</button>`:(b.refusedOn!=null&&s.day<b.refusedOn+28?`<small>Ask again after ${dateOf(b.refusedOn+28)}.</small>`:'')}</article>`;}).join('');
-  return `<section class="org-agenda"><small>THE STREET · LOCAL BUSINESS</small><h3>The shops on the corner</h3><p>A good relationship is a shirt deal: money into the club every four weeks, and a name on the shirts that the street recognises. Sign over the top of one and the shop takes its name off — then the district paper writes about it.</p>${list}</section>`;
+  return `<section class="org-agenda"><small>THE STREET · LOCAL BUSINESS</small><h3>The shops on the corner</h3><p>A good relationship is a shirt deal: money into the club every four weeks, and a name on the shirts that the street recognises. Sign over the top of one and the shop takes its name off: then the district paper writes about it.</p>${list}</section>`;
 }
 function render(s){if(!s.club||s.legacy?.exit)return '';const c=book(s),m=g.TLManagerLife.money,date=g.TLManagerLife.date;return `<section class="org-agenda"><small>CLUB INCOME · EXCLUSIVE RIGHTS</small><h3>Commercial partnerships</h3><p>Your club pays production costs upfront. Each appearance earns an instalment in the club treasury. Miss the deadline and unearned fees are lost; production costs are not refunded.</p>${c&&s.day<c.renew?`<h4>${offers[c.key][0]}</h4><p>${c.count}/${offers[c.key][3]} appearances · ${m(c.revenue)} earned · term ends ${date(c.end)}. New pitches from ${date(c.renew)}.</p>${s.day<c.end&&c.count<offers[c.key][3]?`<p>Next slot: ${date(Math.max(c.next,s.day))}. Four hours at the ground, 28 energy. Arrive by 14:00.</p>${L.state(s).place==='ground'?'<button data-life="sponsorAppear">Deliver appearance</button>':'<button data-life="districtTravel" data-v="ground">Travel to the ground</button>'}`:''}`:Object.entries(offers).map(([k,[title,fee,total,n,days,players,trust]])=>`<article><h4>${title} · up to ${m(amount(s,total))}</h4><p>${players} squad members and ${trust} trust required · ${n} appearances in ${days} days, at least a week apart. Exclusive for another 28 days after the term.</p><button data-life="sponsorSign" data-v="${k}">Sign · pay ${m(amount(s,fee))} from club funds</button></article>`).join('')}</section>${localPanel(s)}`;}
 const api={sign,appear,render,shops,standing,pitch,slight,deal,morning,localPanel};g.TLCommercial=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
@@ -33554,7 +33780,7 @@ function shift(s,k){const d=L.state(s),[name,place,base,h,cost,trust,open,close]
  return `<article id="shift-${k}" class="shift-card"><small>${status.toUpperCase()}　/　${at}</small><h3>${name}</h3><strong>${m(F.rate(s,s.profile.nation,base,'wages'))}</strong><p class="shift-terms"><b>${time(open)}-${time(close)} · ${h}h work</b><span>${cost} energy · ${trust>0?'+':''}${trust} trust</span></p><p>${why}</p>${action}</article>`;}
 function managerJobs(s){const W=g.TLManagerLife,e=g.TLClubUI.esc,m=W.money,apps=s.jobApplications||[],active=apps.filter(a=>['submitted','interview','decision','offer'].includes(a.status)),recent=apps.filter(a=>s.day-a.appliedDay<=28).sort((a,b)=>b.appliedDay-a.appliedDay).slice(0,8),statusLabel={submitted:'Awaiting shortlist',interview:'Interview invitation',decision:'Board decision pending',offer:'Offer received · see inbox',rejected:'Unsuccessful',withdrawn:'Withdrawn',appointed:'Appointed'},pendingPress=(s.pressConferences||[]).find(c=>c.status==='invited'),open=Object.entries(W.nations).flatMap(([nation,list])=>list.filter(club=>!s.club&&!s.draft&&!s.mail.some(m=>m.offerClub===club&&!m.offerHandled)&&(!s.applications?.[club]||s.applications[club]<=s.day||s.mail.some(m=>m.offerClub===club&&m.offerHandled==='declined'))&&(s.worldVersion?!g.TLTechnical.office(s,club,nation,list).coach:club===list[0])).map(club=>({club,nation,offer:g.TLTechnical.office(s,club,nation,list)}))),counts=new Map();for(const player of W.pool)if(player.club)counts.set(player.club,(counts.get(player.club)||0)+1);const current=apps.find(a=>a.club===s.interview&&a.status==='interview'),otherApps=apps.filter(a=>a.id!==current?.id&&s.day-a.appliedDay<=28&&s.day>=a.appliedDay&&a.status!=='withdrawn'),otherClubs=[...new Set(otherApps.map(a=>a.club))];const interview=s.interview?`<article class="org-agenda board-interview-card"><header><small>BOARD INTERVIEW · ${e(s.interview)}</small><h3>Why this club?</h3></header><p>The board asks: “Have you applied elsewhere, and what makes this opportunity the right fit?”${otherClubs.length?` They have heard you also applied to ${otherClubs.map(e).join(', ')}.`:' There are no other recent applications on record.'}</p><form data-board-interview><label>What would be your first priority?<select name="priority"><option value="academy">Develop young players and build a pathway</option><option value="budget">Protect the budget and strengthen the club sustainably</option><option value="promotion">Compete for the board’s league target</option></select></label><label>How do you answer the question about other applications?<select name="motivation">${otherClubs.length?'<option value="transparent">Be open: yes, I’m comparing projects, and this club genuinely interests me</option><option value="ambitious">Be candid: I’m pursuing the strongest fit and will decide thoughtfully</option><option value="exclusive">Say this is my only application</option>':'<option value="transparent">Be direct: no, this is my only application, and this project interests me</option><option value="ambitious">Explain that I’m open to future opportunities, but have applied nowhere else</option><option value="exclusive">Emphasise that this is my only application</option>'}<option value="noncommittal">Keep it private and ask to focus on this club’s plans</option></select></label><button type="submit" class="cc-btn cc-btn-primary">Send my answers to the board</button></form>${current?`<button class="cc-btn cc-btn-outline" data-life="withdrawApplication" data-v="${e(current.id)}">Withdraw from this interview</button>`:''}</article>`:'';const press=g.TLPress?.mediaDesk?g.TLPress.mediaDesk(s):'';const invitations=W.invited(s),invitationPanel=invitations.length?`<section class="board-invitations"><h3>Interview invitations</h3><p>These clubs would like to meet you; an interview invitation is not a job offer.</p><div class="job-offer-grid">${invitations.map(c=>`<article class="job-offer-card"><div class="job-offer-heading"><div><small>${e(c.nation)} · MANAGER VACANCY</small><h4>${e(c.name)}</h4></div><span>INVITED</span></div><p>The board would like to discuss its vacancy and hear your plans for a top-${c.target} target.</p><button data-life="boardVisit" data-v="${e(c.name)}">Attend interview</button></article>`).join('')}</div></section>`:'';const tracker=recent.length?`<section class="job-application-tracker"><div class="job-section-title"><div><small>YOUR SEARCH</small><h3>Applications &amp; interviews</h3></div><span>${active.length} active</span></div><div class="job-application-list">${recent.map(a=>`<article class="job-application-row status-${e(a.status)}"><div><b>${e(a.club)}</b><small>${e(a.nation)} · ${e(statusLabel[a.status]||a.status)} · Applied ${e(W.date(a.appliedDay))}</small></div>${['submitted','interview','decision'].includes(a.status)?`<button data-life="withdrawApplication" data-v="${e(a.id)}">Withdraw</button>`:a.status==='appointed'?'<strong>In post</strong>':''}</article>`).join('')}</div></section>`:'';const cards=open.map(({club,nation,offer})=>`<article class="job-offer-card" data-vacancy-card data-vacancy-text="${e(club+' '+nation)}"><div class="job-offer-heading"><div><small>MANAGER VACANCY · ${e(nation)}</small><h4>${e(club)}</h4></div><span>OPEN</span></div><p>Board target: <b>top ${offer.target}</b> · Appointment budget: <b>${m(offer.budget)}</b></p><p class="job-offer-foot">${counts.get(club)||0} first-team players in the current world · The board is inviting applications.</p><button class="job-apply" data-life="apply" data-v="${e(club)}">Apply to ${e(club)}</button></article>`).join('');return `<section class="manager-job-market"><header class="job-market-heading"><div><small>CAREER DESK · TOUCHLINE</small><h3>Football manager jobs</h3><p>Apply to more than one club. Each board reviews its own application and may invite you to interview.</p></div><div class="job-market-count"><b>${open.length}</b><small>open roles</small></div></header>${press}${invitationPanel}${interview}${tracker}<div class="job-vacancy-heading"><h3>Open vacancies</h3><p>${s.club?'You are currently employed and cannot apply elsewhere.':s.draft?'Your FA founding application is under review.':`Choose the projects you want to pursue. ${open.length} roles currently have no permanent manager.`}</p></div>${cards?'<label class="job-vacancy-search">Filter by club or nation<input type="search" data-vacancy-search placeholder="Try London or England" aria-label="Filter manager vacancies by club or nation"></label>':''}<div class="job-offer-grid" data-vacancy-grid>${cards||'<p class="cc-empty">No new vacancies are open right now. Check back after the next round of board changes.</p>'}</div></section>`;}
 function work(s){const W=g.TLManagerLife,d=L.state(s),m=W.money,loan=s.support?.loan;return `<section class="guide-hub work-hub"><header class="org-cover work-band">${g.TLClubUI.art('quayside')}<div><small>WORK &amp; MONEY</small><h2>Job market</h2><p class="work-line"><b>${L.places[d.place][0]}</b><span>${String(d.hour).padStart(2,'0')}:00</span><span>⚡ ${d.energy} energy</span><span>${d.trust} trust</span><span>Wallet ${m(s.cash)}</span><span>Club savings ${m(s.fund)}</span></p></div></header>${(g.matchMedia&&g.matchMedia('(max-width:720px)').matches)?`<section class="shift-grid">${['porter','crew','courier','desk'].map(k=>shift(s,k)).join('')}</section><div class="phone-fold shift-fold" data-phone-fold><button type="button" class="phone-fold-toggle" data-phone-toggle aria-expanded="false"><span>Two more shifts · clinic and broadcast</span><small>Show</small></button><div class="phone-fold-body"><section class="shift-grid">${['clinic','production'].map(k=>shift(s,k)).join('')}</section></div></div>`:`<section class="shift-grid">${['porter','crew','courier','desk','clinic','production'].map(k=>shift(s,k)).join('')}</section>`}<div class="work-columns">${g.TLPersonalEnterprise.render(s)}${g.TLCommercial?.render(s)||''}<article class="org-agenda"><h3>Other ways to raise money</h3><p>Money goes into your personal wallet. Move it to club savings when you are ready.</p>${s.support?.help?'Family help already received.':btn('funding','familyHelp','Ask your cousin for '+m(price(s,500))+' · once')}${loan?`<p>Loan still owed: ${m(loan.balance)}. Payment every 28 days: ${m(loan.payment)}.</p>`:btn('funding','borrow',`Borrow ${m(price(s,10000))} · repay ${m(Math.ceil(price(s,10000)*110/100))} in 10 payments`)}<p>Your loan costs 10% extra in total. If your wallet cannot cover a payment, the unpaid balance stays due. Club funds are never taken.</p>${btn('go','finance','Move money to club savings')}<p>Stealing costs eight local trust. You might gain ${m(price(s,350))}, or get caught and lose up to ${m(price(s,400))}.</p>${d.place==='market'?btn('funding','theft','Risk stealing at the market'):btn('districtTravel','market','Visit the market')}</article></div>${managerJobs(s)}</section>`;}
-function tips(s){const e=g.TLClubUI.esc,steps=[],add=(title,why,page)=>steps.push([title,why,page]),task=decision(s,g.TLCareerClock.matchday);if(task)add(task[1],task[2],task[3]);if(s.trip)add('Read your field reports','You are away scouting. Shortlist discoveries now; advance the calendar to meet more players.','scouting');else if(s.draft)add('Check the hearing date','Your founding application is with the FA. Recruit while you wait; do not submit another application.','create');else if(!s.club&&s.profile.path==='found'){if(s.fund>=25000)add('File your club charter','You have the required club savings. You do not need eleven players to submit a founding application.','create');else if(s.cash>0)add('Check your club savings','Personal money does not count toward founding costs until you transfer it. Open your accounts to see the shortfall.','finance');if(s.fund<25000)add('Earn a shift','Pick a job, travel to its location and check the hours and energy cost before you work.','jobs');}else if(!s.club)add('Look for a vacancy','Select an open manager job and check your inbox for the board’s reply.','jobs');if(s.roster.length<11)add('Build your first XI','Start with local unattached players. Aim for one goalkeeper and ten outfield players before league entry.','scouting');else if(s.club)add('Prepare the next selection','Check condition and roles on the tactics board before the next fixture.','tactics');if(s.mail.some(m=>!m.opened))add('Read the manager’s post','Unread does not always mean urgent. Filter by Needs response to find outstanding decisions.','inbox');const rotation=[['Meet the organiser','Go to Supporters’ corner between 09:00 and 19:00. Open a job card to get directions and meet the organiser.','jobs'],['Listen to the terrace','Open Discussions to see what supporters are talking about today.','social'],['Follow a prospect','Shortlist a promising player before tomorrow’s local introductions rotate.','scouting']];add(...rotation[((s.day%3)+3)%3]);add('Plan the rest of today','The calendar shows booked activities. Use Continue when you are ready to move time forward.','day');return `<section class="touchbook"><header>${g.TLClubUI.art('briefing')}<div><small>TOUCHLINE　 /　 ${g.TLManagerLife.date(s.day)}</small><h3>Assistant’s notebook</h3><b>Today’s team talk</b></div></header><div class="touchbook-plays">${steps.slice(0,3).map(([t,w,p],i)=>`<button data-life="go" data-v="${e(p)}"><small>${i?'FOLLOW-UP':'FIRST MOVE'}</small><strong>${e(t)}</strong><span>${e(w)}</span></button>`).join('')}</div></section>`;}
+function tips(s){const e=g.TLClubUI.esc,steps=[],add=(title,why,page)=>steps.push([title,why,page]),task=decision(s,g.TLCareerClock.matchday);if(task)add(task[1],task[2],task[3]);if(s.trip)add('Read your field reports','You are away scouting. Shortlist discoveries now; advance the calendar to meet more players.','scouting');else if(s.draft)add('Check the hearing date','Your founding application is with the FA. Recruit while you wait; do not submit another application.','create');else if(!s.club&&s.profile.path==='found'){const FA=g.TLFAHearing||require('./fa-hearing'),need=FA.terms(s).minimum;if(s.fund>=need)add('Check the founding file','Confirm your local paperwork and application window before filing. League squad checks come later.','create');else if(s.cash>0)add('Check your club savings','Personal money does not count toward founding costs until you transfer it. Open your accounts to see the shortfall.','finance');if(s.fund<need)add('Earn a shift','Pick a job, travel to its location and check the hours and energy cost before you work.','jobs');}else if(!s.club)add('Look for a vacancy','Select an open manager job and check your inbox for the board’s reply.','jobs');if(s.roster.length<11)add('Build your first XI','Start with local unattached players. Aim for one goalkeeper and ten outfield players before league entry.','scouting');else if(s.club)add('Prepare the next selection','Check condition and roles on the tactics board before the next fixture.','tactics');if(s.mail.some(m=>!m.opened))add('Read the manager’s post','Unread does not always mean urgent. Filter by Needs response to find outstanding decisions.','inbox');const rotation=[['Meet the organiser','Go to Supporters’ corner between 09:00 and 19:00. Open a job card to get directions and meet the organiser.','jobs'],['Listen to the terrace','Open Discussions to see what supporters are talking about today.','social'],['Follow a prospect','Shortlist a promising player before tomorrow’s local introductions rotate.','scouting']];add(...rotation[((s.day%3)+3)%3]);add('Plan the rest of today','The calendar shows booked activities. Use Continue when you are ready to move time forward.','day');return `<section class="touchbook"><header>${g.TLClubUI.art('briefing')}<div><small>TOUCHLINE　 /　 ${g.TLManagerLife.date(s.day)}</small><h3>Assistant’s notebook</h3><b>Today’s team talk</b></div></header><div class="touchbook-plays">${steps.slice(0,3).map(([t,w,p],i)=>`<button data-life="go" data-v="${e(p)}"><small>${i?'FOLLOW-UP':'FIRST MOVE'}</small><strong>${e(t)}</strong><span>${e(w)}</span></button>`).join('')}</div></section>`;}
 const api={funds,bill,decision,work,tips,managerJobs};g.TLGuide=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
 
 ;
@@ -35370,7 +35596,7 @@ const api={read,act,morning,approve,finishDeal,render,performance,reports,report
       return { points, played: marks.length, text: marks.join(' ') };
     }
     const list = results(s);
-    if (!list.length) return { points: 0, played: 0, text: '—' };
+    if (!list.length) return { points: 0, played: 0, text: '·' };
     const marks = list.map(([us, them]) => (us > them ? 'W' : us === them ? 'D' : 'L'));
     const points = marks.reduce((n, m) => n + (m === 'W' ? 3 : m === 'D' ? 1 : 0), 0);
     return { points, played: marks.length, text: marks.join(' ') };
@@ -35647,7 +35873,7 @@ const api={read,act,morning,approve,finishDeal,render,performance,reports,report
       label: () => 'Sit inside the board’s target',
       target: () => 1,
       value: s => (rank(s) && rank(s) <= safe(() => Conf().expectation(s, rank(s), of(s)), 99) && played(s) >= 5 ? 1 : 0),
-      why: s => `board wants ${safe(() => Conf().expectation(s, rank(s), of(s)), '?')}, you are ${rank(s) || 'unplaced'} of ${of(s) || '—'}`,
+      why: s => `board wants ${safe(() => Conf().expectation(s, rank(s), of(s)), '?')}, you are ${rank(s) || 'unplaced'} of ${of(s) || '·'}`,
       family: ['inheritance'],
     },
     topHalf: {
@@ -35655,7 +35881,7 @@ const api={read,act,morning,approve,finishDeal,render,performance,reports,report
       label: () => 'Finish a season in the top half',
       target: () => 1,
       value: s => (rank(s) && played(s) >= 4 && rank(s) <= Math.ceil(of(s) / 2) ? 1 : 0),
-      why: s => `${rank(s) || '—'} of ${of(s) || '—'}`,
+      why: s => `${rank(s) || '·'} of ${of(s) || '·'}`,
       family: ['founders', 'inheritance', 'travelling'],
     },
     climb: {
@@ -35679,7 +35905,7 @@ const api={read,act,morning,approve,finishDeal,render,performance,reports,report
       label: () => 'Go a month unbeaten',
       target: () => 1,
       value: s => (String(safe(() => Conf().formPoints(s).text, '')).includes('W') && !String(safe(() => Conf().formPoints(s).text, '')).includes('L') ? 1 : 0),
-      why: s => String(safe(() => Conf().formPoints(s).text, '—')),
+      why: s => String(safe(() => Conf().formPoints(s).text, '·')),
       family: ['inheritance', 'founders'],
     },
     wageBill: {
@@ -36643,7 +36869,7 @@ const api={read,act,morning,approve,finishDeal,render,performance,reports,report
     const out = {
       day: s.day, season: null, club: s.club?.name || null, nation: null,
       table: { rank: null, of: 0, played: 0, won: 0, drawn: 0, lost: 0, gd: 0, points: 0 },
-      form: { text: '—', points: 0, played: 0 },
+      form: { text: '·', points: 0, played: 0 },
       money: { fund: Math.round(s.fund || 0), moneyIn: 0, moneyOut: 0, net: 0, lines: {} },
       contracts: { total: 0, bill: 0, expiring: [] },
       wages: { budget: 0, committed: 0, over: 0, pct: 0, actual: 0, status: 'Within budget', tone: 'ok' },
@@ -36693,10 +36919,10 @@ const api={read,act,morning,approve,finishDeal,render,performance,reports,report
     const l = ledger(s);
     const money = n => W().money(n);
     const lines = [
-      `${l.club} sit ${l.table.rank || '—'} of ${l.table.of || '—'} on ${l.table.points} points after ${l.table.played} matches (${l.form.text}).`,
+      `${l.club} sit ${l.table.rank || '·'} of ${l.table.of || '·'} on ${l.table.points} points after ${l.table.played} matches (${l.form.text}).`,
       `Money: ${money(l.money.fund)} in the account, ${money(l.money.moneyIn)} in (gate ${money(l.money.lines.gate || 0)}, prize ${money(l.money.lines.prize || 0)}) and ${money(l.money.moneyOut)} out (wages ${money(l.money.lines.wages || 0)}, upkeep ${money(l.money.lines.upkeep || 0)}).`,
       `${l.contracts.total} contracts, ${money(l.contracts.bill)} a week. ${l.contracts.expiring.length} in the final 90 days.`,
-      l.wages.budget > 0 ? `Wages: ${money(l.wages.committed)} a week against the board's ${money(l.wages.budget)} budget — ${l.wages.status.toLowerCase()}${l.wages.over > 0 ? `, ${money(l.wages.over)} a week over` : ''}.` : '',
+      l.wages.budget > 0 ? `Wages: ${money(l.wages.committed)} a week against the board's ${money(l.wages.budget)} budget: ${l.wages.status.toLowerCase()}${l.wages.over > 0 ? `, ${money(l.wages.over)} a week over` : ''}.` : '',
       `Board ${l.board.trust} (${l.board.status}), supporters ${l.board.supporters}, dressing room ${l.board.dressing}.`,
     ];
     if (l.lastSeason) lines.push(`Last season: finished ${l.lastSeason.rank} of ${l.lastSeason.of} (${l.lastSeason.year - 1}/${String(l.lastSeason.year).slice(-2)}), prize money ${money(l.lastSeason.prize)}.`);
@@ -37053,6 +37279,7 @@ const Kit=g.TLKit||require('./squad-registration');
 const Room=g.TLDynamics||require('./team-dynamics');
 const Y=g.TLTurnover||require('./season-turnover');
 const B=g.TLTechnical||require('./technical-area');let activeCareer=null;const FA=g.TLFAHearing||require('./fa-hearing'),FAOffice=g.TLFAOffice||require('./fa-office');
+const FounderTravel=g.TLFounderTravel||require('./founder-travel'),FoundingRules=g.TLFoundingRules||require('./founding-rules');
 const Board=g.TLBoardroom||require('./boardroom');
 const Consortium=g.TLConsortium||require('./consortium');
 const L=g.TLLuma||require('./luma');
@@ -37147,7 +37374,7 @@ for(const {i,a,b,day:matchDay} of games.filter(f=>f.day<=day).sort((a,b)=>a.day-
    goal, the home side's crowd worth a little, and a swing on the day so the side that is better on
    paper still has to win the match. Calibrated against 1,752 real matches of 2025/26 - see
    scripts/upset-audit.cjs, which plays this same line and compares the results with the real ones. */
-goals=(j,o,home)=>{const p=Math.max(.07,Math.min(.62,.24+(units[j].attack-units[o].defence)*.044+(home?.025:-.025)+(r()-.5)*.08));let n=0;for(let k=0;k<5;k++)if(r()<p)n++;return n;},actual=played[matchDay+'|'+list[a]+'|'+list[b]]||activeCareer?.leagueScores?.[[Y.season(day),n,i,a,b].join('|')],ag=actual?.score[0]??(units[a].shortList?0:units[b].shortList?3:goals(a,b,true)),bg=actual?.score[1]??(units[b].shortList?0:units[a].shortList?3:goals(b,a,false));if(recordKey===[season,n,i,a,b].join('|'))starters=[units[a],units[b]].map(u=>u.xi.map(p=>p.id));if(withPlayers)results.push([a,b,ag,bg]);for(const [j,gf,ga] of [[a,ag,bg],[b,bg,ag]]){const t=rows[j],result=gf>ga?'W':gf<ga?'L':'D';t.p++;t[result.toLowerCase()]++;t.gs+=gf;t.gc+=ga;t.gd+=gf-ga;t.pts+=gf>ga?3:gf===ga?1:0;t.form.push(result);
+goals=(j,o,home)=>{const p=Math.max(.07,Math.min(.62,.24+(units[j].attack-units[o].defence)*.044+(home?.025:-.025)+(r()-.5)*.08));let n=0;for(let k=0;k<5;k++)if(r()<p)n++;return n;},actual=played[matchDay+'|'+list[a]+'|'+list[b]]||(!F.regional(activeCareer,n,season)&&activeCareer?.leagueScores?.[[Y.season(day),n,i,a,b].join('|')]),ag=actual?.score[0]??(units[a].shortList?0:units[b].shortList?3:goals(a,b,true)),bg=actual?.score[1]??(units[b].shortList?0:units[a].shortList?3:goals(b,a,false));if(recordKey===[season,n,i,a,b].join('|')||(F.regional(activeCareer,n,season)&&recordKey===[season,n,i,a,b,'regional'].join('|')))starters=[units[a],units[b]].map(u=>u.xi.map(p=>p.id));if(withPlayers)results.push([a,b,ag,bg]);for(const [j,gf,ga] of [[a,ag,bg],[b,bg,ag]]){const t=rows[j],result=gf>ga?'W':gf<ga?'L':'D';t.p++;t[result.toLowerCase()]++;t.gs+=gf;t.gc+=ga;t.gd+=gf-ga;t.pts+=gf>ga?3:gf===ga?1:0;t.form.push(result);
 if(withPlayers&&actual){for(const [id,name,club,pos,g,a,cs] of actual.stats){if(club!==t.name)continue;const rec=records.get(id)||{id,name,club,pos,goals:0,assists:0,sheets:0};rec.goals+=g;rec.assists+=a;rec.sheets+=cs;records.set(id,rec);}}else if(withPlayers&&!units[a].shortList&&!units[b].shortList){const xi=units[j].xi,keeper=xi[0],out=xi.slice(1);for(const p of xi)if(!records.has(p.id))records.set(p.id,{id:p.id,name:p.name,club:t.name,pos:p.pos,goals:0,assists:0,sheets:0});if(!ga&&keeper)records.get(keeper.id).sheets++;for(let k=0;k<gf&&out.length;k++){const scorer=pick(out,'shooting',r);records.get(scorer.id).goals++;if(r()<.8&&out.length>1)records.get(pick(out.filter(p=>p!==scorer),'passing',r).id).assists++;}}}}return {starters,results,rows:rows.sort((a,b)=>a.tier-b.tier||b.pts-a.pts||b.gd-a.gd||b.gs-a.gs||a.name.localeCompare(b.name)).map((r,i,rs)=>({...r,rank:1+rs.slice(0,i).filter(x=>x.tier===r.tier).length})),players:withPlayers?[...records.values()]:[]};}
 const table=(n,day)=>district(n,day).rows;
 // A skipped league game still costs fitness. Use the simulated team sheet, not the last manual XI.
@@ -37158,6 +37385,7 @@ const Badge=g.TLClubCrest||require('./club-crest');
 const reports=()=>require('./office-reports');
 function act(old,cmd,v){const s=JSON.parse(JSON.stringify(old)),p=s.profile;s.bookFlow=0;const mail=(from,text)=>s.mail.unshift({day:s.day,from,text}),queue=(kind,id,days)=>s.plans.push({kind,id,due:s.day+days}),require=(ok,msg)=>{if(!ok)throw Error(msg);};
  s.economyStart??=old.day;
+ if(FA.moving(s)&&['apply','takeClub','acceptJobOffer','bookFlight','staffApply','homeProperty','homeMove','personalInvest','personChoice'].includes(cmd))throw Error('Cancel or complete your relocation first.');
  if(s.worldVersion){s.atlasLeagueFrom??=Y.season(old.day)+1;s.weeklyLeagueFrom??=Y.season(old.day)+1;activeCareer=s;}
  const install=(name,owner)=>{if(s.staffPost)delete s.staffPost;try{VERSION.pin(s,catalogue,[name]);}catch{}s.club={name,owner,appointed:s.day,nick:owner?s.draft.nick:'The first team',emblem:owner?s.draft.emblem:'◆',board:owner?'Founding members':'Elected directors'};};const appoint=(name,response={})=>{install(name,false);const nation=Object.keys(nations).find(n=>nations[n].includes(name));try{Path().moved(s,nation);}catch{}s.roster=[...new Set([...s.roster,...pool.filter(x=>x.club===name||nations===legacy&&x.nation===nation&&!x.local).map(x=>x.id)])];const terms=B.office(s,name,nation,nations[nation]);if(!Succ.restore(s,name))s.fund+=s.worldVersion?(s.marketFunds?.[name]??terms.budget):1200;try{Estate.adopt(s);Contracts.inherit(s,pool);Statement().ensure(s);}catch{}if(s.worldVersion)B.record(s,name,{id:'user:'+s.id,name:p.name,style:'direct'},'Manager appointed');s.club.promise={maker:p.name,answer:response.priority||'academy',reserve:Math.ceil(s.fund*.75),nation,target:terms.target,day:s.day};queue('mandate',name,28);mail(name,'You have been appointed manager. Your squad and club budget are ready.');
   /* A dressing room speaks one language. Manage in your own and the first team talk lands; manage
@@ -37169,7 +37397,7 @@ function act(old,cmd,v){const s=JSON.parse(JSON.stringify(old)),p=s.profile;s.bo
  };
  Legacy.guard(s,cmd);if(s.legacy?.exit&&cmd==='bookDiary'&&v.task==='shift')throw Error('You have retired.');
  if(s.trip&&['shift','personChoice','neighbourChoice','districtTravel','districtMeet','districtJob','districtPractice','streetInvite','requestFriendly'].includes(cmd))throw Error('You are scouting abroad until '+date(s.trip.end)+'.');
- switch(cmd){case 'bookTime':Planner.book(s,v);break;case 'cancelTime':Planner.cancel(s,v);break;case 'arriveTime':Planner.arrive(s);break;case 'attendTime':{const a=Planner.today(s);require(a&&a.hour===v&&District.state(s).hour>=v,'This appointment is not due.');if(a.id.startsWith('shift:')){require(!s.trip&&!s.legacy?.exit&&District.state(s).hour===v,'This shift is no longer available.');Legacy.guard(s,'districtJob');District.act(s,'districtJob',a.id.slice(6));}else if(District.state(s).hour===v){(s.districtLife||={...District.state(s)}).hour=v+1;}Planner.cancel(s,a);break;}case 'networkInvite':case 'networkFollow':case 'networkPost':case 'networkRepost':case 'networkJoin':case 'networkVerify':case 'networkReply':Network.act(s,cmd,v,pool);if(cmd==='networkReply')s.networkFocus=v.id;break;case 'sponsorSign':Commercial.sign(s,v);break;case 'sponsorAppear':Commercial.appear(s);break;case 'shopPitch':Commercial.pitch(s,String(v));break;case 'kitFile':Kit.file(s,pool,v);break;case 'kitExplain':Kit.explain(s,pool,v);break;case 'fileEntry':{const info=F.windowInfo(s,p.nation);require(!F.major(s,p.nation,info.year)||F.clubs(s,p.nation,info.year).length<20,'The league has reached its 20-club limit.');require(s.club?.owner&&s.day>=info.open&&s.day<=info.lock,'The entry window is not open.');require(s.entryFiled?.year!==info.year&&s.entries?.[info.year]?.name!==s.club.name,'Your league entry is already on file.');const squad=pool.filter(x=>s.roster.includes(x.id));require(squad.some(x=>x.pos==='GK')&&squad.filter(x=>x.pos!=='GK').length>=10,'Recruit one goalkeeper and ten outfield players first.');s.entryFiled={year:info.year,day:s.day,name:s.club.name};if(s.day===info.lock){(s.entries||={})[info.year]={nation:p.nation,name:s.club.name,ids:squad.map(p=>p.id)};mail('National FA','Application approved on deadline day. Your team is entered.');}else mail('National FA','Application received. Final squad checks take place on '+date(info.lock)+'.');break;}case 'requestFriendly':Field.request(s,v,pool);break;case 'bookFlight':{const [n,days]=String(v).split('|');Field.book(s,n,+days,pool);break;}case 'talentConnection':Talent.connection(s,String(v),pool,mail);break;case 'trainingGround':Talent.session(s,String(v),pool,mail);break;case 'kitColours':{const pal=Badge.PALETTE;const raw=Math.round(Number(v)||0),i=Math.max(-1,Math.min(pal.length-1,raw));if(!s.club)throw new Error('You have no club to colour');const before=s.club.primary||'';/* -1 is the club's own colours: the pair the badge is drawn from, straight out of the book */if(i<0){delete s.club.primary;delete s.club.secondary;}else{s.club.primary=pal[i][0];s.club.secondary=pal[i][1];}s.club.kitSet=s.day;if(before!==(s.club.primary||'')){try{const k=Badge.kit(s.club.name,s.club.primary?{primary:s.club.primary,secondary:s.club.secondary}:{});mail('District Voice',`${s.club.name} will wear ${k.shirt==s.club.primary?'those':'new'} colours from this week: shirts and shorts cut from the same two as the badge. The shop on the corner has the first run.`);}catch{}}break}
+ switch(cmd){case 'bookTime':Planner.book(s,v);break;case 'cancelTime':Planner.cancel(s,v);break;case 'arriveTime':Planner.arrive(s);break;case 'attendTime':{const a=Planner.today(s);require(a&&a.hour===v&&District.state(s).hour>=v,'This appointment is not due.');if(a.id.startsWith('shift:')){require(!s.trip&&!s.legacy?.exit&&District.state(s).hour===v,'This shift is no longer available.');Legacy.guard(s,'districtJob');District.act(s,'districtJob',a.id.slice(6));}else if(District.state(s).hour===v){(s.districtLife||={...District.state(s)}).hour=v+1;}Planner.cancel(s,a);break;}case 'networkInvite':case 'networkFollow':case 'networkPost':case 'networkRepost':case 'networkJoin':case 'networkVerify':case 'networkReply':Network.act(s,cmd,v,pool);if(cmd==='networkReply')s.networkFocus=v.id;break;case 'sponsorSign':Commercial.sign(s,v);break;case 'sponsorAppear':Commercial.appear(s);break;case 'shopPitch':Commercial.pitch(s,String(v));break;case 'kitFile':Kit.file(s,pool,v);break;case 'kitExplain':Kit.explain(s,pool,v);break;case 'fileEntry':{const info=F.windowInfo(s,p.nation);require(!F.major(s,p.nation,info.year)||F.clubs(s,p.nation,info.year).length<20,'The league has reached its 20-club limit.');require(s.club?.owner&&s.day>=info.open&&s.day<=info.lock,'The entry window is not open.');require(s.entryFiled?.year!==info.year&&s.entries?.[info.year]?.name!==s.club.name,'Your league entry is already on file.');const squad=pool.filter(x=>s.roster.includes(x.id));require(FoundingRules.ready(s,squad),FoundingRules.requirement(s));s.entryFiled={year:info.year,day:s.day,name:s.club.name};if(s.day===info.lock){(s.entries||={})[info.year]={nation:p.nation,name:s.club.name,ids:squad.map(p=>p.id)};mail('National FA','Application approved on deadline day. Your team is entered.');}else mail('National FA','Application received. Final squad checks take place on '+date(info.lock)+'.');break;}case 'requestFriendly':Field.request(s,v,pool);break;case 'bookFlight':{const [n,days]=String(v).split('|');Field.book(s,n,+days,pool);break;}case 'talentConnection':Talent.connection(s,String(v),pool,mail);break;case 'trainingGround':Talent.session(s,String(v),pool,mail);break;case 'kitColours':{const pal=Badge.PALETTE;const raw=Math.round(Number(v)||0),i=Math.max(-1,Math.min(pal.length-1,raw));if(!s.club)throw new Error('You have no club to colour');const before=s.club.primary||'';/* -1 is the club's own colours: the pair the badge is drawn from, straight out of the book */if(i<0){delete s.club.primary;delete s.club.secondary;}else{s.club.primary=pal[i][0];s.club.secondary=pal[i][1];}s.club.kitSet=s.day;if(before!==(s.club.primary||'')){try{const k=Badge.kit(s.club.name,s.club.primary?{primary:s.club.primary,secondary:s.club.secondary}:{});mail('District Voice',`${s.club.name} will wear ${k.shirt==s.club.primary?'those':'new'} colours from this week: shirts and shorts cut from the same two as the badge. The shop on the corner has the first run.`);}catch{}}break}
 case 'committeeAttend':(g.TLFounders||require('./founders-committee')).attend(s);break;case 'roomTalk' :Room.intervene(s,pool.filter(p=>s.roster.includes(p.id)),v);break;case 'kitScope':require(!v||Kit.current(s).some(r=>r.title===v),'Unknown filed list.');s.kitScope=v;break;case 'matchBoard':{const scope=Kit.current(s).find(r=>r.title===s.kitScope);const squad=pool.filter(p=>s.roster.includes(p.id));Boards.update(s,v,scope?squad.filter(p=>scope.numbers[p.id]):squad,squad);break;}case 'personalInvest':Enterprise.invest(s,v);break;case 'funding':Guide.funds(s,v);break;case 'neighbourChoice':Neighbour.act(s,v);break;case 'clubResign':Succ.leave(s,pool);refresh(s);break;case 'clubRestore':if(!Succ.restore(s,v))throw Error('Finish your current job before returning to an old club.');refresh(s);break;case 'promiseSelection':Memory.selection(s,v);break;case 'footballPromise':{const [n,id]=String(v).split('|');Memory.create(s,pool.find(p=>p.id===id),Number(n));break;}case 'bidReply':Market.bargain(s,v);break;case 'marketOrder':{const [kind,id]=String(v).split('|');require(Field.known(s,pool.find(x=>x.id===id)),'Travel there to scout this player first.');Market.order(s,pool.find(x=>x.id===id),pool,kind);break;}case 'contractOffer':{const [mode,id]=String(v).split('|');require(Field.known(s,pool.find(x=>x.id===id)),'Travel there to scout this player first.');const player=pool.find(p=>p.id===id);if(mode==='ask')Contracts.brief(s,player);else if(mode==='leave')Contracts.leave(s,player);else Contracts.offer(s,player,mode);break;}case 'staffApply':{StaffJob().apply(s,v);break;}case 'staffTake':{StaffJob().take(s,v);break;}case 'staffPush':{StaffJob().push(s);break;}case 'staffLeave':{StaffJob().leave(s);break;}case 'mailAllRead':{for(const m of s.mail||[])m.opened=true;break;}case 'careerRetire':Legacy.retire(s);Succ.retire(s,pool);break;case 'legacyMortality':Legacy.permission(s,v);break;case 'homeMove':case 'homeProperty':case 'familyGrow':case 'childSupport':Family.act(s,cmd,v);break;case 'houseIntro':case 'houseBacking':case 'houseText':case 'houseScene':case 'houseMeet':case 'houseCommit':case 'houseEnd':case 'houseDeposit':case 'houseBudget':House.act(s,cmd,v);break;case 'personChoice':People.act(s,pool,v);break;case 'districtTravel':{const bus=!s.neighbourhood?.car?.driving&&District.route(s,v).fare>0;District.act(s,cmd,v);if(bus)District.noticeGame(s,pool);House.encounter(s);break;}case 'districtWait':case 'districtMeet':case 'districtJob':case 'districtRest':case 'districtPractice':District.act(s,cmd,v);break;case 'shareBuy':case 'boardDividend':case 'estateMotion':case 'groundMotion':case 'directorOffer':case 'directorLoan':case 'loanRepay':Board.apply(s,cmd,v);break;case 'advance':require(!Planner.today(s),'Review today’s appointment in the calendar first.');require(!s.leagueSession,'Finish the match before advancing.');require(!(s.practice&&Y.season(s.day)!==Y.season(s.day+1)),'Finish your district practice before season turnover.');Press.matchday(s,s.day,district);Estate.gate(s,s.day);Memory.collect(s,s.day,(n,key,side)=>{const ids=district(n,s.day,false,key).starters?.[side]||[];if(s.preferredStarter&&ids.length===11){((s.promiseLineups||={})[s.day]||={})[s.club.name]=ids;}return ids;});Kit.seal(s,pool);roomMatchday(s);try{(g.TLLeagueMatchday||require('./league-matchday')).absent(s);}catch{}s.day++;try{(g.TLPreSeason||require('./pre-season')).morning(s);}catch{}try{(g.TLCareerPath||require('./career-path')).morning(s);}catch{}try{StaffJob().morning(s);}catch{}try{(g.TLFounders||require('./founders-committee')).morning(s);}catch{}try{Commercial.morning(s);}catch{}try{Statement().morning(s);}catch{}try{Press.pressRun(s,mail);}catch{}try{(g.TLEvents||require('./event-deck')).morning(s);}catch{}Legacy.morning(s);District.morning(s);if(s.worldVersion)Consortium.morning(s,Succ.countries(s,nations),mail);Planner.wake(s);if(s.legacy.status!=='Memorial')House.morning(s);refresh(s);Press.beforeMatch(s);break;
  case 'bookDiary':case 'shift':case 'family':case 'date':{const task=cmd==='bookDiary'?v.task:cmd,due=cmd==='bookDiary'?v.day:s.day+1;require(['shift','family','date'].includes(task)&&Number.isInteger(due)&&due>s.day,'Choose a future day.');require(!s.plans.some(x=>x.kind==='diary'&&x.due===due),'You already have plans that day.');if(task==='date'){require(s.cash>=20,`A night out costs ${L.format(20)}.`);s.cash-=20;}queue('diary',task,due-s.day);if(task!=='shift')House.book(s,s.plans.at(-1));break;}
  case 'deposit':{const amount=Number(v||100);require(Number.isSafeInteger(amount)&&amount>0&&s.cash>=amount,'Choose a contribution within your personal balance.');s.cash-=amount;s.fund+=amount;Books.income(s,'capital',amount);break;}
@@ -37180,7 +37408,7 @@ case 'committeeAttend':(g.TLFounders||require('./founders-committee')).attend(s)
  case 'answer':{require(s.interview&&!s.club,'No open interview.');const values=typeof v==='string'?v.split('|'):[],priority=v&&typeof v==='object'?v.priority:values[0],motivation=v&&typeof v==='object'?v.motivation:(values[1]||'private');require(['academy','promotion','budget'].includes(priority)&&['transparent','ambitious','exclusive','noncommittal','private'].includes(motivation),'Choose a valid board response.');const club=s.interview,application=(s.jobApplications||[]).find(a=>a.club===club&&a.status==='interview'),others=(s.jobApplications||[]).filter(a=>a.id!==application?.id&&s.day-a.appliedDay<=28&&s.day>=a.appliedDay&&a.status!=='withdrawn'),response={applicationId:application?.id||null,priority,motivation,otherCount:others.length,otherClubs:others.map(a=>a.club),press:s.pressConferences?.find(c=>c.club===club&&c.status==='answered')?.answer||null};queue('decision',club+'|'+priority,1);s.plans.at(-1).interviewResponse=response;if(application){application.status='decision';application.interviewResponse=response;}s.interview=null;const next=(s.interviewQueue||[]).shift();if(next)s.interview=typeof next==='string'?next:next.club;break;}
  case 'mediaAnswer':{const value=typeof v==='string'?JSON.parse(v):v;require(value&&typeof value.id==='string'&&typeof value.choice==='string','Choose a response to the current question.');Press.answer(s,value.id,value.choice,value.comment||'');for(const m of s.mail)if(m.pressConferenceId===value.id)m.pressConferenceHandled=true;break;}case 'mediaDelegate':{const id=typeof v==='string'?v:v?.id;Press.delegate(s,id);for(const m of s.mail)if(m.pressConferenceId===id)m.pressConferenceHandled=true;mail('Press office','The assistant has completed the remaining questions. A conference report is available in your media history.');break;}case 'mediaEnd':{const id=typeof v==='string'?v:v?.id;Press.endConference(s,id);for(const m of s.mail)if(m.pressConferenceId===id)m.pressConferenceHandled=true;mail('Press office','The unfinished conference was closed and saved to your history.');break;}case 'mediaMode':Press.displayMode(s);break;case 'mediaEnter':{const id=String(v==null?'':typeof v==='object'?v.id:v);const conference=Press.enter(s,id);for(const m of s.mail)if(m.pressConferenceId===conference.id)m.opened=true;break;}case 'mediaLeave':Press.leave(s);break;case 'mediaDecline':{const id=String(v==null?'':typeof v==='object'?v.id:v);Press.decline(s,id);for(const m of s.mail)if(m.pressConferenceId===id)m.pressConferenceHandled=true;break;}case 'pressAnswer':{const [conferenceId,pressAnswer]=typeof v==='string'?v.split('|'):[v?.id,v?.answer],conference=(s.pressConferences||[]).find(c=>c.id===conferenceId&&c.status==='invited');require(conference&&['interested','measured','no-comment'].includes(pressAnswer),'This press request is no longer open.');conference.status='answered';conference.answer=pressAnswer;conference.answeredDay=s.day;for(const m of s.mail)if(m.pressConferenceId===conferenceId)m.pressConferenceHandled=true;Press.response(s,conference);break;}
  case 'withdrawApplication':{const application=(s.jobApplications||[]).find(a=>a.id===v&&['submitted','interview','decision'].includes(a.status));require(application&&!s.club,'There is no active application to withdraw.');application.status='withdrawn';s.plans=s.plans.filter(plan=>plan.applicationId!==application.id);if(s.interview===application.club){s.interview=null;const next=(s.interviewQueue||[]).shift();if(next)s.interview=typeof next==='string'?next:next.club;}else s.interviewQueue=(s.interviewQueue||[]).filter(item=>(typeof item==='string'?item:item.club)!==application.club);for(const conference of s.pressConferences||[])if(conference.id===application.id&&conference.status==='invited')conference.status='withdrawn';mail(application.club,'You withdrew your application. The board and media have been notified.');Press.withdraw(s,application);break;}
- case 'faLicence':FAOffice.apply(s);break;case 'faAppeal':FAOffice.appeal(s,v.id,v.grounds);break;case 'faPay':FAOffice.pay(s,v);break;case 'register':{const issues=FA.blockers(s,v,emblems);require(!issues.length,issues.join(' '));s.faWorksheet={name:v.name,nick:v.nick,emblem:v.emblem};s.fund-=5000;Books.spend(s,'bills',5000);s.draft={fee:5000,name:v.name.trim().slice(0,48),nick:v.nick.trim().slice(0,32),emblem:v.emblem,kind:'founding'};if(s.worldVersion)s.draft.hearing=FA.hearing(s);queue('founding',s.draft.name,s.draft.hearing?s.draft.hearing.due-s.day:3);mail('National FA',`${s.draft.name}: founding application received. Filing fee L5,000 paid. Hearing on ${date(s.draft.hearing?.due??s.day+3)}. We will write with the decision.`);break;}
+ case 'founderTravelApply':case 'founderTravelBook':case 'founderTravelCancel':FounderTravel.act(s,cmd,v);break;case 'foundingPapers':FA.prepare(s,v);break;case 'faLicence':FAOffice.apply(s);break;case 'faAppeal':FAOffice.appeal(s,v.id,v.grounds);break;case 'faPay':FAOffice.pay(s,v);break;case 'register':{const issues=FA.blockers(s,v,emblems);require(!issues.length,issues.join(' '));s.faWorksheet={name:v.name,nick:v.nick,emblem:v.emblem};const terms=FA.terms(s);s.fund-=terms.fee;Books.spend(s,'bills',terms.fee);s.draft={fee:terms.fee,reserve:terms.reserve,foundingRoute:terms.office?p.nation:null,foundingYear:FA.foundingWindow(s).year,name:v.name.trim().slice(0,48),nick:v.nick.trim().slice(0,32),emblem:v.emblem,kind:'founding'};if(s.worldVersion)s.draft.hearing=FA.hearing(s);queue('founding',s.draft.name,s.draft.hearing?s.draft.hearing.due-s.day:3);mail('National FA',`${s.draft.name}: founding application received. Filing fee ${L.format(terms.fee,p.nation)} paid. Hearing on ${date(s.draft.hearing?.due??s.day+3)}${s.draft.hearing?.hour?' at '+s.draft.hearing.hour+' local time':''}. We will write with the decision.`);break;}
  case 'eventChoice':{const E=g.TLEvents||require('./event-deck');E.answer(s,String(v));break;}case 'pathGoal':{const P=g.TLCareerPath||require('./career-path');P.choose(s,v);break;}case 'pathDrop':{const P=g.TLCareerPath||require('./career-path');P.drop(s,v);break;}
  case 'shortlist':require(Field.known(s,pool.find(x=>x.id===v))||s.shortlist?.includes(v),'Travel there first to get a scouting report.');s.shortlist=s.shortlist||[];s.shortlist=s.shortlist.includes(v)?s.shortlist.filter(id=>id!==v):[...s.shortlist,v];break;
  case 'relocateInvite':case 'scout':{const target=pool.find(x=>x.id===v);require(Field.known(s,target),'Visit that country first to meet this player.');require(!(s.people?.[v]?.until>s.day),'This player is away on a club trial.');require(!s.plans.some(e=>e.kind==='contractTalk'&&e.id===v)&&target?.local&&!target.club&&(!s.approached[v]||s.revisit?.[v]<=s.day)&&!s.roster.includes(v),'Player is not available.');const relocation=cmd==='relocateInvite';if(relocation)require(target.nation!==p.nation,'This is a local player.');const fare=target.nation===p.nation?0:(p.job==='Former footballer'?30:120)+(relocation?Field.quote(s,target.nation,3).flight:0);require(s.cash>=fare,'Not enough travel money.');s.cash-=fare;s.approached[v]=true;if(s.revisit)delete s.revisit[v];queue('reply',v,2);if(relocation)s.plans.at(-1).relocation=true;break;}
@@ -37227,6 +37455,8 @@ case 'committeeAttend':(g.TLFounders||require('./founders-committee')).attend(s)
  case 'tactic':require(Object.hasOwn(D.FORMATIONS,v),'Unknown formation.');if(s.tactic!==v&&s.boards?.[s.boardIndex||0])Object.assign(s.boards[s.boardIndex||0],{ids:[],moves:{},duties:{},attack:{},jobs:{},responses:{}});s.tactic=v;break;
  default:throw Error('Unknown action.');}
  if(cmd==='advance'){StaffOffice.morning(s,pool);refresh(s);Enterprise.morning(s);Network.morning(s,pool);Field.morning(s,pool,mail);if(s.worldVersion&&Y.season(s.day)!==Y.season(old.day)){closeSeason(old,s,mail);}if(s.worldVersion){s.faCalendarFrom??=Y.season(old.day)+1;}if(s.worldVersion)B.tick(s,Succ.countries(s,nations),table,mail);if(s.day%7===0){const year=Y.season(s.day),lead=table(p.nation,s.day)[0],key=year+'|'+lead?.name+'|'+lead?.pts;if(lead?.p>0&&lead.pts>0&&s.day>=F.dates(s,p.nation,year)[0]&&s.lastTableBrief!==key){s.lastTableBrief=key;mail('Touchline Wire',lead.name+' sit first in the '+p.nation+' district table on '+lead.pts+' points.');}}for(const e of s.plans.filter(e=>e.due<=s.day)){(s.planHistory||=[]).push({...e});const roll=D.seedFor(s.id+e.kind+e.id+s.day)%100;
+ if(['founderClearance','founderDepart','founderArrive'].includes(e.kind))FounderTravel.settle(s,e);
+ if(e.kind==='foundingPapers'&&s.foundingPapers?.nation===e.id)mail('Club founding','Your local paperwork is ready. Check the founding window before submitting.');
  if(e.kind==='diary'){s.activity={shift:'Completed a paid shift (+'+L.format(F.rate(s,p.nation,100,'wages'))+')',family:'Spent time with family and friends',date:'Went out on a date'}[e.id];if(e.id==='shift')s.cash+=F.rate(s,p.nation,100,'wages');}
  if(e.kind==='stadiumWorks'||e.kind==='stadiumLease')Estate.settle(s,e.kind);if(e.kind==='loanBill')Guide.bill(s);if(e.kind==='pressReview')Neighbour.review(s);if(e.kind==='director')Board.apply(s,'directorReply',e.id);
  if(e.kind==='foundersMeeting'&&s.club?.owner){s.club.report=`First month: ${s.roster.length} players, ${s.staff.length} staff and ${L.format(s.fund)} in the club account.`;mail('Founding members',s.club.report+' You decide the next investment.');}
@@ -37243,7 +37473,7 @@ case 'committeeAttend':(g.TLFounders||require('./founders-committee')).attend(s)
  if(e.kind==='decision'){const [name,answer]=e.id.split('|'),response=e.interviewResponse||{},application=(s.jobApplications||[]).find(a=>a.id===response.applicationId),chance=interviewChance(answer,response);if(s.club){if(application)application.status='withdrawn';mail(name,'The board closed its application process after you accepted another managerial appointment.');continue;}if(roll<chance){s.boardIntroductions=false;if(application){application.status='offer';application.resultDay=s.day;}const nation=Object.keys(nations).find(n=>nations[n].includes(name));s.mail.unshift({day:s.day,from:name+' board',subject:'Manager job offer · '+name,offerClub:name,applicationId:application?.id||null,interviewResponse:response,text:`The board at ${name} would like to offer you the manager’s position. Your interview impressed them: ${interviewFeedback(response,true)} Review the offer and accept or decline from this message.`});}else{if(application){application.status='rejected';application.resultDay=s.day;}mail(name,`The board appointed another candidate. ${interviewFeedback(response,false)} Your career continues.`);}}
  if(['founding','licence'].includes(e.kind)){const h=s.draft.hearing,app=s.draft.name,duplicate=[...Object.values(nations).flat(),...(s.faRecords||[]).flatMap(r=>r.approved),...(h?.bids||[]).map(b=>b.name)].some(n=>n.toLowerCase()===app.toLowerCase());const approved=h?[...h.bids,...(duplicate?[]:[/* A founder who has reserved the money and sat the hearing is admitted unless a rival proposal
      is stronger still - the base sits above the weaker of the two rival bids by design. */
- {name:app,score:70+Math.min(25,Math.floor((s.fund-20000)/1000))+D.seedFor(s.id+app)%7}])].sort((a,b)=>b.score-a.score).slice(0,2).map(b=>b.name):[app];s.faDecision={day:s.day,name:app,ok:!duplicate&&approved.includes(app),reason:duplicate?'That name is already registered.':!approved.includes(app)?'Other founding proposals were stronger.':'Founding application approved.'};if(h)(s.faRecords||=[]).push({day:s.day,approved});if(!duplicate&&!approved.includes(app)){s.fund+=s.draft.fee??200;Books.income(s,'grants',s.draft.fee??200);mail('National FA','Other founding proposals were stronger. Your filing fee was returned.');}else if(duplicate){mail('National FA','That name is already registered. Your fee was refunded.');s.fund+=s.draft.fee??200;Books.income(s,'grants',s.draft.fee??200);}else{install(s.draft.name,true);s.founded=true;queue('foundersMeeting',s.draft.name,28);if(h)s.foundingRival=h.bids.find(b=>approved.includes(b.name))?.name||h.bids[0].name;mail('National FA','Founding application approved. You are recorded as the founder.');}s.draft=null;}
+ {name:app,score:70+Math.min(25,Math.floor((s.fund-(s.draft.reserve??20000))/1000))+D.seedFor(s.id+app)%7}])].sort((a,b)=>b.score-a.score).slice(0,2).map(b=>b.name):[app];s.faDecision={day:s.day,name:app,ok:!duplicate&&approved.includes(app),reason:duplicate?'That name is already registered.':!approved.includes(app)?'Other founding proposals were stronger.':'Founding application approved.'};if(h)(s.faRecords||=[]).push({day:s.day,approved});if(!duplicate&&!approved.includes(app)){s.fund+=s.draft.fee??200;Books.income(s,'grants',s.draft.fee??200);mail('National FA','Other founding proposals were stronger. Your filing fee was returned.');}else if(duplicate){mail('National FA','That name is already registered. Your fee was refunded.');s.fund+=s.draft.fee??200;Books.income(s,'grants',s.draft.fee??200);}else{install(s.draft.name,true);if(s.draft.foundingRoute){s.club.foundingRoute=s.draft.foundingRoute;s.club.regionalFrom=s.draft.foundingYear??FA.foundingWindow(s).year;}s.founded=true;queue('foundersMeeting',s.draft.name,28);if(h)s.foundingRival=h.bids.find(b=>approved.includes(b.name))?.name||h.bids[0].name;mail('National FA','Founding application approved. You are recorded as the founder.');}s.draft=null;}
  if(['homeRent','homeBuild','familyArrival'].includes(e.kind))Family.settle(s,e);if(e.kind==='marketDeal'){Market.settle(s,e,pool.find(x=>x.id===e.id),pool);StaffOffice.finishDeal(s,e.id);refresh(s);}if(e.kind==='footballReview')Memory.review(s,e.id);if(e.kind==='loanReturn'){Memory.loan(s,e.id);Market.back(s,e.id,pool.find(x=>x.id===e.id));refresh(s);}if(e.kind==='contractTalk'){const x=pool.find(x=>x.id===e.id);Contracts.decision(s,e,x);StaffOffice.finishDeal(s,e.id);if(x&&!x.club&&s.contracts?.[e.id]){Market.move(s,x,null,s.club.name);refresh(s);}}if(e.kind==='houseBill')House.settle(s);if(e.kind==='diary'&&e.id!=='shift')House.together(s,e);
  if(e.kind==='licenceDecision')FAOffice.decide(s);if(e.kind==='licenceAppealDecision'||e.kind==='faAppealDecision')FAOffice.review(s,e.id);if(e.kind==='contactReview')People.review(s,e.id);
  if(e.kind==='reply'){const x=pool.find(x=>x.id===e.id);if(x?.club){mail(x.name,'I am now registered with a club and cannot join as an amateur.');continue;}if(!x){mail('District office','The player you approached has left playing football.');continue;}if(roll<(x.nation===p.nation?70:40+Mind.personality(x).adaptability+(e.relocation?20:0))+5*(s.people?.[e.id]?.trust||0)){if(x.age<18&&D.seedFor(s.id+':guardian:'+x.id)%5===0){(s.revisit||={})[e.id]=s.day+28;mail(x.name,'I would like to play, but my family cannot agree to the arrangement right now.');continue;}if(!s.roster.includes(x.id))s.roster.push(x.id);(s.amateurOrigins||={})[x.id]={day:s.day,club:s.club?.name||null,guardian:x.age<18,source:s.districtLife?.street?.ids.includes(x.id)?'Neighbourhood game':'Personal invitation'};mail(x.name,x.age<18?'My family and I agree. Count me in as an amateur.':'I believe in the project. Count me in as an amateur · no wages agreed.');}else{(s.revisit||={})[e.id]=s.day+21;mail(x.name,Field.delay(s,x)+' You may check back on '+date(s.revisit[e.id])+'.');}}}
@@ -37547,15 +37777,15 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
  function clubNation(){const a=W.atlas;return (a.countries.find(c=>(c.members||[]).some(m=>m.name===club))||{}).name||'';}
  function moneyNation(){return (chosenAmbition().id==='existing'&&clubNation())||p.nation;}
  function missionMoney(){return Math.round(g.TLFASeason.salary(p.nation,W.careers[p.job]||0)*chosenAmbition().cash*AMB.cashFactor(circ));}
- function journeyRail(i){return `<ol class="entry-steps" aria-label="Career setup">${JOURNEY.map((t,n)=>`<li${n===i?' aria-current="step"':''}><small>0${n+1}</small>${t}</li>`).join('')}</ol>`;}
+ function journeyRail(i){return `<ol class="entry-steps" aria-label="Career setup">${JOURNEY.map((t,n)=>`<li${n===i?' aria-current="step"':''}>${t}</li>`).join('')}</ol>`;}
  // Six beginnings, one world. The card is the choice and the tick is the state.
- // The six beginnings, laid out the way the reference asks: a numbered rail across the top,
+ // The six beginnings, laid out the way the reference asks: a progress rail across the top,
  // one row of six cards under a two tone headline, and the promise of a change of path at the foot.
  function ambitions(pick){
   if(pick&&AMB.ambition(pick))ambition=pick;
   const id=chosenAmbition().id;
   const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
-  const chips=stepName.map((name,n)=>`<li${n===0?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true">${n+1}</span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
+  const chips=stepName.map((name,n)=>`<li${n===0?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true"></span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
   paint('ambitions','','',`<div class="entry-ambitions-scene" aria-hidden="true">${art('overlook')}</div>
    <header class="entry-ambition-bar">
     <span class="entry-ambition-brand">${mark(30)}<span><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
@@ -37586,7 +37816,7 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
  function clubPick(){
   const country=leagueNow();
   const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
-  const chips=stepName.map((name,n)=>`<li${n===0?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true">${n+1}</span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
+  const chips=stepName.map((name,n)=>`<li${n===0?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true"></span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
   paint('clubs','Career setup / Choose a club','Choose the club you will take over',`<div class="entry-ambitions-scene entry-club-scene" aria-hidden="true">${art('club')}</div>
    <header class="entry-ambition-bar">
     <span class="entry-ambition-brand">${mark(30)}<span><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
@@ -37671,7 +37901,7 @@ function csRoad(){
   ?(hard?'You found the club, so nobody can sack you for a bad month. The founders and the district expect the start you promised them, and every bill is yours.':'You found the club. There is no board to answer to at the start: the founders, the district and the bills are yours.')
   :(hard?'The board appointed you on the strength of your name. That is the trade: a good squad and a short rope. A bad run costs you the dressing room first.':'The board appointed you. They carry the club, the wage bill and the expectation, and they decide how long you get.');
  return `<h2 class="cs2-panel-head">${csIcon('shield',20)}Your Road <i class="cs2-info" data-tip="${esc(own?'Starting your own club: no board above you, and no salary from one either. The founders and the district judge you instead.':'Taking over an existing club: the board above you sets the expectation and can end the job.')}" tabindex="0" role="img" aria-label="What this road means">${cvIcon('info',14)}</i></h2>
- <div class="cs2-road"><b>${esc(chosenAmbition().label)}</b><small>${esc(line)}</small></div>`;
+ <div class="cs2-road"><b>${esc(chosenAmbition().label)}</b><small>${esc(line)}</small>${own?'<small>You can also move abroad to found the club. Open Club founding after your career starts to compare countries and apply to travel.</small>':''}</div>`;
 }
 function csWorld(){
  const places=cvPlaces(p.nation),zone=W.atlas.countries.find(c=>c.name===p.nation)||W.atlas.countries[0];
@@ -37725,7 +37955,6 @@ function circumstances(){
    <p role="status" class="entry-status"></p>
   </form>
  </div>`,{bare:true,head:false});
- cvScrollHint();
 }
 function csRefresh(){
  /* The country sets the money, so the manager card (which names it) is redrawn with everything else. */
@@ -37829,7 +38058,6 @@ function confirmScreen(profileSaved){
    <p role="status" class="entry-status"></p>
   </form>
  </div>`,{bare:true,head:false});
- cvScrollHint();
 }
  async function prepare(v,then){path=v;paint('preparing','World office','Opening the world',`<div class="entry-loading">${mark(76)}<p role="status" class="entry-loading-line"></p><progress max="${Object.keys(W.nations).length}" value="0"></progress><small class="entry-loading-note">Every nation builds its own league table before you arrive.</small></div>`);const version=generation,total=Object.keys(W.nations).length;for(const [i,n] of Object.keys(W.nations).entries()){if(generation!==version)return;panel.querySelector('[role=status]').textContent=`Checking the league table in ${n}`;panel.querySelector('.entry-loading-note').textContent=`${i+1} of ${total} football nations ready`;W.table(n,0);panel.querySelector('progress').value=i+1;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}(then||profiles)();}
  const face=x=>`<span class="entry-person-face" aria-hidden="true">${portrait(x.profile,'head')}</span>`;
@@ -37840,7 +38068,7 @@ function confirmScreen(profileSaved){
  function managerPicker(notice=''){
   const list=savedManagers();
   const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
-  const chips=stepName.map((name,n)=>`<li${n===1?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true">${n+1}</span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
+  const chips=stepName.map((name,n)=>`<li${n===1?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true"></span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
   paint('managers','Manager file / Load a manager','Load a manager',`<div class="entry-ambitions-scene" aria-hidden="true">${art('dressing')}</div>
    <header class="entry-ambition-bar">
     <span class="entry-ambition-brand">${mark(30)}<span><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
@@ -38038,11 +38266,11 @@ function cvCharacter(){
  return `<div class="cv2-panel-head">${cvIcon('head',20)}Personality</div>
  <div class="cv3-character">
   <section class="cv3-act">
-   <header><small>01 · The job</small><h3>How you carry it</h3></header>
+   <header><h3>How you carry it</h3></header>
    <div class="cv3-quads" role="radiogroup" aria-label="Temperament">${quad}</div>
   </section>
   <section class="cv3-act">
-   <header><small>02 · The microphone</small><h3>How you take the press</h3></header>
+   <header><h3>How you take the press</h3></header>
    <div class="cv3-tones" role="radiogroup" aria-label="Press manner">${seg}</div>
   </section>
   <p class="cv3-footnote">${cvIcon('info',14)} Where you start, not where you end. The press room decides what you become.</p>
@@ -38080,7 +38308,7 @@ function cvSummary(){const c=cvCountry(p.nation);
 }
 function cvRail(current){
  const items=[['Starting Ambition'],['Create Manager'],['Starting Circumstances'],['Confirm &amp; Start']].map(([t],i)=>[t,i<current?'done':i===current?'active':'next']);
- return `<ol class="cv2-rail" aria-label="Career setup">${items.map(([t,s],i)=>`<li class="cv2-step is-${s}"${s==='active'?' aria-current="step"':''}><span class="cv2-dot">${s==='done'?cvIcon('check',14):i+1}</span>${s==='active'?`<b>${t}</b>`:`<span>${t}</span>`}</li>`).join('<li class="cv2-join" aria-hidden="true"><i></i></li>')}</ol>`;
+ return `<ol class="cv2-rail" aria-label="Career setup">${items.map(([t,s])=>`<li class="cv2-step is-${s}"${s==='active'?' aria-current="step"':''}><span class="cv2-dot" aria-hidden="true">${s==='done'?cvIcon('check',14):''}</span>${s==='active'?`<b>${t}</b>`:`<span>${t}</span>`}</li>`).join('<li class="cv2-join" aria-hidden="true"><i></i></li>')}</ol>`;
 }
 function cvBar(current){
  const steps=[['Starting Ambition'],['Create Manager'],['Starting Circumstances'],['Confirm &amp; Start']];
@@ -38110,35 +38338,16 @@ function editor(){
    <div class="cv2-body">
     <section class="cv2-intro"><h1><span>Create your</span><em>Manager</em></h1><i class="cv2-rule" aria-hidden="true"></i><p>Identity, background and profile.</p></section>
     <section class="cv2-look" aria-label="Appearance">${cvLookPanel()}</section>
-    <div class="cv2-mid"><nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite"><div class="cv2-scroll">${cvSectionPanel()}</div></section><aside class="cv2-summary">${cvSummary()}</aside></div>
+    <div class="cv2-mid"><nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite"><div class="cv2-scroll" tabindex="0" role="region" aria-label="Manager details">${cvSectionPanel()}</div></section><aside class="cv2-summary">${cvSummary()}</aside></div>
    </div>
    ${cvFoot()}
    <p role="status" class="entry-status"></p>
   </form>
  </div>`,{bare:true,head:false});
- cvScrollHint();
 }
 function cvMid(){
  const mid=panel.querySelector('.cv2-mid');if(!mid)return;
- mid.innerHTML=`<nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite"><div class="cv2-scroll">${cvSectionPanel()}</div></section><aside class="cv2-summary">${cvSummary()}</aside>`;
- cvScrollHint();
-}
-/* A section that is taller than the space it has says so, and moves. The panel scrolls anyway, but a
-   scrollbar you cannot see is not an affordance; this is a button, so it is one. */
-function cvScrollHint(){
- const host=panel.querySelector('.cv2-panel'),box=panel.querySelector('.cv2-scroll');
- if(!host||!box)return;
- host.querySelector('.cv2-more')?.remove();
- const room=()=>box.scrollHeight-box.clientHeight;
- const settle=()=>{if(room()<=8)host.querySelector('.cv2-more')?.remove();};
- if(room()<=8)return;
- const more=document.createElement('button');
- more.type='button';more.className='cv2-more';
- more.innerHTML=`${cvIcon('arrow',13)}<span>More below</span>`;
- more.setAttribute('aria-label','Show the rest of this section');
- more.onclick=()=>{box.scrollBy({top:Math.max(140,Math.round(box.clientHeight*.82)),behavior:'smooth'});setTimeout(settle,460);};
- host.append(more);
- box.addEventListener('scroll',settle,{passive:true});
+ mid.innerHTML=`<nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite"><div class="cv2-scroll" tabindex="0" role="region" aria-label="Manager details">${cvSectionPanel()}</div></section><aside class="cv2-summary">${cvSummary()}</aside>`;
 }
 function cvLookRefresh(){const node=panel.querySelector('.cv2-look');if(node)node.innerHTML=cvLookPanel();}
 function cvFootRefresh(){const node=panel.querySelector('.cv2-foot');if(node){node.outerHTML=cvFoot();}}
@@ -38660,8 +38869,8 @@ const api={visit,fixture,replay,report,STEP,step};g.TLDistrict=api;if(typeof mod
 function settle(f,score){if(f.group)return {score,pens:null,winner:score[0]===score[1]?null:score[0]>score[1]?f.team:f.host};let pens=null;if(score[0]===score[1]){const r=D.mulberry32(f.seed^7109);pens=[0,0];for(let i=0;i<5||pens[0]===pens[1];i++){pens[0]+=+(r()<.76);pens[1]+=+(r()<.76);}}return {score,pens,winner:(pens||score)[0]>(pens||score)[1]?f.team:f.host};}
 function circuit(s,pool){if(!s.worldVersion)return [];const y=Y.season(s.day),all=[],strength=new Map(),prev=s.seasonBook?.find(b=>b.year===y-1);for(const p of pool){for(const k of [p.nation,p.club].filter(Boolean)){const v=strength.get(k)||[0,0];v[0]+=p.attrs.shooting+p.attrs.passing+p.attrs.positioning;v[1]+=3;strength.set(k,v);}}const power=(k,title,day)=>{const rec=(g.TLKit||require('./squad-registration')).at(s,k,y,title,day);if(rec){const ps=(g.TLKit||require('./squad-registration')).poolAt(s,pool,rec,day);return ps.length?ps.reduce((a,p)=>a+p.attrs.shooting+p.attrs.passing+p.attrs.positioning,0)/(3*ps.length):0;}const v=strength.get(k);return v?v[0]/v[1]:10;};
 function draw(title,scope,entries,start,interval,national=false){const cup={title,scope,rounds:[],winner:null,entries:entries.filter(Boolean),national,start};all.push(cup);if(entries.some(x=>!x)||entries.length<2)return cup;const sorted=[...entries].sort((a,b)=>D.seedFor(s.id+y+title+a)-D.seedFor(s.id+y+title+b));let field=[],size=2**Math.ceil(Math.log2(sorted.length)),byes=size-sorted.length;for(let i=0;i<byes;i++)field.push(sorted.shift(),null);field.push(...sorted);for(let stage=0;field.length>1;stage++){const next=[],games=[],day=start+stage*interval;for(let j=0;j<field.length;j+=2){const team=field[j],host=field[j+1];if(stage===0&&!host){next.push(team);continue;}const key=[y,scope,title,stage,j].join('|'),f={cup:title,scope,key,day,team,host,national,seed:D.seedFor(s.id+key),ticks:0};if(team&&host){let result=s.cupScores?.[key];if(!result&&day<s.day){const r=D.mulberry32(f.seed),adv=.032*(power(team,title,day)-power(host,title,day)),goals=a=>Array.from({length:5},()=>+(r()<.28+(a===team?adv:-adv))).reduce((a,b)=>a+b);const kit=g.TLKit||require('./squad-registration'),short=club=>{const rec=kit.at(s,club,y,title,day);if(!rec)return false;const ps=kit.poolAt(s,pool,rec,day);return ps.length<7||!ps.some(p=>p.pos==='GK');};result=settle(f,short(team)?[0,3]:short(host)?[3,0]:[goals(team,host),goals(host,team)]);}f.result=result;next.push(result?.winner||null);}else next.push(null);games.push(f);}cup.rounds.push(games);field=next;}cup.winner=field[0];return cup;}
-const FA=g.TLFASeason||require('./fa-season');const ranked=c=>{const members=FA.major(s,c.name,y)?c.members.map(m=>m.name):c.places.map(t=>t.club.name),order=prev?.nations[c.name]?.table.map(r=>r[0])||[];return [...new Set([...order.filter(n=>members.includes(n)),...members])];};const start=Y.dayOf(y,9,26);for(const c of A.countries){const F=g.TLFASeason||require('./fa-season'),offset=F.modern(s,y)?F.profiles[c.name][3]:0,clubs=ranked(c),founder=s.entries?.[y]?.nation===c.name?s.entries[y].name:null,entrants=day=>founder&&!clubs.includes(founder)&&F.dates(s,c.name,y)[0]-7<=day?[...clubs,founder]:clubs,cup=draw('National Cup',c.name,entrants(start+offset),start+offset,14);draw('League Cup',c.name,entrants(start+39+offset),start+39+offset,12);draw('Super Cup',c.name,[clubs[0]===cup.winner?clubs[1]:clubs[0],cup.winner],start+86+offset,1);}
-const champions=A.continents.map(k=>draw(k.competition,k.name,A.countries.filter(c=>c.continent===k.name).flatMap(c=>FA.major(s,c.name,y)&&prev?.nations[c.name]?.table?prev.nations[c.name].table.map(r=>r[0]).slice(0,5):ranked(c).slice(0,5)),start+89,12).winner);
+const FA=g.TLFASeason||require('./fa-season');const ranked=c=>{const members=(FA.major(s,c.name,y)||FA.regional(s,c.name,y))?c.members.map(m=>m.name):c.places.map(t=>t.club.name),order=prev?.nations[c.name]?.table.map(r=>r[0])||[];return [...new Set([...order.filter(n=>members.includes(n)),...members])];};const start=Y.dayOf(y,9,26);for(const c of A.countries){const F=g.TLFASeason||require('./fa-season'),offset=F.modern(s,y)?F.profiles[c.name][3]:0,clubs=ranked(c),founder=s.entries?.[y]?.nation===c.name?s.entries[y].name:null,entrants=day=>founder&&!clubs.includes(founder)&&F.dates(s,c.name,y)[0]-7<=day?[...clubs,founder]:clubs,cup=draw('National Cup',c.name,entrants(start+offset),start+offset,14);draw('League Cup',c.name,entrants(start+39+offset),start+39+offset,12);draw('Super Cup',c.name,[clubs[0]===cup.winner?clubs[1]:clubs[0],cup.winner],start+86+offset,1);}
+const champions=A.continents.map(k=>draw(k.competition,k.name,A.countries.filter(c=>c.continent===k.name).flatMap(c=>FA.major(s,c.name,y)&&prev?.nations[c.name]?.table?.every(r=>c.members.some(m=>m.name===r[0]))?prev.nations[c.name].table.map(r=>r[0]).slice(0,5):ranked(c).slice(0,5)),start+89,12).winner);
 const world=[];for(let i=0;i<5;i++)for(const c of A.countries){const entry=ranked(c)[i];if(!world.includes(entry)&&!champions.includes(entry))world.push(entry);}const seeds=[...champions,...world.slice(0,27)],worldStart=start+158;
 if(y<(s.atlasLeagueFrom??Infinity))draw('World Club Championship','World',seeds,worldStart,9);else{
  const title='World Club Championship',rounds=[[],[],[]],groups=[],qualified=[];
@@ -39452,7 +39661,7 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
 ;
 /* ===== inbox-newsroom.js ===== */
 /* The reading room: every kind of post gets its own printed presentation.
-   Presentation only — no message state, routing or actions live here.
+   Presentation only: no message state, routing or actions live here.
    Substance comes from TLInboxArticles, which reads the live save. */
 (function (g) {
   'use strict';
@@ -39899,7 +40108,7 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
     const bid = H.bid(s, m);
     const status = bid ? (bid.status === 'open' ? 'Awaiting your reply' : String(bid.status || '')) : null;
     const rail = bid
-      ? `<section class="nws-panel nws-status"><h2>Negotiation</h2><dl class="nws-facts"><div><dt>Buying club</dt><dd>${esc(bid.to || '—')}</dd></div><div><dt>Status</dt><dd>${esc(status)}</dd></div></dl></section>`
+      ? `<section class="nws-panel nws-status"><h2>Negotiation</h2><dl class="nws-facts"><div><dt>Buying club</dt><dd>${esc(bid.to || '·')}</dd></div><div><dt>Status</dt><dd>${esc(status)}</dd></div></dl></section>`
       : '';
     return playerStory(s, it, H, 'transfer', {
       section: bid ? 'Incoming bid' : m.topic === 'expiry' ? 'Contracts' : m.topic === 'departure' ? 'Departures' : 'Transfers',
@@ -40000,7 +40209,7 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
       <header class="nws-paper-head"><div><strong>Registration office</strong><small>Competition filings</small></div><span class="nws-paper-mark">FILING</span></header>
       <p class="nws-paper-ref">${esc(dayText(m, H))}${m.kit ? ` · ${esc(m.kit)} list` : ''}${m.club ? ` · ${esc(m.club)}` : ''}</p>
       <h1 class="nws-paper-subject">${esc(title)}</h1>
-      <dl class="nws-paper-meta">${m.kit ? `<div><dt>List</dt><dd>${esc(m.kit)}</dd></div>` : ''}<div><dt>Club</dt><dd>${esc(m.club || clubName(s) || '—')}</dd></div>${m.start != null ? `<div><dt>Window</dt><dd>${esc(H.date(m.start))} – ${esc(H.date(m.end))}</dd></div>` : ''}<div><dt>Received</dt><dd>${esc(dayText(m, H))}</dd></div></dl>
+      <dl class="nws-paper-meta">${m.kit ? `<div><dt>List</dt><dd>${esc(m.kit)}</dd></div>` : ''}<div><dt>Club</dt><dd>${esc(m.club || clubName(s) || '·')}</dd></div>${m.start != null ? `<div><dt>Window</dt><dd>${esc(H.date(m.start))} – ${esc(H.date(m.end))}</dd></div>` : ''}<div><dt>Received</dt><dd>${esc(dayText(m, H))}</dd></div></dl>
       <div class="nws-paper-body">${prose(body.length ? body : sentences(m.text), H)}</div>
       ${factList(report.facts, H, 'The filing')}
       ${actions(it)}
@@ -40048,7 +40257,7 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
 ;
 /* ===== inbox-articles.js ===== */
 /* The copy desk: turns a message plus the live football world into the extra
-   reporting an article needs. Every figure here is read from the save — the
+   reporting an article needs. Every figure here is read from the save: the
    table, the fixture list, contracts, the squad. Nothing is invented and no
    message is created: this only adds context to a post that already exists. */
 (function (g) {
@@ -40122,7 +40331,7 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
   function seasonLine(r) {
     if (!r) return '';
     if (!r.p) return `${r.name} have not played a league match yet.`;
-    return `${r.name} have ${r.pts} point${r.pts === 1 ? '' : 's'} from ${r.p} match${r.p === 1 ? '' : 'es'} — ${r.w} won, ${r.d} drawn, ${r.l} lost, ${r.gs} scored and ${r.gc} conceded.`;
+    return `${r.name} have ${r.pts} point${r.pts === 1 ? '' : 's'} from ${r.p} match${r.p === 1 ? '' : 'es'}: ${r.w} won, ${r.d} drawn, ${r.l} lost, ${r.gs} scored and ${r.gc} conceded.`;
   }
 
   function formLine(r) {
@@ -40296,7 +40505,7 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
         ? `${count} are inside the final 90 days; every deal runs to ${date(ends[0])}.`
         : `${count} are inside the final 90 days.`;
     }
-    if (kind === 'transfer' && player && !m.playerId) return `${player.name}, ${player.age}, ${player.pos} — valued at ${money(player.value)}.`;
+    if (kind === 'transfer' && player && !m.playerId) return `${player.name}, ${player.age}, ${player.pos}: valued at ${money(player.value)}.`;
     if (kind === 'career') {
       const club = m.offerClub || m.from, row = rowOf(rows, club);
       if (row?.rank) return `${club} are ${ordinal(row.rank)} in the ${nationOf(s)} table after ${row.p} match${row.p === 1 ? '' : 'es'}.`;
@@ -40622,6 +40831,10 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
     licence: ['club', 'FA founding review', 'The association reviews your club', 'scheduled'],
     founding: ['club', 'FA founding review', 'The association reviews your club', 'scheduled'],
     pressConference: ['career', 'Press conference', 'The media room expects you', 'scheduled'],
+    founderClearance: ['career', 'Travel paperwork decision', 'Check your founding relocation file', 'scheduled'],
+    founderDepart: ['career', 'Departure for new home', 'Airport check-in and passport control', 'booked'],
+    founderArrive: ['career', 'Arrival in new country', 'Collect luggage and reach your accommodation', 'booked'],
+    foundingPapers: ['club', 'Founding paperwork ready', 'Your local documents are ready for filing', 'scheduled'],
     flightHome: ['scouting', 'Return flight', 'You fly home from the scouting trip', 'scheduled'],
     friendlyReply: ['football', 'Friendly reply', 'A club answers your friendly request', 'scheduled']
   };
@@ -40643,6 +40856,8 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
     if (who) sub = who;
     else if (['application', 'decision', 'founding', 'licence', 'mandate', 'foundersMeeting', 'director'].includes(p.kind))
       sub = String(p.id || '').split('|')[0] || sub;
+    else if (p.kind === 'founderDepart' && s.founderTravel?.depart) sub = g.TLFounderTravel.local(s.founderTravel.depart,s.founderTravel.from)+' local time';
+    else if (p.kind === 'founderArrive' && s.founderTravel?.land) sub = g.TLFounderTravel.local(s.founderTravel.land,s.founderTravel.to)+' local time';
     else if (p.kind === 'flightHome' && p.id) sub = `Back from ${p.id}`;
     return [base[0], base[1], sub, base[3]];
   }
@@ -43515,6 +43730,10 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     let urgent = null;
     try { urgent = g.TLGuide.decision(s, g.TLCareerClock?.matchday); } catch { urgent = null; }
     if (urgent) add(urgent[1], urgent[3], urgent[2]);
+    if (!club && s.profile?.path === 'found') {
+      const move=s.founderTravel;
+      add(move && move.status !== 'arrived' ? 'Check your founding relocation' : 'Explore club founding at home or abroad', 'create', 'See local rules and plan a move');
+    }
     try {
       const counts = g.TLDeskAttention.badges(s, 'home').counts || {};
       if (counts.inbox) add(`Read the board's mail (${counts.inbox})`, 'inbox', 'Unread in the office inbox');
@@ -44282,8 +44501,8 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     }
     if (view.tab === 'contract') {
       return `<dl class="sqd-facts">
-        ${[['Weekly wage', c ? money(c.wage) : 'No agreed terms'], ['Contract expires', termOf(s, p)], ['Signing bonus', c && c.bonus ? money(c.bonus) : '—'],
-          ['Agreed term', c && c.term ? `${c.term} days` : '—'], ['In arrears', c && c.arrears ? money(c.arrears) : 'Clear'],
+        ${[['Weekly wage', c ? money(c.wage) : 'No agreed terms'], ['Contract expires', termOf(s, p)], ['Signing bonus', c && c.bonus ? money(c.bonus) : '·'],
+          ['Agreed term', c && c.term ? `${c.term} days` : '·'], ['In arrears', c && c.arrears ? money(c.arrears) : 'Clear'],
           ['Status', c ? (c.arrears ? 'Payment due' : 'Paid up to date') : 'On trial terms']]
           .map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('')}
       </dl>
@@ -44561,7 +44780,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       <header class="chb-card-head"><h3>${ico('shirt')}Colours</h3></header>
       <div class="chb-kit-body">${shirtArt(k)}
         <div class="chb-kit-text">
-          <p class="chb-kit-note">${esc(where)} — the badge, the shirts and the shorts all come from these two.</p>
+          <p class="chb-kit-note">${esc(where)}: the badge, the shirts and the shorts all come from these two.</p>
           <p class="chb-kit-sw">${swatch(k.shirt, 'Shirt')}${swatch(k.shorts, 'Shorts')}${swatch(k.socks, 'Socks')}${swatch(k.collar, 'Collar')}</p>
         </div>
       </div>
@@ -44622,7 +44841,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     if (ctx.row && ctx.target) {
       const inside = ctx.row.rank <= ctx.target;
       score += inside ? 22 : ctx.row.rank <= ctx.target + 3 ? 6 : -8;
-      lines.push({ tone: inside ? 'good' : 'warn', text: inside ? `${ordinal(ctx.row.rank)} in the league — inside the top-${ctx.target} the board asked for` : `${ordinal(ctx.row.rank)} in the league — the board asked for a top-${ctx.target} finish` });
+      lines.push({ tone: inside ? 'good' : 'warn', text: inside ? `${ordinal(ctx.row.rank)} in the league: inside the top-${ctx.target} the board asked for` : `${ordinal(ctx.row.rank)} in the league: the board asked for a top-${ctx.target} finish` });
     } else if (ctx.row) {
       score += 4;
       lines.push({ tone: 'info', text: `${ordinal(ctx.row.rank)} after ${ctx.row.p} matches, with no league target on file` });
@@ -44632,10 +44851,10 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     const fund = Number(ctx.fundNow || 0);
     if (fund >= ctx.reserve) {
       score += 12;
-      lines.push({ tone: 'good', text: `${money(fund)} in the club account — ${money(fund - ctx.reserve)} above the board's reserve` });
+      lines.push({ tone: 'good', text: `${money(fund)} in the club account: ${money(fund - ctx.reserve)} above the board's reserve` });
     } else {
       score -= 16;
-      lines.push({ tone: 'warn', text: `${money(fund)} in the club account — ${money(ctx.reserve - fund)} short of the board's reserve` });
+      lines.push({ tone: 'warn', text: `${money(fund)} in the club account: ${money(ctx.reserve - fund)} short of the board's reserve` });
     }
     if (ctx.last.length >= 3) {
       const ratio = ctx.formPoints / (ctx.last.length * 3);
@@ -44647,7 +44866,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     if (ctx.wages > 0) {
       const weeks = ctx.wages ? Math.floor(fund / ctx.wages) : 0;
       if (weeks >= 8) score += 6; else if (weeks < 4) score -= 10;
-      lines.push({ tone: weeks >= 8 ? 'good' : weeks >= 4 ? 'info' : 'warn', text: `${money(ctx.wages)} a week in wages — ${weeks} weeks covered by the current balance` });
+      lines.push({ tone: weeks >= 8 ? 'good' : weeks >= 4 ? 'info' : 'warn', text: `${money(ctx.wages)} a week in wages: ${weeks} weeks covered by the current balance` });
     }
     score = clamp(score, 5, 96);
     return { score, mood: score >= 70 ? 'pleased' : score >= 50 ? 'steady' : 'concerned', lines: lines.slice(0, 4) };
@@ -44686,7 +44905,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     return `<span class="chb-crest${size === 'lg' ? ' is-lg' : ''}" aria-hidden="true">${art}</span>`;
   }
   function cardHead(title, icon, to) {
-    return `<header class="chb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="chb-link" data-life="go" data-v="${to}" aria-label="${esc(title)} — open">${ico('chevron')}</button>` : ''}</header>`;
+    return `<header class="chb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="chb-link" data-life="go" data-v="${to}" aria-label="${esc(title)}: open">${ico('chevron')}</button>` : ''}</header>`;
   }
   function bar(pct, segs) {
     if (segs) return `<span class="chb-segs" role="img" aria-label="${Math.round(pct)} percent">${Array.from({ length: 10 }, (_, i) => `<i data-on="${i < Math.round(pct / 10) ? 1 : 0}"></i>`).join('')}</span>`;
@@ -45282,7 +45501,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     return `<p class="whb-none">${esc(text)}</p>${to ? `<div class="whb-actions"><button type="button" class="whb-btn is-quiet" data-life="go" data-v="${to}">${esc(label || 'Open')}</button></div>` : ''}`;
   }
   function cardHead(title, icon, to) {
-    return `<header class="whb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="whb-link" data-life="go" data-v="${to}" aria-label="${esc(title)} — open">${ico('chevron')}</button>` : ''}</header>`;
+    return `<header class="whb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="whb-link" data-life="go" data-v="${to}" aria-label="${esc(title)}: open">${ico('chevron')}</button>` : ''}</header>`;
   }
 
   /* ---------- overview ---------- */
@@ -45458,7 +45677,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
         ${cardHead('Transfer wire', 'swap', 'transfers')}
         ${rows.length ? `<table class="whb-table"><thead><tr><th scope="col">Player</th><th scope="col">Move</th><th scope="col">Type</th><th scope="col">Fee</th><th scope="col">Status</th></tr></thead><tbody>${rows.slice(0, 12).map((r) => {
           const player = safe(() => (ctx.pool || []).find((p) => p.id === r.id), null);
-          return `<tr><th scope="row">${esc(r.name || player?.name || 'A player')}</th><td>${esc([r.from, r.to].filter(Boolean).join(' to ') || '—')}</td><td>${esc(r.type || 'Move')}</td><td>${r.fee != null || r.price != null ? money(r.fee != null ? r.fee : r.price) : '—'}</td><td>${esc(r.status || 'Filed')}</td></tr>`;
+          return `<tr><th scope="row">${esc(r.name || player?.name || 'A player')}</th><td>${esc([r.from, r.to].filter(Boolean).join(' to ') || '·')}</td><td>${esc(r.type || 'Move')}</td><td>${r.fee != null || r.price != null ? money(r.fee != null ? r.fee : r.price) : '·'}</td><td>${esc(r.status || 'Filed')}</td></tr>`;
         }).join('')}</tbody></table>` : empty('No transfer has been filed in this career yet. Business appears here as clubs buy, sell and loan.', 'transfers', 'Open transfers')}
       </section>
       <section class="whb-card">
@@ -45679,7 +45898,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     return `<span class="lhb-bar" data-tone="${tone || 'good'}"><i style="width:${p}%"></i></span><b class="lhb-pct">${p}%</b>`;
   }
   function cardHead(title, icon, to) {
-    return `<header class="lhb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="lhb-link" data-life="go" data-v="${to}" aria-label="${esc(title)} — open">${ico('chevron')}</button>` : ''}</header>`;
+    return `<header class="lhb-card-head"><h3>${ico(icon)}${esc(title)}</h3>${to ? `<button type="button" class="lhb-link" data-life="go" data-v="${to}" aria-label="${esc(title)}: open">${ico('chevron')}</button>` : ''}</header>`;
   }
   function empty(text, to, label) {
     return `<p class="lhb-none">${esc(text)}</p>${to ? `<div class="lhb-actions"><button type="button" class="lhb-btn is-quiet" data-life="go" data-v="${to}">${esc(label || 'Open')}</button></div>` : ''}`;
@@ -45859,7 +46078,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       </section>
       <section class="lhb-card">
         ${cardHead('Children', 'users', 'household')}
-        ${kids.length ? `<ul class="lhb-line-list">${kids.map((k) => `<li><span>${esc(k.name)} · age ${safe(() => g.TLFamilyPaths.age(k, s.day), '—')}</span><b>${esc(k.path || 'Growing up')}</b></li>`).join('')}</ul>` : empty('No children in this household yet.', 'household', 'Open family paths')}
+        ${kids.length ? `<ul class="lhb-line-list">${kids.map((k) => `<li><span>${esc(k.name)} · age ${safe(() => g.TLFamilyPaths.age(k, s.day), '·')}</span><b>${esc(k.path || 'Growing up')}</b></li>`).join('')}</ul>` : empty('No children in this household yet.', 'household', 'Open family paths')}
       </section>
       <section class="lhb-card lhb-wide">
         ${cardHead('This week together', 'calendar', 'day')}
@@ -45945,7 +46164,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     return `<div class="lhb-grid lhb-grid-2">
       <section class="lhb-card lhb-wide">
         ${cardHead('Personal Goals', 'target')}
-        <p class="lhb-note">Targets read from your own record — the board's promise, your home, your reserve and your household. Nothing here is invented.</p>
+        <p class="lhb-note">Targets read from your own record: the board's promise, your home, your reserve and your household. Nothing here is invented.</p>
         <ul class="lhb-goal-list is-rows">${list.map((x) => `<li data-done="${x.done ? 1 : 0}"><span class="lhb-tick">${ico(x.done ? 'check' : 'dot')}</span><span class="lhb-goal-copy"><b>${esc(x.title)}</b><small>${esc(x.note)}</small></span><button type="button" class="lhb-btn is-quiet" data-life="go" data-v="${x.to}">Open</button></li>`).join('')}</ul>
       </section>
       <section class="lhb-card">
@@ -46115,7 +46334,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     const line = safe(() => W().table(ctx.nation, s.day).find((r) => r.name === s.club.name), null);
     const venue = safe(() => g.TLEstate.venue(s), null);
     const rows = [
-      { label: 'League target', met: !!(line && line.rank && promise.target && line.rank <= promise.target), note: line && line.rank ? `${line.rank}${line.rank === 1 ? 'st' : line.rank === 2 ? 'nd' : line.rank === 3 ? 'rd' : 'th'} · board target top ${promise.target || '—'}` : 'Awaiting league entry' },
+      { label: 'League target', met: !!(line && line.rank && promise.target && line.rank <= promise.target), note: line && line.rank ? `${line.rank}${line.rank === 1 ? 'st' : line.rank === 2 ? 'nd' : line.rank === 3 ? 'rd' : 'th'} · board target top ${promise.target || '·'}` : 'Awaiting league entry' },
       { label: 'Club reserve', met: (s.fund || 0) >= (promise.reserve || 0), note: `${money(s.fund || 0)} of ${money(promise.reserve || 0)} promised` },
       { label: 'Squad size', met: (s.roster || []).length >= 11, note: `${(s.roster || []).length} registered players` },
       { label: 'Home ground', met: !!venue, note: venue ? venue.name : 'No ground on file' }
@@ -46200,7 +46419,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       mark: owner || founded ? 'check' : s.draft ? 'clock' : 'dot',
       tone: owner || founded ? 'done' : s.draft ? 'open' : 'idle',
       title: 'Club founding charter',
-      note: owner ? `${esc(s.club.name)} · founded ${s.club.founded || '—'}` : founded ? 'Approved by the national FA' : s.draft ? `${esc(s.draft.name)} · hearing pending` : 'No founding file on record',
+      note: owner ? `${esc(s.club.name)} · founded ${s.club.founded || '·'}` : founded ? 'Approved by the national FA' : s.draft ? `${esc(s.draft.name)} · hearing pending` : 'No founding file on record',
       state: owner || founded ? 'Completed' : s.draft ? 'In review' : 'Not started'
     });
     const venue = safe(() => g.TLEstate.venue(s), null);
@@ -46484,7 +46703,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       ${crest({ name: v.club })}
       <div class="crh-vacancy-copy">
         <b>${esc(v.club)}</b>
-        <small>${esc(v.nation)} · board target top ${v.offer ? v.offer.target : '—'} · appointment budget ${v.offer ? money(v.offer.budget) : '—'}</small>
+        <small>${esc(v.nation)} · board target top ${v.offer ? v.offer.target : '·'} · appointment budget ${v.offer ? money(v.offer.budget) : '·'}</small>
       </div>
       ${s.club ? chip('In post', 'idle') : founderGate(s) ? chip('Found first', 'idle') : `<button type="button" class="crh-btn" data-life="apply" data-v="${esc(v.club)}">Apply</button>`}
     </li>`).join('');
@@ -46735,7 +46954,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
   function hash(str) { let h = 0; const s = String(str || ''); for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
   function kidAge(s, kid) {
     const born = Number(kid.born);
-    if (!Number.isFinite(born)) return '—';
+    if (!Number.isFinite(born)) return '·';
     return Math.max(0, Math.floor(((s.day || 0) - born) / 365));
   }
   function moodOf(trust) {
@@ -46810,7 +47029,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       list.push({
         id, name: p.name || 'Local contact', role: `${p.status || 'In touch'} · ${p.town || 'District'}`, group: 'friends',
         pct: clamp(50 + trust * 8, 0, 100), metric: 'Trust', tone: trust >= 3 ? 'good' : trust >= 0 ? 'mid' : 'low',
-        facts: [['Town', p.town || '—'], ['Status', p.status || 'In touch'], ['Place', p.place || '—']],
+        facts: [['Town', p.town || '·'], ['Status', p.status || 'In touch'], ['Place', p.place || '·']],
         bio: trust < 0 ? 'A promise went past its deadline. Trust has to be rebuilt in person.' : 'A local contact kept in the district notebook. Pick the next step up in person.',
         log: (p.log || []).map(([day, text]) => ({ day, text }))
       });
@@ -46829,7 +47048,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       list.push({
         id: 'board', name: 'The board', role: s.club.board || 'Elected directors', group: 'colleagues',
         pct: clamp((() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (media.boardTrust || 50), 0, 100), metric: 'Confidence', tone: ((() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (media.boardTrust || 50)) >= 60 ? 'good' : 'mid',
-        facts: [['Board', s.club.owner ? 'Founders’ committee' : (s.club.board || 'Elected directors')], ['Confidence', `${(() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (media.boardTrust || 50)} of 100`], ['Mandate', s.club.promise && s.club.promise.answer ? s.club.promise.answer : '—']],
+        facts: [['Board', s.club.owner ? 'Founders’ committee' : (s.club.board || 'Elected directors')], ['Confidence', `${(() => { try { return (g.TLFounders || require('./founders-committee')).boardTrust(s); } catch (err) { return null; } })() ?? (media.boardTrust || 50)} of 100`], ['Mandate', s.club.promise && s.club.promise.answer ? s.club.promise.answer : '·']],
         bio: `The board holds the mandate: ${s.club.promise && s.club.promise.target ? `top ${s.club.promise.target} this season` : 'targets reviewed each month'}. Confidence moves with results and promises kept.`,
         log: []
       });
@@ -47538,7 +47757,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       ${club ? `<div class="fnh-band" aria-hidden="true">${art('floodlights')}</div>` : ''}
       <header class="fnh-balance-head">
         <span class="fnh-mark">${ico(club ? 'shield' : 'wallet')}</span>
-        <h3>${club ? `Club Finance <em>— ${esc(ctx.clubName)}</em>` : 'Personal Finance'}</h3>
+        <h3>${club ? `Club Finance <em> · ${esc(ctx.clubName)}</em>` : 'Personal Finance'}</h3>
       </header>
       <div class="fnh-balance-main">
         <div>
@@ -47645,7 +47864,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     return `<article class="fnh-card fnh-season">
       <header class="fnh-card-head"><h3>Season ${esc(String(L.season || ''))}</h3><small>${esc(L.club)}${L.nation ? ' · ' + esc(L.nation) : ''}</small></header>
       <ul class="fnh-season-facts">
-        ${line('League position', L.table.rank ? `${L.table.rank} of ${L.table.of}` : '—', `${L.table.points} points from ${L.table.played}`)}
+        ${line('League position', L.table.rank ? `${L.table.rank} of ${L.table.of}` : '·', `${L.table.points} points from ${L.table.played}`)}
         ${line('Form', esc(form), L.form.played ? `${L.form.points} of ${L.form.played * 3} points` : '')}
         ${line('Gate receipts this season', money(L.money.lines.gate || 0), `${money(L.money.lines.wages || 0)} paid in wages`)}
         ${line('Board confidence', `${L.board.trust}`, esc(L.board.status))}
@@ -48268,7 +48487,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
   function clubCard(ctx) {
     return `<article class="ast-card ast-balance is-club">
       <div class="ast-band" aria-hidden="true">${art('quayside')}</div>
-      ${head(`Club Assets <em>— ${esc(ctx.clubName)}</em>`, 'shield')}
+      ${head(`Club Assets <em> · ${esc(ctx.clubName)}</em>`, 'shield')}
       <div class="ast-balance-main">
         <b class="ast-huge">${money(ctx.clubTotal)}</b>
         <p class="ast-delta">${deltaChip(ctx.clubDelta, 'received')}</p>
@@ -48587,7 +48806,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
           ${head('Other assets and liabilities', 'key')}
           <ul class="ast-other">
             <li><span class="ast-perf-ico">${ico('wallet')}</span><span class="ast-perf-label">Household reserve<small>Savings set aside from your wallet</small></span><b>${money(ctx.household.reserve)}</b></li>
-            <li><span class="ast-perf-ico">${ico('home')}</span><span class="ast-perf-label">Home contents and keys<small>Not valued separately</small></span><b>—</b></li>
+            <li><span class="ast-perf-ico">${ico('home')}</span><span class="ast-perf-label">Home contents and keys<small>Not valued separately</small></span><b>·</b></li>
             <li><span class="ast-perf-ico">${ico('shield')}</span><span class="ast-perf-label">Club estate estimate<small>Ground and squad, not cash</small></span><b>${money(ctx.clubTotal)}</b></li>
             <li><span class="ast-perf-ico">${ico('info')}</span><span class="ast-perf-label">Personal loan<small>${ctx.loan ? 'Outstanding balance' : 'No loan open'}</small></span><b class="${ctx.loan ? 'is-bad' : ''}">${ctx.loan ? '−' + money(ctx.loan.balance) : money(0)}</b></li>
           </ul>
@@ -49380,7 +49599,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     create: {
       kicker: 'CLUB / FOUNDING',
       title: 'Club founding',
-      sub: 'Register a club, meet the founders panel and enter the league.'
+      sub: 'Choose where to build your club, prepare the paperwork and apply to a local league.'
     },
     personal: {
       kicker: 'LIFE / MONEY',
@@ -50138,7 +50357,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
 (function(g){'use strict';
 const W=g.TLManagerLife,U=g.TLClubUI,{esc,card}=U,key='touchline.careers.v2';
 const $=id=>document.getElementById(id),opt=xs=>xs.map(x=>`<option>${esc(x)}</option>`).join(''),input=(n,label,type='text',extra='')=>`<label>${label}<input required name="${n}" type="${type}" ${extra}></label>`,select=(n,label,xs)=>`<label>${label}<select name="${n}">${opt(xs)}</select></label>`;
-let transferView={},profileView={},dossierView={tab:'players',query:'',selected:''};let slots=[],s,page='home',notice='',panel,deskConfig,atlasCode,atlasTown,atlasView='list',atlasContinent='',worldClub='',worldManager='',worldManagerClub='',globalSearchAgent='';
+let founderDestination='';let transferView={},profileView={},dossierView={tab:'players',query:'',selected:''};let slots=[],s,page='home',notice='',panel,deskConfig,atlasCode,atlasTown,atlasView='list',atlasContinent='',worldClub='',worldManager='',worldManagerClub='',globalSearchAgent='';
 // Discard the retired local game ledgers, never other applications' storage or remote data.
 try {
   const retired=['touchline.manager.2026.v1','touchline.manager.2026.v1.active','touchline.world.founders.v1','touchline.world.founders.v1.recent'];
@@ -50169,7 +50388,7 @@ function clubKit(){try{const k=(g.TLClubHub&&g.TLClubHub.kitOf)?g.TLClubHub.kitO
 function avatar(){const p=s.profile,art=g.TLCareerEntry?.portrait?g.TLCareerEntry.portrait(p,'head',clubKit()):'';
  return art?`<span aria-hidden="true" style="display:block;width:100%;height:100%">${art}</span>`:`<span aria-hidden="true">••</span>`;}
 const schedule=()=>s.plans.map(e=>`<p><b>${W.date(e.due)}</b> · ${esc(({familyArrival:'Family arrival',homeRent:'Rent renewal',homeBuild:'House handover',houseBill:'Household essentials',promise:'Promise deadline',contactReview:'Contact follow-up',reply:'Scouting reply',decision:'Board decision',director:'Director negotiation reply',mandate:'Board progress review',foundersMeeting:'Founders’ meeting',staffApplication:'Staff application',staffAssignment:'Staff assignment',licence:'Registration review',application:'Application review',training:'Training',diary:e.id})[e.kind])}</p>`).join('')||'Nothing planned. Choose your next activity on Home.';
-function careerDesk(){const c=s.club,found=c?c.owner:!!s.draft||(!s.interview&&!s.plans.some(e=>['application','decision'].includes(e.kind))&&s.profile.path==='found');const go=(label,page)=>btn('go',label,page);let body='';if(c){const m=c.promise;body=found?`<p>${s.roster.length} players · ${s.staff.length} staff · ${W.money(s.fund)} club funds</p>${go('Recruit players','scouting')} ${go('Club account','finance')}`:`<p>${m?({budget:'Keep at least '+W.money(m.reserve)+' in the club account.',academy:'Have an under-22 player in your squad and complete team training.',promotion:'Aim for a top '+m.target+' league position.'}[m.answer]):'Set up your inherited squad for the next match.'}</p>${go('First team','squad')} ${go('Training','training')}`;body+=go('Enter boardroom','vision')+`<p>${esc(c.report||'')}</p>`;}else{const founding=s.profile.path==='found'?`<article class="org-agenda"><small>FOUNDERS’ OFFICE</small><h3>Build a club</h3><p>${s.draft?'FA hearing pending':W.money(Math.min(25000,s.fund))+' / L25,000 launch capital'} · ${s.roster.length} players</p>${go('FA registration','create')} ${go('Club account','finance')}</article>`:'';body=founding+g.TLGuide.managerJobs(s)+(!s.draft&&s.profile.path!=='found'?go('Explore founding a club','create'):'');}return `<article class="org"><header class="org-cover">${U.art(found?'quayside':'briefing')}<div><small>${found?'FOUNDERS’ OFFICE':'MANAGER EMPLOYMENT'}</small><h2>${found?(c?'Your club':'Build a club'):(c?'What the board expects':'The job market')}</h2><p>Applications, interviews and board decisions</p></div></header><section class="org-agenda">${body}</section></article>`;}
+function careerDesk(){const c=s.club,found=c?c.owner:!!s.draft||(!s.interview&&!s.plans.some(e=>['application','decision'].includes(e.kind))&&s.profile.path==='found');const go=(label,page)=>btn('go',label,page);let body='';if(c){const m=c.promise;body=found?`<p>${s.roster.length} players · ${s.staff.length} staff · ${W.money(s.fund)} club funds</p>${go('Recruit players','scouting')} ${go('Club account','finance')}`:`<p>${m?({budget:'Keep at least '+W.money(m.reserve)+' in the club account.',academy:'Have an under-22 player in your squad and complete team training.',promotion:'Aim for a top '+m.target+' league position.'}[m.answer]):'Set up your inherited squad for the next match.'}</p>${go('First team','squad')} ${go('Training','training')}`;body+=go('Enter boardroom','vision')+`<p>${esc(c.report||'')}</p>`;}else{const founding=s.profile.path==='found'?`<article class="org-agenda"><small>FOUNDERS’ OFFICE</small><h3>Build a club</h3><p>${s.draft?'FA hearing pending':W.money(s.fund)+' / '+W.money(g.TLFAHearing.terms(s).minimum)+' launch capital'} · ${s.roster.length} players</p>${go('Club founding and travel','create')} ${go('Club account','finance')}</article>`:'';body=founding+g.TLGuide.managerJobs(s)+(!s.draft&&s.profile.path!=='found'?go('Explore founding a club','create'):'');}return `<article class="org"><header class="org-cover">${U.art(found?'quayside':'briefing')}<div><small>${found?'FOUNDERS’ OFFICE':'MANAGER EMPLOYMENT'}</small><h2>${found?(c?'Your club':'Build a club'):(c?'What the board expects':'The job market')}</h2><p>Applications, interviews and board decisions</p></div></header><section class="org-agenda">${body}</section></article>`;}
 function views(updates=[]){const p=s.profile,roster=s.roster.map(id=>W.pool.find(x=>x.id===id)).filter(Boolean),club=s.club,clubName=club?esc(club.name):'No registered club';
  if(s.legacy?.exit&&page==='home')return g.TLLegacy.render(s)+btn('go','Career history','succession');switch(page){case 'searchAgent':return g.TLGlobalSearch.agentPanel(s,globalSearchAgent);case 'intelligence':return g.TLFootballDossiers.render(s,dossierView);case 'help':return g.TLGuide.tips(s);case 'jobs':return g.TLGuide.work(s);case 'interviewDesk':return careerDesk();case 'neighbourhood':return g.TLNeighbour.render(s);case 'rivalryBook':return g.TLPress.book(s,rivalRead);case 'succession':return g.TLSuccession.render(s);case 'clubPromises':return g.TLFootballMemory.render(s);case 'bids':return g.TLMarket.desk(s);case 'legacy':return g.TLLegacy.render(s);case 'household':return g.TLHousehold.render(s,houseView);case 'people':return g.TLPeople.render(s,'people',peopleView);case 'connections':return g.TLDistrictCircle.notebook(s);case 'district':return g.TLDistrictLife.render(s);case 'home':return g.TLManagersOffice.render(s);
  case 'personal':return g.TLPersonalAccounts.render(s,accountView);
@@ -50195,7 +50414,7 @@ function views(updates=[]){const p=s.profile,roster=s.roster.map(id=>W.pool.find
  case 'staff':return g.TLStaffOffice.render(s,staffTab,staffFocus,staffRole);
  case 'development':return g.TLCareerDevelopment?.render?g.TLCareerDevelopment.render(s):card('Player development','The development desk could not load. Reopen the game to reload its modules.');
  case 'club':return g.TLClubHub?.render?g.TLClubHub.render(s):g.TLClubProfile?.render?g.TLClubProfile.render(s):card(clubName,club?`${esc(club.emblem)} ${esc(club.nick)}`:'No club');
- case 'create':return card('National FA · club founding',g.TLFAHearing.application(s))+(s.worldVersion?g.TLFAHearing.render(s):'');case 'faOffice':return card('National FA · licensing & discipline',g.TLFAOffice.render(s));
+ case 'create':return card('Club founding',g.TLFounderTravel.render(s,founderDestination)+g.TLFAHearing.application(s))+(s.worldVersion?g.TLFAHearing.render(s):'');case 'faOffice':return card('National FA · licensing & discipline',g.TLFAOffice.render(s));
  case 'vision':return g.TLBoardroom.render(s,board)+(club?careerDesk():'');
  case 'finance':return g.TLFinanceHub.render(s);case 'assets':return g.TLAssetsHub.render(s);case 'settings':return g.TLSettingsHub.render(s);
  default:return card('Manager’s Office',btn('go','Home','home'));}}
@@ -50241,7 +50460,7 @@ function start({navigation,closeMore}){if(!s)return false;g.TLCurrentManager=s;n
   if(!store.value.session&&!store.enter())return notice='Matchday could not be opened. Return to Calendar and try again.';
   return g.TLClubMatch.create({store,crest:stageCrest,portrait:()=>'',onReturn(){draw();}}).open();
  }
- function openMatch(kind,cupKey){if(kind==='leagueMatch')return openStagedLeagueMatch();return g.TLDistrictView.open({career:s,friendly:kind==='friendlyMatch',cupKey:cupKey,league:!!cupKey||['leagueMatch','friendlyMatch'].includes(kind),commit(next){if(next.mail?.[0]!==s.mail?.[0]&&next.mail?.[0]?.report)g.TLManagerProfile.capture(s,next,'match');if(kind==='leagueMatch'&&!next.leagueSession)W.activate(next);slots=slots.map(x=>x.id===s.id?next:x);s=next;try{save();}catch{notice='Storage unavailable. Keep this session open.';}},onReturn(id){if(id){page='scouting';recruitment.id=id;recruitment.tab='Report';}draw();}});}
+ function openMatch(kind,cupKey){if(kind==='leagueMatch'&&!s.club?.foundingRoute)return openStagedLeagueMatch();return g.TLDistrictView.open({career:s,friendly:kind==='friendlyMatch',cupKey:cupKey,league:!!cupKey||['leagueMatch','friendlyMatch'].includes(kind),commit(next){if(next.mail?.[0]!==s.mail?.[0]&&next.mail?.[0]?.report)g.TLManagerProfile.capture(s,next,'match');if(kind==='leagueMatch'&&!next.leagueSession)W.activate(next);slots=slots.map(x=>x.id===s.id?next:x);s=next;try{save();}catch{notice='Storage unavailable. Keep this session open.';}},onReturn(id){if(id){page='scouting';recruitment.id=id;recruitment.tab='Report';}draw();}});}
  function playDue(){const f=s.leagueSession;if(s.practice){openMatch('visitGround');return true;}if(f){openMatch(f.friendly?'friendlyMatch':'leagueMatch',f.cup?f.key:null);return true;}if(!g.TLCareerClock.matchday(s))return false;if(g.TLFieldwork.match(s))openMatch('friendlyMatch');else if(g.TLLeagueMatchday.fixture(s)?.day===s.day)openMatch('leagueMatch');else{const cup=g.TLCups.circuit(s,W.pool).flatMap(c=>c.rounds.flat()).find(f=>!f.result&&f.day===s.day&&[f.team,f.host].includes(s.club?.name));if(cup)openMatch('cupMatch',cup.key);}return true;}
  let advancing=false;
  let skipped='';function promptTask(t){const id=t[0]+':'+s.day;if(skipped===id)return false;page=t[3];notice=t[2];draw();$('clubPage').scrollTop=0;const d=document.createElement('dialog');d.className='clock-run';const optional=!['interview','practice'].includes(t[0])&&!s.leagueSession;d.innerHTML=`<small>YOUR DECISION</small><h2>${esc(t[1])}</h2><p>${esc(t[2])}</p><button>Review now</button> ${optional?'<button data-later>Leave it for now</button>':''}`;document.body.append(d);d.onclick=e=>{if(!e.target.closest('button'))return;if(e.target.hasAttribute('data-later'))skipped=id;d.close();};d.onclose=()=>d.remove();d.showModal();return true;}
@@ -50284,7 +50503,7 @@ if(b.hasAttribute('data-cal-view')||b.hasAttribute('data-cal-cat')||b.hasAttribu
  if(cmd==='recViewForget'){const n=Number(b.dataset.v),list=g.TLScoutCentre.views(s),gone=list[n];g.TLScoutCentre.setViews(s,list.filter((_,i)=>i!==n));msg=gone?'View forgotten · '+gone.name:'View forgotten.';}
  if(cmd==='recViewSave'){const input=root.querySelector('[data-rec-view-save] input'),name=(input?(input.value||'').trim():'').slice(0,28)||((recruitment.nation||s.profile.nation)+' · '+({GK:'Goalkeeper',DC:'Centre-back',FB:'Full-back',DM:'Holding midfielder',CM:'Central midfielder',AM:'Attacking midfielder',W:'Winger',ST:'Striker'}[recruitment.pos]||'All positions'));g.TLScoutCentre.setViews(s,[...g.TLScoutCentre.views(s).filter(v=>v.name!==name),{name,nation:recruitment.nation||s.profile.nation,age:recruitment.age,source:recruitment.source,query:recruitment.query,pos:recruitment.pos||'',order:recruitment.order,contract:recruitment.contract,status:recruitment.status,only:!!recruitment.only}]);msg='View saved · '+name;}
  notice=msg;draw();if(cmd==='recOpen'||cmd==='recBack')$('clubPage').scrollTop=0;return;}if(b.id==='homeMore')return;const dest=b.dataset.hcOpen||(b.dataset.life==='go'?b.dataset.v:b.id==='homeCalendarLink'?'day':null);if(dest){page=dest;notice='';closeMore();draw();$('clubPage').scrollTop=0;}else if(b.id==='homeContinue')continueCareer();else if(b.dataset.tlDo==='continue')continueCareer();else if(b.dataset.life)change(b.dataset.life,b.dataset.v);});function worksheet(form){const v=Object.fromEntries(new FormData(form));s.faWorksheet=v;const issues=g.TLFAHearing.blockers(s,v,W.emblems);form.querySelector('#faStatus').textContent=issues.join(' ')||'Ready to submit.';try{save();}catch{form.querySelector('#faStatus').textContent+=' Draft kept in this session only.';}return issues;}
- root.addEventListener('input',e=>{if(e.target.form?.id==='faForm')worksheet(e.target.form);if(e.target.hasAttribute?.('data-board-search')){const q=e.target.value.trim().toLowerCase();board.query=e.target.value;const table=root.querySelector('[data-board-table="holders"]'),count=root.querySelector('[data-board-count]');if(table){const rows=[...table.tBodies[0].rows];let shown=0;for(const tr of rows){const hit=!q||tr.textContent.toLowerCase().includes(q);tr.hidden=!hit;if(hit)shown+=1;}const none=root.querySelector('.br-none');if(none)none.hidden=!!shown;if(count)count.textContent=q?`Showing ${shown} of ${rows.length} holders`:`${rows.length} ${rows.length===1?'holder':'holders'}`;}}});root.addEventListener('submit',e=>{if(e.target.matches('[data-dossier-search-form]')){e.preventDefault();dossierView.query=e.target.querySelector('[data-dossier-search]').value;dossierView.selected='';delete dossierView.limit;draw();return;}if(e.target.matches('[data-board-interview]')){e.preventDefault();const f=e.target;change('answer',{priority:f.elements.priority.value,motivation:f.elements.motivation.value});return;}if(e.target.matches('[data-staff-cap]')){e.preventDefault();change('staffBudget',new FormData(e.target).get('cap'));return;}if(e.target.matches('[data-appointment]')){e.preventDefault();const f=new FormData(e.target);const booking={id:f.get('id'),hour:+f.get('hour')};organiser.pick=null;organiser.slot=null;organiser.booked=booking;change('bookTime',{day:organiser.day??s.day,hour:booking.hour,id:booking.id});return;}if(e.target.matches('[data-network-post]')){e.preventDefault();const f=e.target,text=f.elements.text.value,role=g.TLTerraceTrials.suggest(text),fields=f.querySelector('[data-trial-fields]');if(role||!fields.hidden){if(fields.hidden)f.elements.role.value=role;fields.hidden=false;f.elements.role.focus({preventScroll:true});}else change('networkPost',text);return;}if(e.target.matches('[data-network-join],[data-network-reply]')){e.preventDefault();const f=e.target,v=new FormData(f);if(f.hasAttribute('data-network-join'))change('networkJoin',v.get('handle'));else change('networkReply',{id:f.dataset.networkReply,text:v.get('text')});return;}if(e.target.matches('[data-fa-appeal]')){e.preventDefault();const f=e.target;change('faAppeal',{id:f.dataset.faAppeal,grounds:f.elements.grounds.value});return;}if(e.target.id==='faForm'){e.preventDefault();if(worksheet(e.target).length){e.target.querySelector('#faStatus').focus();return;}change('register',s.faWorksheet);}});draw();showEncounter();return true;}
+ root.addEventListener('input',e=>{if(e.target.form?.id==='faForm')worksheet(e.target.form);if(e.target.hasAttribute?.('data-board-search')){const q=e.target.value.trim().toLowerCase();board.query=e.target.value;const table=root.querySelector('[data-board-table="holders"]'),count=root.querySelector('[data-board-count]');if(table){const rows=[...table.tBodies[0].rows];let shown=0;for(const tr of rows){const hit=!q||tr.textContent.toLowerCase().includes(q);tr.hidden=!hit;if(hit)shown+=1;}const none=root.querySelector('.br-none');if(none)none.hidden=!!shown;if(count)count.textContent=q?`Showing ${shown} of ${rows.length} holders`:`${rows.length} ${rows.length===1?'holder':'holders'}`;}}});root.addEventListener('change',e=>{if(e.target.matches('[data-founder-destination]')){founderDestination=e.target.value;draw();root.querySelector('[data-founder-destination]')?.focus({preventScroll:true});}});root.addEventListener('submit',e=>{if(e.target.matches('[data-founder-travel],[data-founder-papers]')){e.preventDefault();change(e.target.matches('[data-founder-travel]')?'founderTravelApply':'foundingPapers',Object.fromEntries(new FormData(e.target)));return;}if(e.target.matches('[data-dossier-search-form]')){e.preventDefault();dossierView.query=e.target.querySelector('[data-dossier-search]').value;dossierView.selected='';delete dossierView.limit;draw();return;}if(e.target.matches('[data-board-interview]')){e.preventDefault();const f=e.target;change('answer',{priority:f.elements.priority.value,motivation:f.elements.motivation.value});return;}if(e.target.matches('[data-staff-cap]')){e.preventDefault();change('staffBudget',new FormData(e.target).get('cap'));return;}if(e.target.matches('[data-appointment]')){e.preventDefault();const f=new FormData(e.target);const booking={id:f.get('id'),hour:+f.get('hour')};organiser.pick=null;organiser.slot=null;organiser.booked=booking;change('bookTime',{day:organiser.day??s.day,hour:booking.hour,id:booking.id});return;}if(e.target.matches('[data-network-post]')){e.preventDefault();const f=e.target,text=f.elements.text.value,role=g.TLTerraceTrials.suggest(text),fields=f.querySelector('[data-trial-fields]');if(role||!fields.hidden){if(fields.hidden)f.elements.role.value=role;fields.hidden=false;f.elements.role.focus({preventScroll:true});}else change('networkPost',text);return;}if(e.target.matches('[data-network-join],[data-network-reply]')){e.preventDefault();const f=e.target,v=new FormData(f);if(f.hasAttribute('data-network-join'))change('networkJoin',v.get('handle'));else change('networkReply',{id:f.dataset.networkReply,text:v.get('text')});return;}if(e.target.matches('[data-fa-appeal]')){e.preventDefault();const f=e.target;change('faAppeal',{id:f.dataset.faAppeal,grounds:f.elements.grounds.value});return;}if(e.target.id==='faForm'){e.preventDefault();if(worksheet(e.target).length){e.target.querySelector('#faStatus').focus();return;}change('register',s.faWorksheet);}});draw();showEncounter();return true;}
 g.TLManagerDesk={install,start};})(window);
 
 ;
