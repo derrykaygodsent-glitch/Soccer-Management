@@ -2,10 +2,11 @@
    it earned on the pitch, not from a number someone liked the look of. */
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict');
-const W = require('../src/world-players.json'), C = require('../src/club-strength.json'), S = require('../src/real-squads.json');
+const W = require('../src/world-players.json'), C = require('../src/club-strength.json'), EA = require('../src/ea-players.json'), V = require('../src/world-version.json');
+const RATINGS = W.keys.length;
 
 const squad = club => W.rows.filter(r => r[2] === club);
-const ability = rows => rows.reduce((total, r) => total + r.slice(7).reduce((a, b) => a + b, 0) / (r.length - 7), 0) / Math.max(1, rows.length);
+const ability = rows => rows.reduce((total, r) => total + r.slice(7, 7 + RATINGS).reduce((a, b) => a + b, 0) / RATINGS, 0) / Math.max(1, rows.length);
 const attr = (row, key) => row[7 + W.keys.indexOf(key)];
 const clubs = [...new Set(W.rows.filter(r => r[2]).map(r => r[2]))];
 
@@ -19,26 +20,35 @@ test('every club in the world has a full squad of people', () => {
     assert.ok(roles.some(r => ['ST', 'W'].includes(r)), `${club}: someone attacks`);
     assert.ok(roles.some(r => ['DC', 'FB'].includes(r)), `${club}: someone defends`);
     for (const r of rows) {
-      assert.ok(r[5] >= 16 && r[5] <= 40, `${club} ${r[3]}: age ${r[5]}`);
+      assert.ok(r[5] >= 15 && r[5] <= 45, `${club} ${r[3]}: age ${r[5]}`);
       assert.ok(r[6] >= 1 && r[6] <= 99, `${club} ${r[3]}: shirt ${r[6]}`);
-      const ratings = r.slice(7);
+      const ratings = r.slice(7, 7 + RATINGS);
       assert.equal(ratings.length, 16, `${club} ${r[3]}: sixteen ratings`);
       assert.ok(ratings.every(v => v >= 1 && v <= 20), `${club} ${r[3]}: ratings on the 1-20 scale`);
+      const ovr = r[7 + RATINGS];
+      assert.ok(ovr === null || (ovr >= 40 && ovr <= 99), `${club} ${r[3]}: published overall ${ovr}`);
     }
   }
   assert.equal(new Set(W.rows.map(r => r[0])).size, W.rows.length, 'every player id is unique');
 });
 
-test('the real clubs are staffed with the men who actually played', () => {
-  const eng = S.leagues.eng.clubs;
-  for (const club of ['Chelsea', 'Arsenal', 'Liverpool', 'Manchester City']) {
-    const real = new Set(eng[club].map(p => p.name));
-    const rows = squad(club);
-    const fromLineups = rows.filter(r => real.has(r[3]));
-    assert.ok(fromLineups.length >= 11, `${club}: ${fromLineups.length} of ${rows.length} played in 2025/26`);
-    const starters = fromLineups.filter(r => (eng[club].find(p => p.name === r[3]) || {}).starts >= 20);
-    assert.ok(starters.length >= 4, `${club}: and several of them were regulars`);
+test('the real clubs are staffed with the men the current season has at them', () => {
+  /* 2026/27, not last season: the published FC27 database is the squad list, so a transfer that has
+     happened is in the game and a transfer that has not happened is not. */
+  const chelsea = squad('Chelsea').map(r => r[3]);
+  assert.ok(chelsea.includes('Cole Palmer'), 'Chelsea have the players Chelsea have');
+  assert.ok(!chelsea.some(n => /Cucurella/i.test(n)), 'and Cucurella left for Madrid');
+  const madrid = squad('Real Madrid').map(r => r[3]);
+  assert.ok(madrid.some(n => /Cucurella/i.test(n)), 'Cucurella is a Real Madrid player');
+  for (const [key, club] of Object.entries(EA.clubs)) {
+    const [country, name] = key.split(':');
+    if (!squad(name).length) continue;
+    assert.ok(club.players.length >= 11, `${name}: a squad in the source`);
+    assert.ok(club.ovr >= 40 && club.ovr <= 95, `${name}: club rating ${club.ovr}`);
   }
+  const published = W.rows.filter(r => r[2] && Number.isFinite(r[7 + RATINGS]));
+  assert.ok(published.length > 3000, `the published ratings reach the squads (${published.length})`);
+  assert.ok(W.rows.filter(r => r[2] && !Number.isFinite(r[7 + RATINGS])).length > 0, 'clubs the database does not cover still exist');
 });
 
 test('the old invented squads are gone from every real club', () => {

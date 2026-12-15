@@ -1,0 +1,64 @@
+# Keep the squads current without ever touching a save.
+#
+# EA Sports FC publishes a new player database every week or two: a transfer is applied, a rating
+# moves, a squad list changes. This workflow reads the public mirror of that database, rebuilds the
+# world's players from it, and commits only if something actually changed. Because the commit moves
+# `src/world-version.json`, every career stores the data version it was created with
+# (`src/world-version.js`), so a manager halfway through a season keeps the world he started in and
+# only a new career sees the new squads.
+#
+# If the mirror is unreachable or the download fails its sanity checks, nothing is committed and the
+# previous world stays live. The job never writes to a running save: saves live in the browser (and
+# in Supabase), not in this repository.
+name: Refresh the squads from the published database
+
+on:
+  schedule:
+    # Tuesdays, after the weekend's football and after the game's usual midweek data update
+    - cron: '17 7 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: world-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch the published database
+        run: node scripts/ea-data.cjs fetch
+
+      - name: Rebuild the squads and the version manifest
+        run: |
+          node scripts/ea-data.cjs build
+          node scripts/build-world.cjs
+          node scripts/ea-data.cjs report
+
+      - name: The world still has to be a world
+        run: |
+          node --test test/ea-data.test.cjs test/world-data.test.cjs
+          npm run build
+
+      - name: Commit the new snapshot
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./src/world-version.json').dataVersion")
+          if git diff --quiet -- src/ea-players.json src/world-players.json src/club-strength.json src/world-version.json index.html; then
+            echo "no new data ($version)"
+            exit 0
+          fi
+          git config user.name "touchline-data"
+          git config user.email "data@touchline.invalid"
+          git add src/ea-players.json src/world-players.json src/club-strength.json src/world-version.json index.html
+          git commit -m "Squads: ${version}"
+          git push

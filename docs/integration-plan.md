@@ -1074,3 +1074,56 @@ What is still modelled, and named as such: the level of the fifteen leagues with
 results, the sub-role of a player inside his line (a winger and a full-back are placed by where they
 were listed and what they scored), and every rating. What is real: who plays for whom, which clubs
 exist, how strong each measured club really is, and the football that produced those numbers.
+
+## 36. The current season's squads, the published ratings, and a world that updates without touching a save
+
+The 2025/26 line-ups were the best available when they were built, and they were already a season
+stale by the time they shipped: the game's clock is December 2026, the 2026/27 season is three months
+old, and the summer window has closed. The user's test case was Cucurella — a Chelsea player in the
+data and a Real Madrid player in fact.
+
+- **Source.** EA Sports FC 27's published player database, mirrored as public CSV by
+  `github.com/mattabelhom/fc-27-players-dataset` and `github.com/LakshmiKanth11/EA_FC_ANALYSIS`.
+  Every row carries the overall the game publishes, the club the player is at after the window, age
+  from date of birth, position, and the full attribute breakdown (including the goalkeeping set).
+  Read-only downloads, no login, no paywall. The snapshot in use is stamped `fc27-2026-09-12`; a
+  newer file is only accepted if it states each player's gender and carries goalkeeper attributes,
+  because the 11 October mirror does neither and puts Chelsea Women in Chelsea's squad.
+- **Club names.** EA says Spurs, Man Utd, Nott'm Forest, Milano FC, Lombardia FC and Bergamo Calcio.
+  A written alias table plus a same-country fuzzy pass maps them onto the atlas, so 210 of 378 clubs
+  now have their real squad; the rest are clubs in countries the database does not cover (Ghana,
+  Nigeria, Kenya, Egypt and much of South America), which keep the national-pool fallback.
+- **Ratings.** 1-99 overalls are mapped onto the engine's 1-20 band (60 → 6, 90 → 18) and every
+  sub-attribute is read as a deviation from the player's own overall. The result is a narrower,
+  truer spread than the old "club level ± wobble": Arsenal's attack 13.0, Burnley's 9.3, instead of
+  16 against 6. The published overall travels with the player (`world-players.json` gains a trailing
+  `ovr` column, `manager-life` exposes it, the squad table shows it as a badge).
+- **Upsets.** A narrower spread alone would make football *too* random, so the league's result model
+  was calibrated against real football rather than guessed at. `scripts/upset-audit.cjs` replays the
+  exact `district()` goal line and compares with the 1,752 real 2025/26 matches parsed from the
+  cache: real football is 44/26/31 home/draw/away, the bottom six at home to the top six win 17%,
+  the top six at home to the bottom six win 71%. The shipped line (base .24, slope .044, home edge .025,
+  ±.04 on the day) returns 46/25/29, 18/24/58 and 70/19/11, with 2.82 goals a game against the real
+  2.78. Burnley beating Arsenal at home is a 1-in-5
+  result, not a 1-in-50 one.
+- **Never touching a save.** `src/world-version.json` is the manifest (data version, season, source,
+  counts, fingerprints of the files it describes). `src/world-version.js` freezes, into each career,
+  the rows for the clubs in the manager's nation at creation and for each club he then takes over.
+  Activation merges the save's frozen rows over the current database: a transfer window or a rating
+  update reaches the next career, never a career in progress. `.github/workflows/world-data.yml`
+  refreshes the snapshot weekly, rebuilds the world, runs the tests and commits only when the data
+  actually changed.
+
+```
+node scripts/ea-data.cjs fetch     # newest public FC27 snapshot into data/ea-cache (skips incomplete files)
+node scripts/ea-data.cjs build     # src/ea-players.json + src/world-version.json
+node scripts/ea-data.cjs report    # what the file says, and which clubs changed division
+node scripts/build-world.cjs       # src/world-players.json + src/club-strength.json
+node scripts/upset-audit.cjs 200   # the goals model against real football, 38,000 simulated fixtures
+node scripts/calibrate.cjs 12      # the full match engine, fixture by fixture (slow: ~45s a match)
+```
+
+Still modelled, and named as such: clubs in countries EA does not publish, the sub-role of a man
+inside his line, and the newest division lists (promotion and relegation for 2026/27 are read by
+`report` but the atlas membership has not yet been rewritten from them — Hull City, Coventry City
+and Ipswich Town are in the real Premier League and Burnley, West Ham and Wolves are not).

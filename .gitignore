@@ -19,3 +19,7 @@ docs/crest-sheet.png
 # openfootball season files pulled by scripts/real-data.cjs fetch (the derived tables and
 # squads in src/ are what the game ships; the raw cache can always be fetched again)
 data/real-cache/
+
+# EA Sports FC 27 player snapshots pulled by scripts/ea-data.cjs fetch (the derived
+# src/ea-players.json is what the game ships; the raw CSV can always be fetched again)
+data/ea-cache/

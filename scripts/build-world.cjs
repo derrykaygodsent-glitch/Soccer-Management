@@ -27,9 +27,13 @@ const CACHE = path.join(ROOT, 'data', 'real-cache');
 const readJSON = file => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
 const TABLES = readJSON('src/real-tables.json');
 const SQUADS = readJSON('src/real-squads.json');
+/* EA Sports FC 27: the current season's squads and the ratings the game publishes. Written by
+   scripts/ea-data.cjs; a save never reads it directly - it reads the squad file it was born with. */
+const EA = fs.existsSync(path.join(ROOT, 'src', 'ea-players.json')) ? readJSON('src/ea-players.json') : null;
 
 global.window = global;
 const ATLAS = require(path.join(ROOT, 'src', 'world-atlas.js'));
+const D = require(path.join(ROOT, 'src', 'data.js'));
 
 const KEYS = ['aggression', 'composure', 'dribbling', 'freeKicks', 'handling', 'pace', 'passing', 'penalties', 'positioning', 'reflexes', 'shooting', 'stamina', 'tackling', 'throwPower', 'throwing', 'workRate'];
 const LEAGUE_COUNTRY = { eng: 'ENG', esp: 'ESP', ita: 'ITA', ger: 'GER', fra: 'FRA' };
@@ -270,7 +274,46 @@ function squadFor(country, club, strength, seedBase) {
   });
 }
 
-let clubCount = 0, realPlayers = 0, poolPlayers = 0;
+/* ---------------------------------------------------------------------------------------------
+   The FC27 squad: the men who are at the club this season, at the ratings the game publishes
+   -------------------------------------------------------------------------------------------
+   Nothing is invented here. The shape is the game's (2 keepers, 4 centre-halves, 3 full-backs,
+   a holder, three midfielders, a ten, two wingers, two strikers), and the men in those slots are
+   the club's real players, best first at the role the engine will ask them to play. */
+function eaSquad(key) {
+  const club = EA && EA.clubs[key];
+  if (!club || club.players.length < 11) return null;
+  const men = club.players.map(([name, role, age, ovr, pot, ...values]) => ({
+    name, role, age, ovr, pot: pot || ovr, attrs: Object.fromEntries(KEYS.map((k, i) => [k, values[i]]))
+  }));
+  const roleFit = (p, role) => D.ROLE_WEIGHTS[role](p.attrs);
+  const used = new Set(), squad = [], short = [];
+  /* First the men who play the position: a right-back is a right-back, not a spare centre-half. */
+  for (const [role, count] of SHAPE) {
+    const natural = men.filter(p => !used.has(p) && (p.role === role || (['FB', 'WB'].includes(role) && ['FB', 'WB'].includes(p.role))))
+      .sort((a, b) => roleFit(b, role) - roleFit(a, role));
+    const picked = natural.slice(0, count);
+    for (const p of picked) { used.add(p); squad.push({ ...p, role }); }
+    if (picked.length < count) short.push([role, count - picked.length]);
+  }
+  /* Then the gaps: the best remaining man for the shirt, in the order the team needs filling. */
+  for (const [role, need] of short) {
+    const ranked = men.filter(p => !used.has(p)).map(p => ({ p, score: roleFit(p, role) })).sort((a, b) => b.score - a.score);
+    for (const { p } of ranked.slice(0, need)) { used.add(p); squad.push({ ...p, role }); }
+  }
+  if (squad.length !== 18) return null;
+  /* Shirt numbers: the keeper wears 1, and nobody wears the same number twice. */
+  const NUMBERS = { GK: [1, 13], DC: [2, 4, 5, 6], FB: [3, 12, 22], DM: [8], CM: [14, 16, 24], AM: [10], W: [7, 11], ST: [9, 19] };
+  const taken = new Set();
+  return squad.map((p, i) => {
+    const free = (NUMBERS[p.role] || [20]).find(n => !taken.has(n));
+    const num = free || [21, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40].find(n => !taken.has(n)) || 50 + i;
+    taken.add(num);
+    return { ...p, num };
+  });
+}
+
+let clubCount = 0, realPlayers = 0, poolPlayers = 0, eaClubs = 0;
 for (const country of ATLAS.countries) {
   const code = country.code;
   const measured = STRENGTH[code] || null;
@@ -280,19 +323,26 @@ for (const country of ATLAS.countries) {
   country.members.forEach((club, index) => {
     const seedBase = `${code}:${club.name}`;
     const r = rng(seedBase + ':strength');
+    const fc27 = EA && EA.clubs[`${code}:${club.name}`];
+    /* A club's level is still read from its real results where we have them. Where we do not,
+       FC27's own squad rating is a better answer than a country coefficient with a wobble. */
     const strength = measured && measured[club.name]
       ? measured[club.name].strength
-      : Math.round(modelled.level + (r() * 2 - 1) * modelled.spread);
+      : fc27 && fc27.ovr
+        ? Math.round(Math.max(22, Math.min(95, 26 + (fc27.ovr - 58) * 2.4)))
+        : Math.round(modelled.level + (r() * 2 - 1) * modelled.spread);
     if (measured && measured[club.name]) {
       const rec = measured[club.name];
       strengthOut.measured[code][club.name] = { strength, ppg: rec.ppg, lastPos: rec.lastPos, lastSeason: rec.lastSeason, seasons: rec.seasons.length };
     }
-    const squad = squadFor(code, club.name, strength, seedBase);
+    const real = eaSquad(`${code}:${club.name}`);
+    const squad = real || squadFor(code, club.name, strength, seedBase);
+    if (real) eaClubs++;
     const slug = String(club.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     squad.forEach((p, i) => {
       const id = `m1:${code}-${slug}:${i + 1}`;
-      rows.push([id, country.name, club.name, p.name, p.role, p.age, p.num, ...KEYS.map(k => p.attrs[k])]);
-      if (p.real) realPlayers++; else poolPlayers++;
+      rows.push([id, country.name, club.name, p.name, p.role, p.age, p.num, ...KEYS.map(k => p.attrs[k]), p.ovr ?? null]);
+      if (p.ovr) realPlayers++; if (!real) poolPlayers++;
     });
     clubCount++;
   });
@@ -308,7 +358,7 @@ fs.writeFileSync(path.join(ROOT, 'src', 'world-players.json'), JSON.stringify(ou
 fs.writeFileSync(path.join(ROOT, 'src', 'club-strength.json'), JSON.stringify(strengthOut));
 
 const size = fs.statSync(path.join(ROOT, 'src', 'world-players.json')).size;
-console.log(`${clubCount} clubs, ${rows.length} players (${realPlayers} from the 2025/26 line-ups, ${poolPlayers} from the national pools), ${freeAgents.length} free agents`);
+console.log(`${clubCount} clubs, ${rows.length} players (${eaClubs} clubs with an FC27 squad and its published ratings, ${poolPlayers} clubs still on the national pools), ${freeAgents.length} free agents`);
 console.log(`wrote src/world-players.json (${(size / 1024).toFixed(1)} KiB) and src/club-strength.json`);
-console.log(`squad season: ${SQUADS.season}`);
+console.log(`squad season: ${EA ? EA.version : SQUADS.season}`);
 console.log(`measured leagues: ${Object.keys(strengthOut.measured).map(c => `${c} ${Object.keys(strengthOut.measured[c]).length}`).join(', ')}`);
