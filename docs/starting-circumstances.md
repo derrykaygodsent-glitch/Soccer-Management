@@ -86,4 +86,7 @@ a difficulty.
   same section it was left on, with every field as it was, and from the review it returns to the
   circumstances with the situation still selected. It never drops the player on the manager picker.
 - A manager saved this way is offered in the picker on the Create Manager page ("Saved managers"), so
-  a profile can be reused for another career without being rebuilt.
+  a profile can be reused for another career without being rebuilt. The picker and the Manager file
+  screen both mark a profile saved without a career and both can **delete** it, after a question.
+  Deleting a profile never touches a career: a career that has started keeps its own copy of its
+  manager inside its save, and careers are deleted only from Local saves.

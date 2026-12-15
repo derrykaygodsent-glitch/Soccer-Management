@@ -108,3 +108,25 @@ test('the Create Manager screen offers a manager file without reading out a stan
   assert.ok(css.includes('.entry-managers') && css.includes('.entry-manager{'), 'the loader has its own layout');
   assert.ok(!css.includes('.cv2-standing{'), 'and its style is gone with it');
 });
+
+test('a saved profile can be picked, listed in the manager file and deleted', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'career-entry.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'entry.css'), 'utf8');
+  // One lookup, over the same list the picker drew: a profile saved without a career loads too.
+  assert.ok(src.includes('const file=savedManagers().find(x=>x.id===b.dataset.id)?.profile;'), 'picking reads the list the picker rendered');
+  assert.ok(!src.includes("slots.find(x=>x.id===b.dataset.id);if(!slot)return managerPicker"), 'a career-only lookup is gone');
+  // Deleting is its own command, guarded by a question, and it never touches a career in progress.
+  assert.ok(src.includes("if(cmd==='deleteProfile')"), 'profiles can be deleted');
+  assert.ok(src.includes('const sure=await g.TLCareerFiles.confirm('), 'and it asks first');
+  assert.ok(src.includes('draftDelete(id);'), 'the profile file is written without the record');
+  assert.ok(src.includes('function draftDelete(id){const list=draftRead().filter(r=>draftId(r)!==id);'), 'the delete prunes the same key the save writes');
+  assert.ok(src.includes('Careers that already started keep their own copy of the manager.'), 'the question says what is kept');
+  // The delete is offered where a profile is offered, never on a career card.
+  assert.ok(src.includes('entry-manager-del') && src.includes('${x.draft?'), 'the picker deletes saved profiles only');
+  assert.ok(src.includes('class="entry-manager-row"'), 'the card and its bin do not nest buttons');
+  assert.ok(css.includes('#careerEntry .entry-manager-del{'), 'the bin has its own style');
+  // The manager file lists saved profiles and lets them go.
+  assert.ok(src.includes('const drafts=draftRead(),any=slots.length+drafts.length;'), 'the manager file counts profiles and careers');
+  assert.ok(src.includes("${drafts.map(card).join('')}"), 'saved profiles are listed with the careers');
+  assert.ok(src.includes("if(cmd==='blank'||cmd==='reuse'){const src=cmd==='reuse'?(slots.find(x=>x.id===b.dataset.id)?.profile||draftFind(b.dataset.id)||{})"), 'reusing a profile works from either list');
+});
