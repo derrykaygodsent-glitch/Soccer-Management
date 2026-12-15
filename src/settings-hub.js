@@ -10,7 +10,7 @@
   const esc = (v) => (U().esc ? U().esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const safe = (fn, fallback) => { try { const v = fn(); return v == null ? fallback : v; } catch { return fallback; } };
   const art = (name, alt = '') => (U().art ? U().art(name, alt) : '');
-  const money = (n) => safe(() => W().money(Math.round(Number(n) || 0)), 'L' + Math.round(Number(n) || 0));
+  const money = (n) => safe(() => W().money(Math.round(Number(n) || 0)), (g.TLCurrency||require('./currency')).format(Math.round(Number(n) || 0)));
   const prefs = () => safe(() => g.TLPrefs.all(), { master: 90, crowd: 75, motion: 'full', scenes: 'on' });
   const FILES = 'touchline.careers.v2';
 

@@ -152,7 +152,7 @@ test('a director can advance money to a founder’s club as a loan, and the club
   assert.equal(b.loans[0].amount, 5000);
   assert.equal(Books.totals(s).lines.loan, 5000);
   assert.match(b.minutes[0].text, /interest-free directors’ loan/);
-  assert.match(s.mail[0].text, /L5,000/);
+  assert.ok(s.mail[0].text.includes(W.money(5000)), 'the loan is stated in the club’s own money');
   const a = St.account(s);
   assert.equal(a.financing.outstanding, 5000, 'the statement shows the debt');
   assert.equal(a.financing.retained, a.closing - 5000, 'and what the club holds once the debt is counted');
@@ -203,8 +203,8 @@ test('a founder’s statement is financed by their own capital and the directors
   assert.match(html, /The club statement/);
   assert.match(html, /Capital put into the club/);
   assert.match(html, /Directors’ loans outstanding/);
-  assert.match(html, /L60,000/);
-  assert.match(html, /L10,000/);
+  assert.ok(html.includes(W.money(60000)), 'the founder’s capital is stated in the club’s money');
+  assert.ok(html.includes(W.money(10000)), 'and so is the loan');
   assert.doesNotMatch(html, /undefined|NaN/);
 });
 

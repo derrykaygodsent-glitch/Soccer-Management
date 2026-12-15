@@ -7,7 +7,7 @@
   const U = () => g.TLClubUI || {};
   const W = () => g.TLManagerLife || {};
   const esc = (v) => (U().esc ? U().esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
-  const money = (n) => (W().money ? W().money(Number(n) || 0) : 'L' + Math.round(Number(n) || 0).toLocaleString('en-GB'));
+  const money = (n) => (W().money ? W().money(Number(n) || 0) : (g.TLCurrency||require('./currency')).format(Math.round(Number(n) || 0)));
   const dayText = (d) => { try { return W().date(Number(d)); } catch { return String(d); } };
   const safe = (fn, fallback) => { try { const v = fn(); return v == null ? fallback : v; } catch { return fallback; } };
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

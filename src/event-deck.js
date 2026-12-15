@@ -15,6 +15,7 @@
   'use strict';
   const W = () => g.TLManagerLife || require('./manager-life');
   const D = () => g.TLData || require('./data.js');
+  const money = n => (g.TLCurrency || require('./currency')).format(Math.round(Number(n) || 0));
   const safe = (fn, fallback = 0) => { try { const v = fn(); return v == null ? fallback : v; } catch { return fallback; } };
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, Math.round(n)));
 
@@ -97,7 +98,7 @@
       act: s => {
         const owed = Math.max(0, Math.round(safe(() => Object.values(s.contracts || {}).reduce((n, c) => n + (Number(c.wage) || 0), 0), 0)));
         s.cash = Math.max(0, (s.cash || 0) - Math.min(120, owed));
-        return { from: 'Club office', text: `The week's wages came out of your own account, not the club's: L${Math.min(120, owed)}. An owner pays for the club before the club pays for anything.` };
+        return { from: 'Club office', text: `The week's wages came out of your own account, not the club's: ${(g.TLCurrency||require('./currency')).format(Math.min(120, owed))}. An owner pays for the club before the club pays for anything.` };
       },
     },
     scoutKnock: {
@@ -168,10 +169,10 @@
     sponsorInterest: {
       channel: 'money', gap: 45, when: s => !!s.club && !safe(() => s.commercial?.sponsor, false), weight: s => (s.fund || 0) < 2000 ? 3 : 1,
       choice: [
-        { id: 'take', label: 'Take the money', result: s2 => { s2.fund = (s2.fund || 0) + 600; trust(s2, 'supporterTrust', -2); return 'A local garage put L600 on the table for the shirt. The money is in the club account.'; } },
+        { id: 'take', label: 'Take the money', result: s2 => { s2.fund = (s2.fund || 0) + 600; trust(s2, 'supporterTrust', -2); return `A local garage put ${money(600)} on the table for the shirt. The money is in the club account.`; } },
         { id: 'wait', label: 'Hold out for better', result: s2 => { trust(s2, 'boardTrust', 3); return 'You turned the garage down. The board noticed you are not selling the shirt cheaply.'; } },
       ],
-      act: () => ({ from: 'Club office', text: 'A local garage wants their name on the shirt for L600. It is not much, and it is not nothing.' }),
+      act: () => ({ from: 'Club office', text: `A local garage wants their name on the shirt for ${money(600)}. It is not much, and it is not nothing.` }),
     },
     /* ---- occurrences that exist because of the goal you chose ----
        These are the join between the two halves of the story: nothing brings them to the door
@@ -198,7 +199,7 @@
       channel: 'district', gap: 30, goal: 'ground', once: true,
       when: s => !!s.club && chasing(s, 'ground'), weight: () => 9,
       choice: [
-        { id: 'buy', label: 'Buy the lease', result: s2 => { const price = 1200; if ((s2.fund || 0) < price) { return 'The club account could not cover it, and the council moved on. The ground stays rented.'; } s2.fund -= price; s2.club.ground = { ...(s2.club.ground || {}), owned: true, bought: s2.day }; return `The lease is yours for L${price}. The ground is now an asset of the club, not a rent.`; } },
+        { id: 'buy', label: 'Buy the lease', result: s2 => { const price = 1200; if ((s2.fund || 0) < price) { return 'The club account could not cover it, and the council moved on. The ground stays rented.'; } s2.fund -= price; s2.club.ground = { ...(s2.club.ground || {}), owned: true, bought: s2.day }; return `The lease is yours for ${(g.TLCurrency||require('./currency')).format(price)}. The ground is now an asset of the club, not a rent.`; } },
         { id: 'rent', label: 'Keep renting', result: () => 'You kept the cash. The council will ask again in a year or two, at a higher price.' },
       ],
       act: () => ({ from: 'The council', text: 'The council is selling the freehold of the ground you play on. It is the chance to stop paying rent.' }),
@@ -207,10 +208,10 @@
       channel: 'money', gap: 26, goal: 'sponsor', once: true,
       when: s => !!s.club && chasing(s, 'sponsor') && !safe(() => s.commercial?.sponsor, false), weight: () => 9,
       choice: [
-        { id: 'sign', label: 'Sign the sleeve deal', result: s2 => { s2.fund = (s2.fund || 0) + 1500; s2.commercial = { ...(s2.commercial || {}), sponsor: 'Sleeve deal' }; return 'The sleeve is sold for L1,500. It is not the shirt, but it is money that was not there.'; } },
+        { id: 'sign', label: 'Sign the sleeve deal', result: s2 => { s2.fund = (s2.fund || 0) + 1500; s2.commercial = { ...(s2.commercial || {}), sponsor: 'Sleeve deal' }; return `The sleeve is sold for ${money(1500)}. It is not the shirt, but it is money that was not there.`; } },
         { id: 'wait', label: 'Hold out for the shirt', result: s2 => { trust(s2, 'supporterTrust', 2); return 'You turned the sleeve down to keep the shirt free. The terrace approved.'; } },
       ],
-      act: () => ({ from: 'Commercial office', text: 'A builder wants the sleeve for L1,500. The shirt is still unsold if you would rather wait.' }),
+      act: () => ({ from: 'Commercial office', text: `A builder wants the sleeve for ${money(1500)}. The shirt is still unsold if you would rather wait.` }),
     },
     shiftOffer: {
       channel: 'district', gap: 8, goal: 'solvent',
@@ -232,7 +233,7 @@
       channel: 'district', gap: 14, when: s => !s.club, weight: () => 2,
       choice: [
         { id: 'go', label: 'Go and watch', result: s2 => { s2.cash = Math.max(0, (s2.cash || 0) - 10); s2.trialTickets = (s2.trialTickets || 0) + 1; return 'You paid the fare and stood in the rain. One name went in your book.'; } },
-        { id: 'rest', label: 'Stay home and rest', result: s2 => { s2.cash = (s2.cash || 0) + 20; return 'You stayed in, took an extra shift and kept L20. The trial went ahead without you.'; } },
+        { id: 'rest', label: 'Stay home and rest', result: s2 => { s2.cash = (s2.cash || 0) + 20; return `You stayed in, took an extra shift and kept ${money(20)}. The trial went ahead without you.`; } },
       ],
       act: () => ({ from: 'District noticeboard', text: 'An open trial at the community ground on Saturday. Watching costs the fare; not going costs nothing.' }),
     },

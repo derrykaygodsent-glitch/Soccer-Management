@@ -211,7 +211,7 @@
       const id = String(p.id);
       if (id === 'shift') return ['work', 'Paid shift', 'A full day of paid work', 'booked'];
       if (id === 'family') return ['personal', 'Family time', 'A day set aside for family and friends', 'booked'];
-      if (id === 'date') return ['personal', 'Date night', 'An evening out · the L20 is already paid', 'booked'];
+      if (id === 'date') return ['personal', 'Date night', `An evening out · the ${(g.TLCurrency||require('./currency')).format(20)} is already paid`, 'booked'];
       return ['personal', 'Diary booking', id, 'booked'];
     }
     const base = PLAN[p.kind];
@@ -804,7 +804,7 @@
           <p>${shown.length ? `${shown.length} ${shown.length === 1 ? 'entry' : 'entries'} · ${booked}h committed · ${free}h free` : 'Nothing booked'}</p></div>
         <div class="cd-agenda-tools">
           ${pending ? `<button type="button" class="cd-flag-btn" data-life="go" data-v="${esc(pending.page || (pending.kind === 'bid' ? 'bids' : pending.kind === 'press' || pending.kind === 'interview' ? 'interviewDesk' : 'day'))}">Resolve: ${esc(pending.title)}</button>` : ''}
-          ${isFuture ? `<button type="button" data-book="family">Family time</button><button type="button" data-book="date">Date night · L20</button>` : ''}
+          ${isFuture ? `<button type="button" data-book="family">Family time</button><button type="button" data-book="date">Date night · ${(g.TLCurrency||require('./currency')).format(20)}</button>` : ''}
           <button type="button" data-life="advance">Advance one day</button>
         </div>
       </header>

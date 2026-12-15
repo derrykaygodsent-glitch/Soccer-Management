@@ -172,7 +172,7 @@
       home: safe(() => g.TLFamilyPaths.titles[family.home], 'Your cousin’s spare room')
     };
   }
-  const money = (n) => (W().money ? W().money(Number(n) || 0) : 'L' + Math.round(Number(n) || 0).toLocaleString('en-GB'));
+  const money = (n) => (W().money ? W().money(Number(n) || 0) : (g.TLCurrency||require('./currency')).format(Math.round(Number(n) || 0)));
 
   function visible(ctx, tab) {
     if (tab === 'family') return ctx.kids.concat(ctx.partner && ctx.house.stage === 'Married' ? [ctx.partner] : []);

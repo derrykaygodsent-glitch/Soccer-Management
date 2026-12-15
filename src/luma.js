@@ -1,12 +1,22 @@
-/* Whole luma are the existing career accounting unit. Formatting never changes balances. */
-(function(g){'use strict';const number=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0});
-function format(n){if(!Number.isSafeInteger(n))return '·';return (n<0?'−':'')+'L'+number.format(Math.abs(n));}
+/* Whole luma are the existing career accounting unit, and one luma is one pound sterling.
+   Every figure on this page is stated in the money of the country the manager works in;
+   formatting never changes a balance. */
+(function(g){'use strict';const CUR=()=>g.TLCurrency||require('./currency');
+function format(n,nation){return CUR().format(n,nation);}
 // Cost basis for property and stall; the car has an explicit resale price.
 function personalWealth(s){const cost=n=>(g.TLFASeason||require('./fa-season')).salary(s.profile.nation,n),home=s.familyLife;
  const rows=[['Personal wallet',s.cash??0],['Household reserve',s.household?.reserve??0],['Fixed-term deposit',s.enterprise?.deposit?.principal??0],['Home or construction',home?.owned||home?.building!=null?(home.propertyCost??cost(home.owned==='Townhouse'?95000:72000)):0],['Kit-printing stall',s.enterprise?.stall?(s.enterprise.stall.setupCost??cost(5000)):0],['Car resale value',s.neighbourhood?.car?(g.TLFASeason||require('./fa-season')).rate(s,s.profile.nation,2800):0],['Outstanding personal loan',-(s.support?.loan?.balance||0)]];
  return {rows,total:rows.reduce((sum,[,v])=>sum+v,0)};}
-// Older saves contain already-written reports. Group currency tokens at display time only.
-function inText(value){return String(value??'').replace(/([L£])(-?)(\d{4,})(?!\d)/g,(_,unit,sign,digits)=>sign+unit+digits.replace(/\B(?=(\d{3})+(?!\d))/g,','));}
+/* Reports written before the world had twenty currencies carry amounts in the old universal
+   unit. A luma is a pound, so the amount is true; only the label has to change. Anything
+   already stated in a country's money is left alone and simply grouped. */
+const TOKEN=/(GH¢|COL\$|MX\$|AR\$|R\$|KSh|NGN|E£|SR|TL|zł|£|€|\$|¥|L)(-?)(\d[\d,]*)/g;
+function inText(value){return String(value??'').replace(TOKEN,(_,unit,sign,digits)=>{
+  const n=Number(String(digits).replace(/,/g,''));
+  if(!Number.isFinite(n))return unit+sign+digits;
+  if(unit==='L')return format(sign?-n:n);
+  return sign+unit+digits.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+});}
 const labels={shareBuy:'Personal share buyback',boardDividend:'Shareholder distribution',personalInvest:'Personal investment',sponsorSign:'Sponsor production cost',sponsorAppear:'Sponsor appearance income',estateMotion:'Club ground investment',homeProperty:'Property purchase or construction',homeMove:'First rent payment',childSupport:'Child enrichment',houseDeposit:'Transfer to household reserve',personChoice:'Personal support',districtTravel:'District travel',districtJob:'District earnings',deposit:'Personal contribution to club',register:'Club founding application fee',date:'Date night booking',bookDiary:'Diary booking',hire:'Staff appointment',scout:'Scouting travel',groundMotion:'Ground agreement',advance:'Calendar settlement'};
 function record(old,s,cmd){const personal=s.cash-old.cash,club=(s.fund-old.fund)-(s.bookFlow||0);if(!personal&&!club){s.bookFlow=0;return;}const journal=s.lumaJournal||=[];journal.unshift({day:s.day,label:cmd==='districtJob'?s.activity.split(' · ')[0]:labels[cmd]||'Career transaction',personal,club});journal.length=Math.min(journal.length,90);s.bookFlow=0;}
 // The statement projects the existing journal; switching accounts never touches the save.
@@ -64,8 +74,8 @@ function chartBlock(s,ui){const W=g.TLManagerLife,from=windowFrom(s,ui.period),a
  const bars=drawn.map(d=>{const v=d.in-d.out,h=Math.max(2,Math.round(Math.abs(v)/max*46)),style=v<0?`top:50%;height:${h}%`:`bottom:50%;height:${h}%`;
    return `<div class="lm-bar"><div class="lm-bar-track"><i class="${v<0?'debit':'credit'}" style="${style}" title="${fullDay(W.iso(d.day))}: in ${format(d.in)}, out ${format(d.out)}, net ${format(v)}"></i></div><span>${shortDay(W.iso(d.day))}</span></div>`;}).join('');
  return `<section class="lm-overview"><div class="lm-chart-block">${head('Club money')}<p class="lm-range" data-tl-meta><i class="lm-swatch credit"></i> in ${format(totalIn)} · <i class="lm-swatch debit"></i> out ${format(totalOut)} · net ${format(net)}${note}</p><div class="lm-bars" role="img" aria-label="Club money in and out, ${windowLabel(s,ui.period)}: ${format(totalIn)} in, ${format(totalOut)} out, net ${format(net)}. Green above the line is money in, red below is money out. The same numbers are available as a table.">${bars}</div></div></section>`;}
-function wallet(s, ui = {}){const W=g.TLManagerLife,{esc}=g.TLClubUI,full=!!ui.full,
+function wallet(s, ui = {}){const W=g.TLManagerLife,{esc}=g.TLClubUI,full=!!ui.full,CUR0=CUR(),nation=CUR0.nationOf(s),
  period=PERIODS.some(([k])=>k===ui.period)?ui.period:'30',view=ui.view==='table'?'table':'chart',from=windowFrom(s,period),state=runway(s),
  accounts=`<div class="luma-accounts">${[['Personal wallet',s.cash,'Income from work and personal spending.'],['Club treasury',s.fund,'Registration, investment, staff and ground costs.']].map(([label,n,desc])=>`<article class="org-agenda"><small>${label}</small><h2>${format(n)}</h2><p>${desc}</p></article>`).join('')}</div>`;
- return `<section class="org${full?' lm-org':''}"><header class="org-cover luma-cover"><div><small>TOUCHLINE MONETARY UNION　 /　 MLU</small><h2>Meridian luma</h2><p>One currency across all twenty countries.</p></div><b aria-hidden="true">L</b></header>${full?rail(s,{period})+`<nav class="lm-period" aria-label="Statement period">${PERIODS.map(([k,t])=>`<button type="button" data-lm-period="${k}" aria-pressed="${period===k}">${t}</button>`).join('')}</nav>`+chartBlock(s,{period,view})+`<p class="lm-runway ${state.ok?'ok':'warn'}">${esc(state.text)}</p>`:accounts}<div class="lm-contribute">${[100,1000,5000,25000].map(v=>`<button data-life="deposit" data-v="${v}" ${s.cash<v?'disabled':''}>Contribute ${format(v)}</button>`).join('')}</div>${ui.movements===false?'':statement(s,'all',3,full?from:null,full?windowLabel(s,period):'')}</section>`;}
+ return `<section class="org${full?' lm-org':''}"><header class="org-cover luma-cover"><div><small>PERSONAL BANK　 /　 ${esc(nation)} · ${esc(CUR0.code(nation))}</small><h2>${esc(CUR0.name(nation))}</h2><p>Wages, rent and fees are stated in the money of ${esc(nation)}, at the rate read on ${esc(CUR0.read)}.</p></div><b aria-hidden="true">${esc(CUR0.symbol(nation))}</b></header>${full?rail(s,{period})+`<nav class="lm-period" aria-label="Statement period">${PERIODS.map(([k,t])=>`<button type="button" data-lm-period="${k}" aria-pressed="${period===k}">${t}</button>`).join('')}</nav>`+chartBlock(s,{period,view})+`<p class="lm-runway ${state.ok?'ok':'warn'}">${esc(state.text)}</p>`:accounts}<div class="lm-contribute">${[100,1000,5000,25000].map(v=>`<button data-life="deposit" data-v="${v}" ${s.cash<v?'disabled':''}>Contribute ${format(v)}</button>`).join('')}</div>${ui.movements===false?'':statement(s,'all',3,full?from:null,full?windowLabel(s,period):'')}</section>`;}
 const api={personalWealth,format,inText,record,statement,wallet,windowFrom,windowLabel,runway,rail};g.TLLuma=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);

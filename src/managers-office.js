@@ -88,9 +88,9 @@
     return `${h}:${m[2]} ${suffix}`;
   }
   const money = (n) => {
-    let text = 'L0';
-    try { text = String(W().money(Number(n) || 0)); } catch { text = 'L' + Math.round(Number(n) || 0); }
-    return text.replace(/\u20a5/g, 'L').replace(/\u00a5/g, 'L');
+    let text = (g.TLCurrency||require('./currency')).format(0);
+    try { text = String(W().money(Number(n) || 0)); } catch { text = (g.TLCurrency||require('./currency')).format(Math.round(Number(n) || 0)); }
+    return text;
   };
 
   /* ---------- badges ---------- */

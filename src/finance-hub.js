@@ -15,7 +15,7 @@
      the boardroom and the season ledger all read the same account. */
   const Statement = () => safe(() => g.TLStatement || null, null);
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Number(v) || 0));
-  const money = (n) => safe(() => W().money(Math.round(Number(n) || 0)), 'L' + Math.round(Number(n) || 0));
+  const money = (n) => safe(() => W().money(Math.round(Number(n) || 0)), (g.TLCurrency||require('./currency')).format(Math.round(Number(n) || 0)));
   const num = (n) => new Intl.NumberFormat('en-GB').format(Math.round(Number(n) || 0));
   const shortDate = (day) => {
     const iso = safe(() => W().iso(Number(day)), null);

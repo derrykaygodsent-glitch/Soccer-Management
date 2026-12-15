@@ -10,8 +10,7 @@
   const cash = (n) => {
     const v = Math.round(Number(n) || 0);
     try { if (g.TLManagerLife && g.TLManagerLife.money) return g.TLManagerLife.money(v); } catch { /* fall through */ }
-    const body = new Intl.NumberFormat('en-GB').format(Math.abs(v));
-    return (v < 0 ? '−' : '') + 'L' + body;
+    return (g.TLCurrency||require('./currency')).format(v);
   };
   const ceiling = (n) => Math.round(Math.max(0, Number(n) || 0) / 50) * 50;
 

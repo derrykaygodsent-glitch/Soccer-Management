@@ -107,8 +107,8 @@
     const days = Math.floor(date / 86400000) - Math.floor(now / 86400000);
     return days > 0 ? `${days} ${days === 1 ? 'day' : 'days'}` : 'Today';
   };
-  const currency = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
-  const money = amount => currency.format(amount);
+  /* Money is read in the career's own country at display time; nothing stored changes. */
+  const money = amount => (global.TLCurrency || require('./currency')).format(Math.round(Number(amount) || 0));
   const millions = money;
   const api = { start, homeId, manager, division, clubs, fixtures, homeFixtures, form, next, competition, fixtureCompetition, matchConfig, standings, positionHistory, opponentManager,
     squad, portraitFor, leaders, finance, shortDate, calendar, leadTime, ordinal, money, millions };

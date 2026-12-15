@@ -182,6 +182,10 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
    </div>`,{head:false,bare:true});
  }
  function chosenAmbition(){return AMB.ambition(ambition)||AMB.list[0];}
+ /* The money on these screens is the money the career will be played in. Founding a club
+    puts the manager in his own country; taking one over puts him in the club's country. */
+ function clubNation(){const a=W.atlas;return (a.countries.find(c=>(c.members||[]).some(m=>m.name===club))||{}).name||'';}
+ function moneyNation(){return (chosenAmbition().id==='existing'&&clubNation())||p.nation;}
  function missionMoney(){return Math.round(g.TLFASeason.salary(p.nation,W.careers[p.job]||0)*chosenAmbition().cash*AMB.cashFactor(circ));}
  function journeyRail(i){return `<ol class="entry-steps" aria-label="Career setup">${JOURNEY.map((t,n)=>`<li${n===i?' aria-current="step"':''}><small>0${n+1}</small>${t}</li>`).join('')}</ol>`;}
  // Six beginnings, one world. The card is the choice and the tick is the state.
@@ -275,11 +279,11 @@ function csDependants(){const kids=p.children.length,partner=p.marital==='Marrie
 /* The facts are the situation's real numbers, not adjectives: what pays, what is owed, who is
    fed and how much rope the people above you are holding. */
 function csSit(){return AMB.effectsOf(circ.situation);}
-function csWeekly(eff){const e=eff||csSit();if(e.post)return `Post ${W.money(g.TLFASeason.salary(p.nation,e.post))}/week`;if(e.venture)return 'Stall takings weekly';return 'None yet';}
-function csOwed(eff){const e=eff||csSit();return e.debt?W.money(g.TLFASeason.salary(p.nation,e.debt)):'Nothing';}
+function csWeekly(eff){const e=eff||csSit();if(e.post)return `Post ${W.money(g.TLFASeason.salary(p.nation,e.post),moneyNation())}/week`;if(e.venture)return 'Stall takings weekly';return 'None yet';}
+function csOwed(eff){const e=eff||csSit();return e.debt?W.money(g.TLFASeason.salary(p.nation,e.debt),moneyNation()):'Nothing';}
 function csFacts(){
  const e=csSit();
- return `<div>${csIcon('cash',19)}<span>Starting Money</span><b data-cs-money>${W.money(missionMoney())}</b></div>
+ return `<div>${csIcon('cash',19)}<span>Starting Money</span><b data-cs-money>${W.money(missionMoney(),moneyNation())}</b></div>
  <div>${csIcon('home',19)}<span>Housing</span><b data-cs-home>${esc(AMB.homeLabel(circ))}</b></div>
  <div>${csIcon('case',19)}<span>Weekly Income</span><b data-cs-weekly>${esc(csWeekly(e))}</b></div>
  <div>${csIcon('alert',19)}<span>Arrears</span><b data-cs-owed>${esc(csOwed(e))}</b></div>
@@ -364,6 +368,8 @@ function circumstances(){
  cvScrollHint();
 }
 function csRefresh(){
+ /* The country sets the money, so the manager card (which names it) is redrawn with everything else. */
+ const card=panel.querySelector('.cs2-manager');if(card)card.outerHTML=csManagerCard();
  const list=panel.querySelector('.cs2-list');if(list)list.innerHTML=csRows();
  const facts=panel.querySelector('[data-cs-facts]');if(facts)facts.innerHTML=csFacts();
  const world=panel.querySelector('.cs2-world');if(world)world.innerHTML=csWorld();
@@ -371,7 +377,7 @@ function csRefresh(){
  const road=panel.querySelector('.cs2-road');if(road&&road.parentElement)road.parentElement.innerHTML=csRoad();
  const m=panel.querySelector('[data-cs-home]');if(m)m.textContent=AMB.homeLabel(circ);
 }
-function csMoney(){const node=panel.querySelector('[data-cs-money]');if(node)node.textContent=W.money(missionMoney());}
+function csMoney(){const node=panel.querySelector('[data-cs-money]');if(node)node.textContent=W.money(missionMoney(),moneyNation());}
 /* ---- Confirm your journey, drawn to the reference sheet ------------------ */
 const CFI={
  aim:'<circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="3.1"/><path d="M12 4.4V1.8"/><path d="M12 22.2v-2.6"/><path d="M4.4 12H1.8"/><path d="M22.2 12h-2.6"/>',
@@ -385,7 +391,7 @@ function cfIcon(name,size){size=size||19;const path=CFI[name]||CSI[name]||CVI[na
  return `<svg class="cv2-ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;}
 function cfFacts(){
  const e=AMB.effectsOf(circ.situation);
- const rows=[['cash','Starting Money',W.money(missionMoney())],['home','Housing',AMB.homeLabel(circ)],['case','Weekly Income',csWeekly(e)],['coins','Arrears',csOwed(e)],['family','Dependants',csDependants()],['pulse','Health','Fit']];
+ const rows=[['cash','Starting Money',W.money(missionMoney(),moneyNation())],['home','Housing',AMB.homeLabel(circ)],['case','Weekly Income',csWeekly(e)],['coins','Arrears',csOwed(e)],['family','Dependants',csDependants()],['pulse','Health','Fit']];
  return rows.map(([ic,label,value])=>`<div><i>${cfIcon(ic,19)}</i><span>${label}</span><b>${esc(value)}</b></div>`).join('');
 }
 function cfWorld(){
@@ -821,15 +827,15 @@ function cvShufflePerson(who){
  // The nation's story types itself out one word at a time: 118 ms a word, a breath at every full stop.
  words=(()=>{let at=200,q=[];for(const line of String(text).match(/[^.!?]+[.!?]*/g)||[text]){const row=line.trim().split(/\s+/).filter(Boolean);if(!row.length)continue;for(const w of row){q.push([w,at]);at+=118;}at+=430;}return q;})(),
  last=words.length?words[words.length-1][1]+520:0,assoc=atlas.majorAssociations[c.name];
- paint('countries','Manager file / World guide','Choose your home country',`<div class="nation-top">${button('backEditor',cvIcon('back',18)+' Back to the file','class="nation-backlink"')}</div><nav class="nation-zones" aria-label="Continent">${atlas.continents.map(z=>button('region',esc(z.name),`data-zone="${esc(z.name)}" aria-pressed="${region===z.name}"`)).join('')}</nav><div class="nation-layout"><nav class="nation-list" aria-label="Countries in ${esc(region)}">${sibs.map(n=>button('inspect',`${g.TLWorldGuide.flag(n)} <b>${esc(n.code)}</b> ${esc(n.name)}`,`data-nation="${esc(n.name)}" aria-pressed="${n.name===c.name}"`)).join('')}<small class="nation-count">${here+1} of ${sibs.length}</small></nav><article class="nation-dossier"><header class="sq-banner">${art(artKey)}<div><small>${esc(c.continent)} · ${esc(c.code)}</small><h2>${esc(c.name)}</h2><span>Capital · ${esc(c.capital)}</span></div></header><section class="guide-note guide-life"><h3>Life in ${esc(c.name)}</h3><p class="nation-story"><span class="hc-sr">${esc(text)}</span><span aria-hidden="true">${words.map(([w,at])=>`<span class="nation-word" style="--at:${at}ms">${esc(w)}</span>`).join(' ')}</span></p><p class="nation-capital" style="--at:${last}ms"><b>About ${esc(c.capital)}:</b> ${esc(F.identity(c.name,c.capital))}</p></section><div class="nation-facts"><section class="guide-note guide-economy"><h3>Pay and prices</h3><dl class="guide-facts"><div><dt>One regular shift</dt><dd>${W.money(wage)}</dd></div><div><dt>Your starting money (${esc(jobLabel(p.job))})</dt><dd>${W.money(money)}</dd></div></dl></section><section class="guide-note guide-calendar"><h3>Football calendar</h3><dl class="guide-facts"><div><dt>First weekend</dt><dd>${profile[1]} ${month}</dd></div><div><dt>Cup for this continent</dt><dd>${esc(zone.competition)}</dd></div><div><dt>Clubs</dt><dd>${c.members.length}${assoc?' · FA cap 20':''}</dd></div></dl></section></div></article></div><div class="nation-choose"><div><small>Home nation</small><b>${esc(p.nation)} now${preview!==p.nation?` · ${esc(c.name)} chosen`:''}</b></div><div class="nation-choose-acts">${button('cancelCountry','Keep '+esc(p.nation))}${button('confirmCountry','Make '+esc(c.name)+' my home')}</div></div>`);}
+ paint('countries','Manager file / World guide','Choose your home country',`<div class="nation-top">${button('backEditor',cvIcon('back',18)+' Back to the file','class="nation-backlink"')}</div><nav class="nation-zones" aria-label="Continent">${atlas.continents.map(z=>button('region',esc(z.name),`data-zone="${esc(z.name)}" aria-pressed="${region===z.name}"`)).join('')}</nav><div class="nation-layout"><nav class="nation-list" aria-label="Countries in ${esc(region)}">${sibs.map(n=>button('inspect',`${g.TLWorldGuide.flag(n)} <b>${esc(n.code)}</b> ${esc(n.name)}`,`data-nation="${esc(n.name)}" aria-pressed="${n.name===c.name}"`)).join('')}<small class="nation-count">${here+1} of ${sibs.length}</small></nav><article class="nation-dossier"><header class="sq-banner">${art(artKey)}<div><small>${esc(c.continent)} · ${esc(c.code)}</small><h2>${esc(c.name)}</h2><span>Capital · ${esc(c.capital)}</span></div></header><section class="guide-note guide-life"><h3>Life in ${esc(c.name)}</h3><p class="nation-story"><span class="hc-sr">${esc(text)}</span><span aria-hidden="true">${words.map(([w,at])=>`<span class="nation-word" style="--at:${at}ms">${esc(w)}</span>`).join(' ')}</span></p><p class="nation-capital" style="--at:${last}ms"><b>About ${esc(c.capital)}:</b> ${esc(F.identity(c.name,c.capital))}</p></section><div class="nation-facts"><section class="guide-note guide-economy"><h3>Pay and prices</h3><dl class="guide-facts"><div><dt>One regular shift</dt><dd>${W.money(wage,c.name)}</dd></div><div><dt>Your starting money (${esc(jobLabel(p.job))})</dt><dd>${W.money(money,c.name)}</dd></div></dl></section><section class="guide-note guide-calendar"><h3>Football calendar</h3><dl class="guide-facts"><div><dt>First weekend</dt><dd>${profile[1]} ${month}</dd></div><div><dt>Cup for this continent</dt><dd>${esc(zone.competition)}</dd></div><div><dt>Clubs</dt><dd>${c.members.length}${assoc?' · FA cap 20':''}</dd></div></dl></section></div></article></div><div class="nation-choose"><div><small>Home nation</small><b>${esc(p.nation)} now${preview!==p.nation?` · ${esc(c.name)} chosen`:''}</b></div><div class="nation-choose-acts">${button('cancelCountry','Keep '+esc(p.nation))}${button('confirmCountry','Make '+esc(c.name)+' my home')}</div></div>`);}
  panel.addEventListener('input',e=>{const n=e.target.name,v=e.target.value;if(!n)return;const status=panel.querySelector('.entry-status');if(status)status.textContent='';if(screen==='editor'){cvChange(n,v);return;}if(n==='count'){cvKidCount(Math.min(12,Math.max(0,Math.floor(+v)||0)));}else if(n.startsWith('child'))p.children[+n.slice(5)]=v;else p[n]=['height','age'].includes(n)?+v:v;
   if(n==='marital'){if(v==='Single')p.children=[];}
   if(screen==='circumstances'){
-   if(n==='csNation'){p.nation=v;p.startCity=cvPlaces(v)[0];p.district=cvPlaces(v)[1]||p.startCity;csRefresh();return;}
+   if(n==='csNation'){p.nation=v;p.homeNation=v;const places=cvPlaces(v);p.place=places[0]||cvCountry(v).capital;p.startCity=places[0];p.district=places[1]||p.startCity;csRefresh();return;}
    if(n==='csCity'){p.startCity=v;return;}
    if(n==='csDistrict'){p.district=v;return;}
   }
-  if(n==='money'||n==='home'){circ[n]=v;const arrival=panel.querySelector('[data-arrival]');if(arrival)arrival.textContent=W.money(missionMoney());return;}});
+  if(n==='money'||n==='home'){circ[n]=v;const arrival=panel.querySelector('[data-arrival]');if(arrival)arrival.textContent=W.money(missionMoney(),moneyNation());return;}});
  panel.addEventListener('submit',e=>{e.preventDefault();const form=e.target,status=form.querySelector('[role=status]');
   if(screen==='confirm'){try{create({...p,path:chosenAmbition().path,ambition:chosenAmbition().id,takeover:chosenAmbition().id==='existing'?club:null,circumstances:{...circ}});flowClear();}catch(err){status.textContent=err.message;}return;}
   if(screen==='editor'){const name=form.querySelector('[name=name]');p.age=cvAge();

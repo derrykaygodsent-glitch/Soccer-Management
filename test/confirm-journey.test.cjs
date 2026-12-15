@@ -40,7 +40,7 @@ test('confirm your journey follows the reference sheet', () => {
   for (const label of ['Starting Country', 'Starting City', 'Home District']) {
     assert.ok(block.includes(`<span>${label}</span>`), `${label} is listed in the location card`);
   }
-  assert.ok(block.includes('W.money(missionMoney())'), 'the money is the money the career starts with');
+  assert.ok(block.includes('W.money(missionMoney(),moneyNation())'), 'the money is the money the career starts with');
   assert.ok(block.includes('AMB.homeLabel(circ)'), 'the housing reads the chosen home');
   assert.ok(block.includes('csDependants()'), 'the dependants read the manager file');
 

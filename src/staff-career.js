@@ -21,7 +21,7 @@
   const seed = (s, ...parts) => (hash(s, ...parts) % 1000) / 1000;
   const pick = (s, list, ...parts) => (list.length ? list[hash(s, ...parts) % list.length] : null);
   const day = d => safe(() => W().date(d), String(d));
-  const money = n => (W().money ? W().money(Number(n) || 0) : 'L' + Math.round(Number(n) || 0));
+  const money = n => (W().money ? W().money(Number(n) || 0) : (g.TLCurrency||require('./currency')).format(Math.round(Number(n) || 0)));
   const rep = s => Math.round(Number(s.media?.reputation) || 45);
   const esc = v => (g.TLClubUI?.esc ? g.TLClubUI.esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
 

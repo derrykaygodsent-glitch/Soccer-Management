@@ -75,14 +75,14 @@ test('a travelling manager pays to move country, and cannot accept a move he can
 
   const offer = () => ({ day: s.day, from: 'Board', text: 'We would like you to take charge.', offerClub: club, offerHandled: false });
   const poor = { ...s, cash: 0, household: { ...HH.read(s), reserve: 0 }, mail: [offer(), ...s.mail] };
-  assert.throws(() => W.act(poor, 'acceptJobOffer', club), /costs L\d+; you have L\d+/);
+  assert.throws(() => W.act(poor, 'acceptJobOffer', club), /costs ¥[\d,]+ \(£[\d,]+\); you have £0/);
 
   const rich = { ...poor, cash: 5000 };
   const next = W.act(rich, 'acceptJobOffer', club);
   assert.equal(next.club.name, club);
   assert.ok(next.cash < 5000, 'the fare came out of personal money');
   assert.equal(next.cash, 5000 - move.cost);
-  assert.ok(next.mail.some(m => /Relocation to Japan/.test(m.text)), 'and is written down');
+  assert.ok(next.mail.some(m => /Relocation to Japan: the move cost ¥[\d,]+, paid in full\./.test(m.text)), 'and is written down');
   assert.deepEqual(next.lastPost.nation, 'Japan');
 
   /* a manager who is not travelling pays nothing for the same appointment */

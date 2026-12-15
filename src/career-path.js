@@ -11,7 +11,7 @@
    this desk. A club you own has no board above you - you write the targets, and the file
    offers the owner's questions instead. */
 (function (g) {
-  'use strict';
+  'use strict';const CUR=()=>g.TLCurrency||require('./currency');
   const W = () => g.TLManagerLife || require('./manager-life');
   const D = () => g.TLData || require('./data.js');
   const Conf = () => g.TLConfidence || require('./club-confidence');
@@ -356,9 +356,11 @@
     /* A fare and a month of living: the destination's cost of living, not a flat fee. */
     const cost = Math.round(safe(() => Fs().rate(s, toNation, 130), 130));
     const wallet = (Number(s.cash) || 0) + (Number(s.household?.reserve) || 0);
+    const currency = CUR();
+    const equivalent = currency.code(from) === currency.code(toNation) ? '' : ` (${currency.format(cost, from)})`;
     return {
       from, to: toNation, cost, wallet, ok: wallet >= cost,
-      text: `Moving from ${from} to ${toNation} costs L${cost}; you have L${wallet}. Save the difference before you accept.`,
+      text: `Moving from ${from} to ${toNation} costs ${currency.format(cost, toNation)}${equivalent}; you have ${currency.format(wallet, from)}. Save the difference before you accept.`,
     };
   }
 
@@ -374,7 +376,7 @@
         s.household.reserve -= take; left -= take;
       }
       s.mail.unshift({ day: s.day, from: 'Household account', topic: 'household',
-        text: `Relocation to ${toNation}: the move cost L${move.cost}${left > 0 ? `, with L${left} still owed` : ', paid in full'}.` });
+        text: `Relocation to ${toNation}: the move cost ${CUR().format(move.cost, toNation)}${left > 0 ? `, with ${CUR().format(left, toNation)} still owed` : ', paid in full'}.` });
     }
     s.lastPost = { club: s.club?.name || null, nation: toNation || s.lastPost?.nation || s.profile?.nation || null, day: s.day };
     return move;

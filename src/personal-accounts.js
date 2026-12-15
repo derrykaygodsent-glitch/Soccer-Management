@@ -19,7 +19,7 @@
 
     const wallet = L.wallet(s, { movements: false });
     const explain = `<article class="org-agenda"><small>PERSONAL MONEY CHOICES</small><h3>What this money can do</h3><p>Use your wallet for savings, shares, a home, a local business, transport, household and family costs, and community football. Every personal purchase stays separate from the club treasury.</p><div class="org-actions"><button type="button" class="ghost" data-life="go" data-v="household">Household costs</button></div></article>`;
-    const next = `<article class="org-agenda house-next"><small>YOUR NEXT STEP</small><h3>${W.money(s.cash)} in your wallet</h3><p>Club treasury ${W.money(s.fund)} · ${s.enterprise && Object.values(s.enterprise).filter(Boolean).length} personal holdings</p><div class="org-actions"><button type="button" data-account-tab="movements">Open movements</button></div></article>`;
+    const next = `<article class="org-agenda house-next"><small>YOUR NEXT STEP</small><h3>${W.money(s.cash)} in your wallet</h3><p>Club treasury ${W.money(s.fund)} · ${s.enterprise ? Object.values(s.enterprise).filter(Boolean).length : 0} personal holdings</p><div class="org-actions"><button type="button" data-account-tab="movements">Open movements</button></div></article>`;
 
     let body;
     if (here === 'movements') {
