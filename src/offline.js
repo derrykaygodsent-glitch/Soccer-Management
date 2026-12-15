@@ -5,11 +5,15 @@
   window.TLOffline={status:()=>status};
   if(location.protocol==='file:'){show('Local offline copy');return;}
   if(!('serviceWorker' in navigator)||!window.isSecureContext){show('Offline reopening unavailable in this browser');return;}
-  // A cached shell must never outlive its build: version the worker and reload once when it takes over.
+  // A cached shell must never outlive its build, but a first visit must not reload itself either.
+  // If the page was already controlled when it loaded, a new worker taking over means the copy on
+  // screen may be stale, so reload once per build. On an uncontrolled page the worker is claiming a
+  // page that was served from the network a moment ago: nothing is stale, so nothing reloads.
   const build=document.querySelector('meta[name="tl-build"]')?.content||'';
+  const wasControlled=!!navigator.serviceWorker?.controller;
   let reloaded=false;
   navigator.serviceWorker?.addEventListener?.('controllerchange',()=>{
-    if(reloaded||!build)return;
+    if(reloaded||!build||!wasControlled)return;
     try{if(sessionStorage.getItem('tl.shell')===build)return;sessionStorage.setItem('tl.shell',build);}catch{}
     reloaded=true;location.reload();
   });

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="6b286753abeea0ad8882">
+  <meta name="tl-build" content="916c266ef131b93566e7">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -8926,15 +8926,24 @@ summary,
 
 .cv2-mid{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:clamp(146px,14vw,208px) minmax(0,1fr) clamp(206px,23.4vw,356px);gap:clamp(8px,1.1vw,18px);min-height:0;align-content:center;align-items:start}
 .cv2-nav{display:flex;flex-direction:column;gap:clamp(4px,.8vh,8px);min-width:0}
-.cv2-navbtn{display:flex;align-items:center;gap:clamp(7px,.9vw,12px);padding:0 clamp(8px,1vw,14px);height:clamp(34px,5.6vh,56px);border-radius:10px;border:1px solid #bba99b30;background:#110c0cc4;color:#f7ede5;font:600 clamp(10.5px,1.5vh,15px)/1.2 var(--ui-font-ui);text-align:left}
-.cv2-navbtn[aria-current=true]{background:linear-gradient(180deg,#e0242f,#b81824);border-color:#00000000;color:#fff4f1;font-weight:700;box-shadow:0 8px 22px #0006}
+.cv2-navbtn{display:flex;align-items:center;gap:clamp(7px,.9vw,12px);padding:0 clamp(8px,1vw,14px);height:clamp(34px,5.6vh,56px);border-radius:10px;border:1px solid #ffffff1a;background:#0d0a0ac2;color:#efe4db;font:600 clamp(10.5px,1.5vh,15px)/1.2 var(--ui-font-ui);text-align:left;transition:background .18s,border-color .18s,color .18s}
+.cv2-navbtn:hover{border-color:#ffffff33;background:#171213;color:#fff}
+.cv2-navbtn[aria-current=true]{background:linear-gradient(180deg,#ef2f39,#bd1723);border-color:#ff606620;color:#fff;font-weight:700;box-shadow:0 10px 26px #bd172340,inset 0 1px 0 #ffffff2e}
 .cv2-navbtn:disabled{opacity:.4}
 .cv2-navbtn:disabled:hover{background:#110c0cc4}
 .cv2-panel,.cv2-summary{background:#110c0cd2;border:1px solid #bba99b3d;border-radius:14px;padding:clamp(10px,1.6vh,18px) clamp(12px,1.4vw,20px);box-shadow:0 22px 55px #0000008c;backdrop-filter:blur(14px);min-width:0;overflow:hidden;align-self:start;width:100%;min-height:clamp(236px,35vh,360px)}
 /* A section can be longer than the space between the strip and the footer (Personality is). It
    scrolls inside its own panel instead of running under the Continue bar. */
-.cv2-panel{max-height:clamp(240px,46vh,460px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bba99b55 transparent}
-.cv2-panel::-webkit-scrollbar{width:8px}.cv2-panel::-webkit-scrollbar-thumb{background:#bba99b4d;border-radius:8px}
+.cv2-panel{display:flex;flex-direction:column;max-height:clamp(280px,52vh,520px);overflow:hidden}
+.cv2-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bba99b55 transparent;padding:clamp(10px,1.6vh,18px) clamp(12px,1.4vw,20px)}
+.cv2-scroll::-webkit-scrollbar{width:8px}
+.cv2-scroll::-webkit-scrollbar-thumb{background:#bba99b4d;border-radius:8px}
+/* A pinned "More" at the bottom edge of a section that has more to show. */
+#careerEntry .cv2-more{display:flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:100%;margin:0;padding:5px 8px 6px;border:0;border-radius:0;background:#1a1212;color:#e2d3c6;font:700 clamp(9.5px,1.15vh,11px)/1 var(--ui-font-ui);letter-spacing:.09em;text-transform:uppercase;box-shadow:0 -10px 20px #00000059}
+
+.cv2-more svg{transform:rotate(90deg);opacity:.75}
+#careerEntry .cv2-more:hover{background:#241717;color:#fff}
+
 .cv2-panel-head{display:flex;align-items:center;gap:10px;font:700 clamp(14px,2vh,20px)/1 var(--ui-font-ui);color:#fff;margin-bottom:clamp(8px,1.4vh,16px)}
 .cv2-fields{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.4vh,15px) clamp(14px,2vw,34px)}
 .cv2-field{display:flex;align-items:center;gap:clamp(6px,.8vw,14px);min-width:0}
@@ -8986,14 +8995,6 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .cv2-profile div{display:flex;align-items:baseline;gap:10px;min-width:0}
 .cv2-profile dt{flex:0 0 auto;color:#d0bfb1;font-size:clamp(10px,1.3vh,13px)}
 .cv2-profile dd{margin:0;flex:1;min-width:0;color:#f9f0e8;font-size:clamp(10.5px,1.4vh,14px);display:flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis}
-.cv2-life{display:flex;flex-direction:column;gap:clamp(8px,1.6vh,16px)}
-.cv2-choice{border:0;margin:0;padding:0}
-.cv2-choice legend{padding:0 0 8px;color:#efe3d8;font-size:clamp(10.5px,1.35vh,13.5px)}
-.cv2-family{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.cv2-family[hidden]{display:none}
-.cv2-count{width:74px}
-.cv2-kids{display:flex;gap:10px;flex-wrap:wrap}
-.cv2-kids .look-picker{min-width:120px}
 
 /* profile summary */
 .cv2-summary h2{margin:0 0 clamp(8px,1.3vh,14px);font:700 clamp(14px,2vh,20px)/1 var(--ui-font-ui);color:#fff}
@@ -9016,7 +9017,9 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .cv2-row b{flex:1;min-width:0;text-align:right;font-weight:500;color:#ddcdc0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* promise bar */
-.cv2-foot{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.6vw,22px);margin:0 var(--pad-r) clamp(38px,5vh,62px) var(--pad-x);padding:clamp(8px,1.4vh,15px) clamp(12px,1.5vw,22px);background:#110c0cd9;border:1px solid #bba99b3d;border-radius:12px;box-shadow:0 20px 50px #00000080;backdrop-filter:blur(12px)}
+/* No box around the last two buttons. A long bordered bar was drawing a line under the whole
+   screen to hold two controls; the controls can hold themselves. */
+.cv2-foot{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.6vw,22px);margin:0 var(--pad-r) clamp(38px,5vh,62px) var(--pad-x);padding:0;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
 .cv2-footico{display:grid;place-items:center;color:#f6ece3;flex:none}
 .cv2-foot .cv2-ghost:disabled{opacity:.5;cursor:default}
 .cv2-ghost{display:flex;align-items:center;gap:9px;flex:none;height:clamp(34px,5vh,50px);padding:0 clamp(12px,1.6vw,24px);border-radius:10px;border:1px solid #dbcbbe66;background:#110d0db8;color:#f9f0e8;font:600 clamp(11px,1.5vh,15px)/1 var(--ui-font-ui)}
@@ -9062,6 +9065,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
  .cv2-body{grid-template-columns:minmax(0,1fr)}
  .cv2-mid{grid-template-columns:minmax(0,1fr);grid-row:3}
  .cv2-panel{max-height:none;overflow:visible}
+ .cv2-scroll{overflow:visible;min-height:0}
  .cv2-look,.cv2-panel,.cv2-summary,.cv2-nav,.cv2-foot{min-width:0}
  .cv2-step:not(.is-active) span:not(.cv2-dot){display:none}
  .cv2-navbtn{flex:1 1 44%;min-width:0}
@@ -9088,8 +9092,8 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 #careerEntry .cv2 .cv2-tile.is-on{border-color:var(--ui-accent);background:#130f0e}
 #careerEntry .cv2 .cv2-tab{border-radius:8px;padding:0 6px}
 #careerEntry .cv2 .cv2-tab[aria-pressed=true]{background:linear-gradient(180deg,#e0242f,#b81824)}
-#careerEntry .cv2 .cv2-navbtn{padding:0 clamp(8px,1vw,14px);border:1px solid #bba99b30;background:#110c0cc4;border-radius:10px}
-#careerEntry .cv2 .cv2-navbtn[aria-current=true]{background:linear-gradient(180deg,#e0242f,#b81824);border-color:#00000000}
+#careerEntry .cv2 .cv2-navbtn{padding:0 clamp(8px,1vw,14px);border:1px solid #ffffff1a;background:#0d0a0ac2;border-radius:10px}
+#careerEntry .cv2 .cv2-navbtn[aria-current=true]{background:linear-gradient(180deg,#ef2f39,#bd1723);border-color:#ff606620;box-shadow:0 10px 26px #bd172340,inset 0 1px 0 #ffffff2e}
 #careerEntry .cv2 .cv2-back{padding:0 clamp(12px,1.4vw,20px);border:1px solid #dbcbbe66;background:#110d0db8;border-radius:10px}
 #careerEntry .cv2 .cv2-load{padding:0 clamp(10px,1.2vw,16px);border:1px solid #dbcbbe66;background:#110d0db8;border-radius:10px}
 #careerEntry .cv2 .cv2-shuffle{border-radius:7px}
@@ -9099,7 +9103,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 #careerEntry .cv2 .cv2-go:hover:not(:disabled){filter:brightness(1.05)}
 #careerEntry .cv2 .cv2-tab{color:#e7dacd;font-weight:600}
 #careerEntry .cv2 .cv2-tab[aria-pressed=true]{color:#fff4f1;font-weight:700}
-#careerEntry .cv2 .cv2-navbtn{color:#f7ede5;font-weight:600}
+#careerEntry .cv2 .cv2-navbtn{color:#efe4db;font-weight:600}
 #careerEntry .cv2 .cv2-navbtn[aria-current=true]{color:#fff4f1;font-weight:700}
 #careerEntry .cv2 .cv2-navbtn:disabled{color:#f7ede5;opacity:.4}
 #careerEntry .cv2 .cv2-back,#careerEntry .cv2 .cv2-ghost{color:#f9f0e8;font-weight:600}
@@ -9366,6 +9370,113 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 #careerEntry .cv2-summary .cv2-reuse{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;margin-top:clamp(9px,1.5vh,15px);padding:clamp(7px,1.1vh,10px) clamp(8px,0.8vw,11px);border:1px solid #ffffff24;border-radius:9px;background:#1a1113e0;color:#f4e6da;font:650 clamp(10.5px,1.35vh,13px)/1 var(--ui-font-ui);cursor:pointer;transition:background .16s ease,border-color .16s ease}
 #careerEntry .cv2-summary .cv2-reuse:hover{background:#24171a;border-color:#ffffff42;color:#fff}
 #careerEntry .cv2-summary .cv2-reuse .hc-icon{width:15px;height:15px;color:var(--ui-accent)}
+
+/* ---------------------------------------------------------------------------------------------
+   The person behind the file: household, parents, personality.
+   These panels are built from the same pieces - a face, a name, a line of plain English - so the
+   create screen stops looking like a form with cards in it.
+   --------------------------------------------------------------------------------------------- */
+.cv3-link{border:0;background:none;padding:0 0 1px;color:inherit;font:inherit;letter-spacing:inherit;line-height:1.5;border-bottom:1px dashed #f2e4d799;cursor:pointer}
+.cv3-link:hover,.cv3-link:focus-visible{color:#fff;border-bottom-color:#fff;outline:0}
+.cv2-field:has(.cv3-link){cursor:pointer}
+.cv2-field:has(.cv3-link) .cv2-flabel{flex-basis:clamp(84px,8.2vw,118px)}
+.cv2-field .cv2-flagsel .guide-flag{cursor:pointer}
+
+/* Life & interests */
+.cv3-life{display:flex;flex-direction:column;gap:clamp(8px,1.3vh,13px)}
+.cv3-choice{margin:0;padding:0;border:0}
+.cv3-choice legend{padding:0 0 6px;color:#f2e7dd;font:600 clamp(10px,1.3vh,12.5px)/1 var(--ui-font-ui);letter-spacing:.06em;text-transform:uppercase}
+.cv3-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:#0b0808b8;border:1px solid #ffffff14}
+.cv3-seg label{position:relative;display:flex;flex-direction:column;gap:2px;padding:8px 11px;border-radius:9px;cursor:pointer;color:#dccfc4;transition:background .18s,color .18s}
+.cv3-seg label.is-on{background:linear-gradient(180deg,#ef2f39,#bd1723);color:#fff;box-shadow:0 8px 20px #bd172333}
+.cv3-seg input{position:absolute;opacity:0;width:0;height:0}
+.cv3-seg b{font:700 clamp(11px,1.5vh,13.5px)/1.1 var(--ui-font-ui)}
+.cv3-seg small{font-size:clamp(9px,1.15vh,11px);opacity:.8;line-height:1.3}
+.cv3-household,.cv3-parents{display:flex;flex-direction:column;gap:6px}
+.cv3-household[hidden]{display:none}
+.cv3-roof{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid #ffffff12;padding-bottom:5px}
+.cv3-roof span{font:700 clamp(10px,1.3vh,12.5px)/1 var(--ui-font-ui);letter-spacing:.07em;text-transform:uppercase;color:#f6ece3}
+.cv3-roof small{font-size:clamp(9px,1.1vh,11px);color:#b9a99d}
+.cv3-person,.cv3-kid{display:flex;align-items:center;gap:9px;padding:5px 7px;border-radius:11px;background:#0d0909b0;border:1px solid #ffffff14}
+.cv3-face{flex:none;display:block;width:clamp(34px,4.2vh,44px);aspect-ratio:6/7;border-radius:9px;overflow:hidden;background:#1a1413}
+.cv3-face svg{display:block;width:100%;height:100%}
+.tl-avatar{display:block;width:100%;height:100%}
+.tl-av{display:block;flex:none;width:var(--av,44px);aspect-ratio:6/7;border-radius:10px;overflow:hidden;background:#160f10}
+.tl-av svg{display:block;width:100%;height:100%}
+.tl-person{display:flex;align-items:center;gap:10px;min-width:0}
+.tl-person h3{margin:0}
+.tl-row{display:flex;align-items:flex-start;gap:9px}
+.tl-row>span{min-width:0}
+.person-card header{align-items:center}
+.person-card header b{margin-right:auto}
+.person-card header .tl-av{margin-right:2px}
+.cv3-person-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cv3-person-copy small{font:600 clamp(8.5px,1.1vh,10.5px)/1 var(--ui-font-ui);letter-spacing:.08em;text-transform:uppercase;color:#b6a69a}
+.cv3-person-copy em{font-style:normal;font-size:clamp(9px,1.1vh,11px);color:#c9b9ad;line-height:1.35}
+.cv3-name{width:100%;border:0;border-bottom:1px solid #ffffff20;background:none;color:#fff8f2;font:600 clamp(11px,1.45vh,13.5px)/1.3 var(--ui-font-ui);padding:1px 0 2px}
+.cv3-name:focus{outline:0;border-bottom-color:var(--ui-accent)}
+.cv3-shuffle{flex:none;display:grid;place-items:center;width:clamp(24px,3vh,30px);height:clamp(24px,3vh,30px);border-radius:8px;border:1px solid #ffffff1a;background:#161111;color:#d9c9bd}
+.cv3-shuffle:hover{color:#fff;border-color:#ffffff38;background:#1e1717}
+.cv3-kids{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+.cv3-kids>header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0}
+.cv3-kids>header>span:first-child{font:700 clamp(10px,1.3vh,12.5px)/1 var(--ui-font-ui);letter-spacing:.07em;text-transform:uppercase;color:#f6ece3}
+.cv3-count{display:inline-flex;align-items:center;gap:2px;border-radius:999px;border:1px solid #ffffff1a;background:#0e0b0b;padding:2px}
+.cv3-count button{width:20px;height:20px;border:0;border-radius:50%;background:#1d1616;color:#f4e9e0;font:700 13px/1 var(--ui-font-ui);display:grid;place-items:center}
+.cv3-count button:hover:not(:disabled){background:var(--ui-accent-strong);color:#fff}
+.cv3-count button:disabled{opacity:.35}
+.cv3-countnum{width:30px;border:0;background:none;color:#fff;text-align:center;font:700 12px/1 var(--ui-font-ui);appearance:textfield;-moz-appearance:textfield;outline:none;padding:0}
+.cv3-countnum::-webkit-outer-spin-button,.cv3-countnum::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cv3-countnum:focus-visible{color:var(--ui-accent-strong)}
+.cv3-sex{display:inline-flex;gap:3px}
+.cv3-sex label{position:relative;cursor:pointer}
+.cv3-sex input{position:absolute;opacity:0;width:0;height:0}
+.cv3-sex b{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid #ffffff1a;font:600 clamp(8.5px,1.1vh,10.5px)/1.5 var(--ui-font-ui);color:#c4b4a8}
+.cv3-sex input:checked+b{background:#2a1a1a;border-color:var(--ui-accent);color:#fff}
+.cv3-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cv3-hint,.cv3-empty{margin:0;font-size:clamp(9px,1.15vh,11px);line-height:1.45;color:#b9a99d}
+.cv3-empty{grid-column:1/-1;padding:8px 10px;border-radius:10px;border:1px dashed #ffffff1f;color:#c6b6aa}
+
+/* Personality */
+.cv3-character{display:flex;flex-direction:column;gap:clamp(6px,1.1vh,11px)}
+.cv3-act header{margin-bottom:5px}
+.cv3-act header small{display:block;font:700 clamp(8.5px,1.1vh,10.5px)/1 var(--ui-font-ui);letter-spacing:.12em;text-transform:uppercase;color:#b9a89c}
+.cv3-act header h3{margin:4px 0 0;font:700 clamp(12px,1.7vh,15px)/1.15 var(--ui-font-ui);color:#fff}
+.cv3-quads{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cv3-quad{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:8px;row-gap:1px;padding:6px 9px;border-radius:12px;border:1px solid #ffffff16;background:#0c0909c4;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.cv3-quad:hover{border-color:#ffffff33;background:#141010}
+.cv3-quad input{position:absolute;opacity:0;width:0;height:0}
+.cv3-quad-art{grid-row:1/3;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#1b1413;color:#c8b6a8}
+.cv3-quad b{font:700 clamp(10.5px,1.4vh,13px)/1.2 var(--ui-font-ui);color:#f9f0e8}
+.cv3-quad small{font-size:clamp(8.8px,1.12vh,10.8px);line-height:1.35;color:#c2b2a6}
+.cv3-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.cv3-delta{font-style:normal;font-size:clamp(8px,1.02vh,10px);line-height:1;padding:3px 6px;border-radius:999px;border:1px solid transparent}
+.cv3-delta.is-up{color:#bfe6a4;background:#1b2a1524;border-color:#8fbf6b2e}
+.cv3-delta.is-down{color:#e7a9a3;background:#2a161424;border-color:#c0706a2e}
+.cv3-quad.is-on{border-color:#ff4d56;background:linear-gradient(180deg,#2a1114,#180d0e);box-shadow:0 10px 26px #00000066,inset 0 1px 0 #ffffff1a}
+.cv3-quad.is-on .cv3-quad-art{background:linear-gradient(180deg,#ef2f39,#bd1723);color:#fff}
+.cv3-tones{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cv3-tone{position:relative;display:flex;flex-direction:column;gap:2px;padding:6px 9px;border-radius:12px;border:1px solid #ffffff16;background:#0c0909c4;cursor:pointer;transition:border-color .18s,background .18s}
+.cv3-tone:hover{border-color:#ffffff33;background:#141010}
+.cv3-tone input{position:absolute;opacity:0;width:0;height:0}
+.cv3-tone-art{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#1b1413;color:#c8b6a8;margin-bottom:2px}
+.cv3-tone b{font:700 clamp(10.5px,1.4vh,13px)/1.2 var(--ui-font-ui);color:#f9f0e8}
+.cv3-tone small{font-size:clamp(8.8px,1.1vh,10.6px);line-height:1.35;color:#c2b2a6}
+.cv3-tone.is-on{border-color:#ff4d56;background:linear-gradient(180deg,#2a1114,#180d0e);box-shadow:0 10px 26px #00000066,inset 0 1px 0 #ffffff1a}
+.cv3-tone.is-on .cv3-tone-art{background:linear-gradient(180deg,#ef2f39,#bd1723);color:#fff}
+.cv3-footnote{display:flex;align-items:flex-start;gap:7px;margin:0;padding-top:2px;font-size:clamp(9px,1.12vh,11px);line-height:1.4;color:#b6a69a}
+.cv3-footnote svg{flex:none;margin-top:1px;opacity:.8}
+
+/* The world guide: a way back to the manager file */
+#careerEntry .nation-top{margin:0 0 clamp(6px,1vh,12px)}
+#careerEntry .nation-top .nation-backlink{display:inline-flex;align-items:center;gap:7px;padding:.42em .8em .42em .6em;border:0;border-radius:999px;background:#100b0c66;color:#f3e8de;font:600 .8rem/1 var(--ui-font-ui);box-shadow:none}
+#careerEntry .nation-top .nation-backlink:hover{background:#ffffff14;color:#fff}
+#careerEntry .nation-top .nation-backlink svg{width:17px;height:17px}
+@media (max-width:820px){
+ .cv3-quads{grid-template-columns:1fr}
+ .cv3-pair{grid-template-columns:1fr}
+ .cv3-tones{grid-template-columns:1fr}
+ .cv3-quad{grid-template-columns:auto 1fr}
+}
 
 /* ==========================================================================
    console.css, the language from docs/console-redesign.md, applied screen by screen.
@@ -30298,176 +30409,384 @@ const api={market,adjust,report,panel};g.TLEconomy=api;if(typeof module!=='undef
 
 ;
 /* ===== world-lore.js ===== */
-/* The Meridian world bible: what each football nation actually is, and what its towns are known for. */
+/* The Meridian world bible: what each football nation actually is, and what its towns are known for.
+
+   Every line here is meant to be true. The previous edition invented rivers, seas, altitudes and
+   championships, and the district table was indexed by position, so Madrid was describing Paris and
+   Liverpool was describing Burnley. Places are now looked up by country name and town name, and the
+   lines are football facts a supporter of that club would recognise. */
 (function(g){'use strict';
 const stories={
-"England": "England treats football as public architecture. The stands look like palaces, the training grounds look like campuses, and two clubs have argued about the same cup for a hundred years. London sets the standard, Birmingham sets the style, and the country agrees on how the ball should move.",
-"France": "France invented the fixture list and has been arguing with it ever since. Every town has a ground within walking distance of a station, every pub has a team, and the away end is a point of honour. The football is fast, the crowds are merciless and the tickets are the cheapest in Europe.",
-"Spain": "Spain trains players the way it trains chefs: early, formally and without much sentiment. Madrid supplies the ideas, Barcelona supplies the noise, and the academies along the coast supply half of Europe. Nobody in Spain is impressed by a good season until it is followed by another.",
-"Germany": "Germany is where defending became an art form and a compliment. The stadiums are old, the tactics are older and the espresso is served at half time. A draw away from home is a good result here, and everyone in the country can explain why.",
-"Ghana": "Ghana plays football the way it hosts a party: early, loud and with everyone invited. Kumasi runs six floodlit pitches a night, Accra produces midfielders by the dozen, and the academy scouts from Europe have favourite hotels. The country has won the continental cup more often than it can be bothered to count.",
-"Nigeria": "Nigeria has the largest league crowds in Africa and a phone-in culture that can end a manager's week. Aba never stops, Enugu was built to look like a capital and does, and the academies in the south sell to Europe every summer. The football is quick, physical and completely unimpressed by reputation.",
-"Egypt": "Egypt runs on altitude, which is why the ball travels further and the visiting teams tire first. Cairo trains at two thousand metres and races at sea level, and the sports science is genuinely world class. The coast plays a looser game, in sea wind, and finishes it with grilled fish.",
-"Kenya": "Kenya plays a compact, technical game taught in three languages and exported across the inland sea. Nairobi mixes a medina with a training campus, and European clubs come for the winter camps. The supporters are the best organised on the continent and the drums are always in tune.",
-"United States": "United States sells football like a show and has learned to make the show good. Los Angeles pays the biggest wages, Seattle fills the ground with families, and the academies now produce players the European clubs actually want. The stadiums are new, the crowds are loud and the food is better than anyone admits.",
-"Mexico": "Mexico built its league around downtown grounds, so the city walks to the match. Mexico City and Monterrey share a rivalry in two languages, Guadalajara trains between mountains and sea, and the winters moved half the country's football indoors. The result is a league with the best facilities in North America.",
-"Brazil": "Brazil fills stadiums of eighty thousand and still argues about the ticket price. Rio de Janeiro sets the volume, São Paulo supplies the tradition, and Porto Alegre's mountains make the ball fly. The youth academies are old, well funded and unusually patient with a number ten.",
-"Italy": "Italy plays in the afternoon sun, quickly and cheerfully, and has produced more goalkeepers per head than any country on earth. Milan sets the pace, Turin trains in the coffee hills, and the Caribbean coast plays a looser, better-looking game.",
-"Japan": "Japan turned football into an institution: school leagues, university leagues, professional clubs with the tidiest stadiums in the world. Kashima's academies are laboratories, Saitama's supporters are the loudest in Asia, and the whole country leaves the ground cleaner than it found it.",
-"Argentina": "Argentina's clubs are owned by the companies that built the country and supported by the people who work for them. Buenos Aires sets the standard, Avellaneda plays the fastest football in Asia, and the university league supplies an endless pipeline. The ultras are well funded, well drilled and extremely loud.",
-"Saudi Arabia": "Saudi Arabia approached football as a national project: statistics, nutrition, academies with dormitories and a plan for every age group. Riyadh runs the model, Jeddah argues about the budget, and the southern academies recruit from the whole country. The football is disciplined and getting better every season.",
-"Netherlands": "Netherlands has the audience, the money and now the stadiums, and the league grows by a city every year. Amsterdam sets the commercial pace, Eindhoven trains beside the sea, and the academies at Enschede and Eindhoven take children from villages and put them in school as well as boots. The old canal-end game is still played on grass, all year.",
-"Colombia": "Colombia is the country every academy in the world claims to imitate. The league is rich, the grounds are full and the football is played on the ground at speed with a smile. Bogotá produces the flair, Cali produces the money, and the drummers in Barranquilla do not stop for half time.",
-"Brazil": "Brazil measures a player by what he does in a tight game on a bad pitch. Rio de Janeiro's grounds are stacked on top of each other, São Paulo produces forwards at a rate the national team depends on, and the coaching schools export ideas as well as players. The rivalry at Salvador is the oldest in the country.",
-"Argentina": "Argentina plays at altitude, in heat and in front of choreography that the rest of the world copies. Buenos Aires sits two and a half thousand metres up, Avellaneda rebuilt its clubs as a civic project, and La Plata's supporters treat a match as a performance. The wingers are quick and the coffee is better.",
-"Nigeria": "Nigeria is a country of three million people with a hundred years of arguments and a habit of winning things. Aba's clubs are old and stubborn, the academy system is small and ruthlessly good, and every player is sold to Europe with a sell-on clause and a farewell party."
+"England": "England wrote the rulebook the rest of the world still uses: the Football League began in 1888, the FA Cup in 1872, and the Premier League has been the richest division in the game since 1992. Ninety-two clubs sit in the top four divisions, every town of any size has a ground, and the Boxing Day fixture list is a national institution. England won the World Cup once, at home in 1966, and has been arguing about the next one ever since.",
+"Spain": "Spain is a two-club argument with a cast of thousands. Real Madrid have won the European Cup more often than any other club, Barcelona set the style the academies copy, and a generation of small, quick midfielders turned into a World Cup in 2010 and European titles in 2008, 2012 and 2024. La Liga runs twenty clubs, and the Copa del Rey, first played in 1903, is the oldest competition in the country.",
+"Italy": "Italy has won the World Cup four times — 1934, 1938, 1982 and 2006 — and the European Championship twice, in 1968 and 2020. Serie A runs twenty clubs, Juventus have won more league titles than anyone else, the Milan derby fills San Siro, and the country's tactical tradition, from catenaccio to the modern press, has shaped coaching everywhere it has travelled.",
+"Germany": "The Bundesliga is the cheapest ticket in Europe's big five and the loudest terrace in it: standing is legal, clubs keep control of themselves under the 50+1 rule, and Borussia Dortmund's south stand holds 25,000 on its own. Germany has won four World Cups — 1954, 1974, 1990 and 2014 — and the DFB-Pokal gives every amateur club a route into the professional game.",
+"France": "France built the modern academy. Clairefontaine opened in 1988, and the national side has won the World Cup twice since, in 1998 and 2018, with European Championships in 1984 and 2000. Ligue 1 runs eighteen clubs and Paris Saint-Germain have taken most of the recent titles, but the Coupe de France, played since 1917, is the competition every amateur team still dreams about.",
+"Netherlands": "The Netherlands gave football total football: Johan Cruyff's Ajax of the early seventies pressed and swapped positions, and the academies have been teaching it ever since. The Eredivisie runs eighteen clubs, Ajax, PSV and Feyenoord win most of the titles, and the national team has reached three World Cup finals without winning one, plus the European Championship in 1988.",
+"Portugal": "Portugal's big three — Benfica, Porto and Sporting — have won almost every league title between them, and their academies supply half of Europe. The national side won the European Championship in 2016 and the Nations League in 2019, and the Primeira Liga's eighteen clubs are the shop window through which South America and Africa enter the European game.",
+"Turkey": "The Süper Lig is built on three Istanbul clubs — Galatasaray, Fenerbahçe and Beşiktaş — and the derbies between them are among the loudest in world football. Turkey finished third at the 2002 World Cup, the league has always attracted famous names late in their careers, and the football is played in heat, in front of crowds who do not sit down.",
+"Poland": "The Ekstraklasa runs eighteen clubs, Legia Warsaw and Lech Poznań win most of the honours, and the national side finished third at the World Cup in 1974 and again in 1982. Poland co-hosted the European Championship in 2012, built a generation of stadiums for it, and has exported strikers ever since — above all Robert Lewandowski.",
+"Brazil": "Brazil has won the World Cup five times, more than anyone, and produced Pelé, Ronaldo, Ronaldinho and Neymar. The Brasileirão runs twenty clubs in Série A and more than a hundred professional teams below it, the Maracanã once held nearly 200,000 people, and Flamengo, the country's best-supported club, is treated as a national institution.",
+"Argentina": "Argentina has won the World Cup three times — 1978, 1986 and 2022 — and given the game Diego Maradona and Lionel Messi. Boca Juniors against River Plate is the Superclásico, played in the Bombonera, and the country's academies have supplied Europe for four decades. The league splits each season into two short championships, and the football is famously quick, rough and technical.",
+"Colombia": "Colombia's golden generation of the early nineties — Valderrama, Rincón, Asprilla — played the most watchable football in the world, and the country won the Copa América in 2001 and reached the quarter-finals of the World Cup in 2014. Atlético Nacional won the Copa Libertadores in 2016, Barranquilla's heat is a genuine home advantage, and the top division runs twenty clubs in two tournaments a year.",
+"United States": "The United States hosted the 1994 World Cup, which led directly to Major League Soccer two years later; the league now runs thirty clubs and fills grounds of 40,000 and more in Seattle, Atlanta and Portland. The women's national team has won the World Cup four times, the men reached the last sixteen in 2002 and 2010, and the country stages the 2026 World Cup with Canada and Mexico.",
+"Mexico": "Estadio Azteca is the only ground to have hosted two World Cup finals, in 1970 and 1986, and it hosts matches again in 2026, which makes Mexico the first country to stage three World Cups. Liga MX runs eighteen clubs in two short tournaments, the Apertura and the Clausura, and América and Guadalajara share the biggest following in the country.",
+"Japan": "Japan built a professional league from nothing in 1993 and it worked: J.League clubs are community-owned, the stadiums are spotless, and school and university championships feed the professional game. Japan co-hosted the 2002 World Cup, the women's team won the World Cup in 2011, and the Emperor's Cup has been played since 1921, one of the oldest competitions in Asia.",
+"Saudi Arabia": "The Saudi Pro League runs eighteen clubs, Al Hilal have won more Asian Champions League titles than any other club, and the national team's win over Argentina at the 2022 World Cup is the result the country still talks about. The league signed Cristiano Ronaldo in 2023, brought in a wave of players from Europe behind him, and the country hosts the 2034 World Cup.",
+"Ghana": "Ghana has won the Africa Cup of Nations four times — 1963, 1965, 1978 and 1982 — and reached the World Cup quarter-finals in 2010, the closest an African side has come. Asante Kotoko and Hearts of Oak are the two giants, the Premier League runs eighteen clubs, and the academies, above all the Right to Dream school, send players to Europe every year.",
+"Nigeria": "Nigeria has won the Africa Cup of Nations three times — 1980, 1994 and 2013 — and took Olympic gold in 1996. It is Africa's most populous country, with more than two hundred million people, and its football runs from the Premier Football League to pitches in every neighbourhood of Lagos. Enyimba of Aba are the only Nigerian club to have won the CAF Champions League twice.",
+"Egypt": "Egypt has won the Africa Cup of Nations a record seven times, and Al Ahly have won the CAF Champions League more often than any other club, twelve times. The Cairo derby against Zamalek is the biggest fixture in African club football, Mohamed Salah is the country's best-known export, and the Egyptian Premier League runs eighteen clubs.",
+"Kenya": "Kenya's football lives in the shadow of its running: the country has produced more world-record distance runners than footballers, and Nairobi's altitude, around 1,700 metres, makes it a favourite winter camp for European clubs. Gor Mahia and AFC Leopards are the two best-supported clubs, the top division is amateur in all but name, and the Harambee Stars played at the Africa Cup of Nations in 2019."
 };
-// Canonical atlas order: nation index then settlement index (capital first).
-const districts=[
-[
-"London keeps the trophies, the museums and the two loudest rooms in the sport.",
-"Birmingham builds its football the way it builds its buildings: slowly, expensively, beautifully.",
-"Bournemouth fills the ground by the river and sings for ninety minutes without a gap.",
-"Brighton's academy turns out wingers that the rest of Europe comes to buy.",
-"Burnley picks its players from its own streets and tells everyone about it."
+
+const places={
+"England":[
+"Seven Premier League clubs, fifteen professional ones, and the Underground carries them all.",
+"Villa Park has staged internationals since 1899, and the city's two clubs have disagreed about everything since the 1870s.",
+"The smallest ground in the Premier League, and a club that climbed four divisions in a decade.",
+"The Amex opened in 2011, fourteen years after the club lost its old ground, and Brighton has not looked back.",
+"Anfield holds 61,000 and sings before kick-off; Everton have shared this city and its arguments since 1892.",
+"Elland Road holds nearly 38,000, and the city still measures itself against the side that ruled England in 1974.",
+"Two of the biggest clubs in the world, four miles apart, in a derby that splits the city down the middle.",
+"St James' Park sits on the hill above the Tyne, and 52,000 people walk up to it every home game.",
+"The City Ground has stood by the Trent since 1898, and Forest won two European Cups from it in 1979 and 1980.",
+"The Stadium of Light holds 49,000, and the club's support has outlasted every relegation since.",
+"The MKM Stadium is shared with rugby league, and the town has never settled the argument about which sport fills it.",
+"The club left its own ground for two seasons and came back to the city; the argument about the stadium never quite ended.",
+"Portman Road has been the club's home since 1884, and the town still turns out for it."
 ],
-[
-"Paris has more clubs than the rest of the country and a Sunday league for every postcode.",
-"Marseille's two grounds sit close enough that the away fans walk in singing.",
-"Monaco gives its team a full house whatever the table says.",
-"Lyon runs the busiest academy in the north and half the league knows it.",
-"Lille plays the prettiest football in the country and blames the sea air."
+"Spain":[
+"Real Madrid have won the European Cup more often than any club on earth; Atlético share the city and the argument.",
+"Camp Nou holds 99,000, and Barcelona's academy at La Masia has placed players in first teams across Europe.",
+"Athletic have competed from Basque players alone for over a century, and San Mamés is built on that promise.",
+"A town of 50,000 whose club has reached a Champions League semi-final and fills its squad from its own academy.",
+"Sevilla and Real Betis share the city, and both sets of supporters insist the other is the smaller club.",
+"Real Sociedad's academy at Zubieta produced the core of Spain's international teams for a decade.",
+"Mestalla has been the club's ground since 1923, and the city has waited for another league title since 2004.",
+"Celta's Balaídos sits above the port, and the club's youth system is among the most productive in Spain.",
+"Osasuna's El Sadar holds 23,000, and the club is owned by its members.",
+"A suburb of Madrid with a small ground, a modern academy and a reputation for making big clubs work.",
+"Deportivo Alavés play at Mendizorroza, a Basque ground opened in 1924.",
+"The Martínez Valero holds 31,000, and the palm groves around the city are the largest in Europe.",
+"Deportivo's Riazor faces the Atlantic, and the league title of 2000 is still the city's biggest football story.",
+"La Rosaleda opened in 1941, and the Costa del Sol has been building around it ever since.",
+"Racing's El Sardinero faces the bay, and Cantabrian football has lived on that ground for a century."
 ],
-[
-"Madrid produces the players, the tactics and the arguments about both.",
-"Barcelona's ground holds noise like it was built for it, because it was.",
-"Bilbao trains children the way a conservatory trains musicians.",
-"Villarreal develops more professionals per square mile than any town in Spain.",
-"Seville's wine money built a ground the whole south of the country envies."
+"Italy":[
+"San Siro holds 75,000 and both Milan clubs call it home; each gets one derby a season in it.",
+"Juventus have won more league titles than any Italian club; Torino's story is the one the city tells first.",
+"Diego Maradona brought two league titles here, and the city renamed its stadium after him.",
+"Roma and Lazio share the Olimpico, and the derby decides the mood of the capital for weeks.",
+"Atalanta's academy and the Europa League win of 2024 are the two things the city points to.",
+"Fiorentina's Franchi opened in 1931 and is being rebuilt around the club that plays in it.",
+"The Dall'Ara, in the shadow of the porticoes, is one of the oldest grounds in Italy still in use.",
+"Udinese's scouting is famous: the club has signed players from more than thirty countries.",
+"Genoa and Sampdoria share the Marassi, and the Derby della Lanterna is older than the Italian league.",
+"Como's ground sits beside the lake, and the club has climbed back into Serie A twice in a decade.",
+"Sardinia's club plays in the Unipol Domus, and the island's distance has always shaped its football.",
+"The Tardini has seen European trophies, bankruptcy and a rebuild inside the same thirty years.",
+"The Via del Mare sits at the far southern end of the country, where heat is part of the tactics.",
+"A town of 40,000 whose club stayed in Serie A for eleven seasons on a training centre it built itself.",
+"Venezia play at the Penzo, reached by boat: the only ground in Italy you arrive at by water.",
+"The Stirpe holds 16,000, and the club has become a fixture between the first two divisions.",
+"The Brianteo, half an hour from Milan, and a club that reached Serie A for the first time in 2022."
 ],
-[
-"Munich builds teams like engines and polishes them for years.",
-"Dortmund defended its way to a reputation nobody has managed to attack.",
-"Leverkusen's two clubs share a stadium and nothing else.",
-"Leipzig sings for the whole match, including the parts it is losing.",
-"Frankfurt's port brings players in from three continents and keeps the best."
+"Germany":[
+"Bayern have won the Bundesliga more times than the rest of the league combined, and the Allianz holds 75,000.",
+"The Yellow Wall is 25,000 standing supporters on one terrace, and it sets the temperature of the whole league.",
+"The BayArena belongs to a club owned by the works that founded it, and Leverkusen won the league unbeaten in 2024.",
+"A club founded in 2009 that climbed four divisions in seven years and still divides German opinion.",
+"Eintracht's Europa League win in 2022 brought a hundred thousand people to the river.",
+"The Mercedes-Benz Arena holds 60,000, and the club's youth sides have fed the national team for decades.",
+"The Europa-Park Stadium, and a club that keeps selling its best players and finishing above them.",
+"The Weserstadion, and the oldest continuous football club in Germany, founded in 1899.",
+"Hertha's Olympiastadion holds 74,000; Union's ground across the city was rebuilt by its own supporters.",
+"The Bökelberg gave way to a modern ground, and the side of the seventies is still the benchmark.",
+"The Mewa Arena, and a club famous for finding players nobody else wanted.",
+"The WWK Arena, and a club that has held its place in the Bundesliga on one of its smallest budgets.",
+"Hoffenheim play in a town of 35,000, and the club's rise came from a single benefactor.",
+"Volksparkstadion holds 57,000, and the clock counting the club's years in the top flight still hangs there.",
+"The RheinEnergie Stadion, and a city that treats its club as a civic institution.",
+"Schalke's Veltins-Arena holds 62,000, and the support barely notices which division the club is in.",
+"The Home Deluxe Arena, and a club that has moved between the second tier and the Bundesliga on very little.",
+"A village of 13,000 with a Bundesliga club: Elversberg reached the top flight in 2024."
 ],
-[
-"Kumasi plays at dusk: six floodlit pitches, crowds in the thousands, an academy on every second corner.",
-"Accra produces midfielders the way the country produces cocoa, steadily and in volume.",
-"Dormaa Ahenkro's harbour clubs sell a player to Europe every summer and the town knows the fee.",
-"Tarkwa is full an hour before kick-off and the drummers start earlier than that.",
-"Berekum trains children on the beach at six and plays league football at four."
+"France":[
+"Paris Saint-Germain have taken most of the recent titles, and the Parc des Princes holds 48,000.",
+"The Vélodrome holds 67,000, and Marseille are the only French club to have won the European Cup.",
+"A club in a principality of 40,000 that has reached a Champions League final and sold a generation of players.",
+"The Groupama Stadium and an academy that produced Benzema, Ben Arfa and a decade of French internationals.",
+"The Stade Pierre-Mauroy, and a club that won the league in 2021 by selling before it bought.",
+"The Allianz Riviera opened in 2013 on the coast where half of Europe sends its teams for the winter.",
+"The Bollaert-Delelis holds 38,000 in a mining town of 32,000, and it is full every week.",
+"Roazhon Park and the best academy in Brittany, which supplies half the league.",
+"The Meinau, and a club owned by its supporters' association since 2012.",
+"The Stadium de Toulouse, in a city where rugby takes the back pages and football takes the rest.",
+"Stade Francis-Le Blé is the smallest ground in Ligue 1, and the club reached the Champions League in 2024.",
+"The Abbé-Deschamps and Guy Roux's long spell in charge, the longest in French football.",
+"The Raymond-Kopa, and a club built on scouting players from smaller clubs.",
+"The oldest football club in France still playing, founded in 1872, with an academy that keeps producing.",
+"The Stade du Moustoir, and a club that has made a habit of finding forwards in Africa and at home.",
+"The MMArena opened in 2011, in a city better known for a twenty-four hour motor race.",
+"The Stade de l'Aube, and a club that has moved between the top two divisions for thirty years."
 ],
-[
-"Aba runs on noise: the biggest crowds in Africa and a phone-in that never ends.",
-"Enugu was built to look like a capital and the stadium was built to match.",
-"Ikenne's supporters travel in numbers that turn away games into home ones.",
-"Ibadan's academy has a waiting list and a wall of photographs of the players it sold.",
-"Port Harcourt's ground sits in a valley of red roofs and the noise rolls back off the hills."
+"Netherlands":[
+"Johan Cruyff Arena holds 55,000, and Ajax's academy at De Toekomst is the most copied in Europe.",
+"PSV's Philips Stadion sits in the middle of the works that founded the club and still sponsors it.",
+"Feyenoord's De Kuip held the 2000 UEFA Cup final, and the support fills it whatever the table says.",
+"AZ's academy has produced more Dutch internationals per head than any other club in the country.",
+"De Grolsch Veste, and FC Twente's regional scouting, which takes children from across the east.",
+"The Galgenwaard, and a club that has finished in the top half of the Eredivisie for most of forty years.",
+"Go Ahead Eagles' De Adelaarshorst, a ground from 1933 with the oldest stand in the country.",
+"NEC's Goffertstadion was dug into a park by unemployed workers in the 1930s.",
+"Abe Lenstra Stadion, named after the club's greatest player, with a roof over every seat.",
+"The Euroborg, and an academy that has sold a player to a bigger league nearly every summer.",
+"Fortuna's ground sits twenty minutes from Germany and Belgium, which makes scouting easy.",
+"Heracles' Erve Asito, and a club that has spent most of its history in the top two divisions.",
+"PEC's MAC³PARK, a modern ground on the edge of a Hanseatic town.",
+"NAC's Rat Verlegh Stadion, and a city that turns out in numbers whatever the division.",
+"Telstar's ground beside the North Sea canal, the smallest in the Dutch professional game.",
+"A fishing village of 22,000 whose club has played in the Eredivisie more often than its size suggests."
 ],
-[
-"Cairo plays in thin air and thick crowds, and the ball moves quicker than it should.",
-"Ismailia's coastal league is played in sea wind and finished with grilled fish.",
-"Port Said's university puts sports scientists on the training pitch.",
-"Alexandria's athletics track built the lungs and football bought the boots.",
-"El Gouna runs a school league with eleven thousand registered children."
+"Portugal":[
+"Benfica and Sporting share the city; the Estádio da Luz holds 64,000 and Benfica's academy at Seixal fills the squad.",
+"The Dragão holds 50,000, and Porto's scouting in South America powered two Champions League wins.",
+"The Pedreira is built into a quarry wall, and Braga are the club that broke the big three's grip.",
+"Vitória's Afonso Henriques, and a city that considers itself the birthplace of Portugal.",
+"A club with one of the country's best youth setups for a town of its size.",
+"Moreirense's ground in a parish of 6,000, the smallest in the Portuguese top flight.",
+"A club from a town of 20,000 that reached European football and stayed there for a while.",
+"A club on the Estoril coast that develops players for Lisbon's big two.",
+"Rio Ave's ground by the Ave, and a club with a reputation for producing wingers.",
+"Gil Vicente's ground in Barcelos, and a club that has stayed up on home form.",
+"Madeira's Marítimo and Nacional, an island two hours from the mainland by plane.",
+"Santa Clara's ground in the Azores, the westernmost club in European competition.",
+"Estrela's ground, twenty minutes from Lisbon, in one of the capital's oldest suburbs.",
+"A club rebuilt from the bottom of the pyramid after folding in 2005.",
+"A town of 8,000 with a top-flight club, the smallest by population in the league.",
+"Tondela's Estádio João Cardoso, and a club that spent six seasons in the top division."
 ],
-[
-"Nairobi mixes a medina with a training campus that European clubs visit.",
-"Mombasa's national ground fills for finals and stays full for the league.",
-"Nakuru plays in the cool of the evening and the shade of the walls.",
-"Kakamega's academy is on the coast and the scouts arrive by ferry.",
-"Thika's football is compact, technical and taught in three languages."
+"Turkey":[
+"Three clubs, three stadiums, and a derby calendar that runs the mood of the whole country.",
+"Trabzonspor's Şenol Güneş stadium, and a club that broke Istanbul's hold on the title in 2022.",
+"Samsunspor's ground on the Black Sea, and a support that travels the whole coast.",
+"Konyaspor's stadium, one of the newest in Turkey, with one of the loudest home ends.",
+"Kayserispor's Kadir Has stadium, and a club that has held its place in the top division for two decades.",
+"The Mediterranean coast, where half of Europe holds its winter training camps.",
+"Alanyaspor, a club from a resort town that reached European competition in 2020.",
+"A city of two million whose club has carried on through the earthquakes of 2023.",
+"The Aegean's biggest city, and a football culture that has never had the title it wants.",
+"Çaykur Rizespor, sponsored by the state tea company, on the Black Sea coast.",
+"Kocaelispor, an industrial city's club, on one of the oldest grounds in the country.",
+"The capital, with two clubs and a rivalry with Istanbul it has never quite won."
 ],
-[
-"Los Angeles pays the biggest wages and keeps the shortest patience.",
-"Seattle sells football as entertainment and fills the ground doing it.",
-"Portland's supporters invented the loudest away end in the league.",
-"San Jose's academy draws children from four continents and plays a passing game.",
-"Denver's crowds never stop singing and the club never stops selling out."
+"Poland":[
+"Legia's Stadion Wojska Polskiego holds 31,000, and the club has won more Polish titles than any other.",
+"Lech's ground, and an academy that has produced a generation of Poland internationals.",
+"Raków won the league in 2023 from a town better known for its monastery.",
+"Pogoń's ground by the Oder, and a support that has waited a century for a title.",
+"Jagiellonia won the league in 2024, the first in the club's history.",
+"Górnik's ground, where the miners' club won a run of titles in the sixties.",
+"Wisła and Cracovia, the oldest derby in Poland, played since 1906.",
+"Zagłębie's ground in the copper belt of Lower Silesia.",
+"Piast's ground, in a town named after the Silesian dynasty that ruled it.",
+"Widzew and ŁKS share a city and a rivalry that has filled both grounds for a century.",
+"Motor's ground, and a club that returned to the top division in 2023.",
+"Radomiak's ground, and a club that has moved between the divisions for a hundred years.",
+"Korona's ground, and a city better known for its handball team.",
+"Lechia's Polsat Plus Arena, built for the 2012 European Championship.",
+"Arka's ground, and a port rivalry with Gdańsk that goes back to the 1920s.",
+"GKS's ground, in an industrial city that once had three clubs in the top division.",
+"A village of 750 with a top-flight club, the smallest in the history of the Ekstraklasa."
 ],
-[
-"Mexico City built a ground downtown and made the city walk to matches.",
-"Guadalajara trains between mountains and sea and complains about neither.",
-"Monterrey has two languages, one club and a stadium that turns bilingual at kick-off.",
-"Toluca moved football indoors for the winter and the indoor league is now famous.",
-"Torreón's capital clubs share a ground and a very polite rivalry."
+"Brazil":[
+"Flamengo and Fluminense share the Maracanã, which held nearly 200,000 for the 1950 World Cup final.",
+"Corinthians, Palmeiras and São Paulo between them hold most of the recent Brazilian titles.",
+"Grêmio and Internacional share the city and a derby played since 1909.",
+"Mineirão holds 61,000, and Cruzeiro and Atlético Mineiro fill it for the clássico.",
+"Bahia and Vitória, and the biggest carnival outside Rio de Janeiro.",
+"Ceará and Fortaleza, and a north-east support that fills the Castelão.",
+"Pelé's club, and the Vila Belmiro, a ground of 16,000 that produced the player of the century.",
+"Red Bull's Brazilian club, in a town of 170,000 with a modern academy.",
+"Athletico and Coritiba, and a city that has supplied Brazil's midfield for thirty years.",
+"A club from the Serra Gaúcha, in a region settled by Italian immigrants.",
+"Sport and Náutico, and a north-east rivalry older than the Brazilian league."
 ],
-[
-"Rio de Janeiro fills a stadium of eighty thousand and still argues about the ticket price.",
-"São Paulo's clubs belong to the city's families and the city's kitchens.",
-"Porto Alegre's mountains make the ball fly and the goalkeepers complain.",
-"Belo Horizonte produces left backs with a patience the capital cannot manage.",
-"Salvador's border clubs play in two languages and scout in both."
+"Argentina":[
+"Boca and River, and a Superclásico played in the Bombonera, which moves when it is full.",
+"Racing and Independiente, two stadiums a few blocks apart and two histories that do not agree.",
+"Estudiantes and Gimnasia share the city and a derby that dates from 1915.",
+"A club from the southern suburbs that won the league and reached a Copa Libertadores final.",
+"Banfield's Florencio Sola, one of the oldest grounds in Greater Buenos Aires.",
+"Talleres and Belgrano, and a city that produces players for the whole country.",
+"Newell's and Central, and the club where Lionel Messi first played.",
+"Colón and Unión, and one of the oldest derbies in Argentina.",
+"Defensa y Justicia, a club that rose from the lower divisions to win the Copa Sudamericana in 2020.",
+"Godoy Cruz, in a wine province that supplies players and pre-season camps."
 ],
-[
-"Milan's football is quick, cheerful and played in the afternoon sun.",
-"Turin trains in the coffee hills and runs harder than anyone expects.",
-"Naples's ground is beside the river and the away dressing room floods every May.",
-"Rome's school league is the oldest institution in the country after the church.",
-"Bergamo's warm coast plays a looser, better-looking game."
+"Colombia":[
+"Atlético Nacional and Independiente Medellín share the city; Nacional won the Libertadores in 1989 and 2016.",
+"Millonarios and Santa Fe, at 2,600 metres, where the ball travels further than it should.",
+"América and Deportivo Cali, and a city that dominated Colombian football in the eighties and nineties.",
+"The heat and humidity are the home advantage, and the national team plays here for exactly that.",
+"Once Caldas won the Copa Libertadores in 2004, the only major title in the club's history.",
+"Tolima's ground, and a support that fills it for the clásico against Nacional.",
+"Atlético Bucaramanga won their first league title in 2024, after seventy-five years of trying.",
+"A youth academy that has produced more Colombian internationals per head than any other.",
+"Patriotas' ground at 2,800 metres, the highest in the Colombian league.",
+"Jaguares, and a Caribbean city where the heat slows the game down.",
+"Unión Magdalena, and the oldest club on the Caribbean coast.",
+"A city of vallenato music, and a club that has moved between the divisions for decades.",
+"Cúcuta Deportivo, on the Venezuelan border, with a ground that fills for the clásico.",
+"Real Cartagena, in a walled city where football competes with the port."
 ],
-[
-"Kashima's academies are laboratories and its league is the cleanest in the world.",
-"Saitama's supporters are the loudest and the best organised in Asia.",
-"Yokohama's waterfront ground has a roof, a breeze and a drum section.",
-"Kawasaki rebuilt its club after a disaster and made the ground a civic promise.",
-"Kobe's indoor winter league sells out within the hour."
+"United States":[
+"LAFC and the Galaxy, two clubs and a rivalry that fills two stadiums in one city.",
+"The Sounders have averaged more than 40,000 since joining, one of the biggest crowds in the league.",
+"The Timbers Army has stood for ninety minutes since 1975, and the club has sold out its MLS games.",
+"The Earthquakes, and a youth system that draws on the size of the Bay Area.",
+"The Rapids, in a city where the altitude is a genuine advantage.",
+"Real Salt Lake, and a stadium built for football rather than adapted to it.",
+"Minnesota United, and a club that moved into a purpose-built ground in 2019.",
+"Sporting KC, and one of the loudest stadiums per seat in the league.",
+"FC Dallas, and an academy that supplied a generation of United States internationals.",
+"Austin FC, founded in 2021, in a city that had campaigned for a club for a decade.",
+"The Dynamo, and a city where the season is played in heat.",
+"The Fire, and Soldier Field, which hosted matches at the 1994 World Cup.",
+"The Crew, saved by its supporters in 2018, in a stadium built on that campaign.",
+"Inter Miami, and a city that signed Lionel Messi in 2023.",
+"A city that needed decades to get a club, and still argues about where the ground should be.",
+"Red Bull Arena, twenty minutes from Manhattan, where the MetroStars became a franchise.",
+"Subaru Park on the Delaware, and one of the league's longest-running supporters' groups.",
+"Atlanta United drew crowds above 70,000 in its first season, the biggest in MLS history.",
+"Nashville SC, and a city that filled a stadium built for football from the first match."
 ],
-[
-"Buenos Aires's clubs are owned by the groups that built the country and supported by everyone who works for them.",
-"Avellaneda's port clubs play a direct game and never stop running.",
-"La Plata's ground is beside the airport and the away teams arrive late.",
-"Lanús's university league is a national pipeline.",
-"Banfield's supporters are the best funded ultras in Asia and they know it."
+"Mexico":[
+"The Azteca has hosted two World Cup finals and hosts a third tournament in 2026.",
+"Chivas, the club that fields only Mexican players, with the biggest following in the country.",
+"Tigres and Rayados, two clubs with two stadiums and one city.",
+"At 2,600 metres, the highest ground in the top division, and a club with ten league titles.",
+"Santos Laguna, and a club built on an academy in the middle of the desert.",
+"León's Nou Camp holds 31,000, and the club has won eight league titles.",
+"Pachuca's academy and its university tie the town's football to its schools.",
+"Necaxa, and a city that has kept a top-flight club for most of forty years.",
+"The Cuauhtémoc hosted the 1986 World Cup, and the club is one of the oldest in the league.",
+"La Corregidora, built for the 1986 World Cup.",
+"A club founded in 2020 on the Pacific coast, in a city that had no top-flight football.",
+"Xolos, on the border, where half the crowd crosses for every home game.",
+"Bravos, and a border city whose support turns out whatever the table says.",
+"Atlético San Luis, and a ground that fills when the big clubs come."
 ],
-[
-"Riyadh's football is planned, measured and paid for properly.",
-"Jeddah's two clubs share a city and a budget argument.",
-"Dammam's academy recruits nationally and teaches in three languages.",
-"Buraidah spent a decade buying the league and now grows its own.",
-"Al-Hasa's crowds are the warmest in the country and the loudest at full time."
+"Japan":[
+"Kashima Antlers have won more J.League titles than any club, from a town of 60,000.",
+"Urawa Reds' support is the largest in Japan: 60,000 at home and travelling numbers that fill away ends.",
+"The 2002 World Cup final was played here, and F. Marinos still fill the ground.",
+"Frontale won four titles in five years from 2017, playing the best passing football in the league.",
+"Vissel Kobe signed Andrés Iniesta in 2018 and won its first league title in 2023.",
+"Cerezo and Gamba share the city, and the Osaka derby is the oldest in Japanese football.",
+"Grampus, and a ground built for the 2002 World Cup.",
+"Sanfrecce's stadium opened in 2024 beside the old one, partly paid for by its supporters.",
+"FC Tokyo and Verdy, in a city with more clubs than the rest of the league combined.",
+"Reysol, and a town that built its ground beside the station.",
+"S-Pulse, in a prefecture that produces more professional players than any other in Japan.",
+"Avispa, and a city whose support has grown with every promotion.",
+"Sanga, and a city where the club is treated as a civic institution.",
+"Shonan Bellmare, and a ground by the sea with one of the league's best atmospheres.",
+"Zelvia, promoted to the top flight in 2024, from a city of 430,000.",
+"Albirex, and a ground built for the 2002 World Cup.",
+"Fagiano, promoted in 2024, and a club run with the prefecture's schools."
 ],
-[
-"Amsterdam has the league, the audience and the stadium rebuilding programme.",
-"Eindhoven's clubs train beside the sea and play through the monsoon with the roof shut.",
-"Rotterdam fills the ground for a derby and sings for the rest of the week.",
-"Alkmaar's academy takes children from villages and puts them in school as well as boots.",
-"Enschede's football is old, canal-flavoured and played on grass all year."
+"Saudi Arabia":[
+"Al Hilal and Al Nassr, and a city that hosts the biggest crowds in the league.",
+"Al Ittihad and Al Ahli, and the derby that divides the Red Sea coast.",
+"Al Ettifaq, founded in 1945, and the oldest club in the Eastern Province.",
+"Al Taawoun, and a club that has reached the AFC Champions League from a small city.",
+"Al Fateh, and an oasis city where the club is the biggest thing in town.",
+"Al Fayha, and a club that reached the top flight from a town of 60,000.",
+"Al Khaleej, a coastal club with a support that travels.",
+"Al Wehda, and a city that fills the ground for the big visitors.",
+"Al Akhdoud, promoted to the Pro League in 2023.",
+"Damac, and a club from the southern highlands at two thousand metres.",
+"Abha's ground is the highest in the league, and the ball flies further there.",
+"Al Hazem, and a club that has moved between the divisions for decades.",
+"Al Orobah, and a club from the far north that reached the top flight in 2024."
 ],
-[
-"Colombia runs the league, the video review and the arguments about both.",
-"Bogotá plays the game the country is known for: on the ground, at speed, with a smile.",
-"Cali's clubs are old, rich and never entirely out of a crisis.",
-"Barranquilla's drummers do not stop for half time.",
-"Manizales's two clubs share a river and a century of grudges."
+"Ghana":[
+"Asante Kotoko, the club the whole Ashanti region follows, and the Baba Yara Stadium on a match day.",
+"Hearts of Oak, and the capital's long argument with Kumasi about which club is the bigger.",
+"Aduana Stars, the club that won the Premier League in 2010 and again in 2017.",
+"Medeama, the mining town's club, champions of Ghana in 2023.",
+"Berekum Chelsea, and a town that fills its ground for every home game.",
+"Bechem United, and a club that has stayed in the Premier League on local players.",
+"Dreams FC, whose academy at Dawu has sent players to Europe and into the Black Stars.",
+"Karela United, and a club from the Western Region's oil coast.",
+"Heart of Lions, and a Volta Region club with a long history in the top division.",
+"Nsoatreman, promoted in 2022 and established in the top half within two seasons.",
+"Samartex, the timber company's club, champions of Ghana in 2024.",
+"Nations FC, a new club that reached the Premier League in 2023.",
+"Bofoakwa Tano, and the Brong-Ahafo capital's club.",
+"Basake Holy Stars, promoted to the Premier League in 2024.",
+"Gold Stars, and a mining town club that has held its place in the top division."
 ],
-[
-"Rio de Janeiro's grounds are stacked on top of each other and the city hears every goal.",
-"São Paulo produces forwards at a rate the national team depends on.",
-"Porto Alegre's mountain league uses the altitude as a tactic and admits it.",
-"Belo Horizonte's vineyards fund a football school with a waiting list.",
-"Salvador's academy is the oldest in the country and still the best."
+"Nigeria":[
+"Enyimba, the only Nigerian club to win the CAF Champions League twice, in 2003 and 2004.",
+"Rangers, and the coal city's club that won the African Cup of Champions Clubs in 1975.",
+"Remo Stars, and an academy that has become one of the best in West Africa.",
+"Shooting Stars, and the Lekan Salami Stadium, which fills for the Ibadan derby.",
+"Rivers United, formed from the merger of two city clubs in 2013.",
+"Kano Pillars, and the biggest crowd in the Nigerian league.",
+"Plateau United, and a city 1,200 metres up where the ball moves faster.",
+"Bendel Insurance, the club that won the league unbeaten in 1978.",
+"Lobi Stars, and a Benue club that has spent most of four decades in the top division.",
+"Sunshine Stars, and a state that treats the club as its own.",
+"Kwara United, and a ground that fills when the northern clubs visit.",
+"Niger Tornadoes, and a club that has moved between the divisions since the 1980s.",
+"Abia Warriors, in a city whose football is split between two clubs.",
+"El-Kanemi Warriors, who kept playing through the years the region could not host matches.",
+"Bayelsa United, and a state that funds its football directly.",
+"Akwa United, and the Godswill Akpabio stadium, the best ground in the country.",
+"Heartland, and the Imo club that reached the African final in 1988.",
+"Katsina United, and a northern club with a support that travels.",
+"The country's biggest city, whose clubs have never matched its size.",
+"Nasarawa United, and a club that has held its place in the top division for two decades."
 ],
-[
-"Buenos Aires sits two and a half thousand metres up and the ball moves accordingly.",
-"Avellaneda rebuilt its clubs as a civic project and the ground is now a public square.",
-"La Plata's supporters invented the choreography the rest of the world copies.",
-"Lanús's heat slows the game and speeds the wingers.",
-"Banfield's ground is inside the old walls and the away end is the beach."
+"Egypt":[
+"Al Ahly and Zamalek, and a derby that fills the Cairo International Stadium.",
+"Ismaily, the club that won the league in 2002 and reached the Champions League final in 2003.",
+"Al Masry, and a port city whose derby with Ismaily is the loudest in Egypt.",
+"Al Ittihad of Alexandria, and a Mediterranean city with its own football tradition.",
+"A resort town built in 1990, with a football club that reached the top division.",
+"A canal city, and a club that has moved between the divisions for decades.",
+"Ghazl El Mahalla, the textile town's club, founded in 1936."
 ],
-[
-"Aba has three clubs and a hundred years of arguments between them.",
-"Enugu's ground is small, close and almost impossible to win at.",
-"Ikenne produces defenders with a reputation that travels ahead of them.",
-"Ibadan plays on the coast and sells a player to Europe every January.",
-"Port Harcourt's border clubs draw crowds from two countries and play in one league."
+"Kenya":[
+"Gor Mahia and AFC Leopards share the city and the biggest rivalry in Kenyan football.",
+"Bandari, and a coastal league played in heat and sea wind.",
+"Ulinzi Stars, and a town whose ground sits at 1,800 metres.",
+"Kakamega Homeboyz, and a county that produces more players than any other in Kenya.",
+"Thika United, and a town that has fed Nairobi's clubs for thirty years.",
+"Muhoroni Youth, and a sugar town with a club in the top division.",
+"Nzoia Sugar, a western club named after the mill that funds it.",
+"Shabana, and a western town with one of the oldest clubs in the country.",
+"Murang'a Seal, and a highland town that reached the Premier League in 2023."
 ]
-];
+};
+
+/* Canonical atlas order, so a positional lookup still works for older callers. */
+const ORDER=["England","Spain","Italy","Germany","France","Netherlands","Portugal","Turkey","Poland","Brazil","Argentina","Colombia","United States","Mexico","Japan","Saudi Arabia","Ghana","Nigeria","Egypt","Kenya"];
+/* Three capitals are seats of government rather than football towns, so they are not in the atlas
+   settlement list. They still deserve a true line when the country page asks about them. */
+const capitals={
+ "Brazil":"Planned in the 1950s and built in four years: a capital with no club of its own and a stadium that hosted the 2014 World Cup.",
+ "United States":"The capital has no club of its own; D.C. United, across the river, won three of the league's first four championships.",
+ "Nigeria":"Built as a capital in the 1980s, with a national stadium that co-hosted the Africa Cup of Nations finals in 2000."
+};
 const story=n=>stories[n]||'';
-const place=(i,j)=>districts[i]?.[j]||'';
-g.TLWorldLore={stories,districts,story,place};if(typeof module!=='undefined')module.exports=g.TLWorldLore;
+const atlasOf=()=>g.TLMeridian||(typeof require==='function'?require('./meridian'):null);
+const placeOf=(nation,town)=>{const list=places[nation];if(!Array.isArray(list))return '';const A=atlasOf(),c=A&&A.countries?A.countries.find(x=>x.name===nation):null,index=c&&c.places?c.places.findIndex(t=>t.name===town):-1;const line=index>=0?list[index]||'':'';return line||(c&&town===c.capital?capitals[nation]||'':'')||'';};
+const place=(i,j)=>places[ORDER[i]]?.[j]||'';
+g.TLWorldLore={stories,places,districts:places,ORDER,capitals,story,place,placeOf};
+if(typeof module!=='undefined')module.exports=g.TLWorldLore;
 })(typeof window==='undefined'?globalThis:window);
 
 ;
@@ -30479,7 +30798,7 @@ const showMoney=n=>(g.TLLuma||require('./luma')).format(n);const A=g.TLMeridian|
 const profiles={England:[8,9,3,0,100,L.story('England')],Spain:[8,15,3,6,97,L.story('Spain')],Italy:[8,23,3,10,99,L.story('Italy')],Germany:[8,16,3,12,105,L.story('Germany')],France:[8,16,3,4,101,L.story('France')],Netherlands:[8,10,3,14,94,L.story('Netherlands')],Portugal:[8,10,3,8,90,L.story('Portugal')],Turkey:[8,9,3,5,88,L.story('Turkey')],Poland:[7,20,3,11,76,L.story('Poland')],Brazil:[4,12,3,2,84,L.story('Brazil')],Argentina:[1,26,3,9,80,L.story('Argentina')],Colombia:[1,20,3,7,78,L.story('Colombia')],"United States":[2,23,3,1,118,L.story('United States')],Mexico:[1,11,3,15,92,L.story('Mexico')],Japan:[2,15,3,3,96,L.story('Japan')],"Saudi Arabia":[8,15,3,13,112,L.story('Saudi Arabia')],Ghana:[8,16,3,3,72,L.story('Ghana')],Nigeria:[8,23,3,7,74,L.story('Nigeria')],Egypt:[8,9,3,11,76,L.story('Egypt')],Kenya:[8,24,3,15,68,L.story('Kenya')]};
 // Settlement entries follow the canonical atlas order (capital then four district grounds).
 const districts=L.districts;
-function identity(n,town){const i=A.countries.findIndex(c=>c.name===n),j=A.countries[i]?.places.findIndex(t=>t.name===town);return districts[i]?.[j]||'';}
+function identity(n,town){return L.placeOf?L.placeOf(n,town):(districts[n]?.[0]||'');}
 function modern(s,y){return !!s?.faCalendarFrom&&y>=s.faCalendarFrom;}
 // Day zero is Monday. Keep old draws until the next July turnover.
 /* 0 = Sunday, matching Date#getUTCDay: the world's day zero is Wednesday 1 July 2026. */
@@ -30648,6 +30967,208 @@ function wallet(s, ui = {}){const W=g.TLManagerLife,{esc}=g.TLClubUI,full=!!ui.f
  accounts=`<div class="luma-accounts">${[['Personal wallet',s.cash,'Income from work and personal spending.'],['Club treasury',s.fund,'Registration, investment, staff and ground costs.']].map(([label,n,desc])=>`<article class="org-agenda"><small>${label}</small><h2>${format(n)}</h2><p>${desc}</p></article>`).join('')}</div>`;
  return `<section class="org${full?' lm-org':''}"><header class="org-cover luma-cover"><div><small>TOUCHLINE MONETARY UNION　 /　 MLU</small><h2>Meridian luma</h2><p>One currency across all twenty countries.</p></div><b aria-hidden="true">L</b></header>${full?rail(s,{period})+`<nav class="lm-period" aria-label="Statement period">${PERIODS.map(([k,t])=>`<button type="button" data-lm-period="${k}" aria-pressed="${period===k}">${t}</button>`).join('')}</nav>`+chartBlock(s,{period,view})+`<p class="lm-runway ${state.ok?'ok':'warn'}">${esc(state.text)}</p>`:accounts}<div class="lm-contribute">${[100,1000,5000,25000].map(v=>`<button data-life="deposit" data-v="${v}" ${s.cash<v?'disabled':''}>Contribute ${format(v)}</button>`).join('')}</div>${ui.movements===false?'':statement(s,'all',3,full?from:null,full?windowLabel(s,period):'')}</section>`;}
 const api={personalWealth,format,inText,record,statement,wallet,windowFrom,windowLabel,runway,rail};g.TLLuma=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
+
+;
+/* ===== characters.js ===== */
+/* Every person the game draws without a photograph gets a face from here: a flat illustrated
+   portrait seeded by name, so a wife, a son, a mother, the woman at the supporters' corner and the
+   agent in the corridor are all drawn the same way, and all drawn the same way twice. */
+(function(g){'use strict';
+const D=g.TLData||require('./data');
+
+const SKINS=['#f3cdb1','#e8b795','#dba57f','#c98d63','#b0744c','#925a3a','#74432b','#57301f'];
+const HAIRS=['#1d1614','#2b1f1b','#3a2a22','#4b3327','#5a3a26','#6b4a2f','#8a6440','#a9825a','#c9a878','#6d5a52','#8e8178','#b9b2ab'];
+const EYES=['#3d2a1d','#4a3320','#5c4426','#2f3a2c','#3b4a55','#4c5a63','#6b4a2a','#2a2320'];
+const LIPS=['#a8605a','#b3706a','#8f4c48','#96494a','#a85a52'];
+const CLOTH=['#2f4a63','#3d5a4a','#5a3b46','#44405e','#5e4a33','#2e4640','#4c4a4a','#6a3a3a','#3b4b66','#4a5a3a'];
+const BACKS=[[214,30],[168,26],[22,34],[280,24],[96,26],[342,26],[190,20],[132,30],[256,22],[36,28]];
+
+const GROUPS={
+ English:{f:['Ama','Nia','Grace','Ella','Ruth','Sarah','Chloe','Hannah','Ada','Naomi','Beatrice','Joyce'],m:['Kofi','James','Daniel','Leo','Michael','Samuel','Noah','Isaac','Thomas','Peter','Elijah','Caleb'],last:['Mensah','Owusu','Bell','Hughes','Bennett','Clarke','Reid','Palmer','Boateng','Whitfield']},
+ French:{f:['Camille','Élodie','Manon','Chloé','Aïcha','Sarah','Léa','Inès'],m:['Julien','Antoine','Romain','Karim','Théo','Bastien','Hugo','Yann'],last:['Moreau','Girard','Lefèvre','Dubois','Traoré','Rousseau','Marchand','Diallo']},
+ Spanish:{f:['Lucía','Marta','Elena','Paula','Carmen','Inés','Rocío','Alba'],m:['Javier','Diego','Álvaro','Sergio','Mateo','Iker','Pablo','Andrés'],last:['Varela','Iglesias','Serrano','Cabrera','Núñez','Delgado','Rivas','Fuentes']},
+ Portuguese:{f:['Beatriz','Inês','Mariana','Sofia','Rita','Ana','Joana','Carla'],m:['João','Rafael','Tiago','Bruno','Miguel','André','Paulo','Vítor'],last:['Silva','Costa','Mendes','Ferreira','Almeida','Rocha','Pinto','Cardoso']},
+ German:{f:['Lena','Hanna','Marie','Sophie','Katharina','Julia','Leonie','Anke'],m:['Jonas','Lukas','Felix','Maximilian','Tobias','Nils','Moritz','Sebastian'],last:['Keller','Brandt','Neumann','Vogel','Hartmann','Wagner','Krüger','Lorenz']},
+ Italian:{f:['Giulia','Chiara','Sofia','Francesca','Marta','Elena','Sara','Alessia'],m:['Marco','Luca','Matteo','Andrea','Davide','Stefano','Giorgio','Enrico'],last:['Neri','Conti','Rizzo','Marino','Greco','Fabbri','Moretti','Sartori']},
+ Dutch:{f:['Sanne','Fleur','Lotte','Anouk','Eva','Marieke','Nina','Iris'],m:['Daan','Bram','Sven','Thijs','Joost','Ruben','Koen','Wouter'],last:['de Boer','van Dijk','Janssen','Bakker','Visser','Smit','Mulder','de Wit']},
+ Polish:{f:['Anna','Katarzyna','Marta','Zofia','Agnieszka','Ewa','Magda','Ola'],m:['Piotr','Jakub','Tomasz','Michał','Krzysztof','Adam','Bartek','Marek'],last:['Nowak','Kowalski','Wójcik','Lewandowska','Zieliński','Szymańska','Kaczmarek','Mazur']},
+ Turkish:{f:['Elif','Zeynep','Merve','Ayşe','Selin','Buse','Defne','Ceren'],m:['Mert','Emre','Burak','Kerem','Cem','Ozan','Tolga','Arda'],last:['Yılmaz','Demir','Kaya','Şahin','Aydın','Çelik','Koç','Arslan']},
+ Japanese:{f:['Yuki','Aiko','Hana','Mei','Sakura','Nao','Rin','Emi'],m:['Haruto','Ren','Kaito','Yuto','Sota','Daiki','Kenta','Riku'],last:['Ito','Sato','Kobayashi','Nakamura','Yamada','Suzuki','Morita','Ishikawa']},
+ Arabic:{f:['Nour','Salma','Yasmin','Layla','Amira','Farida','Hana','Mariam'],m:['Omar','Youssef','Karim','Tarek','Hassan','Ali','Bilal','Samir'],last:['El-Sayed','Haddad','Mansour','Farouk','Saleh','Rashid','Nassar','Khalil']},
+ Swahili:{f:['Amani','Zuri','Nia','Wanjiku','Fatuma','Asha','Neema','Halima'],m:['Kiptoo','Omar','Juma','Baraka','Kendi','Mwangi','Otieno','Simba'],last:['Otieno','Wanjala','Kariuki','Mwangi','Abdalla','Odhiambo','Kamau','Njoroge']}
+};
+const NATIONS={England:'English','United States':'English',Ghana:'English',Nigeria:'English',Kenya:'Swahili',France:'French',Spain:'Spanish',Colombia:'Spanish',Argentina:'Spanish',Mexico:'Spanish',Brazil:'Portuguese',Portugal:'Portuguese',Italy:'Italian',Germany:'German',Netherlands:'Dutch',Poland:'Polish',Turkey:'Turkish',Japan:'Japanese','Saudi Arabia':'Arabic',Egypt:'Arabic'};
+const group=nation=>GROUPS[NATIONS[nation]||'English'];
+
+const hash=seed=>D.seedFor(String(seed));
+const rngOf=seed=>D.mulberry32(hash(seed));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const lighten=(hex,amount)=>{
+ const n=parseInt(hex.slice(1),16),r=n>>16&255,gr=n>>8&255,b=n&255;
+ const mix=(c)=>Math.max(0,Math.min(255,Math.round(c+(255-c)*amount)));
+ return '#'+((1<<24)+(mix(r)<<16)+(mix(gr)<<8)+mix(b)).toString(16).slice(1);
+};
+const darken=(hex,amount)=>{
+ const n=parseInt(hex.slice(1),16),r=n>>16&255,gr=n>>8&255,b=n&255;
+ const mix=(c)=>Math.max(0,Math.min(255,Math.round(c*(1-amount))));
+ return '#'+((1<<24)+(mix(r)<<16)+(mix(gr)<<8)+mix(b)).toString(16).slice(1);
+};
+
+function facePath(cx,top,chinY,halfW){
+ const hh=chinY-top,cheek=top+hh*.58,jaw=halfW*.62;
+ return `M${cx} ${top}C${cx+halfW*.8} ${top} ${cx+halfW} ${top+hh*.3} ${cx+halfW} ${cheek}`+
+  `C${cx+halfW} ${chinY-6} ${cx+jaw} ${chinY} ${cx} ${chinY}`+
+  `C${cx-jaw} ${chinY} ${cx-halfW} ${chinY-6} ${cx-halfW} ${cheek}`+
+  `C${cx-halfW} ${top+hh*.3} ${cx-halfW*.8} ${top} ${cx} ${top}Z`;
+}
+/* The hair is one dome over the skull with a fringe at the bottom, so the hairline always lands on
+   the head: the dome follows the crown, the fringe decides the style. */
+const HAIR_STYLES={
+ crop:{back:'',fringe:(cx,top,browY,hw)=>`C${cx+hw-5} ${top+17} ${cx+12} ${top+13} ${cx} ${top+15}C${cx-12} ${top+13} ${cx-hw+5} ${top+17} ${cx-hw} ${browY}`},
+ side:{back:'',fringe:(cx,top,browY,hw)=>`C${cx+hw-3} ${top+19} ${cx+14} ${top+9} ${cx+3} ${top+11}C${cx-6} ${top+21} ${cx-hw+4} ${top+19} ${cx-hw} ${browY}`},
+ curls:{back:'',fringe:(cx,top,browY,hw)=>`C${cx+hw-4} ${top+12} ${cx+hw*.55} ${top+13} ${cx+hw*.45} ${top+17}C${cx+hw*.3} ${top+11} ${cx} ${top+11} ${cx-6} ${top+16}C${cx-14} ${top+13} ${cx-hw+5} ${top+16} ${cx-hw} ${browY}`,
+  extra:(cx,top)=>`<circle cx="${cx-15}" cy="${top+8}" r="6.5"/><circle cx="${cx-4}" cy="${top+2}" r="7"/><circle cx="${cx+8}" cy="${top+2}" r="7"/><circle cx="${cx+17}" cy="${top+9}" r="6"/>`},
+ shaved:{back:'',fringe:(cx,top,browY,hw)=>`C${cx+hw-4} ${top+10} ${cx+10} ${top+6} ${cx} ${top+7}C${cx-10} ${top+6} ${cx-hw+4} ${top+10} ${cx-hw} ${browY}`,thin:true},
+ bald:{back:'',fringe:()=>'',extra:(cx,top)=>`M${cx-25} ${top+34}C${cx-27} ${top+22} ${cx-23} ${top+12} ${cx-16} ${top+6}C${cx-20} ${top+18} ${cx-20} ${top+26} ${cx-19} ${top+33}Z M${cx+25} ${top+34}C${cx+27} ${top+22} ${cx+23} ${top+12} ${cx+16} ${top+6}C${cx+20} ${top+18} ${cx+20} ${top+26} ${cx+19} ${top+33}Z`},
+ bun:{back:(cx,top,hw)=>`M${cx-hw-4} ${top+36}C${cx-hw-8} ${top+4} ${cx-18} ${top-10} ${cx} ${top-10}C${cx+18} ${top-10} ${cx+hw+8} ${top+4} ${cx+hw+4} ${top+36}C${cx+hw+4} ${top+54} ${cx+hw} ${top+64} ${cx+hw-4} ${top+72}C${cx+hw+2} ${top+50} ${cx+hw} ${top+28} ${cx+hw-6} ${top+16}C${cx-4} ${top+26} ${cx-18} ${top+28} ${cx-24} ${top+18}C${cx-hw+7} ${top+30} ${cx-hw+3} ${top+52} ${cx-hw+5} ${top+72}C${cx-hw-1} ${top+64} ${cx-hw-4} ${top+54} ${cx-hw-4} ${top+36}Z`,
+  fringe:(cx,top,browY,hw)=>`C${cx+hw-4} ${top+12} ${cx+12} ${top+6} ${cx} ${top+7}C${cx-12} ${top+6} ${cx-hw+4} ${top+12} ${cx-hw} ${browY}`,
+  extra:(cx,top)=>`<circle cx="${cx}" cy="${top-9}" r="9"/>`},
+ long:{back:(cx,top,hw)=>`M${cx-hw-6} ${top+34}C${cx-hw-9} ${top+2} ${cx-18} ${top-12} ${cx} ${top-12}C${cx+18} ${top-12} ${cx+hw+9} ${top+2} ${cx+hw+6} ${top+34}C${cx+hw+6} ${top+58} ${cx+hw+2} ${top+72} ${cx+hw-2} ${top+84}C${cx+hw+6} ${top+56} ${cx+hw+2} ${top+26} ${cx+hw-8} ${top+14}C${cx-4} ${top+24} ${cx-20} ${top+26} ${cx-26} ${top+16}C${cx-hw+9} ${top+28} ${cx-hw+5} ${top+56} ${cx-hw+3} ${top+84}C${cx-hw-1} ${top+72} ${cx-hw-6} ${top+58} ${cx-hw-6} ${top+34}Z`,
+  fringe:(cx,top,browY,hw)=>`C${cx+hw-3} ${top+16} ${cx+13} ${top+7} ${cx+2} ${top+9}C${cx-8} ${top+18} ${cx-hw+3} ${top+15} ${cx-hw} ${browY}`},
+ bob:{back:(cx,top,hw)=>`M${cx-hw-6} ${top+36}C${cx-hw-10} ${top+2} ${cx-18} ${top-12} ${cx} ${top-12}C${cx+18} ${top-12} ${cx+hw+10} ${top+2} ${cx+hw+6} ${top+36}C${cx+hw+6} ${top+50} ${cx+hw+4} ${top+60} ${cx+hw} ${top+66}C${cx+hw+4} ${top+46} ${cx+hw} ${top+26} ${cx+hw-7} ${top+14}C${cx-6} ${top+24} ${cx-22} ${top+26} ${cx-28} ${top+15}C${cx-hw+8} ${top+28} ${cx-hw+3} ${top+46} ${cx-hw+2} ${top+66}C${cx-hw+5} ${top+60} ${cx-hw-6} ${top+50} ${cx-hw-6} ${top+36}Z`,
+  fringe:(cx,top,browY,hw)=>`C${cx+hw-3} ${top+14} ${cx+12} ${top+5} ${cx} ${top+6}C${cx-12} ${top+5} ${cx-hw+3} ${top+14} ${cx-hw} ${browY}`},
+ braids:{back:(cx,top,hw)=>`M${cx-hw-5} ${top+34}C${cx-hw-9} ${top+2} ${cx-18} ${top-11} ${cx} ${top-11}C${cx+18} ${top-11} ${cx+hw+9} ${top+2} ${cx+hw+5} ${top+34}C${cx+hw+5} ${top+52} ${cx+hw+2} ${top+64} ${cx+hw-1} ${top+72}C${cx+hw+4} ${top+50} ${cx+hw} ${top+26} ${cx+hw-8} ${top+14}C${cx-5} ${top+24} ${cx-21} ${top+26} ${cx-27} ${top+15}C${cx-hw+9} ${top+28} ${cx-hw+4} ${top+50} ${cx-hw+2} ${top+72}C${cx-hw+2} ${top+64} ${cx-hw-5} ${top+52} ${cx-hw-5} ${top+34}Z`,
+  fringe:(cx,top,browY,hw)=>`C${cx+hw-4} ${top+13} ${cx+12} ${top+6} ${cx} ${top+7}C${cx-12} ${top+6} ${cx-hw+4} ${top+13} ${cx-hw} ${browY}`,
+  extra:(cx,top)=>`<path d="M${cx-26} ${top+66}c-4 12-3 22 2 28" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M${cx+26} ${top+66}c4 12 3 22-2 28" stroke-width="7" stroke-linecap="round" fill="none"/>`},
+ ponytail:{back:'',fringe:(cx,top,browY,hw)=>`C${cx+hw-4} ${top+13} ${cx+12} ${top+6} ${cx} ${top+7}C${cx-12} ${top+6} ${cx-hw+4} ${top+13} ${cx-hw} ${browY}`,
+  extra:(cx,top)=>`<path d="M${cx+24} ${top+18}c9 10 12 26 8 42" stroke-width="9" stroke-linecap="round" fill="none"/>`},
+ afro:{back:(cx,top,hw)=>`M${cx-hw-14} ${top+38}C${cx-hw-22} ${top-2} ${cx-20} ${top-24} ${cx} ${top-24}C${cx+20} ${top-24} ${cx+hw+22} ${top-2} ${cx+hw+14} ${top+38}C${cx+hw+14} ${top+52} ${cx+hw+8} ${top+62} ${cx+hw+2} ${top+66}C${cx+hw+6} ${top+46} ${cx+hw} ${top+24} ${cx+hw-10} ${top+12}C${cx-6} ${top+22} ${cx-22} ${top+24} ${cx-30} ${top+13}C${cx-hw+10} ${top+26} ${cx-hw+4} ${top+46} ${cx-hw+2} ${top+66}C${cx-hw+6} ${top+62} ${cx-hw-14} ${top+52} ${cx-hw-14} ${top+38}Z`,
+  fringe:(cx,top,browY,hw)=>`C${cx+hw-2} ${top+14} ${cx+14} ${top+4} ${cx} ${top+5}C${cx-14} ${top+4} ${cx-hw+2} ${top+14} ${cx-hw} ${browY}`},
+ wrap:{back:'',fringe:()=>''}
+};
+const FEMALE=[['long',6],['bob',5],['braids',4],['bun',4],['curls',3],['afro',3],['ponytail',3],['wrap',2]];
+const MALE=[['crop',7],['side',5],['curls',3],['shaved',4],['bald',2],['afro',1]];
+
+function weighted(r,list){
+ const total=list.reduce((n,[,w])=>n+w,0);
+ let x=r()*total;
+ for(const [k,w] of list){x-=w;if(x<=0)return k;}
+ return list[0][0];
+}
+function beardStyle(r,age,gender){
+ if(gender!=='Male'||age<19)return 'none';
+ const roll=r();
+ if(age<24)return roll<.62?'none':roll<.9?'stubble':'goatee';
+ if(age<40)return roll<.42?'none':roll<.66?'stubble':roll<.84?'beard':roll<.93?'moustache':'goatee';
+ return roll<.2?'none':roll<.45?'stubble':roll<.72?'beard':roll<.85?'goatee':'moustache';
+}
+
+/* One person, drawn once, drawn the same every time. */
+function avatar(o={}){
+ const seed=o.seed||o.id||o.name||'person';
+ const r=rngOf(seed+(o.variant||''));
+ const pick=a=>a[Math.floor(r()*a.length)];
+ const gender=o.gender==='Male'?'Male':'Female';
+ const age=Math.max(3,Math.min(94,Math.round(Number(o.age)||32)));
+ const child=age<15,kid=age<19;
+ const skin=o.skin||pick(SKINS);
+ const skinDark=darken(skin,.16),skinLight=lighten(skin,.14);
+ let hair=pick(HAIRS.slice(0,9));
+ if(age>62&&r()<.72)hair=pick(['#8e8178','#b9b2ab','#a9a29a','#cfc9c2']);
+ else if(age>45&&r()<.3)hair=pick(['#6d5a52','#8e8178']);
+ const eye=pick(EYES),lips=pick(LIPS),cloth=pick(CLOTH);
+ const style=child?weighted(r,[['crop',6],['curls',4],['braids',3],['afro',3],['bob',2],['shaved',1]])
+  :weighted(r,gender==='Male'?MALE:FEMALE);
+ const look=HAIR_STYLES[style]||HAIR_STYLES.crop;
+ const beard=beardStyle(r,age,gender);
+ const glasses=age>40&&r()<.34||r()<.08;
+ const earring=gender==='Female'&&age>12&&r()<.55;
+ const wrap=style==='wrap';
+ const [bh,bs]=pick(BACKS);
+
+ const cx=60,halfW=child?22.5:gender==='Male'?25.6:24.2;
+ const top=child?29:kid?25:21,chinY=child?88:93,hh=chinY-top;
+ const eyeY=top+hh*.47,eyeDx=child?9.4:10.1,mouthY=chinY-hh*.25;
+ const browY=eyeY-(child?6:6.8);
+ const irisR=child?3.1:2.9;
+ const face=facePath(cx,top,chinY,halfW);
+
+ const collar=cloth;
+ const hw=halfW+1.4;
+ const defs=`<linearGradient id="bg${hash(seed)%9999}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${bh} ${bs}% 30%)"/><stop offset="1" stop-color="hsl(${bh} ${bs}% 17%)"/></linearGradient>`;
+ const bg=`<rect width="120" height="140" fill="url(#bg${hash(seed)%9999})"/><circle cx="88" cy="30" r="34" fill="#fff" opacity=".06"/>`;
+
+ const backHair=wrap?'':(typeof look.back==='function'?`<path d="${look.back(cx,top,hw)}" fill="${hair}"/>`:'');
+ const body=`<path d="M4 140C6 118 24 106 44 101L76 101C96 106 114 118 116 140Z" fill="${collar}"/>`+
+  `<path d="M44 101C50 108 54 112 60 112C66 112 70 108 76 101C70 116 66 122 60 122C54 122 50 116 44 101Z" fill="${darken(collar,.28)}"/>`+
+  `<path d="M52 104C54 112 56 116 60 118C64 116 66 112 68 104" fill="none" stroke="${lighten(collar,.22)}" stroke-width="1.4" opacity=".7"/>`;
+ const neck=`<path d="M${cx-9} ${chinY-10}h18v14c0 7-18 7-18 0z" fill="${skinDark}"/>`+
+  `<path d="M${cx-9} ${chinY-9}h18c0 5-4 8-9 8s-9-3-9-8Z" fill="${darken(skin,.26)}" opacity=".5"/>`;
+ const ears=`<ellipse cx="${cx-halfW-1}" cy="${eyeY+1}" rx="3.6" ry="5" fill="${skinDark}"/><ellipse cx="${cx+halfW+1}" cy="${eyeY+1}" rx="3.6" ry="5" fill="${skinDark}"/>`;
+ const head=`<path d="${face}" fill="${skin}"/>`+
+  `<path d="${face}" fill="none" stroke="${skinDark}" stroke-width=".8" opacity=".45"/>`+
+  `<ellipse cx="${cx-halfW*.55}" cy="${eyeY+9}" rx="7" ry="5" fill="${lighten(skin,.2)}" opacity=".3"/>`+
+  `<ellipse cx="${cx+halfW*.55}" cy="${eyeY+9}" rx="7" ry="5" fill="${lighten(skin,.2)}" opacity=".3"/>`;
+ const forehead=age>44?`<path d="M${cx-12} ${top+12}q12-5 24 0" fill="none" stroke="${skinDark}" stroke-width="1.2" opacity=".22"/>`:'';
+ const feetMarks=age>52?`<path d="M${cx-8} ${eyeY+11}q-2 5 2 7M${cx+8} ${eyeY+11}q2 5-2 7" fill="none" stroke="${skinDark}" stroke-width="1" opacity=".26"/>`:'';
+
+ const front=wrap?
+  `<path d="M${cx-hw} ${browY+2}C${cx-hw-4} ${top-2} ${cx-20} ${top-14} ${cx} ${top-14}C${cx+20} ${top-14} ${cx+hw+4} ${top-2} ${cx+hw} ${browY+2}C${cx+hw-4} ${top+8} ${cx+14} ${top+2} ${cx} ${top+3}C${cx-14} ${top+2} ${cx-hw+4} ${top+8} ${cx-hw} ${browY+2}Z" fill="${lighten(cloth,.34)}"/>`+
+  `<path d="M${cx-hw} ${browY+2}C${cx-hw-4} ${top-2} ${cx-20} ${top-14} ${cx} ${top-14}C${cx+20} ${top-14} ${cx+hw+4} ${top-2} ${cx+hw} ${browY+2}" fill="none" stroke="${darken(cloth,.24)}" stroke-width="1.5" opacity=".55"/>`
+  :(look.fringe?`<path d="M${cx-hw} ${browY}C${cx-hw} ${top-17} ${cx+hw} ${top-17} ${cx+hw} ${browY}${look.fringe(cx,top,browY,hw)}Z" fill="${hair}"${look.thin?' opacity=".88"':''}/>`:'')+
+   (look.extra&&look.extra!=='wrap'?`<g fill="${hair}" stroke="${hair}">${look.extra(cx,top,hw)}</g>`:'');
+
+ const brows=`<path d="M${cx-eyeDx-6} ${browY}q6-3.4 12-.6" fill="none" stroke="${hair}" stroke-width="${child?2:gender==='Male'?(age>45?3.2:2.8):2.2}" stroke-linecap="round" opacity=".92"/>`+
+  `<path d="M${cx+eyeDx-6} ${browY}q6-2.8 12 .6" fill="none" stroke="${hair}" stroke-width="${child?2:gender==='Male'?(age>45?3.2:2.8):2.2}" stroke-linecap="round" opacity=".92"/>`;
+ const eyesAt=(dx)=>{
+  const x=cx+dx;
+  return `<ellipse cx="${x}" cy="${eyeY}" rx="${child?6:6.2}" ry="${child?4.4:4}" fill="#fdf7f1"/>`+
+   `<circle cx="${x+(dx<0?-0.4:0.4)}" cy="${eyeY+.2}" r="${irisR}" fill="${eye}"/>`+
+   `<circle cx="${x+(dx<0?-0.4:0.4)}" cy="${eyeY+.2}" r="${irisR*.48}" fill="#1b1512"/>`+
+   `<circle cx="${x-1}" cy="${eyeY-1.1}" r=".9" fill="#fff" opacity=".9"/>`+
+   `<path d="M${x-7} ${eyeY-1.4}q7-4 14 0" fill="none" stroke="#2a211d" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>`+
+   (age>40?`<path d="M${x-6} ${eyeY+4}q6 2 12 0" fill="none" stroke="${skinDark}" stroke-width=".9" opacity=".35"/>`:'');
+ };
+ const eyes=eyesAt(-eyeDx)+eyesAt(eyeDx);
+ const nose=`<path d="M${cx-1.5} ${eyeY+3}q-2.4 8 .8 11.4q1.6 1.6 4 .6" fill="none" stroke="${skinDark}" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>`;
+ const mouth=child
+  ?`<path d="M${cx-6.5} ${mouthY}q6.5 6 13 0" fill="none" stroke="${lips}" stroke-width="2.6" stroke-linecap="round"/>`
+  :`<path d="M${cx-8} ${mouthY-1}q4-3 8-.6q4-2.4 8 .6q-8 5.4-16 0Z" fill="${lips}"/>`+
+   `<path d="M${cx-7} ${mouthY+1}q7 4.4 14 0" fill="none" stroke="${darken(lips,.24)}" stroke-width="1.2" opacity=".7"/>`;
+
+ let facial='';
+ if(beard!=='none'&&!wrap){
+  if(beard==='stubble')facial=`<path d="M${cx-halfW+2} ${eyeY+8}C${cx-halfW+4} ${chinY-4} ${cx-8} ${chinY+1} ${cx} ${chinY+1}C${cx+8} ${chinY+1} ${cx+halfW-4} ${chinY-4} ${cx+halfW-2} ${eyeY+8}C${cx+14} ${chinY-8} ${cx-14} ${chinY-8} ${cx-halfW+2} ${eyeY+8}Z" fill="${hair}" opacity=".22"/>`;
+  if(beard==='moustache')facial=`<path d="M${cx-9} ${mouthY-3.4}q9-4 18 0q-4 4.6-9 3.2q-5 1.4-9-3.2Z" fill="${hair}" opacity=".92"/>`;
+  if(beard==='goatee')facial=`<path d="M${cx-8} ${mouthY-3.4}q8-3.4 16 0q-3 3.6-8 2.6q-5 1-8-2.6Z" fill="${hair}" opacity=".92"/><path d="M${cx-7} ${mouthY+7}q7 5 14 0q-1 8-7 8.4q-6-.4-7-8.4Z" fill="${hair}" opacity=".9"/>`;
+  if(beard==='beard')facial=`<path d="M${cx-halfW+1} ${eyeY+7}C${cx-halfW+3} ${chinY-2} ${cx-10} ${chinY+2} ${cx} ${chinY+2}C${cx+10} ${chinY+2} ${cx+halfW-3} ${chinY-2} ${cx+halfW-1} ${eyeY+7}C${cx+15} ${chinY-6} ${cx-15} ${chinY-6} ${cx-halfW+1} ${eyeY+7}Z" fill="${hair}" opacity=".95"/><path d="M${cx-9} ${mouthY-3.6}q9-4 18 0q-4 4.8-9 3.4q-5 1.4-9-3.4Z" fill="${hair}"/>`;
+ }
+ const specs=glasses?`<g fill="none" stroke="#231c1a" stroke-width="1.8" opacity=".9"><rect x="${cx-eyeDx-8}" y="${eyeY-6.4}" width="16" height="12.4" rx="4.4"/><rect x="${cx+eyeDx-8}" y="${eyeY-6.4}" width="16" height="12.4" rx="4.4"/><path d="M${cx-eyeDx+8} ${eyeY-1}q${eyeDx*2-16} 0 ${(eyeDx*2-16)} 0"/><path d="M${cx-eyeDx-8} ${eyeY-3}h-5"/><path d="M${cx+eyeDx+8} ${eyeY-3}h5"/></g>`:'';
+ const jewel=earring?`<circle cx="${cx-halfW-1}" cy="${eyeY+6}" r="2" fill="#e6c37a"/><circle cx="${cx+halfW+1}" cy="${eyeY+6}" r="2" fill="#e6c37a"/>`:'';
+ const label=`Portrait of ${o.name?String(o.name):'a person'}${o.role?', '+o.role:''}`;
+
+ return `<svg class="tl-avatar" viewBox="0 0 120 140" role="img" aria-label="${esc(label)}"><defs>${defs}</defs>${bg}${backHair}${body}${neck}${ears}${head}${forehead}${feetMarks}${front}${brows}${eyes}${nose}${mouth}${facial}${specs}${jewel}</svg>`;
+}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* A name a person could have come from that country with, and a surname you can keep or drop. */
+function name(o={}){
+ const set=group(o.nation);
+ const gender=o.gender==='Male'?'Male':'Female';
+ const key=String(o.seed||o.name||Math.random().toString(36));
+ const list=set[gender==='Male'?'m':'f'];
+ const first=list[Math.abs(hash(key+':first'))%list.length];
+ const last=o.surname||set.last[Math.abs(hash(key+':last'))%set.last.length];
+ return {first,last,full:`${first} ${last}`};
+}
+function surnameOf(full){const parts=String(full||'').trim().split(/\s+/);return parts.length>1?parts[parts.length-1]:'';}
+function firstOf(full){const parts=String(full||'').trim().split(/\s+/);return parts[0]||'';}
+
+const api={avatar,name,surnameOf,firstOf,groups:GROUPS,cap};
+g.TLCharacters=api;
+if(typeof module!=='undefined')module.exports=api;
+})(typeof window==='undefined'?globalThis:window);
 
 ;
 /* ===== club-estate.js ===== */
@@ -31167,8 +31688,10 @@ function render(s,mode,ui={}){
   const button=(v,t)=>`<button data-life="personChoice" data-v="${e(v)}">${e(t)}</button>`;
   const dayText=day=>new Date(W.iso(day)+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const shortDay=day=>new Date(W.iso(day)+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+  const CH=g.TLCharacters;
+  const face=(name,id,age)=>CH?`<span class="tl-av" style="--av:40px">${CH.avatar({seed:'person:'+id,gender:'Male',age:age||27,name:name,role:'Footballer'})}</span>`:'';
   const ppl=Object.entries(s.people||{});
-  const scene=l?`<article class="org-agenda"><small>DISTRICT SIGHTING　/　 ${e(l.town)} · ${e(l.place)}</small><h3>${e(l.x.name)}</h3><p>${e(l.scene)}</p>${at&&mode==='district'?`${button('help|'+l.x.id,'Help now · '+W.money(l.cost))} ${button('promise|'+l.x.id,'Promise to return')} ${button('note|'+l.x.id,'Exchange names')}`:mode==='district'?'Visit before the end of this week.':at?`<p>You are at the ${e(l.place)}. Open the district to help now, promise to return, or exchange names.</p><button data-life="go" data-v="district">Open the district</button>`:`<p>Visit the ${e(l.place)} in ${e(l.town)} before the end of this week.</p><button data-life="go" data-v="district">Open the district</button>`}</article>`:'';
+  const scene=l?`<article class="org-agenda"><small>DISTRICT SIGHTING　/　 ${e(l.town)} · ${e(l.place)}</small><div class="tl-person">${face(l.x.name,l.x.id,l.x.age)}<h3>${e(l.x.name)}</h3></div><p>${e(l.scene)}</p>${at&&mode==='district'?`${button('help|'+l.x.id,'Help now · '+W.money(l.cost))} ${button('promise|'+l.x.id,'Promise to return')} ${button('note|'+l.x.id,'Exchange names')}`:mode==='district'?'Visit before the end of this week.':at?`<p>You are at the ${e(l.place)}. Open the district to help now, promise to return, or exchange names.</p><button data-life="go" data-v="district">Open the district</button>`:`<p>Visit the ${e(l.place)} in ${e(l.town)} before the end of this week.</p><button data-life="go" data-v="district">Open the district</button>`}</article>`:'';
   const records=ppl.filter(([,p])=>mode!=='district'||p.status==='Promised'&&p.place===d.place).reverse().map(([id,p])=>`<article class="org-agenda"><small>${e(p.town)}　 /　 ${e(p.until&&s.day>=p.until?'Back from trial':p.status)}</small><h3>${e(p.name)}</h3>${p.log.map(([day,text])=>`<p><small>${W.date(day)}</small> · ${e(text)}</p>`).join('')}${p.status==='Promised'?`<p>Return to ${e(p.place)} by ${W.date(p.due)} · ${W.money(p.cost)}</p>${mode==='district'&&s.day<=p.due?button('keep|'+id,'Keep promise'):''}`:''}${mode!=='district'&&W.pool.some(x=>x.id===id)?`<button data-league-player="${e(id)}">Player file </button>`:''}</article>`).join('');
   if(mode==='district')return (at?scene:'')+records;
   const rows=ppl.map(([id,p])=>{const [name,key]=statusOf(p),promised=p.status==='Promised',overdue=promised&&s.day>p.due;return {id,p,key,name,overdue,log:p.log||[]};}).reverse();
@@ -31182,7 +31705,7 @@ function render(s,mode,ui={}){
   const summary=`<section class="people-summary"><div><small>People in touch</small><b>${rows.length}</b><em>${rows.length===1?'One local contact':'Local contacts kept'}</em></div><div><small>Promises open</small><b>${open}</b><em>${late?`${late} past the date`:open?'Waiting on you':'Nothing owed'}</em></div><div><small>In your squad</small><b>${counts.squad}</b><em>${counts.trial?`${counts.trial} away on trial`:'From the district'}</em></div></section>`;
   const nav=`<nav class="people-nav" aria-label="Filter people by status">${opts.map(([k,label])=>`<button type="button" data-people-status="${k}" aria-pressed="${status===k}">${label}${counts[k]?`<small>${counts[k]}</small>`:''}</button>`).join('')}</nav>`;
   const placeNav=places.length>1?`<nav class="people-places" aria-label="Filter people by place"><button type="button" data-people-place="" aria-pressed="${!place}">Every place</button>${places.map(t=>`<button type="button" data-people-place="${e(t)}" aria-pressed="${place===t}">${e(t)}</button>`).join('')}</nav>`:'';
-  const card=r=>`<article class="person-card"><header><b>${e(r.p.name)}</b><span class="person-status person-status-${r.key}">${r.name}</span></header><p class="person-where">${e(r.p.town)} · ${e(r.p.place)}${r.p.trust?` · trust ${r.p.trust>0?'+':''}${r.p.trust}`:''}</p>${r.log.length?`<p class="person-last"><time datetime="${W.iso(r.log.at(-1)[0])}">${e(dayText(r.log.at(-1)[0]))}</time> · ${e(r.log.at(-1)[1])}</p>`:''}${r.p.status==='Promised'?`<p class="person-due${r.overdue?' person-due-late':''}">${r.overdue?`Past the date · was due ${e(shortDay(r.p.due))}`:`Back at the ${e(r.p.place)} by ${e(shortDay(r.p.due))} · ${W.money(r.p.cost)}`}</p>`:''}<footer>${W.pool.some(x=>x.id===r.id)?`<button data-league-player="${e(r.id)}">Player file</button>`:''}</footer></article>`;
+  const card=r=>`<article class="person-card"><header>${face(r.p.name,r.id,W.pool.find(x=>x.id===r.id)?.age)}<b>${e(r.p.name)}</b><span class="person-status person-status-${r.key}">${r.name}</span></header><p class="person-where">${e(r.p.town)} · ${e(r.p.place)}${r.p.trust?` · trust ${r.p.trust>0?'+':''}${r.p.trust}`:''}</p>${r.log.length?`<p class="person-last"><time datetime="${W.iso(r.log.at(-1)[0])}">${e(dayText(r.log.at(-1)[0]))}</time> · ${e(r.log.at(-1)[1])}</p>`:''}${r.p.status==='Promised'?`<p class="person-due${r.overdue?' person-due-late':''}">${r.overdue?`Past the date · was due ${e(shortDay(r.p.due))}`:`Back at the ${e(r.p.place)} by ${e(shortDay(r.p.due))} · ${W.money(r.p.cost)}`}</p>`:''}<footer>${W.pool.some(x=>x.id===r.id)?`<button data-league-player="${e(r.id)}">Player file</button>`:''}</footer></article>`;
   const list=shown.length?`<div class="people-list" data-wire-stream="people" data-wire-key="people:list" data-wire-size="12" data-wire-size-phone="8" data-wire-noun="contacts">${shown.map(card).join('')}</div>`:`<p class="people-none">${rows.length?'Nobody matches that filter. Choose Everyone to see the whole network.':'Your encounters will appear here once you meet someone in the district.'}</p>`;
   return `<section class="people-desk tl-flat"><header class="org-cover">${art('supporters')}<div><small>PERSONAL NETWORK</small><h2>People & promises</h2><p>${rows.length?`${rows.length} local contact${rows.length===1?'':'s'} · ${open?`${open} promise${open===1?'':'s'} open`:'no promise outstanding'}`:'Nobody in the book yet'}</p></div></header>${summary}${scene}${rows.length?`${nav}${placeNav}${list}`:'<article class="org-agenda"><small>THE DISTRICT</small><h3>Meet people face to face</h3><p>Walk the market, the ground or the supporters’ corner during the day. People keep the promises you make them.</p><button data-life="go" data-v="district">Open the district</button></article>'}<nav class="people-actions"><button data-life="go" data-v="connections">Open contacts notebook · ${(s.connections?.people||[]).length}</button><button data-life="go" data-v="district">Explore district</button></nav></section>`;
 }
@@ -31194,7 +31717,7 @@ const api={lead,act,review,render};g.TLPeople=api;if(typeof module!=='undefined'
 (function(g){'use strict';const D=g.TLData||require('./data'),F=g.TLFASeason||require('./fa-season'),Y=g.TLTurnover||require('./season-turnover');
 const date=d=>new Date(Date.UTC(2026,6,1+d)),year=d=>date(d).getUTCFullYear();
 function age(k,day){const b=date(k.born),t=date(day);return t.getUTCFullYear()-b.getUTCFullYear()-Number(t.getUTCMonth()*32+t.getUTCDate()<b.getUTCMonth()*32+b.getUTCDate());}
-function child(s,i,sex,born){const id=s.id+':child:'+i,r=D.mulberry32(D.seedFor(id)),names=(sex==='Girl'?'Ama Inés Noa Elia Lina Sora Amara Nia':'Kofi Ari Emil Luca Niko Tari Joël Ren').split(' '),name=names[(i+Math.floor(r()*names.length))%names.length]+' '+s.profile.name.trim().split(/\s+/).at(-1),interest=['football','design','mechanics','science'][Math.floor(r()*4)];return {id,name,sex,born:born??-Math.floor(r()*365*(1+Math.max(0,Math.min(16,s.profile.age-18)))),interest,path:'Growing up',support:[],notes:[]};}
+function child(s,i,sex,born){const id=s.id+':child:'+i,r=D.mulberry32(D.seedFor(id)),names=(sex==='Girl'?'Ama Inés Noa Elia Lina Sora Amara Nia':'Kofi Ari Emil Luca Niko Tari Joël Ren').split(' '),made=(s.profile.family&&s.profile.family.kids||[])[i],name=(made&&made.name)||names[(i+Math.floor(r()*names.length))%names.length]+' '+s.profile.name.trim().split(/\s+/).at(-1),interest=['football','design','mechanics','science'][Math.floor(r()*4)];return {id,name,sex,born:born??-Math.floor(r()*365*(1+Math.max(0,Math.min(16,s.profile.age-18)))),interest,path:'Growing up',support:[],notes:[],avatarSeed:(made&&made.seed&&made.seed+':'+(made.v||0))||(s.profile.name||'manager')+':kid'+i};}
 function read(s){return s.familyLife||{home:'cousin',owned:null,building:null,kids:(s.profile.children||[]).map((sex,i)=>child(s,i,sex)),news:[]};}
 const get=s=>s.familyLife||=read(s),cost=(s,n)=>F.rate(s,s.profile.nation,n),titles={cousin:'Your cousin’s spare room',studio:'Rented studio',flat:'Rented family flat',owned:'Your own home'},rents={studio:320,flat:680};
 function note(s,f,text){f.news.unshift({day:s.day,text});f.news.length=Math.min(f.news.length,80);s.mail.unshift({day:s.day,from:'Family & home',topic:'household',text});}
@@ -31207,7 +31730,8 @@ function settle(s,event){const f=get(s);if(event.kind==='homeRent'&&f.home===eve
 function applyNames(s,players){for(const k of s.familyLife?.kids||[]){if(!k.player)continue;const p=players.find(x=>x.id===k.player);if(p)p.name=k.name;}}
 function intake(s,result,y){const f=get(s),used=new Set();for(const k of f.kids){const a=age(k,s.day);if(k.player||k.adult||a<16)continue;const football=k.support.filter(t=>t.kind==='club').length,chance=(k.interest==='football'?58:10)+Math.min(24,football*8);if(a<=18&&D.seedFor(k.id+':trial:'+y)%100<chance){/* A youth place is a place in the club's academy, not a birth year: any 16-18 slot in the nation will do. */
 const slot=result.intake.find(p=>p.club&&p.nation===s.profile.nation&&p.age>=16&&p.age<=18&&!used.has(p.id));if(slot){used.add(slot.id);k.player=slot.id;k.path='Signed by '+slot.club;slot.name=k.name;note(s,f,k.name+' earned an academy place at '+slot.club+'.');continue;}}if(a>=18){k.adult=true;k.path=k.support.some(t=>t.kind==='learning')&&k.interest==='football'?'Sports science studies':({design:'Design apprenticeship',mechanics:'Workshop apprenticeship',science:'Further education',football:'Community coaching'})[k.interest];note(s,f,k.name+' chose '+k.path.toLowerCase()+'.');}else k.path=k.interest==='football'||football?'Training and school':'Continuing at school';}}
-function render(s){const f=read(s),W=g.TLManagerLife,{esc:e}=g.TLClubUI,m=n=>W.money(cost(s,n)),btn=(cmd,v,t)=>`<button data-life="${cmd}" data-v="${e(v)}">${t}</button>`,arrival=s.plans.find(x=>x.kind==='familyArrival');return `<header class="org-cover family-street"><div><small>HOME ADDRESS　 /　 ${e(s.profile.nation)}</small><h2>${e(titles[f.home])}</h2></div></header><article class="org-agenda"><small>HOUSING OFFICE</small><h3>Your keys</h3><p>Rent covers 28 days and renews from your personal wallet. If you cannot renew, your cousin’s room is always free.</p>${['cousin','studio','flat'].filter(k=>k!==f.home).map(k=>btn('homeMove',k,k==='cousin'?'Stay with cousin · free':`${titles[k]} · ${m(rents[k])}`)).join(' ')}${f.owned?`<p>${e(f.owned)} · owned outright ${f.home==='owned'?'':btn('homeMove','owned','Move in')}</p>`:f.building?`<p>Construction underway · handover ${W.date(f.building)}</p>`:`<p>${btn('homeProperty','buy','Buy townhouse · '+m(95000))} ${btn('homeProperty','build','Build house · '+m(72000)+' / 90 days')}</p>`}</article><article class="org-agenda"><small>NEXT GENERATION</small><h3>Family paths</h3>${arrival?`<p>Expected arrival · ${W.date(arrival.due)}</p>`:s.profile.marital==='Married'?btn('familyGrow','','Discuss growing the family'):''}${f.kids.map((k,i)=>{const a=age(k,s.day);return `<section><h3>${e(k.name)}</h3><p>Age ${a} · ${a<6?'Early years':e(k.interest)} · ${e(k.path)}${k.mother?' · Co-parent: '+e(k.mother.name):''}</p>${k.player&&W.pool.some(p=>p.id===k.player)?`<button data-league-player="${e(k.player)}">Player file </button>`:''}${a>=6&&a<18&&!k.support.some(x=>x.year===Y.season(s.day))?`${btn('childSupport',i+':club','Support football · '+m(120))} ${btn('childSupport',i+':learning','Fund workshop · '+m(85))}`:''}${k.notes.length?`<p>${e(k.notes.at(-1))}</p>`:''}</section>`}).join('')||'<p>No children in this household yet.</p>'}</article>${f.news.length?`<details open class="org-agenda"><summary>Family milestones</summary>${f.news.map(n=>`<p>${W.date(n.day)} · ${e(n.text)}</p>`).join('')}</details>`:''}`;}
+function render(s){const f=read(s),W=g.TLManagerLife,{esc:e}=g.TLClubUI,m=n=>W.money(cost(s,n)),btn=(cmd,v,t)=>`<button data-life="${cmd}" data-v="${e(v)}">${t}</button>`,arrival=s.plans.find(x=>x.kind==='familyArrival');return `<header class="org-cover family-street"><div><small>HOME ADDRESS　 /　 ${e(s.profile.nation)}</small><h2>${e(titles[f.home])}</h2></div></header><article class="org-agenda"><small>HOUSING OFFICE</small><h3>Your keys</h3><p>Rent covers 28 days and renews from your personal wallet. If you cannot renew, your cousin’s room is always free.</p>${['cousin','studio','flat'].filter(k=>k!==f.home).map(k=>btn('homeMove',k,k==='cousin'?'Stay with cousin · free':`${titles[k]} · ${m(rents[k])}`)).join(' ')}${f.owned?`<p>${e(f.owned)} · owned outright ${f.home==='owned'?'':btn('homeMove','owned','Move in')}</p>`:f.building?`<p>Construction underway · handover ${W.date(f.building)}</p>`:`<p>${btn('homeProperty','buy','Buy townhouse · '+m(95000))} ${btn('homeProperty','build','Build house · '+m(72000)+' / 90 days')}</p>`}</article><article class="org-agenda"><small>NEXT GENERATION</small><h3>Family paths</h3>${arrival?`<p>Expected arrival · ${W.date(arrival.due)}</p>`:s.profile.marital==='Married'?btn('familyGrow','','Discuss growing the family'):''}${f.kids.map((k,i)=>{const a=age(k,s.day);const svg=g.TLCharacters?g.TLCharacters.avatar({seed:k.avatarSeed||(s.profile.name||'manager')+':kid'+i,gender:k.sex==='Boy'?'Male':'Female',age:a,name:k.name,role:'Child'}):'';
+return `<section><div class="tl-person">${svg?`<span class="tl-av" style="--av:44px">${svg}</span>`:''}<h3>${e(k.name)}</h3></div><p>Age ${a} · ${a<6?'Early years':e(k.interest)} · ${e(k.path)}${k.mother?' · Co-parent: '+e(k.mother.name):''}</p>${k.player&&W.pool.some(p=>p.id===k.player)?`<button data-league-player="${e(k.player)}">Player file </button>`:''}${a>=6&&a<18&&!k.support.some(x=>x.year===Y.season(s.day))?`${btn('childSupport',i+':club','Support football · '+m(120))} ${btn('childSupport',i+':learning','Fund workshop · '+m(85))}`:''}${k.notes.length?`<p>${e(k.notes.at(-1))}</p>`:''}</section>`}).join('')||'<p>No children in this household yet.</p>'}</article>${f.news.length?`<details open class="org-agenda"><summary>Family milestones</summary>${f.news.map(n=>`<p>${W.date(n.day)} · ${e(n.text)}</p>`).join('')}</details>`:''}`;}
 const api={read,titles,age,act,settle,applyNames,intake,render};g.TLFamilyPaths=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
 
 ;
@@ -31216,7 +31740,10 @@ const api={read,titles,age,act,settle,applyNames,intake,render};g.TLFamilyPaths=
 (function(g){'use strict';const D=g.TLData||require('./data');
 const traits=['Patient and private','Quick-witted and outspoken','Practical and observant','Ambitious and sociable'];
 function details(s,p){const r=D.mulberry32(D.seedFor(s.id+':circle:'+p.id));const pick=xs=>xs[Math.floor(r()*xs.length)];return {trait:pick(traits),means:pick(['getting by','comfortably off','wealthy']),link:pick(['','', 'supporters’ chair','sports editor','civic organiser']),interest:pick(['the project','a quiet life together','the spotlight','financial security'])};}
-function portrait(s,p){const r=D.mulberry32(D.seedFor(s.id+':portrait:'+p.id)),pick=xs=>xs[Math.floor(r()*xs.length)],skin=pick(['#663f32','#925b42','#ba8060','#e0aa86','#f2c6ab']),hair=pick(['#291e23','#51352d','#783f31','#332b32']),hue=Math.floor(r()*360),style=Math.floor(r()*3);return `<svg viewBox="0 0 100 112" role="img" aria-label="Portrait of a local woman"><rect width="100" height="112" rx="16" fill="hsl(${hue} 26% 29%)"/><circle cx="72" cy="30" r="40" fill="#fff" opacity=".08"/><path d="M19 88Q13 17 49 15Q86 12 82 89Z" fill="${hair}"/><path d="M8 112Q11 85 40 82L61 82Q88 85 93 112" fill="hsl(${(hue+75)%360} 46% 42%)"/><path d="M41 69h18v14l-9 12-10-12Z" fill="${skin}"/><path d="M27 46Q27 22 50 23Q75 22 74 49L69 65Q59 81 49 80Q34 77 29 62Z" fill="${skin}"/><path d="${['M24 51Q18 10 55 16Q80 16 77 43Q57 42 49 27Q40 43 24 51Z','M24 52Q19 15 52 15Q85 17 76 53L65 34Q47 44 29 37Z','M23 49Q16 35 25 26Q24 15 37 15Q44 4 55 13Q71 8 74 21Q85 22 80 41Q59 40 52 29Q42 44 23 49Z'][style]}" fill="${hair}"/><g stroke="#382629" stroke-linecap="round" fill="none"><path d="M33 47q5-3 10-1m13 0q5-2 10 1M34 51q4 3 8 0m15 0q4 3 8 0"/><path d="M50 52l-2 9 4 1" opacity=".5"/><path d="M43 68q7 5 14-1" stroke="#944e4e"/></g><g fill="#f4d28a"><circle cx="28" cy="61" r="2"/><circle cx="72" cy="61" r="2"/></g></svg>`;}
+function portrait(s,p){
+ const C=g.TLCharacters;
+ if(C)return C.avatar({seed:p.avatarSeed||(s.id+':portrait:'+p.id),gender:p.gender,age:p.age,name:p.name,role:p.work});
+ const r=D.mulberry32(D.seedFor(s.id+':portrait:'+p.id)),pick=xs=>xs[Math.floor(r()*xs.length)],skin=pick(['#663f32','#925b42','#ba8060','#e0aa86','#f2c6ab']),hair=pick(['#291e23','#51352d','#783f31','#332b32']),hue=Math.floor(r()*360),style=Math.floor(r()*3);return `<svg viewBox="0 0 100 112" role="img" aria-label="Portrait of a local woman"><rect width="100" height="112" rx="16" fill="hsl(${hue} 26% 29%)"/><circle cx="72" cy="30" r="40" fill="#fff" opacity=".08"/><path d="M19 88Q13 17 49 15Q86 12 82 89Z" fill="${hair}"/><path d="M8 112Q11 85 40 82L61 82Q88 85 93 112" fill="hsl(${(hue+75)%360} 46% 42%)"/><path d="M41 69h18v14l-9 12-10-12Z" fill="${skin}"/><path d="M27 46Q27 22 50 23Q75 22 74 49L69 65Q59 81 49 80Q34 77 29 62Z" fill="${skin}"/><path d="${['M24 51Q18 10 55 16Q80 16 77 43Q57 42 49 27Q40 43 24 51Z','M24 52Q19 15 52 15Q85 17 76 53L65 34Q47 44 29 37Z','M23 49Q16 35 25 26Q24 15 37 15Q44 4 55 13Q71 8 74 21Q85 22 80 41Q59 40 52 29Q42 44 23 49Z'][style]}" fill="${hair}"/><g stroke="#382629" stroke-linecap="round" fill="none"><path d="M33 47q5-3 10-1m13 0q5-2 10 1M34 51q4 3 8 0m15 0q4 3 8 0"/><path d="M50 52l-2 9 4 1" opacity=".5"/><path d="M43 68q7 5 14-1" stroke="#944e4e"/></g><g fill="#f4d28a"><circle cx="28" cy="61" r="2"/><circle cx="72" cy="61" r="2"/></g></svg>`;}
 const lines={'the project':'“I’d rather see the training ground than the VIP box. What are you building?”','a quiet life together':'“Can we keep one evening for ourselves, even if the club takes off?”','the spotlight':'“If the cameras are coming, save me a place beside you.”','financial security':'“I need to know we could build a stable life. Do you have a plan beyond football?”'};
 function president(s){const c=(g.TLMeridian||require('./meridian')).countries.find(c=>c.name===s.profile.nation);if(!c)return 'the president';const key=s.id+':'+c.code,term=Math.floor((s.day+D.seedFor(key)%28)/1460),pick=(k,x)=>x[(D.seedFor(k)>>>0)%x.length];return 'President '+pick(key+term+'first',['Imani','Ari','Mara','Sena','Ren'])+' '+pick(key+term+'last',['Arden','Mensah','Soro','Varela','Novak','Bell']);}
 function network(s){const n=s.connections||=( {people:[],countries:[],history:[],credibility:0});n.people||=[];n.countries||=[];n.history||=[];n.credibility||=0;return n;}
@@ -31395,24 +31922,38 @@ g.TLAmbitions=api;if(typeof module!=='undefined')module.exports=api;})(typeof wi
 (function(g){'use strict';
 const showMoney=n=>(g.TLLuma||require('./luma')).format(n);const D=g.TLData||require('./data'),F=g.TLFASeason||require('./fa-season'),District=g.TLDistrictLife||require('./district-life');
 const Circle=g.TLDistrictCircle||require('./district-circle');
+const CH=g.TLCharacters||(()=>{try{return require('./characters')}catch{return null}})();
 const Ambitions=g.TLAmbitions||require('./ambitions');
 const names=['Amara','Lucia','Maya','Imani','Nora','Aria','Inés','Naomi','Elena','Sofia','Talia','Mara'],last=['Soro','Bell','Keita','Marin','Ito','Varela','Mensah','Novak','Rivas','Neri','Arden','Costa'];
 function person(s,i){const r=D.mulberry32(D.seedFor(s.id+':household:'+i));return {gender:'Female',id:'h'+i,name:names[Math.floor(r()*names.length)]+' '+last[Math.floor(r()*last.length)],age:Math.max(18,Math.min(90,s.profile.age-4+Math.floor(r()*9))),work:['Schoolteacher','Market trader','Physiotherapist','Illustrator'][Math.floor(r()*4)],ready:3+Math.floor(r()*3)};}
-function initial(s){const married=s.profile.marital==='Married';return {partner:married?person(s,0):null,stage:married?'Married':'Single',trust:married?5:0,dates:0,index:married?1:0,lastTogether:s.day,reserve:0,log:[],former:[]};}
+/* A manager who filled in the creation form arrives with a name and a face. The household keeps
+   that person rather than inventing a different wife on the first save. */
+function spouseOf(s){
+ const made=s.profile.family&&s.profile.family.spouse;
+ if(!made||!made.name)return person(s,0);
+ const r=D.mulberry32(D.seedFor(s.id+':household:spouse'));
+ return {gender:made.gender||'Female',id:'h0',name:made.name,age:Math.max(18,Math.min(90,Number(made.age)||s.profile.age-2)),
+  work:['Schoolteacher','Market trader','Physiotherapist','Illustrator'][Math.floor(r()*4)],ready:3+Math.floor(r()*3),made:true,v:Number(made.v)||0,
+  avatarSeed:(s.profile.name||'manager')+':spouse:'+(Number(made.v)||0)};
+}
+function initial(s){const married=s.profile.marital==='Married';return {partner:married?spouseOf(s):null,stage:married?'Married':'Single',trust:married?5:0,dates:0,index:married?1:0,lastTogether:s.day,reserve:0,log:[],former:[]};}
 const read=s=>s.household||initial(s),get=s=>s.household||=initial(s),weekly=s=>Math.round(F.rate(s,s.profile.nation,25+5*s.profile.children.length)*Ambitions.homeFactor(s.profile.circumstances));
+/* The spouse is whoever the manager named on the creation form, so the partner is not always 'she'. */
+const her=p=>p&&p.gender==='Male'?'his':'her';
+const she=p=>p&&p.gender==='Male'?'he':'she';
 function remember(s,h,text){h.log.unshift({day:s.day,text});h.log.length=Math.min(80,h.log.length);s.activity=text;}
 function mail(s,from,text){s.mail.unshift({day:s.day,from,text,topic:'household'});}
 function end(s,h){h.former.push({...h.partner,ended:s.day,stage:h.stage});remember(s,h,'Parted ways with '+h.partner.name+'.');const cancelled=s.plans.filter(p=>p.partnerId===h.partner.id&&p.kind==='diary'&&p.id==='date');s.cash+=20*cancelled.length;s.plans=s.plans.filter(p=>p.partnerId!==h.partner.id);h.partner=null;h.stage=s.profile.marital='Single';h.trust=0;h.dates=0;}
 const settings={cafe:['Supporters’ corner','At the next table, someone folds a match programme and pulls out an empty chair.'],market:['Market exchange','As the stallholders pack away a delivery, someone offers to share the shade.'],ground:['Community ground','The last training ball rolls out. A spectator returns it and stays by the rail.']};
 const lives=['My dad chairs the local supporters’ association. I come here for the people, not his introductions.','I moved here for work. These days I know the regulars by their voices before I see them.','I grew up two streets away. My sister and I still come back for the weekend matches.'];
 function encounter(s){const h=get(s),d=District.state(s);if(!settings[d.place]||s.trip||s.legacy?.exit||h.partner||h.scene||d.hour<9||d.hour>=19||h.metDay===s.day)return false;const p=person(s,h.index++),seed=D.seedFor(s.id+p.id);h.metDay=s.day;h.scene={p,place:d.place,day:s.day,hour:d.hour,bio:Circle.details(s,p).link?`I know the ${Circle.details(s,p).link} through my work. But what brought you here today?`:lives[1+seed%2],casual:seed%3!==0,step:'hello'};remember(s,h,`Met ${p.name}, ${p.age}, at ${settings[d.place][0]} at ${d.hour}:00. ${p.work}.`);return true;}
-function finishScene(s,h,choice){const x=h.scene,p=x.p,where=settings[x.place][0];if(choice==='bye'){remember(s,h,`Said goodbye to ${p.name} at ${where}. No numbers exchanged.`);}else if(choice==='friend'){(h.contacts||=[]).push({...p,metDay:s.day});const {reputation:r}=Circle.exchange(s,p,where);remember(s,h,`Exchanged professional contacts with ${p.name}. Your current public standing is ${Circle.tier(r.score)} (${r.score}/100); stronger local trust and a club following open deeper introductions.`);}else if(['casual','casualRisk'].includes(choice)){remember(s,h,x.casual?`You and ${p.name} chose a one-time hookup after meeting at ${where}. Neither asked for a relationship.`:`${p.name} declined a casual encounter. You respected her choice and parted on friendly terms.`);if(choice==='casualRisk'&&x.casual&&canConceive(s,p)&&D.seedFor(s.id+p.id+':pregnancy:'+s.day)%4===0){(h.pregnancies||=[]).push({mother:{id:p.id,name:p.name},news:s.day+21,due:s.day+270});}}else{h.partner={...p,met:{day:x.day,hour:x.hour,place:where,bio:x.bio,topic:x.topic}};h.stage='Acquaintances';h.trust=1;h.dates=0;h.since=h.lastTogether=s.day;h.retry=0;delete h.warned;remember(s,h,`After talking about ${x.topic} at ${where}, you and ${p.name} chose to exchange numbers. You are not dating.`);mail(s,p.name,`Good meeting you at ${where}. Send me a message in Household, or pick a date in the calendar if you’d like to meet again.`);}h.recap={title:choice==='friend'?'Professional connection':choice==='numbers'?'New contact':['casual','casualRisk'].includes(choice)&&x.casual?'One night, no commitment':'A passing encounter',text:s.activity,contact:choice==='numbers'};delete h.scene;}
+function finishScene(s,h,choice){const x=h.scene,p=x.p,where=settings[x.place][0];if(choice==='bye'){remember(s,h,`Said goodbye to ${p.name} at ${where}. No numbers exchanged.`);}else if(choice==='friend'){(h.contacts||=[]).push({...p,metDay:s.day});const {reputation:r}=Circle.exchange(s,p,where);remember(s,h,`Exchanged professional contacts with ${p.name}. Your current public standing is ${Circle.tier(r.score)} (${r.score}/100); stronger local trust and a club following open deeper introductions.`);}else if(['casual','casualRisk'].includes(choice)){remember(s,h,x.casual?`You and ${p.name} chose a one-time hookup after meeting at ${where}. Neither asked for a relationship.`:`${p.name} declined a casual encounter. You respected ${her(p)} choice and parted on friendly terms.`);if(choice==='casualRisk'&&x.casual&&canConceive(s,p)&&D.seedFor(s.id+p.id+':pregnancy:'+s.day)%4===0){(h.pregnancies||=[]).push({mother:{id:p.id,name:p.name},news:s.day+21,due:s.day+270});}}else{h.partner={...p,met:{day:x.day,hour:x.hour,place:where,bio:x.bio,topic:x.topic}};h.stage='Acquaintances';h.trust=1;h.dates=0;h.since=h.lastTogether=s.day;h.retry=0;delete h.warned;remember(s,h,`After talking about ${x.topic} at ${where}, you and ${p.name} chose to exchange numbers. You are not dating.`);mail(s,p.name,`Good meeting you at ${where}. Send me a message in Household, or pick a date in the calendar if you’d like to meet again.`);}h.recap={title:choice==='friend'?'Professional connection':choice==='numbers'?'New contact':['casual','casualRisk'].includes(choice)&&x.casual?'One night, no commitment':'A passing encounter',text:s.activity,contact:choice==='numbers'};delete h.scene;}
 function canConceive(s,p){return s.profile.gender==='Male'&&p.age<=45&&s.profile.children.length<12&&!s.plans.some(q=>q.kind==='familyArrival')&&!s.household?.pregnancies?.some(q=>!q.delivered);}
-function sceneView(s){const h=s.household,x=h?.scene;if(!x){if(!h?.recap)return '';const e=g.TLClubUI.esc;return `<small>PERSONAL JOURNAL</small><h2>${e(h.recap.title)}</h2><p>${e(h.recap.text)}</p>${h.recap.contact?'<p>Household is where you can send a message, arrange a date, or decide whether to become exclusive.</p><button data-scene="contact">Open Household</button>':''} <button data-scene="close">Back to my day</button>`;}const e=g.TLClubUI.esc,p=x.p,choice=(v,l)=>`<button type="button" data-scene="${v}">${l}</button>`,talk=x.step==='talk';return `<small>${e(settings[x.place][0])} · ${g.TLManagerLife.date(x.day)} · ${x.hour}:00</small><header class="encounter-person"><span>${Circle.portrait(s,p)}</span><div><h2>${e(p.name)}</h2><small>Personal introduction · She/her</small></div></header><p>${p.age} years old · ${e(p.work)} · ${e(Circle.details(s,p).trait)}</p><p>${talk?e(x.topic==='life in town'?x.bio:`I work as a ${p.work.toLowerCase()}. My favourite part is knowing the people I see again next week.`):e(settings[x.place][1])}</p><p>${talk?(x.casual?'“I’ve enjoyed this. We could stay in touch, or keep this as just tonight.”':'“I’d like to get to know you slowly. I’m not looking for a hookup.”'):`“Hi, I’m ${e(p.name.split(' ')[0])}. Mind if I join you? I’d like to get to know you.”`}</p><small>${talk?'Choose what this connection means to you.':'A conversation, not a date. You can keep this professional.'}</small><div class="org-actions">${talk?choice('friend','Keep it professional')+choice('numbers','Exchange numbers · get to know her')+choice('casual','Ask about one night · no pregnancy')+(x.casual&&canConceive(s,p)?choice('casualRisk','One night · pregnancy possible'):''):choice('life','Ask about life in town · 1h')+choice('work','Ask about work · 1h')}${choice('bye','Say goodbye')}</div>`;}
+function sceneView(s){const h=s.household,x=h?.scene;if(!x){if(!h?.recap)return '';const e=g.TLClubUI.esc;return `<small>PERSONAL JOURNAL</small><h2>${e(h.recap.title)}</h2><p>${e(h.recap.text)}</p>${h.recap.contact?'<p>Household is where you can send a message, arrange a date, or decide whether to become exclusive.</p><button data-scene="contact">Open Household</button>':''} <button data-scene="close">Back to my day</button>`;}const e=g.TLClubUI.esc,p=x.p,choice=(v,l)=>`<button type="button" data-scene="${v}">${l}</button>`,talk=x.step==='talk';return `<small>${e(settings[x.place][0])} · ${g.TLManagerLife.date(x.day)} · ${x.hour}:00</small><header class="encounter-person"><span>${Circle.portrait(s,p)}</span><div><h2>${e(p.name)}</h2><small>${p.gender==='Male'?'Personal introduction · He/him':'Personal introduction · She/her'}</small></div></header><p>${p.age} years old · ${e(p.work)} · ${e(Circle.details(s,p).trait)}</p><p>${talk?e(x.topic==='life in town'?x.bio:`I work as a ${p.work.toLowerCase()}. My favourite part is knowing the people I see again next week.`):e(settings[x.place][1])}</p><p>${talk?(x.casual?'“I’ve enjoyed this. We could stay in touch, or keep this as just tonight.”':'“I’d like to get to know you slowly. I’m not looking for a hookup.”'):`“Hi, I’m ${e(p.name.split(' ')[0])}. Mind if I join you? I’d like to get to know you.”`}</p><small>${talk?'Choose what this connection means to you.':'A conversation, not a date. You can keep this professional.'}</small><div class="org-actions">${talk?choice('friend','Keep it professional')+choice('numbers','Exchange numbers · get to know her')+choice('casual','Ask about one night · no pregnancy')+(x.casual&&canConceive(s,p)?choice('casualRisk','One night · pregnancy possible'):''):choice('life','Ask about life in town · 1h')+choice('work','Ask about work · 1h')}${choice('bye','Say goodbye')}</div>`;}
 function act(s,cmd,v){const h=get(s),d=District.state(s),check=(ok,msg)=>{if(!ok)throw Error(msg);};switch(cmd){case 'houseMeet':check(h.scene||encounter(s),'Try a daytime visit to the market, ground or Supporters’ corner another day.');break;
 case 'houseScene':{if(['close','contact'].includes(v)&&h.recap){delete h.recap;break;}const x=h.scene;check(x&&['life','work','friend','numbers','casual','casualRisk','bye'].includes(v),'No such encounter choice.');if(v==='bye'){finishScene(s,h,v);break;}if(x.step==='hello'){check(['life','work'].includes(v),'Introduce yourself first.');x.topic=v==='life'?'life in town':'work';x.step='talk';s.districtLife.hour++;remember(s,h,`Talked with ${x.p.name} about ${x.topic}.`);}else{check(['friend','numbers','casual','casualRisk'].includes(v),'Choose how to leave things.');finishScene(s,h,v);}break;}
 case 'houseIntro':{const contact=[...(h.contacts||[]),h.partner].find(x=>x&&x.id===v);check(contact,'Meet this contact first.');const intro=Circle.step(s,h,contact,(from,text)=>mail(s,from,text));remember(s,h,intro.text);mail(s,intro.contact,intro.text);break;}
-case 'houseBacking':{const p=h.partner;check(p&&h.trust>=5&&h.stage!=='Acquaintances'&&!p.backing,'Build a trusted relationship first.');const info=Circle.details(s,p);p.backing=true;const gift=info.means==='wealthy'&&info.interest==='the project'?F.rate(s,s.profile.nation,1000):0;if(gift)h.reserve+=gift;remember(s,h,gift?`${p.name} put ${showMoney(gift)} of her own savings into your household reserve to support the project.`:`${p.name}: ${Circle.lines[info.interest]} No money changed hands.`);mail(s,p.name,s.activity);break;}
+case 'houseBacking':{const p=h.partner;check(p&&h.trust>=5&&h.stage!=='Acquaintances'&&!p.backing,'Build a trusted relationship first.');const info=Circle.details(s,p);p.backing=true;const gift=info.means==='wealthy'&&info.interest==='the project'?F.rate(s,s.profile.nation,1000):0;if(gift)h.reserve+=gift;remember(s,h,gift?`${p.name} put ${showMoney(gift)} of ${her(p)} own savings into your household reserve to support the project.`:`${p.name}: ${Circle.lines[info.interest]} No money changed hands.`);mail(s,p.name,s.activity);break;}
 case 'houseText':check(h.partner&&h.textDay!==s.day,'You already checked in today.');h.textDay=h.lastTogether=s.day;h.trust=Math.min(10,h.trust+1);delete h.warned;remember(s,h,`Checked in with ${h.partner.name}. ${Circle.lines[Circle.details(s,h.partner).interest]}`);break;
 case 'houseCommit':check(h.partner&&['Acquaintances','Dating'].includes(h.stage)&&s.day>=(h.retry||0),'Give the conversation more time.');if(h.stage==='Acquaintances'&&h.dates>=2&&h.trust>=3){h.stage='Dating';remember(s,h,'You and '+h.partner.name+' agreed to date exclusively.');}else if(h.stage==='Dating'&&h.dates>=h.partner.ready&&h.trust>=5&&s.day-h.since>=28){h.stage=s.profile.marital='Married';remember(s,h,'Married '+h.partner.name+'.');}else{h.retry=s.day+7;remember(s,h,h.partner.name+' wants more time together.');}mail(s,h.partner.name,s.activity);break;
 case 'houseEnd':check(h.partner,'No current relationship.');end(s,h);break;
@@ -31440,8 +31981,8 @@ function strain(s){const h=s.household;if(!h)return QUIET;const n=weekly(s),out=
  if(h.misses)out.push({key:'bills',label:'Essentials unpaid',detail:`${h.misses} week${h.misses===1?'':'s'} short of ${showMoney(n)}`,weight:Math.min(4,h.misses*2)});
  if(h.billDay!=null&&h.reserve<n)out.push({key:'reserve',label:'The household account is thinner than the next bill',detail:`${showMoney(h.reserve)} set aside for a ${showMoney(n)} week`,weight:1});
  if((s.cash||0)<n)out.push({key:'wallet',label:'No slack in your own pocket',detail:`${showMoney(s.cash||0)} in your wallet`,weight:1});
- if(p&&h.trust<=3)out.push({key:'partner',label:`${p.name} is keeping score`,detail:`Trust ${h.trust} of 10${h.warned?' · she has said it once already':''}`,weight:h.warned?2:1});
- else if(p&&s.day-(h.lastTogether??s.day)>=21)out.push({key:'time',label:'Three weeks without making time for her',detail:`Last time together ${dateOf(h.lastTogether)}`,weight:1});
+ if(p&&h.trust<=3)out.push({key:'partner',label:`${p.name} is keeping score`,detail:`Trust ${h.trust} of 10${h.warned?` · ${she(p)} has said it once already`:''}`,weight:h.warned?2:1});
+ else if(p&&s.day-(h.lastTogether??s.day)>=21)out.push({key:'time',label:`Three weeks without making time for ${her(p)}`,detail:`Last time together ${dateOf(h.lastTogether)}`,weight:1});
  const care=careOf(s);if(care)out.push({key:'care',label:`${care.parent} is unwell`,detail:`You are travelling to see ${care.whom} until ${dateOf(care.until)}`,weight:2});
  const baby=newborn(s);if(baby)out.push({key:'newborn',label:`${baby.name} is not sleeping`,detail:`Born ${dateOf(baby.born)} · the nights are short`,weight:1});
  const level=out.reduce((t,f)=>t+f.weight,0);
@@ -31474,17 +32015,18 @@ const action=!p?(at?btn('houseMeet','Introduce yourself · 1h'):btn('go','Explor
  :h.stage!=='Married'?btn('houseCommit',h.stage==='Dating'?'Discuss marriage':'Talk about dating')
  :h.billDay==null?btn('houseBudget','Start weekly payments')
  :btn('date','Book date night · L20');
+const av=(person,size)=>{if(!person)return '';const svg=Circle.portrait(s,person);return svg?`<span class="tl-av" style="--av:${size||44}px">${svg}</span>`:'';};
 const cover=`<header class="org-cover house-cover"><div><small>PERSONAL LIFE　 /　 ${e(s.profile.nation)}</small><h2>At home</h2><p>${e(s.profile.name)}’s household</p></div></header>`;
-const relationshipSummary=`<article class="org-agenda"><small>YOUR RELATIONSHIP</small><h3>${p?e(p.name):'Your own place'}</h3>${p?`<p>${e(p.work)}, ${p.age}. ${h.stage}. ${e(Circle.details(s,p).trait)}; ${e(Circle.details(s,p).means)}.</p><p>${h.trust>=6?'Close':h.trust>=3?'Building trust':h.stage==='Acquaintances'?'Getting acquainted':'Needs attention'} · ${h.dates} dates together · last time together ${W.date(h.lastTogether)}</p>`:`<p>Meet a local at Supporters’ corner during the day, or walk the district.</p>`}</article>`;
+const relationshipSummary=`<article class="org-agenda"><small>YOUR RELATIONSHIP</small><div class="tl-person">${av(p,52)}<h3>${p?e(p.name):'Your own place'}</h3></div>${p?`<p>${e(p.work)}, ${p.age}. ${h.stage}. ${e(Circle.details(s,p).trait)}; ${e(Circle.details(s,p).means)}.</p><p>${h.trust>=6?'Close':h.trust>=3?'Building trust':h.stage==='Acquaintances'?'Getting acquainted':'Needs attention'} · ${h.dates} dates together · last time together ${W.date(h.lastTogether)}</p>`:`<p>Meet a local at Supporters’ corner during the day, or walk the district.</p>`}</article>`;
 const vitals=`<div class="dl-vitals house-vitals"><div><small>Household</small><b>${cash(h.reserve)}</b></div><div><small>Wallet</small><b>${cash(s.cash)}</b></div><div><small>Relationship</small><b>${p?e(p.name.split(' ')[0]):'Nobody yet'}</b></div><div><small>Family</small><b>${s.profile.children.length} ${s.profile.children.length===1?'child':'children'}</b></div></div>`;
 const accountSummary=`<article class="org-agenda"><small>THE ACCOUNT</small><h3>${h.billDay!=null?'Weekly essentials on':'Weekly essentials paused'}</h3><p>${cash(weekly(s))} a week from the household reserve. ${h.billDay!=null?'Next payment '+W.date(h.billDay)+'.':'Nothing is scheduled.'}</p><p>Personal money and club funds stay separate.</p></article>`;
 const st=strain(s),battery=`<article class="org-agenda house-battery"><small>THE HOUSE IS THE BATTERY</small><h3>${st.level?`${e(st.label)} · −${st.sharpness} sharpness · −${st.composure} composure`:'Nothing in the way this week'}</h3><p>Preparation is what the house leaves you. Strain cuts the sharpness a training session adds and the credit a good answer earns in the press room. It never decides a result on its own, and every point of it is something on this page.</p>${st.factors.length?`<ul>${st.factors.map(f=>`<li><b>${e(f.label)}</b> · ${e(f.detail)} · −${f.weight}</li>`).join('')}</ul>`:'<p>The account is paid, the people at home are steady, and nothing is waiting at the door.</p>'}<div class="org-actions">${st.factors.some(f=>['bills','reserve','wallet'].includes(f.key))?btn('houseDeposit','Set aside money',100):''}${st.factors.some(f=>['partner','time'].includes(f.key))?btn('houseText','Send a personal message'):''}</div></article>`;
 const overview=`${vitals}${battery}<article class="org-agenda house-next"><small>YOUR NEXT STEP</small><h3>${p?e(p.name.split(' ')[0])+' · '+e(h.stage):'Meet someone'}</h3><p>${!p?(at?'Someone is at the supporters’ corner now. Introducing yourself costs an hour.':'Walk the district in daylight to meet someone. The market and the ground both work.'):h.stage==='Acquaintances'?'You are getting to know each other. Time together builds trust.':h.stage==='Dating'?'Dating. Enough dates and enough trust make marriage a conversation.':'Married. Weekly essentials and time together keep this household steady.'}</p><div class="org-actions">${action}</div></article><div class="house-cols">${relationshipSummary}${accountSummary}</div>`;
-const relationship=p?`<article class="org-agenda"><small>${e(h.stage.toUpperCase())}</small><h3>${e(p.name)}</h3><p>${e(p.work)} · ${p.age} years old<br>${e(Circle.details(s,p).trait)} · ${e(Circle.details(s,p).means)}</p><p>${h.trust>=6?'Close':h.trust>=3?'Building trust':h.stage==='Acquaintances'?'Getting acquainted':'Needs attention'} · ${h.dates} dates together</p>${p.met?`<p>Met at ${e(p.met.place)} · ${W.date(p.met.day)} at ${p.met.hour}:00. You talked about ${e(p.met.topic)}.</p>`:''}<p>Last time together: ${W.date(h.lastTogether)}</p><div class="org-actions">${h.textDay!==s.day?btn('houseText','Send a personal message'):'<span class="org-note">Checked in today</span>'} ${btn('date','Book date night · L20')} ${btn('family','Plan family time')} ${h.stage!=='Married'?btn('houseCommit',h.stage==='Dating'?'Discuss marriage':'Talk about dating'):''}${h.trust>=5&&h.stage!=='Acquaintances'&&!p.backing?btn('houseBacking','Talk about supporting the dream'):''}</div><details open><summary>Relationship decisions</summary><p>Ending a relationship is permanent and is recorded in your journal.</p>${btn('houseEnd',h.stage==='Married'?'End marriage':'End relationship')}</details></article>`
+const relationship=p?`<article class="org-agenda"><small>${e(h.stage.toUpperCase())}</small><div class="tl-person">${av(p,52)}<h3>${e(p.name)}</h3></div><p>${e(p.work)} · ${p.age} years old<br>${e(Circle.details(s,p).trait)} · ${e(Circle.details(s,p).means)}</p><p>${h.trust>=6?'Close':h.trust>=3?'Building trust':h.stage==='Acquaintances'?'Getting acquainted':'Needs attention'} · ${h.dates} dates together</p>${p.met?`<p>Met at ${e(p.met.place)} · ${W.date(p.met.day)} at ${p.met.hour}:00. You talked about ${e(p.met.topic)}.</p>`:''}<p>Last time together: ${W.date(h.lastTogether)}</p><div class="org-actions">${h.textDay!==s.day?btn('houseText','Send a personal message'):'<span class="org-note">Checked in today</span>'} ${btn('date','Book date night · L20')} ${btn('family','Plan family time')} ${h.stage!=='Married'?btn('houseCommit',h.stage==='Dating'?'Discuss marriage':'Talk about dating'):''}${h.trust>=5&&h.stage!=='Acquaintances'&&!p.backing?btn('houseBacking','Talk about supporting the dream'):''}</div><details open><summary>Relationship decisions</summary><p>Ending a relationship is permanent and is recorded in your journal.</p>${btn('houseEnd',h.stage==='Married'?'End marriage':'End relationship')}</details></article>`
  :`<article class="org-agenda"><small>YOUR RELATIONSHIPS</small><h3>Your own place</h3><p>Meet a local at Supporters’ corner during the day.</p>${at?btn('houseMeet','Introduce yourself · 1h'):btn('go','Explore the district ','district')}</article>`;
 const money=`<article class="org-agenda"><small>HOUSEHOLD ACCOUNT</small><h3 class="house-amount">${cash(h.reserve)}</h3><p>Personal wallet: ${cash(s.cash)}. Club funds stay separate.</p><div class="org-actions">${[25,100,500].map(n=>btn('houseDeposit','Set aside '+cash(n),n)).join(' ')}</div><p>Weekly essentials: ${cash(weekly(s))} · ${h.billDay!=null?'next payment '+W.date(h.billDay):'not scheduled'}</p>${btn('houseBudget',h.billDay!=null?'Pause weekly payments':'Start weekly payments')}</article>`;
 const circle=`<article class="org-agenda"><small>YOUR PERSONAL CIRCLE</small><h3>Contacts & introductions</h3>${[...contacts,...(p?[p]:[])].map(c=>{const info=Circle.details(s,c),v=h.circleProgress?.[c.id]||{level:0};
-return `<p><strong>${e(c.name)}</strong> · ${e(info.trait)} · ${e(info.means)}<br>${info.link?'Knows the '+e(info.link):'No public connections'} · ${v.level===3?'Met the president':v.level===2?'Sports council contact':v.level===1?'Local introduction made':'New contact'}</p>${info.link&&v.level<3?(Circle.availability(s,c,h)?`<small>${e(Circle.availability(s,c,h))}</small>`:btn('houseIntro',['Ask for an introduction','Pitch your club project','Request a presidential audience · 500 club followers'][v.level],c.id)):''}`;}).join('')||'Keep it professional or exchange numbers when you meet someone.'}<button data-life="go" data-v="connections">Open contacts notebook · ${(s.connections?.people||[]).length}</button></article>`;
+return `<p class="tl-row">${av(c,38)}<span><strong>${e(c.name)}</strong> · ${e(info.trait)} · ${e(info.means)}<br>${info.link?'Knows the '+e(info.link):'No public connections'} · ${v.level===3?'Met the president':v.level===2?'Sports council contact':v.level===1?'Local introduction made':'New contact'}</p>${info.link&&v.level<3?(Circle.availability(s,c,h)?`<small>${e(Circle.availability(s,c,h))}</small>`:btn('houseIntro',['Ask for an introduction','Pitch your club project','Request a presidential audience · 500 club followers'][v.level],c.id)):''}</span>`;}).join('')||'Keep it professional or exchange numbers when you meet someone.'}<button data-life="go" data-v="connections">Open contacts notebook · ${(s.connections?.people||[]).length}</button></article>`;
 const family=g.TLFamilyPaths.render(s);
 const journal=h.log.length?`<article class="org-agenda"><small>FAMILY ALBUM</small><div class="house-journal" data-wire-stream="journal" data-wire-key="household:journal" data-wire-size="12" data-wire-size-phone="8" data-wire-noun="entries">${h.log.slice(0,80).map(r=>`<p>${W.date(r.day)} · ${e(r.text)}</p>`).join('')}</div></article>`:'<article class="org-agenda"><small>FAMILY ALBUM</small><p>Nothing recorded yet. Meetings, dates, family moments and decisions appear here.</p></article>';
 const body={overview,relationship,money,circle,family,journal}[here];
@@ -36282,7 +36824,7 @@ const oldBase=base.filter(p=>p.id.startsWith('m1:')||p.id.startsWith('y1:')),oth
 /* Reusing a manager file: a new save can begin with a manager that already exists on this
    device. Only the identity travels. The ambition, the road and the circumstances are this
    career's own, and the standing is re-read from the background rather than copied across. */
-const IDENTITY=['name','age','gender','expression','nation','place','homeNation','lang','dob','job','marital','children','skin','face','hair','beard','height','build','attire','accessory','preset','faceId','temperament','pressManner'];
+const IDENTITY=['name','age','gender','expression','nation','place','homeNation','lang','dob','job','marital','children','family','skin','face','hair','beard','height','build','attire','accessory','preset','faceId','temperament','pressManner'];
 function reuseProfile(draft={},saved={}){
   if(!saved||typeof saved!=='object')throw Error('There is no manager file to load.');
   const out={...draft};
@@ -36330,7 +36872,7 @@ g.TLManagerFaces={bank:BANK,list,of,byId,seedOf};
 const W=g.TLManagerLife,{esc,art,icon}=g.TLClubUI,AMB=g.TLAmbitions;
 const steps=['Personal','Appearance'];
 const JOURNEY=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
-const defaults={name:'',age:28,gender:'Male',expression:'Steady',nation:W.atlas.countries[0].name,job:'Unemployed',marital:'Single',children:[],skin:'Brown',face:'Oval',hair:'Short crop',beard:'None',height:174,build:'Medium',attire:'Track jacket',accessory:'None',faceId:'',temperament:'steady',pressManner:'open'};
+const defaults={name:'',age:28,gender:'Male',expression:'Steady',nation:W.atlas.countries[0].name,job:'Unemployed',marital:'Single',children:[],skin:'Brown',face:'Oval',hair:'Short crop',beard:'None',height:174,build:'Medium',attire:'Track jacket',accessory:'None',faceId:'',temperament:'steady',pressManner:'open',family:null};
 const kit={Blazer:'#364361','Training top':'#347c77','Track jacket':'#16494e'};
 const marks={Unemployed:'search','Former footballer':'ball','Former international':'star','Corporate official':'case','Community coach':'cone',Single:'star',Married:'heart'};
 /* The record says "unemployed" because that is what a licence form says. A man between jobs reads
@@ -36608,6 +37150,7 @@ function circumstances(){
    <p role="status" class="entry-status"></p>
   </form>
  </div>`,{bare:true,head:false});
+ cvScrollHint();
 }
 function csRefresh(){
  const list=panel.querySelector('.cs2-list');if(list)list.innerHTML=csRows();
@@ -36706,6 +37249,7 @@ function confirmScreen(){
    <p role="status" class="entry-status"></p>
   </form>
  </div>`,{bare:true,head:false});
+ cvScrollHint();
 }
  async function prepare(v,then){path=v;paint('preparing','World office','Opening the world',`<div class="entry-loading">${mark(76)}<p role="status" class="entry-loading-line"></p><progress max="${Object.keys(W.nations).length}" value="0"></progress><small class="entry-loading-note">Every nation builds its own league table before you arrive.</small></div>`);const version=generation,total=Object.keys(W.nations).length;for(const [i,n] of Object.keys(W.nations).entries()){if(generation!==version)return;panel.querySelector('[role=status]').textContent=`Checking the league table in ${n}`;panel.querySelector('.entry-loading-note').textContent=`${i+1} of ${total} football nations ready`;W.table(n,0);panel.querySelector('progress').value=i+1;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}(then||profiles)();}
  const face=x=>`<span class="entry-person-face" aria-hidden="true">${portrait(x.profile,'head')}</span>`;
@@ -36741,6 +37285,9 @@ function confirmScreen(){
  }
  /* ---- Create manager, drawn to the reference sheet ------------------------ */
 const CVI={
+ mic:'<rect x="9" y="2.8" width="6" height="10.6" rx="3"/><path d="M6.2 11.4a5.8 5.8 0 0 0 11.6 0M12 17.2V21M8.8 21h6.4"/>',
+ case:'<rect x="3" y="7.4" width="18" height="12.6" rx="2.6"/><path d="M9 7.4V6a2.6 2.6 0 0 1 2.6-2.6h.8A2.6 2.6 0 0 1 15 6v1.4M3 12.4h18"/>',
+ ball:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4l4 2.9-1.5 4.7H9.5L8 10.3Z"/><path d="M12 3.4v4M4.2 9.6l3.8.7M19.8 9.6l-3.8.7M7.7 18.7l1.8-3.7M16.3 18.7l-1.8-3.7"/>',
  person:'<path d="M12 12.4a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4.9 20.6c.7-3.7 3.5-5.6 7.1-5.6s6.4 1.9 7.1 5.6"/>',
  book:'<path d="M12 6.5C10.2 5.2 7.9 4.7 5 5.1v13c2.9-.4 5.2.1 7 1.4 1.8-1.3 4.1-1.8 7-1.4v-13c-2.9-.4-5.2.1-7 1.4Z"/><path d="M12 6.5v13"/>',
  chart:'<path d="M6 20v-6"/><path d="M12 20V8.5"/><path d="M18 20v-9.5"/>',
@@ -36782,6 +37329,7 @@ function cvSeed(){
  if(!p.place||!places.includes(p.place))p.place=places[0]||cvCountry(p.nation).capital;
  if(!p.dob){p.dob={d:14,m:3,y:2026-(p.age||28)};}
  if(p.age!==cvAge())p.age=cvAge();
+ if(p.marital==='Married'&&g.TLCharacters)cvFamily();
 }
 function cvNationSelect(name,value){
  const c=cvCountry(value);
@@ -36800,7 +37348,7 @@ function cvPersonal(){
   ${cvRow('Full Name',`<span class="cv2-namewrap"><input class="cv2-input" name="name" value="${esc(p.name)}" maxlength="48" autocomplete="off" placeholder="Enter your name" aria-label="Full name"><i class="cv2-pencil" aria-hidden="true">${cvIcon('pencil',15)}</i></span>`)}
   ${cvRow('Preferred Language',`<select class="cv2-input" name="lang" aria-label="Preferred language" title="The language your manager works in - it is what a dressing room has to speak back. The game itself is written in English.">${CV_LANGS.map(v=>`<option${p.lang===v?' selected':''}>${v}</option>`).join('')}</select>`)}
   ${cvRow('Nationality',cvNationSelect('nation',p.nation))}
-  ${cvRow('Home Nation <button type="button" class="cv2-info" data-entry="countries" title="Explore countries" aria-label="Explore countries">'+cvIcon('info',15)+'</button>',cvNationSelect('homeNation',p.homeNation))}
+  ${cvRow('<button type="button" class="cv3-link" data-entry="countries">Home Nation</button>',cvNationSelect('homeNation',p.homeNation))}
   ${cvRow('Date of Birth',cvDob())}
   ${cvRow('Place of Birth',`<select class="cv2-input" name="place" aria-label="Place of birth">${cvPlaces(p.nation).map(v=>`<option${p.place===v?' selected':''}>${esc(v)}</option>`).join('')}</select>`)}
   ${cvRow('Gender',cvGender())}
@@ -36826,11 +37374,64 @@ function cvProfilePanel(){
   <div><dt>Reputation</dt><dd>Unknown</dd></div>
  </dl>`;
 }
+/* A manager is not invented alone. The life file carries the people around him: a spouse if he is
+   married, the children he brings with him, and the two parents whose names he grew up with. All of
+   them are seeded from his own name, all of them can be renamed, and none of them are photographs -
+   the world draws its people with TLCharacters, the same way for everyone. */
+const CV_CH=()=>g.TLCharacters;
+function cvAvatar(person,extra){const CH=CV_CH();if(!CH)return '';return `<span class="cv3-face">${CH.avatar({...person,...extra})}</span>`;}
+function cvMadeName(gender,surname,seed,avoid){const CH=CV_CH();if(!CH)return {full:surname||'Ama'};const n=CH.name({nation:p.nation,gender,surname,seed});return n;}
+function cvFamily(){
+ const CH=CV_CH();if(!CH)return (p.family||={});
+ const f=p.family&&typeof p.family==='object'?p.family:(p.family={});
+ const spouseGender=p.gender==='Male'?'Female':'Male';
+ if(!f.spouse||!f.spouse.name)f.spouse={name:cvMadeName(spouseGender,'',(p.name||'manager')+':spouse').full,gender:spouseGender,v:0};
+ f.spouse.gender=spouseGender;
+ const kids=Array.isArray(p.children)?p.children:[];
+ f.kids=Array.isArray(f.kids)?f.kids:[];
+ f.kids.length=kids.length;
+ kids.forEach((g,i)=>{const k=f.kids[i]||(f.kids[i]={name:'',v:0});k.gender=g;k.seed=(p.name||'manager')+':kid'+i;k.v=k.v||0;
+  if(!k.name)k.name=cvMadeName(g,cvSurname(),k.seed+':'+k.v,f.kids.filter((x,j)=>j<i).map(x=>x.name)).full;});
+ const parent=(key,gender,offset)=>{const q=f[key]||(f[key]={name:'',v:0});q.gender=gender;q.v=q.v||0;
+  if(!q.name)q.name=cvMadeName(gender,cvSurname(),(p.name||'manager')+':'+key+':'+q.v).full;return q;};
+ parent('mum','Female',27);parent('dad','Male',30);
+ return f;
+}
+function cvSurname(){const CH=CV_CH();return CH?CH.surnameOf(p.name):'';}
 function cvLife(){
+ const f=cvFamily();
+ const married=p.marital==='Married';
+ const year=new Date(Date.UTC(2026,6,1)).getUTCFullYear();
+ const ageOf=(offset)=>Math.max(18,Math.min(92,p.age+offset));
+ const personCard=(key,person,label,note)=>`<article class="cv3-person" data-person="${key}">
+   ${cvAvatar({gender:person.gender,name:person.name,age:person.age||ageOf(key==='mum'?-28:key==='dad'?-31:0),seed:(p.name||'manager')+':'+key+':'+(person.v||0),role:label})}
+   <div class="cv3-person-copy"><small>${label}</small><input class="cv3-name" name="${key}Name" value="${esc(person.name)}" maxlength="40" autocomplete="off" aria-label="${label} name"><em>${note}</em></div>
+   <button type="button" class="cv3-shuffle" data-entry="cvShufflePerson" data-person="${key}" title="Another name and face" aria-label="Another name and face for ${label}">${cvIcon('shuffle',15)}</button>
+  </article>`;
+ const kidRow=(kid,i)=>`<article class="cv3-kid" data-kid="${i}">
+   ${cvAvatar({gender:kid.gender,name:kid.name,age:Math.max(1,Math.min(17,Math.round((p.age-22)/(i+1.4)))),seed:(p.name||'manager')+':kid'+i+':'+(kid.v||0),role:'Child'})}
+   <div class="cv3-person-copy"><small>Child ${i+1}</small><input class="cv3-name" name="kidName${i}" value="${esc(kid.name)}" maxlength="40" autocomplete="off" aria-label="Child ${i+1} name">
+    <span class="cv3-sex">${['Girl','Boy'].map(v=>`<label><input type="radio" name="child${i}" value="${v}"${kid.gender===v?' checked':''}><b>${v}</b></label>`).join('')}</span></div>
+   <button type="button" class="cv3-shuffle" data-entry="cvShufflePerson" data-person="kid${i}" title="Another name and face" aria-label="Another name and face for child ${i+1}">${cvIcon('shuffle',15)}</button>
+  </article>`;
  return `<div class="cv2-panel-head">${cvIcon('heart',20)}Life &amp; Interests</div>
- <div class="cv2-life">
-  <fieldset class="cv2-choice"><legend>Marital status</legend><div class="cv2-radios">${['Single','Married'].map(v=>`<label class="cv2-radio"><input type="radio" name="marital" value="${v}"${p.marital===v?' checked':''}><i aria-hidden="true"></i>${v}</label>`).join('')}</div></fieldset>
-  <div class="cv2-family" data-family ${p.marital==='Single'?'hidden':''}><span class="cv2-flabel">Children</span><input class="cv2-input cv2-count" type="number" name="count" value="${p.children.length}" min="0" max="12" aria-label="Children"><div data-children class="cv2-kids"></div></div>
+ <div class="cv3-life">
+  <fieldset class="cv3-choice"><legend>Marital status</legend>
+   <div class="cv3-seg">${['Single','Married'].map(v=>`<label class="${p.marital===v?'is-on':''}"><input type="radio" name="marital" value="${v}"${p.marital===v?' checked':''}><b>${v}</b><small>${v==='Single'?'Your own place, your own hours.':'A household to run alongside the club.'}</small></label>`).join('')}</div>
+  </fieldset>
+  <div class="cv3-household"${married?'':' hidden'}>
+   <div class="cv3-roof"><span>Your household</span><small>${esc(cvCountry(p.nation).name)} · ${year}</small></div>
+   ${personCard('spouse',{...f.spouse,age:ageOf(-2)},p.gender==='Male'?'Your wife':'Your husband','Married on the form. The household tab keeps the rest.')}
+   <div class="cv3-kids">
+    <header><span>Children</span><span class="cv3-count"><button type="button" data-entry="cvKidRemove" aria-label="One fewer child"${f.kids.length?'':' disabled'}>−</button><input class="cv3-countnum" type="number" name="count" min="0" max="12" step="1" inputmode="numeric" value="${f.kids.length}" aria-label="Number of children"><button type="button" data-entry="cvKidAdd" aria-label="One more child"${f.kids.length<12?'':' disabled'}>+</button></span></header>
+    ${f.kids.length?f.kids.map(kidRow).join(''):'<p class="cv3-empty">No children yet. Add one and the game will name them after you.</p>'}
+   </div>
+  </div>
+  <div class="cv3-parents">
+   <div class="cv3-roof"><span>Your family</span><small>Seeded from the name on this file</small></div>
+   <div class="cv3-pair">${personCard('mum',f.mum,'Your mother','')}${personCard('dad',f.dad,'Your father','')}</div>
+   <p class="cv3-hint">Names and faces are generated from your own name. Change any of them, or shuffle for another. They carry into your household and your inbox.</p>
+  </div>
  </div>`;
 }
 /* Personality used to be a locked tab with nothing behind it: the game only knew a manager's style
@@ -36839,11 +37440,29 @@ function cvLife(){
 function cvCharacter(){
  const C=g.TLManagerCharacter;
  if(!C)return `<div class="cv2-panel-head">${cvIcon('head',20)}Personality</div>`;
- const group=(name,title,lead,list,cur)=>`<fieldset class="cv2-choice cv2-traits"><legend>${title}</legend><p class="cv2-trait-lead">${lead}</p><div class="cv2-trait-list">${list.map(x=>`<label class="cv2-job"><input type="radio" name="${name}" value="${x.id}"${cur===x.id?' checked':''}><span><b>${esc(x.label)}</b><small>${esc(x.line)}</small><em class="cv2-trait-note">${esc(C.noteText(x.note))}</em></span><i class="cv2-jobtick" aria-hidden="true">${cvIcon('check',15)}</i></label>`).join('')}</div></fieldset>`;
+ const glyph={players:'team',board:'case',media:'trend',steady:'ball',open:'mic',guarded:'shield',straight:'arrow'};
+ const chip=(note)=>Object.entries(note).map(([k,v])=>`<i class="cv3-delta ${v>0?'is-up':'is-down'}">${v>0?'+':'−'}${Math.abs(v)} ${({boardTrust:'board',supporterTrust:'supporters',dressingRoom:'dressing room'})[k]}</i>`).join('');
+ const quad=C.TEMPERAMENTS.map(x=>`<label class="cv3-quad${p.temperament===x.id?' is-on':''}" data-trait="${x.id}">
+   <input type="radio" name="temperament" value="${x.id}"${p.temperament===x.id?' checked':''}>
+   <span class="cv3-quad-art" aria-hidden="true">${cvIcon(glyph[x.id]||'team',26)}</span>
+   <b>${esc(x.label)}</b><small>${esc(x.line)}</small><span class="cv3-chips">${chip(x.note)}</span>
+  </label>`).join('');
+ const seg=C.PRESS_MANNER.map(x=>`<label class="cv3-tone${p.pressManner===x.id?' is-on':''}" data-tone="${x.id}">
+   <input type="radio" name="pressManner" value="${x.id}"${p.pressManner===x.id?' checked':''}>
+   <span class="cv3-tone-art" aria-hidden="true">${cvIcon(glyph[x.id]||'mic',20)}</span>
+   <b>${esc(x.label)}</b><small>${esc(x.line)}</small>
+  </label>`).join('');
  return `<div class="cv2-panel-head">${cvIcon('head',20)}Personality</div>
- <div class="cv2-life">
-  ${group('temperament','How you carry the job','Both choices move the readings you open with. Neither fixes what you become - the press room decides that.',C.TEMPERAMENTS,p.temperament)}
-  ${group('pressManner','How you take the microphone','The same answer reads differently depending on the man giving it.',C.PRESS_MANNER,p.pressManner)}
+ <div class="cv3-character">
+  <section class="cv3-act">
+   <header><small>01 · The job</small><h3>How you carry it</h3></header>
+   <div class="cv3-quads" role="radiogroup" aria-label="Temperament">${quad}</div>
+  </section>
+  <section class="cv3-act">
+   <header><small>02 · The microphone</small><h3>How you take the press</h3></header>
+   <div class="cv3-tones" role="radiogroup" aria-label="Press manner">${seg}</div>
+  </section>
+  <p class="cv3-footnote">${cvIcon('info',14)} Where you start, not where you end. The press room decides what you become.</p>
  </div>`;
 }
 function cvSectionPanel(){
@@ -36908,19 +37527,35 @@ function editor(){
    <div class="cv2-body">
     <section class="cv2-intro"><h1><span>Create your</span><em>Manager</em></h1><i class="cv2-rule" aria-hidden="true"></i><p>Identity, background and profile.</p></section>
     <section class="cv2-look" aria-label="Appearance">${cvLookPanel()}</section>
-    <div class="cv2-mid"><nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite">${cvSectionPanel()}</section><aside class="cv2-summary">${cvSummary()}</aside></div>
+    <div class="cv2-mid"><nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite"><div class="cv2-scroll">${cvSectionPanel()}</div></section><aside class="cv2-summary">${cvSummary()}</aside></div>
    </div>
    ${cvFoot()}
    <p role="status" class="entry-status"></p>
   </form>
  </div>`,{bare:true,head:false});
- if(cvSection==='life')children();
+ cvScrollHint();
 }
-function children(){const host=panel.querySelector('[data-children]');if(!host)return;host.innerHTML=p.children.map((x,i)=>chips('child'+i,'Child '+(i+1),['Girl','Boy'],{['child'+i]:x})).join('');}
 function cvMid(){
  const mid=panel.querySelector('.cv2-mid');if(!mid)return;
- mid.innerHTML=`<nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite">${cvSectionPanel()}</section><aside class="cv2-summary">${cvSummary()}</aside>`;
- if(cvSection==='life')children();
+ mid.innerHTML=`<nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite"><div class="cv2-scroll">${cvSectionPanel()}</div></section><aside class="cv2-summary">${cvSummary()}</aside>`;
+ cvScrollHint();
+}
+/* A section that is taller than the space it has says so, and moves. The panel scrolls anyway, but a
+   scrollbar you cannot see is not an affordance; this is a button, so it is one. */
+function cvScrollHint(){
+ const host=panel.querySelector('.cv2-panel'),box=panel.querySelector('.cv2-scroll');
+ if(!host||!box)return;
+ host.querySelector('.cv2-more')?.remove();
+ const room=()=>box.scrollHeight-box.clientHeight;
+ const settle=()=>{if(room()<=8)host.querySelector('.cv2-more')?.remove();};
+ if(room()<=8)return;
+ const more=document.createElement('button');
+ more.type='button';more.className='cv2-more';
+ more.innerHTML=`${cvIcon('arrow',13)}<span>More below</span>`;
+ more.setAttribute('aria-label','Show the rest of this section');
+ more.onclick=()=>{box.scrollBy({top:Math.max(140,Math.round(box.clientHeight*.82)),behavior:'smooth'});setTimeout(settle,460);};
+ host.append(more);
+ box.addEventListener('scroll',settle,{passive:true});
 }
 function cvLookRefresh(){const node=panel.querySelector('.cv2-look');if(node)node.innerHTML=cvLookPanel();}
 function cvFootRefresh(){const node=panel.querySelector('.cv2-foot');if(node){node.outerHTML=cvFoot();}}
@@ -36932,8 +37567,10 @@ function cvChange(n,v){
  if(n==='nation'){p.nation=v;p.homeNation=v;const places=cvPlaces(v);p.place=places[0]||cvCountry(v).capital;cvMid();return;}
  if(n==='homeNation'){p.homeNation=v;cvMid();return;}
  if(n==='dobD'||n==='dobM'||n==='dobY'){p.dob={...p.dob,[n.slice(3).toLowerCase()]:+v};p.age=cvAge();const a=panel.querySelector('[data-cv-age]'),b=panel.querySelector('[data-cv-age2]');if(a)a.textContent=p.age;if(b)b.textContent=p.age;return;}
- if(n==='count'){const count=Math.min(12,Math.max(0,Math.floor(+v)||0));p.children=Array.from({length:count},(_,i)=>p.children[i]||'Girl');children();return;}
- if(n.startsWith('child')){p.children[+n.slice(5)]=v;return;}
+ if(n==='count'){cvKidCount(Math.min(12,Math.max(0,Math.floor(+v)||0)),true);return;}
+ if(n.startsWith('child')){p.children[+n.slice(5)]=v;cvFamily().kids[+n.slice(5)].gender=v;return;}
+ if(['spouseName','mumName','dadName'].includes(n)){cvFamily()[{spouseName:'spouse',mumName:'mum',dadName:'dad'}[n]].name=v;return;}
+ if(/^kidName\d+$/.test(n)){const k=cvFamily().kids[+n.slice(7)];if(k)k.name=v;return;}
  p[n]=v;
  if(n==='marital'){if(v==='Single'){p.children=[];}cvMid();return;}
  if(n==='gender'){const bank=g.TLManagerFaces,cur=bank&&bank.byId(p.faceId);if(!cur||cur.gender!==v){const list=bank?bank.list(v):[];p.faceId=list.length?list[0].id:'';}cvLookRefresh();cvFigure();cvMid();return;}
@@ -36945,13 +37582,31 @@ function cvRandomise(){
  p.faceId=faces[Math.floor(Math.random()*faces.length)].id;
  cvLookRefresh();cvFigure();cvMid();
 }
+function cvKidCount(n,typed){
+ const f=cvFamily();
+ p.children=Array.from({length:n},(_,i)=>p.children[i]||'Girl');
+ f.kids.length=n;
+ cvMid();
+ /* A typed number redraws the family, so the caret is put back where it was: the count stays
+    editable instead of being a button with a number printed on it. */
+ if(typed){const box=panel.querySelector('.cv3-countnum');if(box){box.focus();try{box.setSelectionRange(String(box.value).length,String(box.value).length);}catch{}}}
+}
+function cvShufflePerson(who){
+ const CH=CV_CH();if(!CH)return;
+ const f=cvFamily(),base=p.name||'manager',bump=o=>{o.v=(o.v||0)+1;};
+ if(who==='spouse'){bump(f.spouse);f.spouse.name=CH.name({nation:p.nation,gender:f.spouse.gender,seed:base+':spouse:'+f.spouse.v}).full;}
+ else if(who==='mum'){bump(f.mum);f.mum.name=CH.name({nation:p.nation,gender:'Female',surname:cvSurname(),seed:base+':mum:'+f.mum.v}).full;}
+ else if(who==='dad'){bump(f.dad);f.dad.name=CH.name({nation:p.nation,gender:'Male',surname:cvSurname(),seed:base+':dad:'+f.dad.v}).full;}
+ else if(who.startsWith('kid')){const i=+who.slice(3),k=f.kids[i];if(k){bump(k);k.name=CH.name({nation:p.nation,gender:k.gender,surname:cvSurname(),seed:base+':kid'+i+':'+k.v}).full;}}
+ cvMid();
+}
  function countries(){const atlas=W.atlas,c=atlas.countries.find(x=>x.name===preview)||atlas.countries[0],zone=atlas.continents.find(x=>x.name===region),F=g.TLFASeason,profile=F.profiles[c.name],artKey={'Europe':'club','Africa':'pitch','North America':'world','Asia':'roads','South America':'life'}[region],wage=F.salary(c.name,100),sibs=atlas.countries.filter(n=>n.continent===region),here=Math.max(0,sibs.findIndex(n=>n.name===c.name)),month=new Date(Date.UTC(2026,profile[0]-1,1)).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),money=F.salary(c.name,W.careers[p.job]||0),text=profile[5]||'',
  // The nation's story types itself out one word at a time: 118 ms a word, a breath at every full stop.
  words=(()=>{let at=200,q=[];for(const line of String(text).match(/[^.!?]+[.!?]*/g)||[text]){const row=line.trim().split(/\s+/).filter(Boolean);if(!row.length)continue;for(const w of row){q.push([w,at]);at+=118;}at+=430;}return q;})(),
  last=words.length?words[words.length-1][1]+520:0,assoc=atlas.majorAssociations[c.name];
- paint('countries','Manager file / World guide','Choose your home country',`<nav class="nation-zones" aria-label="Continent">${atlas.continents.map(z=>button('region',esc(z.name),`data-zone="${esc(z.name)}" aria-pressed="${region===z.name}"`)).join('')}</nav><div class="nation-layout"><nav class="nation-list" aria-label="Countries in ${esc(region)}">${sibs.map(n=>button('inspect',`${g.TLWorldGuide.flag(n)} <b>${esc(n.code)}</b> ${esc(n.name)}`,`data-nation="${esc(n.name)}" aria-pressed="${n.name===c.name}"`)).join('')}<small class="nation-count">${here+1} of ${sibs.length}</small></nav><article class="nation-dossier"><header class="sq-banner">${art(artKey)}<div><small>${esc(c.continent)} · ${esc(c.code)}</small><h2>${esc(c.name)}</h2><span>Capital · ${esc(c.capital)}</span></div></header><section class="guide-note guide-life"><h3>Life in ${esc(c.name)}</h3><p class="nation-story"><span class="hc-sr">${esc(text)}</span><span aria-hidden="true">${words.map(([w,at])=>`<span class="nation-word" style="--at:${at}ms">${esc(w)}</span>`).join(' ')}</span></p><p class="nation-capital" style="--at:${last}ms"><b>About ${esc(c.capital)}:</b> ${esc(F.identity(c.name,c.capital))}</p></section><div class="nation-facts"><section class="guide-note guide-economy"><h3>Pay and prices</h3><dl class="guide-facts"><div><dt>One regular shift</dt><dd>${W.money(wage)}</dd></div><div><dt>Your starting money (${esc(p.job)})</dt><dd>${W.money(money)}</dd></div></dl></section><section class="guide-note guide-calendar"><h3>Football calendar</h3><dl class="guide-facts"><div><dt>First weekend</dt><dd>${profile[1]} ${month}</dd></div><div><dt>Cup for this continent</dt><dd>${esc(zone.competition)}</dd></div><div><dt>Clubs</dt><dd>${c.members.length}${assoc?' · FA cap 20':''}</dd></div></dl></section></div></article></div><div class="nation-choose"><div><small>Home nation</small><b>${esc(p.nation)} now${preview!==p.nation?` · ${esc(c.name)} chosen`:''}</b></div><div class="nation-choose-acts">${button('cancelCountry','Keep '+esc(p.nation))}${button('confirmCountry','Make '+esc(c.name)+' my home')}</div></div>`);}
- panel.addEventListener('input',e=>{const n=e.target.name,v=e.target.value;if(!n)return;const status=panel.querySelector('.entry-status');if(status)status.textContent='';if(screen==='editor'){cvChange(n,v);return;}if(n==='count'){const count=Math.min(12,Math.max(0,Math.floor(+v)||0));p.children=Array.from({length:count},(_,i)=>p.children[i]||'Girl');children();}else if(n.startsWith('child'))p.children[+n.slice(5)]=v;else p[n]=['height','age'].includes(n)?+v:v;
-  if(n==='marital'){const fam=panel.querySelector('[data-family]');if(fam)fam.hidden=v==='Single';if(v==='Single'){p.children=[];panel.querySelector('[name=count]').value=0;children();}}
+ paint('countries','Manager file / World guide','Choose your home country',`<div class="nation-top">${button('backEditor',cvIcon('back',18)+' Back to the file','class="nation-backlink"')}</div><nav class="nation-zones" aria-label="Continent">${atlas.continents.map(z=>button('region',esc(z.name),`data-zone="${esc(z.name)}" aria-pressed="${region===z.name}"`)).join('')}</nav><div class="nation-layout"><nav class="nation-list" aria-label="Countries in ${esc(region)}">${sibs.map(n=>button('inspect',`${g.TLWorldGuide.flag(n)} <b>${esc(n.code)}</b> ${esc(n.name)}`,`data-nation="${esc(n.name)}" aria-pressed="${n.name===c.name}"`)).join('')}<small class="nation-count">${here+1} of ${sibs.length}</small></nav><article class="nation-dossier"><header class="sq-banner">${art(artKey)}<div><small>${esc(c.continent)} · ${esc(c.code)}</small><h2>${esc(c.name)}</h2><span>Capital · ${esc(c.capital)}</span></div></header><section class="guide-note guide-life"><h3>Life in ${esc(c.name)}</h3><p class="nation-story"><span class="hc-sr">${esc(text)}</span><span aria-hidden="true">${words.map(([w,at])=>`<span class="nation-word" style="--at:${at}ms">${esc(w)}</span>`).join(' ')}</span></p><p class="nation-capital" style="--at:${last}ms"><b>About ${esc(c.capital)}:</b> ${esc(F.identity(c.name,c.capital))}</p></section><div class="nation-facts"><section class="guide-note guide-economy"><h3>Pay and prices</h3><dl class="guide-facts"><div><dt>One regular shift</dt><dd>${W.money(wage)}</dd></div><div><dt>Your starting money (${esc(jobLabel(p.job))})</dt><dd>${W.money(money)}</dd></div></dl></section><section class="guide-note guide-calendar"><h3>Football calendar</h3><dl class="guide-facts"><div><dt>First weekend</dt><dd>${profile[1]} ${month}</dd></div><div><dt>Cup for this continent</dt><dd>${esc(zone.competition)}</dd></div><div><dt>Clubs</dt><dd>${c.members.length}${assoc?' · FA cap 20':''}</dd></div></dl></section></div></article></div><div class="nation-choose"><div><small>Home nation</small><b>${esc(p.nation)} now${preview!==p.nation?` · ${esc(c.name)} chosen`:''}</b></div><div class="nation-choose-acts">${button('cancelCountry','Keep '+esc(p.nation))}${button('confirmCountry','Make '+esc(c.name)+' my home')}</div></div>`);}
+ panel.addEventListener('input',e=>{const n=e.target.name,v=e.target.value;if(!n)return;const status=panel.querySelector('.entry-status');if(status)status.textContent='';if(screen==='editor'){cvChange(n,v);return;}if(n==='count'){cvKidCount(Math.min(12,Math.max(0,Math.floor(+v)||0)));}else if(n.startsWith('child'))p.children[+n.slice(5)]=v;else p[n]=['height','age'].includes(n)?+v:v;
+  if(n==='marital'){if(v==='Single')p.children=[];}
   if(screen==='circumstances'){
    if(n==='csNation'){p.nation=v;p.startCity=cvPlaces(v)[0];p.district=cvPlaces(v)[1]||p.startCity;csRefresh();return;}
    if(n==='csCity'){p.startCity=v;return;}
@@ -36966,7 +37621,12 @@ function cvRandomise(){
    return circumstances();}
   if(screen==='circumstances')return confirmScreen();
   if(step<steps.length-1){step++;editor();}else circumstances();});
- panel.addEventListener('click',async e=>{const b=e.target.closest('[data-entry]');if(!b||b===start)return;const cmd=b.dataset.entry;if(cmd==='countries'){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();return;}if(cmd==='cue'){const host=b.closest('[data-show]');if(host)host.dispatchEvent(new CustomEvent('tl-cue',{detail:b.dataset.cue}));return;}if(cmd==='region'){region=b.dataset.zone;preview=W.atlas.countries.find(c=>c.continent===region).name;countries();return;}if(cmd==='inspect'){preview=b.dataset.nation;countries();panel.querySelector('.nation-screen')?.focus({preventScroll:true});return;}if(cmd==='confirmCountry'||cmd==='cancelCountry'){if(cmd==='confirmCountry')p.nation=preview;editor();return;}if(cmd==='menu'){if(screen==='splash')revealMenu();else menu();return;}if(cmd==='archive')return archive();
+ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-entry]');if(!b||b===start){
+  /* The Home Nation row is a door: its label is a dashed link, and so is the flag beside the
+     dropdown. The dropdown itself still changes the nation. */
+  const row=e.target.closest('.cv2-field'),hit=row&&!e.target.closest('select')&&(e.target.closest('.cv3-link')||e.target.closest('.cv2-flabel')||e.target.closest('.guide-flag'));
+  if(hit&&row.querySelector('.cv3-link')){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();}
+  return;}const cmd=b.dataset.entry;if(cmd==='countries'){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();return;}if(cmd==='cue'){const host=b.closest('[data-show]');if(host)host.dispatchEvent(new CustomEvent('tl-cue',{detail:b.dataset.cue}));return;}if(cmd==='region'){region=b.dataset.zone;preview=W.atlas.countries.find(c=>c.continent===region).name;countries();return;}if(cmd==='inspect'){preview=b.dataset.nation;countries();panel.querySelector('.nation-screen')?.focus({preventScroll:true});return;}if(cmd==='confirmCountry'||cmd==='cancelCountry'){if(cmd==='confirmCountry')p.nation=preview;editor();return;}if(cmd==='menu'){if(screen==='splash')revealMenu();else menu();return;}if(cmd==='archive')return archive();
 if(cmd==='profiles')return profiles();
 if(['life','careerDesk','clubDesk'].includes(cmd)){
  const slot=latest();
@@ -36979,7 +37639,7 @@ if(['life','careerDesk','clubDesk'].includes(cmd)){
 if(cmd==='useManager'){const slot=slots.find(x=>x.id===b.dataset.id);if(!slot)return managerPicker('That file is not on this device any more.');try{p=W.reuseProfile(p,slot.profile);step=0;editor();}catch(err){managerPicker(err.message);}return;}
 if(cmd==='backToEditor'){return editor();}
 if(cmd==='pickAmbition'){const a=AMB.ambition(b.dataset.id);if(!a||a.locked)return;ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='pickLeague'){league=b.dataset.nation;club='';clubPaint();return;}if(cmd==='pickClub'){club=b.dataset.club;for(const x of panel.querySelectorAll('[data-entry="pickClub"]')){const on=x.dataset.club===club;x.classList.toggle('is-chosen',on);x.setAttribute('aria-checked',String(on));}const note=panel.querySelector('[data-club-note]');if(note)note.textContent='You will take over '+club+'.';const next=panel.querySelector('[data-entry="takeClub"]');if(next)next.disabled=false;return;}if(cmd==='takeClub')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});if(cmd==='chooseAmbition'){if(chosenAmbition().id==='existing')return clubPick();return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});}
-if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='csDiff'){circ.difficulty=b.dataset.id;csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();cvFootRefresh();return;}if(cmd==='cvNext'){const t=cvNextSection();if(t){cvSection=t;cvMid();cvFootRefresh();}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvPickFace'){cvPickFace(b.dataset.id);cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
+if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='csDiff'){circ.difficulty=b.dataset.id;csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();cvFootRefresh();return;}if(cmd==='cvNext'){const t=cvNextSection();if(t){cvSection=t;cvMid();cvFootRefresh();}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvShufflePerson'){cvShufflePerson(b.dataset.person);return;}if(cmd==='cvKidAdd'){cvKidCount(Math.min(12,(p.children||[]).length+1));return;}if(cmd==='cvKidRemove'){cvKidCount(Math.max(0,(p.children||[]).length-1));return;}if(cmd==='backEditor'){editor();return;}if(cmd==='cvPickFace'){cvPickFace(b.dataset.id);cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
  let introTimer,revealing=false,splashArmed=false;
  /* The door takes Space, Enter, or a click anywhere on it. The listeners exist only while the
@@ -49261,11 +49921,15 @@ g.TLManagerDesk={install,start};})(window);
   window.TLOffline={status:()=>status};
   if(location.protocol==='file:'){show('Local offline copy');return;}
   if(!('serviceWorker' in navigator)||!window.isSecureContext){show('Offline reopening unavailable in this browser');return;}
-  // A cached shell must never outlive its build: version the worker and reload once when it takes over.
+  // A cached shell must never outlive its build, but a first visit must not reload itself either.
+  // If the page was already controlled when it loaded, a new worker taking over means the copy on
+  // screen may be stale, so reload once per build. On an uncontrolled page the worker is claiming a
+  // page that was served from the network a moment ago: nothing is stale, so nothing reloads.
   const build=document.querySelector('meta[name="tl-build"]')?.content||'';
+  const wasControlled=!!navigator.serviceWorker?.controller;
   let reloaded=false;
   navigator.serviceWorker?.addEventListener?.('controllerchange',()=>{
-    if(reloaded||!build)return;
+    if(reloaded||!build||!wasControlled)return;
     try{if(sessionStorage.getItem('tl.shell')===build)return;sessionStorage.setItem('tl.shell',build);}catch{}
     reloaded=true;location.reload();
   });

@@ -261,7 +261,7 @@ const oldBase=base.filter(p=>p.id.startsWith('m1:')||p.id.startsWith('y1:')),oth
 /* Reusing a manager file: a new save can begin with a manager that already exists on this
    device. Only the identity travels. The ambition, the road and the circumstances are this
    career's own, and the standing is re-read from the background rather than copied across. */
-const IDENTITY=['name','age','gender','expression','nation','place','homeNation','lang','dob','job','marital','children','skin','face','hair','beard','height','build','attire','accessory','preset','faceId','temperament','pressManner'];
+const IDENTITY=['name','age','gender','expression','nation','place','homeNation','lang','dob','job','marital','children','family','skin','face','hair','beard','height','build','attire','accessory','preset','faceId','temperament','pressManner'];
 function reuseProfile(draft={},saved={}){
   if(!saved||typeof saved!=='object')throw Error('There is no manager file to load.');
   const out={...draft};

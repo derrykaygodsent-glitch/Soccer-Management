@@ -1394,3 +1394,75 @@ Two pieces of maths keep ten different photographs looking like one set:
 `test/manager-face-surfaces.test.cjs` now reads the new table shape and asserts the photo treatment:
 no `radialGradient`, no `mask-image`/`drop-shadow`/`blur` on the figure, a 3:4 card, an image that
 scales inside a fixed frame, and a thumbnail window sized from the head. Suite: 727 passing.
+
+## 43. The manager has a family, and everyone has a face
+
+Ten things came back from the create screen, and they were mostly the same complaint: the file looked
+like a form that had been switched off, and the people in it were names rather than people.
+
+**The tabs.** `cv2-navbtn` gained a hover state and a real current state, and `#careerEntry` stops
+overriding either. A tab that is not open is dim, not disabled: every one of the five sections opens
+with a click or with Next, and the open one keeps its red fill and its red edge on hover instead of
+losing them.
+
+**Personality.** The old panel was two lists of radio rows. The new one is two acts. *The job* is a 2x2
+grid of temperament cards, each with its own icon, its one-line reading and the signed deltas it moves
+(`+8 dressing room`, `-3 board`). *The microphone* is three press tones as horizontal cards. Both are
+`role="radiogroup"` over real radio inputs, so the keyboard works and the checked card is the only one
+with the accent border. A footnote says the same thing the engine does: these name where you start, not
+where you end up. The panel measures 427px of content in a 427px window at 1440x900, so nothing is
+clipped; at 1280x720 it scrolls and says so.
+
+**The double reload.** `src/offline.js` reloaded on every `controllerchange`, which on a first visit
+fires when the new worker claims the page - so the splash reloaded, then the reloaded page registered
+again and reloaded a second time. It now reloads once per build, and only when the page was already
+under a worker (`navigator.serviceWorker.controller` at load), keyed on `tl.shell` against
+`meta[name=tl-build]`.
+
+**The long bar.** `.cv2-foot` lost its border and its background. The step rail, the Continue button and
+the promise line are still there; the box drawn around them is not.
+
+**Home Nation.** The ⓘ is gone. The label carries a dotted underline and the whole row - label, flag,
+select - opens the country page; the `<select>` itself still works when you hit it directly. The country
+page has a Back to the file link at the top, so no detail screen is a dead end any more.
+
+**True copy.** `src/world-lore.js` was invented prose and is now generated from verified material:
+20 nation stories (the Football League's 1888 founding, the FA Cup's 1872, the 1966 final, the 92 clubs,
+the Boxing Day fixture list; Brazil's 1970 side and the *jogo bonito*; Nigeria's 1994 squad and the
+domestic league's travel problem, and so on) plus 290 district lines, five per nation, keyed by town.
+`fa-season.identity()` now resolves a town through `placeOf(nation, town)` instead of a positional
+index, so the right ground and the right street appear for the right club.
+
+**Life and Interests.** Choosing Married now builds the household instead of leaving a counter. The
+spouse takes the manager's surname rules and the opposite gender, the children take the manager's
+surname, the parents take it too, and every one of them is seeded from the manager's own name
+(`name:spouse:0`, `name:kid1:0`, `name:mum:0`), so the same file always produces the same family and a
+different manager produces a different one. Each person has a shuffle that rolls a new name and a new
+face without losing the others, children can be added, removed or typed in, and each child picks Girl
+or Boy. The children sit in a two-column grid, the parents sit side by side, and the whole household is
+only visible when Married is chosen. `manager-life.IDENTITY` carries `family`, `household.spouseOf()`
+returns the spouse the manager named (not a random woman from the household seed), and the pronouns in
+the household scenes now follow the spouse's gender.
+
+**Faces for everyone.** `src/characters.js` is a new engine: a flat illustrated portrait, seeded by
+`TLData.seedFor`, with skin, hair style per gender and age, brows, eyes, nose, mouth, facial hair,
+glasses, jewellery and a shirt, drawn inside a 120x140 viewBox. `TLCharacters.avatar({seed, gender,
+age, name, role})` returns one `<svg class="tl-avatar">`, `name()` returns a first and last name per
+language group. It is compiled into the single file and used wherever the game shows a person who is
+not one of the ten photographs: the woman at the supporters' corner, the household partner, the
+children on the family page, the people in the notebook, and every avatar in the relationships desk
+(which already routed through `TLDistrictCircle.portrait`). The create screen's family uses the same
+engine, so the wife a manager names is drawn identically on the form, at home, and in the family tab.
+
+**Scrolling the file.** The panel is now a flex column with an inner `.cv2-scroll` and a footer strip
+that appears only when the section is taller than the panel: `More below`, with a chevron, that scrolls
+a screenful and removes itself at the bottom. Before this, a long section simply ended at the panel edge
+with no sign that anything was underneath.
+
+Tests: `test/create-manager.test.cjs` keeps its `name="count"` contract (the stepper is a real number
+input between the minus and plus buttons, and the caret is restored after the redraw), and
+`test/manager-character.test.cjs` now asserts the new hooks (`name="temperament"`, the two radio
+groups, `chip(x.note)`, `.cv3-quad`/`.cv3-delta`). `test/character-avatars.test.cjs` is new: one seed
+draws one face twice, siblings never share a name, the engine is in the build, every person surface
+draws through it, and the family named on the form keeps its names and faces in the career. Suite:
+732 passing, build 10746.1 KiB.

@@ -3,7 +3,7 @@
 const W=g.TLManagerLife,{esc,art,icon}=g.TLClubUI,AMB=g.TLAmbitions;
 const steps=['Personal','Appearance'];
 const JOURNEY=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
-const defaults={name:'',age:28,gender:'Male',expression:'Steady',nation:W.atlas.countries[0].name,job:'Unemployed',marital:'Single',children:[],skin:'Brown',face:'Oval',hair:'Short crop',beard:'None',height:174,build:'Medium',attire:'Track jacket',accessory:'None',faceId:'',temperament:'steady',pressManner:'open'};
+const defaults={name:'',age:28,gender:'Male',expression:'Steady',nation:W.atlas.countries[0].name,job:'Unemployed',marital:'Single',children:[],skin:'Brown',face:'Oval',hair:'Short crop',beard:'None',height:174,build:'Medium',attire:'Track jacket',accessory:'None',faceId:'',temperament:'steady',pressManner:'open',family:null};
 const kit={Blazer:'#364361','Training top':'#347c77','Track jacket':'#16494e'};
 const marks={Unemployed:'search','Former footballer':'ball','Former international':'star','Corporate official':'case','Community coach':'cone',Single:'star',Married:'heart'};
 /* The record says "unemployed" because that is what a licence form says. A man between jobs reads
@@ -281,6 +281,7 @@ function circumstances(){
    <p role="status" class="entry-status"></p>
   </form>
  </div>`,{bare:true,head:false});
+ cvScrollHint();
 }
 function csRefresh(){
  const list=panel.querySelector('.cs2-list');if(list)list.innerHTML=csRows();
@@ -379,6 +380,7 @@ function confirmScreen(){
    <p role="status" class="entry-status"></p>
   </form>
  </div>`,{bare:true,head:false});
+ cvScrollHint();
 }
  async function prepare(v,then){path=v;paint('preparing','World office','Opening the world',`<div class="entry-loading">${mark(76)}<p role="status" class="entry-loading-line"></p><progress max="${Object.keys(W.nations).length}" value="0"></progress><small class="entry-loading-note">Every nation builds its own league table before you arrive.</small></div>`);const version=generation,total=Object.keys(W.nations).length;for(const [i,n] of Object.keys(W.nations).entries()){if(generation!==version)return;panel.querySelector('[role=status]').textContent=`Checking the league table in ${n}`;panel.querySelector('.entry-loading-note').textContent=`${i+1} of ${total} football nations ready`;W.table(n,0);panel.querySelector('progress').value=i+1;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}(then||profiles)();}
  const face=x=>`<span class="entry-person-face" aria-hidden="true">${portrait(x.profile,'head')}</span>`;
@@ -414,6 +416,9 @@ function confirmScreen(){
  }
  /* ---- Create manager, drawn to the reference sheet ------------------------ */
 const CVI={
+ mic:'<rect x="9" y="2.8" width="6" height="10.6" rx="3"/><path d="M6.2 11.4a5.8 5.8 0 0 0 11.6 0M12 17.2V21M8.8 21h6.4"/>',
+ case:'<rect x="3" y="7.4" width="18" height="12.6" rx="2.6"/><path d="M9 7.4V6a2.6 2.6 0 0 1 2.6-2.6h.8A2.6 2.6 0 0 1 15 6v1.4M3 12.4h18"/>',
+ ball:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4l4 2.9-1.5 4.7H9.5L8 10.3Z"/><path d="M12 3.4v4M4.2 9.6l3.8.7M19.8 9.6l-3.8.7M7.7 18.7l1.8-3.7M16.3 18.7l-1.8-3.7"/>',
  person:'<path d="M12 12.4a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4.9 20.6c.7-3.7 3.5-5.6 7.1-5.6s6.4 1.9 7.1 5.6"/>',
  book:'<path d="M12 6.5C10.2 5.2 7.9 4.7 5 5.1v13c2.9-.4 5.2.1 7 1.4 1.8-1.3 4.1-1.8 7-1.4v-13c-2.9-.4-5.2.1-7 1.4Z"/><path d="M12 6.5v13"/>',
  chart:'<path d="M6 20v-6"/><path d="M12 20V8.5"/><path d="M18 20v-9.5"/>',
@@ -455,6 +460,7 @@ function cvSeed(){
  if(!p.place||!places.includes(p.place))p.place=places[0]||cvCountry(p.nation).capital;
  if(!p.dob){p.dob={d:14,m:3,y:2026-(p.age||28)};}
  if(p.age!==cvAge())p.age=cvAge();
+ if(p.marital==='Married'&&g.TLCharacters)cvFamily();
 }
 function cvNationSelect(name,value){
  const c=cvCountry(value);
@@ -473,7 +479,7 @@ function cvPersonal(){
   ${cvRow('Full Name',`<span class="cv2-namewrap"><input class="cv2-input" name="name" value="${esc(p.name)}" maxlength="48" autocomplete="off" placeholder="Enter your name" aria-label="Full name"><i class="cv2-pencil" aria-hidden="true">${cvIcon('pencil',15)}</i></span>`)}
   ${cvRow('Preferred Language',`<select class="cv2-input" name="lang" aria-label="Preferred language" title="The language your manager works in - it is what a dressing room has to speak back. The game itself is written in English.">${CV_LANGS.map(v=>`<option${p.lang===v?' selected':''}>${v}</option>`).join('')}</select>`)}
   ${cvRow('Nationality',cvNationSelect('nation',p.nation))}
-  ${cvRow('Home Nation <button type="button" class="cv2-info" data-entry="countries" title="Explore countries" aria-label="Explore countries">'+cvIcon('info',15)+'</button>',cvNationSelect('homeNation',p.homeNation))}
+  ${cvRow('<button type="button" class="cv3-link" data-entry="countries">Home Nation</button>',cvNationSelect('homeNation',p.homeNation))}
   ${cvRow('Date of Birth',cvDob())}
   ${cvRow('Place of Birth',`<select class="cv2-input" name="place" aria-label="Place of birth">${cvPlaces(p.nation).map(v=>`<option${p.place===v?' selected':''}>${esc(v)}</option>`).join('')}</select>`)}
   ${cvRow('Gender',cvGender())}
@@ -499,11 +505,64 @@ function cvProfilePanel(){
   <div><dt>Reputation</dt><dd>Unknown</dd></div>
  </dl>`;
 }
+/* A manager is not invented alone. The life file carries the people around him: a spouse if he is
+   married, the children he brings with him, and the two parents whose names he grew up with. All of
+   them are seeded from his own name, all of them can be renamed, and none of them are photographs -
+   the world draws its people with TLCharacters, the same way for everyone. */
+const CV_CH=()=>g.TLCharacters;
+function cvAvatar(person,extra){const CH=CV_CH();if(!CH)return '';return `<span class="cv3-face">${CH.avatar({...person,...extra})}</span>`;}
+function cvMadeName(gender,surname,seed,avoid){const CH=CV_CH();if(!CH)return {full:surname||'Ama'};const n=CH.name({nation:p.nation,gender,surname,seed});return n;}
+function cvFamily(){
+ const CH=CV_CH();if(!CH)return (p.family||={});
+ const f=p.family&&typeof p.family==='object'?p.family:(p.family={});
+ const spouseGender=p.gender==='Male'?'Female':'Male';
+ if(!f.spouse||!f.spouse.name)f.spouse={name:cvMadeName(spouseGender,'',(p.name||'manager')+':spouse').full,gender:spouseGender,v:0};
+ f.spouse.gender=spouseGender;
+ const kids=Array.isArray(p.children)?p.children:[];
+ f.kids=Array.isArray(f.kids)?f.kids:[];
+ f.kids.length=kids.length;
+ kids.forEach((g,i)=>{const k=f.kids[i]||(f.kids[i]={name:'',v:0});k.gender=g;k.seed=(p.name||'manager')+':kid'+i;k.v=k.v||0;
+  if(!k.name)k.name=cvMadeName(g,cvSurname(),k.seed+':'+k.v,f.kids.filter((x,j)=>j<i).map(x=>x.name)).full;});
+ const parent=(key,gender,offset)=>{const q=f[key]||(f[key]={name:'',v:0});q.gender=gender;q.v=q.v||0;
+  if(!q.name)q.name=cvMadeName(gender,cvSurname(),(p.name||'manager')+':'+key+':'+q.v).full;return q;};
+ parent('mum','Female',27);parent('dad','Male',30);
+ return f;
+}
+function cvSurname(){const CH=CV_CH();return CH?CH.surnameOf(p.name):'';}
 function cvLife(){
+ const f=cvFamily();
+ const married=p.marital==='Married';
+ const year=new Date(Date.UTC(2026,6,1)).getUTCFullYear();
+ const ageOf=(offset)=>Math.max(18,Math.min(92,p.age+offset));
+ const personCard=(key,person,label,note)=>`<article class="cv3-person" data-person="${key}">
+   ${cvAvatar({gender:person.gender,name:person.name,age:person.age||ageOf(key==='mum'?-28:key==='dad'?-31:0),seed:(p.name||'manager')+':'+key+':'+(person.v||0),role:label})}
+   <div class="cv3-person-copy"><small>${label}</small><input class="cv3-name" name="${key}Name" value="${esc(person.name)}" maxlength="40" autocomplete="off" aria-label="${label} name"><em>${note}</em></div>
+   <button type="button" class="cv3-shuffle" data-entry="cvShufflePerson" data-person="${key}" title="Another name and face" aria-label="Another name and face for ${label}">${cvIcon('shuffle',15)}</button>
+  </article>`;
+ const kidRow=(kid,i)=>`<article class="cv3-kid" data-kid="${i}">
+   ${cvAvatar({gender:kid.gender,name:kid.name,age:Math.max(1,Math.min(17,Math.round((p.age-22)/(i+1.4)))),seed:(p.name||'manager')+':kid'+i+':'+(kid.v||0),role:'Child'})}
+   <div class="cv3-person-copy"><small>Child ${i+1}</small><input class="cv3-name" name="kidName${i}" value="${esc(kid.name)}" maxlength="40" autocomplete="off" aria-label="Child ${i+1} name">
+    <span class="cv3-sex">${['Girl','Boy'].map(v=>`<label><input type="radio" name="child${i}" value="${v}"${kid.gender===v?' checked':''}><b>${v}</b></label>`).join('')}</span></div>
+   <button type="button" class="cv3-shuffle" data-entry="cvShufflePerson" data-person="kid${i}" title="Another name and face" aria-label="Another name and face for child ${i+1}">${cvIcon('shuffle',15)}</button>
+  </article>`;
  return `<div class="cv2-panel-head">${cvIcon('heart',20)}Life &amp; Interests</div>
- <div class="cv2-life">
-  <fieldset class="cv2-choice"><legend>Marital status</legend><div class="cv2-radios">${['Single','Married'].map(v=>`<label class="cv2-radio"><input type="radio" name="marital" value="${v}"${p.marital===v?' checked':''}><i aria-hidden="true"></i>${v}</label>`).join('')}</div></fieldset>
-  <div class="cv2-family" data-family ${p.marital==='Single'?'hidden':''}><span class="cv2-flabel">Children</span><input class="cv2-input cv2-count" type="number" name="count" value="${p.children.length}" min="0" max="12" aria-label="Children"><div data-children class="cv2-kids"></div></div>
+ <div class="cv3-life">
+  <fieldset class="cv3-choice"><legend>Marital status</legend>
+   <div class="cv3-seg">${['Single','Married'].map(v=>`<label class="${p.marital===v?'is-on':''}"><input type="radio" name="marital" value="${v}"${p.marital===v?' checked':''}><b>${v}</b><small>${v==='Single'?'Your own place, your own hours.':'A household to run alongside the club.'}</small></label>`).join('')}</div>
+  </fieldset>
+  <div class="cv3-household"${married?'':' hidden'}>
+   <div class="cv3-roof"><span>Your household</span><small>${esc(cvCountry(p.nation).name)} · ${year}</small></div>
+   ${personCard('spouse',{...f.spouse,age:ageOf(-2)},p.gender==='Male'?'Your wife':'Your husband','Married on the form. The household tab keeps the rest.')}
+   <div class="cv3-kids">
+    <header><span>Children</span><span class="cv3-count"><button type="button" data-entry="cvKidRemove" aria-label="One fewer child"${f.kids.length?'':' disabled'}>−</button><input class="cv3-countnum" type="number" name="count" min="0" max="12" step="1" inputmode="numeric" value="${f.kids.length}" aria-label="Number of children"><button type="button" data-entry="cvKidAdd" aria-label="One more child"${f.kids.length<12?'':' disabled'}>+</button></span></header>
+    ${f.kids.length?f.kids.map(kidRow).join(''):'<p class="cv3-empty">No children yet. Add one and the game will name them after you.</p>'}
+   </div>
+  </div>
+  <div class="cv3-parents">
+   <div class="cv3-roof"><span>Your family</span><small>Seeded from the name on this file</small></div>
+   <div class="cv3-pair">${personCard('mum',f.mum,'Your mother','')}${personCard('dad',f.dad,'Your father','')}</div>
+   <p class="cv3-hint">Names and faces are generated from your own name. Change any of them, or shuffle for another. They carry into your household and your inbox.</p>
+  </div>
  </div>`;
 }
 /* Personality used to be a locked tab with nothing behind it: the game only knew a manager's style
@@ -512,11 +571,29 @@ function cvLife(){
 function cvCharacter(){
  const C=g.TLManagerCharacter;
  if(!C)return `<div class="cv2-panel-head">${cvIcon('head',20)}Personality</div>`;
- const group=(name,title,lead,list,cur)=>`<fieldset class="cv2-choice cv2-traits"><legend>${title}</legend><p class="cv2-trait-lead">${lead}</p><div class="cv2-trait-list">${list.map(x=>`<label class="cv2-job"><input type="radio" name="${name}" value="${x.id}"${cur===x.id?' checked':''}><span><b>${esc(x.label)}</b><small>${esc(x.line)}</small><em class="cv2-trait-note">${esc(C.noteText(x.note))}</em></span><i class="cv2-jobtick" aria-hidden="true">${cvIcon('check',15)}</i></label>`).join('')}</div></fieldset>`;
+ const glyph={players:'team',board:'case',media:'trend',steady:'ball',open:'mic',guarded:'shield',straight:'arrow'};
+ const chip=(note)=>Object.entries(note).map(([k,v])=>`<i class="cv3-delta ${v>0?'is-up':'is-down'}">${v>0?'+':'−'}${Math.abs(v)} ${({boardTrust:'board',supporterTrust:'supporters',dressingRoom:'dressing room'})[k]}</i>`).join('');
+ const quad=C.TEMPERAMENTS.map(x=>`<label class="cv3-quad${p.temperament===x.id?' is-on':''}" data-trait="${x.id}">
+   <input type="radio" name="temperament" value="${x.id}"${p.temperament===x.id?' checked':''}>
+   <span class="cv3-quad-art" aria-hidden="true">${cvIcon(glyph[x.id]||'team',26)}</span>
+   <b>${esc(x.label)}</b><small>${esc(x.line)}</small><span class="cv3-chips">${chip(x.note)}</span>
+  </label>`).join('');
+ const seg=C.PRESS_MANNER.map(x=>`<label class="cv3-tone${p.pressManner===x.id?' is-on':''}" data-tone="${x.id}">
+   <input type="radio" name="pressManner" value="${x.id}"${p.pressManner===x.id?' checked':''}>
+   <span class="cv3-tone-art" aria-hidden="true">${cvIcon(glyph[x.id]||'mic',20)}</span>
+   <b>${esc(x.label)}</b><small>${esc(x.line)}</small>
+  </label>`).join('');
  return `<div class="cv2-panel-head">${cvIcon('head',20)}Personality</div>
- <div class="cv2-life">
-  ${group('temperament','How you carry the job','Both choices move the readings you open with. Neither fixes what you become - the press room decides that.',C.TEMPERAMENTS,p.temperament)}
-  ${group('pressManner','How you take the microphone','The same answer reads differently depending on the man giving it.',C.PRESS_MANNER,p.pressManner)}
+ <div class="cv3-character">
+  <section class="cv3-act">
+   <header><small>01 · The job</small><h3>How you carry it</h3></header>
+   <div class="cv3-quads" role="radiogroup" aria-label="Temperament">${quad}</div>
+  </section>
+  <section class="cv3-act">
+   <header><small>02 · The microphone</small><h3>How you take the press</h3></header>
+   <div class="cv3-tones" role="radiogroup" aria-label="Press manner">${seg}</div>
+  </section>
+  <p class="cv3-footnote">${cvIcon('info',14)} Where you start, not where you end. The press room decides what you become.</p>
  </div>`;
 }
 function cvSectionPanel(){
@@ -581,19 +658,35 @@ function editor(){
    <div class="cv2-body">
     <section class="cv2-intro"><h1><span>Create your</span><em>Manager</em></h1><i class="cv2-rule" aria-hidden="true"></i><p>Identity, background and profile.</p></section>
     <section class="cv2-look" aria-label="Appearance">${cvLookPanel()}</section>
-    <div class="cv2-mid"><nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite">${cvSectionPanel()}</section><aside class="cv2-summary">${cvSummary()}</aside></div>
+    <div class="cv2-mid"><nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite"><div class="cv2-scroll">${cvSectionPanel()}</div></section><aside class="cv2-summary">${cvSummary()}</aside></div>
    </div>
    ${cvFoot()}
    <p role="status" class="entry-status"></p>
   </form>
  </div>`,{bare:true,head:false});
- if(cvSection==='life')children();
+ cvScrollHint();
 }
-function children(){const host=panel.querySelector('[data-children]');if(!host)return;host.innerHTML=p.children.map((x,i)=>chips('child'+i,'Child '+(i+1),['Girl','Boy'],{['child'+i]:x})).join('');}
 function cvMid(){
  const mid=panel.querySelector('.cv2-mid');if(!mid)return;
- mid.innerHTML=`<nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite">${cvSectionPanel()}</section><aside class="cv2-summary">${cvSummary()}</aside>`;
- if(cvSection==='life')children();
+ mid.innerHTML=`<nav class="cv2-nav" aria-label="Manager file">${cvNav()}</nav><section class="cv2-panel" aria-live="polite"><div class="cv2-scroll">${cvSectionPanel()}</div></section><aside class="cv2-summary">${cvSummary()}</aside>`;
+ cvScrollHint();
+}
+/* A section that is taller than the space it has says so, and moves. The panel scrolls anyway, but a
+   scrollbar you cannot see is not an affordance; this is a button, so it is one. */
+function cvScrollHint(){
+ const host=panel.querySelector('.cv2-panel'),box=panel.querySelector('.cv2-scroll');
+ if(!host||!box)return;
+ host.querySelector('.cv2-more')?.remove();
+ const room=()=>box.scrollHeight-box.clientHeight;
+ const settle=()=>{if(room()<=8)host.querySelector('.cv2-more')?.remove();};
+ if(room()<=8)return;
+ const more=document.createElement('button');
+ more.type='button';more.className='cv2-more';
+ more.innerHTML=`${cvIcon('arrow',13)}<span>More below</span>`;
+ more.setAttribute('aria-label','Show the rest of this section');
+ more.onclick=()=>{box.scrollBy({top:Math.max(140,Math.round(box.clientHeight*.82)),behavior:'smooth'});setTimeout(settle,460);};
+ host.append(more);
+ box.addEventListener('scroll',settle,{passive:true});
 }
 function cvLookRefresh(){const node=panel.querySelector('.cv2-look');if(node)node.innerHTML=cvLookPanel();}
 function cvFootRefresh(){const node=panel.querySelector('.cv2-foot');if(node){node.outerHTML=cvFoot();}}
@@ -605,8 +698,10 @@ function cvChange(n,v){
  if(n==='nation'){p.nation=v;p.homeNation=v;const places=cvPlaces(v);p.place=places[0]||cvCountry(v).capital;cvMid();return;}
  if(n==='homeNation'){p.homeNation=v;cvMid();return;}
  if(n==='dobD'||n==='dobM'||n==='dobY'){p.dob={...p.dob,[n.slice(3).toLowerCase()]:+v};p.age=cvAge();const a=panel.querySelector('[data-cv-age]'),b=panel.querySelector('[data-cv-age2]');if(a)a.textContent=p.age;if(b)b.textContent=p.age;return;}
- if(n==='count'){const count=Math.min(12,Math.max(0,Math.floor(+v)||0));p.children=Array.from({length:count},(_,i)=>p.children[i]||'Girl');children();return;}
- if(n.startsWith('child')){p.children[+n.slice(5)]=v;return;}
+ if(n==='count'){cvKidCount(Math.min(12,Math.max(0,Math.floor(+v)||0)),true);return;}
+ if(n.startsWith('child')){p.children[+n.slice(5)]=v;cvFamily().kids[+n.slice(5)].gender=v;return;}
+ if(['spouseName','mumName','dadName'].includes(n)){cvFamily()[{spouseName:'spouse',mumName:'mum',dadName:'dad'}[n]].name=v;return;}
+ if(/^kidName\d+$/.test(n)){const k=cvFamily().kids[+n.slice(7)];if(k)k.name=v;return;}
  p[n]=v;
  if(n==='marital'){if(v==='Single'){p.children=[];}cvMid();return;}
  if(n==='gender'){const bank=g.TLManagerFaces,cur=bank&&bank.byId(p.faceId);if(!cur||cur.gender!==v){const list=bank?bank.list(v):[];p.faceId=list.length?list[0].id:'';}cvLookRefresh();cvFigure();cvMid();return;}
@@ -618,13 +713,31 @@ function cvRandomise(){
  p.faceId=faces[Math.floor(Math.random()*faces.length)].id;
  cvLookRefresh();cvFigure();cvMid();
 }
+function cvKidCount(n,typed){
+ const f=cvFamily();
+ p.children=Array.from({length:n},(_,i)=>p.children[i]||'Girl');
+ f.kids.length=n;
+ cvMid();
+ /* A typed number redraws the family, so the caret is put back where it was: the count stays
+    editable instead of being a button with a number printed on it. */
+ if(typed){const box=panel.querySelector('.cv3-countnum');if(box){box.focus();try{box.setSelectionRange(String(box.value).length,String(box.value).length);}catch{}}}
+}
+function cvShufflePerson(who){
+ const CH=CV_CH();if(!CH)return;
+ const f=cvFamily(),base=p.name||'manager',bump=o=>{o.v=(o.v||0)+1;};
+ if(who==='spouse'){bump(f.spouse);f.spouse.name=CH.name({nation:p.nation,gender:f.spouse.gender,seed:base+':spouse:'+f.spouse.v}).full;}
+ else if(who==='mum'){bump(f.mum);f.mum.name=CH.name({nation:p.nation,gender:'Female',surname:cvSurname(),seed:base+':mum:'+f.mum.v}).full;}
+ else if(who==='dad'){bump(f.dad);f.dad.name=CH.name({nation:p.nation,gender:'Male',surname:cvSurname(),seed:base+':dad:'+f.dad.v}).full;}
+ else if(who.startsWith('kid')){const i=+who.slice(3),k=f.kids[i];if(k){bump(k);k.name=CH.name({nation:p.nation,gender:k.gender,surname:cvSurname(),seed:base+':kid'+i+':'+k.v}).full;}}
+ cvMid();
+}
  function countries(){const atlas=W.atlas,c=atlas.countries.find(x=>x.name===preview)||atlas.countries[0],zone=atlas.continents.find(x=>x.name===region),F=g.TLFASeason,profile=F.profiles[c.name],artKey={'Europe':'club','Africa':'pitch','North America':'world','Asia':'roads','South America':'life'}[region],wage=F.salary(c.name,100),sibs=atlas.countries.filter(n=>n.continent===region),here=Math.max(0,sibs.findIndex(n=>n.name===c.name)),month=new Date(Date.UTC(2026,profile[0]-1,1)).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),money=F.salary(c.name,W.careers[p.job]||0),text=profile[5]||'',
  // The nation's story types itself out one word at a time: 118 ms a word, a breath at every full stop.
  words=(()=>{let at=200,q=[];for(const line of String(text).match(/[^.!?]+[.!?]*/g)||[text]){const row=line.trim().split(/\s+/).filter(Boolean);if(!row.length)continue;for(const w of row){q.push([w,at]);at+=118;}at+=430;}return q;})(),
  last=words.length?words[words.length-1][1]+520:0,assoc=atlas.majorAssociations[c.name];
- paint('countries','Manager file / World guide','Choose your home country',`<nav class="nation-zones" aria-label="Continent">${atlas.continents.map(z=>button('region',esc(z.name),`data-zone="${esc(z.name)}" aria-pressed="${region===z.name}"`)).join('')}</nav><div class="nation-layout"><nav class="nation-list" aria-label="Countries in ${esc(region)}">${sibs.map(n=>button('inspect',`${g.TLWorldGuide.flag(n)} <b>${esc(n.code)}</b> ${esc(n.name)}`,`data-nation="${esc(n.name)}" aria-pressed="${n.name===c.name}"`)).join('')}<small class="nation-count">${here+1} of ${sibs.length}</small></nav><article class="nation-dossier"><header class="sq-banner">${art(artKey)}<div><small>${esc(c.continent)} · ${esc(c.code)}</small><h2>${esc(c.name)}</h2><span>Capital · ${esc(c.capital)}</span></div></header><section class="guide-note guide-life"><h3>Life in ${esc(c.name)}</h3><p class="nation-story"><span class="hc-sr">${esc(text)}</span><span aria-hidden="true">${words.map(([w,at])=>`<span class="nation-word" style="--at:${at}ms">${esc(w)}</span>`).join(' ')}</span></p><p class="nation-capital" style="--at:${last}ms"><b>About ${esc(c.capital)}:</b> ${esc(F.identity(c.name,c.capital))}</p></section><div class="nation-facts"><section class="guide-note guide-economy"><h3>Pay and prices</h3><dl class="guide-facts"><div><dt>One regular shift</dt><dd>${W.money(wage)}</dd></div><div><dt>Your starting money (${esc(p.job)})</dt><dd>${W.money(money)}</dd></div></dl></section><section class="guide-note guide-calendar"><h3>Football calendar</h3><dl class="guide-facts"><div><dt>First weekend</dt><dd>${profile[1]} ${month}</dd></div><div><dt>Cup for this continent</dt><dd>${esc(zone.competition)}</dd></div><div><dt>Clubs</dt><dd>${c.members.length}${assoc?' · FA cap 20':''}</dd></div></dl></section></div></article></div><div class="nation-choose"><div><small>Home nation</small><b>${esc(p.nation)} now${preview!==p.nation?` · ${esc(c.name)} chosen`:''}</b></div><div class="nation-choose-acts">${button('cancelCountry','Keep '+esc(p.nation))}${button('confirmCountry','Make '+esc(c.name)+' my home')}</div></div>`);}
- panel.addEventListener('input',e=>{const n=e.target.name,v=e.target.value;if(!n)return;const status=panel.querySelector('.entry-status');if(status)status.textContent='';if(screen==='editor'){cvChange(n,v);return;}if(n==='count'){const count=Math.min(12,Math.max(0,Math.floor(+v)||0));p.children=Array.from({length:count},(_,i)=>p.children[i]||'Girl');children();}else if(n.startsWith('child'))p.children[+n.slice(5)]=v;else p[n]=['height','age'].includes(n)?+v:v;
-  if(n==='marital'){const fam=panel.querySelector('[data-family]');if(fam)fam.hidden=v==='Single';if(v==='Single'){p.children=[];panel.querySelector('[name=count]').value=0;children();}}
+ paint('countries','Manager file / World guide','Choose your home country',`<div class="nation-top">${button('backEditor',cvIcon('back',18)+' Back to the file','class="nation-backlink"')}</div><nav class="nation-zones" aria-label="Continent">${atlas.continents.map(z=>button('region',esc(z.name),`data-zone="${esc(z.name)}" aria-pressed="${region===z.name}"`)).join('')}</nav><div class="nation-layout"><nav class="nation-list" aria-label="Countries in ${esc(region)}">${sibs.map(n=>button('inspect',`${g.TLWorldGuide.flag(n)} <b>${esc(n.code)}</b> ${esc(n.name)}`,`data-nation="${esc(n.name)}" aria-pressed="${n.name===c.name}"`)).join('')}<small class="nation-count">${here+1} of ${sibs.length}</small></nav><article class="nation-dossier"><header class="sq-banner">${art(artKey)}<div><small>${esc(c.continent)} · ${esc(c.code)}</small><h2>${esc(c.name)}</h2><span>Capital · ${esc(c.capital)}</span></div></header><section class="guide-note guide-life"><h3>Life in ${esc(c.name)}</h3><p class="nation-story"><span class="hc-sr">${esc(text)}</span><span aria-hidden="true">${words.map(([w,at])=>`<span class="nation-word" style="--at:${at}ms">${esc(w)}</span>`).join(' ')}</span></p><p class="nation-capital" style="--at:${last}ms"><b>About ${esc(c.capital)}:</b> ${esc(F.identity(c.name,c.capital))}</p></section><div class="nation-facts"><section class="guide-note guide-economy"><h3>Pay and prices</h3><dl class="guide-facts"><div><dt>One regular shift</dt><dd>${W.money(wage)}</dd></div><div><dt>Your starting money (${esc(jobLabel(p.job))})</dt><dd>${W.money(money)}</dd></div></dl></section><section class="guide-note guide-calendar"><h3>Football calendar</h3><dl class="guide-facts"><div><dt>First weekend</dt><dd>${profile[1]} ${month}</dd></div><div><dt>Cup for this continent</dt><dd>${esc(zone.competition)}</dd></div><div><dt>Clubs</dt><dd>${c.members.length}${assoc?' · FA cap 20':''}</dd></div></dl></section></div></article></div><div class="nation-choose"><div><small>Home nation</small><b>${esc(p.nation)} now${preview!==p.nation?` · ${esc(c.name)} chosen`:''}</b></div><div class="nation-choose-acts">${button('cancelCountry','Keep '+esc(p.nation))}${button('confirmCountry','Make '+esc(c.name)+' my home')}</div></div>`);}
+ panel.addEventListener('input',e=>{const n=e.target.name,v=e.target.value;if(!n)return;const status=panel.querySelector('.entry-status');if(status)status.textContent='';if(screen==='editor'){cvChange(n,v);return;}if(n==='count'){cvKidCount(Math.min(12,Math.max(0,Math.floor(+v)||0)));}else if(n.startsWith('child'))p.children[+n.slice(5)]=v;else p[n]=['height','age'].includes(n)?+v:v;
+  if(n==='marital'){if(v==='Single')p.children=[];}
   if(screen==='circumstances'){
    if(n==='csNation'){p.nation=v;p.startCity=cvPlaces(v)[0];p.district=cvPlaces(v)[1]||p.startCity;csRefresh();return;}
    if(n==='csCity'){p.startCity=v;return;}
@@ -639,7 +752,12 @@ function cvRandomise(){
    return circumstances();}
   if(screen==='circumstances')return confirmScreen();
   if(step<steps.length-1){step++;editor();}else circumstances();});
- panel.addEventListener('click',async e=>{const b=e.target.closest('[data-entry]');if(!b||b===start)return;const cmd=b.dataset.entry;if(cmd==='countries'){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();return;}if(cmd==='cue'){const host=b.closest('[data-show]');if(host)host.dispatchEvent(new CustomEvent('tl-cue',{detail:b.dataset.cue}));return;}if(cmd==='region'){region=b.dataset.zone;preview=W.atlas.countries.find(c=>c.continent===region).name;countries();return;}if(cmd==='inspect'){preview=b.dataset.nation;countries();panel.querySelector('.nation-screen')?.focus({preventScroll:true});return;}if(cmd==='confirmCountry'||cmd==='cancelCountry'){if(cmd==='confirmCountry')p.nation=preview;editor();return;}if(cmd==='menu'){if(screen==='splash')revealMenu();else menu();return;}if(cmd==='archive')return archive();
+ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-entry]');if(!b||b===start){
+  /* The Home Nation row is a door: its label is a dashed link, and so is the flag beside the
+     dropdown. The dropdown itself still changes the nation. */
+  const row=e.target.closest('.cv2-field'),hit=row&&!e.target.closest('select')&&(e.target.closest('.cv3-link')||e.target.closest('.cv2-flabel')||e.target.closest('.guide-flag'));
+  if(hit&&row.querySelector('.cv3-link')){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();}
+  return;}const cmd=b.dataset.entry;if(cmd==='countries'){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();return;}if(cmd==='cue'){const host=b.closest('[data-show]');if(host)host.dispatchEvent(new CustomEvent('tl-cue',{detail:b.dataset.cue}));return;}if(cmd==='region'){region=b.dataset.zone;preview=W.atlas.countries.find(c=>c.continent===region).name;countries();return;}if(cmd==='inspect'){preview=b.dataset.nation;countries();panel.querySelector('.nation-screen')?.focus({preventScroll:true});return;}if(cmd==='confirmCountry'||cmd==='cancelCountry'){if(cmd==='confirmCountry')p.nation=preview;editor();return;}if(cmd==='menu'){if(screen==='splash')revealMenu();else menu();return;}if(cmd==='archive')return archive();
 if(cmd==='profiles')return profiles();
 if(['life','careerDesk','clubDesk'].includes(cmd)){
  const slot=latest();
@@ -652,7 +770,7 @@ if(['life','careerDesk','clubDesk'].includes(cmd)){
 if(cmd==='useManager'){const slot=slots.find(x=>x.id===b.dataset.id);if(!slot)return managerPicker('That file is not on this device any more.');try{p=W.reuseProfile(p,slot.profile);step=0;editor();}catch(err){managerPicker(err.message);}return;}
 if(cmd==='backToEditor'){return editor();}
 if(cmd==='pickAmbition'){const a=AMB.ambition(b.dataset.id);if(!a||a.locked)return;ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='pickLeague'){league=b.dataset.nation;club='';clubPaint();return;}if(cmd==='pickClub'){club=b.dataset.club;for(const x of panel.querySelectorAll('[data-entry="pickClub"]')){const on=x.dataset.club===club;x.classList.toggle('is-chosen',on);x.setAttribute('aria-checked',String(on));}const note=panel.querySelector('[data-club-note]');if(note)note.textContent='You will take over '+club+'.';const next=panel.querySelector('[data-entry="takeClub"]');if(next)next.disabled=false;return;}if(cmd==='takeClub')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});if(cmd==='chooseAmbition'){if(chosenAmbition().id==='existing')return clubPick();return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});}
-if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='csDiff'){circ.difficulty=b.dataset.id;csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();cvFootRefresh();return;}if(cmd==='cvNext'){const t=cvNextSection();if(t){cvSection=t;cvMid();cvFootRefresh();}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvPickFace'){cvPickFace(b.dataset.id);cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
+if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='csDiff'){circ.difficulty=b.dataset.id;csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();cvFootRefresh();return;}if(cmd==='cvNext'){const t=cvNextSection();if(t){cvSection=t;cvMid();cvFootRefresh();}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvShufflePerson'){cvShufflePerson(b.dataset.person);return;}if(cmd==='cvKidAdd'){cvKidCount(Math.min(12,(p.children||[]).length+1));return;}if(cmd==='cvKidRemove'){cvKidCount(Math.max(0,(p.children||[]).length-1));return;}if(cmd==='backEditor'){editor();return;}if(cmd==='cvPickFace'){cvPickFace(b.dataset.id);cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
  let introTimer,revealing=false,splashArmed=false;
  /* The door takes Space, Enter, or a click anywhere on it. The listeners exist only while the

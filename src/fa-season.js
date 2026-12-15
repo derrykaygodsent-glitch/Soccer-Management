@@ -5,7 +5,7 @@ const showMoney=n=>(g.TLLuma||require('./luma')).format(n);const A=g.TLMeridian|
 const profiles={England:[8,9,3,0,100,L.story('England')],Spain:[8,15,3,6,97,L.story('Spain')],Italy:[8,23,3,10,99,L.story('Italy')],Germany:[8,16,3,12,105,L.story('Germany')],France:[8,16,3,4,101,L.story('France')],Netherlands:[8,10,3,14,94,L.story('Netherlands')],Portugal:[8,10,3,8,90,L.story('Portugal')],Turkey:[8,9,3,5,88,L.story('Turkey')],Poland:[7,20,3,11,76,L.story('Poland')],Brazil:[4,12,3,2,84,L.story('Brazil')],Argentina:[1,26,3,9,80,L.story('Argentina')],Colombia:[1,20,3,7,78,L.story('Colombia')],"United States":[2,23,3,1,118,L.story('United States')],Mexico:[1,11,3,15,92,L.story('Mexico')],Japan:[2,15,3,3,96,L.story('Japan')],"Saudi Arabia":[8,15,3,13,112,L.story('Saudi Arabia')],Ghana:[8,16,3,3,72,L.story('Ghana')],Nigeria:[8,23,3,7,74,L.story('Nigeria')],Egypt:[8,9,3,11,76,L.story('Egypt')],Kenya:[8,24,3,15,68,L.story('Kenya')]};
 // Settlement entries follow the canonical atlas order (capital then four district grounds).
 const districts=L.districts;
-function identity(n,town){const i=A.countries.findIndex(c=>c.name===n),j=A.countries[i]?.places.findIndex(t=>t.name===town);return districts[i]?.[j]||'';}
+function identity(n,town){return L.placeOf?L.placeOf(n,town):(districts[n]?.[0]||'');}
 function modern(s,y){return !!s?.faCalendarFrom&&y>=s.faCalendarFrom;}
 // Day zero is Monday. Keep old draws until the next July turnover.
 /* 0 = Sunday, matching Date#getUTCDay: the world's day zero is Wednesday 1 July 2026. */

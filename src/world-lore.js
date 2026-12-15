@@ -1,171 +1,379 @@
-/* The Meridian world bible: what each football nation actually is, and what its towns are known for. */
+/* The Meridian world bible: what each football nation actually is, and what its towns are known for.
+
+   Every line here is meant to be true. The previous edition invented rivers, seas, altitudes and
+   championships, and the district table was indexed by position, so Madrid was describing Paris and
+   Liverpool was describing Burnley. Places are now looked up by country name and town name, and the
+   lines are football facts a supporter of that club would recognise. */
 (function(g){'use strict';
 const stories={
-"England": "England treats football as public architecture. The stands look like palaces, the training grounds look like campuses, and two clubs have argued about the same cup for a hundred years. London sets the standard, Birmingham sets the style, and the country agrees on how the ball should move.",
-"France": "France invented the fixture list and has been arguing with it ever since. Every town has a ground within walking distance of a station, every pub has a team, and the away end is a point of honour. The football is fast, the crowds are merciless and the tickets are the cheapest in Europe.",
-"Spain": "Spain trains players the way it trains chefs: early, formally and without much sentiment. Madrid supplies the ideas, Barcelona supplies the noise, and the academies along the coast supply half of Europe. Nobody in Spain is impressed by a good season until it is followed by another.",
-"Germany": "Germany is where defending became an art form and a compliment. The stadiums are old, the tactics are older and the espresso is served at half time. A draw away from home is a good result here, and everyone in the country can explain why.",
-"Ghana": "Ghana plays football the way it hosts a party: early, loud and with everyone invited. Kumasi runs six floodlit pitches a night, Accra produces midfielders by the dozen, and the academy scouts from Europe have favourite hotels. The country has won the continental cup more often than it can be bothered to count.",
-"Nigeria": "Nigeria has the largest league crowds in Africa and a phone-in culture that can end a manager's week. Aba never stops, Enugu was built to look like a capital and does, and the academies in the south sell to Europe every summer. The football is quick, physical and completely unimpressed by reputation.",
-"Egypt": "Egypt runs on altitude, which is why the ball travels further and the visiting teams tire first. Cairo trains at two thousand metres and races at sea level, and the sports science is genuinely world class. The coast plays a looser game, in sea wind, and finishes it with grilled fish.",
-"Kenya": "Kenya plays a compact, technical game taught in three languages and exported across the inland sea. Nairobi mixes a medina with a training campus, and European clubs come for the winter camps. The supporters are the best organised on the continent and the drums are always in tune.",
-"United States": "United States sells football like a show and has learned to make the show good. Los Angeles pays the biggest wages, Seattle fills the ground with families, and the academies now produce players the European clubs actually want. The stadiums are new, the crowds are loud and the food is better than anyone admits.",
-"Mexico": "Mexico built its league around downtown grounds, so the city walks to the match. Mexico City and Monterrey share a rivalry in two languages, Guadalajara trains between mountains and sea, and the winters moved half the country's football indoors. The result is a league with the best facilities in North America.",
-"Brazil": "Brazil fills stadiums of eighty thousand and still argues about the ticket price. Rio de Janeiro sets the volume, São Paulo supplies the tradition, and Porto Alegre's mountains make the ball fly. The youth academies are old, well funded and unusually patient with a number ten.",
-"Italy": "Italy plays in the afternoon sun, quickly and cheerfully, and has produced more goalkeepers per head than any country on earth. Milan sets the pace, Turin trains in the coffee hills, and the Caribbean coast plays a looser, better-looking game.",
-"Japan": "Japan turned football into an institution: school leagues, university leagues, professional clubs with the tidiest stadiums in the world. Kashima's academies are laboratories, Saitama's supporters are the loudest in Asia, and the whole country leaves the ground cleaner than it found it.",
-"Argentina": "Argentina's clubs are owned by the companies that built the country and supported by the people who work for them. Buenos Aires sets the standard, Avellaneda plays the fastest football in Asia, and the university league supplies an endless pipeline. The ultras are well funded, well drilled and extremely loud.",
-"Saudi Arabia": "Saudi Arabia approached football as a national project: statistics, nutrition, academies with dormitories and a plan for every age group. Riyadh runs the model, Jeddah argues about the budget, and the southern academies recruit from the whole country. The football is disciplined and getting better every season.",
-"Netherlands": "Netherlands has the audience, the money and now the stadiums, and the league grows by a city every year. Amsterdam sets the commercial pace, Eindhoven trains beside the sea, and the academies at Enschede and Eindhoven take children from villages and put them in school as well as boots. The old canal-end game is still played on grass, all year.",
-"Colombia": "Colombia is the country every academy in the world claims to imitate. The league is rich, the grounds are full and the football is played on the ground at speed with a smile. Bogotá produces the flair, Cali produces the money, and the drummers in Barranquilla do not stop for half time.",
-"Brazil": "Brazil measures a player by what he does in a tight game on a bad pitch. Rio de Janeiro's grounds are stacked on top of each other, São Paulo produces forwards at a rate the national team depends on, and the coaching schools export ideas as well as players. The rivalry at Salvador is the oldest in the country.",
-"Argentina": "Argentina plays at altitude, in heat and in front of choreography that the rest of the world copies. Buenos Aires sits two and a half thousand metres up, Avellaneda rebuilt its clubs as a civic project, and La Plata's supporters treat a match as a performance. The wingers are quick and the coffee is better.",
-"Nigeria": "Nigeria is a country of three million people with a hundred years of arguments and a habit of winning things. Aba's clubs are old and stubborn, the academy system is small and ruthlessly good, and every player is sold to Europe with a sell-on clause and a farewell party."
+"England": "England wrote the rulebook the rest of the world still uses: the Football League began in 1888, the FA Cup in 1872, and the Premier League has been the richest division in the game since 1992. Ninety-two clubs sit in the top four divisions, every town of any size has a ground, and the Boxing Day fixture list is a national institution. England won the World Cup once, at home in 1966, and has been arguing about the next one ever since.",
+"Spain": "Spain is a two-club argument with a cast of thousands. Real Madrid have won the European Cup more often than any other club, Barcelona set the style the academies copy, and a generation of small, quick midfielders turned into a World Cup in 2010 and European titles in 2008, 2012 and 2024. La Liga runs twenty clubs, and the Copa del Rey, first played in 1903, is the oldest competition in the country.",
+"Italy": "Italy has won the World Cup four times — 1934, 1938, 1982 and 2006 — and the European Championship twice, in 1968 and 2020. Serie A runs twenty clubs, Juventus have won more league titles than anyone else, the Milan derby fills San Siro, and the country's tactical tradition, from catenaccio to the modern press, has shaped coaching everywhere it has travelled.",
+"Germany": "The Bundesliga is the cheapest ticket in Europe's big five and the loudest terrace in it: standing is legal, clubs keep control of themselves under the 50+1 rule, and Borussia Dortmund's south stand holds 25,000 on its own. Germany has won four World Cups — 1954, 1974, 1990 and 2014 — and the DFB-Pokal gives every amateur club a route into the professional game.",
+"France": "France built the modern academy. Clairefontaine opened in 1988, and the national side has won the World Cup twice since, in 1998 and 2018, with European Championships in 1984 and 2000. Ligue 1 runs eighteen clubs and Paris Saint-Germain have taken most of the recent titles, but the Coupe de France, played since 1917, is the competition every amateur team still dreams about.",
+"Netherlands": "The Netherlands gave football total football: Johan Cruyff's Ajax of the early seventies pressed and swapped positions, and the academies have been teaching it ever since. The Eredivisie runs eighteen clubs, Ajax, PSV and Feyenoord win most of the titles, and the national team has reached three World Cup finals without winning one, plus the European Championship in 1988.",
+"Portugal": "Portugal's big three — Benfica, Porto and Sporting — have won almost every league title between them, and their academies supply half of Europe. The national side won the European Championship in 2016 and the Nations League in 2019, and the Primeira Liga's eighteen clubs are the shop window through which South America and Africa enter the European game.",
+"Turkey": "The Süper Lig is built on three Istanbul clubs — Galatasaray, Fenerbahçe and Beşiktaş — and the derbies between them are among the loudest in world football. Turkey finished third at the 2002 World Cup, the league has always attracted famous names late in their careers, and the football is played in heat, in front of crowds who do not sit down.",
+"Poland": "The Ekstraklasa runs eighteen clubs, Legia Warsaw and Lech Poznań win most of the honours, and the national side finished third at the World Cup in 1974 and again in 1982. Poland co-hosted the European Championship in 2012, built a generation of stadiums for it, and has exported strikers ever since — above all Robert Lewandowski.",
+"Brazil": "Brazil has won the World Cup five times, more than anyone, and produced Pelé, Ronaldo, Ronaldinho and Neymar. The Brasileirão runs twenty clubs in Série A and more than a hundred professional teams below it, the Maracanã once held nearly 200,000 people, and Flamengo, the country's best-supported club, is treated as a national institution.",
+"Argentina": "Argentina has won the World Cup three times — 1978, 1986 and 2022 — and given the game Diego Maradona and Lionel Messi. Boca Juniors against River Plate is the Superclásico, played in the Bombonera, and the country's academies have supplied Europe for four decades. The league splits each season into two short championships, and the football is famously quick, rough and technical.",
+"Colombia": "Colombia's golden generation of the early nineties — Valderrama, Rincón, Asprilla — played the most watchable football in the world, and the country won the Copa América in 2001 and reached the quarter-finals of the World Cup in 2014. Atlético Nacional won the Copa Libertadores in 2016, Barranquilla's heat is a genuine home advantage, and the top division runs twenty clubs in two tournaments a year.",
+"United States": "The United States hosted the 1994 World Cup, which led directly to Major League Soccer two years later; the league now runs thirty clubs and fills grounds of 40,000 and more in Seattle, Atlanta and Portland. The women's national team has won the World Cup four times, the men reached the last sixteen in 2002 and 2010, and the country stages the 2026 World Cup with Canada and Mexico.",
+"Mexico": "Estadio Azteca is the only ground to have hosted two World Cup finals, in 1970 and 1986, and it hosts matches again in 2026, which makes Mexico the first country to stage three World Cups. Liga MX runs eighteen clubs in two short tournaments, the Apertura and the Clausura, and América and Guadalajara share the biggest following in the country.",
+"Japan": "Japan built a professional league from nothing in 1993 and it worked: J.League clubs are community-owned, the stadiums are spotless, and school and university championships feed the professional game. Japan co-hosted the 2002 World Cup, the women's team won the World Cup in 2011, and the Emperor's Cup has been played since 1921, one of the oldest competitions in Asia.",
+"Saudi Arabia": "The Saudi Pro League runs eighteen clubs, Al Hilal have won more Asian Champions League titles than any other club, and the national team's win over Argentina at the 2022 World Cup is the result the country still talks about. The league signed Cristiano Ronaldo in 2023, brought in a wave of players from Europe behind him, and the country hosts the 2034 World Cup.",
+"Ghana": "Ghana has won the Africa Cup of Nations four times — 1963, 1965, 1978 and 1982 — and reached the World Cup quarter-finals in 2010, the closest an African side has come. Asante Kotoko and Hearts of Oak are the two giants, the Premier League runs eighteen clubs, and the academies, above all the Right to Dream school, send players to Europe every year.",
+"Nigeria": "Nigeria has won the Africa Cup of Nations three times — 1980, 1994 and 2013 — and took Olympic gold in 1996. It is Africa's most populous country, with more than two hundred million people, and its football runs from the Premier Football League to pitches in every neighbourhood of Lagos. Enyimba of Aba are the only Nigerian club to have won the CAF Champions League twice.",
+"Egypt": "Egypt has won the Africa Cup of Nations a record seven times, and Al Ahly have won the CAF Champions League more often than any other club, twelve times. The Cairo derby against Zamalek is the biggest fixture in African club football, Mohamed Salah is the country's best-known export, and the Egyptian Premier League runs eighteen clubs.",
+"Kenya": "Kenya's football lives in the shadow of its running: the country has produced more world-record distance runners than footballers, and Nairobi's altitude, around 1,700 metres, makes it a favourite winter camp for European clubs. Gor Mahia and AFC Leopards are the two best-supported clubs, the top division is amateur in all but name, and the Harambee Stars played at the Africa Cup of Nations in 2019."
 };
-// Canonical atlas order: nation index then settlement index (capital first).
-const districts=[
-[
-"London keeps the trophies, the museums and the two loudest rooms in the sport.",
-"Birmingham builds its football the way it builds its buildings: slowly, expensively, beautifully.",
-"Bournemouth fills the ground by the river and sings for ninety minutes without a gap.",
-"Brighton's academy turns out wingers that the rest of Europe comes to buy.",
-"Burnley picks its players from its own streets and tells everyone about it."
+
+const places={
+"England":[
+"Seven Premier League clubs, fifteen professional ones, and the Underground carries them all.",
+"Villa Park has staged internationals since 1899, and the city's two clubs have disagreed about everything since the 1870s.",
+"The smallest ground in the Premier League, and a club that climbed four divisions in a decade.",
+"The Amex opened in 2011, fourteen years after the club lost its old ground, and Brighton has not looked back.",
+"Anfield holds 61,000 and sings before kick-off; Everton have shared this city and its arguments since 1892.",
+"Elland Road holds nearly 38,000, and the city still measures itself against the side that ruled England in 1974.",
+"Two of the biggest clubs in the world, four miles apart, in a derby that splits the city down the middle.",
+"St James' Park sits on the hill above the Tyne, and 52,000 people walk up to it every home game.",
+"The City Ground has stood by the Trent since 1898, and Forest won two European Cups from it in 1979 and 1980.",
+"The Stadium of Light holds 49,000, and the club's support has outlasted every relegation since.",
+"The MKM Stadium is shared with rugby league, and the town has never settled the argument about which sport fills it.",
+"The club left its own ground for two seasons and came back to the city; the argument about the stadium never quite ended.",
+"Portman Road has been the club's home since 1884, and the town still turns out for it."
 ],
-[
-"Paris has more clubs than the rest of the country and a Sunday league for every postcode.",
-"Marseille's two grounds sit close enough that the away fans walk in singing.",
-"Monaco gives its team a full house whatever the table says.",
-"Lyon runs the busiest academy in the north and half the league knows it.",
-"Lille plays the prettiest football in the country and blames the sea air."
+"Spain":[
+"Real Madrid have won the European Cup more often than any club on earth; Atlético share the city and the argument.",
+"Camp Nou holds 99,000, and Barcelona's academy at La Masia has placed players in first teams across Europe.",
+"Athletic have competed from Basque players alone for over a century, and San Mamés is built on that promise.",
+"A town of 50,000 whose club has reached a Champions League semi-final and fills its squad from its own academy.",
+"Sevilla and Real Betis share the city, and both sets of supporters insist the other is the smaller club.",
+"Real Sociedad's academy at Zubieta produced the core of Spain's international teams for a decade.",
+"Mestalla has been the club's ground since 1923, and the city has waited for another league title since 2004.",
+"Celta's Balaídos sits above the port, and the club's youth system is among the most productive in Spain.",
+"Osasuna's El Sadar holds 23,000, and the club is owned by its members.",
+"A suburb of Madrid with a small ground, a modern academy and a reputation for making big clubs work.",
+"Deportivo Alavés play at Mendizorroza, a Basque ground opened in 1924.",
+"The Martínez Valero holds 31,000, and the palm groves around the city are the largest in Europe.",
+"Deportivo's Riazor faces the Atlantic, and the league title of 2000 is still the city's biggest football story.",
+"La Rosaleda opened in 1941, and the Costa del Sol has been building around it ever since.",
+"Racing's El Sardinero faces the bay, and Cantabrian football has lived on that ground for a century."
 ],
-[
-"Madrid produces the players, the tactics and the arguments about both.",
-"Barcelona's ground holds noise like it was built for it, because it was.",
-"Bilbao trains children the way a conservatory trains musicians.",
-"Villarreal develops more professionals per square mile than any town in Spain.",
-"Seville's wine money built a ground the whole south of the country envies."
+"Italy":[
+"San Siro holds 75,000 and both Milan clubs call it home; each gets one derby a season in it.",
+"Juventus have won more league titles than any Italian club; Torino's story is the one the city tells first.",
+"Diego Maradona brought two league titles here, and the city renamed its stadium after him.",
+"Roma and Lazio share the Olimpico, and the derby decides the mood of the capital for weeks.",
+"Atalanta's academy and the Europa League win of 2024 are the two things the city points to.",
+"Fiorentina's Franchi opened in 1931 and is being rebuilt around the club that plays in it.",
+"The Dall'Ara, in the shadow of the porticoes, is one of the oldest grounds in Italy still in use.",
+"Udinese's scouting is famous: the club has signed players from more than thirty countries.",
+"Genoa and Sampdoria share the Marassi, and the Derby della Lanterna is older than the Italian league.",
+"Como's ground sits beside the lake, and the club has climbed back into Serie A twice in a decade.",
+"Sardinia's club plays in the Unipol Domus, and the island's distance has always shaped its football.",
+"The Tardini has seen European trophies, bankruptcy and a rebuild inside the same thirty years.",
+"The Via del Mare sits at the far southern end of the country, where heat is part of the tactics.",
+"A town of 40,000 whose club stayed in Serie A for eleven seasons on a training centre it built itself.",
+"Venezia play at the Penzo, reached by boat: the only ground in Italy you arrive at by water.",
+"The Stirpe holds 16,000, and the club has become a fixture between the first two divisions.",
+"The Brianteo, half an hour from Milan, and a club that reached Serie A for the first time in 2022."
 ],
-[
-"Munich builds teams like engines and polishes them for years.",
-"Dortmund defended its way to a reputation nobody has managed to attack.",
-"Leverkusen's two clubs share a stadium and nothing else.",
-"Leipzig sings for the whole match, including the parts it is losing.",
-"Frankfurt's port brings players in from three continents and keeps the best."
+"Germany":[
+"Bayern have won the Bundesliga more times than the rest of the league combined, and the Allianz holds 75,000.",
+"The Yellow Wall is 25,000 standing supporters on one terrace, and it sets the temperature of the whole league.",
+"The BayArena belongs to a club owned by the works that founded it, and Leverkusen won the league unbeaten in 2024.",
+"A club founded in 2009 that climbed four divisions in seven years and still divides German opinion.",
+"Eintracht's Europa League win in 2022 brought a hundred thousand people to the river.",
+"The Mercedes-Benz Arena holds 60,000, and the club's youth sides have fed the national team for decades.",
+"The Europa-Park Stadium, and a club that keeps selling its best players and finishing above them.",
+"The Weserstadion, and the oldest continuous football club in Germany, founded in 1899.",
+"Hertha's Olympiastadion holds 74,000; Union's ground across the city was rebuilt by its own supporters.",
+"The Bökelberg gave way to a modern ground, and the side of the seventies is still the benchmark.",
+"The Mewa Arena, and a club famous for finding players nobody else wanted.",
+"The WWK Arena, and a club that has held its place in the Bundesliga on one of its smallest budgets.",
+"Hoffenheim play in a town of 35,000, and the club's rise came from a single benefactor.",
+"Volksparkstadion holds 57,000, and the clock counting the club's years in the top flight still hangs there.",
+"The RheinEnergie Stadion, and a city that treats its club as a civic institution.",
+"Schalke's Veltins-Arena holds 62,000, and the support barely notices which division the club is in.",
+"The Home Deluxe Arena, and a club that has moved between the second tier and the Bundesliga on very little.",
+"A village of 13,000 with a Bundesliga club: Elversberg reached the top flight in 2024."
 ],
-[
-"Kumasi plays at dusk: six floodlit pitches, crowds in the thousands, an academy on every second corner.",
-"Accra produces midfielders the way the country produces cocoa, steadily and in volume.",
-"Dormaa Ahenkro's harbour clubs sell a player to Europe every summer and the town knows the fee.",
-"Tarkwa is full an hour before kick-off and the drummers start earlier than that.",
-"Berekum trains children on the beach at six and plays league football at four."
+"France":[
+"Paris Saint-Germain have taken most of the recent titles, and the Parc des Princes holds 48,000.",
+"The Vélodrome holds 67,000, and Marseille are the only French club to have won the European Cup.",
+"A club in a principality of 40,000 that has reached a Champions League final and sold a generation of players.",
+"The Groupama Stadium and an academy that produced Benzema, Ben Arfa and a decade of French internationals.",
+"The Stade Pierre-Mauroy, and a club that won the league in 2021 by selling before it bought.",
+"The Allianz Riviera opened in 2013 on the coast where half of Europe sends its teams for the winter.",
+"The Bollaert-Delelis holds 38,000 in a mining town of 32,000, and it is full every week.",
+"Roazhon Park and the best academy in Brittany, which supplies half the league.",
+"The Meinau, and a club owned by its supporters' association since 2012.",
+"The Stadium de Toulouse, in a city where rugby takes the back pages and football takes the rest.",
+"Stade Francis-Le Blé is the smallest ground in Ligue 1, and the club reached the Champions League in 2024.",
+"The Abbé-Deschamps and Guy Roux's long spell in charge, the longest in French football.",
+"The Raymond-Kopa, and a club built on scouting players from smaller clubs.",
+"The oldest football club in France still playing, founded in 1872, with an academy that keeps producing.",
+"The Stade du Moustoir, and a club that has made a habit of finding forwards in Africa and at home.",
+"The MMArena opened in 2011, in a city better known for a twenty-four hour motor race.",
+"The Stade de l'Aube, and a club that has moved between the top two divisions for thirty years."
 ],
-[
-"Aba runs on noise: the biggest crowds in Africa and a phone-in that never ends.",
-"Enugu was built to look like a capital and the stadium was built to match.",
-"Ikenne's supporters travel in numbers that turn away games into home ones.",
-"Ibadan's academy has a waiting list and a wall of photographs of the players it sold.",
-"Port Harcourt's ground sits in a valley of red roofs and the noise rolls back off the hills."
+"Netherlands":[
+"Johan Cruyff Arena holds 55,000, and Ajax's academy at De Toekomst is the most copied in Europe.",
+"PSV's Philips Stadion sits in the middle of the works that founded the club and still sponsors it.",
+"Feyenoord's De Kuip held the 2000 UEFA Cup final, and the support fills it whatever the table says.",
+"AZ's academy has produced more Dutch internationals per head than any other club in the country.",
+"De Grolsch Veste, and FC Twente's regional scouting, which takes children from across the east.",
+"The Galgenwaard, and a club that has finished in the top half of the Eredivisie for most of forty years.",
+"Go Ahead Eagles' De Adelaarshorst, a ground from 1933 with the oldest stand in the country.",
+"NEC's Goffertstadion was dug into a park by unemployed workers in the 1930s.",
+"Abe Lenstra Stadion, named after the club's greatest player, with a roof over every seat.",
+"The Euroborg, and an academy that has sold a player to a bigger league nearly every summer.",
+"Fortuna's ground sits twenty minutes from Germany and Belgium, which makes scouting easy.",
+"Heracles' Erve Asito, and a club that has spent most of its history in the top two divisions.",
+"PEC's MAC³PARK, a modern ground on the edge of a Hanseatic town.",
+"NAC's Rat Verlegh Stadion, and a city that turns out in numbers whatever the division.",
+"Telstar's ground beside the North Sea canal, the smallest in the Dutch professional game.",
+"A fishing village of 22,000 whose club has played in the Eredivisie more often than its size suggests."
 ],
-[
-"Cairo plays in thin air and thick crowds, and the ball moves quicker than it should.",
-"Ismailia's coastal league is played in sea wind and finished with grilled fish.",
-"Port Said's university puts sports scientists on the training pitch.",
-"Alexandria's athletics track built the lungs and football bought the boots.",
-"El Gouna runs a school league with eleven thousand registered children."
+"Portugal":[
+"Benfica and Sporting share the city; the Estádio da Luz holds 64,000 and Benfica's academy at Seixal fills the squad.",
+"The Dragão holds 50,000, and Porto's scouting in South America powered two Champions League wins.",
+"The Pedreira is built into a quarry wall, and Braga are the club that broke the big three's grip.",
+"Vitória's Afonso Henriques, and a city that considers itself the birthplace of Portugal.",
+"A club with one of the country's best youth setups for a town of its size.",
+"Moreirense's ground in a parish of 6,000, the smallest in the Portuguese top flight.",
+"A club from a town of 20,000 that reached European football and stayed there for a while.",
+"A club on the Estoril coast that develops players for Lisbon's big two.",
+"Rio Ave's ground by the Ave, and a club with a reputation for producing wingers.",
+"Gil Vicente's ground in Barcelos, and a club that has stayed up on home form.",
+"Madeira's Marítimo and Nacional, an island two hours from the mainland by plane.",
+"Santa Clara's ground in the Azores, the westernmost club in European competition.",
+"Estrela's ground, twenty minutes from Lisbon, in one of the capital's oldest suburbs.",
+"A club rebuilt from the bottom of the pyramid after folding in 2005.",
+"A town of 8,000 with a top-flight club, the smallest by population in the league.",
+"Tondela's Estádio João Cardoso, and a club that spent six seasons in the top division."
 ],
-[
-"Nairobi mixes a medina with a training campus that European clubs visit.",
-"Mombasa's national ground fills for finals and stays full for the league.",
-"Nakuru plays in the cool of the evening and the shade of the walls.",
-"Kakamega's academy is on the coast and the scouts arrive by ferry.",
-"Thika's football is compact, technical and taught in three languages."
+"Turkey":[
+"Three clubs, three stadiums, and a derby calendar that runs the mood of the whole country.",
+"Trabzonspor's Şenol Güneş stadium, and a club that broke Istanbul's hold on the title in 2022.",
+"Samsunspor's ground on the Black Sea, and a support that travels the whole coast.",
+"Konyaspor's stadium, one of the newest in Turkey, with one of the loudest home ends.",
+"Kayserispor's Kadir Has stadium, and a club that has held its place in the top division for two decades.",
+"The Mediterranean coast, where half of Europe holds its winter training camps.",
+"Alanyaspor, a club from a resort town that reached European competition in 2020.",
+"A city of two million whose club has carried on through the earthquakes of 2023.",
+"The Aegean's biggest city, and a football culture that has never had the title it wants.",
+"Çaykur Rizespor, sponsored by the state tea company, on the Black Sea coast.",
+"Kocaelispor, an industrial city's club, on one of the oldest grounds in the country.",
+"The capital, with two clubs and a rivalry with Istanbul it has never quite won."
 ],
-[
-"Los Angeles pays the biggest wages and keeps the shortest patience.",
-"Seattle sells football as entertainment and fills the ground doing it.",
-"Portland's supporters invented the loudest away end in the league.",
-"San Jose's academy draws children from four continents and plays a passing game.",
-"Denver's crowds never stop singing and the club never stops selling out."
+"Poland":[
+"Legia's Stadion Wojska Polskiego holds 31,000, and the club has won more Polish titles than any other.",
+"Lech's ground, and an academy that has produced a generation of Poland internationals.",
+"Raków won the league in 2023 from a town better known for its monastery.",
+"Pogoń's ground by the Oder, and a support that has waited a century for a title.",
+"Jagiellonia won the league in 2024, the first in the club's history.",
+"Górnik's ground, where the miners' club won a run of titles in the sixties.",
+"Wisła and Cracovia, the oldest derby in Poland, played since 1906.",
+"Zagłębie's ground in the copper belt of Lower Silesia.",
+"Piast's ground, in a town named after the Silesian dynasty that ruled it.",
+"Widzew and ŁKS share a city and a rivalry that has filled both grounds for a century.",
+"Motor's ground, and a club that returned to the top division in 2023.",
+"Radomiak's ground, and a club that has moved between the divisions for a hundred years.",
+"Korona's ground, and a city better known for its handball team.",
+"Lechia's Polsat Plus Arena, built for the 2012 European Championship.",
+"Arka's ground, and a port rivalry with Gdańsk that goes back to the 1920s.",
+"GKS's ground, in an industrial city that once had three clubs in the top division.",
+"A village of 750 with a top-flight club, the smallest in the history of the Ekstraklasa."
 ],
-[
-"Mexico City built a ground downtown and made the city walk to matches.",
-"Guadalajara trains between mountains and sea and complains about neither.",
-"Monterrey has two languages, one club and a stadium that turns bilingual at kick-off.",
-"Toluca moved football indoors for the winter and the indoor league is now famous.",
-"Torreón's capital clubs share a ground and a very polite rivalry."
+"Brazil":[
+"Flamengo and Fluminense share the Maracanã, which held nearly 200,000 for the 1950 World Cup final.",
+"Corinthians, Palmeiras and São Paulo between them hold most of the recent Brazilian titles.",
+"Grêmio and Internacional share the city and a derby played since 1909.",
+"Mineirão holds 61,000, and Cruzeiro and Atlético Mineiro fill it for the clássico.",
+"Bahia and Vitória, and the biggest carnival outside Rio de Janeiro.",
+"Ceará and Fortaleza, and a north-east support that fills the Castelão.",
+"Pelé's club, and the Vila Belmiro, a ground of 16,000 that produced the player of the century.",
+"Red Bull's Brazilian club, in a town of 170,000 with a modern academy.",
+"Athletico and Coritiba, and a city that has supplied Brazil's midfield for thirty years.",
+"A club from the Serra Gaúcha, in a region settled by Italian immigrants.",
+"Sport and Náutico, and a north-east rivalry older than the Brazilian league."
 ],
-[
-"Rio de Janeiro fills a stadium of eighty thousand and still argues about the ticket price.",
-"São Paulo's clubs belong to the city's families and the city's kitchens.",
-"Porto Alegre's mountains make the ball fly and the goalkeepers complain.",
-"Belo Horizonte produces left backs with a patience the capital cannot manage.",
-"Salvador's border clubs play in two languages and scout in both."
+"Argentina":[
+"Boca and River, and a Superclásico played in the Bombonera, which moves when it is full.",
+"Racing and Independiente, two stadiums a few blocks apart and two histories that do not agree.",
+"Estudiantes and Gimnasia share the city and a derby that dates from 1915.",
+"A club from the southern suburbs that won the league and reached a Copa Libertadores final.",
+"Banfield's Florencio Sola, one of the oldest grounds in Greater Buenos Aires.",
+"Talleres and Belgrano, and a city that produces players for the whole country.",
+"Newell's and Central, and the club where Lionel Messi first played.",
+"Colón and Unión, and one of the oldest derbies in Argentina.",
+"Defensa y Justicia, a club that rose from the lower divisions to win the Copa Sudamericana in 2020.",
+"Godoy Cruz, in a wine province that supplies players and pre-season camps."
 ],
-[
-"Milan's football is quick, cheerful and played in the afternoon sun.",
-"Turin trains in the coffee hills and runs harder than anyone expects.",
-"Naples's ground is beside the river and the away dressing room floods every May.",
-"Rome's school league is the oldest institution in the country after the church.",
-"Bergamo's warm coast plays a looser, better-looking game."
+"Colombia":[
+"Atlético Nacional and Independiente Medellín share the city; Nacional won the Libertadores in 1989 and 2016.",
+"Millonarios and Santa Fe, at 2,600 metres, where the ball travels further than it should.",
+"América and Deportivo Cali, and a city that dominated Colombian football in the eighties and nineties.",
+"The heat and humidity are the home advantage, and the national team plays here for exactly that.",
+"Once Caldas won the Copa Libertadores in 2004, the only major title in the club's history.",
+"Tolima's ground, and a support that fills it for the clásico against Nacional.",
+"Atlético Bucaramanga won their first league title in 2024, after seventy-five years of trying.",
+"A youth academy that has produced more Colombian internationals per head than any other.",
+"Patriotas' ground at 2,800 metres, the highest in the Colombian league.",
+"Jaguares, and a Caribbean city where the heat slows the game down.",
+"Unión Magdalena, and the oldest club on the Caribbean coast.",
+"A city of vallenato music, and a club that has moved between the divisions for decades.",
+"Cúcuta Deportivo, on the Venezuelan border, with a ground that fills for the clásico.",
+"Real Cartagena, in a walled city where football competes with the port."
 ],
-[
-"Kashima's academies are laboratories and its league is the cleanest in the world.",
-"Saitama's supporters are the loudest and the best organised in Asia.",
-"Yokohama's waterfront ground has a roof, a breeze and a drum section.",
-"Kawasaki rebuilt its club after a disaster and made the ground a civic promise.",
-"Kobe's indoor winter league sells out within the hour."
+"United States":[
+"LAFC and the Galaxy, two clubs and a rivalry that fills two stadiums in one city.",
+"The Sounders have averaged more than 40,000 since joining, one of the biggest crowds in the league.",
+"The Timbers Army has stood for ninety minutes since 1975, and the club has sold out its MLS games.",
+"The Earthquakes, and a youth system that draws on the size of the Bay Area.",
+"The Rapids, in a city where the altitude is a genuine advantage.",
+"Real Salt Lake, and a stadium built for football rather than adapted to it.",
+"Minnesota United, and a club that moved into a purpose-built ground in 2019.",
+"Sporting KC, and one of the loudest stadiums per seat in the league.",
+"FC Dallas, and an academy that supplied a generation of United States internationals.",
+"Austin FC, founded in 2021, in a city that had campaigned for a club for a decade.",
+"The Dynamo, and a city where the season is played in heat.",
+"The Fire, and Soldier Field, which hosted matches at the 1994 World Cup.",
+"The Crew, saved by its supporters in 2018, in a stadium built on that campaign.",
+"Inter Miami, and a city that signed Lionel Messi in 2023.",
+"A city that needed decades to get a club, and still argues about where the ground should be.",
+"Red Bull Arena, twenty minutes from Manhattan, where the MetroStars became a franchise.",
+"Subaru Park on the Delaware, and one of the league's longest-running supporters' groups.",
+"Atlanta United drew crowds above 70,000 in its first season, the biggest in MLS history.",
+"Nashville SC, and a city that filled a stadium built for football from the first match."
 ],
-[
-"Buenos Aires's clubs are owned by the groups that built the country and supported by everyone who works for them.",
-"Avellaneda's port clubs play a direct game and never stop running.",
-"La Plata's ground is beside the airport and the away teams arrive late.",
-"Lanús's university league is a national pipeline.",
-"Banfield's supporters are the best funded ultras in Asia and they know it."
+"Mexico":[
+"The Azteca has hosted two World Cup finals and hosts a third tournament in 2026.",
+"Chivas, the club that fields only Mexican players, with the biggest following in the country.",
+"Tigres and Rayados, two clubs with two stadiums and one city.",
+"At 2,600 metres, the highest ground in the top division, and a club with ten league titles.",
+"Santos Laguna, and a club built on an academy in the middle of the desert.",
+"León's Nou Camp holds 31,000, and the club has won eight league titles.",
+"Pachuca's academy and its university tie the town's football to its schools.",
+"Necaxa, and a city that has kept a top-flight club for most of forty years.",
+"The Cuauhtémoc hosted the 1986 World Cup, and the club is one of the oldest in the league.",
+"La Corregidora, built for the 1986 World Cup.",
+"A club founded in 2020 on the Pacific coast, in a city that had no top-flight football.",
+"Xolos, on the border, where half the crowd crosses for every home game.",
+"Bravos, and a border city whose support turns out whatever the table says.",
+"Atlético San Luis, and a ground that fills when the big clubs come."
 ],
-[
-"Riyadh's football is planned, measured and paid for properly.",
-"Jeddah's two clubs share a city and a budget argument.",
-"Dammam's academy recruits nationally and teaches in three languages.",
-"Buraidah spent a decade buying the league and now grows its own.",
-"Al-Hasa's crowds are the warmest in the country and the loudest at full time."
+"Japan":[
+"Kashima Antlers have won more J.League titles than any club, from a town of 60,000.",
+"Urawa Reds' support is the largest in Japan: 60,000 at home and travelling numbers that fill away ends.",
+"The 2002 World Cup final was played here, and F. Marinos still fill the ground.",
+"Frontale won four titles in five years from 2017, playing the best passing football in the league.",
+"Vissel Kobe signed Andrés Iniesta in 2018 and won its first league title in 2023.",
+"Cerezo and Gamba share the city, and the Osaka derby is the oldest in Japanese football.",
+"Grampus, and a ground built for the 2002 World Cup.",
+"Sanfrecce's stadium opened in 2024 beside the old one, partly paid for by its supporters.",
+"FC Tokyo and Verdy, in a city with more clubs than the rest of the league combined.",
+"Reysol, and a town that built its ground beside the station.",
+"S-Pulse, in a prefecture that produces more professional players than any other in Japan.",
+"Avispa, and a city whose support has grown with every promotion.",
+"Sanga, and a city where the club is treated as a civic institution.",
+"Shonan Bellmare, and a ground by the sea with one of the league's best atmospheres.",
+"Zelvia, promoted to the top flight in 2024, from a city of 430,000.",
+"Albirex, and a ground built for the 2002 World Cup.",
+"Fagiano, promoted in 2024, and a club run with the prefecture's schools."
 ],
-[
-"Amsterdam has the league, the audience and the stadium rebuilding programme.",
-"Eindhoven's clubs train beside the sea and play through the monsoon with the roof shut.",
-"Rotterdam fills the ground for a derby and sings for the rest of the week.",
-"Alkmaar's academy takes children from villages and puts them in school as well as boots.",
-"Enschede's football is old, canal-flavoured and played on grass all year."
+"Saudi Arabia":[
+"Al Hilal and Al Nassr, and a city that hosts the biggest crowds in the league.",
+"Al Ittihad and Al Ahli, and the derby that divides the Red Sea coast.",
+"Al Ettifaq, founded in 1945, and the oldest club in the Eastern Province.",
+"Al Taawoun, and a club that has reached the AFC Champions League from a small city.",
+"Al Fateh, and an oasis city where the club is the biggest thing in town.",
+"Al Fayha, and a club that reached the top flight from a town of 60,000.",
+"Al Khaleej, a coastal club with a support that travels.",
+"Al Wehda, and a city that fills the ground for the big visitors.",
+"Al Akhdoud, promoted to the Pro League in 2023.",
+"Damac, and a club from the southern highlands at two thousand metres.",
+"Abha's ground is the highest in the league, and the ball flies further there.",
+"Al Hazem, and a club that has moved between the divisions for decades.",
+"Al Orobah, and a club from the far north that reached the top flight in 2024."
 ],
-[
-"Colombia runs the league, the video review and the arguments about both.",
-"Bogotá plays the game the country is known for: on the ground, at speed, with a smile.",
-"Cali's clubs are old, rich and never entirely out of a crisis.",
-"Barranquilla's drummers do not stop for half time.",
-"Manizales's two clubs share a river and a century of grudges."
+"Ghana":[
+"Asante Kotoko, the club the whole Ashanti region follows, and the Baba Yara Stadium on a match day.",
+"Hearts of Oak, and the capital's long argument with Kumasi about which club is the bigger.",
+"Aduana Stars, the club that won the Premier League in 2010 and again in 2017.",
+"Medeama, the mining town's club, champions of Ghana in 2023.",
+"Berekum Chelsea, and a town that fills its ground for every home game.",
+"Bechem United, and a club that has stayed in the Premier League on local players.",
+"Dreams FC, whose academy at Dawu has sent players to Europe and into the Black Stars.",
+"Karela United, and a club from the Western Region's oil coast.",
+"Heart of Lions, and a Volta Region club with a long history in the top division.",
+"Nsoatreman, promoted in 2022 and established in the top half within two seasons.",
+"Samartex, the timber company's club, champions of Ghana in 2024.",
+"Nations FC, a new club that reached the Premier League in 2023.",
+"Bofoakwa Tano, and the Brong-Ahafo capital's club.",
+"Basake Holy Stars, promoted to the Premier League in 2024.",
+"Gold Stars, and a mining town club that has held its place in the top division."
 ],
-[
-"Rio de Janeiro's grounds are stacked on top of each other and the city hears every goal.",
-"São Paulo produces forwards at a rate the national team depends on.",
-"Porto Alegre's mountain league uses the altitude as a tactic and admits it.",
-"Belo Horizonte's vineyards fund a football school with a waiting list.",
-"Salvador's academy is the oldest in the country and still the best."
+"Nigeria":[
+"Enyimba, the only Nigerian club to win the CAF Champions League twice, in 2003 and 2004.",
+"Rangers, and the coal city's club that won the African Cup of Champions Clubs in 1975.",
+"Remo Stars, and an academy that has become one of the best in West Africa.",
+"Shooting Stars, and the Lekan Salami Stadium, which fills for the Ibadan derby.",
+"Rivers United, formed from the merger of two city clubs in 2013.",
+"Kano Pillars, and the biggest crowd in the Nigerian league.",
+"Plateau United, and a city 1,200 metres up where the ball moves faster.",
+"Bendel Insurance, the club that won the league unbeaten in 1978.",
+"Lobi Stars, and a Benue club that has spent most of four decades in the top division.",
+"Sunshine Stars, and a state that treats the club as its own.",
+"Kwara United, and a ground that fills when the northern clubs visit.",
+"Niger Tornadoes, and a club that has moved between the divisions since the 1980s.",
+"Abia Warriors, in a city whose football is split between two clubs.",
+"El-Kanemi Warriors, who kept playing through the years the region could not host matches.",
+"Bayelsa United, and a state that funds its football directly.",
+"Akwa United, and the Godswill Akpabio stadium, the best ground in the country.",
+"Heartland, and the Imo club that reached the African final in 1988.",
+"Katsina United, and a northern club with a support that travels.",
+"The country's biggest city, whose clubs have never matched its size.",
+"Nasarawa United, and a club that has held its place in the top division for two decades."
 ],
-[
-"Buenos Aires sits two and a half thousand metres up and the ball moves accordingly.",
-"Avellaneda rebuilt its clubs as a civic project and the ground is now a public square.",
-"La Plata's supporters invented the choreography the rest of the world copies.",
-"Lanús's heat slows the game and speeds the wingers.",
-"Banfield's ground is inside the old walls and the away end is the beach."
+"Egypt":[
+"Al Ahly and Zamalek, and a derby that fills the Cairo International Stadium.",
+"Ismaily, the club that won the league in 2002 and reached the Champions League final in 2003.",
+"Al Masry, and a port city whose derby with Ismaily is the loudest in Egypt.",
+"Al Ittihad of Alexandria, and a Mediterranean city with its own football tradition.",
+"A resort town built in 1990, with a football club that reached the top division.",
+"A canal city, and a club that has moved between the divisions for decades.",
+"Ghazl El Mahalla, the textile town's club, founded in 1936."
 ],
-[
-"Aba has three clubs and a hundred years of arguments between them.",
-"Enugu's ground is small, close and almost impossible to win at.",
-"Ikenne produces defenders with a reputation that travels ahead of them.",
-"Ibadan plays on the coast and sells a player to Europe every January.",
-"Port Harcourt's border clubs draw crowds from two countries and play in one league."
+"Kenya":[
+"Gor Mahia and AFC Leopards share the city and the biggest rivalry in Kenyan football.",
+"Bandari, and a coastal league played in heat and sea wind.",
+"Ulinzi Stars, and a town whose ground sits at 1,800 metres.",
+"Kakamega Homeboyz, and a county that produces more players than any other in Kenya.",
+"Thika United, and a town that has fed Nairobi's clubs for thirty years.",
+"Muhoroni Youth, and a sugar town with a club in the top division.",
+"Nzoia Sugar, a western club named after the mill that funds it.",
+"Shabana, and a western town with one of the oldest clubs in the country.",
+"Murang'a Seal, and a highland town that reached the Premier League in 2023."
 ]
-];
+};
+
+/* Canonical atlas order, so a positional lookup still works for older callers. */
+const ORDER=["England","Spain","Italy","Germany","France","Netherlands","Portugal","Turkey","Poland","Brazil","Argentina","Colombia","United States","Mexico","Japan","Saudi Arabia","Ghana","Nigeria","Egypt","Kenya"];
+/* Three capitals are seats of government rather than football towns, so they are not in the atlas
+   settlement list. They still deserve a true line when the country page asks about them. */
+const capitals={
+ "Brazil":"Planned in the 1950s and built in four years: a capital with no club of its own and a stadium that hosted the 2014 World Cup.",
+ "United States":"The capital has no club of its own; D.C. United, across the river, won three of the league's first four championships.",
+ "Nigeria":"Built as a capital in the 1980s, with a national stadium that co-hosted the Africa Cup of Nations finals in 2000."
+};
 const story=n=>stories[n]||'';
-const place=(i,j)=>districts[i]?.[j]||'';
-g.TLWorldLore={stories,districts,story,place};if(typeof module!=='undefined')module.exports=g.TLWorldLore;
+const atlasOf=()=>g.TLMeridian||(typeof require==='function'?require('./meridian'):null);
+const placeOf=(nation,town)=>{const list=places[nation];if(!Array.isArray(list))return '';const A=atlasOf(),c=A&&A.countries?A.countries.find(x=>x.name===nation):null,index=c&&c.places?c.places.findIndex(t=>t.name===town):-1;const line=index>=0?list[index]||'':'';return line||(c&&town===c.capital?capitals[nation]||'':'')||'';};
+const place=(i,j)=>places[ORDER[i]]?.[j]||'';
+g.TLWorldLore={stories,places,districts:places,ORDER,capitals,story,place,placeOf};
+if(typeof module!=='undefined')module.exports=g.TLWorldLore;
 })(typeof window==='undefined'?globalThis:window);

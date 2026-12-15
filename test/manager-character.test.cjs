@@ -88,13 +88,14 @@ test('the create screen offers Personality as a real section, and Next walks thr
   assert.ok(entry.includes('data-section="${k}"'), 'and the nav renders it as a real section, not a locked tab');
   assert.ok(!entry.includes('data-entry="cvLater"'), 'the locked tab is gone');
   assert.ok(entry.includes("const CV_FILE=['personal','background','profile','personality','life']"), 'Next visits it in order');
-  assert.ok(entry.includes("group('temperament'") && entry.includes("group('pressManner'"), 'both choices are on the panel');
+  assert.ok(entry.includes('name="temperament"') && entry.includes('name="pressManner"'), 'both choices are on the panel');
+  assert.ok(entry.includes('role="radiogroup" aria-label="Temperament"') && entry.includes('role="radiogroup" aria-label="Press manner"'), 'each choice is a radio group');
   assert.ok(entry.includes('C.TEMPERAMENTS') && entry.includes('C.PRESS_MANNER'), 'the panel reads the one table');
-  assert.ok(entry.includes('noteText(x.note)'), 'each choice prints what it moves');
+  assert.ok(entry.includes('chip(x.note)') && entry.includes("class=\"cv3-delta"), 'each choice prints what it moves, as a signed delta');
   assert.ok(entry.includes("cvSummaryRow('head','Personality'"), 'the summary names the temperament');
   assert.ok(entry.includes("temperament:'steady',pressManner:'open'"), 'a file opens even-handed unless it says otherwise');
   const css = fs.readFileSync(path.join(root, 'src', 'entry.css'), 'utf8');
-  assert.ok(css.includes('.cv2-traits') && css.includes('.cv2-trait-note'), 'the section is styled');
+  assert.ok(css.includes('.cv3-quad') && css.includes('.cv3-delta'), 'the temperament grid and its consequences are styled');
   assert.ok(css.includes('.cv2-panel{max-height:'), 'a long section scrolls inside its own panel instead of under the Continue bar');
 });
 
