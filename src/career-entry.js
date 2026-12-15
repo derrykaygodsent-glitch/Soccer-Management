@@ -63,7 +63,7 @@ function visualChoice(key,title,values,p){const swatches=['#f0c4a3','#c18b66','#
  return `<fieldset class="look-picker"><legend>${title}</legend><div style="--n:${values.length}">${values.map((v,i)=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile">${key==='skin'?`<i class="skin-sample" style="background:${swatches[i]}"></i>`:['face','hair','beard','accessory'].includes(key)?portrait({...p,[key]:v},'head'):icon(marks[v]||'team')}<b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
 /* Text chips for short lists: no native dropdowns in the studio. */
 function chips(key,title,values,p){return `<fieldset class="look-picker look-chips"><legend>${title}</legend><div>${values.map(v=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile"><b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
-function open({panel,slots,enter,create}){let ambition='own',club='',league='',circ={money:'steady',home:'rented',situation:'modest'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
+function open({panel,slots,enter,create}){let ambition='own',club='',league='',circ={money:'steady',home:'rented',situation:'modest'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0,managerCopies=false,editingProfile='';
  const start=document.getElementById('careerStart');
  /* A reload does not send a player back to the splash. The splash belongs to the career centre;
     every other screen of the flow comes back exactly as it was, on the tab it was already in.
@@ -74,7 +74,7 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
  function flowWrite(id){
   if(id==='menu'){flowClear();return;}
   if(!flowScreens.includes(id))return;
-  try{sessionStorage.setItem(flowKey,JSON.stringify({screen:id,step,ambition,club,league,circ,path,p,cvSection,preview}))}catch{}
+  try{sessionStorage.setItem(flowKey,JSON.stringify({screen:id,step,ambition,club,league,circ,path,p,cvSection,preview,managerCopies,editingProfile}))}catch{}
  }
  function flowRead(){
   let snap=null;
@@ -89,7 +89,9 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
   step=Number.isInteger(snap.step)?snap.step:0;
   if(snap.cvSection)cvSection=snap.cvSection;
   if(snap.preview)preview=snap.preview;
-  const screenAt={ambitions:()=>ambitions(),clubs:()=>clubPick(),editor:()=>editor(),circumstances:()=>circumstances(),confirm:()=>confirmScreen(),managers:()=>managerPicker(),archive:()=>archive(),profiles:()=>profiles(),countries:()=>countries()};
+  managerCopies=snap.managerCopies===true;
+  if(typeof snap.editingProfile==='string')editingProfile=snap.editingProfile;
+  const screenAt={ambitions:()=>ambitions(),clubs:()=>clubPick(),editor:()=>editor(),circumstances:()=>circumstances(),confirm:()=>confirmScreen(),managers:()=>managerPicker('',false,managerCopies),archive:()=>archive(),profiles:()=>managerPicker('',true,managerCopies),countries:()=>countries()};
   try{screenAt[snap.screen]();return true}catch{flowClear();return false}
  }
  /* One caption element for the whole flow. It sits outside the painted panel so a panel with
@@ -118,6 +120,7 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
  const flowSoon=()=>setTimeout(()=>flowWrite(screen),0);
  panel.addEventListener('input',flowSoon);
  panel.addEventListener('change',flowSoon);
+ panel.addEventListener('change',e=>{if(e.target.name==='managerSelection')for(const action of panel.querySelectorAll('.entry-manager-actions button'))action.disabled=false;});
  const buttons=document.querySelectorAll('[data-fullscreen]');
  function displayState(){for(const b of buttons){b.hidden=!document.fullscreenEnabled;b.textContent=document.fullscreenElement?'Exit full screen':'Full screen';}}
  displayState();document.addEventListener('fullscreenchange',displayState);
@@ -139,13 +142,18 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
     player never starts the career. It is not a save slot: a slot is a career on a day. */
  const draftKey='touchline.manager.draft.v2';
  function draftRead(){try{const v=JSON.parse(localStorage.getItem(draftKey)||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x.name==='string'):[]}catch{return []}}
- const draftId=r=>'draft:'+[r.name,r.nation,r.age,r.job].join('|');
- function draftWrite(list){try{localStorage.setItem(draftKey,JSON.stringify(list.slice(-12)));return true}catch{return false}}
- const draftFind=id=>draftRead().find(r=>draftId(r)===id);
- function draftSave(){const rec={...p,children:[...(p.children||[])],saved:Date.now()},list=draftRead();
-  const key=r=>[r.name,r.nation,r.age,r.job].join('|'),at=list.findIndex(r=>key(r)===key(rec));
+ const draftId=r=>r.profileId||'draft:'+JSON.stringify([r.name,r.nation,r.age,r.job]);
+ function draftWrite(list){try{localStorage.setItem(draftKey,JSON.stringify(list));return true}catch{return false}}
+ function draftSave(){
+  const list=draftRead(),at=editingProfile?list.findIndex(r=>draftId(r)===editingProfile):-1;
+  // An edit keeps its identity even when the name, age, country or background changes.
+  const profileId=list[at]?.profileId||`profile:${crypto.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}`;
+  const rec={...p,children:[...(p.children||[])],profileId,saved:Date.now()};
   if(at>=0)list[at]=rec;else list.push(rec);
-  return draftWrite(list);}
+  const saved=draftWrite(list);
+  if(saved)editingProfile=profileId;
+  return saved;
+ }
  function draftDelete(id){const list=draftRead().filter(r=>draftId(r)!==id);return draftWrite(list);}
  function latest(){let recent;try{recent=slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'));}catch{}return recent||slots.at(-1);}
  const amount=n=>String(W.money(n)).replace(/^[^\d−-]+/,'');
@@ -472,37 +480,42 @@ function confirmScreen(profileSaved){
  async function prepare(v,then){path=v;paint('preparing','World office','Opening the world',`<div class="entry-loading">${mark(76)}<p role="status" class="entry-loading-line"></p><progress max="${Object.keys(W.nations).length}" value="0"></progress><small class="entry-loading-note">Every nation builds its own league table before you arrive.</small></div>`);const version=generation,total=Object.keys(W.nations).length;for(const [i,n] of Object.keys(W.nations).entries()){if(generation!==version)return;panel.querySelector('[role=status]').textContent=`Checking the league table in ${n}`;panel.querySelector('.entry-loading-note').textContent=`${i+1} of ${total} football nations ready`;W.table(n,0);panel.querySelector('progress').value=i+1;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}(then||profiles)();}
  const face=x=>`<span class="entry-person-face" aria-hidden="true">${portrait(x.profile,'head')}</span>`;
  const person=(x,cmd)=>`<div class="entry-person"><button type="button" class="entry-person-main" data-entry="${cmd}" data-id="${esc(x.id)}">${face(x)}<span class="entry-person-copy"><b>${esc(x.profile.name)}</b><small>${esc(jobLabel(x.profile.job))} · ${esc(x.profile.nation)}</small><small>Day ${x.day} · ${esc(W.date(x.day))}</small></span></button>${button('removeFile','Delete',`class="entry-person-del" data-id="${esc(x.id)}" aria-label="Delete ${esc(x.profile.name)} from this device"`)}</div>`;
- /* A new save should not have to invent a manager. Every manager already on this device can
-    be picked up here, mid-flow, and the standing it carries is the one its background earns. */
- function savedManagers(){const seen=new Map();for(const slot of slots){const pr=slot.profile;if(!pr?.name?.trim())continue;const key=[pr.name,pr.nation,pr.age,pr.job].join('|');if(!seen.has(key))seen.set(key,slot);}/* a profile saved without a career is still a manager worth reusing */for(const pr of draftRead()){if(!pr?.name?.trim())continue;const key=[pr.name,pr.nation,pr.age,pr.job].join('|');if(!seen.has(key))seen.set(key,{id:draftId(pr),profile:pr,day:0,draft:true});}return [...seen.values()];}
- function managerPicker(notice=''){
-  const list=savedManagers();
-  const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
-  const chips=stepName.map((name,n)=>`<li${n===1?' aria-current="step"':''}><span class="entry-step-dot" aria-hidden="true"></span><span>${name}</span></li>`).join('<li class="entry-step-join" aria-hidden="true"><i></i></li>');
-  paint('managers','Manager file / Load a manager','Load a manager',`<div class="entry-ambitions-scene" aria-hidden="true">${art('dressing')}</div>
-   <header class="entry-ambition-bar">
+ function supportedCountry(name){return W.atlas.countries.some(c=>c.name===name);}
+ function managerEntries(){
+  const drafts=draftRead().filter(r=>r.name.trim()).sort((a,b)=>(b.saved||0)-(a.saved||0));
+  const profiles=drafts.map(profile=>({id:draftId(profile),profile,draft:true}));
+  const careers=slots.filter(x=>x.profile?.name?.trim()).sort((a,b)=>b.day-a.day);
+  return {profiles,careers};
+ }
+ function managerCard(x){
+  const pr=x.profile,legacy=!supportedCountry(pr.nation);
+  return `<li class="entry-manager-row"><label class="entry-manager"><span class="entry-manager-face" aria-hidden="true">${portrait(pr,'head')}</span><span class="entry-manager-copy"><b>${esc(pr.name)}</b><small>${esc(jobLabel(pr.job))} · age ${esc(pr.age)}</small><small>${legacy?'Country needs updating':esc(pr.nation)}</small>${x.draft?'':`<small>${esc(x.club?.name||'Free agent')} · day ${esc(x.day)}</small>`}</span><input type="radio" name="managerSelection" value="${esc(x.id)}"></label></li>`;
+ }
+ function managerPicker(notice='',inFile=false,showCopies=false){
+  const {profiles,careers}=managerEntries(),heading=inFile?'Manager file':'Load a manager';
+  managerCopies=showCopies&&careers.length>0;
+  const list=managerCopies?careers:profiles;
+  paint(inFile?'profiles':'managers','','',`<div class="entry-ambitions-scene" aria-hidden="true">${art('dressing')}</div>
+   <header class="entry-ambition-bar entry-manager-bar">
     <span class="entry-ambition-brand">${mark(30)}<span><b>TOUCHLINE<em>26</em></b><small>Football · life · legacy</small></span></span>
-    <ol class="entry-steps" aria-label="Career setup">${chips}</ol>
-    ${button('backToEditor','Back to the manager','class="entry-ghost entry-back"')}
+    ${button(inFile?'menu':'backToEditor',inFile?'Back to career centre':'Back to Create Manager','class="entry-ghost entry-back"')}
    </header>
-   <div class="entry-ambition-head">
-    <h1 class="entry-ambition-title"><span>Load a</span><span>saved <em>manager</em></span></h1>
-    <p class="entry-ambition-lead">A manager already on this device. The file brings the name, the face, the nation and the background across; the ambition, the circumstances and everything after them belong to this new career.</p>
-   </div>
-   ${list.length?`<div class="entry-managers" role="radiogroup" aria-label="Saved managers">${list.map(x=>`<div class="entry-manager-row"><button type="button" class="entry-manager" data-entry="useManager" data-id="${esc(x.id)}"><span class="entry-manager-face" aria-hidden="true">${portrait(x.profile,'head')}</span><span class="entry-manager-copy"><b>${esc(x.profile.name)}</b><small>${esc(jobLabel(x.profile.job))} · age ${x.profile.age}</small><small>${esc(x.profile.nation)}${x.draft?' · saved profile':' · career, day '+(x.day||1)}</small></span><i class="entry-manager-go" aria-hidden="true">${icon('go')}</i></button>${x.draft?`<button type="button" class="entry-manager-del" data-entry="deleteProfile" data-id="${esc(x.id)}" aria-label="Delete the saved profile of ${esc(x.profile.name)}">${cvIcon('trash',16)}Delete profile</button>`:''}</div>`).join('')}</div>`:`<div class="entry-blank"><div class="entry-blank-copy"><p class="entry-lead">No manager file on this device yet. Build one on this screen and it will be waiting for every career you start after it.</p><div class="entry-actions">${button('backToEditor','Build a manager','class="entry-cta"')}</div></div><div class="entry-blank-figure" aria-hidden="true">${portrait({...defaults},true)}</div></div>`}
-   <p role="status" class="entry-status">${esc(notice)}</p>`,{bare:true,head:false});
+   <div class="entry-ambition-head entry-manager-head"><h1 class="entry-ambition-title">${heading}</h1><p class="entry-ambition-lead">Select a manager to load or delete.</p></div>
+   ${careers.length?`<div class="entry-manager-sources" role="group" aria-label="Manager source">
+    ${button('managerSource','Saved profiles',`data-source="profile" aria-pressed="${!managerCopies}"`)}
+    ${button('managerSource','From career saves',`data-source="career" aria-pressed="${managerCopies}"`)}
+   </div>`:''}
+   <section class="entry-manager-section" aria-labelledby="managerSourceHeading">
+    <header><h2 id="managerSourceHeading">${managerCopies?'Copy a manager from a career':'Saved profiles'}</h2>${inFile&&!managerCopies?button('blank','Create a profile','class="entry-manager-new"'):''}</header>
+    <p role="status" class="entry-status">${esc(notice)}</p>
+    ${managerCopies?'<p class="entry-manager-note">Copy a manager without their club or progress, or delete the entire local career.</p>':''}
+    ${list.length?`<div role="radiogroup" aria-labelledby="managerSourceHeading"><ul class="entry-managers">${list.map(managerCard).join('')}</ul></div><div class="entry-manager-actions">${button('deleteManager','Delete selected','class="entry-manager-del" disabled')}${button('useManager',managerCopies?'Copy manager':'Load profile','class="entry-manager-new" disabled')}</div>`:`<p class="entry-manager-note">No saved profiles on this device.${inFile?'':' Save your manager in Create Manager to add a profile.'}</p>`}
+   </section>`,{bare:true,head:false});
  }
  function archive(){const last=g.TLCareerFiles.removed(localStorage);
   paint('archive','Local saves','Career files',`${slots.length?`<div class="entry-persons">${slots.map(x=>person(x,'resume')).join('')}</div>`:`<p class="entry-lead">No local career on this device. Start a new game and it will be saved here.</p>`}${last?`<div class="entry-recover"><small>Recovery slot</small>${button('undoFile',`Restore ${esc(last.profile.name)} · day ${last.day}`,`data-id="${esc(last.id)}"`)}</div>`:''}<div class="entry-actions">${button('menu','Back to career centre')}${button('new','Start a new game')}</div>`);
  }
- function profiles(){
-  const drafts=draftRead(),any=slots.length+drafts.length;
-  const card=pr=>`<div class="entry-person"><button type="button" class="entry-person-main" data-entry="reuse" data-id="${esc(draftId(pr))}"><span class="entry-person-face" aria-hidden="true">${portrait(pr,'head')}</span><span class="entry-person-copy"><b>${esc(pr.name)}</b><small>${esc(jobLabel(pr.job))} · ${esc(pr.nation)}</small><small>Saved profile · no career yet</small></span></button>${button('deleteProfile','Delete',`class="entry-person-del" data-id="${esc(draftId(pr))}" aria-label="Delete the saved profile of ${esc(pr.name)}"`)}</div>`;
-  const create=`<button type="button" class="entry-person-main entry-person-new" data-entry="blank"><span class="entry-person-face entry-person-face--new" aria-hidden="true">${mark(40)}</span><span class="entry-person-copy"><b>${any?'Create another manager':'Create a profile'}</b><small>Manager licence · 2026</small><small>Name, nation, look, background</small></span></button>`;
-  paint('profiles','Manager file','Choose a manager',any
-   ?`<p class="entry-lead">A new career, a new start. Keep the manager you already built, or draw a new one.${drafts.length?' Saved profiles can be removed here; a career keeps its own copy of its manager.':''}</p><div class="entry-persons">${create}${drafts.map(card).join('')}${slots.map(x=>person(x,'reuse')).join('')}</div><div class="entry-actions">${button('paths','Back to the ambitions')}</div>`
-   :`<div class="entry-blank"><div class="entry-blank-copy"><p class="entry-lead">No manager licence on this device yet. Your licence carries your name, home nation, look and background: start new careers with it and it stays with you.</p><button type="button" class="entry-cta" data-entry="blank"><span>Create a profile</span><i aria-hidden="true">${icon('ball')}</i></button><div class="entry-actions">${button('paths','Back to the ambitions')}</div></div><div class="entry-blank-figure" aria-hidden="true">${portrait({...defaults},true)}</div></div>`);
- }
+ function profiles(){return managerPicker('',true);}
  /* ---- Create manager, drawn to the reference sheet ------------------------ */
 const CVI={
  mic:'<rect x="9" y="2.8" width="6" height="10.6" rx="3"/><path d="M6.2 11.4a5.8 5.8 0 0 0 11.6 0M12 17.2V21M8.8 21h6.4"/>',
@@ -541,20 +554,21 @@ const CV_JOB_NOTES={Unemployed:'No club. No wage. Between jobs.',
  'Community coach':'Coaching on local pitches.'};
 let cvSection='personal';
 function cvCountry(name){return W.atlas.countries.find(c=>c.name===name)||W.atlas.countries[0];}
-function cvPlaces(name){const c=cvCountry(name);return (c.settlements||c.places||[]).map(x=>x.name);}
+function cvPlaces(name){const c=W.atlas.countries.find(c=>c.name===name);return (c?.settlements||c?.places||[]).map(x=>x.name);}
 function cvAge(){const b=p.dob||{d:14,m:3,y:1998},now=new Date(Date.UTC(2026,6,1));let a=now.getUTCFullYear()-b.y;const m=now.getUTCMonth()+1;if(m<b.m||(m===b.m&&now.getUTCDate()<b.d))a--;return a;}
 function cvSeed(){
+ if(!supportedCountry(p.nation))p.nation='';
  p.lang=p.lang||cvTongue(p.nation);
- p.homeNation=p.homeNation||p.nation;
+ if(!supportedCountry(p.homeNation))p.homeNation=p.nation;
  const places=cvPlaces(p.nation);
- if(!p.place||!places.includes(p.place))p.place=places[0]||cvCountry(p.nation).capital;
+ if(!p.place||!places.includes(p.place))p.place=places[0]||(p.nation?cvCountry(p.nation).capital:'');
  if(!p.dob){p.dob={d:14,m:3,y:2026-(p.age||28)};}
  if(p.age!==cvAge())p.age=cvAge();
  if(p.marital==='Married'&&g.TLCharacters)cvFamily();
 }
 function cvNationSelect(name,value){
- const c=cvCountry(value);
- return `<span class="cv2-flagsel">${g.TLWorldGuide.flag(c)}<select class="cv2-input" name="${name}" aria-label="${name==='nation'?'Nationality':'Home nation'}">${W.atlas.countries.map(x=>`<option value="${esc(x.name)}"${x.name===value?' selected':''}>${esc(x.name)}</option>`).join('')}</select></span>`;
+ const c=W.atlas.countries.find(c=>c.name===value);
+ return `<span class="${c?'cv2-flagsel':''}">${c?g.TLWorldGuide.flag(c):''}<select class="cv2-input" name="${name}" aria-label="${name==='nation'?'Nationality':'Home nation'}">${c?'':'<option value="" selected disabled>Choose a country</option>'}${W.atlas.countries.map(x=>`<option value="${esc(x.name)}"${x.name===value?' selected':''}>${esc(x.name)}</option>`).join('')}</select></span>`;
 }
 function cvRow(label,control){return `<div class="cv2-field"><span class="cv2-flabel">${label}</span><span class="cv2-ctl">${control}</span></div>`;}
 function cvDob(){
@@ -564,7 +578,7 @@ function cvDob(){
 }
 function cvGender(){return `<span class="cv2-radios">${['Male','Female'].map(v=>`<label class="cv2-radio"><input type="radio" name="gender" value="${v}"${p.gender===v?' checked':''}><i aria-hidden="true"></i>${v}</label>`).join('')}</span>`;}
 function cvPersonal(){
- return `<div class="cv2-panel-head">${cvIcon('panel',20)}Personal Details</div>
+ return `<div class="cv2-panel-head">${cvIcon('panel',20)}Personal Details</div>${supportedCountry(p.nation)?'':'<p class="entry-country-note">This profile comes from an earlier world. Choose a current nationality to continue.</p>'}
  <div class="cv2-fields">
   ${cvRow('Full Name',`<span class="cv2-namewrap"><input class="cv2-input" name="name" value="${esc(p.name)}" maxlength="48" autocomplete="off" placeholder="Enter your name" aria-label="Full name"><i class="cv2-pencil" aria-hidden="true">${cvIcon('pencil',15)}</i></span>`)}
   ${cvRow('Preferred Language',`<select class="cv2-input" name="lang" aria-label="Preferred language" title="The language your manager works in - it is what a dressing room has to speak back. The game itself is written in English.">${CV_LANGS.map(v=>`<option${p.lang===v?' selected':''}>${v}</option>`).join('')}</select>`)}
@@ -581,13 +595,13 @@ function cvBackground(){
  <div class="cv2-jobs">${jobs.map(j=>`<label class="cv2-job"><input type="radio" name="job" value="${esc(j)}"${p.job===j?' checked':''}><span><b>${esc(jobLabel(j))}</b><small>${esc(CV_JOB_NOTES[j]||'')}</small></span><i class="cv2-jobtick" aria-hidden="true">${cvIcon('check',15)}</i></label>`).join('')}</div>`;
 }
 function cvProfilePanel(){
- const c=cvCountry(p.nation);
+ const country=n=>supportedCountry(n)?g.TLWorldGuide.flag(cvCountry(n))+' '+esc(n):'Country not set';
  return `<div class="cv2-panel-head">${cvIcon('chart',20)}Manager Profile</div>
  <dl class="cv2-profile">
   <div><dt>Name</dt><dd>${esc(p.name)||'Unnamed manager'}</dd></div>
   <div><dt>Age</dt><dd>${p.age}</dd></div>
-  <div><dt>Nationality</dt><dd>${g.TLWorldGuide.flag(c)} ${esc(c.name)}</dd></div>
-  <div><dt>Home nation</dt><dd>${g.TLWorldGuide.flag(cvCountry(p.homeNation))} ${esc(p.homeNation)}</dd></div>
+  <div><dt>Nationality</dt><dd>${country(p.nation)}</dd></div>
+  <div><dt>Home nation</dt><dd>${country(p.homeNation)}</dd></div>
   <div><dt>Place of birth</dt><dd>${esc(p.place)}</dd></div>
   <div><dt>Beginning</dt><dd>${esc(chosenAmbition().label)}</dd></div>
   <div><dt>Qualification</dt><dd>None (to be earned)</dd></div>
@@ -710,9 +724,9 @@ function cvLookPanel(){
 }
 function cvBust(){return `<svg class="cv2-bustsvg" viewBox="0 0 64 78" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="32" cy="24" r="13"/><path d="M8 74c3.6-16 12.4-23 24-23s20.4 7 24 23"/></svg>`;}
 function cvSummaryRow(ic,label,value){return `<div class="cv2-row">${cvIcon(ic,20)}<span>${label}</span><b>${esc(value)}</b></div>`;}
-function cvSummary(){const c=cvCountry(p.nation);
+function cvSummary(){const c=W.atlas.countries.find(c=>c.name===p.nation);
  return `<h2>Profile Summary</h2>
- <div class="cv2-id"><span class="cv2-bust">${portrait(p,'head')}</span><div class="cv2-idcopy"><b data-cv-name>${esc(p.name)||'Unnamed manager'}</b><small>${g.TLWorldGuide.flag(c)} ${esc(c.name)} <i>|</i> Age <span data-cv-age2>${p.age}</span></small></div><span class="cv2-shield" aria-hidden="true">${cvIcon('shield',64)}<em>TL26</em></span></div>
+ <div class="cv2-id"><span class="cv2-bust">${portrait(p,'head')}</span><div class="cv2-idcopy"><b data-cv-name>${esc(p.name)||'Unnamed manager'}</b><small>${c?g.TLWorldGuide.flag(c)+' '+esc(c.name):'Country not set'} <i>|</i> Age <span data-cv-age2>${p.age}</span></small></div><span class="cv2-shield" aria-hidden="true">${cvIcon('shield',64)}<em>TL26</em></span></div>
  <div class="cv2-rows">${cvSummaryRow('cap','Qualification','None (to be earned)')}${cvSummaryRow('star','Past Experience',jobLabel(p.job))}${cvSummaryRow('head','Personality',g.TLManagerCharacter?g.TLManagerCharacter.labelOf(p):'Even-handed')}${cvSummaryRow('team','Starting Status',chosenAmbition().label)}</div>
  <button type="button" class="cv2-reuse" data-entry="loadManager">${cvIcon('person',18)}Load a saved manager</button>`;
 }
@@ -766,7 +780,7 @@ function cvChange(n,v){
  if(n==='name'){p.name=v;const t=panel.querySelector('[data-cv-name]');if(t)t.textContent=v||'Unnamed manager';return;}
  if(n==='lang'){p.lang=v;return;}
  if(n==='place'){p.place=v;return;}
- if(n==='nation'){p.nation=v;p.homeNation=v;const places=cvPlaces(v);p.place=places[0]||cvCountry(v).capital;cvMid();return;}
+ if(n==='nation'){p.nation=v;p.homeNation=v;const places=cvPlaces(v);p.place=places[0]||cvCountry(v).capital;delete p.startCity;delete p.district;cvMid();panel.querySelector('select[name=nation]')?.focus({preventScroll:true});return;}
  if(n==='homeNation'){p.homeNation=v;cvMid();return;}
  if(n==='dobD'||n==='dobM'||n==='dobY'){p.dob={...p.dob,[n.slice(3).toLowerCase()]:+v};p.age=cvAge();const a=panel.querySelector('[data-cv-age]'),b=panel.querySelector('[data-cv-age2]');if(a)a.textContent=p.age;if(b)b.textContent=p.age;return;}
  if(n==='count'){cvKidCount(Math.min(12,Math.max(0,Math.floor(+v)||0)),true);return;}
@@ -806,8 +820,8 @@ function cvShufflePerson(who){
  // The nation's story types itself out one word at a time: 118 ms a word, a breath at every full stop.
  words=(()=>{let at=200,q=[];for(const line of String(text).match(/[^.!?]+[.!?]*/g)||[text]){const row=line.trim().split(/\s+/).filter(Boolean);if(!row.length)continue;for(const w of row){q.push([w,at]);at+=118;}at+=430;}return q;})(),
  last=words.length?words[words.length-1][1]+520:0,assoc=atlas.majorAssociations[c.name];
- paint('countries','Manager file / World guide','Choose your home country',`<div class="nation-top">${button('backEditor',cvIcon('back',18)+' Back to the file','class="nation-backlink"')}</div><nav class="nation-zones" aria-label="Continent">${atlas.continents.map(z=>button('region',esc(z.name),`data-zone="${esc(z.name)}" aria-pressed="${region===z.name}"`)).join('')}</nav><div class="nation-layout"><nav class="nation-list" aria-label="Countries in ${esc(region)}">${sibs.map(n=>button('inspect',`${g.TLWorldGuide.flag(n)} <b>${esc(n.code)}</b> ${esc(n.name)}`,`data-nation="${esc(n.name)}" aria-pressed="${n.name===c.name}"`)).join('')}<small class="nation-count">${here+1} of ${sibs.length}</small></nav><article class="nation-dossier"><header class="sq-banner">${art(artKey)}<div><small>${esc(c.continent)} · ${esc(c.code)}</small><h2>${esc(c.name)}</h2><span>Capital · ${esc(c.capital)}</span></div></header><section class="guide-note guide-life"><h3>Life in ${esc(c.name)}</h3><p class="nation-story"><span class="hc-sr">${esc(text)}</span><span aria-hidden="true">${words.map(([w,at])=>`<span class="nation-word" style="--at:${at}ms">${esc(w)}</span>`).join(' ')}</span></p><p class="nation-capital" style="--at:${last}ms"><b>About ${esc(c.capital)}:</b> ${esc(F.identity(c.name,c.capital))}</p></section><div class="nation-facts"><section class="guide-note guide-economy"><h3>Pay and prices</h3><dl class="guide-facts"><div><dt>One regular shift</dt><dd>${W.money(wage,c.name)}</dd></div><div><dt>Your starting money (${esc(jobLabel(p.job))})</dt><dd>${W.money(money,c.name)}</dd></div></dl></section><section class="guide-note guide-calendar"><h3>Football calendar</h3><dl class="guide-facts"><div><dt>First weekend</dt><dd>${profile[1]} ${month}</dd></div><div><dt>Cup for this continent</dt><dd>${esc(zone.competition)}</dd></div><div><dt>Clubs</dt><dd>${c.members.length}${assoc?' · FA cap 20':''}</dd></div></dl></section></div></article></div><div class="nation-choose"><div><small>Home nation</small><b>${esc(p.nation)} now${preview!==p.nation?` · ${esc(c.name)} chosen`:''}</b></div><div class="nation-choose-acts">${button('cancelCountry','Keep '+esc(p.nation))}${button('confirmCountry','Make '+esc(c.name)+' my home')}</div></div>`);}
- panel.addEventListener('input',e=>{const n=e.target.name,v=e.target.value;if(!n)return;const status=panel.querySelector('.entry-status');if(status)status.textContent='';if(screen==='editor'){cvChange(n,v);return;}if(n==='count'){cvKidCount(Math.min(12,Math.max(0,Math.floor(+v)||0)));}else if(n.startsWith('child'))p.children[+n.slice(5)]=v;else p[n]=['height','age'].includes(n)?+v:v;
+ paint('countries','Manager file / World guide','Choose your home country',`<div class="nation-top">${button('backEditor',cvIcon('back',18)+' Back to the file','class="nation-backlink"')}</div><nav class="nation-zones" aria-label="Continent">${atlas.continents.map(z=>button('region',esc(z.name),`data-zone="${esc(z.name)}" aria-pressed="${region===z.name}"`)).join('')}</nav><div class="nation-layout"><nav class="nation-list" aria-label="Countries in ${esc(region)}">${sibs.map(n=>button('inspect',`${g.TLWorldGuide.flag(n)} <b>${esc(n.code)}</b> ${esc(n.name)}`,`data-nation="${esc(n.name)}" aria-pressed="${n.name===c.name}"`)).join('')}<small class="nation-count">${here+1} of ${sibs.length}</small></nav><article class="nation-dossier"><header class="sq-banner">${art(artKey)}<div><small>${esc(c.continent)} · ${esc(c.code)}</small><h2>${esc(c.name)}</h2><span>Capital · ${esc(c.capital)}</span></div></header><section class="guide-note guide-life"><h3>Life in ${esc(c.name)}</h3><p class="nation-story"><span class="hc-sr">${esc(text)}</span><span aria-hidden="true">${words.map(([w,at])=>`<span class="nation-word" style="--at:${at}ms">${esc(w)}</span>`).join(' ')}</span></p><p class="nation-capital" style="--at:${last}ms"><b>About ${esc(c.capital)}:</b> ${esc(F.identity(c.name,c.capital))}</p></section><div class="nation-facts"><section class="guide-note guide-economy"><h3>Pay and prices</h3><dl class="guide-facts"><div><dt>One regular shift</dt><dd>${W.money(wage,c.name)}</dd></div><div><dt>Your starting money (${esc(jobLabel(p.job))})</dt><dd>${W.money(money,c.name)}</dd></div></dl></section><section class="guide-note guide-calendar"><h3>Football calendar</h3><dl class="guide-facts"><div><dt>First weekend</dt><dd>${profile[1]} ${month}</dd></div><div><dt>Cup for this continent</dt><dd>${esc(zone.competition)}</dd></div><div><dt>Clubs</dt><dd>${c.members.length}${assoc?' · founding entry available':''}</dd></div></dl></section></div></article></div><div class="nation-choose"><div><small>Home nation</small><b>${p.nation?esc(p.nation)+' now':'Country not set'}${preview!==p.nation?` · ${esc(c.name)} chosen`:''}</b></div><div class="nation-choose-acts">${button('cancelCountry',p.nation?'Keep '+esc(p.nation):'Back without choosing')}${button('confirmCountry','Make '+esc(c.name)+' my home')}</div></div>`);}
+ panel.addEventListener('input',e=>{const n=e.target.name,v=e.target.value;if(!n||n==='managerSelection')return;const status=panel.querySelector('.entry-status');if(status)status.textContent='';if(screen==='editor'){cvChange(n,v);return;}if(n==='count'){cvKidCount(Math.min(12,Math.max(0,Math.floor(+v)||0)));}else if(n.startsWith('child'))p.children[+n.slice(5)]=v;else p[n]=['height','age'].includes(n)?+v:v;
   if(n==='marital'){if(v==='Single')p.children=[];}
   if(screen==='circumstances'){
    if(n==='csNation'){p.nation=v;p.homeNation=v;const places=cvPlaces(v);p.place=places[0]||cvCountry(v).capital;p.startCity=places[0];p.district=places[1]||p.startCity;csRefresh();return;}
@@ -820,6 +834,7 @@ function cvShufflePerson(who){
   if(screen==='editor'){const name=form.querySelector('[name=name]');p.age=cvAge();
    if(!String(p.name||'').trim()){status.textContent='Give the manager a name.';name.focus();return;}
    if(!(p.age>=18&&p.age<=90)){status.textContent='Enter a date of birth between the ages of 18 and 90.';const y=form.querySelector('[name=dobY]');if(y)y.focus();return;}
+   if(!supportedCountry(p.nation)){cvSection='personal';cvMid();cvFootRefresh();status.textContent='Choose a current nationality before continuing.';panel.querySelector('select[name=nation]')?.focus();return;}
    /* The file is written before the screen moves on, so a manager made here is kept even if the
       player closes the tab on the next step. */
    draftSave();
@@ -830,8 +845,8 @@ function cvShufflePerson(who){
   /* The Home Nation row is a door: its label is a dashed link, and so is the flag beside the
      dropdown. The dropdown itself still changes the nation. */
   const row=e.target.closest('.cv2-field'),hit=row&&!e.target.closest('select')&&(e.target.closest('.cv3-link')||e.target.closest('.cv2-flabel')||e.target.closest('.guide-flag'));
-  if(hit&&row.querySelector('.cv3-link')){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();}
-  return;}const cmd=b.dataset.entry;if(cmd==='countries'){preview=p.nation;region=W.atlas.countries.find(c=>c.name===preview).continent;countries();return;}if(cmd==='cue'){const host=b.closest('[data-show]');if(host)host.dispatchEvent(new CustomEvent('tl-cue',{detail:b.dataset.cue}));return;}if(cmd==='region'){region=b.dataset.zone;preview=W.atlas.countries.find(c=>c.continent===region).name;countries();return;}if(cmd==='inspect'){preview=b.dataset.nation;countries();panel.querySelector('.nation-screen')?.focus({preventScroll:true});return;}if(cmd==='confirmCountry'||cmd==='cancelCountry'){if(cmd==='confirmCountry')p.nation=preview;editor();return;}if(cmd==='menu'){if(screen==='splash')revealMenu();else menu();return;}if(cmd==='archive')return archive();
+  if(hit&&row.querySelector('.cv3-link')){const c=cvCountry(p.nation);preview=c.name;region=c.continent;countries();}
+  return;}const cmd=b.dataset.entry;if(cmd==='countries'){const c=cvCountry(p.nation);preview=c.name;region=c.continent;countries();return;}if(cmd==='cue'){const host=b.closest('[data-show]');if(host)host.dispatchEvent(new CustomEvent('tl-cue',{detail:b.dataset.cue}));return;}if(cmd==='region'){region=b.dataset.zone;preview=W.atlas.countries.find(c=>c.continent===region).name;countries();return;}if(cmd==='inspect'){preview=b.dataset.nation;countries();panel.querySelector('.nation-screen')?.focus({preventScroll:true});return;}if(cmd==='confirmCountry'||cmd==='cancelCountry'){if(cmd==='confirmCountry'){if(p.nation!==preview){delete p.startCity;delete p.district;}p.nation=preview;p.homeNation=preview;}editor();return;}if(cmd==='menu'){if(screen==='splash')revealMenu();else menu();return;}if(cmd==='archive')return archive();
 if(cmd==='profiles')return profiles();
 if(['life','careerDesk','clubDesk'].includes(cmd)){
  const slot=latest();
@@ -840,23 +855,45 @@ if(['life','careerDesk','clubDesk'].includes(cmd)){
  const page={life:'household',careerDesk:'jobs',clubDesk:'club'}[cmd];
  enter(slot,{view:{page}});
  return;
-}if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return ambitions();if(cmd==='ambitions')return ambitions();if(cmd==='paths')return ambitions();if(['found','apply'].includes(cmd))return ambitions(cmd==='found'?'own':'staff');if(cmd==='loadManager')return managerPicker();
-if(cmd==='useManager'){const file=savedManagers().find(x=>x.id===b.dataset.id)?.profile;
-  if(!file)return managerPicker('That manager is no longer on this device. Pick another, or build a new one.');
-  try{p=W.reuseProfile(p,file);cvSection='personal';step=0;editor();}catch(err){managerPicker(err.message);}return;}
- /* A profile can be removed from the device. A career that already started keeps its own copy of
-    the manager inside its save, so deleting the profile never touches a career in progress. */
- if(cmd==='deleteProfile'){
-  const id=b.dataset.id,pr=draftFind(id);
-  if(!pr)return screen==='managers'?managerPicker('That profile was already removed.'):profiles();
-  const sure=await g.TLCareerFiles.confirm(`Remove ${pr.name} from this device? Careers that already started keep their own copy of the manager.`,'Delete profile','Delete profile');
-  if(!sure)return;
-  draftDelete(id);
-  return screen==='managers'?managerPicker('Profile removed from this device.'):profiles();
+}if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new'){editingProfile='';return ambitions();}if(cmd==='ambitions')return ambitions();if(cmd==='paths')return ambitions();if(['found','apply'].includes(cmd))return ambitions(cmd==='found'?'own':'staff');if(cmd==='loadManager')return managerPicker();
+if(cmd==='managerSource'){
+  managerPicker('',screen==='profiles',b.dataset.source==='career');
+  panel.querySelector('.entry-manager-sources [aria-pressed="true"]')?.focus({preventScroll:true});
+  return;
+ }
+if(cmd==='useManager'||cmd==='deleteManager'){
+  const inFile=screen==='profiles',fromCareer=managerCopies,entries=managerEntries();
+  const id=panel.querySelector('input[name="managerSelection"]:checked')?.value;
+  if(!id)return;
+  const record=(fromCareer?entries.careers:entries.profiles).find(x=>x.id===id);
+  if(!record)return managerPicker('That manager is no longer on this device.',inFile,fromCareer);
+  const file=record.profile;
+  if(cmd==='deleteManager'){
+   const label=fromCareer?'career':'profile',detail=fromCareer?`day ${record.day}`:`age ${file.age}`;
+   const scope=fromCareer?'Other profiles and cloud backups are unchanged.':'Existing careers are unchanged.';
+   if(!await g.TLCareerFiles.confirm(`Permanently delete ${file.name}, ${detail}, from this device? This cannot be undone. ${scope}`,`Delete ${label}`,'Delete permanently'))return;
+   try{
+    if(fromCareer){
+     g.TLCareerFiles.purge(localStorage,id);
+     slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));
+    }else{
+     if(!draftDelete(id))throw Error('Could not delete the profile.');
+     if(editingProfile===id){editingProfile='';p={...defaults,children:[]};}
+    }
+    return managerPicker(fromCareer?'Career permanently deleted.':'Profile permanently deleted.',inFile,fromCareer);
+   }catch(err){return managerPicker(err.message,inFile,fromCareer);}
+  }
+  let next;
+  try{next=W.reuseProfile(defaults,file);}
+  catch(err){return managerPicker(err.message,inFile,fromCareer);}
+  if(!supportedCountry(next.nation))next.nation='';
+  if(!supportedCountry(next.homeNation))next.homeNation=next.nation;
+  editingProfile=fromCareer?'':id;
+  p=next;cvSection='personal';step=0;return editor();
  }
 if(cmd==='backToEditor'){return editor();}
-if(cmd==='pickAmbition'){const a=AMB.ambition(b.dataset.id);if(!a||a.locked)return;ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='pickLeague'){league=b.dataset.nation;club='';clubPaint();return;}if(cmd==='pickClub'){club=b.dataset.club;for(const x of panel.querySelectorAll('[data-entry="pickClub"]')){const on=x.dataset.club===club;x.classList.toggle('is-chosen',on);x.setAttribute('aria-checked',String(on));}const note=panel.querySelector('[data-club-note]');if(note)note.textContent='You will take over '+club+'.';const next=panel.querySelector('[data-entry="takeClub"]');if(next)next.disabled=false;return;}if(cmd==='takeClub')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});if(cmd==='chooseAmbition'){if(chosenAmbition().id==='existing')return clubPick();return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});}
-if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();cvFootRefresh();return;}if(cmd==='cvNext'){const t=cvNextSection();if(t){cvSection=t;cvMid();cvFootRefresh();}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvShufflePerson'){cvShufflePerson(b.dataset.person);return;}if(cmd==='cvKidAdd'){cvKidCount(Math.min(12,(p.children||[]).length+1));return;}if(cmd==='cvKidRemove'){cvKidCount(Math.max(0,(p.children||[]).length-1));return;}if(cmd==='backEditor'){editor();return;}if(cmd==='cvPickFace'){cvPickFace(b.dataset.id);cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){const src=cmd==='reuse'?(slots.find(x=>x.id===b.dataset.id)?.profile||draftFind(b.dataset.id)||{}):{};p={...defaults,...src};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}/* Back goes to the screen behind this one, not to a menu. The manager file is module state, so
+if(cmd==='pickAmbition'){const a=AMB.ambition(b.dataset.id);if(!a||a.locked)return;ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='pickLeague'){league=b.dataset.nation;club='';clubPaint();return;}if(cmd==='pickClub'){club=b.dataset.club;for(const x of panel.querySelectorAll('[data-entry="pickClub"]')){const on=x.dataset.club===club;x.classList.toggle('is-chosen',on);x.setAttribute('aria-checked',String(on));}const note=panel.querySelector('[data-club-note]');if(note)note.textContent='You will take over '+club+'.';const next=panel.querySelector('[data-entry="takeClub"]');if(next)next.disabled=false;return;}if(cmd==='takeClub')return prepare(chosenAmbition().path,()=>{editingProfile='';p={...defaults};p.children=[];step=0;editor();});if(cmd==='chooseAmbition'){if(chosenAmbition().id==='existing')return clubPick();return prepare(chosenAmbition().path,()=>{editingProfile='';p={...defaults};p.children=[];step=0;editor();});}
+if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();cvFootRefresh();return;}if(cmd==='cvNext'){const t=cvNextSection();if(t){cvSection=t;cvMid();cvFootRefresh();}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvShufflePerson'){cvShufflePerson(b.dataset.person);return;}if(cmd==='cvKidAdd'){cvKidCount(Math.min(12,(p.children||[]).length+1));return;}if(cmd==='cvKidRemove'){cvKidCount(Math.max(0,(p.children||[]).length-1));return;}if(cmd==='backEditor'){editor();return;}if(cmd==='cvPickFace'){cvPickFace(b.dataset.id);cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'){editingProfile='';p={...defaults,children:[]};cvSection='personal';step=0;return editor();}/* Back goes to the screen behind this one, not to a menu. The manager file is module state, so
    returning to the editor lands on the same section with every field as it was left. */
  if(cmd==='previous'){
   if(screen==='confirm')return circumstances();

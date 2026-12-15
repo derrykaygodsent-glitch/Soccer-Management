@@ -620,6 +620,7 @@
             <p>${esc(ctx.club.name)}</p>
           </div>
           <span class="chb-division">${ico('globe')}${esc(ctx.nation)}</span>
+          ${s.club.owner?'<button type="button" class="chb-btn" data-life="go" data-v="create">League entry</button>':''}
           <nav class="chb-tabs" aria-label="Club sections">${tabs}</nav>
         </header>
         ${body}

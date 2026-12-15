@@ -198,6 +198,11 @@
     if (!club && s.profile?.path === 'found') {
       const move=s.founderTravel;
       add(move && move.status !== 'arrived' ? 'Check your founding relocation' : 'Explore club founding at home or abroad', 'create', 'See local rules and plan a move');
+    } else if(club?.owner&&g.TLFASeason?.windowInfo&&g.TLTurnover?.season){
+      const year=g.TLTurnover.season(s.day),entry=g.TLFASeason.windowInfo(s,s.profile.nation);
+      if(s.entries?.[year]?.name!==club.name&&s.entries?.[entry.year]?.name!==club.name&&s.entryFiled?.year!==entry.year&&!g.TLFASeason.renews?.(s,s.profile.nation,entry.year)){
+        add('Review league entry', 'create', 'Check the application window and squad requirements');
+      }
     }
     try {
       const counts = g.TLDeskAttention.badges(s, 'home').counts || {};

@@ -12,6 +12,8 @@ function hearing(s){
 function foundingWindow(s){
  const nation=s.profile.nation,make=entry=>({year:entry.year,open:entry.open-84,close:entry.open-14,leagueOpen:entry.open,entryLock:entry.lock});
  let entry=F.windowInfo(s,nation),window=make(entry);
+ const retry=!s.faDecision?.ok&&s.faDecision?.year===entry.year&&s.faRetryYear!==entry.year;
+ if(retry)window={...window,close:entry.open-1,retry:true};
  if(s.day>window.close){const previousClose=window.close;entry=F.windowInfo({...s,day:entry.lock+1},nation);window={...make(entry),previousClose,closed:true};}
  else window={...window,closed:false};
  return {...window,active:s.day>=window.open&&s.day<=window.close};
@@ -44,7 +46,7 @@ function blockers(s,v,emblems){
 function handbook(s){
  const r=Rules().active(s);if(!r)return '';
  const e=g.TLClubUI.esc, date=g.TLManagerLife.date, file=s.foundingPapers?.nation===s.profile.nation?s.foundingPapers:null;
- return `<section class="founder-travel"><small>LOCAL FOUNDING RULES</small><h3>${e(s.profile.nation)}: ${e(r.league)}</h3><p>Apply through ${e(r.office)}. Affiliation and league entry are separate. You do not start in the top flight.</p><ul>${r.papers.map(text=>`<li>${e(text)}</li>`).join('')}</ul>${s.profile.nation==='Netherlands'?'<p>KNVB guidance also describes a multi-team membership threshold. The game represents that work in the founding file and plays only the first team.</p>':''}${file?`<p>${s.day<file.due?'Paperwork ready on '+date(file.due):'Local paperwork complete.'}</p>`:moving(s)?'<p>Finish the move before preparing local paperwork.</p>':`<form data-founder-papers class="founder-checklist">${r.papers.map((text,i)=>`<label><input type="checkbox" name="paper${i}" value="yes" required> Prepare ${e(text[0].toLowerCase()+text.slice(1))}</label>`).join('')}<button class="cc-btn" type="submit">Prepare founding file</button></form><p>Allow ${r.days} in-game days for preparation.</p>`}<p><small>Local entry route is based on published guidance. The game simulates fees, dates, document processing and the regional competition.</small></p><p>${r.sources.map((url,i)=>`<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${i?'Additional guidance':'Read source guidance'}</a>`).join(' · ')}</p></section>`;
+ return `<section class="founder-travel"><small>LOCAL FOUNDING RULES</small><h3>${e(s.profile.nation)}: club affiliation</h3><p>Apply through ${e(r.office)}. In real football, the normal starting level is ${e(r.league)}. In Touchline, an approved new club can apply for direct entry to ${e(atlas.countries.find(c=>c.name===s.profile.nation).league)}. The new club takes the previous bottom club’s place for one season without increasing the size of the league.</p><ul>${r.papers.map(text=>`<li>${e(text)}</li>`).join('')}</ul>${s.profile.nation==='Netherlands'?'<p>KNVB guidance also describes a multi-team membership threshold. The game represents that work in the founding file and plays only the first team.</p>':''}${file?`<p>${s.day<file.due?'Paperwork ready on '+date(file.due):'Local paperwork complete.'}</p>`:moving(s)?'<p>Finish the move before preparing local paperwork.</p>':`<form data-founder-papers class="founder-checklist">${r.papers.map((text,i)=>`<label><input type="checkbox" name="paper${i}" value="yes" required> Prepare ${e(text[0].toLowerCase()+text.slice(1))}</label>`).join('')}<button class="cc-btn" type="submit">Prepare founding file</button></form><p>Allow ${r.days} in-game days for preparation.</p>`}<p><small>Local entry route is based on published guidance. Fees, dates and processing are game rules. Direct league entry is a game exception.</small></p><p>${r.sources.map((url,i)=>`<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${i?'Additional guidance':'Read source guidance'}</a>`).join(' · ')}</p></section>`;
 }
 function application(s){
  const W=g.TLManagerLife,e=g.TLClubUI.esc,date=W.date,last=s.faDecision;
@@ -54,30 +56,33 @@ function application(s){
   return `<section class="fa-receipt"><small>SUBMITTED · AWAITING DECISION</small><h3>${e(s.draft.emblem)} ${e(s.draft.name)}</h3><p>${e(s.draft.nick)} · Founding application fee paid: ${money(s,s.draft.fee??5000)}.</p><p>Hearing: <b>${due!=null?date(due):'Date pending'}${h?.hour?' at '+e(h.hour)+' local time':''}</b>${h?.ground?', '+e(h.ground):''}. Your application remains active if the window closes. Advance the calendar for the decision.</p><button data-life="go" data-v="day">Open calendar</button></section>`;
  }
  const r=terms(s),window=foundingWindow(s),v=s.faWorksheet||{name:'',nick:'',emblem:W.emblems[0]},h=s.worldVersion&&hearing(s),rules=handbook(s);
- const receipt=last&&!last.ok?`<p class="fa-receipt"><b>Last decision · ${date(last.day)}:</b> ${e(last.reason)} Your fee was refunded.</p>`:'';
+ const receipt=last&&!last.ok?`<p class="fa-receipt"><b>Last decision · ${date(last.day)}:</b> ${e(last.reason)} Your fee was refunded.${window.retry?' You can correct your application and use the extra hearing window before league filing opens.':' You can keep scouting or look for work while you prepare another application.'}</p>`:'';
  const budget=`<p>Club savings: <b>${money(s,s.fund)}</b> / ${money(s,r.minimum)} required. Filing costs ${money(s,r.fee)}; ${money(s,r.reserve)} must stay with the club.</p>`;
  if(!window.active){
   const timing=window.closed?`The previous founding window closed on ${date(window.previousClose)}. Applications reopen on <b>${date(window.open)}</b> and close on ${date(window.close)}.`:`The next founding window opens on <b>${date(window.open)}</b> and closes on ${date(window.close)}.`;
-  return `${receipt}<section class="fa-window-status ${window.closed?'is-closed':'is-upcoming'}"><small>CLUB FOUNDING</small><h3>${window.closed?'Founding window closed':'Applications are not open yet'}</h3><p>${timing}</p><p>This window is separate from year-round licensing applications for existing clubs and from league entry.</p>${budget}${s.faWorksheet?.name?'<p>Your draft details are saved locally, but no application has been submitted and no fee has been charged.</p>':''}</section>${rules}<div class="cp-actions"><button data-life="go" data-v="finance">Review club savings</button><button data-life="go" data-v="scouting">Meet players</button></div>`;
+  return `${receipt}<section class="fa-window-status ${window.closed?'is-closed':'is-upcoming'}"><small>CLUB FOUNDING</small><h3>${window.closed?'Founding window closed':'Applications are not open yet'}</h3><p>${timing}</p><p>This window is separate from year-round licensing applications for existing clubs and from league entry.</p>${budget}${s.faWorksheet?.name?'<p>Your draft details are saved locally, but no application has been submitted and no fee has been charged.</p>':''}</section>${rules}<div class="cp-actions"><button data-life="go" data-v="finance">Review club savings</button><button data-life="go" data-v="scouting">Meet players</button><button data-life="go" data-v="jobs">Find work</button></div>`;
  }
  const issues=blockers(s,v,W.emblems);
  return `${receipt}<p class="fa-open-window"><b>Club-founding applications are open.</b> Submit by ${date(window.close)}. If filed today, the hearing is on ${date(h?.due??s.day+3)}${h?.hour?' at '+h.hour+' local time':''}. This window is separate from year-round licensing applications for existing clubs and from league entry.</p>${budget}${rules}<form id="faForm" class="life-form" novalidate><label>Club name<input name="name" required maxlength="48" value="${e(v.name)}"></label><label>Nickname<input name="nick" required maxlength="32" value="${e(v.nick)}"></label><label>Emblem<select name="emblem">${W.emblems.map(k=>`<option ${k===v.emblem?'selected':''}>${e(k)}</option>`).join('')}</select></label><p id="faStatus" role="status" tabindex="-1">${e(issues.join(' ')||'Ready to submit.')}</p><button type="submit" class="cc-btn" aria-describedby="faStatus">Submit founding application</button></form><button data-life="go" data-v="finance">Open finances</button>`;
 }
 function entryStatus(s,entry){
  const W=g.TLManagerLife,date=W.date;
- if(!s.club)return 'Get your club licence first.';
- if(!s.club.owner)return 'League entry is handled by the existing club.';
- const past=Object.entries(s.entries||{}).filter(([,v])=>v.name===s.club.name).at(-1),admitted=past?`Admitted for ${past[0]}/${Number(past[0])+1}. `:'';
- if(s.entries?.[entry.year]?.name===s.club.name)return admitted;
- if(s.entryFiled?.year===entry.year&&s.entryFiled.name===s.club.name)return `Submitted ${date(s.entryFiled.day)}. Waiting for the final squad check on ${date(entry.lock)}.`;
- if(s.day<entry.open)return admitted+'Closed · opens '+date(entry.open)+'.';
- const ps=W.pool.filter(p=>s.roster.includes(p.id));
- return Rules().ready(s,ps)?'<button class="cc-btn" data-life="fileEntry">File league entry</button>':`Open. ${ps.length} players available. ${Rules().requirement(s)}`;
+ const admitted=s.entries?.[entry.year];
+ if(admitted?.name===s.club.name)return `Admitted for ${entry.year}/${entry.year+1}.${admitted.replaces?' '+g.TLClubUI.esc(admitted.replaces)+' sits out this league season.':''}`;
+ const squad=W.pool.filter(p=>s.roster.includes(p.id)),ready=Rules().ready(s,squad);
+ const status=`${squad.length} players available. ${Rules().requirement(s)}`;
+ if(F.renews(s,s.profile.nation,entry.year))return `Your place renews if your squad passes the check on ${date(entry.lock)}. ${ready?'Your squad meets the requirement.':status}`;
+ if(s.entryFiled?.year===entry.year&&s.entryFiled.name===s.club.name)return `Submitted ${date(s.entryFiled.day)}. Final squad check on ${date(entry.lock)}. ${ready?'Your squad meets the requirement.':status}`;
+ if(s.day<entry.open)return `Applications open ${date(entry.open)}. ${status}`;
+ return `${ready?'Your squad meets the requirement.':status+' You can file early and complete your squad by the deadline.'} ${s.day<entry.lock||ready?'<button class="cc-btn" data-life="fileEntry">File league entry</button>':''}`;
 }
 function render(s){
  if(!s.club?.owner)return '';
- const W=g.TLManagerLife,e=g.TLClubUI.esc,entry=F.windowInfo(s,s.profile.nation),last=s.faRecords?.at(-1);
- return `<article class="org-agenda"><small>LEAGUE ENTRY</small><h3>${e(F.leagueName(s,s.profile.nation,entry.year))}</h3>${last?`<p>Founding applications approved on ${W.date(last.day)}: ${last.approved.map(e).join(', ')}.</p>`:''}<p>File from ${W.date(entry.open)} to ${W.date(entry.lock)}. Opening round: ${W.date(entry.opening)}. ${Rules().requirement(s)}</p><p>${entryStatus(s,entry)}</p>${s.foundingRival?`<p><b>Founding rival:</b> ${e(s.foundingRival)} · shared ground claim</p>`:''}</article>`;
+ const W=g.TLManagerLife,e=g.TLClubUI.esc,n=s.profile.nation,entry=F.windowInfo(s,n),year=(g.TLTurnover||require('./season-turnover')).season(s.day);
+ const last=s.faRecords?.at(-1),rotation=F.sittingOut(s,n,year),outside=F.outsideLeague(s,n),current=s.entries?.[year];
+ const changes=current?.name===s.club.name&&current.replaces?`<p>${e(current.replaces)} sits out this league season.</p>`:'';
+ const help=rotation||outside?`<section class="fa-receipt"><h3>${rotation?'Your club sits out this season':'League entry was not confirmed'}</h3><p>Keep your club and recruit for the next intake. You can play friendlies outside the league as soon as you have a starting eleven.</p><div class="cp-actions"><button data-life="go" data-v="scouting">Recruit players</button><button data-life="go" data-v="fixtures">Arrange friendlies</button></div></section>`:'';
+ return `<article class="org-agenda"><small>LEAGUE ENTRY</small><h3>${e(F.leagueName(s,n,entry.year))}</h3>${F.expansion(s,n,entry.year)?'<p><b>Last-place rotation</b> · The approved club takes the previous bottom club’s place. The league stays the same size.</p>':''}${last?`<p>Founding applications approved on ${W.date(last.day)}: ${last.approved.map(e).join(', ')}.</p>`:''}${changes}${help}<p>File from ${W.date(entry.open)} to ${W.date(entry.lock)}. Opening round: ${W.date(entry.opening)}. ${Rules().requirement(s)}</p><p>${entryStatus(s,entry)}</p></article>`;
 }
 const api={hearing,foundingWindow,render,application,blockers,prepare,terms,moving};g.TLFAHearing=api;
 if(typeof module!=='undefined')module.exports=api;

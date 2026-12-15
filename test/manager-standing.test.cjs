@@ -77,7 +77,7 @@ test('the standing words never assume a gender either', () => {
 });
 
 test('loading a saved manager brings the identity and nothing else', () => {
-  const saved = { ...profile({ name: 'Marco Silvestri', job: 'Former international', age: 51 }), ambition: 'own', path: 'found', circumstances: { money: 'thin', home: 'owned' }, standing: 'international', children: ['Girl'] };
+  const saved = { ...profile({ name: 'Marco Silvestri', job: 'Former international', age: 51 }), ambition: 'own', path: 'found', circumstances: { money: 'thin', home: 'owned' }, standing: 'international', children: ['Girl'], family: { kids: [{ name: 'Emily' }] }, dob: {d: 10, m: 2, y: 1975} };
   const draft = { name: '', nation: 'Ghana', ambition: 'existing', path: 'apply', circumstances: { money: 'steady', home: 'rented' } };
   const loaded = W.reuseProfile(draft, saved);
   assert.equal(loaded.name, 'Marco Silvestri');
@@ -87,7 +87,12 @@ test('loading a saved manager brings the identity and nothing else', () => {
   assert.equal(loaded.ambition, 'existing', 'the ambition is this career own');
   assert.equal(loaded.path, 'apply', 'and so is the road');
   assert.deepEqual(loaded.circumstances, { money: 'steady', home: 'rented' }, 'and the circumstances');
-  assert.notEqual(loaded.children, saved.children, 'arrays are copied, not shared');
+  loaded.children.push('Boy');
+  loaded.family.kids[0].name = 'Maya';
+  loaded.dob.y = 1980;
+  assert.deepEqual(saved.children, ['Girl']);
+  assert.equal(saved.family.kids[0].name, 'Emily');
+  assert.equal(saved.dob.y, 1975);
   assert.throws(() => W.reuseProfile(draft, { ...saved, name: '   ' }), /no name/);
   assert.throws(() => W.reuseProfile(draft, null), /no manager file/);
   assert.equal(A.list.length, 3, 'the doors are untouched by loading a file');
@@ -100,33 +105,9 @@ test('the Create Manager screen offers a manager file without reading out a stan
   assert.ok(!src.includes('cvStanding'), 'and the helper that wrote it is gone, not hidden');
   assert.ok(src.includes('data-entry="loadManager"'), 'the screen offers a saved manager');
   assert.ok(src.includes("if(cmd==='loadManager')return managerPicker();"), 'and the command is wired');
-  assert.ok(src.includes("if(cmd==='useManager')"), 'picking a file loads it');
-  assert.ok(src.includes('W.reuseProfile(p,file)'), 'through the one pure merge');
-  assert.ok(src.includes("draftRead().find(r=>draftId(r)===id)"), 'and a manager saved without a career loads the same way');
-  assert.ok(src.includes('data-entry="useManager"'), 'each saved file is a card');
+  assert.ok(src.includes("button('useManager'"), 'loading is a separate action from selecting');
+  assert.ok(src.includes('name="managerSelection"'), 'each saved file can be selected');
   assert.ok(src.includes('Former international'), 'the background that reaches the international band exists');
   assert.ok(css.includes('.entry-managers') && css.includes('.entry-manager{'), 'the loader has its own layout');
   assert.ok(!css.includes('.cv2-standing{'), 'and its style is gone with it');
-});
-
-test('a saved profile can be picked, listed in the manager file and deleted', () => {
-  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'career-entry.js'), 'utf8');
-  const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'entry.css'), 'utf8');
-  // One lookup, over the same list the picker drew: a profile saved without a career loads too.
-  assert.ok(src.includes('const file=savedManagers().find(x=>x.id===b.dataset.id)?.profile;'), 'picking reads the list the picker rendered');
-  assert.ok(!src.includes("slots.find(x=>x.id===b.dataset.id);if(!slot)return managerPicker"), 'a career-only lookup is gone');
-  // Deleting is its own command, guarded by a question, and it never touches a career in progress.
-  assert.ok(src.includes("if(cmd==='deleteProfile')"), 'profiles can be deleted');
-  assert.ok(src.includes('const sure=await g.TLCareerFiles.confirm('), 'and it asks first');
-  assert.ok(src.includes('draftDelete(id);'), 'the profile file is written without the record');
-  assert.ok(src.includes('function draftDelete(id){const list=draftRead().filter(r=>draftId(r)!==id);'), 'the delete prunes the same key the save writes');
-  assert.ok(src.includes('Careers that already started keep their own copy of the manager.'), 'the question says what is kept');
-  // The delete is offered where a profile is offered, never on a career card.
-  assert.ok(src.includes('entry-manager-del') && src.includes('${x.draft?'), 'the picker deletes saved profiles only');
-  assert.ok(src.includes('class="entry-manager-row"'), 'the card and its bin do not nest buttons');
-  assert.ok(css.includes('#careerEntry .entry-manager-del{'), 'the bin has its own style');
-  // The manager file lists saved profiles and lets them go.
-  assert.ok(src.includes('const drafts=draftRead(),any=slots.length+drafts.length;'), 'the manager file counts profiles and careers');
-  assert.ok(src.includes("${drafts.map(card).join('')}"), 'saved profiles are listed with the careers');
-  assert.ok(src.includes("if(cmd==='blank'||cmd==='reuse'){const src=cmd==='reuse'?(slots.find(x=>x.id===b.dataset.id)?.profile||draftFind(b.dataset.id)||{})"), 'reusing a profile works from either list');
 });

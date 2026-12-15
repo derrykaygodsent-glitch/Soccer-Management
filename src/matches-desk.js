@@ -100,9 +100,9 @@
 
   function hero(s,L){
     const f=L.ahead[0];
+    const friendly=()=>{try{return g.TLFieldwork?.friendlyView?.(s)||'';}catch{return '';}};
     if(!f){
-      const friendly=(()=>{try{return g.TLFieldwork?.friendlyView?.(s)||'';}catch{return '';}})();
-      return `<article class="match-hero match-hero-empty"><span class="match-eyebrow">NEXT MATCH</span><h2>No fixture scheduled</h2><p>${s.club?`The league has not put ${esc(s.club.name)} on a date yet. Competitions lists every round as soon as it is drawn.`:'You have no club, so there is no fixture to prepare.'}</p><div class="org-actions"><button type="button" data-life="go" data-v="${s.club?'league':'jobs'}">${s.club?'Open competitions':'Find a club'}</button></div></article>${friendly}`;
+      return `<article class="match-hero match-hero-empty"><span class="match-eyebrow">NEXT MATCH</span><h2>No fixture scheduled</h2><p>${s.club?`The league has not put ${esc(s.club.name)} on a date yet. Competitions lists every round as soon as it is drawn.`:'You have no club, so there is no fixture to prepare.'}</p><div class="org-actions"><button type="button" data-life="go" data-v="${s.club?'league':'jobs'}">${s.club?'Open competitions':'Find a club'}</button></div></article>${friendly()}`;
     }
     const today=f.day===s.day, home=f.own===0;
     let primary='';
@@ -121,7 +121,7 @@
       <div class="org-actions">${primary}<button type="button" data-life="go" data-v="league">Competitions</button></div>
       ${formStrip(s,L)}
       ${facts}
-    </article>`;
+    </article>${f.kind!=='friendly'&&g.TLFASeason?.outsideLeague?.(s,s.profile?.nation)?friendly():''}`;
   }
 
   function prep(s,L){

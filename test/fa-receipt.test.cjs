@@ -19,3 +19,16 @@ test('the local FA gives the exact blocker, issues a dated receipt, and cannot c
  a.equal(next.fund,terms.reserve);
  a.throws(()=>W.act(JSON.parse(JSON.stringify(next)),'register',form),/already with the FA/);
 });
+
+test('a refused first bid has a late correction hearing before league filing',()=>{
+ const s=W.create({name:'Nia',age:30,gender:'Female',nation:'Ghana',job:'Community coach',marital:'Single',children:[],face:'Oval',skin:'Brown',path:'found'},'correction');
+ const window=F.foundingWindow(s),form={name:'Harbour Vale',nick:'Gulls',emblem:W.emblems[0]};
+ s.day=window.close+2;
+ s.faDecision={day:s.day,year:window.year,ok:false,reason:'Another bid was stronger.'};
+ s.foundingPapers={nation:'Ghana',due:s.day};s.fund=F.terms(s).minimum;
+ a.equal(F.foundingWindow(s).retry,true);
+ const filed=W.act(s,'register',form);
+ a.equal(filed.faRetryYear,window.year);
+ a.equal(filed.draft.foundingYear,window.year);
+ a.equal(F.foundingWindow({...s,faRetryYear:window.year}).active,false);
+});

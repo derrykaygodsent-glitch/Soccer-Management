@@ -27,7 +27,7 @@ const rules=Object.fromEntries(Object.entries(entries).map(([nation,[office,leag
 const get=n=>Object.hasOwn(rules,n)?rules[n]:null;
 const currency=()=>g.TLCurrency||require('./currency');
 function terms(n){const r=get(n);return r?{...r,fee:r.fee??Math.round(10000/currency().rate(n))}:null;}
-function active(s){return s.worldVersion&&s.profile.path==='found'?terms(s.profile.nation):null;}
+function active(s){return s.worldVersion?terms(s.profile.nation):null;}
 function minPlayers(s){return s.club?.foundingRoute?terms(s.club.foundingRoute)?.minPlayers??11:11;}
 function ready(s,squad){return squad.length>=minPlayers(s)&&squad.some(p=>p.pos==='GK')&&squad.filter(p=>p.pos!=='GK').length>=10;}
 function requirement(s){return `Register at least ${minPlayers(s)} players, including a goalkeeper and ten outfield players.`;}
