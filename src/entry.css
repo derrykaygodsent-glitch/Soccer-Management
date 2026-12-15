@@ -809,25 +809,17 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .cs2-opt.is-on .cs2-radio{border-color:#3a1015;background:#3a1015;box-shadow:inset 0 0 0 3px #e0242f}
 #careerEntry .cv2 .cs2-opt:hover:not(.is-on){background:#171112e6;border-color:#ddcdc05c}
 
-/* what a control does: a caption on hover and on keyboard focus, never hidden behind an icon */
-[data-tip]{position:relative}
-[data-tip]::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 7px);z-index:60;width:max-content;max-width:min(320px,60vw);padding:7px 10px;border-radius:8px;background:#120d0ef7;border:1px solid #d9b7a966;box-shadow:0 14px 30px #0009;color:#f8efe6;font:500 12px/1.35 var(--ui-font-ui);text-align:left;white-space:normal;opacity:0;transform:translateY(4px);transition:opacity .14s ease,transform .14s ease;pointer-events:none}
-[data-tip]:is(:hover,:focus-visible)::after{opacity:1;transform:translateY(0)}
-[data-tip-right]::after{left:auto;right:0}
-.cs2-row{position:relative;display:flex;flex-direction:column}
-/* the row owns the caption: above the card at the top of the list, below it everywhere else */
-.cs2-row[data-tip]::after{left:0;top:calc(100% + 6px);bottom:auto;max-width:min(400px,44vw)}
-.cs2-row:first-child[data-tip]::after{top:auto;bottom:calc(100% + 6px)}
-.cs2-row[data-tip]:has(.cs2-opt.is-on)::after{border-color:#e0242f66}
-.cs2-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:999px;border:1px solid #ffffff2b;background:#ffffff10;color:#f6ece3;font:600 10.5px/1.35 var(--ui-font-ui);white-space:nowrap}
-.cs2-opt.is-on .cs2-chip{background:#2b0a0d66;border-color:#ffffff38;color:#fff1ee}
-.cs2-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+/* What an icon does, on hover and on keyboard focus. Only the controls that carry no words get
+   one: the pencil, and the i in a circle. The caption is one element for the whole flow, placed
+   by script, so no panel that clips its own photograph can eat it. */
+.entry-tip{position:fixed;z-index:90;width:max-content;max-width:min(320px,64vw);padding:8px 11px;border-radius:9px;background:#120d0ef7;border:1px solid #d9b7a966;box-shadow:0 14px 30px #0009;color:#f8efe6;font:500 12px/1.4 var(--ui-font-ui);text-align:left;white-space:normal;pointer-events:none}
+.entry-tip[hidden]{display:none}
+.cs2-info[data-tip],.cs2-edit[data-tip]{cursor:help}
 
 /* the road, and the small print of a start */
 .cs2-road{display:flex;flex-direction:column;gap:3px;padding-right:8%}
 .cs2-road b{font:700 clamp(12px,2vh,19px)/1.2 var(--ui-font-ui);color:#fff}
 .cs2-road small{color:#ddcdc0;font-size:max(10px,min(1.5vh,.76vw));line-height:1.4}
-.cs2-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .cf2-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .cf2-chips i{font-style:normal;padding:1px 6px;border-radius:999px;border:1px solid #ffffff2b;background:#ffffff12;color:#f7ece3;font:600 10px/1.4 var(--ui-font-ui)}
 .venture-terms{margin:2px 0 0;color:#e5d7cb;font-size:12px}

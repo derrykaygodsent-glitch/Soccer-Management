@@ -65,6 +65,27 @@ function visualChoice(key,title,values,p){const swatches=['#f0c4a3','#c18b66','#
 function chips(key,title,values,p){return `<fieldset class="look-picker look-chips"><legend>${title}</legend><div>${values.map(v=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile"><b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
 function open({panel,slots,enter,create}){let ambition='own',club='',league='',circ={money:'steady',home:'rented',situation:'modest'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
  const start=document.getElementById('careerStart');
+ /* One caption element for the whole flow. It sits outside the painted panel so a panel with
+    overflow hidden (every one of them clips its own photograph) cannot swallow it. */
+ const tip=document.createElement('div');
+ tip.className='entry-tip';tip.id='entryTip';tip.setAttribute('role','tooltip');tip.hidden=true;start.appendChild(tip);
+ function tipHost(node){return node&&node.closest?node.closest('[data-tip]'):null;}
+ function tipHide(){tip.hidden=true;}
+ function tipShow(node){const host=tipHost(node);if(!host||!host.dataset.tip)return tipHide();
+  tip.textContent=host.dataset.tip;tip.hidden=false;
+  const r=host.getBoundingClientRect(),box=tip.getBoundingClientRect();
+  let x=r.left+r.width/2-box.width/2,y=r.top-box.height-9;
+  x=Math.max(10,Math.min(window.innerWidth-box.width-10,x));
+  /* below the mark when the mark sits low on the screen, above it otherwise, and never off screen */
+  if(y<10||r.top>window.innerHeight*.55)y=r.bottom+9;
+  y=Math.max(10,Math.min(window.innerHeight-box.height-10,y));
+  tip.style.left=Math.round(x)+'px';tip.style.top=Math.round(y)+'px';}
+ start.addEventListener('mouseover',e=>tipShow(e.target));
+ start.addEventListener('mouseout',e=>{const host=tipHost(e.target);if(host&&!host.contains(e.relatedTarget))tipHide();});
+ start.addEventListener('focusin',e=>tipShow(e.target));
+ start.addEventListener('focusout',tipHide);
+ start.addEventListener('click',tipHide);
+ start.addEventListener('scroll',tipHide,true);
  const buttons=document.querySelectorAll('[data-fullscreen]');
  function displayState(){for(const b of buttons){b.hidden=!document.fullscreenEnabled;b.textContent=document.fullscreenElement?'Exit full screen':'Full screen';}}
  displayState();document.addEventListener('fullscreenchange',displayState);
@@ -86,6 +107,7 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
     player never starts the career. It is not a save slot: a slot is a career on a day. */
  const draftKey='touchline.manager.draft.v2';
  function draftRead(){try{const v=JSON.parse(localStorage.getItem(draftKey)||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x.name==='string'):[]}catch{return []}}
+ const draftId=r=>'draft:'+[r.name,r.nation,r.age,r.job].join('|');
  function draftSave(){const rec={...p,children:[...(p.children||[])],saved:Date.now()},list=draftRead();
   const key=r=>[r.name,r.nation,r.age,r.job].join('|'),at=list.findIndex(r=>key(r)===key(rec));
   if(at>=0)list[at]=rec;else list.push(rec);
@@ -231,19 +253,16 @@ function csFacts(){
  <div>${csIcon('pulse',19)}<span>Relationship Status</span><b>${esc(p.marital)}</b></div>
  <div>${csIcon('shield',19)}<span>Patience</span><b data-cs-patience>${esc(e.patience)}</b></div>`;
 }
-/* The card clips its own photo, so the caption lives on the row around it: a tip inside a button
-   with overflow hidden is a tip nobody ever sees. */
+/* The card is the choice: a name, a line and a photograph. The numbers it changes are in the
+   panel beside it, and the icons that hold something unexplained carry the only captions here. */
 function csRows(){
  return AMB.situations.map(s=>{const on=circ.situation===s.id;
-  return `<div class="cs2-row" data-tip="${esc(s.what)}">
-  <button type="button" class="cs2-opt${on?' is-on':''}" data-entry="csPick" data-id="${s.id}" aria-pressed="${on}" aria-describedby="csTip-${s.id}">
+  return `<button type="button" class="cs2-opt${on?' is-on':''}" data-entry="csPick" data-id="${s.id}" aria-pressed="${on}">
    <i class="cs2-opt-icon" aria-hidden="true">${csIcon(s.icon,22)}</i>
-   <span class="cs2-opt-copy"><b>${esc(s.label)}</b><small>${esc(s.line)}</small><span class="cs2-chips">${(s.gives||[]).map(g=>`<i class="cs2-chip">${esc(g)}</i>`).join('')}</span></span>
+   <span class="cs2-opt-copy"><b>${esc(s.label)}</b><small>${esc(s.line)}</small></span>
    <span class="cs2-opt-photo" aria-hidden="true">${art(CS_ART[s.id]||'roads')}</span>
    <i class="cs2-radio" aria-hidden="true"></i>
-  </button>
-  <span class="cs2-sr" id="csTip-${s.id}">${esc(s.what)}</span>
-  </div>`;}).join('');
+  </button>`;}).join('');
 }
 /* The road is not a difficulty dial. It decides who holds you to the start you chose: a board
    that appointed you, or the founders and the district that backed you. */
@@ -264,18 +283,18 @@ function csWorld(){
  <div class="cs2-wrows">
   <div class="cs2-wrow"><span class="cs2-wlabel">Starting Country</span><span class="cs2-wctl cv2-flagsel">${g.TLWorldGuide.flag(zone)}<select class="cv2-input" name="csNation" aria-label="Starting country">${W.atlas.countries.map(c=>`<option value="${esc(c.name)}"${c.name===p.nation?' selected':''}>${esc(c.name)}</option>`).join('')}</select></span></div>
   ${sel('csCity','Starting City',p.startCity)}
-  <div class="cs2-wrow"><span class="cs2-wlabel">Home District <i class="cs2-info" aria-hidden="true">${cvIcon('info',14)}</i></span><span class="cs2-wctl"><select class="cv2-input" name="csDistrict" aria-label="Home district">${places.map(v=>`<option${p.district===v?' selected':''}>${esc(v)}</option>`).join('')}</select></span></div>
+  <div class="cs2-wrow"><span class="cs2-wlabel">Home District <i class="cs2-info" data-tip="The district is the patch of the starting city you and the club belong to: local players, local news and local money." tabindex="0" role="img" aria-label="What the home district is">${cvIcon('info',14)}</i></span><span class="cs2-wctl"><select class="cv2-input" name="csDistrict" aria-label="Home district">${places.map(v=>`<option${p.district===v?' selected':''}>${esc(v)}</option>`).join('')}</select></span></div>
  </div>`;
 }
 function csManagerCard(){
  const c=W.atlas.countries.find(x=>x.name===p.nation)||W.atlas.countries[0];
  return `<article class="cs2-manager">
   <div class="cs2-mtop"><span class="cs2-mcopy"><b data-cs-name>${esc(p.name)||'Unnamed manager'}</b><small>${g.TLWorldGuide.flag(c)} ${esc(c.name)} <i>|</i> Age ${p.age}</small></span><i class="cs2-mshield" aria-hidden="true">${cvIcon('shield',58)}<em>TL26</em></i></div>
-  <div class="cs2-mbegin"><i class="cs2-mico" aria-hidden="true">${csIcon('whistle',22)}</i><span><small>Starting Ambition</small><b>${esc(chosenAmbition().label)}</b></span><button type="button" class="cs2-edit" data-entry="editManager" aria-label="Change the manager">${cvIcon('pencil',17)}</button></div>
+  <div class="cs2-mbegin"><i class="cs2-mico" aria-hidden="true">${csIcon('whistle',22)}</i><span><small>Starting Ambition</small><b>${esc(chosenAmbition().label)}</b></span><button type="button" class="cs2-edit" data-entry="editManager" aria-label="Change the manager" data-tip="Change the manager: name, age, look and background. Everything you already entered is kept.">${cvIcon('pencil',17)}</button></div>
  </article>`;
 }
 function csFoot(){
- return `<footer class="cv2-foot cs2-foot"><i class="cv2-footico" aria-hidden="true">${cvIcon('info',22)}</i><p>You can still change parts of your circumstances later through your choices, progress and life events.</p><button type="submit" class="cv2-go cs2-go" data-tip="Saves this manager to your manager file on this device, then shows the confirmation screen where the career starts.">Save and continue ${cvIcon('arrow',20)}</button></footer>`;
+ return `<footer class="cv2-foot cs2-foot"><i class="cv2-footico" aria-hidden="true">${cvIcon('info',22)}</i><p>You can still change parts of your circumstances later through your choices, progress and life events.</p><button type="submit" class="cv2-go cs2-go">Continue ${cvIcon('arrow',20)}</button></footer>`;
 }
 function circumstances(){
  cvSeed();
@@ -416,7 +435,7 @@ function confirmScreen(profileSaved){
  const person=(x,cmd)=>`<div class="entry-person"><button type="button" class="entry-person-main" data-entry="${cmd}" data-id="${esc(x.id)}">${face(x)}<span class="entry-person-copy"><b>${esc(x.profile.name)}</b><small>${esc(jobLabel(x.profile.job))} · ${esc(x.profile.nation)}</small><small>Day ${x.day} · ${esc(W.date(x.day))}</small></span></button>${button('removeFile','Delete',`class="entry-person-del" data-id="${esc(x.id)}" aria-label="Delete ${esc(x.profile.name)} from this device"`)}</div>`;
  /* A new save should not have to invent a manager. Every manager already on this device can
     be picked up here, mid-flow, and the standing it carries is the one its background earns. */
- function savedManagers(){const seen=new Map();for(const slot of slots){const pr=slot.profile;if(!pr?.name?.trim())continue;const key=[pr.name,pr.nation,pr.age,pr.job].join('|');if(!seen.has(key))seen.set(key,slot);}/* a profile saved without a career is still a manager worth reusing */for(const pr of draftRead()){if(!pr?.name?.trim())continue;const key=[pr.name,pr.nation,pr.age,pr.job].join('|');if(!seen.has(key))seen.set(key,{id:'draft:'+key,profile:pr,day:0,draft:true});}return [...seen.values()];}
+ function savedManagers(){const seen=new Map();for(const slot of slots){const pr=slot.profile;if(!pr?.name?.trim())continue;const key=[pr.name,pr.nation,pr.age,pr.job].join('|');if(!seen.has(key))seen.set(key,slot);}/* a profile saved without a career is still a manager worth reusing */for(const pr of draftRead()){if(!pr?.name?.trim())continue;const key=[pr.name,pr.nation,pr.age,pr.job].join('|');if(!seen.has(key))seen.set(key,{id:draftId(pr),profile:pr,day:0,draft:true});}return [...seen.values()];}
  function managerPicker(notice=''){
   const list=savedManagers();
   const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
@@ -674,7 +693,7 @@ const CV_FILE=['personal','background','profile','personality','life'];
 function cvNextSection(){const i=CV_FILE.indexOf(cvSection);return i>=0&&i<CV_FILE.length-1?CV_FILE[i+1]:null;}
 function cvFoot(){
  const next=cvNextSection();
- return `<footer class="cv2-foot">${next?`<button type="button" class="cv2-ghost" data-entry="cvNext">Next ${cvIcon('arrow',20)}</button>`:''}<button type="submit" class="cv2-go">Continue ${cvIcon('arrow',20)}</button></footer>`;
+ return `<footer class="cv2-foot">${next?`<button type="button" class="cv2-ghost" data-entry="cvNext">Next ${cvIcon('arrow',20)}</button>`:''}<button type="submit" class="cv2-go">Save and continue ${cvIcon('arrow',20)}</button></footer>`;
 }
 function editor(){
  cvSeed();
@@ -778,6 +797,9 @@ function cvShufflePerson(who){
   if(screen==='editor'){const name=form.querySelector('[name=name]');p.age=cvAge();
    if(!String(p.name||'').trim()){status.textContent='Give the manager a name.';name.focus();return;}
    if(!(p.age>=18&&p.age<=90)){status.textContent='Enter a date of birth between the ages of 18 and 90.';const y=form.querySelector('[name=dobY]');if(y)y.focus();return;}
+   /* The file is written before the screen moves on, so a manager made here is kept even if the
+      player closes the tab on the next step. */
+   draftSave();
    return circumstances();}
   if(screen==='circumstances'){const saved=draftSave();return confirmScreen(saved);}
   if(step<steps.length-1){step++;editor();}else circumstances();});
@@ -796,10 +818,20 @@ if(['life','careerDesk','clubDesk'].includes(cmd)){
  enter(slot,{view:{page}});
  return;
 }if(['removeFile','undoFile'].includes(cmd)){const undo=cmd==='undoFile',id=b.dataset.id,c=undo?g.TLCareerFiles.removed(localStorage):slots.find(x=>x.id===id);if(!c)return;if(await g.TLCareerFiles.confirm(undo?`Return ${c.profile.name}, day ${c.day}, to your local careers?`:`Remove ${c.profile.name}, day ${c.day}, from this device? This replaces the last deleted career in recovery. Cloud saves and other profiles stay untouched.`,undo?'Restore local career':'Delete local career',undo?'Restore career':'Delete career')){try{g.TLCareerFiles[undo?'restore':'remove'](localStorage,id);slots.splice(0,slots.length,...JSON.parse(localStorage.getItem('touchline.careers.v2')));screen==='archive'?archive():(screen==='profiles'?profiles():menu());}catch(err){await g.TLCareerFiles.confirm(err.message,'Career files','Close');}}return;}if(cmd==='resume')return load(b.dataset.id);if(cmd==='new')return ambitions();if(cmd==='ambitions')return ambitions();if(cmd==='paths')return ambitions();if(['found','apply'].includes(cmd))return ambitions(cmd==='found'?'own':'staff');if(cmd==='loadManager')return managerPicker();
-if(cmd==='useManager'){const slot=slots.find(x=>x.id===b.dataset.id);if(!slot)return managerPicker('That file is not on this device any more.');try{p=W.reuseProfile(p,slot.profile);step=0;editor();}catch(err){managerPicker(err.message);}return;}
+if(cmd==='useManager'){const id=b.dataset.id,slot=slots.find(x=>x.id===id),draft=id.startsWith('draft:')?draftRead().find(r=>draftId(r)===id):null,file=slot?.profile||draft;
+  if(!file)return managerPicker('That file is not on this device any more.');
+  try{p=W.reuseProfile(p,file);cvSection='personal';step=0;editor();}catch(err){managerPicker(err.message);}return;}
 if(cmd==='backToEditor'){return editor();}
 if(cmd==='pickAmbition'){const a=AMB.ambition(b.dataset.id);if(!a||a.locked)return;ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='pickLeague'){league=b.dataset.nation;club='';clubPaint();return;}if(cmd==='pickClub'){club=b.dataset.club;for(const x of panel.querySelectorAll('[data-entry="pickClub"]')){const on=x.dataset.club===club;x.classList.toggle('is-chosen',on);x.setAttribute('aria-checked',String(on));}const note=panel.querySelector('[data-club-note]');if(note)note.textContent='You will take over '+club+'.';const next=panel.querySelector('[data-entry="takeClub"]');if(next)next.disabled=false;return;}if(cmd==='takeClub')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});if(cmd==='chooseAmbition'){if(chosenAmbition().id==='existing')return clubPick();return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});}
-if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();cvFootRefresh();return;}if(cmd==='cvNext'){const t=cvNextSection();if(t){cvSection=t;cvMid();cvFootRefresh();}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvShufflePerson'){cvShufflePerson(b.dataset.person);return;}if(cmd==='cvKidAdd'){cvKidCount(Math.min(12,(p.children||[]).length+1));return;}if(cmd==='cvKidRemove'){cvKidCount(Math.max(0,(p.children||[]).length-1));return;}if(cmd==='backEditor'){editor();return;}if(cmd==='cvPickFace'){cvPickFace(b.dataset.id);cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
+if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();cvFootRefresh();return;}if(cmd==='cvNext'){const t=cvNextSection();if(t){cvSection=t;cvMid();cvFootRefresh();}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvShufflePerson'){cvShufflePerson(b.dataset.person);return;}if(cmd==='cvKidAdd'){cvKidCount(Math.min(12,(p.children||[]).length+1));return;}if(cmd==='cvKidRemove'){cvKidCount(Math.max(0,(p.children||[]).length-1));return;}if(cmd==='backEditor'){editor();return;}if(cmd==='cvPickFace'){cvPickFace(b.dataset.id);cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}/* Back goes to the screen behind this one, not to a menu. The manager file is module state, so
+   returning to the editor lands on the same section with every field as it was left. */
+ if(cmd==='previous'){
+  if(screen==='confirm')return circumstances();
+  if(screen==='circumstances')return editor();
+  if(screen==='editor')return ambitions();
+  if(step){step--;editor();}
+  return profiles();
+ }});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
  let introTimer,revealing=false,splashArmed=false;
  /* The door takes Space, Enter, or a click anywhere on it. The listeners exist only while the

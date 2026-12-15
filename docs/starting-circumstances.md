@@ -66,12 +66,24 @@ a difficulty.
 
 ## On the screen
 
-- The four cards carry a caption of what they hand over or ask for, and the full sentence on hover.
-  The caption sits on a row around the card because the card clips its own photograph.
+- The four cards are the choice and nothing more: an icon, a name, a line and a photograph. The
+  numbers each start changes are in the panel beside it, so the list stays readable.
+- Only the controls that carry no words hold a caption: the pencil (what it changes, and that the
+  file is kept) and the two i-in-a-circle marks on the home district and the road. Hover or keyboard
+  focus opens one caption for the whole flow, placed by script outside the panels that clip their own
+  photographs, so nothing is swallowed by an overflow rule.
 - A chosen card keeps its red gradient under the mouse, on keyboard focus and while pressed. The
   global `#careerEntry button:hover` rule used to win over the selected state.
 - Difficulty is gone: no panel, no handler, no factor in the starting money, no mention on the
-  confirmation screen. Old saves that carry `difficulty` simply ignore it.
-- The foot button reads **Save and continue**. It writes the manager profile to
-  `touchline.manager.draft.v2` on the device, so a manager can be created, kept and reused before any
-  career is started, then opens the review.
+  review. Old saves that carry `difficulty` simply ignore it.
+- **Save and continue** is the button on the Create Manager page, because that is the page that
+  creates the thing worth keeping. It validates the file, writes the manager profile to
+  `touchline.manager.draft.v2` on the device, and only then opens the circumstances. Starting
+  Circumstances is simply **Continue**; it still writes the profile before it moves on, so a manager
+  edited with the pencil on that screen is not lost either. The review is the last step and starts the
+  career.
+- **Back walks the flow backwards.** From the circumstances it returns to the manager page on the
+  same section it was left on, with every field as it was, and from the review it returns to the
+  circumstances with the situation still selected. It never drops the player on the manager picker.
+- A manager saved this way is offered in the picker on the Create Manager page ("Saved managers"), so
+  a profile can be reused for another career without being rebuilt.

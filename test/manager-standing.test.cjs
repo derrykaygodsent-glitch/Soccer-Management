@@ -101,7 +101,8 @@ test('the Create Manager screen offers a manager file without reading out a stan
   assert.ok(src.includes('data-entry="loadManager"'), 'the screen offers a saved manager');
   assert.ok(src.includes("if(cmd==='loadManager')return managerPicker();"), 'and the command is wired');
   assert.ok(src.includes("if(cmd==='useManager')"), 'picking a file loads it');
-  assert.ok(src.includes('W.reuseProfile(p,slot.profile)'), 'through the one pure merge');
+  assert.ok(src.includes('W.reuseProfile(p,file)'), 'through the one pure merge');
+  assert.ok(src.includes("draftRead().find(r=>draftId(r)===id)"), 'and a manager saved without a career loads the same way');
   assert.ok(src.includes('data-entry="useManager"'), 'each saved file is a card');
   assert.ok(src.includes('Former international'), 'the background that reaches the international band exists');
   assert.ok(css.includes('.entry-managers') && css.includes('.entry-manager{'), 'the loader has its own layout');
