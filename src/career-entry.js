@@ -63,7 +63,7 @@ function visualChoice(key,title,values,p){const swatches=['#f0c4a3','#c18b66','#
  return `<fieldset class="look-picker"><legend>${title}</legend><div style="--n:${values.length}">${values.map((v,i)=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile">${key==='skin'?`<i class="skin-sample" style="background:${swatches[i]}"></i>`:['face','hair','beard','accessory'].includes(key)?portrait({...p,[key]:v},'head'):icon(marks[v]||'team')}<b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
 /* Text chips for short lists: no native dropdowns in the studio. */
 function chips(key,title,values,p){return `<fieldset class="look-picker look-chips"><legend>${title}</legend><div>${values.map(v=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile"><b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
-function open({panel,slots,enter,create}){let ambition='own',club='',league='',circ={money:'steady',home:'rented',situation:'modest',difficulty:'balanced'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
+function open({panel,slots,enter,create}){let ambition='own',club='',league='',circ={money:'steady',home:'rented',situation:'modest'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
  const start=document.getElementById('careerStart');
  const buttons=document.querySelectorAll('[data-fullscreen]');
  function displayState(){for(const b of buttons){b.hidden=!document.fullscreenEnabled;b.textContent=document.fullscreenElement?'Exit full screen':'Full screen';}}
@@ -81,6 +81,15 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
   else if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
  }
  function load(id){const slot=slots.find(x=>x.id===id);if(slot){try{localStorage.setItem('touchline.recent.v2',id);}catch{}enter(slot);}}
+ /* A manager can be saved before he has a club. "Save and continue" writes the profile to its own
+    little file on this device, so the face and the background survive closing the tab even if the
+    player never starts the career. It is not a save slot: a slot is a career on a day. */
+ const draftKey='touchline.manager.draft.v2';
+ function draftRead(){try{const v=JSON.parse(localStorage.getItem(draftKey)||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x.name==='string'):[]}catch{return []}}
+ function draftSave(){const rec={...p,children:[...(p.children||[])],saved:Date.now()},list=draftRead();
+  const key=r=>[r.name,r.nation,r.age,r.job].join('|'),at=list.findIndex(r=>key(r)===key(rec));
+  if(at>=0)list[at]=rec;else list.push(rec);
+  try{localStorage.setItem(draftKey,JSON.stringify(list.slice(-12)));return true}catch{return false}}
  function latest(){let recent;try{recent=slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'));}catch{}return recent||slots.at(-1);}
  const amount=n=>String(W.money(n)).replace(/^[^\d−-]+/,'');
  /* The career centre: the four ways into a career sit in the cards, the career's own
@@ -116,7 +125,7 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
    </div>`,{head:false,bare:true});
  }
  function chosenAmbition(){return AMB.ambition(ambition)||AMB.list[0];}
- function missionMoney(){return Math.round(g.TLFASeason.salary(p.nation,W.careers[p.job]||0)*chosenAmbition().cash*AMB.cashFactor(circ)*AMB.difficultyFactor(circ));}
+ function missionMoney(){return Math.round(g.TLFASeason.salary(p.nation,W.careers[p.job]||0)*chosenAmbition().cash*AMB.cashFactor(circ));}
  function journeyRail(i){return `<ol class="entry-steps" aria-label="Career setup">${JOURNEY.map((t,n)=>`<li${n===i?' aria-current="step"':''}><small>0${n+1}</small>${t}</li>`).join('')}</ol>`;}
  // Six beginnings, one world. The card is the choice and the tick is the state.
  // The six beginnings, laid out the way the reference asks: a numbered rail across the top,
@@ -201,32 +210,50 @@ const CSI={
  case:'<rect x="3.2" y="7.6" width="17.6" height="11.6" rx="2"/><path d="M9 7.6V6a1.4 1.4 0 0 1 1.4-1.4h3.2A1.4 1.4 0 0 1 15 6v1.6"/><path d="M3.2 12.6h17.6"/>',
  shield:'<path d="M12 3.6 18.8 6v6.1c0 3.9-2.7 6.9-6.8 8.3-4.1-1.4-6.8-4.4-6.8-8.3V6L12 3.6Z"/>'};
 function csIcon(name,size){size=size||20;return `<svg class="cv2-ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${CSI[name]||''}</svg>`;}
-const CS_ART={modest:'roads',comfortable:'club',family:'life',business:'career',expectations:'trophy',tough:'ground'};
+const CS_ART={modest:'roads',business:'career',expectations:'trophy',tough:'ground'};
 function csDependants(){const kids=p.children.length,partner=p.marital==='Married';
  if(kids&&partner)return `${kids} ${kids===1?'child':'children'}, 1 partner`;
  if(kids)return `${kids} ${kids===1?'child':'children'}`;
  return partner?'1 partner':'None';}
+/* The facts are the situation's real numbers, not adjectives: what pays, what is owed, who is
+   fed and how much rope the people above you are holding. */
+function csSit(){return AMB.effectsOf(circ.situation);}
+function csWeekly(eff){const e=eff||csSit();if(e.post)return `Post ${W.money(g.TLFASeason.salary(p.nation,e.post))}/week`;if(e.venture)return 'Stall takings weekly';return 'None yet';}
+function csOwed(eff){const e=eff||csSit();return e.debt?W.money(g.TLFASeason.salary(p.nation,e.debt)):'Nothing';}
 function csFacts(){
+ const e=csSit();
  return `<div>${csIcon('cash',19)}<span>Starting Money</span><b data-cs-money>${W.money(missionMoney())}</b></div>
  <div>${csIcon('home',19)}<span>Housing</span><b data-cs-home>${esc(AMB.homeLabel(circ))}</b></div>
- <div>${csIcon('case',19)}<span>Current Job</span><b>${esc(jobLabel(p.job))}</b></div>
+ <div>${csIcon('case',19)}<span>Weekly Income</span><b data-cs-weekly>${esc(csWeekly(e))}</b></div>
+ <div>${csIcon('cash',19)}<span>Arrears</span><b data-cs-owed>${esc(csOwed(e))}</b></div>
  <div>${csIcon('family',19)}<span>Dependants</span><b>${esc(csDependants())}</b></div>
+ <div>${csIcon('whistle',19)}<span>Health</span><b>Fit</b></div>
  <div>${csIcon('pulse',19)}<span>Relationship Status</span><b>${esc(p.marital)}</b></div>
- <div>${csIcon('whistle',19)}<span>Health</span><b>Fit</b></div>`;
+ <div>${csIcon('shield',19)}<span>Patience</span><b data-cs-patience>${esc(e.patience)}</b></div>`;
 }
+/* The card clips its own photo, so the caption lives on the row around it: a tip inside a button
+   with overflow hidden is a tip nobody ever sees. */
 function csRows(){
  return AMB.situations.map(s=>{const on=circ.situation===s.id;
-  return `<button type="button" class="cs2-opt${on?' is-on':''}" data-entry="csPick" data-id="${s.id}" aria-pressed="${on}">
+  return `<div class="cs2-row" data-tip="${esc(s.what)}">
+  <button type="button" class="cs2-opt${on?' is-on':''}" data-entry="csPick" data-id="${s.id}" aria-pressed="${on}" aria-describedby="csTip-${s.id}">
    <i class="cs2-opt-icon" aria-hidden="true">${csIcon(s.icon,22)}</i>
-   <span class="cs2-opt-copy"><b>${esc(s.label)}</b><small>${esc(s.line)}</small></span>
+   <span class="cs2-opt-copy"><b>${esc(s.label)}</b><small>${esc(s.line)}</small><span class="cs2-chips">${(s.gives||[]).map(g=>`<i class="cs2-chip">${esc(g)}</i>`).join('')}</span></span>
    <span class="cs2-opt-photo" aria-hidden="true">${art(CS_ART[s.id]||'roads')}</span>
    <i class="cs2-radio" aria-hidden="true"></i>
-  </button>`;}).join('');
+  </button>
+  <span class="cs2-sr" id="csTip-${s.id}">${esc(s.what)}</span>
+  </div>`;}).join('');
 }
-function csDifficulty(){
- return `<h2 class="cs2-panel-head">${csIcon('chart',20)}Difficulty <i class="cs2-info" aria-hidden="true">${cvIcon('info',14)}</i></h2>
- <div class="cs2-diffs">${AMB.difficulty.map(d=>{const on=circ.difficulty===d.id;
-  return `<button type="button" class="cs2-diff${on?' is-on':''}" data-entry="csDiff" data-id="${d.id}" aria-pressed="${on}"><b>${esc(d.label)}</b><small>${esc(d.line)}</small></button>`;}).join('')}</div>`;
+/* The road is not a difficulty dial. It decides who holds you to the start you chose: a board
+   that appointed you, or the founders and the district that backed you. */
+function csRoad(){
+ const own=chosenAmbition().id==='own',e=csSit(),hard=e.patience==='High';
+ const line=own
+  ?(hard?'You found the club, so nobody can sack you for a bad month. The founders and the district expect the start you promised them, and every bill is yours.':'You found the club. There is no board to answer to at the start: the founders, the district and the bills are yours.')
+  :(hard?'The board appointed you on the strength of your name. That is the trade: a good squad and a short rope. A bad run costs you the dressing room first.':'The board appointed you. They carry the club, the wage bill and the expectation, and they decide how long you get.');
+ return `<h2 class="cs2-panel-head">${csIcon('shield',20)}Your Road <i class="cs2-info" data-tip="${esc(own?'Starting your own club: no board above you, and no salary from one either. The founders and the district judge you instead.':'Taking over an existing club: the board above you sets the expectation and can end the job.')}" tabindex="0" role="img" aria-label="What this road means">${cvIcon('info',14)}</i></h2>
+ <div class="cs2-road"><b>${esc(chosenAmbition().label)}</b><small>${esc(line)}</small></div>`;
 }
 function csWorld(){
  const places=cvPlaces(p.nation),zone=W.atlas.countries.find(c=>c.name===p.nation)||W.atlas.countries[0];
@@ -248,12 +275,11 @@ function csManagerCard(){
  </article>`;
 }
 function csFoot(){
- return `<footer class="cv2-foot cs2-foot"><i class="cv2-footico" aria-hidden="true">${cvIcon('info',22)}</i><p>You can still change parts of your circumstances later through your choices, progress and life events.</p><button type="submit" class="cv2-go cs2-go">Continue ${cvIcon('arrow',20)}</button></footer>`;
+ return `<footer class="cv2-foot cs2-foot"><i class="cv2-footico" aria-hidden="true">${cvIcon('info',22)}</i><p>You can still change parts of your circumstances later through your choices, progress and life events.</p><button type="submit" class="cv2-go cs2-go" data-tip="Saves this manager to your manager file on this device, then shows the confirmation screen where the career starts.">Save and continue ${cvIcon('arrow',20)}</button></footer>`;
 }
 function circumstances(){
  cvSeed();
  if(!circ.situation)circ.situation=AMB.situationFor(circ).id;
- if(!circ.difficulty)circ.difficulty='balanced';
  p.startCity=p.startCity||p.place||cvPlaces(p.nation)[0];
  p.district=p.district||cvPlaces(p.nation)[1]||p.startCity;
  paint('circumstances','','',`<div class="cv2 cs2">
@@ -273,7 +299,7 @@ function circumstances(){
     </section>
     <aside class="cs2-right">
      <section class="cs2-panel cs2-sit"><h2 class="cs2-panel-head">Your Starting Situation</h2><div class="cs2-sitphoto" aria-hidden="true">${art('household')}</div><div class="cs2-facts" data-cs-facts>${csFacts()}</div></section>
-     <section class="cs2-panel">${csDifficulty()}</section>
+     <section class="cs2-panel">${csRoad()}</section>
      <section class="cs2-panel cs2-world">${csWorld()}</section>
     </aside>
    </div>
@@ -286,8 +312,9 @@ function circumstances(){
 function csRefresh(){
  const list=panel.querySelector('.cs2-list');if(list)list.innerHTML=csRows();
  const facts=panel.querySelector('[data-cs-facts]');if(facts)facts.innerHTML=csFacts();
- const diffs=panel.querySelector('.cs2-diffs');if(diffs)diffs.innerHTML=AMB.difficulty.map(d=>{const on=circ.difficulty===d.id;return `<button type="button" class="cs2-diff${on?' is-on':''}" data-entry="csDiff" data-id="${d.id}" aria-pressed="${on}"><b>${esc(d.label)}</b><small>${esc(d.line)}</small></button>`;}).join('');
  const world=panel.querySelector('.cs2-world');if(world)world.innerHTML=csWorld();
+ /* The road changes with the situation: a privileged start is a different promise to the board. */
+ const road=panel.querySelector('.cs2-road');if(road&&road.parentElement)road.parentElement.innerHTML=csRoad();
  const m=panel.querySelector('[data-cs-home]');if(m)m.textContent=AMB.homeLabel(circ);
 }
 function csMoney(){const node=panel.querySelector('[data-cs-money]');if(node)node.textContent=W.money(missionMoney());}
@@ -303,7 +330,8 @@ const CFI={
 function cfIcon(name,size){size=size||19;const path=CFI[name]||CSI[name]||CVI[name]||'';
  return `<svg class="cv2-ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;}
 function cfFacts(){
- const rows=[['cash','Starting Money',W.money(missionMoney())],['home','Housing',AMB.homeLabel(circ)],['case','Current Job',jobLabel(p.job)],['family','Dependants',csDependants()],['heart','Relationship',p.marital],['pulse','Health','Fit']];
+ const e=AMB.effectsOf(circ.situation);
+ const rows=[['cash','Starting Money',W.money(missionMoney())],['home','Housing',AMB.homeLabel(circ)],['case','Weekly Income',csWeekly(e)],['coins','Arrears',csOwed(e)],['family','Dependants',csDependants()],['pulse','Health','Fit']];
  return rows.map(([ic,label,value])=>`<div><i>${cfIcon(ic,19)}</i><span>${label}</span><b>${esc(value)}</b></div>`).join('');
 }
 function cfWorld(){
@@ -315,8 +343,8 @@ function cfWorld(){
 function cfFoot(){
  return `<footer class="cv2-foot cf2-foot"><i class="cv2-footico" aria-hidden="true">${cvIcon('info',24)}</i><p>You're ready to begin. You can still adjust some of these settings later in the game (e.g. lifestyle, job, housing, relationships and career path).</p><button type="submit" class="cv2-go cf2-go"><i class="cf2-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 4.6 19.4 12 8 19.4V4.6Z" fill="currentColor"/></svg></i>Start My Journey</button></footer>`;
 }
-function confirmScreen(){
- const a=chosenAmbition(),sit=AMB.situationFor(circ),diff=AMB.difficultyOption(circ.difficulty),
+function confirmScreen(profileSaved){
+ const a=chosenAmbition(),sit=AMB.situationFor(circ),eff=AMB.effectsOf(circ.situation),
   c=W.atlas.countries.find(x=>x.name===p.nation)||W.atlas.countries[0];
  paint('confirm','Career setup / Confirm and start','Confirm and start',`<div class="cv2 cf2">
   <div class="cv2-photo" aria-hidden="true">${art('overlook')}</div>
@@ -327,7 +355,7 @@ function confirmScreen(){
     <section class="cf2-intro">
      <h1><span>Confirm</span><span>Your <em>Journey</em></span></h1>
      <i class="cv2-rule" aria-hidden="true"></i>
-     <p>Review your choices and start your story in the Touchline world.</p>
+     <p>Review your choices and start your story in the Touchline world.${profileSaved?' Your manager is saved on this device, so you can come back to him.':''}</p>
     </section>
     <section class="cf2-review" aria-label="Your career so far">
      <article class="cf2-panel cf2-manager">
@@ -366,11 +394,12 @@ function confirmScreen(){
         <h2>${cfIcon('globe',21)}World &amp; Location</h2>
         <div class="cf2-wrows">${cfWorld()}</div>
        </article>
-       <article class="cf2-panel cf2-diff">
+       <article class="cf2-panel cf2-terms">
         <div class="cf2-card-photo" aria-hidden="true">${art('floodlights')}</div>
-        <h2>${cfIcon('bars',21)}Difficulty</h2>
-        <div class="cf2-dlevel">${cfIcon('scales',26)}<b>${esc(diff.label)}</b></div>
-        <small>${esc(diff.detail||diff.line)}</small>
+        <h2>${cfIcon('scales',21)}What You Carry</h2>
+        <div class="cf2-dlevel">${cfIcon('coins',26)}<b>${esc(eff.label)}</b></div>
+        <small>${esc(eff.what)}</small>
+        <div class="cf2-chips">${(eff.gives||[]).map(g=>`<i>${esc(g)}</i>`).join('')}</div>
        </article>
       </div>
      </div>
@@ -387,7 +416,7 @@ function confirmScreen(){
  const person=(x,cmd)=>`<div class="entry-person"><button type="button" class="entry-person-main" data-entry="${cmd}" data-id="${esc(x.id)}">${face(x)}<span class="entry-person-copy"><b>${esc(x.profile.name)}</b><small>${esc(jobLabel(x.profile.job))} · ${esc(x.profile.nation)}</small><small>Day ${x.day} · ${esc(W.date(x.day))}</small></span></button>${button('removeFile','Delete',`class="entry-person-del" data-id="${esc(x.id)}" aria-label="Delete ${esc(x.profile.name)} from this device"`)}</div>`;
  /* A new save should not have to invent a manager. Every manager already on this device can
     be picked up here, mid-flow, and the standing it carries is the one its background earns. */
- function savedManagers(){const seen=new Map();for(const slot of slots){const pr=slot.profile;if(!pr?.name?.trim())continue;const key=[pr.name,pr.nation,pr.age,pr.job].join('|');if(!seen.has(key))seen.set(key,slot);}return [...seen.values()];}
+ function savedManagers(){const seen=new Map();for(const slot of slots){const pr=slot.profile;if(!pr?.name?.trim())continue;const key=[pr.name,pr.nation,pr.age,pr.job].join('|');if(!seen.has(key))seen.set(key,slot);}/* a profile saved without a career is still a manager worth reusing */for(const pr of draftRead()){if(!pr?.name?.trim())continue;const key=[pr.name,pr.nation,pr.age,pr.job].join('|');if(!seen.has(key))seen.set(key,{id:'draft:'+key,profile:pr,day:0,draft:true});}return [...seen.values()];}
  function managerPicker(notice=''){
   const list=savedManagers();
   const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
@@ -750,7 +779,7 @@ function cvShufflePerson(who){
    if(!String(p.name||'').trim()){status.textContent='Give the manager a name.';name.focus();return;}
    if(!(p.age>=18&&p.age<=90)){status.textContent='Enter a date of birth between the ages of 18 and 90.';const y=form.querySelector('[name=dobY]');if(y)y.focus();return;}
    return circumstances();}
-  if(screen==='circumstances')return confirmScreen();
+  if(screen==='circumstances'){const saved=draftSave();return confirmScreen(saved);}
   if(step<steps.length-1){step++;editor();}else circumstances();});
  panel.addEventListener('click',async e=>{const b=e.target.closest('[data-entry]');if(!b||b===start){
   /* The Home Nation row is a door: its label is a dashed link, and so is the flag beside the
@@ -770,7 +799,7 @@ if(['life','careerDesk','clubDesk'].includes(cmd)){
 if(cmd==='useManager'){const slot=slots.find(x=>x.id===b.dataset.id);if(!slot)return managerPicker('That file is not on this device any more.');try{p=W.reuseProfile(p,slot.profile);step=0;editor();}catch(err){managerPicker(err.message);}return;}
 if(cmd==='backToEditor'){return editor();}
 if(cmd==='pickAmbition'){const a=AMB.ambition(b.dataset.id);if(!a||a.locked)return;ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='pickLeague'){league=b.dataset.nation;club='';clubPaint();return;}if(cmd==='pickClub'){club=b.dataset.club;for(const x of panel.querySelectorAll('[data-entry="pickClub"]')){const on=x.dataset.club===club;x.classList.toggle('is-chosen',on);x.setAttribute('aria-checked',String(on));}const note=panel.querySelector('[data-club-note]');if(note)note.textContent='You will take over '+club+'.';const next=panel.querySelector('[data-entry="takeClub"]');if(next)next.disabled=false;return;}if(cmd==='takeClub')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});if(cmd==='chooseAmbition'){if(chosenAmbition().id==='existing')return clubPick();return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});}
-if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='csDiff'){circ.difficulty=b.dataset.id;csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();cvFootRefresh();return;}if(cmd==='cvNext'){const t=cvNextSection();if(t){cvSection=t;cvMid();cvFootRefresh();}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvShufflePerson'){cvShufflePerson(b.dataset.person);return;}if(cmd==='cvKidAdd'){cvKidCount(Math.min(12,(p.children||[]).length+1));return;}if(cmd==='cvKidRemove'){cvKidCount(Math.max(0,(p.children||[]).length-1));return;}if(cmd==='backEditor'){editor();return;}if(cmd==='cvPickFace'){cvPickFace(b.dataset.id);cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
+if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();cvFootRefresh();return;}if(cmd==='cvNext'){const t=cvNextSection();if(t){cvSection=t;cvMid();cvFootRefresh();}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvShufflePerson'){cvShufflePerson(b.dataset.person);return;}if(cmd==='cvKidAdd'){cvKidCount(Math.min(12,(p.children||[]).length+1));return;}if(cmd==='cvKidRemove'){cvKidCount(Math.max(0,(p.children||[]).length-1));return;}if(cmd==='backEditor'){editor();return;}if(cmd==='cvPickFace'){cvPickFace(b.dataset.id);cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
  let introTimer,revealing=false,splashArmed=false;
  /* The door takes Space, Enter, or a click anywhere on it. The listeners exist only while the

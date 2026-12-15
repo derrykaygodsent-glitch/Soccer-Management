@@ -25,7 +25,7 @@ test('confirm your journey follows the reference sheet', () => {
   assert.ok(block.includes('class="cf2-intro"') && block.includes('class="cf2-review"'), 'the intro and the review sit in their own columns');
 
   // The manager card: portrait, name, nation, age and the licence crest.
-  for (const label of ['Your Manager', 'Starting Ambition', 'Life Circumstance', 'Starting Situation', 'World &amp; Location', 'Difficulty']) {
+  for (const label of ['Your Manager', 'Starting Ambition', 'Life Circumstance', 'Starting Situation', 'World &amp; Location', 'What You Carry']) {
     assert.ok(block.includes(label), `${label} is one of the six cards`);
   }
   assert.ok(block.includes("portrait(p,'head')"), 'the manager card carries the portrait');
@@ -33,8 +33,8 @@ test('confirm your journey follows the reference sheet', () => {
   assert.ok(block.includes('class="cf2-crest"'), 'the licence crest sits at the right of the manager card');
   assert.ok(block.includes('${esc(a.label)}') && block.includes('${esc(sit.label)}'), 'the ambition and the situation come from the chosen state');
 
-  // The situation card carries the six facts, the location card the three.
-  for (const label of ['Starting Money', 'Housing', 'Current Job', 'Dependants', 'Relationship', 'Health']) {
+  // The situation card carries the facts, the location card the three.
+  for (const label of ['Starting Money', 'Housing', 'Weekly Income', 'Arrears', 'Dependants', 'Health']) {
     assert.ok(block.includes(`'${label}'`), `${label} is listed in the situation card`);
   }
   for (const label of ['Starting Country', 'Starting City', 'Home District']) {
@@ -44,10 +44,11 @@ test('confirm your journey follows the reference sheet', () => {
   assert.ok(block.includes('AMB.homeLabel(circ)'), 'the housing reads the chosen home');
   assert.ok(block.includes('csDependants()'), 'the dependants read the manager file');
 
-  // Difficulty speaks with its long line, not the card label.
-  assert.ok(block.includes('diff.detail'), 'the difficulty card carries the sheet sentence');
-  assert.equal((ambitions.match(/detail:/g) || []).length, 4, 'all four difficulties carry a long line');
-  assert.ok(block.includes('cfIcon(\'scales\'') || block.includes("cfIcon('scales'"), 'the difficulty icon is drawn');
+  // The last card says what the start carries, in the situation's own words.
+  assert.equal((ambitions.match(/difficulty/gi) || []).length, 0, 'no difficulty survives in the data');
+  assert.ok(block.includes('eff.what'), 'the card carries the situation sentence');
+  assert.ok(block.includes('(eff.gives||[]).map'), 'and the chips the manager is taking on');
+  assert.ok(block.includes('cfIcon(\'scales\'') || block.includes("cfIcon('scales'"), 'the scales icon is drawn');
 
   // The promise bar and the start button.
   assert.ok(block.includes("You're ready to begin.") && block.includes('lifestyle, job, housing, relationships and career path'), 'the promise text is the sheet copy');
@@ -66,6 +67,6 @@ test('the last press starts the career it just reviewed', () => {
   assert.ok(submit.includes('create({...p,path:chosenAmbition().path,ambition:chosenAmbition().id'), 'the confirmed state is the career that gets created');
   assert.ok(submit.includes('takeover:chosenAmbition().id===\'existing\'?club:null'), 'a takeover career carries the club that was chosen on the way in');
   assert.ok(submit.includes('circumstances:{...circ}'), 'and the circumstances it reviewed');
-  assert.ok(entry.includes("if(screen==='circumstances')return confirmScreen();"), 'the circumstances page opens the confirm screen');
+  assert.ok(entry.includes("if(screen==='circumstances'){const saved=draftSave();return confirmScreen(saved);}"), 'the circumstances page saves the manager and opens the confirm screen');
   assert.ok(block.includes('cf2-body') && css.includes('.cf2-foot{'), 'the foot sits below the review, not inside it');
 });

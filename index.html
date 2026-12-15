@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="9ff16c368cf96590f6e9">
+  <meta name="tl-build" content="2924fb691c719869dfff">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -9154,7 +9154,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .cs2-opt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(8px,.9vw,14px);padding:clamp(8px,1.1vh,13px) 27% clamp(8px,1.1vh,13px) clamp(9px,.8vw,13px);border:1px solid #bba99b30;border-radius:12px;background:#110c0ccc;color:#f8efe6;text-align:left;min-height:clamp(48px,7.4vh,72px);overflow:hidden;backdrop-filter:blur(10px)}
 #careerEntry .cv2 .cs2-opt{border:1px solid #bba99b30;border-radius:12px;background:#110c0ccc;padding:clamp(8px,1.1vh,13px) 27% clamp(8px,1.1vh,13px) clamp(9px,.8vw,13px);color:#f8efe6}
 .cs2-opt.is-on{background:linear-gradient(100deg,#e0242f,#b81824 62%,#b81824);border-color:#5e1119;box-shadow:0 10px 26px #0006,0 0 0 1px #d7f88966}
-#careerEntry .cv2 .cs2-opt.is-on{background:linear-gradient(100deg,#e0242f,#b81824 62%,#b81824);border-color:#5e1119}
+#careerEntry .cv2 .cs2-opt.is-on,#careerEntry .cv2 .cs2-opt.is-on:is(:hover,:focus,:focus-visible,:active){background:linear-gradient(100deg,#e0242f,#b81824 62%,#b81824);border-color:#5e1119;color:#fff4f1}
 .cs2-opt-icon{display:grid;place-items:center;width:max(28px,min(4.8vh,3vw));height:max(28px,min(4.8vh,3vw));border-radius:9px;background:#ffffff14;color:#f8efe7;flex:none}
 .cs2-opt-icon svg{width:56%;height:56%}
 .cs2-opt.is-on .cs2-opt-icon{background:#0f1a0626;color:#fff4f1}
@@ -9162,12 +9162,35 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .cs2-opt-copy b{font:700 clamp(13px,2.3vh,22px)/1.15 var(--ui-font-ui);color:#fff}
 .cs2-opt-copy small{color:#ddcdc0;font-size:max(9.5px,min(1.42vh,.72vw));line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .cs2-opt.is-on .cs2-opt-copy b{color:#fff4f1}
-.cs2-opt.is-on .cs2-opt-copy small{color:#20330fdd}
+.cs2-opt.is-on .cs2-opt-copy small{color:#ffe4e0}
 .cs2-opt-photo{position:absolute;top:0;right:0;bottom:0;width:27%;display:block;background:#130f0e;opacity:.95;-webkit-mask-image:linear-gradient(to left,#000 50%,transparent 100%);mask-image:linear-gradient(to left,#000 50%,transparent 100%)}
 .cs2-opt-photo img,.cs2-opt-photo .cc-art{display:block;width:100%;height:100%;object-fit:cover}
 .cs2-radio{position:absolute;right:clamp(10px,1vw,16px);top:50%;transform:translateY(-50%);display:grid;place-items:center;width:clamp(20px,2.9vh,27px);height:clamp(20px,2.9vh,27px);border-radius:50%;border:2px solid #dbcbbe;background:#0e090aa8;box-shadow:0 2px 10px #00000073;flex:none;z-index:2}
 .cs2-opt.is-on .cs2-radio{border-color:#3a1015;background:#3a1015;box-shadow:inset 0 0 0 3px #e0242f}
 #careerEntry .cv2 .cs2-opt:hover:not(.is-on){background:#171112e6;border-color:#ddcdc05c}
+
+/* what a control does: a caption on hover and on keyboard focus, never hidden behind an icon */
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 7px);z-index:60;width:max-content;max-width:min(320px,60vw);padding:7px 10px;border-radius:8px;background:#120d0ef7;border:1px solid #d9b7a966;box-shadow:0 14px 30px #0009;color:#f8efe6;font:500 12px/1.35 var(--ui-font-ui);text-align:left;white-space:normal;opacity:0;transform:translateY(4px);transition:opacity .14s ease,transform .14s ease;pointer-events:none}
+[data-tip]:is(:hover,:focus-visible)::after{opacity:1;transform:translateY(0)}
+[data-tip-right]::after{left:auto;right:0}
+.cs2-row{position:relative;display:flex;flex-direction:column}
+/* the row owns the caption: above the card at the top of the list, below it everywhere else */
+.cs2-row[data-tip]::after{left:0;top:calc(100% + 6px);bottom:auto;max-width:min(400px,44vw)}
+.cs2-row:first-child[data-tip]::after{top:auto;bottom:calc(100% + 6px)}
+.cs2-row[data-tip]:has(.cs2-opt.is-on)::after{border-color:#e0242f66}
+.cs2-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:999px;border:1px solid #ffffff2b;background:#ffffff10;color:#f6ece3;font:600 10.5px/1.35 var(--ui-font-ui);white-space:nowrap}
+.cs2-opt.is-on .cs2-chip{background:#2b0a0d66;border-color:#ffffff38;color:#fff1ee}
+.cs2-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+
+/* the road, and the small print of a start */
+.cs2-road{display:flex;flex-direction:column;gap:3px;padding-right:8%}
+.cs2-road b{font:700 clamp(12px,2vh,19px)/1.2 var(--ui-font-ui);color:#fff}
+.cs2-road small{color:#ddcdc0;font-size:max(10px,min(1.5vh,.76vw));line-height:1.4}
+.cs2-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cf2-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.cf2-chips i{font-style:normal;padding:1px 6px;border-radius:999px;border:1px solid #ffffff2b;background:#ffffff12;color:#f7ece3;font:600 10px/1.4 var(--ui-font-ui)}
+.venture-terms{margin:2px 0 0;color:#e5d7cb;font-size:12px}
 
 /* right hand panels */
 .cs2-right{display:flex;flex-direction:column;gap:clamp(7px,1.3vh,14px);min-width:0;min-height:0}
@@ -9192,7 +9215,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .cs2-diff.is-on{background:linear-gradient(180deg,#e0242f,#b81824);border-color:#5e1119;box-shadow:0 8px 20px #0006}
 #careerEntry .cv2 .cs2-diff.is-on{background:linear-gradient(180deg,#e0242f,#b81824);border-color:#5e1119}
 .cs2-diff.is-on b{color:#fff4f1}
-.cs2-diff.is-on small{color:#20330fdd}
+.cs2-diff.is-on small{color:#ffe4e0}
 .cs2-wphoto{position:absolute;right:0;top:0;width:30%;height:100%;overflow:hidden;opacity:.92;-webkit-mask-image:linear-gradient(to left,#000 40%,transparent 100%);mask-image:linear-gradient(to left,#000 40%,transparent 100%)}
 .cs2-wphoto img,.cs2-wphoto .cc-art{display:block;width:100%;height:100%;object-fit:cover}
 .cs2-wrows{position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(4px,.65vh,7px);padding-right:25%}
@@ -9316,11 +9339,13 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .cf2-wrows b svg{flex:none;opacity:.85}
 .cf2-wrows .guide-flag{flex:none;width:clamp(15px,1.5vw,24px);height:clamp(10px,1vw,16px);overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #ffffff26}
 .cf2-wrows .guide-flag svg{display:block;width:100%;height:100%}
-.cf2-diff{display:flex;flex-direction:column;min-height:clamp(86px,14.5vh,142px);padding:clamp(8px,1.3vh,14px) 35% clamp(8px,1.3vh,14px) clamp(10px,1.2vw,20px)}
+.cf2-diff,.cf2-terms{display:flex;flex-direction:column;min-height:clamp(86px,14.5vh,142px);padding:clamp(8px,1.3vh,14px) 35% clamp(8px,1.3vh,14px) clamp(10px,1.2vw,20px)}
 .cf2-dlevel{display:flex;align-items:center;gap:clamp(6px,.6vw,12px);margin:clamp(2px,.6vh,8px) 0 clamp(3px,.6vh,7px)}
 .cf2-dlevel svg{flex:none;color:var(--ui-accent)}
 .cf2-dlevel b{font:700 clamp(12.5px,2.1vh,21px)/1.1 var(--ui-font-ui);color:var(--ui-accent)}
-.cf2-diff small{color:#e5d7cb;font-size:max(10px,min(1.55vh,.78vw));line-height:1.35}
+.cf2-terms{overflow:visible}
+.cf2-terms h2{font-size:clamp(11px,1.75vh,17px)}
+.cf2-diff small,.cf2-terms small{color:#e5d7cb;font-size:max(10px,min(1.55vh,.78vw));line-height:1.35}
 
 .cf2-foot{margin:0 clamp(24px,3.4vw,58px) clamp(30px,7vh,80px) clamp(60px,25.4vw,430px);padding:clamp(8px,1.2vh,14px) clamp(14px,1.6vw,26px);min-height:clamp(58px,9.2vh,92px);gap:clamp(12px,1.5vw,22px)}
 .cf2-foot p{font-size:max(11.5px,min(1.95vh,.94vw))}
@@ -9359,7 +9384,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 @media (max-width:620px){
  .cf2-manager{flex-wrap:wrap}
  .cf2-crest{display:none}
- .cf2-ambition,.cf2-life,.cf2-sit,.cf2-world,.cf2-diff{padding-right:clamp(10px,1.2vw,20px)}
+ .cf2-ambition,.cf2-life,.cf2-sit,.cf2-world,.cf2-diff,.cf2-terms{padding-right:clamp(10px,1.2vw,20px)}
  .cf2-card-photo{display:none}
  .cf2-foot{flex-wrap:wrap}
  .cf2-go{min-width:0;width:100%}
@@ -32115,27 +32140,35 @@ const home=[
  {id:'rented',label:'Rented flat',line:'Bills of your own each week.',factor:1},
  {id:'owned',label:'Your own place',line:'A mortgage to carry each week.',factor:1.3}
 ];
-/* Six starting situations, drawn from the reference sheet. Each one is a real pair of
-   money and housing factors, so the situation panel and the household bill agree. */
+/* Four starting situations. Each one is not a mood but a set of numbers the career can keep:
+   the money you arrive with, the rent you carry, the work that pays you, what you already
+   founded, what you owe and how much rope the people above you give you. The three that are
+   not plain are the three the player asked about: a business that is already trading, a
+   privileged start that comes with expectation, and a start in arrears. */
 const situations=[
- {id:'modest',label:'Modest Life',line:'A simple start with limited money and basic living.',icon:'home',money:'steady',home:'rented'},
- {id:'comfortable',label:'Comfortable Start',line:'A stable life with a job, savings and independence.',icon:'cash',money:'comfortable',home:'rented'},
- {id:'family',label:'Family Responsibilities',line:'Start with dependants (e.g. partner, children or parents).',icon:'family',money:'steady',home:'family'},
- {id:'business',label:'With a Side Business',line:'Begin with a small business for extra income.',icon:'shop',money:'comfortable',home:'family'},
- {id:'expectations',label:'High Expectations',line:'A privileged start with good finances and connections.',icon:'star',money:'comfortable',home:'owned'},
- {id:'tough',label:'A Tough Start',line:'Face early challenges such as debt, health or a past setback.',icon:'alert',money:'thin',home:'rented'}
-];
-/* Difficulty moves the money you arrive with, and nothing else yet. */
-const difficulty=[
- {id:'story',label:'Story',line:'More life and story freedom',detail:'A forgiving world with room for the story to breathe.',factor:1.15},
- {id:'balanced',label:'Balanced',line:'A realistic experience',detail:'A realistic experience with a good mix of opportunities and challenges.',factor:1},
- {id:'hard',label:'Hard',line:'Greater challenges',detail:'A testing journey where every good result is earned.',factor:0.85},
- {id:'legend',label:'Legend',line:'A demanding journey',detail:'A demanding journey that asks everything of you and gives little back.',factor:0.7}
+ {id:'modest',label:'Modest Life',line:'A steady cushion, a rented flat and no job waiting for you.',icon:'home',
+  money:'steady',home:'rented',post:0,venture:false,debt:0,connections:0,patience:'Normal',
+  what:'You arrive with two months of breathing room and nothing else arranged. Paid work in the district is how the rent gets paid until football does.',
+  gives:['No post waiting','Find work yourself']},
+ {id:'business',label:'With a Side Business',line:'A paid post covers the rent; a kit stall is already trading.',icon:'shop',
+  money:'steady',home:'rented',post:120,venture:true,debt:0,connections:1,patience:'Normal',
+  what:'You come with work already lined up: a part-time coaching post that pays every week, and a kit-printing stall that is open on day one and pays its takings weekly.',
+  gives:['Weekly post','Stall trading day one']},
+ {id:'expectations',label:'High Expectations',line:'Money and contacts before day one, and people who expect you to use them.',icon:'star',
+  money:'comfortable',home:'owned',post:600,venture:false,debt:0,connections:2,patience:'High',
+  what:'A salaried post, a mortgaged place and a network that opens doors. The trade is the expectation: a board and a press that measure you against the start you were given.',
+  gives:['Salaried post','Contacts','Less patience']},
+ {id:'tough',label:'A Tough Start',line:'Arrears, no work and a thin wallet. The hardest road in the game.',icon:'alert',
+  money:'thin',home:'family',post:0,venture:false,debt:900,connections:0,patience:'Low',
+  what:'No post, a family sofa and personal arrears that are paid down out of your own wallet every week until they are gone. Every week you must find paid work and hold the dream together.',
+  gives:['Arrears to clear','No post','Thin wallet']}
 ];
 const findSituation=id=>find(situations,id);
+const plain={post:0,venture:false,debt:0,connections:0,patience:'Normal',gives:[]};
+/* Effects belong to a situation that was actually chosen. A career made before situations existed
+   carries its money and its rent, and nothing it never agreed to. */
+const effectsOf=id=>id?(findSituation(id)||situations[0]):plain;
 const situationFor=c=>findSituation(c?.situation)||situations.find(x=>x.money===moneyOption(c?.money).id&&x.home===homeOption(c?.home).id)||situations[0];
-const difficultyOption=id=>find(difficulty,id)||find(difficulty,'balanced');
-const difficultyFactor=c=>difficultyOption(c?.difficulty).factor;
 const fallback={id:'own',path:'found',cash:1,intro:false};
 const find=(set,id)=>set.find(x=>x.id===id);
 const ambition=id=>find(list,id);
@@ -32152,12 +32185,12 @@ function conditions(id,path){
 }
 const moneyOption=id=>find(money,id)||find(money,'steady');
 const homeOption=id=>find(home,id)||find(home,'rented');
-const circumstance=c=>({money:moneyOption(c?.money).id,home:homeOption(c?.home).id,situation:situationFor(c).id,difficulty:difficultyOption(c?.difficulty).id});
+const circumstance=c=>({money:moneyOption(c?.money).id,home:homeOption(c?.home).id,situation:situationFor(c).id});
 const cashFactor=c=>moneyOption(c?.money).factor;
 const homeFactor=c=>homeOption(c?.home).factor;
 const homeLabel=c=>homeOption(c?.home).label;
 const summary=c=>`${homeOption(c?.home).label}, ${moneyOption(c?.money).label.toLowerCase()} money`;
-const api={list,money,home,situations,difficulty,ambition,conditions,moneyOption,homeOption,circumstance,cashFactor,homeFactor,homeLabel,summary,situationFor,difficultyOption,difficultyFactor};
+const api={list,money,home,situations,ambition,conditions,moneyOption,homeOption,circumstance,cashFactor,homeFactor,homeLabel,summary,situationFor,effectsOf};
 g.TLAmbitions=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
 
 ;
@@ -33382,7 +33415,17 @@ function invest(s,v){const p=s.enterprise||={};
   else if(v==='venture'){if(p.venture||s.cash<VENTURE)throw Error('One local venture at a time.');s.cash-=VENTURE;p.venture={principal:VENTURE,due:s.day+28,paid:0,next:s.day+7};s.activity='You started a local venture, creating jobs in the district.';}
   else{const n=Number(v);if(!tiers.includes(n)||p.deposit||s.cash<n)throw Error('Choose an affordable deposit. Only one fixed term can run at a time.');s.cash-=n;p.deposit={principal:n,due:s.day+28};s.activity='Your deposit is locked until maturity.';}
 }
-function morning(s){const p=s.enterprise;if(!p)return;
+function morning(s){
+  /* The two things a starting circumstance can put on a manager outside a club: a paid post that
+     pays weekly, and arrears that are paid from the wallet until they are gone. */
+  const job=s.enterprise?.post;if(job&&s.day>=job.next){s.cash+=job.weekly;job.paid=(job.paid||0)+job.weekly;job.weeks=(job.weeks||0)+1;job.last=job.weekly;job.next=s.day+7;}
+  const owed=s.debt;if(owed&&owed.owed>0&&s.day>=owed.next){
+    const due=Math.min(owed.owed,Math.max(25,Math.round((owed.opening||owed.owed)/8)));
+    if(s.cash>=due){s.cash-=due;owed.owed-=due;owed.paid=(owed.paid||0)+due;s.activity=owed.owed?`You paid ${showMoney(due)} off your arrears. ${showMoney(owed.owed)} left.`:'Your arrears are cleared.';}
+    else{const miss=Math.round(due*.05);owed.owed+=miss;s.mail.unshift({day:s.day,from:'Personal account',text:`An arrears payment of ${showMoney(due)} could not be met from your wallet. ${showMoney(miss)} was added to what you owe.`});}
+    owed.next=s.day+7;
+  }
+  const p=s.enterprise;if(!p)return;
   const d=p.deposit;if(d&&s.day>=d.due){const interest=Math.floor(d.principal*.01);s.cash+=d.principal+interest;p.lastInterest=interest;delete p.deposit;s.mail.unshift({day:s.day,from:'Personal account',text:`Your bank deposit matured. ${showMoney(d.principal)} principal and ${showMoney(interest)} interest returned to your wallet.`});}
   const sh=p.shares;if(sh&&s.day>=sh.due){const roll=D.seedFor(`${s.id}:shares:${sh.due}`)%41;const pct=3+roll%12;const interest=Math.floor(sh.principal*pct/100);s.cash+=sh.principal+interest;p.lastShares=interest;delete p.shares;s.mail.unshift({day:s.day,from:'Personal account',text:`Your shares matured. ${showMoney(sh.principal)} returned with ${showMoney(interest)} (about ${pct}%).`});}
   const t=p.stall;if(t&&s.day>=t.next){const pct=D.seedFor(`${s.id}:kit-stall:${t.next}`)%19,net=Math.floor(fee(s)*pct/100);s.cash+=net;t.paid+=net;t.last=net;t.weeks++;t.next=s.day+7;}
@@ -33391,15 +33434,15 @@ function morning(s){const p=s.enterprise;if(!p)return;
 function render(s){const W=g.TLManagerLife,m=W.money,p=s.enterprise||{},d=p.deposit,sh=p.shares,t=p.stall,v=p.venture;
   const button=(id,title,disabled)=>`<button data-life=\"personalInvest\" data-v=\"${esc(id)}\" ${disabled?'disabled':''}>${esc(title)}</button>`;
   const wealth=(()=>{try{return g.TLLuma.personalWealth(s)}catch{return null}})();
-  const active=[['Bank deposit',d],['Shares',sh],['Home',p.property],['Venture',v],['Kit stall',t]].filter(([,x])=>x);
+  const active=[['Bank deposit',d],['Shares',sh],['Home',p.property],['Venture',v],['Kit stall',t],['Paid post',p.post]].filter(([,x])=>x);
   const holding=(label,x)=>x?`<div><small>${label}</small><b>${x.principal?m(x.principal):label==='Home'?m(45000):m(x.setupCost||15000)}</b><em>${x.due?`Matures ${W.date(x.due)}`:`Next payout ${W.date(x.next||s.day)}`}</em></div>`:'';
-  return `<section class="venture-room"><header><small>OFF THE PITCH / PERSONAL CAPITAL</small><h3>Investments &amp; property</h3><p>Wallet ${m(s.cash)} · Club funds are never used.</p></header>
-  <div class="cp-kpis venture-kpis"><div><small>Available wallet</small><b>${m(s.cash)}</b><em>Spendable today</em></div><div><small>Net worth</small><b>${m(wealth?wealth.total:s.cash)}</b><em>Cash plus property and stock</em></div><div><small>Active holdings</small><b>${active.length}</b><em>Of 5 possible</em></div>${holding('Next maturity',d||sh)}</div>
+  return `<section class="venture-room"><header><small>OFF THE PITCH / PERSONAL CAPITAL</small><h3>Investments &amp; property</h3><p>Wallet ${m(s.cash)} · Club funds are never used.</p>${p.post||s.debt?`<p class="venture-terms">${p.post?`Paid post: ${m(p.post.weekly)} every week, next on ${W.date(p.post.next)}. `:''}${s.debt&&s.debt.owed>0?`Arrears: ${m(s.debt.owed)} still owed, ${m(Math.max(25,Math.round((s.debt.opening||s.debt.owed)/8)))} due ${W.date(s.debt.next)}.`:''}</p>`:''}</header>
+  <div class="cp-kpis venture-kpis"><div><small>Available wallet</small><b>${m(s.cash)}</b><em>Spendable today</em></div><div><small>Net worth</small><b>${m(wealth?wealth.total:s.cash)}</b><em>Cash plus property and stock</em></div><div><small>Active holdings</small><b>${active.length}</b><em>Of 6 possible</em></div>${holding('Next maturity',d||sh)}</div>
   <div class="venture-grid">
   <article><small>BANK</small><h4>Fixed-term deposit</h4>${d?`<p>${m(d.principal)} locked. ${m(d.principal+Math.floor(d.principal*.01))} returns on ${W.date(d.due)}.</p>`:`<p>Lock savings for 28 days. Principal plus 1% interest returns automatically; no early withdrawal.</p>${tiers.map(n=>button(''+n,'Deposit '+m(n),s.cash<n)).join(' ')}`}${p.lastInterest!=null?`<small>Last interest: ${m(p.lastInterest)}</small>`:''}</article>
   <article><small>SHARES</small><h4>Investment fund</h4>${sh?`<p>${m(SHARES)} invested. Projected return ${m(sh.principal+Math.floor(sh.principal*(3+((D.seedFor(`${s.id}:shares:${sh.due}`)%41)%12))/100))} on ${W.date(sh.due)}.</p>`:`<p>Invest ${m(SHARES)} for 28 days. Returns vary with the market; principal plus profit comes back automatically.</p>${button('shares','Invest '+m(SHARES),s.cash<SHARES)}`}${p.lastShares!=null?`<small>Last return: ${m(p.lastShares)}</small>`:''}</article>
   <article><small>PROPERTY</small><h4>Buy a home</h4>${p.property?`<p>You own a place in ${esc(s.profile.nation)}. Bought ${W.date(p.property.acquired)}.</p>`:`<p>Buy your own home for ${m(PROPERTY)}. It adds to your personal net worth and is never touched by club business.</p>${button('property','Buy home · '+m(PROPERTY),s.cash<PROPERTY)}`}</article>
-  <article><small>LOCAL BUSINESS</small><h4>Start a venture</h4>${t?`<p>Open for business · ${t.weeks} trading weeks. Total net income ${m(t.paid)}. Next payout ${W.date(t.next)}.</p>`:`<p>Launch a local venture for ${m(VENTURE)}. It creates jobs in the district and pays you weekly takings.</p>${button('venture','Launch venture · '+m(VENTURE),s.cash<VENTURE)}`}</article>
+  <article><small>LOCAL BUSINESS</small><h4>Start a venture</h4>${v?`<p>Open for business · ${v.weeks||0} trading weeks. Total net income ${m(v.paid||0)}. Next payout ${W.date(v.next)}.</p>`:`<p>Launch a local venture for ${m(VENTURE)}. It creates jobs in the district and pays you weekly takings.</p>${button('venture','Launch venture · '+m(VENTURE),s.cash<VENTURE)}`}</article>
   <article><small>STREET STALL</small><h4>Kit-printing stall</h4>${t?`<p>Open for business · ${t.weeks} trading weeks. Total net income ${m(t.paid)}. Next payout ${W.date(t.next)}.</p>`:`<p>Pay ${m(fee(s))} once for equipment. A local operator runs the stall. Weekly net takings vary from zero to ${m(Math.floor(fee(s)*.18))}; setup costs are not refunded.</p>${button('stall','Launch stall · '+m(fee(s)),s.cash<fee(s))}`}</article>
 </div></section>`;}
 const api={invest,morning,render};g.TLPersonalEnterprise=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
@@ -36967,10 +37010,19 @@ function invited(s){if(!s.boardIntroductions||s.club||s.interview||s.draft||s.pl
 function interviewChance(priority,response={}){const base=priority==='academy'?59:priority==='budget'?58:52;return Math.max(5,Math.min(95,base+(response.motivation==='transparent'?20:response.motivation==='ambitious'?12:response.motivation==='exclusive'&&response.otherCount?-20:response.motivation==='exclusive'?8:0)-Math.max(0,response.otherCount||0)*4));}
 const VERSION=g.TLWorldVersion||require('./world-version');
 function interviewFeedback(response,success){const priority={academy:'Your focus on developing young players was noted.',budget:'The board valued your financial discipline.',promotion:'The board heard your ambition for the league target.'}[response.priority]||'The board considered your answers.';const candour=response.motivation==='exclusive'&&response.otherCount?'The board noticed that your claim of exclusivity did not match its records.':response.motivation==='transparent'?'Your candour about other applications strengthened your credibility.':'';return [success?'The board was persuaded.':'The board was not convinced.',priority,candour].filter(Boolean).join(' ');}
-function create(p,id){if(!p.name?.trim()||!Object.hasOwn(nations,p.nation)||!Object.hasOwn(careers,p.job)||!Number.isInteger(p.age)||p.age<18||p.age>90||!['Male','Female'].includes(p.gender)||!['Single','Married'].includes(p.marital)||!Array.isArray(p.children)||p.children.length>12||p.children.some(x=>!['Girl','Boy'].includes(x))||!faces.includes(p.face)||!skins.includes(p.skin))throw Error('Please complete your manager profile.');const A=g.TLAmbitions||require('./ambitions'),Standing=g.TLManagerStanding||require('./manager-standing'),start=A.conditions(p.ambition,p.path),standing=Standing.of(p);if(!['found','apply'].includes(start.path))throw Error('Please complete your manager profile.');const circ=A.circumstance(p.circumstances),startCash=Math.round(F.salary(p.nation,careers[p.job])*start.cash*A.cashFactor(circ));
+function create(p,id){if(!p.name?.trim()||!Object.hasOwn(nations,p.nation)||!Object.hasOwn(careers,p.job)||!Number.isInteger(p.age)||p.age<18||p.age>90||!['Male','Female'].includes(p.gender)||!['Single','Married'].includes(p.marital)||!Array.isArray(p.children)||p.children.length>12||p.children.some(x=>!['Girl','Boy'].includes(x))||!faces.includes(p.face)||!skins.includes(p.skin))throw Error('Please complete your manager profile.');const A=g.TLAmbitions||require('./ambitions'),Standing=g.TLManagerStanding||require('./manager-standing'),start=A.conditions(p.ambition,p.path),standing=Standing.of(p);if(!['found','apply'].includes(start.path))throw Error('Please complete your manager profile.');const circ=A.circumstance(p.circumstances),E=A.effectsOf(p.circumstances?.situation),startCash=Math.round(F.salary(p.nation,careers[p.job])*start.cash*A.cashFactor(circ));
  const s={id,boardIntroductions:start.intro,atlasLeagueFrom:2026,weeklyLeagueFrom:2026,faCalendarFrom:2026,worldVersion:atlas.version,worldDataVersion:VERSION.version(),profile:{...p,name:p.name.trim().slice(0,48),children:p.marital==='Married'?p.children:[],ambition:start.id,path:start.path,circumstances:circ,standing:standing.band},day:0,cash:startCash,fund:0,club:null,draft:null,roster:[],staff:[],tactic:'4-4-2',plans:[],mail:[{day:0,from:'District office',text:start.path==='found'?'Your founders’ file is open. Build a club reserve, meet local players and enter the FA hearing.':'Your manager file is open. Check the vacancies, meet a board and put your football priorities to them.'}],applications:{},approached:{},jobApplications:[],applicationSeq:0,interviewQueue:[],pressConferences:[],media:{journalists:{},personality:{},history:[],reputation:standing.score,standing:standing.band,boardTrust:50,supporterTrust:50,dressingRoom:50,lastInviteDay:-99,questionHistory:[],mode:'room'},interview:null,activity:'Settling in',trained:null};/* The career keeps its own copy of the squads it was born with: a later transfer window or rating
    update reaches the next career, never this one. */
 try{VERSION.pin(s,catalogue.filter(x=>x.nation===p.nation));}catch{}
+ /* What the chosen situation actually hands him, and what it asks in return. Money and rent are
+    already in startCash and the household bill; this is the work, the arrears, the contacts and
+    the patience that the three non-plain situations are named for. */
+ if(E.post)s.enterprise={...s.enterprise,post:{name:'Paid post',weekly:Math.round(F.salary(p.nation,E.post)),next:s.day+7,paid:0,weeks:0}};
+ if(E.venture)s.enterprise={...s.enterprise,stall:{setupCost:0,next:s.day+7,paid:0,weeks:0,inherited:true}};
+ if(E.debt){const owed=Math.round(F.salary(p.nation,E.debt));s.debt={owed,opening:owed,next:s.day+7,paid:0,weeks:0};}
+ if(E.connections)s.media.reputation=Math.min(100,s.media.reputation+E.connections*3);
+ if(E.patience==='High'){if(start.path==='apply')s.media.boardTrust=Math.max(0,s.media.boardTrust-8);else s.media.supporterTrust=Math.max(0,s.media.supporterTrust-8);}
+ if(E.patience==='Low'&&start.path==='apply')s.media.boardTrust=Math.min(100,s.media.boardTrust+6);
 try{(g.TLCareerPath||require('./career-path')).ensure(s);}catch{}
  /* Personality is two choices on the form and four readings at kick-off: the same numbers the
     press room and the board already move, moved once at the start instead of never. */
@@ -37276,7 +37328,7 @@ function visualChoice(key,title,values,p){const swatches=['#f0c4a3','#c18b66','#
  return `<fieldset class="look-picker"><legend>${title}</legend><div style="--n:${values.length}">${values.map((v,i)=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile">${key==='skin'?`<i class="skin-sample" style="background:${swatches[i]}"></i>`:['face','hair','beard','accessory'].includes(key)?portrait({...p,[key]:v},'head'):icon(marks[v]||'team')}<b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
 /* Text chips for short lists: no native dropdowns in the studio. */
 function chips(key,title,values,p){return `<fieldset class="look-picker look-chips"><legend>${title}</legend><div>${values.map(v=>`<label><input type="radio" name="${key}" value="${esc(v)}" ${p[key]===v?'checked':''}><span class="look-tile"><b>${esc(v)}</b><i class="look-tick">✓</i></span></label>`).join('')}</div></fieldset>`;}
-function open({panel,slots,enter,create}){let ambition='own',club='',league='',circ={money:'steady',home:'rented',situation:'modest',difficulty:'balanced'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
+function open({panel,slots,enter,create}){let ambition='own',club='',league='',circ={money:'steady',home:'rented',situation:'modest'},path='found',p={},step=0,screen='',generation=0,preview='',region='',showTimer=0;
  const start=document.getElementById('careerStart');
  const buttons=document.querySelectorAll('[data-fullscreen]');
  function displayState(){for(const b of buttons){b.hidden=!document.fullscreenEnabled;b.textContent=document.fullscreenElement?'Exit full screen':'Full screen';}}
@@ -37294,6 +37346,15 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
   else if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
  }
  function load(id){const slot=slots.find(x=>x.id===id);if(slot){try{localStorage.setItem('touchline.recent.v2',id);}catch{}enter(slot);}}
+ /* A manager can be saved before he has a club. "Save and continue" writes the profile to its own
+    little file on this device, so the face and the background survive closing the tab even if the
+    player never starts the career. It is not a save slot: a slot is a career on a day. */
+ const draftKey='touchline.manager.draft.v2';
+ function draftRead(){try{const v=JSON.parse(localStorage.getItem(draftKey)||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x.name==='string'):[]}catch{return []}}
+ function draftSave(){const rec={...p,children:[...(p.children||[])],saved:Date.now()},list=draftRead();
+  const key=r=>[r.name,r.nation,r.age,r.job].join('|'),at=list.findIndex(r=>key(r)===key(rec));
+  if(at>=0)list[at]=rec;else list.push(rec);
+  try{localStorage.setItem(draftKey,JSON.stringify(list.slice(-12)));return true}catch{return false}}
  function latest(){let recent;try{recent=slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'));}catch{}return recent||slots.at(-1);}
  const amount=n=>String(W.money(n)).replace(/^[^\d−-]+/,'');
  /* The career centre: the four ways into a career sit in the cards, the career's own
@@ -37329,7 +37390,7 @@ function open({panel,slots,enter,create}){let ambition='own',club='',league='',c
    </div>`,{head:false,bare:true});
  }
  function chosenAmbition(){return AMB.ambition(ambition)||AMB.list[0];}
- function missionMoney(){return Math.round(g.TLFASeason.salary(p.nation,W.careers[p.job]||0)*chosenAmbition().cash*AMB.cashFactor(circ)*AMB.difficultyFactor(circ));}
+ function missionMoney(){return Math.round(g.TLFASeason.salary(p.nation,W.careers[p.job]||0)*chosenAmbition().cash*AMB.cashFactor(circ));}
  function journeyRail(i){return `<ol class="entry-steps" aria-label="Career setup">${JOURNEY.map((t,n)=>`<li${n===i?' aria-current="step"':''}><small>0${n+1}</small>${t}</li>`).join('')}</ol>`;}
  // Six beginnings, one world. The card is the choice and the tick is the state.
  // The six beginnings, laid out the way the reference asks: a numbered rail across the top,
@@ -37414,32 +37475,50 @@ const CSI={
  case:'<rect x="3.2" y="7.6" width="17.6" height="11.6" rx="2"/><path d="M9 7.6V6a1.4 1.4 0 0 1 1.4-1.4h3.2A1.4 1.4 0 0 1 15 6v1.6"/><path d="M3.2 12.6h17.6"/>',
  shield:'<path d="M12 3.6 18.8 6v6.1c0 3.9-2.7 6.9-6.8 8.3-4.1-1.4-6.8-4.4-6.8-8.3V6L12 3.6Z"/>'};
 function csIcon(name,size){size=size||20;return `<svg class="cv2-ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${CSI[name]||''}</svg>`;}
-const CS_ART={modest:'roads',comfortable:'club',family:'life',business:'career',expectations:'trophy',tough:'ground'};
+const CS_ART={modest:'roads',business:'career',expectations:'trophy',tough:'ground'};
 function csDependants(){const kids=p.children.length,partner=p.marital==='Married';
  if(kids&&partner)return `${kids} ${kids===1?'child':'children'}, 1 partner`;
  if(kids)return `${kids} ${kids===1?'child':'children'}`;
  return partner?'1 partner':'None';}
+/* The facts are the situation's real numbers, not adjectives: what pays, what is owed, who is
+   fed and how much rope the people above you are holding. */
+function csSit(){return AMB.effectsOf(circ.situation);}
+function csWeekly(eff){const e=eff||csSit();if(e.post)return `Post ${W.money(g.TLFASeason.salary(p.nation,e.post))}/week`;if(e.venture)return 'Stall takings weekly';return 'None yet';}
+function csOwed(eff){const e=eff||csSit();return e.debt?W.money(g.TLFASeason.salary(p.nation,e.debt)):'Nothing';}
 function csFacts(){
+ const e=csSit();
  return `<div>${csIcon('cash',19)}<span>Starting Money</span><b data-cs-money>${W.money(missionMoney())}</b></div>
  <div>${csIcon('home',19)}<span>Housing</span><b data-cs-home>${esc(AMB.homeLabel(circ))}</b></div>
- <div>${csIcon('case',19)}<span>Current Job</span><b>${esc(jobLabel(p.job))}</b></div>
+ <div>${csIcon('case',19)}<span>Weekly Income</span><b data-cs-weekly>${esc(csWeekly(e))}</b></div>
+ <div>${csIcon('cash',19)}<span>Arrears</span><b data-cs-owed>${esc(csOwed(e))}</b></div>
  <div>${csIcon('family',19)}<span>Dependants</span><b>${esc(csDependants())}</b></div>
+ <div>${csIcon('whistle',19)}<span>Health</span><b>Fit</b></div>
  <div>${csIcon('pulse',19)}<span>Relationship Status</span><b>${esc(p.marital)}</b></div>
- <div>${csIcon('whistle',19)}<span>Health</span><b>Fit</b></div>`;
+ <div>${csIcon('shield',19)}<span>Patience</span><b data-cs-patience>${esc(e.patience)}</b></div>`;
 }
+/* The card clips its own photo, so the caption lives on the row around it: a tip inside a button
+   with overflow hidden is a tip nobody ever sees. */
 function csRows(){
  return AMB.situations.map(s=>{const on=circ.situation===s.id;
-  return `<button type="button" class="cs2-opt${on?' is-on':''}" data-entry="csPick" data-id="${s.id}" aria-pressed="${on}">
+  return `<div class="cs2-row" data-tip="${esc(s.what)}">
+  <button type="button" class="cs2-opt${on?' is-on':''}" data-entry="csPick" data-id="${s.id}" aria-pressed="${on}" aria-describedby="csTip-${s.id}">
    <i class="cs2-opt-icon" aria-hidden="true">${csIcon(s.icon,22)}</i>
-   <span class="cs2-opt-copy"><b>${esc(s.label)}</b><small>${esc(s.line)}</small></span>
+   <span class="cs2-opt-copy"><b>${esc(s.label)}</b><small>${esc(s.line)}</small><span class="cs2-chips">${(s.gives||[]).map(g=>`<i class="cs2-chip">${esc(g)}</i>`).join('')}</span></span>
    <span class="cs2-opt-photo" aria-hidden="true">${art(CS_ART[s.id]||'roads')}</span>
    <i class="cs2-radio" aria-hidden="true"></i>
-  </button>`;}).join('');
+  </button>
+  <span class="cs2-sr" id="csTip-${s.id}">${esc(s.what)}</span>
+  </div>`;}).join('');
 }
-function csDifficulty(){
- return `<h2 class="cs2-panel-head">${csIcon('chart',20)}Difficulty <i class="cs2-info" aria-hidden="true">${cvIcon('info',14)}</i></h2>
- <div class="cs2-diffs">${AMB.difficulty.map(d=>{const on=circ.difficulty===d.id;
-  return `<button type="button" class="cs2-diff${on?' is-on':''}" data-entry="csDiff" data-id="${d.id}" aria-pressed="${on}"><b>${esc(d.label)}</b><small>${esc(d.line)}</small></button>`;}).join('')}</div>`;
+/* The road is not a difficulty dial. It decides who holds you to the start you chose: a board
+   that appointed you, or the founders and the district that backed you. */
+function csRoad(){
+ const own=chosenAmbition().id==='own',e=csSit(),hard=e.patience==='High';
+ const line=own
+  ?(hard?'You found the club, so nobody can sack you for a bad month. The founders and the district expect the start you promised them, and every bill is yours.':'You found the club. There is no board to answer to at the start: the founders, the district and the bills are yours.')
+  :(hard?'The board appointed you on the strength of your name. That is the trade: a good squad and a short rope. A bad run costs you the dressing room first.':'The board appointed you. They carry the club, the wage bill and the expectation, and they decide how long you get.');
+ return `<h2 class="cs2-panel-head">${csIcon('shield',20)}Your Road <i class="cs2-info" data-tip="${esc(own?'Starting your own club: no board above you, and no salary from one either. The founders and the district judge you instead.':'Taking over an existing club: the board above you sets the expectation and can end the job.')}" tabindex="0" role="img" aria-label="What this road means">${cvIcon('info',14)}</i></h2>
+ <div class="cs2-road"><b>${esc(chosenAmbition().label)}</b><small>${esc(line)}</small></div>`;
 }
 function csWorld(){
  const places=cvPlaces(p.nation),zone=W.atlas.countries.find(c=>c.name===p.nation)||W.atlas.countries[0];
@@ -37461,12 +37540,11 @@ function csManagerCard(){
  </article>`;
 }
 function csFoot(){
- return `<footer class="cv2-foot cs2-foot"><i class="cv2-footico" aria-hidden="true">${cvIcon('info',22)}</i><p>You can still change parts of your circumstances later through your choices, progress and life events.</p><button type="submit" class="cv2-go cs2-go">Continue ${cvIcon('arrow',20)}</button></footer>`;
+ return `<footer class="cv2-foot cs2-foot"><i class="cv2-footico" aria-hidden="true">${cvIcon('info',22)}</i><p>You can still change parts of your circumstances later through your choices, progress and life events.</p><button type="submit" class="cv2-go cs2-go" data-tip="Saves this manager to your manager file on this device, then shows the confirmation screen where the career starts.">Save and continue ${cvIcon('arrow',20)}</button></footer>`;
 }
 function circumstances(){
  cvSeed();
  if(!circ.situation)circ.situation=AMB.situationFor(circ).id;
- if(!circ.difficulty)circ.difficulty='balanced';
  p.startCity=p.startCity||p.place||cvPlaces(p.nation)[0];
  p.district=p.district||cvPlaces(p.nation)[1]||p.startCity;
  paint('circumstances','','',`<div class="cv2 cs2">
@@ -37486,7 +37564,7 @@ function circumstances(){
     </section>
     <aside class="cs2-right">
      <section class="cs2-panel cs2-sit"><h2 class="cs2-panel-head">Your Starting Situation</h2><div class="cs2-sitphoto" aria-hidden="true">${art('household')}</div><div class="cs2-facts" data-cs-facts>${csFacts()}</div></section>
-     <section class="cs2-panel">${csDifficulty()}</section>
+     <section class="cs2-panel">${csRoad()}</section>
      <section class="cs2-panel cs2-world">${csWorld()}</section>
     </aside>
    </div>
@@ -37499,8 +37577,9 @@ function circumstances(){
 function csRefresh(){
  const list=panel.querySelector('.cs2-list');if(list)list.innerHTML=csRows();
  const facts=panel.querySelector('[data-cs-facts]');if(facts)facts.innerHTML=csFacts();
- const diffs=panel.querySelector('.cs2-diffs');if(diffs)diffs.innerHTML=AMB.difficulty.map(d=>{const on=circ.difficulty===d.id;return `<button type="button" class="cs2-diff${on?' is-on':''}" data-entry="csDiff" data-id="${d.id}" aria-pressed="${on}"><b>${esc(d.label)}</b><small>${esc(d.line)}</small></button>`;}).join('');
  const world=panel.querySelector('.cs2-world');if(world)world.innerHTML=csWorld();
+ /* The road changes with the situation: a privileged start is a different promise to the board. */
+ const road=panel.querySelector('.cs2-road');if(road&&road.parentElement)road.parentElement.innerHTML=csRoad();
  const m=panel.querySelector('[data-cs-home]');if(m)m.textContent=AMB.homeLabel(circ);
 }
 function csMoney(){const node=panel.querySelector('[data-cs-money]');if(node)node.textContent=W.money(missionMoney());}
@@ -37516,7 +37595,8 @@ const CFI={
 function cfIcon(name,size){size=size||19;const path=CFI[name]||CSI[name]||CVI[name]||'';
  return `<svg class="cv2-ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;}
 function cfFacts(){
- const rows=[['cash','Starting Money',W.money(missionMoney())],['home','Housing',AMB.homeLabel(circ)],['case','Current Job',jobLabel(p.job)],['family','Dependants',csDependants()],['heart','Relationship',p.marital],['pulse','Health','Fit']];
+ const e=AMB.effectsOf(circ.situation);
+ const rows=[['cash','Starting Money',W.money(missionMoney())],['home','Housing',AMB.homeLabel(circ)],['case','Weekly Income',csWeekly(e)],['coins','Arrears',csOwed(e)],['family','Dependants',csDependants()],['pulse','Health','Fit']];
  return rows.map(([ic,label,value])=>`<div><i>${cfIcon(ic,19)}</i><span>${label}</span><b>${esc(value)}</b></div>`).join('');
 }
 function cfWorld(){
@@ -37528,8 +37608,8 @@ function cfWorld(){
 function cfFoot(){
  return `<footer class="cv2-foot cf2-foot"><i class="cv2-footico" aria-hidden="true">${cvIcon('info',24)}</i><p>You're ready to begin. You can still adjust some of these settings later in the game (e.g. lifestyle, job, housing, relationships and career path).</p><button type="submit" class="cv2-go cf2-go"><i class="cf2-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 4.6 19.4 12 8 19.4V4.6Z" fill="currentColor"/></svg></i>Start My Journey</button></footer>`;
 }
-function confirmScreen(){
- const a=chosenAmbition(),sit=AMB.situationFor(circ),diff=AMB.difficultyOption(circ.difficulty),
+function confirmScreen(profileSaved){
+ const a=chosenAmbition(),sit=AMB.situationFor(circ),eff=AMB.effectsOf(circ.situation),
   c=W.atlas.countries.find(x=>x.name===p.nation)||W.atlas.countries[0];
  paint('confirm','Career setup / Confirm and start','Confirm and start',`<div class="cv2 cf2">
   <div class="cv2-photo" aria-hidden="true">${art('overlook')}</div>
@@ -37540,7 +37620,7 @@ function confirmScreen(){
     <section class="cf2-intro">
      <h1><span>Confirm</span><span>Your <em>Journey</em></span></h1>
      <i class="cv2-rule" aria-hidden="true"></i>
-     <p>Review your choices and start your story in the Touchline world.</p>
+     <p>Review your choices and start your story in the Touchline world.${profileSaved?' Your manager is saved on this device, so you can come back to him.':''}</p>
     </section>
     <section class="cf2-review" aria-label="Your career so far">
      <article class="cf2-panel cf2-manager">
@@ -37579,11 +37659,12 @@ function confirmScreen(){
         <h2>${cfIcon('globe',21)}World &amp; Location</h2>
         <div class="cf2-wrows">${cfWorld()}</div>
        </article>
-       <article class="cf2-panel cf2-diff">
+       <article class="cf2-panel cf2-terms">
         <div class="cf2-card-photo" aria-hidden="true">${art('floodlights')}</div>
-        <h2>${cfIcon('bars',21)}Difficulty</h2>
-        <div class="cf2-dlevel">${cfIcon('scales',26)}<b>${esc(diff.label)}</b></div>
-        <small>${esc(diff.detail||diff.line)}</small>
+        <h2>${cfIcon('scales',21)}What You Carry</h2>
+        <div class="cf2-dlevel">${cfIcon('coins',26)}<b>${esc(eff.label)}</b></div>
+        <small>${esc(eff.what)}</small>
+        <div class="cf2-chips">${(eff.gives||[]).map(g=>`<i>${esc(g)}</i>`).join('')}</div>
        </article>
       </div>
      </div>
@@ -37600,7 +37681,7 @@ function confirmScreen(){
  const person=(x,cmd)=>`<div class="entry-person"><button type="button" class="entry-person-main" data-entry="${cmd}" data-id="${esc(x.id)}">${face(x)}<span class="entry-person-copy"><b>${esc(x.profile.name)}</b><small>${esc(jobLabel(x.profile.job))} · ${esc(x.profile.nation)}</small><small>Day ${x.day} · ${esc(W.date(x.day))}</small></span></button>${button('removeFile','Delete',`class="entry-person-del" data-id="${esc(x.id)}" aria-label="Delete ${esc(x.profile.name)} from this device"`)}</div>`;
  /* A new save should not have to invent a manager. Every manager already on this device can
     be picked up here, mid-flow, and the standing it carries is the one its background earns. */
- function savedManagers(){const seen=new Map();for(const slot of slots){const pr=slot.profile;if(!pr?.name?.trim())continue;const key=[pr.name,pr.nation,pr.age,pr.job].join('|');if(!seen.has(key))seen.set(key,slot);}return [...seen.values()];}
+ function savedManagers(){const seen=new Map();for(const slot of slots){const pr=slot.profile;if(!pr?.name?.trim())continue;const key=[pr.name,pr.nation,pr.age,pr.job].join('|');if(!seen.has(key))seen.set(key,slot);}/* a profile saved without a career is still a manager worth reusing */for(const pr of draftRead()){if(!pr?.name?.trim())continue;const key=[pr.name,pr.nation,pr.age,pr.job].join('|');if(!seen.has(key))seen.set(key,{id:'draft:'+key,profile:pr,day:0,draft:true});}return [...seen.values()];}
  function managerPicker(notice=''){
   const list=savedManagers();
   const stepName=['Starting ambition','Create manager','Starting circumstances','Confirm and start'];
@@ -37963,7 +38044,7 @@ function cvShufflePerson(who){
    if(!String(p.name||'').trim()){status.textContent='Give the manager a name.';name.focus();return;}
    if(!(p.age>=18&&p.age<=90)){status.textContent='Enter a date of birth between the ages of 18 and 90.';const y=form.querySelector('[name=dobY]');if(y)y.focus();return;}
    return circumstances();}
-  if(screen==='circumstances')return confirmScreen();
+  if(screen==='circumstances'){const saved=draftSave();return confirmScreen(saved);}
   if(step<steps.length-1){step++;editor();}else circumstances();});
  panel.addEventListener('click',async e=>{const b=e.target.closest('[data-entry]');if(!b||b===start){
   /* The Home Nation row is a door: its label is a dashed link, and so is the flag beside the
@@ -37983,7 +38064,7 @@ if(['life','careerDesk','clubDesk'].includes(cmd)){
 if(cmd==='useManager'){const slot=slots.find(x=>x.id===b.dataset.id);if(!slot)return managerPicker('That file is not on this device any more.');try{p=W.reuseProfile(p,slot.profile);step=0;editor();}catch(err){managerPicker(err.message);}return;}
 if(cmd==='backToEditor'){return editor();}
 if(cmd==='pickAmbition'){const a=AMB.ambition(b.dataset.id);if(!a||a.locked)return;ambition=b.dataset.id;markAmbition(ambition);return;}if(cmd==='pickLeague'){league=b.dataset.nation;club='';clubPaint();return;}if(cmd==='pickClub'){club=b.dataset.club;for(const x of panel.querySelectorAll('[data-entry="pickClub"]')){const on=x.dataset.club===club;x.classList.toggle('is-chosen',on);x.setAttribute('aria-checked',String(on));}const note=panel.querySelector('[data-club-note]');if(note)note.textContent='You will take over '+club+'.';const next=panel.querySelector('[data-entry="takeClub"]');if(next)next.disabled=false;return;}if(cmd==='takeClub')return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});if(cmd==='chooseAmbition'){if(chosenAmbition().id==='existing')return clubPick();return prepare(chosenAmbition().path,()=>{p={...defaults};p.children=[];step=0;editor();});}
-if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='csDiff'){circ.difficulty=b.dataset.id;csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();cvFootRefresh();return;}if(cmd==='cvNext'){const t=cvNextSection();if(t){cvSection=t;cvMid();cvFootRefresh();}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvShufflePerson'){cvShufflePerson(b.dataset.person);return;}if(cmd==='cvKidAdd'){cvKidCount(Math.min(12,(p.children||[]).length+1));return;}if(cmd==='cvKidRemove'){cvKidCount(Math.max(0,(p.children||[]).length-1));return;}if(cmd==='backEditor'){editor();return;}if(cmd==='cvPickFace'){cvPickFace(b.dataset.id);cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
+if(cmd==='customStart'){if(chosenAmbition().id==='existing'&&!club)return clubPick();return prepare(chosenAmbition().path);}if(cmd==='csPick'){const s=AMB.situations.find(x=>x.id===b.dataset.id);if(s){circ.situation=s.id;circ.money=s.money;circ.home=s.home;}csRefresh();return;}if(cmd==='editManager'){return editor();}if(cmd==='cvSection'){cvSection=b.dataset.section;cvMid();cvFootRefresh();return;}if(cmd==='cvNext'){const t=cvNextSection();if(t){cvSection=t;cvMid();cvFootRefresh();}return;}if(cmd==='cvRandom'){cvRandomise();return;}if(cmd==='cvShufflePerson'){cvShufflePerson(b.dataset.person);return;}if(cmd==='cvKidAdd'){cvKidCount(Math.min(12,(p.children||[]).length+1));return;}if(cmd==='cvKidRemove'){cvKidCount(Math.max(0,(p.children||[]).length-1));return;}if(cmd==='backEditor'){editor();return;}if(cmd==='cvPickFace'){cvPickFace(b.dataset.id);cvLookRefresh();cvFigure();cvMid();return;}if(cmd==='cvLater')return;if(cmd==='toConfirm')return confirmScreen();if(cmd==='backToCircumstances')return circumstances();if(cmd==='backToAppearance'){step=0;return editor();}if(cmd==='blank'||cmd==='reuse'){p={...defaults,...(cmd==='reuse'?slots.find(x=>x.id===b.dataset.id)?.profile||{}:{})};p.children=[...(p.children||[])];if(!Object.hasOwn(W.nations,p.nation))p.nation=defaults.nation;if(cmd==='reuse'){circ={...AMB.circumstance(p.circumstances)};return circumstances();}step=0;return editor();}if(cmd==='previous'){if(screen==='editor')return ambitions();if(step){step--;editor();}else profiles();}});
  // Hold the tunnel photograph after the ident; Enter can open the curtain early.
  let introTimer,revealing=false,splashArmed=false;
  /* The door takes Space, Enter, or a click anywhere on it. The listeners exist only while the
