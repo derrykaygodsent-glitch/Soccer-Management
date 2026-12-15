@@ -1121,6 +1121,7 @@ node scripts/ea-data.cjs report    # what the file says, and which clubs changed
 node scripts/build-world.cjs       # src/world-players.json + src/club-strength.json
 node scripts/upset-audit.cjs 200   # the goals model against real football, 38,000 simulated fixtures
 node scripts/calibrate.cjs 12      # the full match engine, fixture by fixture (slow: ~45s a match)
+node scripts/engine-audit.cjs 12   # the engine's goals, shots and results, half a match at a time
 ```
 
 **Divisions move with the season.** `src/world-divisions.json` carries the twenty clubs each
@@ -1137,3 +1138,44 @@ Still modelled, and named as such: clubs in countries EA does not publish (Ghana
 Egypt, Japan, and the parts of South America whose leagues the mirror does not carry), the sub-role
 of a man inside his line, and the divisions of the nations outside the five measured leagues, whose
 membership is still the 2025/26 list while their squads are current.
+
+## 37. The match engine, measured
+
+The league table is a model and it was calibrated against real football: 2.78 goals a game, 44/26/31
+home/draw/away, the bottom six at home to the top six winning 17% and losing 67%. The 3D engine -
+the thing the manager actually watches - was never put through the same test, so this is that test.
+
+`scripts/engine-audit.cjs` plays a fixture repeatedly and reports goals per ninety, shots and xG,
+then turns the goal rates into a result distribution (two Poisson draws, the same arithmetic
+`upset-audit.cjs` uses). A full match is 216,000 ticks - about forty seconds of wall clock - so the
+audit samples thirty minutes a match and scales to ninety; `MINUTES=90` plays the whole thing.
+
+What it found, over Arsenal/Hull City and Chelsea/Coventry City in both directions:
+
+- **Goals are in the right place, at the low end.** The fixture means range from 1.2 to 4.25 goals a
+  game with an average near 2.5 against the real 2.78. Rare events in small samples: statistically
+  the engine sits inside the real range, not outside it. No calibration was made to the goal rate,
+  because there is no evidence to calibrate against.
+- **Home and away were the same afternoon.** In paired fixtures the away side did as well or better
+  in every pair: Chelsea scored 2.75 at home to Coventry and 3.25 away; Arsenal scored 1.50 at home
+  to Hull and 1.50 at Hull. The engine has no home advantage at all - it is the same fair fight
+  whichever end of the ground you attack. That is now fixed at the fixture, not in the physics:
+  `src/match-conditions.js` dresses each squad for the match with the crowd (about four per cent,
+  home only), the afternoon's own swing (up to four per cent either way, drawn from the fixture key
+  so a replay cannot reroll it) and the side's last five results. It is applied in
+  `league-matchday.replay`, covers the manager's own matches, and never touches the roster or the
+  player database - a shirt for one afternoon, not a change to a man's rating.
+- **The weak side is starved, and that is why upsets are thin.** A bottom-six side in these
+  fixtures took 0.3 to 2.8 shots per ninety; real bottom-six sides take eight to ten even when they
+  lose. The mismatch is not that the underdog's chances are converted too rarely, it is that the
+  underdog barely gets a chance at all: the engine's pressing and duels let a much better side pin a
+  weaker one for ninety minutes, which no real team manages. This is the honest reason a
+  Burnley-shaped side does not steal a win in the 3D engine even though the league model gives it
+  one time in six. It is a structural engine change (how a dominant side's press is broken, what a
+  weak side does with the ball it does win), not a coefficient, and it should be its own job with
+  its own measurement - pasting a fudge factor over it would make the scoreline right and the
+  football wrong.
+
+So: the league model was already calibrated and stays as it was; the engine has had its home
+disadvantage removed and its afternoon added, and its remaining realism gap is documented with
+numbers rather than papered over.
