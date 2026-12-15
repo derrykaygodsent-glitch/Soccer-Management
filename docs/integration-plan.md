@@ -1466,3 +1466,25 @@ groups, `chip(x.note)`, `.cv3-quad`/`.cv3-delta`). `test/character-avatars.test.
 draws one face twice, siblings never share a name, the engine is in the build, every person surface
 draws through it, and the family named on the form keeps its names and faces in the career. Suite:
 732 passing, build 10746.1 KiB.
+
+**A character foundation, not a finished look.** The avatar engine was rewritten around the seam a 3D
+renderer will need: `TLCharacters.spec(key, hints)` returns plain, versioned JSON about a person (skull,
+jaw, cheekbones, eyes, brows, nose, mouth, ears, asymmetry, marks, hair, beard, age, light), and
+`TLCharacters.head()` is only the SVG skin over it — `render.svg(spec)` takes a spec with no key at all,
+so a future `render.gl` replaces one function and no screen changes. Identity is now canonical:
+`keyFor(kind, id)` for the key, `hintsFor(name, hints)` for the description, and gender derived from the
+first name, so two screens that know different amounts about a person still draw the same person. Faces
+are built from six heritage tables keyed to the twenty nations (skin ramps with undertones, hair colours,
+nose/eye/lip tendencies, with a minority of each population crossing into another), one clockwise face
+contour, hair drawn as a mass behind the head plus a cap whose lower edge is the hairline, a beard
+clipped to the face so it follows the jaw without covering the lips, and lips mixed from the skin toward
+blood red so every complexion keeps its own mouth. The clubhouse rows stopped printing initials and now
+draw the same engine inline at every size — squad, staff, press, board, recruitment, medical,
+development, match reports — with one deliberate exception: the manager himself keeps his photograph, so
+his row shows the same face as his own file. Journalists in the press room, players in the district
+notebook, local contacts in the circle and agents at the contract desk are keyed the same way. Agents are
+now people: `TLContracts.agentOf(player)` returns one named agent, with an id and a face, for every
+represented player, while `representative()` still answers with the firm because that is what saves
+store. `test/character-avatars.test.cjs` grew to eight tests (determinism, the JSON spec seam, the cache,
+240 unique drawings, heritage spread, name-derived gender, canonical keys, the single-file build). Suite:
+735 passing, build 10768.7 KiB.

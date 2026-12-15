@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="916c266ef131b93566e7">
+  <meta name="tl-build" content="9ff16c368cf96590f6e9">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -928,7 +928,7 @@ select{width:100%;min-width:0;border:1px solid #425a48;background:#14100f;color:
 .cc-empty{display:grid;place-content:center;text-align:center;min-height:106px;padding:16px;color:var(--cc-soft)}.cc-empty>strong{color:var(--cc-ink);font-size:12px}.cc-empty>p{margin-top:5px}
 .cc-person{display:flex;align-items:center;gap:8px;min-width:0}.cc-person small,.cc-person strong,.cc-person .cc-muted{display:block}
 .cc-avatar{width:31px;height:35px;flex:none;display:inline-grid;place-items:center;isolation:isolate;border:1px solid #624e4e38;border-radius:4px;overflow:hidden;background:linear-gradient(151deg,#3e2d30,#291d20);color:#eaddd1;font-size:9.5px;font-weight:760;letter-spacing:.04em}
-.cc-avatar>img{width:100%;height:100%;object-fit:cover;object-position:center top}.cc-avatar-lg{width:48px;height:58px;font-size:14px}.cc-avatar-xl{width:66px;height:78px;font-size:18px}
+.cc-avatar>img{width:100%;height:100%;object-fit:cover;object-position:center top}.cc-avatar>svg.tl-avatar{display:block;width:100%;height:100%}.cc-avatar>svg.tl-face{display:block;width:100%;height:100%;object-fit:cover}.cc-avatar-lg{width:48px;height:58px;font-size:14px}.cc-avatar-xl{width:66px;height:78px;font-size:18px}
 .cc-avatar-lg img,.cc-avatar-xl img{height:100%}
 .cc-values,.cc-breakdown{display:grid;min-width:0;margin:7px 0 11px;gap:12px 10px}
 .cc-values{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -4112,7 +4112,7 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 #homeScreen .press-room .pr-seats{list-style:none;margin:0;padding:0}
 #homeScreen .press-room .pr-seat{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:'av copy rel' 'met met met';gap:6px 10px;align-items:center;padding:11px 15px;border-top:1px solid rgba(206,222,224,.08)}
 #homeScreen .press-room .pr-seat:first-child{border-top:0}
-#homeScreen .press-room .pr-seat-avatar{grid-area:av;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#d9bd8e,#65513c);color:#1a1214;font:800 .72rem/1 var(--ui-font-ui);border:1px solid rgba(230,244,232,.34)}
+#homeScreen .press-room .pr-seat-avatar{grid-area:av;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#d9bd8e,#65513c);color:#1a1214;font:800 .72rem/1 var(--ui-font-ui);border:1px solid rgba(230,244,232,.34);overflow:hidden}#homeScreen .press-room .pr-seat-avatar svg{width:100%;height:100%;display:block}
 #homeScreen .press-room .pr-seat-copy{grid-area:copy;display:grid;gap:2px;min-width:0}
 #homeScreen .press-room .pr-seat-copy b{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #homeScreen .press-room .pr-seat-copy small{color:var(--pr-muted);font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -27520,7 +27520,27 @@ const api={familiarity,evaluate};g.TLTacticalAnalysis=api;if(typeof module!=='un
   const editForm = (command, id, fields, submit, description = '') => `<form class="cc-edit" data-c-form="${esc(command)}"${attr('data-c-val',id)}>${description?`<p class="cc-muted">${esc(description)}</p>`:''}${fields}<p class="cc-form-error" role="alert" hidden></p><div class="cc-actions"><button class="cc-btn cc-btn-primary" type="button" data-c-submit>${esc(submit)}</button></div></form>`;
   const stars = number => `<span class="cc-stars" role="img" aria-label="${number} out of 5 stars"><span aria-hidden="true">★★★★★</span><span aria-hidden="true" style="width:${20*number}%">★★★★★</span></span>`;
   const grade = letter => `<b class="cc-grade ${letter.startsWith('A')?'cc-good':'cc-lime'}" aria-label="Recommendation ${esc(letter)}">${esc(letter)}</b>`;
-  const avatar = (c, name, id, extra = '') => `<span class="cc-avatar ${extra}" aria-hidden="true">${c.portrait(id)?`<img src="${c.portrait(id)}" alt="" width="45" height="52">`:esc(initials(name))}</span>`;
+  /* One person, one face: the key is the person's id when a screen has one, the name when it does
+     not, and the same key is used by every other screen. */
+  const personHints = (id, name) => {
+    const CH = global.TLCharacters;
+    if (!CH) return null;
+    const p = id && C.players && C.players[id];
+    return CH.hintsFor(name, { gender: CH.genderOf(name), age: p ? p.age : undefined, nation: p && C.nation ? C.nation[p.nation] : undefined });
+  };
+  /* The manager is photographed, not drawn: the clubhouse rows show the same portrait as his own
+     file, so one man never wears two faces. */
+  const managerFace = name => {
+    const m = global.TLCurrentManager, p = m && m.profile;
+    if (!p || !p.name || p.name !== name) return '';
+    return global.TLCareerEntry && global.TLCareerEntry.portrait ? global.TLCareerEntry.portrait(p, 'head') : '';
+  };
+  const avatar = (c, name, id, extra = '') => {
+    const CH = global.TLCharacters, hints = personHints(id, name);
+    const key = CH && CH.keyFor(id ? 'person' : 'name', id || name);
+    const face = managerFace(name) || (CH && key ? CH.head(key, hints) : '');
+    return `<span class="cc-avatar ${extra}" aria-hidden="true">${face || esc(initials(name))}</span>`;
+  };
   const rank = rating => `<span class="cc-rating ${rating>=7.15?'cc-good':rating>=6.8?'cc-info':'cc-warn'}">${Number(rating).toFixed(2)}</span>`;
   const num = n => new Intl.NumberFormat('en-GB').format(n);
   const compact = H.money;
@@ -30970,19 +30990,71 @@ const api={personalWealth,format,inText,record,statement,wallet,windowFrom,windo
 
 ;
 /* ===== characters.js ===== */
-/* Every person the game draws without a photograph gets a face from here: a flat illustrated
-   portrait seeded by name, so a wife, a son, a mother, the woman at the supporters' corner and the
-   agent in the corridor are all drawn the same way, and all drawn the same way twice. */
+/* Every person the game draws without a photograph gets a face from here.
+
+   The module is split in two on purpose.
+
+   `spec(key, hints)` turns an identity into a plain, JSON-safe description of a head: skull, jaw,
+   cheekbones, forehead, eyes, brows, nose, lips, ears, skin, hair, beard, age and two small
+   asymmetries. It has no SVG in it. This is the part that must survive a 3D upgrade: a WebGL
+   renderer would read exactly the same object.
+
+   `head(key, hints)` renders that spec with the current renderer (`render.svg`) and caches the
+   result. Screens only ever call `head()`, so swapping in a `render.gl` later touches this file and
+   nothing else.
+
+   Identity is the key, never the name. The same key draws the same person forever: across screens,
+   across sessions, across save and load, because nothing is stored - the drawing is derived. */
 (function(g){'use strict';
 const D=g.TLData||require('./data');
 
-const SKINS=['#f3cdb1','#e8b795','#dba57f','#c98d63','#b0744c','#925a3a','#74432b','#57301f'];
-const HAIRS=['#1d1614','#2b1f1b','#3a2a22','#4b3327','#5a3a26','#6b4a2f','#8a6440','#a9825a','#c9a878','#6d5a52','#8e8178','#b9b2ab'];
-const EYES=['#3d2a1d','#4a3320','#5c4426','#2f3a2c','#3b4a55','#4c5a63','#6b4a2a','#2a2320'];
-const LIPS=['#a8605a','#b3706a','#8f4c48','#96494a','#a85a52'];
-const CLOTH=['#2f4a63','#3d5a4a','#5a3b46','#44405e','#5e4a33','#2e4640','#4c4a4a','#6a3a3a','#3b4b66','#4a5a3a'];
-const BACKS=[[214,30],[168,26],[22,34],[280,24],[96,26],[342,26],[190,20],[132,30],[256,22],[36,28]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=seed=>D.seedFor(String(seed));
+const rngOf=seed=>D.mulberry32(hash(seed));
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const lerp=(a,b,t)=>a+(b-a)*t;
 
+/* ---------------------------------------------------------------------------
+   Populations. A face comes from somewhere: skin range, hair texture, nose and
+   eye tendencies. The nation decides the likely heritage; the seed decides the
+   person, with a quarter of the world drawn from somewhere else, the way a
+   dressing room actually looks.
+   --------------------------------------------------------------------------- */
+const HERITAGE={
+ African:{skins:['#4b2a1c','#5c3421','#6d4028','#7d4b2e','#8c5636','#9c6240','#ab7048','#b87c52'],
+  under:['#7a3b22','#8f4a2c','#a35c34'],hair:['#15100e','#1d1614','#241a15','#2b1f1b'],
+  nose:{bridge:[0.9,1.15],width:[1.0,1.3],tip:[0.9,1.25],nostril:[1.0,1.35]},eye:{tilt:[-.10,.06],fold:[0,.22]},lip:[1.05,1.3],hairTexture:['curls','afro','braids','shaved','crop','wrap'],beardChance:.9},
+ European:{skins:['#f2cfb6','#ecc3a4','#e3b393','#d9a583','#cd9874','#c08b68','#b07f5f'],
+  under:['#e6a98d','#d99c80','#c78b74'],hair:['#2b211c','#3a2a22','#4b3327','#5a3a26','#6b4a2f','#8a6440','#a9825a','#c9a878','#b8875a','#8d6a4a'],
+  nose:{bridge:[.85,1.1],width:[.9,1.15],tip:[.85,1.2],nostril:[.9,1.2]},eye:{tilt:[-.06,.10],fold:[0,.08]},lip:[.9,1.1],hairTexture:['crop','side','curls','long','bob','bun','ponytail','shaved','bald','braids'],beardChance:.75},
+ EastAsian:{skins:['#f3d6ba','#eecbaa','#e7c09a','#dfb48c','#d6a87f','#cb9a72'],
+  under:['#e8b59a','#d9a68b','#c9967c'],hair:['#141010','#1b1616','#241c1a','#2d2320'],
+  nose:{bridge:[.7,.95],width:[.85,1.05],tip:[.8,1.0],nostril:[.75,1.0]},eye:{tilt:[.02,.16],fold:[.55,.95]},lip:[.85,1.05],hairTexture:['crop','side','bob','long','bun','shaved','ponytail'],beardChance:.35},
+ SouthAsian:{skins:['#c68f63','#bd855c','#b07952','#a26c48','#94603f','#875636'],
+  under:['#b06a45','#9d5c3a','#8a5032'],hair:['#120e0d','#1a1413','#231a17','#2c211c'],
+  nose:{bridge:[.95,1.2],width:[1.0,1.25],tip:[1.0,1.3],nostril:[1.05,1.35]},eye:{tilt:[-.04,.10],fold:[.2,.55]},lip:[1.0,1.2],hairTexture:['crop','side','curls','braids','bun','shaved','long'],beardChance:.85},
+ MiddleEastern:{skins:['#e0b28a','#d6a67d','#c99a70','#bb8c64','#ac7f58','#9d724d'],
+  under:['#c98a63','#b87a55','#a66b49'],hair:['#1a1412','#221a17','#2b211c','#34281f','#3f3025'],
+  nose:{bridge:[1.0,1.3],width:[.95,1.2],tip:[.95,1.2],nostril:[1.0,1.25]},eye:{tilt:[-.08,.08],fold:[.15,.45]},lip:[1.0,1.2],hairTexture:['crop','side','curls','shaved','bald','long','braids'],beardChance:.9},
+ Latin:{skins:['#e8bd9c','#dfb191','#d4a382','#c79573','#b88764','#a87957','#966a4a'],
+  under:['#d79b7c','#c68a6c','#b57a5e'],hair:['#1c1411','#251a15','#2f2118','#3b2a1d','#4a3524','#5c432b'],
+  nose:{bridge:[.9,1.15],width:[.95,1.2],tip:[.9,1.2],nostril:[.95,1.25]},eye:{tilt:[-.08,.08],fold:[.05,.3]},lip:[1.0,1.2],hairTexture:['crop','side','curls','long','bob','bun','ponytail','shaved','afro','braids'],beardChance:.8}
+};
+const MIX=Object.keys(HERITAGE);
+const NATION_HERITAGE={England:'European',France:'European',Spain:'European',Portugal:'European',Italy:'European',Germany:'European',Netherlands:'European',Poland:'European',
+ 'United States':'Latin',Mexico:'Latin',Colombia:'Latin',Brazil:'Latin',Argentina:'Latin',
+ Ghana:'African',Nigeria:'African',Kenya:'African',Japan:'EastAsian',Turkey:'MiddleEastern',Egypt:'MiddleEastern','Saudi Arabia':'MiddleEastern'};
+const CROSSOVER={African:9,EastAsian:9,SouthAsian:10,MiddleEastern:8,European:14,Latin:8};
+const heritageOf=(nation,seedIdx)=>{
+ const base=NATION_HERITAGE[nation]||'European';
+ /* a population is not one colour: a minority reads as having roots somewhere else */
+ if(seedIdx%100<(CROSSOVER[base]??10))return MIX[Math.floor(seedIdx/100)%MIX.length];
+ return base;
+};
+
+/* ---------------------------------------------------------------------------
+   Names. Kept from the first version, one field per hash so siblings differ.
+   --------------------------------------------------------------------------- */
 const GROUPS={
  English:{f:['Ama','Nia','Grace','Ella','Ruth','Sarah','Chloe','Hannah','Ada','Naomi','Beatrice','Joyce'],m:['Kofi','James','Daniel','Leo','Michael','Samuel','Noah','Isaac','Thomas','Peter','Elijah','Caleb'],last:['Mensah','Owusu','Bell','Hughes','Bennett','Clarke','Reid','Palmer','Boateng','Whitfield']},
  French:{f:['Camille','Élodie','Manon','Chloé','Aïcha','Sarah','Léa','Inès'],m:['Julien','Antoine','Romain','Karim','Théo','Bastien','Hugo','Yann'],last:['Moreau','Girard','Lefèvre','Dubois','Traoré','Rousseau','Marchand','Diallo']},
@@ -30999,164 +31071,11 @@ const GROUPS={
 };
 const NATIONS={England:'English','United States':'English',Ghana:'English',Nigeria:'English',Kenya:'Swahili',France:'French',Spain:'Spanish',Colombia:'Spanish',Argentina:'Spanish',Mexico:'Spanish',Brazil:'Portuguese',Portugal:'Portuguese',Italy:'Italian',Germany:'German',Netherlands:'Dutch',Poland:'Polish',Turkey:'Turkish',Japan:'Japanese','Saudi Arabia':'Arabic',Egypt:'Arabic'};
 const group=nation=>GROUPS[NATIONS[nation]||'English'];
-
-const hash=seed=>D.seedFor(String(seed));
-const rngOf=seed=>D.mulberry32(hash(seed));
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const lighten=(hex,amount)=>{
- const n=parseInt(hex.slice(1),16),r=n>>16&255,gr=n>>8&255,b=n&255;
- const mix=(c)=>Math.max(0,Math.min(255,Math.round(c+(255-c)*amount)));
- return '#'+((1<<24)+(mix(r)<<16)+(mix(gr)<<8)+mix(b)).toString(16).slice(1);
-};
-const darken=(hex,amount)=>{
- const n=parseInt(hex.slice(1),16),r=n>>16&255,gr=n>>8&255,b=n&255;
- const mix=(c)=>Math.max(0,Math.min(255,Math.round(c*(1-amount))));
- return '#'+((1<<24)+(mix(r)<<16)+(mix(gr)<<8)+mix(b)).toString(16).slice(1);
-};
 
-function facePath(cx,top,chinY,halfW){
- const hh=chinY-top,cheek=top+hh*.58,jaw=halfW*.62;
- return `M${cx} ${top}C${cx+halfW*.8} ${top} ${cx+halfW} ${top+hh*.3} ${cx+halfW} ${cheek}`+
-  `C${cx+halfW} ${chinY-6} ${cx+jaw} ${chinY} ${cx} ${chinY}`+
-  `C${cx-jaw} ${chinY} ${cx-halfW} ${chinY-6} ${cx-halfW} ${cheek}`+
-  `C${cx-halfW} ${top+hh*.3} ${cx-halfW*.8} ${top} ${cx} ${top}Z`;
-}
-/* The hair is one dome over the skull with a fringe at the bottom, so the hairline always lands on
-   the head: the dome follows the crown, the fringe decides the style. */
-const HAIR_STYLES={
- crop:{back:'',fringe:(cx,top,browY,hw)=>`C${cx+hw-5} ${top+17} ${cx+12} ${top+13} ${cx} ${top+15}C${cx-12} ${top+13} ${cx-hw+5} ${top+17} ${cx-hw} ${browY}`},
- side:{back:'',fringe:(cx,top,browY,hw)=>`C${cx+hw-3} ${top+19} ${cx+14} ${top+9} ${cx+3} ${top+11}C${cx-6} ${top+21} ${cx-hw+4} ${top+19} ${cx-hw} ${browY}`},
- curls:{back:'',fringe:(cx,top,browY,hw)=>`C${cx+hw-4} ${top+12} ${cx+hw*.55} ${top+13} ${cx+hw*.45} ${top+17}C${cx+hw*.3} ${top+11} ${cx} ${top+11} ${cx-6} ${top+16}C${cx-14} ${top+13} ${cx-hw+5} ${top+16} ${cx-hw} ${browY}`,
-  extra:(cx,top)=>`<circle cx="${cx-15}" cy="${top+8}" r="6.5"/><circle cx="${cx-4}" cy="${top+2}" r="7"/><circle cx="${cx+8}" cy="${top+2}" r="7"/><circle cx="${cx+17}" cy="${top+9}" r="6"/>`},
- shaved:{back:'',fringe:(cx,top,browY,hw)=>`C${cx+hw-4} ${top+10} ${cx+10} ${top+6} ${cx} ${top+7}C${cx-10} ${top+6} ${cx-hw+4} ${top+10} ${cx-hw} ${browY}`,thin:true},
- bald:{back:'',fringe:()=>'',extra:(cx,top)=>`M${cx-25} ${top+34}C${cx-27} ${top+22} ${cx-23} ${top+12} ${cx-16} ${top+6}C${cx-20} ${top+18} ${cx-20} ${top+26} ${cx-19} ${top+33}Z M${cx+25} ${top+34}C${cx+27} ${top+22} ${cx+23} ${top+12} ${cx+16} ${top+6}C${cx+20} ${top+18} ${cx+20} ${top+26} ${cx+19} ${top+33}Z`},
- bun:{back:(cx,top,hw)=>`M${cx-hw-4} ${top+36}C${cx-hw-8} ${top+4} ${cx-18} ${top-10} ${cx} ${top-10}C${cx+18} ${top-10} ${cx+hw+8} ${top+4} ${cx+hw+4} ${top+36}C${cx+hw+4} ${top+54} ${cx+hw} ${top+64} ${cx+hw-4} ${top+72}C${cx+hw+2} ${top+50} ${cx+hw} ${top+28} ${cx+hw-6} ${top+16}C${cx-4} ${top+26} ${cx-18} ${top+28} ${cx-24} ${top+18}C${cx-hw+7} ${top+30} ${cx-hw+3} ${top+52} ${cx-hw+5} ${top+72}C${cx-hw-1} ${top+64} ${cx-hw-4} ${top+54} ${cx-hw-4} ${top+36}Z`,
-  fringe:(cx,top,browY,hw)=>`C${cx+hw-4} ${top+12} ${cx+12} ${top+6} ${cx} ${top+7}C${cx-12} ${top+6} ${cx-hw+4} ${top+12} ${cx-hw} ${browY}`,
-  extra:(cx,top)=>`<circle cx="${cx}" cy="${top-9}" r="9"/>`},
- long:{back:(cx,top,hw)=>`M${cx-hw-6} ${top+34}C${cx-hw-9} ${top+2} ${cx-18} ${top-12} ${cx} ${top-12}C${cx+18} ${top-12} ${cx+hw+9} ${top+2} ${cx+hw+6} ${top+34}C${cx+hw+6} ${top+58} ${cx+hw+2} ${top+72} ${cx+hw-2} ${top+84}C${cx+hw+6} ${top+56} ${cx+hw+2} ${top+26} ${cx+hw-8} ${top+14}C${cx-4} ${top+24} ${cx-20} ${top+26} ${cx-26} ${top+16}C${cx-hw+9} ${top+28} ${cx-hw+5} ${top+56} ${cx-hw+3} ${top+84}C${cx-hw-1} ${top+72} ${cx-hw-6} ${top+58} ${cx-hw-6} ${top+34}Z`,
-  fringe:(cx,top,browY,hw)=>`C${cx+hw-3} ${top+16} ${cx+13} ${top+7} ${cx+2} ${top+9}C${cx-8} ${top+18} ${cx-hw+3} ${top+15} ${cx-hw} ${browY}`},
- bob:{back:(cx,top,hw)=>`M${cx-hw-6} ${top+36}C${cx-hw-10} ${top+2} ${cx-18} ${top-12} ${cx} ${top-12}C${cx+18} ${top-12} ${cx+hw+10} ${top+2} ${cx+hw+6} ${top+36}C${cx+hw+6} ${top+50} ${cx+hw+4} ${top+60} ${cx+hw} ${top+66}C${cx+hw+4} ${top+46} ${cx+hw} ${top+26} ${cx+hw-7} ${top+14}C${cx-6} ${top+24} ${cx-22} ${top+26} ${cx-28} ${top+15}C${cx-hw+8} ${top+28} ${cx-hw+3} ${top+46} ${cx-hw+2} ${top+66}C${cx-hw+5} ${top+60} ${cx-hw-6} ${top+50} ${cx-hw-6} ${top+36}Z`,
-  fringe:(cx,top,browY,hw)=>`C${cx+hw-3} ${top+14} ${cx+12} ${top+5} ${cx} ${top+6}C${cx-12} ${top+5} ${cx-hw+3} ${top+14} ${cx-hw} ${browY}`},
- braids:{back:(cx,top,hw)=>`M${cx-hw-5} ${top+34}C${cx-hw-9} ${top+2} ${cx-18} ${top-11} ${cx} ${top-11}C${cx+18} ${top-11} ${cx+hw+9} ${top+2} ${cx+hw+5} ${top+34}C${cx+hw+5} ${top+52} ${cx+hw+2} ${top+64} ${cx+hw-1} ${top+72}C${cx+hw+4} ${top+50} ${cx+hw} ${top+26} ${cx+hw-8} ${top+14}C${cx-5} ${top+24} ${cx-21} ${top+26} ${cx-27} ${top+15}C${cx-hw+9} ${top+28} ${cx-hw+4} ${top+50} ${cx-hw+2} ${top+72}C${cx-hw+2} ${top+64} ${cx-hw-5} ${top+52} ${cx-hw-5} ${top+34}Z`,
-  fringe:(cx,top,browY,hw)=>`C${cx+hw-4} ${top+13} ${cx+12} ${top+6} ${cx} ${top+7}C${cx-12} ${top+6} ${cx-hw+4} ${top+13} ${cx-hw} ${browY}`,
-  extra:(cx,top)=>`<path d="M${cx-26} ${top+66}c-4 12-3 22 2 28" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M${cx+26} ${top+66}c4 12 3 22-2 28" stroke-width="7" stroke-linecap="round" fill="none"/>`},
- ponytail:{back:'',fringe:(cx,top,browY,hw)=>`C${cx+hw-4} ${top+13} ${cx+12} ${top+6} ${cx} ${top+7}C${cx-12} ${top+6} ${cx-hw+4} ${top+13} ${cx-hw} ${browY}`,
-  extra:(cx,top)=>`<path d="M${cx+24} ${top+18}c9 10 12 26 8 42" stroke-width="9" stroke-linecap="round" fill="none"/>`},
- afro:{back:(cx,top,hw)=>`M${cx-hw-14} ${top+38}C${cx-hw-22} ${top-2} ${cx-20} ${top-24} ${cx} ${top-24}C${cx+20} ${top-24} ${cx+hw+22} ${top-2} ${cx+hw+14} ${top+38}C${cx+hw+14} ${top+52} ${cx+hw+8} ${top+62} ${cx+hw+2} ${top+66}C${cx+hw+6} ${top+46} ${cx+hw} ${top+24} ${cx+hw-10} ${top+12}C${cx-6} ${top+22} ${cx-22} ${top+24} ${cx-30} ${top+13}C${cx-hw+10} ${top+26} ${cx-hw+4} ${top+46} ${cx-hw+2} ${top+66}C${cx-hw+6} ${top+62} ${cx-hw-14} ${top+52} ${cx-hw-14} ${top+38}Z`,
-  fringe:(cx,top,browY,hw)=>`C${cx+hw-2} ${top+14} ${cx+14} ${top+4} ${cx} ${top+5}C${cx-14} ${top+4} ${cx-hw+2} ${top+14} ${cx-hw} ${browY}`},
- wrap:{back:'',fringe:()=>''}
-};
-const FEMALE=[['long',6],['bob',5],['braids',4],['bun',4],['curls',3],['afro',3],['ponytail',3],['wrap',2]];
-const MALE=[['crop',7],['side',5],['curls',3],['shaved',4],['bald',2],['afro',1]];
-
-function weighted(r,list){
- const total=list.reduce((n,[,w])=>n+w,0);
- let x=r()*total;
- for(const [k,w] of list){x-=w;if(x<=0)return k;}
- return list[0][0];
-}
-function beardStyle(r,age,gender){
- if(gender!=='Male'||age<19)return 'none';
- const roll=r();
- if(age<24)return roll<.62?'none':roll<.9?'stubble':'goatee';
- if(age<40)return roll<.42?'none':roll<.66?'stubble':roll<.84?'beard':roll<.93?'moustache':'goatee';
- return roll<.2?'none':roll<.45?'stubble':roll<.72?'beard':roll<.85?'goatee':'moustache';
-}
-
-/* One person, drawn once, drawn the same every time. */
-function avatar(o={}){
- const seed=o.seed||o.id||o.name||'person';
- const r=rngOf(seed+(o.variant||''));
- const pick=a=>a[Math.floor(r()*a.length)];
- const gender=o.gender==='Male'?'Male':'Female';
- const age=Math.max(3,Math.min(94,Math.round(Number(o.age)||32)));
- const child=age<15,kid=age<19;
- const skin=o.skin||pick(SKINS);
- const skinDark=darken(skin,.16),skinLight=lighten(skin,.14);
- let hair=pick(HAIRS.slice(0,9));
- if(age>62&&r()<.72)hair=pick(['#8e8178','#b9b2ab','#a9a29a','#cfc9c2']);
- else if(age>45&&r()<.3)hair=pick(['#6d5a52','#8e8178']);
- const eye=pick(EYES),lips=pick(LIPS),cloth=pick(CLOTH);
- const style=child?weighted(r,[['crop',6],['curls',4],['braids',3],['afro',3],['bob',2],['shaved',1]])
-  :weighted(r,gender==='Male'?MALE:FEMALE);
- const look=HAIR_STYLES[style]||HAIR_STYLES.crop;
- const beard=beardStyle(r,age,gender);
- const glasses=age>40&&r()<.34||r()<.08;
- const earring=gender==='Female'&&age>12&&r()<.55;
- const wrap=style==='wrap';
- const [bh,bs]=pick(BACKS);
-
- const cx=60,halfW=child?22.5:gender==='Male'?25.6:24.2;
- const top=child?29:kid?25:21,chinY=child?88:93,hh=chinY-top;
- const eyeY=top+hh*.47,eyeDx=child?9.4:10.1,mouthY=chinY-hh*.25;
- const browY=eyeY-(child?6:6.8);
- const irisR=child?3.1:2.9;
- const face=facePath(cx,top,chinY,halfW);
-
- const collar=cloth;
- const hw=halfW+1.4;
- const defs=`<linearGradient id="bg${hash(seed)%9999}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${bh} ${bs}% 30%)"/><stop offset="1" stop-color="hsl(${bh} ${bs}% 17%)"/></linearGradient>`;
- const bg=`<rect width="120" height="140" fill="url(#bg${hash(seed)%9999})"/><circle cx="88" cy="30" r="34" fill="#fff" opacity=".06"/>`;
-
- const backHair=wrap?'':(typeof look.back==='function'?`<path d="${look.back(cx,top,hw)}" fill="${hair}"/>`:'');
- const body=`<path d="M4 140C6 118 24 106 44 101L76 101C96 106 114 118 116 140Z" fill="${collar}"/>`+
-  `<path d="M44 101C50 108 54 112 60 112C66 112 70 108 76 101C70 116 66 122 60 122C54 122 50 116 44 101Z" fill="${darken(collar,.28)}"/>`+
-  `<path d="M52 104C54 112 56 116 60 118C64 116 66 112 68 104" fill="none" stroke="${lighten(collar,.22)}" stroke-width="1.4" opacity=".7"/>`;
- const neck=`<path d="M${cx-9} ${chinY-10}h18v14c0 7-18 7-18 0z" fill="${skinDark}"/>`+
-  `<path d="M${cx-9} ${chinY-9}h18c0 5-4 8-9 8s-9-3-9-8Z" fill="${darken(skin,.26)}" opacity=".5"/>`;
- const ears=`<ellipse cx="${cx-halfW-1}" cy="${eyeY+1}" rx="3.6" ry="5" fill="${skinDark}"/><ellipse cx="${cx+halfW+1}" cy="${eyeY+1}" rx="3.6" ry="5" fill="${skinDark}"/>`;
- const head=`<path d="${face}" fill="${skin}"/>`+
-  `<path d="${face}" fill="none" stroke="${skinDark}" stroke-width=".8" opacity=".45"/>`+
-  `<ellipse cx="${cx-halfW*.55}" cy="${eyeY+9}" rx="7" ry="5" fill="${lighten(skin,.2)}" opacity=".3"/>`+
-  `<ellipse cx="${cx+halfW*.55}" cy="${eyeY+9}" rx="7" ry="5" fill="${lighten(skin,.2)}" opacity=".3"/>`;
- const forehead=age>44?`<path d="M${cx-12} ${top+12}q12-5 24 0" fill="none" stroke="${skinDark}" stroke-width="1.2" opacity=".22"/>`:'';
- const feetMarks=age>52?`<path d="M${cx-8} ${eyeY+11}q-2 5 2 7M${cx+8} ${eyeY+11}q2 5-2 7" fill="none" stroke="${skinDark}" stroke-width="1" opacity=".26"/>`:'';
-
- const front=wrap?
-  `<path d="M${cx-hw} ${browY+2}C${cx-hw-4} ${top-2} ${cx-20} ${top-14} ${cx} ${top-14}C${cx+20} ${top-14} ${cx+hw+4} ${top-2} ${cx+hw} ${browY+2}C${cx+hw-4} ${top+8} ${cx+14} ${top+2} ${cx} ${top+3}C${cx-14} ${top+2} ${cx-hw+4} ${top+8} ${cx-hw} ${browY+2}Z" fill="${lighten(cloth,.34)}"/>`+
-  `<path d="M${cx-hw} ${browY+2}C${cx-hw-4} ${top-2} ${cx-20} ${top-14} ${cx} ${top-14}C${cx+20} ${top-14} ${cx+hw+4} ${top-2} ${cx+hw} ${browY+2}" fill="none" stroke="${darken(cloth,.24)}" stroke-width="1.5" opacity=".55"/>`
-  :(look.fringe?`<path d="M${cx-hw} ${browY}C${cx-hw} ${top-17} ${cx+hw} ${top-17} ${cx+hw} ${browY}${look.fringe(cx,top,browY,hw)}Z" fill="${hair}"${look.thin?' opacity=".88"':''}/>`:'')+
-   (look.extra&&look.extra!=='wrap'?`<g fill="${hair}" stroke="${hair}">${look.extra(cx,top,hw)}</g>`:'');
-
- const brows=`<path d="M${cx-eyeDx-6} ${browY}q6-3.4 12-.6" fill="none" stroke="${hair}" stroke-width="${child?2:gender==='Male'?(age>45?3.2:2.8):2.2}" stroke-linecap="round" opacity=".92"/>`+
-  `<path d="M${cx+eyeDx-6} ${browY}q6-2.8 12 .6" fill="none" stroke="${hair}" stroke-width="${child?2:gender==='Male'?(age>45?3.2:2.8):2.2}" stroke-linecap="round" opacity=".92"/>`;
- const eyesAt=(dx)=>{
-  const x=cx+dx;
-  return `<ellipse cx="${x}" cy="${eyeY}" rx="${child?6:6.2}" ry="${child?4.4:4}" fill="#fdf7f1"/>`+
-   `<circle cx="${x+(dx<0?-0.4:0.4)}" cy="${eyeY+.2}" r="${irisR}" fill="${eye}"/>`+
-   `<circle cx="${x+(dx<0?-0.4:0.4)}" cy="${eyeY+.2}" r="${irisR*.48}" fill="#1b1512"/>`+
-   `<circle cx="${x-1}" cy="${eyeY-1.1}" r=".9" fill="#fff" opacity=".9"/>`+
-   `<path d="M${x-7} ${eyeY-1.4}q7-4 14 0" fill="none" stroke="#2a211d" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>`+
-   (age>40?`<path d="M${x-6} ${eyeY+4}q6 2 12 0" fill="none" stroke="${skinDark}" stroke-width=".9" opacity=".35"/>`:'');
- };
- const eyes=eyesAt(-eyeDx)+eyesAt(eyeDx);
- const nose=`<path d="M${cx-1.5} ${eyeY+3}q-2.4 8 .8 11.4q1.6 1.6 4 .6" fill="none" stroke="${skinDark}" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>`;
- const mouth=child
-  ?`<path d="M${cx-6.5} ${mouthY}q6.5 6 13 0" fill="none" stroke="${lips}" stroke-width="2.6" stroke-linecap="round"/>`
-  :`<path d="M${cx-8} ${mouthY-1}q4-3 8-.6q4-2.4 8 .6q-8 5.4-16 0Z" fill="${lips}"/>`+
-   `<path d="M${cx-7} ${mouthY+1}q7 4.4 14 0" fill="none" stroke="${darken(lips,.24)}" stroke-width="1.2" opacity=".7"/>`;
-
- let facial='';
- if(beard!=='none'&&!wrap){
-  if(beard==='stubble')facial=`<path d="M${cx-halfW+2} ${eyeY+8}C${cx-halfW+4} ${chinY-4} ${cx-8} ${chinY+1} ${cx} ${chinY+1}C${cx+8} ${chinY+1} ${cx+halfW-4} ${chinY-4} ${cx+halfW-2} ${eyeY+8}C${cx+14} ${chinY-8} ${cx-14} ${chinY-8} ${cx-halfW+2} ${eyeY+8}Z" fill="${hair}" opacity=".22"/>`;
-  if(beard==='moustache')facial=`<path d="M${cx-9} ${mouthY-3.4}q9-4 18 0q-4 4.6-9 3.2q-5 1.4-9-3.2Z" fill="${hair}" opacity=".92"/>`;
-  if(beard==='goatee')facial=`<path d="M${cx-8} ${mouthY-3.4}q8-3.4 16 0q-3 3.6-8 2.6q-5 1-8-2.6Z" fill="${hair}" opacity=".92"/><path d="M${cx-7} ${mouthY+7}q7 5 14 0q-1 8-7 8.4q-6-.4-7-8.4Z" fill="${hair}" opacity=".9"/>`;
-  if(beard==='beard')facial=`<path d="M${cx-halfW+1} ${eyeY+7}C${cx-halfW+3} ${chinY-2} ${cx-10} ${chinY+2} ${cx} ${chinY+2}C${cx+10} ${chinY+2} ${cx+halfW-3} ${chinY-2} ${cx+halfW-1} ${eyeY+7}C${cx+15} ${chinY-6} ${cx-15} ${chinY-6} ${cx-halfW+1} ${eyeY+7}Z" fill="${hair}" opacity=".95"/><path d="M${cx-9} ${mouthY-3.6}q9-4 18 0q-4 4.8-9 3.4q-5 1.4-9-3.4Z" fill="${hair}"/>`;
- }
- const specs=glasses?`<g fill="none" stroke="#231c1a" stroke-width="1.8" opacity=".9"><rect x="${cx-eyeDx-8}" y="${eyeY-6.4}" width="16" height="12.4" rx="4.4"/><rect x="${cx+eyeDx-8}" y="${eyeY-6.4}" width="16" height="12.4" rx="4.4"/><path d="M${cx-eyeDx+8} ${eyeY-1}q${eyeDx*2-16} 0 ${(eyeDx*2-16)} 0"/><path d="M${cx-eyeDx-8} ${eyeY-3}h-5"/><path d="M${cx+eyeDx+8} ${eyeY-3}h5"/></g>`:'';
- const jewel=earring?`<circle cx="${cx-halfW-1}" cy="${eyeY+6}" r="2" fill="#e6c37a"/><circle cx="${cx+halfW+1}" cy="${eyeY+6}" r="2" fill="#e6c37a"/>`:'';
- const label=`Portrait of ${o.name?String(o.name):'a person'}${o.role?', '+o.role:''}`;
-
- return `<svg class="tl-avatar" viewBox="0 0 120 140" role="img" aria-label="${esc(label)}"><defs>${defs}</defs>${bg}${backHair}${body}${neck}${ears}${head}${forehead}${feetMarks}${front}${brows}${eyes}${nose}${mouth}${facial}${specs}${jewel}</svg>`;
-}
-
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-
-/* A name a person could have come from that country with, and a surname you can keep or drop. */
 function name(o={}){
- const set=group(o.nation);
- const gender=o.gender==='Male'?'Male':'Female';
- const key=String(o.seed||o.name||Math.random().toString(36));
+ const set=group(o.nation),gender=o.gender==='Male'?'Male':'Female';
+ const key=String(o.seed||o.name||'person');
  const list=set[gender==='Male'?'m':'f'];
  const first=list[Math.abs(hash(key+':first'))%list.length];
  const last=o.surname||set.last[Math.abs(hash(key+':last'))%set.last.length];
@@ -31165,7 +31084,408 @@ function name(o={}){
 function surnameOf(full){const parts=String(full||'').trim().split(/\s+/);return parts.length>1?parts[parts.length-1]:'';}
 function firstOf(full){const parts=String(full||'').trim().split(/\s+/);return parts[0]||'';}
 
-const api={avatar,name,surnameOf,firstOf,groups:GROUPS,cap};
+/* Which of the two name banks a first name came from; anything unknown is decided by the name
+   itself, so a person keeps the same gender everywhere without storing it. */
+/* Names the club data uses that the generators above never produce: a person already in the save
+   must not change gender because a shared first name is missing from a bank. */
+const MORE_FEMALE='Achieng Alba Amelia Asha Dina Edie Efua Elorm Florence Ines Iona Julie Lea Manon Mara Maren Maya Nadia Nina Priya Rosalind Sofia Tess Zeynep Ama Grace Ella Ruth Sarah Naomi Beatrice Joyce June Noa Lina Sora Amara Sena Imani Arielle Simone Camille'.toLowerCase().split(' ');
+const MORE_MALE='Adrian Alex Andre Antoine Ari Bastien Caleb Daniel Elliot Ellis Enzo Felipe George Hugh Isaac Ivo Jack Jan Jules Julien Kieran Kofi Kudjo Kwesi Lars Leon Luke Matt Maxime Nico Oscar Paul Robin Rory Rowan Salvatore Sam Stefan Sultan Tariq Theo Tomas Emil Luca Niko Tari Joël Ren Arden Soro Novak Bell'.toLowerCase().split(' ');
+const MALE_NAMES=new Set(MORE_MALE), FEMALE_NAMES=new Set(MORE_FEMALE);
+for(const k in GROUPS){GROUPS[k].m.forEach(n=>MALE_NAMES.add(n.toLowerCase()));GROUPS[k].f.forEach(n=>FEMALE_NAMES.add(n.toLowerCase()));}
+function genderOf(full,name){
+ const first=firstOf(full||name||'').toLowerCase();
+ if(MALE_NAMES.has(first))return 'Male';
+ if(FEMALE_NAMES.has(first))return 'Female';
+ return Math.abs(hash('g:'+(first||'person')))%2?'Male':'Female';
+}
+const shift=(hex,amount)=>{
+ const n=parseInt(hex.slice(1),16),r=n>>16&255,gr=n>>8&255,b=n&255;
+ const mix=c=>amount>=0?Math.max(0,Math.min(255,Math.round(c+(255-c)*amount))):Math.max(0,Math.min(255,Math.round(c*(1+amount))));
+ return '#'+((1<<24)+(mix(r)<<16)+(mix(gr)<<8)+mix(b)).toString(16).slice(1);
+};
+const lighten=(h,a)=>shift(h,Math.abs(a));
+const darken=(h,a)=>shift(h,-Math.abs(a));
+/* A mouth is the skin pushed toward blood red, so a dark face does not get a pasted-on pink lip. */
+function mixTo(a,b,t){
+ const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);
+ const ch=(x,y)=>Math.round(x+(y-x)*t);
+ const r=ch(pa>>16&255,pb>>16&255),g=ch(pa>>8&255,pb>>8&255),bl=ch(pa&255,pb&255);
+ return '#'+((1<<24)+(r<<16)+(g<<8)+bl).toString(16).slice(1);
+}
+
+/* ---------------------------------------------------------------------------
+   The spec. One seeded draw, then plain numbers out. Nothing here is SVG.
+   --------------------------------------------------------------------------- */
+function spec(key,hints={}){
+ const base=String(key||hints.id||hints.name||'person');
+ const seed=hints.variant?base+':'+hints.variant:base;
+ const r=rngOf(seed);
+ const pick=list=>list[Math.min(list.length-1,Math.floor(r()*list.length))];
+ const between=(a,b)=>lerp(a,b,r());
+ const gender=hints.gender==='Male'||hints.gender==='Female'?hints.gender:genderOf(hints.name||base);
+ const age=clamp(Math.round(Number(hints.age)||32),3,94);
+ const child=age<15;
+ const heritage=hints.heritage||heritageOf(hints.nation,hash(base+'h')%1000);
+ const H=HERITAGE[heritage]||HERITAGE.European;
+ const skin=hints.skin||pick(H.skins);
+
+ /* texture of the hair for this person, then the style that suits it */
+ const MALE_OK=new Set(['crop','side','curls','shaved','bald','afro']);
+ const FEMALE_OK=new Set(['long','bob','bun','ponytail','braids','curls','afro']);
+ const allowed=H.hairTexture.filter(t=>gender==='Male'?MALE_OK.has(t):FEMALE_OK.has(t));
+ const texture=child?pick(['crop','curls','braids','afro','bob','shaved']):pick(allowed.length?allowed:H.hairTexture);
+ const colour0=H.hair[Math.floor(r()*H.hair.length)];
+ const grey=age<30?0:clamp((age-30)/38,0,1);
+ let hairColour=colour0;
+ if(grey>0&&r()<grey*.9)hairColour=pick([lighten(colour0,.28),lighten(colour0,.45),lighten(colour0,.62),'#b9b2ab','#cfc9c2']);
+
+ const beardRoll=r();
+ const beardStyle=gender!=='Male'||age<18?'none':
+  age<22?(beardRoll<.72?'stubble':beardRoll<.9?'moustache':'goatee'):
+  beardRoll<.26?'none':beardRoll<.48?'stubble':beardRoll<.68?'beard':beardRoll<.82?'goatee':beardRoll<.92?'moustache':'chin';
+
+ const skull={
+  width: between(...(child?[.84,.93]:gender==='Male'?[.92,1.07]:[.85,.95])),
+  height: between(.96,1.05),
+  jaw: between(...(gender==='Male'?[.62,.88]:[.54,.72])),
+  chin: between(...(gender==='Male'?[.36,.58]:[.28,.44])),
+  chinLift: between(-.4,.6),
+  cheek: between(.9,1.14),
+  cheekLow: between(.2,.85),
+  forehead: between(.92,1.06),
+  crown: between(.95,1.06)
+ };
+ const eyes={
+  spacing: between(.94,1.08),
+  size: child?between(1.1,1.22):between(1.0,1.16),
+  tilt: between(...H.eye.tilt),
+  fold: between(...H.eye.fold),
+  hood: clamp(between(-.2,.8)+(age>50?.35:0),0,1),
+  iris: pick(['#3d2a1d','#4a3320','#5c4426','#2f3a2c','#3b4a55','#4c5a63','#6b4a2a','#2a2320','#4f6b4a','#6a6a5a']),
+  sclera: '#faf4ee'
+ };
+ const brows={
+  thickness: child?between(.46,.62):gender==='Male'?between(.82,1.08):between(.34,.5),
+  arch: gender==='Male'?between(.12,.62):between(.45,.9),
+  angle: between(-.25,.35),
+  gap: between(.92,1.08)
+ };
+ const nose={
+  bridge: between(...H.nose.bridge)*(child?.82:1),
+  width: between(...H.nose.width)*(child?.85:1),
+  length: between(.92,1.08),
+  tip: between(...H.nose.tip),
+  nostril: between(...H.nose.nostril),
+  dorsal: between(.75,1.2)
+ };
+ const mouth={
+  width: between(...(gender==='Male'?[.94,1.1]:[.88,1.04]))*(child?.9:1),
+  upper: between(.78,1.2)*(H.lip[0]+H.lip[1])/2,
+  lower: between(1.0,1.42)*(H.lip[0]+H.lip[1])/2,
+  cupid: between(.2,.9),
+  corner: between(-.25,.35)
+ };
+ const ears={size:between(.9,1.12),angle:between(-.2,.25),lobe:between(.5,1)};
+ const asym={dx:between(-.035,.035),dy:between(-.02,.02),tilt:between(-.02,.02)};
+ const marks={
+  glasses: age>44?r()<.30:r()<.06,
+  earring: gender==='Female'&&age>10&&r()<.5,
+  freckles: heritage==='European'&&age<40&&r()<.18
+ };
+ const hair={style:texture,colour:hairColour,hairline:pick(['straight','straight','peak','recede','round']),recede:age>35?clamp(between(0,1)*(age-35)/30,0,.9):0,density:clamp(between(.78,1),0,1)};
+ if(hair.style==='bald')hair.recede=1;
+ if(hair.style==='shaved'){hair.density*=.55;hair.colour=darken(hairColour,.35);}
+ if(gender==='Female'&&hair.style==='bald')hair.style='bun';
+ if(child&&/bald|shaved/.test(hair.style))hair.style='crop';
+ return {v:2,key:seed,gender,age,heritage,skin,skinShade:darken(skin,.2),skinLight:lighten(skin,.15),
+  child,skull,eyes,brows,nose,mouth,ears,asym,marks,hair,
+  beard:{style:beardStyle,density:clamp(between(.55,1),0,1),colour:shift(hairColour,-0.05)},
+  bg:{hue:Math.floor(r()*360),sat:10+Math.floor(r()*11)}};
+}
+
+/* ---------------------------------------------------------------------------
+   Geometry helpers. Everything is drawn from the spec; no constants that
+   belong to one person leak into another.
+   --------------------------------------------------------------------------- */
+function outline(cx,top,chinY,hw,P){
+ const hh=chinY-top, cheek=top+hh*.55, jawY=top+hh*.80;
+ const jw=hw*P.jaw, cw=hw*P.chin;
+ const a=clamp(P.asym.dx,-.04,.04), R=hw*(1+a), L=hw*(1-a);
+ /* One contour, clockwise: down the right temple, across the chin, up the left. Mixing the two
+    sides in one curve folds the path over itself and the fill cancels out in the middle. */
+ return `M${cx} ${top}`+
+  `C${cx+R*.58*P.forehead} ${top-1} ${cx+R*P.cheek*.99} ${top+hh*.24} ${cx+R*P.cheek} ${cheek}`+
+  `C${cx+R*P.cheek} ${cheek+hh*.13} ${cx+jw} ${jawY} ${cx+cw*.92} ${chinY+hh*.08}`+
+  `C${cx+cw*.5} ${chinY+hh*.05+P.chinLift} ${cx-cw*.5} ${chinY+hh*.05+P.chinLift} ${cx-cw*.92} ${chinY+hh*.08}`+
+  `C${cx-jw} ${jawY} ${cx-L*P.cheek} ${cheek+hh*.13} ${cx-L*P.cheek} ${cheek}`+
+  `C${cx-L*P.cheek*.99} ${top+hh*.24} ${cx-L*.58*P.forehead} ${top-1} ${cx} ${top}Z`;
+}
+/* Hair is a solid mass drawn behind the head plus a cap in front: the face hides the middle, so
+   whatever sticks out is a smooth silhouette instead of a drawn outline that can fold on itself.
+   Every `back` takes (cx, top, hw, hh, chinY) and every `extra` is drawn in front of the body. */
+const mass=(cx,top,hw,hh,chinY=false,rx=7,ry=.62,drop=0)=>{
+ const y0=top+hh*.42, r=hw+rx;
+ if(!chinY)return `<ellipse cx="${cx}" cy="${(top+hh*.34).toFixed(1)}" rx="${r}" ry="${(hh*ry).toFixed(1)}"/>`;
+ const y1=chinY+drop, ym=(y0+y1)/2, n=(v)=>Number(v).toFixed(1);
+ /* a falling mass: it swells a little at the ear, then narrows and rounds off at the ends */
+ return `<path d="M${n(cx-r)} ${n(y0)}C${n(cx-r-2)} ${n(top+hh*.16)} ${n(cx-r*.55)} ${n(top-hh*.1)} ${n(cx)} ${n(top-hh*.1)}`+
+  `C${n(cx+r*.55)} ${n(top-hh*.1)} ${n(cx+r+2)} ${n(top+hh*.16)} ${n(cx+r)} ${n(y0)}`+
+  `C${n(cx+r+1.5)} ${n(ym)} ${n(cx+r-1)} ${n(y1-8)} ${n(cx+r-5)} ${n(y1-3)}`+
+  `Q${n(cx)} ${n(y1+5)} ${n(cx-r+5)} ${n(y1-3)}`+
+  `C${n(cx-r+1)} ${n(y1-8)} ${n(cx-r-1.5)} ${n(ym)} ${n(cx-r)} ${n(y0)}Z"/>`;
+};
+const HAIR_STYLES={
+ crop:{},
+ side:{},
+ shaved:{},
+ bald:{},
+ curls:{extra:(cx,top)=>`<circle cx="${cx-15}" cy="${top+6}" r="6"/><circle cx="${cx-4}" cy="${top}" r="6.6"/><circle cx="${cx+8}" cy="${top}" r="6.6"/><circle cx="${cx+17}" cy="${top+7}" r="6"/>`},
+ bun:{back:(cx,top,hw,hh,chinY)=>mass(cx,top,hw,hh,chinY,5,.6,4),
+  extra:(cx,top,hw,hh)=>`<circle cx="${cx}" cy="${(top-hh*.13).toFixed(1)}" r="9.4"/><path d="M${cx-6} ${(top-hh*.2).toFixed(1)}q6-3 12 0" fill="none" stroke="#000" stroke-opacity=".18" stroke-width=".9"/>`},
+ long:{back:(cx,top,hw,hh,chinY)=>mass(cx,top,hw,hh,chinY,9,.68,26),
+  extra:(cx,top,hw,hh,chinY)=>`<path d="M${cx-hw-4} ${top+hh*.34}C${cx-hw-7} ${chinY-4} ${cx-hw-3} ${chinY+10} ${cx-hw+2} ${chinY+18}" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="7" stroke-linecap="round"/>`},
+ bob:{back:(cx,top,hw,hh,chinY)=>mass(cx,top,hw,hh,chinY,8,.67,0),
+  extra:(cx,top,hw,hh,chinY)=>`<path d="M${cx-hw-5} ${chinY-14}q5 6 4 12M${cx+hw+5} ${chinY-14}q-5 6-4 12" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="6" stroke-linecap="round"/>`},
+ braids:{back:(cx,top,hw,hh,chinY)=>mass(cx,top,hw,hh,chinY,4,.58,0),
+  extra:(cx,top,hw,hh,chinY)=>{
+   const y0=top+hh*.30, y1=chinY+12, l=cx-hw+2.5, r=cx+hw-2.5, mid=(y0+y1)/2;
+   const one=(x,dir)=>`<path d="M${x} ${y0}C${x+dir*2.6} ${y0+18} ${x+dir*3.8} ${y1-10} ${x+dir*2} ${y1}" fill="none" stroke-width="6" stroke-linecap="round"/>`+
+    `<path d="M${x+dir*2} ${y1-12}C${x+dir*3.6} ${y1-8} ${x+dir*2.6} ${y1-3} ${x+dir*1.4} ${y1}" fill="none" stroke-width="4" stroke-linecap="round"/>`+
+    `<path d="M${x+dir*3.2-1.8} ${mid-6}q1.8 2.6 3.6 0M${x+dir*3.4-1.8} ${mid+8}q1.8 2.6 3.6 0" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1.4"/>`+
+    `<path d="M${x+dir*2.4-1.6} ${y1-2}q1.6 3 3.2 0" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2.2"/>`;
+   return one(l,-1)+one(r,1);}},
+ ponytail:{back:(cx,top,hw,hh)=>mass(cx,top,hw,hh,false,4,.6),
+  extra:(cx,top,hw,hh)=>{
+   const x=cx+hw+3, y=top+hh*.2;
+   return `<path d="M${x} ${y}c9 8 12 24 7 42" fill="none" stroke-width="9" stroke-linecap="round"/>`+
+    `<circle cx="${(x+1).toFixed(1)}" cy="${(y+3).toFixed(1)}" r="3.4" fill="#000" fill-opacity=".18"/>`;
+  }},
+ afro:{back:(cx,top,hw,hh)=>mass(cx,top,hw,hh,false,14,.6)},
+ wrap:{}
+};
+/* a braid or a ponytail is a stroke, not a fill: give its group a hair-coloured stroke */
+const HAIR_STROKE=new Set(['braids','ponytail']);
+
+const CLOTH=['#2f4a63','#3d5a4a','#5a3b46','#44405e','#5e4a33','#2e4640','#4c4a4a','#6a3a3a','#3b4b66','#4a5a3a'];
+
+/* ---------------------------------------------------------------------------
+   The SVG renderer. Reads the spec, writes one <svg>.
+   --------------------------------------------------------------------------- */
+function renderSvg(S){
+ const o=S, P=o.skull;
+ const cx=60, child=o.child;
+ const halfW=(child?22.5:o.gender==='Male'?25.4:24.4)*P.width;
+ const top=(child?31:o.age<19?27:24)+(1-P.crown)*3;
+ const chinY=(child?86:89.5)*P.height;
+ const hh=chinY-top;
+ const eyeY=top+hh*.475;
+ const eyeDx=(child?9.4:10.1)*o.eyes.spacing;
+ const browY=eyeY-(child?5.4:6.1)-o.brows.thickness*.7;
+ const mouthY=chinY-hh*.25;
+ const hw=halfW*1.02;
+ const skin=o.skin, dark=o.skinShade, light=o.skinLight;
+ const face=outline(cx,top,chinY,halfW,{...P,asym:o.asym});
+ const uid=Math.abs(hash(o.key))%99991;
+ const faceClip=`<clipPath id="fc${uid}"><path d="${face}"/></clipPath>`;
+ const defs=`<linearGradient id="bg${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${o.bg.hue} ${o.bg.sat}% 27%)"/><stop offset="1" stop-color="hsl(${o.bg.hue} ${o.bg.sat}% 14%)"/></linearGradient>`;
+ const bg=`<rect width="120" height="140" fill="url(#bg${uid})"/><circle cx="90" cy="26" r="30" fill="#fff" opacity=".05"/>`;
+
+ const cloth=CLOTH[Math.abs(hash(o.key+':cloth'))%CLOTH.length];
+ const body=`<path d="M2 140C4 122 22 108 44 103.5L76 103.5C98 108 116 122 118 140Z" fill="${cloth}"/>`+
+  `<path d="M44 103.5C50 111 54 115 60 115C66 115 70 111 76 103.5C70 120 66 126 60 126C54 126 50 120 44 103.5Z" fill="${darken(cloth,.3)}"/>`+
+  `<path d="M52 106.5C54 114 56 118.5 60 120.5C64 118.5 66 114 68 106.5" fill="none" stroke="${lighten(cloth,.14)}" stroke-width="1.1" opacity=".35"/>`;
+ /* the neck is a lit cylinder: lit on the left, in the jaw's shadow at the top */
+ const neck=`<path d="M${cx-8.6} ${chinY-14}h17.2v16.5c0 6.6-17.2 6.6-17.2 0z" fill="${skin}"/>`+
+  `<path d="M${cx-8.6} ${chinY-14}h${o.asym.dx>.1?17.2:8.6}v16.5c0 6.6-8.6 6.6-8.6 0z" fill="${light}" opacity=".35"/>`+
+  `<path d="M${cx-8.6} ${chinY-14}h17.2v9.6c-5.6 3.4-11.6 3.4-17.2 0Z" fill="${darken(skin,.34)}" opacity=".55"/>`+
+  `<path d="M${cx-8.6} ${chinY-14}h-1.2v17c0 4 3 6.6 9.8 7.2v-1.6c-6 -.8-8.6-3-8.6-6.6z" fill="${dark}" opacity=".2"/>`+
+  (o.age>44?`<path d="M${cx-5} ${chinY+2}q5 3.4 10 0" fill="none" stroke="${dark}" stroke-width="1" opacity=".26"/>`:'');
+
+ const earS=o.ears.size, earLift=o.ears.angle*3;
+ const earX=halfW-.6, earY=eyeY+2.6;
+ const ears=`<g fill="${skin}" stroke="${darken(skin,.26)}" stroke-width=".9" opacity=".98"><ellipse cx="${cx-earX}" cy="${earY+earLift}" rx="${2.9*earS}" ry="${4.3*earS}"/><ellipse cx="${cx+earX}" cy="${earY-earLift}" rx="${2.9*earS}" ry="${4.3*earS}"/></g>`+
+  `<g fill="none" stroke="${darken(skin,.3)}" stroke-width=".85" opacity=".45"><path d="M${cx-earX-1} ${earY-1.6+earLift}q-1.4 2.4 0 4.2m${earX*2+2} 0q1.4-1.8 0-4.2"/></g>`;
+
+ /* ---- head, with the light coming from the upper left ---- */
+ const cheekX=halfW*P.cheek*.60, cheekY=eyeY+hh*.13;
+ const jawShadow=`<path d="M${cx-halfW*.9} ${eyeY+hh*.26}C${cx-halfW*.78} ${chinY-hh*.14} ${cx-halfW*.44} ${chinY-hh*.02} ${cx-halfW*.26} ${chinY-hh*.02}" fill="none" stroke="${darken(skin,.22)}" stroke-width="3.8" opacity=".17" stroke-linecap="round"/>`+
+  `<path d="M${cx+halfW*.9} ${eyeY+hh*.26}C${cx+halfW*.78} ${chinY-hh*.14} ${cx+halfW*.44} ${chinY-hh*.02} ${cx+halfW*.26} ${chinY-hh*.02}" fill="none" stroke="${darken(skin,.22)}" stroke-width="3.8" opacity=".2" stroke-linecap="round"/>`;
+ const head=`<path d="${face}" fill="${skin}"/>`+
+  `<path d="${face}" fill="none" stroke="${darken(skin,.22)}" stroke-width=".9" opacity=".45"/>`+
+  /* temple shade, cheekbone light, hollow under it, jaw shade, chin light */
+  `<path d="M${cx-halfW*.92} ${top+6}C${cx-halfW*.99} ${top+hh*.24} ${cx-halfW*.9} ${top+hh*.36} ${cx-halfW*.72} ${top+hh*.42}" fill="none" stroke="${dark}" stroke-width="3.6" opacity=".13"/>`+
+  `<path d="M${cx+halfW*.92} ${top+6}C${cx+halfW*.99} ${top+hh*.24} ${cx+halfW*.9} ${top+hh*.36} ${cx+halfW*.72} ${top+hh*.42}" fill="none" stroke="${dark}" stroke-width="3.6" opacity=".17"/>`+
+  `<ellipse cx="${cx-cheekX}" cy="${cheekY-1}" rx="${7.2+2*P.cheek}" ry="4.4" fill="${light}" opacity=".22"/>`+
+  `<ellipse cx="${cx+cheekX}" cy="${cheekY-1}" rx="${6.4+2*P.cheek}" ry="4.1" fill="${light}" opacity=".14"/>`+
+  `<ellipse cx="${cx-cheekX*.92}" cy="${cheekY+hh*.11}" rx="5.6" ry="4" fill="${darken(skin,.12)}" opacity="${.10+.14*P.cheekLow}"/>`+
+  `<ellipse cx="${cx+cheekX*.92}" cy="${cheekY+hh*.11}" rx="5.2" ry="3.6" fill="${darken(skin,.12)}" opacity="${.08+.12*P.cheekLow}"/>`+
+  `<ellipse cx="${cx-halfW*.52}" cy="${cheekY+2}" rx="${4.6+1.6*P.cheek}" ry="3.2" fill="${mixTo(skin,'#c2604f',.55)}" opacity=".16"/>`+
+  `<ellipse cx="${cx+halfW*.52}" cy="${cheekY+2}" rx="${4.2+1.4*P.cheek}" ry="3" fill="${mixTo(skin,'#c2604f',.55)}" opacity=".12"/>`+
+  `<ellipse cx="${cx-halfW*.2}" cy="${top+hh*.11}" rx="${halfW*.42}" ry="${hh*.11}" fill="${light}" opacity=".1"/>`+
+  jawShadow;
+
+ /* ---- age ---- */
+ const lines=[];
+ if(o.age>32){const a=clamp((o.age-32)/42,0,.8);
+  lines.push(`<path d="M${cx-10.5} ${top+13}q10.5-3.6 21 0M${cx-9} ${top+17.4}q9-3.2 18 0" fill="none" stroke="${dark}" stroke-width="1" opacity="${.18*a}" stroke-linecap="round"/>`);}
+ if(o.age>38){const a=clamp((o.age-38)/36,0,.8);
+  lines.push(`<path d="M${cx-eyeDx-5.6} ${eyeY+2.2}q-3.4 2.2-4.8 5M${cx-eyeDx-6} ${eyeY+4.4}q-2.6 1.8-3.8 4M${cx+eyeDx+5.6} ${eyeY+2.2}q3.4 2.2 4.8 5M${cx+eyeDx+6} ${eyeY+4.4}q2.6 1.8 3.8 4" fill="none" stroke="${dark}" stroke-width=".85" opacity="${.18*a}" stroke-linecap="round"/>`);}
+ if(o.age>34){const a=clamp((o.age-34)/38,0,.7);
+  lines.push(`<path d="M${cx-halfW*.4} ${mouthY-2.6}q-2.6 4.6-.4 8.8M${cx+halfW*.4} ${mouthY-2.6}q2.6 4.6.4 8.8" fill="none" stroke="${dark}" stroke-width="1" opacity="${.2*a}" stroke-linecap="round"/>`);}
+ if(o.age>50){const a=clamp((o.age-50)/32,0,.55);
+  lines.push(`<path d="M${cx-6.4} ${chinY-5.6}q6.4 2.6 12.8 0" fill="none" stroke="${dark}" stroke-width="1.1" opacity="${.16*a}"/>`+
+   `<path d="M${cx-halfW*.72} ${eyeY+hh*.24}q-1.4 6 .6 10M${cx+halfW*.72} ${eyeY+hh*.24}q1.4 6-.6 10" fill="none" stroke="${dark}" stroke-width="1.2" opacity="${.12*a}"/>`);}
+ const ageLines=lines.join('');
+
+ /* ---- hair: a cap whose lower edge is the hairline, then the style on top ---- */
+ const hairColour=o.hair.colour, style=HAIR_STYLES[o.hair.style]||HAIR_STYLES.crop;
+ const yT=eyeY-hh*.30;
+ const yF=top+hh*.15-o.hair.recede*hh*.12;
+ const capEdge=()=>{
+  const l=cx-hw, r=cx+hw;
+  const head_=`M${l} ${yT+3}C${l} ${top-16} ${r} ${top-16} ${r} ${yT+3}`;
+  const line=o.hair.hairline;
+  if(line==='peak')return head_+`C${cx+hw*.54} ${yF+4} ${cx+4} ${yF-2} ${cx} ${yF+7}C${cx-4} ${yF-2} ${cx-hw*.54} ${yF+4} ${l} ${yT+3}Z`;
+  if(line==='recede'||o.hair.recede>.4)return head_+`C${cx+hw*.78} ${yF-6} ${cx+9} ${yF+7} ${cx} ${yF+6}C${cx-9} ${yF+7} ${cx-hw*.78} ${yF-6} ${l} ${yT+3}Z`;
+  if(line==='round')return head_+`C${cx+hw*.6} ${yF+1} ${cx-hw*.6} ${yF+1} ${l} ${yT+3}Z`;
+  return head_+`C${cx+hw*.56} ${yF+6} ${cx-hw*.56} ${yF+6} ${l} ${yT+3}Z`;
+ };
+ const capOpacity=.84+.16*o.hair.density;
+ let front='';
+ if(o.hair.style==='wrap'){
+  front=`<path d="M${cx-hw} ${browY+2}C${cx-hw-4} ${top-2} ${cx-20} ${top-14} ${cx} ${top-14}C${cx+20} ${top-14} ${cx+hw+4} ${top-2} ${cx+hw} ${browY+2}C${cx+hw-4} ${top+8} ${cx+14} ${top+2} ${cx} ${top+3}C${cx-14} ${top+2} ${cx-hw+4} ${top+8} ${cx-hw} ${browY+2}Z" fill="${lighten(cloth,.34)}"/>`+
+   `<path d="M${cx-hw} ${browY+2}C${cx-hw-4} ${top-2} ${cx-20} ${top-14} ${cx} ${top-14}C${cx+20} ${top-14} ${cx+hw+4} ${top-2} ${cx+hw} ${browY+2}" fill="none" stroke="${darken(cloth,.26)}" stroke-width="1.6" opacity=".55"/>`;
+ } else if(o.hair.style==='bald'){
+  front=`<path d="M${cx-hw*.94} ${eyeY+2}C${cx-hw*1} ${top+hh*.1} ${cx-hw*.7} ${top+2} ${cx} ${top+2}C${cx+hw*.7} ${top+2} ${cx+hw*1} ${top+hh*.1} ${cx+hw*.94} ${eyeY+2}C${cx+hw*.86} ${top+hh*.16} ${cx+hw*.4} ${top+hh*.06} ${cx} ${top+hh*.06}C${cx-hw*.4} ${top+hh*.06} ${cx-hw*.86} ${top+hh*.16} ${cx-hw*.94} ${eyeY+2}Z" fill="${hairColour}" opacity="${.16+.24*o.hair.density}"/>`;
+ } else {
+  front=`<path d="${capEdge()}" fill="${hairColour}" opacity="${capOpacity.toFixed(2)}"/>`;
+  /* a swept fringe for the side style, a short one for the crop, none for a receding line */
+  if(o.hair.style==='side')front+=`<path d="M${cx-hw*.98} ${yF+4}C${cx-hw*.3} ${yF-8} ${cx+hw*.42} ${yF-2} ${cx+hw*.72} ${yT-4}C${cx+hw*.4} ${yF+6} ${cx-hw*.1} ${yF+8} ${cx-hw*.98} ${yF+4}Z" fill="${hairColour}" opacity=".96"/>`;
+  if(o.hair.style==='curls'||o.hair.style==='afro')front+=`<g fill="${hairColour}">${[[-.78,-1,6],[-.5,-6,6.4],[-.2,-8,6.6],[.12,-8,6.4],[.44,-6,6.2],[.74,1,5.8]].map(([t,dy,r])=>`<circle cx="${cx+hw*t}" cy="${yF+dy+r*.55}" r="${r}"/>`).join('')}</g>`;
+  if(style.extra&&o.hair.style!=='wrap')front+=`<g fill="${HAIR_STROKE.has(o.hair.style)?'none':hairColour}" stroke="${hairColour}">${style.extra(cx,top,hw,hh,chinY)}</g>`;
+ }
+ const back=o.hair.style==='wrap'||typeof style.back!=='function'?'':`<g fill="${hairColour}">${style.back(cx,top,hw,hh,chinY)}</g>`;
+ /* sideburns tie the hair to the jaw */
+ const burns=o.hair.style==='bald'||o.hair.style==='wrap'||child?'':`<path d="M${cx-halfW-1} ${eyeY-6}c-1.6 4-1.4 8 .4 11h3.4c-1.8-3-2.4-7-1.8-11zm${halfW*2+2} 0c1.6 4 1.4 8-.4 11h-3.4c1.8-3 2.4-7 1.8-11z" fill="${hairColour}" opacity="${.6+.3*o.hair.density}"/>`;
+
+ /* ---- brows ---- */
+ const browW=o.brows.thickness;
+ const brow=side=>{
+  const x=cx+side*eyeDx*o.brows.gap;
+  const inner=x-side*6.4, outer=x+side*6.6, lift=-o.brows.arch*2.4, tilt=o.brows.angle*2.2*(side>0?1:-1);
+  return `<path d="M${inner} ${browY+1.2+tilt}q${side*5.4} ${-3.8-lift} ${side*12.2} ${-1+tilt*.5}" fill="none" stroke="${hairColour}" stroke-width="${(child?1.8:browW*2.05).toFixed(2)}" stroke-linecap="round" opacity="${o.gender==='Female'?.78:.9}"/>`;
+ };
+ const brows=brow(-1)+brow(1);
+
+ /* ---- eyes ---- */
+ const eye=side=>{
+  const x=cx+side*eyeDx, y=eyeY+(side>0?o.asym.dy*3:-o.asym.dy*3);
+  const w=(child?6:6.8)*o.eyes.size, hgt=(child?4.5:4.35)*o.eyes.size;
+  const tilt=o.eyes.tilt*(side>0?1:-1);
+  const inner=x-side*w, outer=x+side*w;
+  const lidTop=`M${inner} ${y+tilt*w*.55}Q${x} ${y-hgt*1.42} ${outer} ${y-tilt*w*.55}`;
+  const lidBottom=`M${outer} ${y-tilt*w*.55}Q${x} ${y+hgt*1.02} ${inner} ${y+tilt*w*.55}Z`;
+  const irisR=(child?3.15:3.1)*o.eyes.size;
+  const iris=`<circle cx="${x+side*.35}" cy="${y+.15}" r="${irisR}" fill="${o.eyes.iris}"/><circle cx="${x+side*.35}" cy="${y+.15}" r="${irisR*.5}" fill="#161210"/><circle cx="${x-1.1}" cy="${y-1.1}" r="${.85}" fill="#fff" opacity=".85"/>`;
+  const fold=o.eyes.fold>.12?`<path d="M${inner} ${y+tilt*w*.5}q${side*w*.5} ${-hgt*.5*o.eyes.fold} ${side*w*.95} ${-hgt*.1*o.eyes.fold}" fill="none" stroke="${dark}" stroke-width="1" opacity="${.16+.24*o.eyes.fold}" stroke-linecap="round"/>`:'';
+  const hood=o.eyes.hood>.25?`<path d="M${inner+side*1.2} ${y-hgt*.5}q${side*w*.85} ${-1.6*o.eyes.hood} ${side*w*1.7} ${.2}" fill="none" stroke="${dark}" stroke-width=".9" opacity="${.18+.24*o.eyes.hood}" stroke-linecap="round"/>`:'';
+  const lower=o.age>36?`<path d="M${inner+side*1.4} ${y+hgt*.6}q${side*w*.8} ${hgt*.32} ${side*w*1.5} ${-hgt*.06}" fill="none" stroke="${dark}" stroke-width=".85" opacity=".28" stroke-linecap="round"/>`:'';
+  return `<path d="${lidTop}${lidBottom}" fill="${o.eyes.sclera}"/>${iris}`+
+   `<path d="${lidTop}" fill="none" stroke="#241c19" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>`+
+   (o.gender==='Female'&&o.age>16?`<path d="${lidTop}" fill="none" stroke="#241c19" stroke-width="1" opacity=".32" stroke-linecap="round" transform="translate(0 -1.4)"/>`:'')+
+   fold+hood+lower;
+ };
+ const eyes=eye(-1)+eye(1);
+
+ /* ---- nose ---- */
+ const nw=o.nose.width*1.9, nl=o.nose.length*(hh*.115), tipY=eyeY+nl+2.6;
+ const bridgeW=(1.5+o.nose.bridge*.9).toFixed(2);
+ const nose=`<path d="M${cx-1} ${eyeY+1.6}q${-o.nose.bridge*1.7} ${nl*.52} ${-1.4} ${nl*1.02}" fill="none" stroke="${dark}" stroke-width="${(+bridgeW*.6).toFixed(2)}" stroke-linecap="round" opacity=".34"/>`+
+  `<path d="M${cx+1.1} ${eyeY+2}q${o.nose.bridge*1.5} ${nl*.5} ${1.2} ${nl*.98}" fill="none" stroke="${dark}" stroke-width="${(+bridgeW*.7).toFixed(2)}" stroke-linecap="round" opacity=".26"/>`+
+  `<path d="M${cx-.4} ${eyeY+2.4}q${o.nose.bridge*.7} ${nl*.5} .8 ${nl*.96}" fill="none" stroke="${light}" stroke-width="1.3" stroke-linecap="round" opacity=".3"/>`+
+  `<path d="M${cx-nw*1.04} ${tipY+.5}q${nw*.5} ${-2.6*o.nose.dorsal} ${nw*1.04} ${-1.5}q${nw*.54} ${-1.1} ${nw*1.04} ${1.5}" fill="${darken(skin,.16)}" opacity=".35"/>`+
+  `<path d="M${cx-nw*1.04} ${tipY+.5}q${nw*.5} ${-2.6*o.nose.dorsal} ${nw*1.04} ${-1.5}q${nw*.54} ${-1.1} ${nw*1.04} ${1.5}" fill="none" stroke="${dark}" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>`+
+  `<path d="M${cx-nw*1.02} ${tipY+1.2}q-${1.7*o.nose.nostril} -2.4 .4 -3.8M${cx+nw*1.02} ${tipY+1.2}q${1.7*o.nose.nostril} -2.4 -.4 -3.8" fill="none" stroke="${dark}" stroke-width="1.1" stroke-linecap="round" opacity=".48"/>`+
+  `<ellipse cx="${cx-nw*.54}" cy="${tipY+.6}" rx="${1*o.nose.nostril}" ry="${.66}" fill="${darken(skin,.45)}" opacity=".55"/>`+
+  `<ellipse cx="${cx+nw*.54}" cy="${tipY+.6}" rx="${1*o.nose.nostril}" ry="${.66}" fill="${darken(skin,.45)}" opacity=".55"/>`+
+  `<ellipse cx="${cx-nw*.18}" cy="${tipY-1.7}" rx="1.8" ry="1.15" fill="${light}" opacity=".26"/>`;
+
+ /* ---- mouth ---- */
+ const mw=8.8*o.mouth.width;
+ const lip=mixLip(skin);
+ const lipTop=`M${cx-mw} ${mouthY+o.mouth.corner}Q${cx-mw*.42} ${mouthY-2.3*o.mouth.upper-o.mouth.cupid*.8} ${cx} ${mouthY-1.5*o.mouth.upper+o.mouth.cupid*1.1}Q${cx+mw*.42} ${mouthY-2.3*o.mouth.upper-o.mouth.cupid*.8} ${cx+mw} ${mouthY+o.mouth.corner}`;
+ const lipBottom=`M${cx-mw} ${mouthY+o.mouth.corner}Q${cx-mw*.34} ${mouthY+2.7*o.mouth.lower} ${cx} ${mouthY+2.6*o.mouth.lower}Q${cx+mw*.34} ${mouthY+2.7*o.mouth.lower} ${cx+mw} ${mouthY+o.mouth.corner}`;
+ const mouth=child
+  ?`<path d="M${cx-mw*.78} ${mouthY}q${mw*.78} ${4.2*o.mouth.lower} ${mw*1.56} 0" fill="none" stroke="${lip}" stroke-width="2.5" stroke-linecap="round"/>`
+  :`<path d="${lipTop}Q${cx} ${mouthY+1.1*o.mouth.upper} ${cx-mw} ${mouthY+o.mouth.corner}Z" fill="${lip}" opacity=".97"/>`+
+   `<path d="${lipBottom}Q${cx} ${mouthY+1.05*o.mouth.lower} ${cx-mw} ${mouthY+o.mouth.corner}Z" fill="${lip}"/>`+
+   `<path d="M${cx-mw} ${mouthY+o.mouth.corner}Q${cx} ${mouthY+.4} ${cx+mw} ${mouthY+o.mouth.corner}" fill="none" stroke="${darken(skin,.45)}" stroke-width="1.15" stroke-linecap="round" opacity=".85"/>`+
+   `<path d="M${cx-mw*.6} ${mouthY+2.3}q${mw*.6} 1.5 ${mw*1.2} 0" fill="none" stroke="${light}" stroke-width="1.3" opacity=".2"/>`+
+   `<path d="M${cx-mw*.55} ${mouthY-1.2}q${mw*.55} -1.2 ${mw*1.1} 0" fill="none" stroke="${light}" stroke-width="1" opacity=".16"/>`;
+
+ /* ---- facial hair: the beard goes on before the mouth, the moustache after it ---- */
+ const bd=o.beard, bcol=bd.colour;
+ const beardBase=()=>{
+  if(bd.style==='none'||bd.style==='moustache')return '';
+  const op=(bd.style==='stubble'?.22:.9)*bd.density+.08;
+  if(bd.style==='chin')return `<path d="M${cx-mw*.72} ${mouthY+3.6}q${mw*.72} ${5.8} ${mw*1.44} 0q-${mw*.3} 7.4-${mw*.72} 7.8q-${mw*.42} -.4-${mw*.72} -7.8Z" fill="${bcol}" opacity="${op}"/>`;
+  if(bd.style==='goatee')return `<path d="M${cx-mw*.6} ${mouthY+5.4}q${mw*.6} ${4.6} ${mw*1.2} 0q-${mw*.2} 7.8-${mw*.6} 8.2q-${mw*.4} -.4-${mw*.6} -8.2Z" fill="${bcol}" opacity="${op}"/>`;
+  /* full beard and stubble: a band clipped to the face, so it stops at the jaw and the cheek line */
+  const lx=cx-halfW*.97, rx=cx+halfW*.97, sy=eyeY+hh*.24;
+  const top=bd.style==='stubble'?eyeY+hh*.40:mouthY-(bd.style==='beard'?hh*.16:hh*.10);
+  return `<g clip-path="url(#fc${uid})"><path d="M${lx} ${sy}C${lx-1} ${chinY-hh*.06} ${cx-halfW*.5} ${chinY+3} ${cx} ${chinY+3}C${cx+halfW*.5} ${chinY+3} ${rx+1} ${chinY-hh*.06} ${rx} ${sy}C${cx+halfW*.62} ${top} ${cx+halfW*.3} ${top+hh*.02} ${cx} ${top} C${cx-halfW*.3} ${top+hh*.02} ${cx-halfW*.62} ${top} ${lx} ${sy}Z" fill="${bcol}" opacity="${op}"/></g>`;
+ };
+ const moustache=()=>{
+  if(bd.style!=='beard'&&bd.style!=='moustache'&&bd.style!=='stubble')return '';
+  const op=(bd.style==='stubble'?.3:.94)*bd.density+.06;
+  return `<path d="M${cx-mw*.98} ${mouthY-2.9}q${mw*.98} ${-4.4} ${mw*1.96} 0q-${mw*.44} 4.2-${mw*.98} 2.8q-${mw*.5} 1.4-${mw*.98} -2.8Z" fill="${bcol}" opacity="${op}"/>`;
+ };
+
+ const specs=o.marks.glasses?`<g fill="none" stroke="#221b19" stroke-width="1.7" opacity=".88"><rect x="${cx-eyeDx-8}" y="${eyeY-6.2}" width="16" height="12" rx="4.4"/><rect x="${cx+eyeDx-8}" y="${eyeY-6.2}" width="16" height="12" rx="4.4"/><path d="M${cx-eyeDx+8} ${eyeY-1}q${eyeDx*2-16} 0 ${eyeDx*2-16} 0"/><path d="M${cx-eyeDx-8} ${eyeY-3}h-5"/><path d="M${cx+eyeDx+8} ${eyeY-3}h5"/></g>`:'';
+ const jewel=o.marks.earring?`<circle cx="${cx-halfW-1.2}" cy="${eyeY+6.4}" r="2" fill="#e6c37a"/><circle cx="${cx+halfW+1.2}" cy="${eyeY+6.4}" r="2" fill="#e6c37a"/>`:'';
+ const freckles=o.marks.freckles?`<g fill="${darken(skin,.24)}" opacity=".32">${[[-4,2],[-1,3.4],[2,2.6],[5,3.8],[-6,4.6],[7,1.6]].map(([dx,dy])=>`<circle cx="${cx+dx}" cy="${eyeY+dy+7}" r=".6"/>`).join('')}</g>`:'';
+
+ return `<defs>${defs}${faceClip}</defs>${bg}${back}${body}${neck}${ears}${head}${ageLines}${front}${burns}${brows}${eyes}${nose}${beardBase()}${mouth}${moustache()}${freckles}${specs}${jewel}`;
+}
+/* lips are the skin pushed toward a warmer red, so every population keeps its own mouth tone */
+function mixLip(skin){return mixTo(darken(skin,.06),'#b8493c',.72);}
+
+const CACHE=new Map(), CACHE_MAX=900, stats={hits:0,misses:0};
+function draw(S){
+ const k=`${S.key}|${S.gender}|${S.age}|${S.heritage}`;
+ const hit=CACHE.get(k);
+ if(hit){stats.hits++;return hit;}
+ stats.misses++;
+ const out=renderSvg(S);
+ if(CACHE.size>=CACHE_MAX)CACHE.delete(CACHE.keys().next().value);
+ CACHE.set(k,out);
+ return out;
+}
+
+/* The one function a screen should call. */
+function head(key,hints={}){
+ const S=spec(key,hints);
+ const label=`Portrait of ${hints.name?String(hints.name):'a person'}${hints.role?', '+hints.role:''}`;
+ return `<svg class="tl-avatar" viewBox="0 0 120 140" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label)}">${draw(S)}</svg>`;
+}
+/* Old name, kept because six modules and the family tree call it. */
+const avatar=o=>head(o.seed||o.id||o.name||'person',{gender:o.gender,age:o.age,name:o.name,role:o.role,nation:o.nation,skin:o.skin,heritage:o.heritage,variant:o.variant});
+
+/* Turn whatever a screen knows about a person into renderer hints. Every screen goes through
+   this, so the same person gets the same face even when one screen knows more than another. */
+function hintsFor(name,extra={}){
+ return {name,gender:extra.gender||genderOf(name),age:extra.age,nation:extra.nation,heritage:extra.heritage,skin:extra.skin,role:extra.role,variant:extra.variant};
+}
+
+/* Canonical identity keys. Screens must use these, not their own strings, or one person ends up
+   with two faces (which is exactly what the audit found in the district). */
+function keyFor(kind,id,extra=''){
+ const k=String(id==null?'':id);
+ if(!k)return '';
+ return extra?`${kind}:${k}:${extra}`:`${kind}:${k}`;
+}
+
+const api={spec,head,avatar,name,surnameOf,firstOf,genderOf,hintsFor,groups:GROUPS,cap,render:{svg:S=>`<svg class="tl-avatar" viewBox="0 0 120 140" preserveAspectRatio="xMidYMid slice">${draw(S)}</svg>`},keyFor,heritageOf,heritages:MIX,stats,clear:()=>CACHE.clear()};
 g.TLCharacters=api;
 if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);
@@ -31689,7 +32009,7 @@ function render(s,mode,ui={}){
   const dayText=day=>new Date(W.iso(day)+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const shortDay=day=>new Date(W.iso(day)+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
   const CH=g.TLCharacters;
-  const face=(name,id,age)=>CH?`<span class="tl-av" style="--av:40px">${CH.avatar({seed:'person:'+id,gender:'Male',age:age||27,name:name,role:'Footballer'})}</span>`:'';
+  const face=(name,id,age)=>CH?`<span class="tl-av" style="--av:40px">${CH.head(CH.keyFor('player',id),CH.hintsFor(name,{age:age||27,role:'Footballer'}))}</span>`:'';
   const ppl=Object.entries(s.people||{});
   const scene=l?`<article class="org-agenda"><small>DISTRICT SIGHTING　/　 ${e(l.town)} · ${e(l.place)}</small><div class="tl-person">${face(l.x.name,l.x.id,l.x.age)}<h3>${e(l.x.name)}</h3></div><p>${e(l.scene)}</p>${at&&mode==='district'?`${button('help|'+l.x.id,'Help now · '+W.money(l.cost))} ${button('promise|'+l.x.id,'Promise to return')} ${button('note|'+l.x.id,'Exchange names')}`:mode==='district'?'Visit before the end of this week.':at?`<p>You are at the ${e(l.place)}. Open the district to help now, promise to return, or exchange names.</p><button data-life="go" data-v="district">Open the district</button>`:`<p>Visit the ${e(l.place)} in ${e(l.town)} before the end of this week.</p><button data-life="go" data-v="district">Open the district</button>`}</article>`:'';
   const records=ppl.filter(([,p])=>mode!=='district'||p.status==='Promised'&&p.place===d.place).reverse().map(([id,p])=>`<article class="org-agenda"><small>${e(p.town)}　 /　 ${e(p.until&&s.day>=p.until?'Back from trial':p.status)}</small><h3>${e(p.name)}</h3>${p.log.map(([day,text])=>`<p><small>${W.date(day)}</small> · ${e(text)}</p>`).join('')}${p.status==='Promised'?`<p>Return to ${e(p.place)} by ${W.date(p.due)} · ${W.money(p.cost)}</p>${mode==='district'&&s.day<=p.due?button('keep|'+id,'Keep promise'):''}`:''}${mode!=='district'&&W.pool.some(x=>x.id===id)?`<button data-league-player="${e(id)}">Player file </button>`:''}</article>`).join('');
@@ -31742,7 +32062,7 @@ const traits=['Patient and private','Quick-witted and outspoken','Practical and 
 function details(s,p){const r=D.mulberry32(D.seedFor(s.id+':circle:'+p.id));const pick=xs=>xs[Math.floor(r()*xs.length)];return {trait:pick(traits),means:pick(['getting by','comfortably off','wealthy']),link:pick(['','', 'supporters’ chair','sports editor','civic organiser']),interest:pick(['the project','a quiet life together','the spotlight','financial security'])};}
 function portrait(s,p){
  const C=g.TLCharacters;
- if(C)return C.avatar({seed:p.avatarSeed||(s.id+':portrait:'+p.id),gender:p.gender,age:p.age,name:p.name,role:p.work});
+ if(C)return C.head(p.avatarSeed?C.keyFor('contact',p.avatarSeed):C.keyFor('contact',s.id+':'+p.id),C.hintsFor(p.name,{gender:p.gender,age:p.age,role:p.work}));
  const r=D.mulberry32(D.seedFor(s.id+':portrait:'+p.id)),pick=xs=>xs[Math.floor(r()*xs.length)],skin=pick(['#663f32','#925b42','#ba8060','#e0aa86','#f2c6ab']),hair=pick(['#291e23','#51352d','#783f31','#332b32']),hue=Math.floor(r()*360),style=Math.floor(r()*3);return `<svg viewBox="0 0 100 112" role="img" aria-label="Portrait of a local woman"><rect width="100" height="112" rx="16" fill="hsl(${hue} 26% 29%)"/><circle cx="72" cy="30" r="40" fill="#fff" opacity=".08"/><path d="M19 88Q13 17 49 15Q86 12 82 89Z" fill="${hair}"/><path d="M8 112Q11 85 40 82L61 82Q88 85 93 112" fill="hsl(${(hue+75)%360} 46% 42%)"/><path d="M41 69h18v14l-9 12-10-12Z" fill="${skin}"/><path d="M27 46Q27 22 50 23Q75 22 74 49L69 65Q59 81 49 80Q34 77 29 62Z" fill="${skin}"/><path d="${['M24 51Q18 10 55 16Q80 16 77 43Q57 42 49 27Q40 43 24 51Z','M24 52Q19 15 52 15Q85 17 76 53L65 34Q47 44 29 37Z','M23 49Q16 35 25 26Q24 15 37 15Q44 4 55 13Q71 8 74 21Q85 22 80 41Q59 40 52 29Q42 44 23 49Z'][style]}" fill="${hair}"/><g stroke="#382629" stroke-linecap="round" fill="none"><path d="M33 47q5-3 10-1m13 0q5-2 10 1M34 51q4 3 8 0m15 0q4 3 8 0"/><path d="M50 52l-2 9 4 1" opacity=".5"/><path d="M43 68q7 5 14-1" stroke="#944e4e"/></g><g fill="#f4d28a"><circle cx="28" cy="61" r="2"/><circle cx="72" cy="61" r="2"/></g></svg>`;}
 const lines={'the project':'“I’d rather see the training ground than the VIP box. What are you building?”','a quiet life together':'“Can we keep one evening for ourselves, even if the club takes off?”','the spotlight':'“If the cameras are coming, save me a place beside you.”','financial security':'“I need to know we could build a stable life. Do you have a plan beyond football?”'};
 function president(s){const c=(g.TLMeridian||require('./meridian')).countries.find(c=>c.name===s.profile.nation);if(!c)return 'the president';const key=s.id+':'+c.code,term=Math.floor((s.day+D.seedFor(key)%28)/1460),pick=(k,x)=>x[(D.seedFor(k)>>>0)%x.length];return 'President '+pick(key+term+'first',['Imani','Ari','Mara','Sena','Ren'])+' '+pick(key+term+'last',['Arden','Mensah','Soro','Varela','Novak','Bell']);}
@@ -32137,13 +32457,30 @@ const Books=g.TLBooks||require('./club-books');
 const showMoney=n=>(g.TLLuma||require('./luma')).format(n);const F=g.TLFASeason||require('./fa-season');
 const quote=(p,s)=>{const h=(g.TLPlayerMind||require('./player-intelligence')).personality(p);const base=Math.max(30,Math.round((30+Math.sqrt(p.value||0)*.65)*(1+(h.ambition-10)*.008)/5)*5);return s?(g.TLEconomy||require('./world-economy')).adjust(s,s.profile?.nation||p.nation,base,'wages'):base;};
 const request=(s,p)=>(g.TLFootballMemory||require('./football-memory')).wage(s,p,s.contracts?.[p.id]?Math.round(quote(p,s)*(1-((g.TLPlayerMind||require('./player-intelligence')).personality(p).loyalty-10)*.007)):quote(p,s));
-function representative(p){if(!p.club&&!p.professional)return null;const d=g.TLData||require('./data'),seed=d.seedFor(p.id);return ['Meridian Player Bureau','First Eleven Agency','Harbour Sports Partners','District Football Group'][seed%4];}
+/* An agent is a person, not a letterhead: every represented player has one named agent at a firm.
+   `representative` still answers with the firm, because that is what older saves store. */
+const AGENCIES=['Meridian Player Bureau','First Eleven Agency','Harbour Sports Partners','District Football Group'];
+const AGENT_FIRST=['Nadia','Stefan','Iona','Leon','Mara','Tobias','Priya','Rowan','Camille','Bashir','Ellis','Sofia'];
+const AGENT_LAST=['Vale','Keller','Rook','Dawson','Moreau','Foster','McKay','Haddad','Brandt','Soro','Lowry','Bianchi'];
+function agentOf(p){
+ if(!p||(!p.club&&!p.professional))return null;
+ const d=g.TLData||require('./data'),seed=d.seedFor(p.id);
+ const k=Math.abs(seed);
+ return {id:'agent-'+k%9973,name:AGENT_FIRST[k%AGENT_FIRST.length]+' '+AGENT_LAST[Math.floor(k/7)%AGENT_LAST.length],agency:AGENCIES[k%AGENCIES.length]};
+}
+function representative(p){const a=agentOf(p);return a?a.agency:null;}
+/* The agent's face comes from the same character engine as everyone else, keyed by the agent id. */
+function agentFace(a){
+ const CH=g.TLCharacters||(typeof require==='function'?(()=>{try{return require('./characters')}catch{return null}})():null);
+ if(!CH||!a)return '';
+ return `<span class="tl-av" style="--av:34px">${CH.head(CH.keyFor('agent',a.id),CH.hintsFor(a.name,{age:30+Math.abs(CH.keyFor('agent',a.id).length)%26,role:'Agent'}))}</span>`;
+}
 function packageFor(p,wage,mode='standard',term=730){const agent=representative(p),bonus=agent?wage*(mode==='clause'?1:3):0,fee=agent?wage*(1+(g.TLData||require('./data')).seedFor(agent)%3):0,release=mode==='clause'?Math.max(100,Math.round((p.value||0)*.9)):0;return {agent,bonus,fee,release,wage,term,commitment:wage*Math.floor(term/7)+bonus+fee};}
 function priority(p){return p.age<=23?'A route into the first team. A shorter commitment leaves room to reassess if minutes are scarce.':'Security over the length of the contract, or the freedom to move when another club meets a release price.';}
 function brief(s,p){if(!p||!s.club)throw Error('Choose a player and take charge of a club first.');(s.agentBriefs||={})[p.id]=true;}
 function leave(s,p){const i=s.plans.findIndex(x=>x.id===p?.id&&x.kind==='contractTalk');if(i<0)throw Error('No pending contract proposal.');s.plans.splice(i,1);s.mail.unshift({day:s.day,from:'Player representative',playerId:p.id,text:`You withdrew the proposal to ${p.name}. No signing costs were paid.`});}
 function offer(s,p,mode){if(s.loans?.[p?.id]||s.plans.some(e=>e.kind==='marketDeal'&&e.id===p?.id)||!s.club||s.legacy?.exit||!p||(!p.local&&!s.roster.includes(p.id))||p.club&&p.club!==s.club.name)throw Error('A registered club and an available player are required.');if(s.practice||s.leagueSession)throw Error('Finish the match first.');if(s.people?.[p.id]?.until>s.day||s.plans.some(x=>['contractTalk','reply'].includes(x.kind)&&x.id===p.id))throw Error('This player is already away or in talks.');const old=s.contracts?.[p.id];if(old&&old.end-s.day>90)throw Error('Renewal talks open in the last 90 days.');const wage=['standard','clause','pathway'].includes(mode)?request(s,p):mode==='economy'?Math.max(1,Math.floor(request(s,p)*.8)):0;const term=['standard','clause'].includes(mode)?730:365,pack=packageFor(p,wage,mode,term);if(mode==='pathway'&&p.age>23||mode==='clause'&&!pack.agent)throw Error('Those terms are not available.');if(!wage||s.fund<wage*4+pack.bonus+pack.fee)throw Error('Keep at least four weeks of the proposed wage in club funds.');s.plans.push({kind:'contractTalk',asked:request(s,p),id:p.id,due:s.day+2,...pack,mode,club:s.club.name});}
-function decision(s,event,p){if(!s.club||s.legacy?.exit||!p||event.club&&s.club.name!==event.club)return;/* Terms can arrive on the plan itself or in its pack; either way nothing is signed on NaN. */const pack=event.pack||{},num=k=>Number(event[k]??pack[k])||0;event={...event,term:num('term')||730,wage:num('wage')||request(s,p),bonus:num('bonus'),fee:num('fee'),release:num('release'),agent:event.agent??pack.agent};const mail=text=>s.mail.unshift({day:s.day,from:'Player representative',playerId:p.id,text,report:{title:p.name+' · contract decision',facts:[['Player wage',showMoney(event.wage)+' / week'],['Signing bonus',showMoney(event.bonus||0)],['Agent fee',showMoney(event.fee||0)]],body:[event.agent?'Negotiations were handled by '+event.agent+'.':'The player discussed terms directly.',priority(p)]}});if(event.wage<(event.asked??request(s,p))){mail(`${p.name} declined the shorter deal and wants ${showMoney(event.asked??request(s,p))} per week. You can submit improved terms in the player file.`);return;}if(s.fund<event.wage*4+(event.bonus||0)+(event.fee||0)){mail(`Talks with ${p.name} ended: insufficient club reserves.`);return;}if(event.mode==='pathway'){try{(g.TLFootballMemory||require('./football-memory')).create({...s,roster:[...new Set([...s.roster,p.id])],footballPromises:(s.footballPromises||=[])},p,1);}catch{mail('No agreement: a league start could not be promised on the current schedule. Offer standard terms instead.');return;}}s.fund-=(event.bonus||0)+(event.fee||0);if(event.bonus)Books.spend(s,'fees',event.bonus);if(event.fee)Books.spend(s,'agents',event.fee);const renewal=!!s.contracts?.[p.id];(s.contracts||={})[p.id]={name:p.name,club:s.club.name,agent:event.agent,release:event.release||0,wage:event.wage,end:s.day+event.term,payDay:s.day+7,arrears:0,...(renewal?{payDay:s.contracts[p.id].payDay,arrears:s.contracts[p.id].arrears}: {})};if(!s.roster.includes(p.id))s.roster.push(p.id);const yrs=Math.max(1,Math.round((s.contracts[p.id].end-s.day)/365));const text=`${p.name} ${renewal?'renewed with':'signed for'} ${s.club.name} on a ${yrs}-year deal.`;mail(text);(s.transferWire||=[]).unshift({day:s.day,id:p.id,text});s.transferWire.length=Math.min(80,s.transferWire.length);}
+function decision(s,event,p){if(!s.club||s.legacy?.exit||!p||event.club&&s.club.name!==event.club)return;/* Terms can arrive on the plan itself or in its pack; either way nothing is signed on NaN. */const pack=event.pack||{},num=k=>Number(event[k]??pack[k])||0;event={...event,term:num('term')||730,wage:num('wage')||request(s,p),bonus:num('bonus'),fee:num('fee'),release:num('release'),agent:event.agent??pack.agent};const mail=text=>s.mail.unshift({day:s.day,from:'Player representative',playerId:p.id,text,report:{title:p.name+' · contract decision',facts:[['Player wage',showMoney(event.wage)+' / week'],['Signing bonus',showMoney(event.bonus||0)],['Agent fee',showMoney(event.fee||0)]],body:[event.agent?'Negotiations were handled by '+(agentOf(p)?.name||event.agent)+' of '+event.agent+'.':'The player discussed terms directly.',priority(p)]}});if(event.wage<(event.asked??request(s,p))){mail(`${p.name} declined the shorter deal and wants ${showMoney(event.asked??request(s,p))} per week. You can submit improved terms in the player file.`);return;}if(s.fund<event.wage*4+(event.bonus||0)+(event.fee||0)){mail(`Talks with ${p.name} ended: insufficient club reserves.`);return;}if(event.mode==='pathway'){try{(g.TLFootballMemory||require('./football-memory')).create({...s,roster:[...new Set([...s.roster,p.id])],footballPromises:(s.footballPromises||=[])},p,1);}catch{mail('No agreement: a league start could not be promised on the current schedule. Offer standard terms instead.');return;}}s.fund-=(event.bonus||0)+(event.fee||0);if(event.bonus)Books.spend(s,'fees',event.bonus);if(event.fee)Books.spend(s,'agents',event.fee);const renewal=!!s.contracts?.[p.id];(s.contracts||={})[p.id]={name:p.name,club:s.club.name,agent:event.agent,release:event.release||0,wage:event.wage,end:s.day+event.term,payDay:s.day+7,arrears:0,...(renewal?{payDay:s.contracts[p.id].payDay,arrears:s.contracts[p.id].arrears}: {})};if(!s.roster.includes(p.id))s.roster.push(p.id);const yrs=Math.max(1,Math.round((s.contracts[p.id].end-s.day)/365));const text=`${p.name} ${renewal?'renewed with':'signed for'} ${s.club.name} on a ${yrs}-year deal.`;mail(text);(s.transferWire||=[]).unshift({day:s.day,id:p.id,text});s.transferWire.length=Math.min(80,s.transferWire.length);}
 function namesOf(list){const n=list.map(x=>x.name);return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n[n.length-1];}
 function morning(s){const expiring=[],leaving=[];for(const [id,c] of Object.entries(s.contracts||{})){if(c.payDay<=s.day){c.arrears+=c.wage;c.payDay=s.day+7;}const paid=Math.min(Math.max(0,s.fund),c.arrears);s.fund-=paid;c.arrears-=paid;if(paid)Books.spend(s,'wages',paid);if(c.arrears&&c.payDay===s.day+7)s.mail.unshift({day:s.day,from:'Club accountant',text:`Wages the club still owes ${c.name}: ${showMoney(c.arrears)}.`});if(c.end-s.day===90)expiring.push({id,name:c.name,end:c.end,wage:c.wage});if(c.end<=s.day||!s.roster.includes(id)){if(c.arrears)(s.wageDebts||=[]).push({name:c.name,amount:c.arrears});s.roster=s.roster.filter(x=>x!==id);delete s.contracts[id];delete (s.approached||{})[id];leaving.push({id,name:c.name});}}
 /* The secretary writes one memo a day. A letter per player only repeated itself. */
@@ -32152,7 +32489,7 @@ if(leaving.length)s.mail.unshift({day:s.day,from:'Club secretary',topic:'departu
 for(const debt of s.wageDebts||[]){const n=Math.min(Math.max(0,s.fund),debt.amount);debt.amount-=n;s.fund-=n;if(n)Books.spend(s,'wages',n);}if(s.wageDebts)s.wageDebts=s.wageDebts.filter(d=>d.amount);}
 function breakdown(pack,money){return `<dl class="report-facts">${[['Weekly wage',money(pack.wage)],['Player signing bonus',money(pack.bonus)],['Agency fee',money(pack.fee)],['Full term incl. fees',money(pack.commitment)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;}
 function day(d){const iso=g.TLManagerLife.iso(Number(d));const x=new Date(iso+'T12:00:00Z');return Number.isNaN(x.getTime())?iso:x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
-function render(s,p){if(!s.club||s.legacy?.exit||(!p.local&&!s.roster.includes(p.id))||s.loans?.[p.id])return '';const W=g.TLManagerLife,e=g.TLClubUI.esc,c=s.contracts?.[p.id],agent=representative(p),talk=s.plans.find(x=>x.kind==='contractTalk'&&x.id===p.id),btn=(mode,label)=>`<button data-life="contractOffer" data-v="${mode}|${e(p.id)}">${label}</button>`,w=request(s,p);return `<section class="rec-box"><small>${agent?e(agent):'DIRECT CONVERSATION'} · PROFESSIONAL TERMS</small><h3>${e(p.name)} · contract desk</h3>${c?`<p>${W.money(c.wage)} / week · expires ${day(c.end)}${c.release?' · release price '+W.money(c.release):''}</p>`:''}${s.agentBriefs?.[p.id]?`<p><b>Player priority:</b> ${priority(p)}</p>`:btn('ask','Ask what matters to the player')}${talk?`<p>Proposal delivered. Reply due ${day(talk.due)}.</p>${btn('leave','Withdraw without signing')}`:!c||c.end-s.day<=90?['standard','economy',...(p.age<=23?['pathway']:[]),...(agent?['clause']:[])].map(mode=>{const pack=packageFor(p,mode==='economy'?Math.max(1,Math.floor(w*.8)):w,mode,['standard','clause'].includes(mode)?730:365);return `<details open><summary>${({standard:'Two-year agreement',economy:'Counter with a lower wage',pathway:'One year · promise a league start',clause:'Counter with a release clause'})[mode]}</summary>${breakdown(pack,W.money)}<p>${mode==='pathway'?'One start in the next three available league fixtures. The club records and reviews this promise.':pack.release?'Other clubs can trigger a sale at '+W.money(pack.release)+'.':'No release clause.'} Answer in two days. Signing costs are paid only on acceptance.</p>${btn(mode,'Send proposal')}</details>`;}).join(''):''}</section>`;}
+function render(s,p){if(!s.club||s.legacy?.exit||(!p.local&&!s.roster.includes(p.id))||s.loans?.[p.id])return '';const W=g.TLManagerLife,e=g.TLClubUI.esc,c=s.contracts?.[p.id],agent=representative(p),talk=s.plans.find(x=>x.kind==='contractTalk'&&x.id===p.id),btn=(mode,label)=>`<button data-life="contractOffer" data-v="${mode}|${e(p.id)}">${label}</button>`,w=request(s,p);const ag=agentOf(p);return `<section class="rec-box"><small>${ag?`${agentFace(ag)} ${e(ag.name)} · ${e(ag.agency)}`:agent?e(agent):'DIRECT CONVERSATION'} · PROFESSIONAL TERMS</small><h3>${e(p.name)} · contract desk</h3>${c?`<p>${W.money(c.wage)} / week · expires ${day(c.end)}${c.release?' · release price '+W.money(c.release):''}</p>`:''}${s.agentBriefs?.[p.id]?`<p><b>Player priority:</b> ${priority(p)}</p>`:btn('ask','Ask what matters to the player')}${talk?`<p>Proposal delivered. Reply due ${day(talk.due)}.</p>${btn('leave','Withdraw without signing')}`:!c||c.end-s.day<=90?['standard','economy',...(p.age<=23?['pathway']:[]),...(agent?['clause']:[])].map(mode=>{const pack=packageFor(p,mode==='economy'?Math.max(1,Math.floor(w*.8)):w,mode,['standard','clause'].includes(mode)?730:365);return `<details open><summary>${({standard:'Two-year agreement',economy:'Counter with a lower wage',pathway:'One year · promise a league start',clause:'Counter with a release clause'})[mode]}</summary>${breakdown(pack,W.money)}<p>${mode==='pathway'?'One start in the next three available league fixtures. The club records and reviews this promise.':pack.release?'Other clubs can trigger a sale at '+W.money(pack.release)+'.':'No release clause.'} Answer in two days. Signing costs are paid only on acceptance.</p>${btn(mode,'Send proposal')}</details>`;}).join(''):''}</section>`;}
 /* ---- the squad you inherit already has terms ------------------------------
    An appointed manager walks into twenty-four players on existing contracts.
    The bill is a share of the club's own money, split by what each man would ask
@@ -32199,7 +32536,7 @@ function deal(s, p) {
   }
   return store[key];
 }
-const api={priority,breakdown,brief,leave,representative,packageFor,offer,decision,morning,render,quote,inherit,deal};g.TLContracts=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
+const api={priority,breakdown,brief,leave,representative,agentOf,agentFace,packageFor,offer,decision,morning,render,quote,inherit,deal};g.TLContracts=api;if(typeof module!=='undefined')module.exports=api;})(typeof window==='undefined'?globalThis:window);
 
 ;
 /* ===== transfer-market.js ===== */
@@ -32812,6 +33149,13 @@ const api={observe,matchday,beforeMatch,transfers,close,render,book,vacancies,ru
     return rows;
   }
 
+  /* A journalist is a person with a face; the initials only stand in if the engine is missing. */
+  function seatAvatar(who) {
+    const CH = g.TLCharacters;
+    if (!CH) return `<span class="pr-seat-avatar" aria-hidden="true">${e(initials(who.name))}</span>`;
+    const face = CH.head(CH.keyFor('journalist', who.id || who.name), CH.hintsFor(who.name, { nation: who.nation, role: 'Journalist' }));
+    return `<span class="pr-seat-avatar" aria-hidden="true">${face}</span>`;
+  }
   function seatedPanel(s, c) {
     const rows = panel(s, c), asking = (c.questions || [])[c.cursor || 0];
     return `<aside class="pr-panel" aria-label="The seated panel">
@@ -32820,7 +33164,7 @@ const api={observe,matchday,beforeMatch,transfers,close,render,book,vacancies,ru
         const now = asking && asking.journalistId === who.id;
         const standing = rel.score ? (rel.score > 0 ? '+' : '') + rel.score : 'new';
         return `<li class="pr-seat${now ? ' is-asking' : ''}${done ? ' is-done' : ''}">
-          <span class="pr-seat-avatar" aria-hidden="true">${e(initials(who.name))}</span>
+          ${seatAvatar(who)}
           <span class="pr-seat-copy"><b>${e(who.name)}</b><small>${e(who.publication)} · ${e(who.specialty)}</small></span>
           <span class="pr-seat-meta">${now ? 'asking now' : done ? 'answered' : open.length > 1 ? `${open.length} questions` : `question ${order}`}</span>
           <span class="pr-seat-rel" title="${rel.interactions} earlier exchange${rel.interactions === 1 ? '' : 's'} · relationship ${rel.score}">${standing}</span>
@@ -49610,7 +49954,7 @@ function openSearchResult(button,root){const target=button.dataset;if(target.sea
  else if(target.searchPage){page=target.searchPage;}
  else return false;
  closeGlobalSearch(root,true);notice='';draw();$('clubPage').scrollTop=0;$('homeTitle').focus({preventScroll:true});return true;}
-function start({navigation,closeMore}){if(!s)return false;navigation();const root=$('homeScreen'),nav=$('homeNav');nav.innerHTML=g.TLScreenHead.topbar();g.TLShellNav?.mount();root.querySelector('[data-cloud]').hidden=false;mountGlobalSearch(root);root.querySelector('.hc-help').hidden=false;$('homeMain').hidden=true;$('clubPage').hidden=false;$('homeBack').disabled=true;$('homeForward').disabled=true;root.querySelector('.tl-manager b').textContent=s.profile.name;root.querySelector('.tl-manager small').textContent=s.profile.job;root.querySelector('.tl-initials').innerHTML=avatar();
+function start({navigation,closeMore}){if(!s)return false;g.TLCurrentManager=s;navigation();const root=$('homeScreen'),nav=$('homeNav');nav.innerHTML=g.TLScreenHead.topbar();g.TLShellNav?.mount();root.querySelector('[data-cloud]').hidden=false;mountGlobalSearch(root);root.querySelector('.hc-help').hidden=false;$('homeMain').hidden=true;$('clubPage').hidden=false;$('homeBack').disabled=true;$('homeForward').disabled=true;root.querySelector('.tl-manager b').textContent=s.profile.name;root.querySelector('.tl-manager small').textContent=s.profile.job;root.querySelector('.tl-initials').innerHTML=avatar();
  const token=Math.random().toString(36),state=()=>({page,squadId,dossierView:{...dossierView},recruitment:{...recruitment},competition:{...competition},organiser:{...organiser},transferView:{...transferView},profileView:{...profileView},feedTab,atlasCode,atlasTown,atlasView,atlasContinent,worldClub,worldManager,worldManagerClub});let depth=0,furthest=0,previous=JSON.stringify(state());history.replaceState({careerId:s.id,token,depth,view:state()},'');
  const checkpoint=()=>{if(history.state?.token===token)try{sessionStorage.setItem('touchline.desk.place',JSON.stringify({token,view:{page},top:$('clubPage').scrollTop}));}catch{}};window.addEventListener('pagehide',checkpoint);document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint();});
  window.addEventListener('touchline:ladder',()=>{if(page==='career')try{draw();}catch{}});

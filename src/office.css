@@ -2180,7 +2180,7 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 #homeScreen .press-room .pr-seats{list-style:none;margin:0;padding:0}
 #homeScreen .press-room .pr-seat{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:'av copy rel' 'met met met';gap:6px 10px;align-items:center;padding:11px 15px;border-top:1px solid rgba(206,222,224,.08)}
 #homeScreen .press-room .pr-seat:first-child{border-top:0}
-#homeScreen .press-room .pr-seat-avatar{grid-area:av;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#d9bd8e,#65513c);color:#1a1214;font:800 .72rem/1 var(--ui-font-ui);border:1px solid rgba(230,244,232,.34)}
+#homeScreen .press-room .pr-seat-avatar{grid-area:av;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#d9bd8e,#65513c);color:#1a1214;font:800 .72rem/1 var(--ui-font-ui);border:1px solid rgba(230,244,232,.34);overflow:hidden}#homeScreen .press-room .pr-seat-avatar svg{width:100%;height:100%;display:block}
 #homeScreen .press-room .pr-seat-copy{grid-area:copy;display:grid;gap:2px;min-width:0}
 #homeScreen .press-room .pr-seat-copy b{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #homeScreen .press-room .pr-seat-copy small{color:var(--pr-muted);font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

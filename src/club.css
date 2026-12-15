@@ -64,7 +64,7 @@
 .cc-empty{display:grid;place-content:center;text-align:center;min-height:106px;padding:16px;color:var(--cc-soft)}.cc-empty>strong{color:var(--cc-ink);font-size:12px}.cc-empty>p{margin-top:5px}
 .cc-person{display:flex;align-items:center;gap:8px;min-width:0}.cc-person small,.cc-person strong,.cc-person .cc-muted{display:block}
 .cc-avatar{width:31px;height:35px;flex:none;display:inline-grid;place-items:center;isolation:isolate;border:1px solid #624e4e38;border-radius:4px;overflow:hidden;background:linear-gradient(151deg,#3e2d30,#291d20);color:#eaddd1;font-size:9.5px;font-weight:760;letter-spacing:.04em}
-.cc-avatar>img{width:100%;height:100%;object-fit:cover;object-position:center top}.cc-avatar-lg{width:48px;height:58px;font-size:14px}.cc-avatar-xl{width:66px;height:78px;font-size:18px}
+.cc-avatar>img{width:100%;height:100%;object-fit:cover;object-position:center top}.cc-avatar>svg.tl-avatar{display:block;width:100%;height:100%}.cc-avatar>svg.tl-face{display:block;width:100%;height:100%;object-fit:cover}.cc-avatar-lg{width:48px;height:58px;font-size:14px}.cc-avatar-xl{width:66px;height:78px;font-size:18px}
 .cc-avatar-lg img,.cc-avatar-xl img{height:100%}
 .cc-values,.cc-breakdown{display:grid;min-width:0;margin:7px 0 11px;gap:12px 10px}
 .cc-values{grid-template-columns:repeat(2,minmax(0,1fr))}

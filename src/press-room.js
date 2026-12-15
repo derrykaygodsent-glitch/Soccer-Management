@@ -56,6 +56,13 @@
     return rows;
   }
 
+  /* A journalist is a person with a face; the initials only stand in if the engine is missing. */
+  function seatAvatar(who) {
+    const CH = g.TLCharacters;
+    if (!CH) return `<span class="pr-seat-avatar" aria-hidden="true">${e(initials(who.name))}</span>`;
+    const face = CH.head(CH.keyFor('journalist', who.id || who.name), CH.hintsFor(who.name, { nation: who.nation, role: 'Journalist' }));
+    return `<span class="pr-seat-avatar" aria-hidden="true">${face}</span>`;
+  }
   function seatedPanel(s, c) {
     const rows = panel(s, c), asking = (c.questions || [])[c.cursor || 0];
     return `<aside class="pr-panel" aria-label="The seated panel">
@@ -64,7 +71,7 @@
         const now = asking && asking.journalistId === who.id;
         const standing = rel.score ? (rel.score > 0 ? '+' : '') + rel.score : 'new';
         return `<li class="pr-seat${now ? ' is-asking' : ''}${done ? ' is-done' : ''}">
-          <span class="pr-seat-avatar" aria-hidden="true">${e(initials(who.name))}</span>
+          ${seatAvatar(who)}
           <span class="pr-seat-copy"><b>${e(who.name)}</b><small>${e(who.publication)} · ${e(who.specialty)}</small></span>
           <span class="pr-seat-meta">${now ? 'asking now' : done ? 'answered' : open.length > 1 ? `${open.length} questions` : `question ${order}`}</span>
           <span class="pr-seat-rel" title="${rel.interactions} earlier exchange${rel.interactions === 1 ? '' : 's'} · relationship ${rel.score}">${standing}</span>

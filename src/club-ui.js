@@ -29,7 +29,27 @@
   const editForm = (command, id, fields, submit, description = '') => `<form class="cc-edit" data-c-form="${esc(command)}"${attr('data-c-val',id)}>${description?`<p class="cc-muted">${esc(description)}</p>`:''}${fields}<p class="cc-form-error" role="alert" hidden></p><div class="cc-actions"><button class="cc-btn cc-btn-primary" type="button" data-c-submit>${esc(submit)}</button></div></form>`;
   const stars = number => `<span class="cc-stars" role="img" aria-label="${number} out of 5 stars"><span aria-hidden="true">★★★★★</span><span aria-hidden="true" style="width:${20*number}%">★★★★★</span></span>`;
   const grade = letter => `<b class="cc-grade ${letter.startsWith('A')?'cc-good':'cc-lime'}" aria-label="Recommendation ${esc(letter)}">${esc(letter)}</b>`;
-  const avatar = (c, name, id, extra = '') => `<span class="cc-avatar ${extra}" aria-hidden="true">${c.portrait(id)?`<img src="${c.portrait(id)}" alt="" width="45" height="52">`:esc(initials(name))}</span>`;
+  /* One person, one face: the key is the person's id when a screen has one, the name when it does
+     not, and the same key is used by every other screen. */
+  const personHints = (id, name) => {
+    const CH = global.TLCharacters;
+    if (!CH) return null;
+    const p = id && C.players && C.players[id];
+    return CH.hintsFor(name, { gender: CH.genderOf(name), age: p ? p.age : undefined, nation: p && C.nation ? C.nation[p.nation] : undefined });
+  };
+  /* The manager is photographed, not drawn: the clubhouse rows show the same portrait as his own
+     file, so one man never wears two faces. */
+  const managerFace = name => {
+    const m = global.TLCurrentManager, p = m && m.profile;
+    if (!p || !p.name || p.name !== name) return '';
+    return global.TLCareerEntry && global.TLCareerEntry.portrait ? global.TLCareerEntry.portrait(p, 'head') : '';
+  };
+  const avatar = (c, name, id, extra = '') => {
+    const CH = global.TLCharacters, hints = personHints(id, name);
+    const key = CH && CH.keyFor(id ? 'person' : 'name', id || name);
+    const face = managerFace(name) || (CH && key ? CH.head(key, hints) : '');
+    return `<span class="cc-avatar ${extra}" aria-hidden="true">${face || esc(initials(name))}</span>`;
+  };
   const rank = rating => `<span class="cc-rating ${rating>=7.15?'cc-good':rating>=6.8?'cc-info':'cc-warn'}">${Number(rating).toFixed(2)}</span>`;
   const num = n => new Intl.NumberFormat('en-GB').format(n);
   const compact = H.money;
