@@ -95,8 +95,10 @@ const payload = names.map(n => ({
     fs.writeFileSync(path.join(out, r.n), buf);
     bytes += buf.length;
   }
+  /* frame: the square a thumbnail crops to; head: how much of the frame the head fills. The
+     create screen uses the second number to show every face at the same size on screen. */
   fs.writeFileSync(path.join(out, 'frames.json'),
-    JSON.stringify(Object.fromEntries(result.map(r => [r.id, r.head]))) + '\n');
+    JSON.stringify(Object.fromEntries(result.map(r => [r.id, { frame: r.head, head: r.headRatio }]))) + '\n');
 
   const sheet = result.map(r => `<figure><img src="${r.jpg}"><figcaption>${r.id} · head ${r.head.join(' ')} · ${Math.round(r.headRatio * 100)}%</figcaption></figure>`).join('');
   fs.writeFileSync('/tmp/crop-sheet.html', `<!doctype html><meta charset=utf-8><style>body{margin:0;background:#0a0a0a;color:#ccc;font:10px system-ui;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:6px}img{width:100%;display:block}figure{margin:0}figcaption{padding:2px 0}</style>${sheet}`);

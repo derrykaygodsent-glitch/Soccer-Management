@@ -17,18 +17,34 @@ function mark(size,cls=''){return `<span class="entry-mark ${cls}" style="width:
    hair with volume, a jacket with lapels and the club pin. */
 /* The manager is photographed, not drawn. Ten portraits were shot in the same studio, on the
    same light, and framed the same way, so a face is a real face at any size the game shows it. */
-let portraitTag=0;
 function portrait(p,bust,opts){
  const bank=g.TLManagerFaces,face=bank&&bank.of(p);
  if(!face)return '';
  /* The square a face owns in its own portrait (frames.json, cut with the crop). Every face is
     cut so the head sits in the same place, so a thumbnail frames every man and woman alike. */
  const frame=face.frame||[40,18,340];
- const view=bust==='head'?`${frame[0]} ${frame[1]} ${frame[2]} ${frame[2]}`:'0 0 420 560';
- /* On the create screen the bust sits inside the dressing room, so the studio behind it is
-    burned down to nothing: the light falls off the frame and only the man is left. */
- const burn=bust&&bust!=='head'?`<defs><radialGradient id="burn${++portraitTag}" cx=".5" cy=".40" r=".58"><stop offset=".26" stop-color="#0b0807" stop-opacity="0"/><stop offset=".52" stop-color="#0b0807" stop-opacity=".28"/><stop offset=".74" stop-color="#0b0807" stop-opacity=".72"/><stop offset=".92" stop-color="#0a0706" stop-opacity=".96"/><stop offset="1" stop-color="#0a0706"/></radialGradient></defs><rect width="420" height="560" fill="url(#burn${portraitTag})"/>`:'';
- return `<svg class="tl-face" viewBox="${view}" role="img" aria-label="Manager portrait"><image href="${face.src}" width="420" height="560" preserveAspectRatio="xMidYMid slice"/>${burn}</svg>`;
+ /* A thumbnail is a window on the head, not a crop of it: a 3:4 window the shape of every tile,
+    sized from how much of the photograph the head fills, so ten faces at 40px still look like ten
+    people rather than ten foreheads. */
+ let view='0 0 420 560';
+ if(bust==='head'){
+  const headPx=(Number(face.head)||0.56)*560;
+  const h=Math.min(560,Math.max(300,headPx/0.62)),w=h*0.75;
+  const cx=frame[0]+frame[2]/2,cy=frame[1]+frame[2]/2;
+  const x=Math.max(0,Math.min(420-w,cx-w/2)),y=Math.max(0,Math.min(560-h,cy-h/2));
+  view=`${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
+ }
+ /* A photograph, not a cut-out. The frame fills its box edge to edge - no fade, no vignette, no
+    soft mask - so the man reads the way he does on the contact sheet. Where the create screen puts
+    him is the screen's business, not the portrait's. */
+ return `<svg class="tl-face" viewBox="${view}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Manager portrait"><image href="${face.src}" width="420" height="560" preserveAspectRatio="xMidYMid slice"/></svg>`;
+}
+/* Portraits are cut to the same head size where the source allowed it; m4 and m5 were shot tighter
+   and cannot give the room back, so the screen shows every face at one size by scaling the card. */
+function faceScale(p){
+ const bank=g.TLManagerFaces,face=bank&&bank.of(p);
+ const head=Number(face&&face.head)||0.56;
+ return Math.max(0.7,Math.min(1.08,0.56/head));
 }
 /* Expression and age still describe the man on the form; the portrait is the face itself. */
 function expressionOf(p){
@@ -559,7 +575,7 @@ function editor(){
  paint('editor','','',`<div class="cv2">
   <div class="cv2-photo" aria-hidden="true">${art('dressing')}</div>
   <div class="cv2-shade" aria-hidden="true"></div>
-  <div class="cv2-figure" aria-hidden="true">${portrait(p,true)}</div>
+  <div class="cv2-figure" style="--k:${faceScale(p).toFixed(3)}" aria-hidden="true">${portrait(p,'bust')}</div>
   <form class="entry-form cv2-form" novalidate>
    ${cvBar(1)}
    <div class="cv2-body">
@@ -581,7 +597,7 @@ function cvMid(){
 }
 function cvLookRefresh(){const node=panel.querySelector('.cv2-look');if(node)node.innerHTML=cvLookPanel();}
 function cvFootRefresh(){const node=panel.querySelector('.cv2-foot');if(node){node.outerHTML=cvFoot();}}
-function cvFigure(){const node=panel.querySelector('.cv2-figure');if(node)node.innerHTML=portrait(p,true);}
+function cvFigure(){const node=panel.querySelector('.cv2-figure');if(!node)return;node.style.setProperty('--k',faceScale(p).toFixed(3));node.innerHTML=portrait(p,'bust');}
 function cvChange(n,v){
  if(n==='name'){p.name=v;const t=panel.querySelector('[data-cv-name]');if(t)t.textContent=v||'Unnamed manager';return;}
  if(n==='lang'){p.lang=v;return;}

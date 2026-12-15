@@ -7,7 +7,8 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, 'src', name), 'utf8');
-const frames = JSON.parse(fs.readFileSync(path.join(root, 'src', 'media', 'faces', 'frames.json'), 'utf8'));
+const cuts = JSON.parse(fs.readFileSync(path.join(root, 'src', 'media', 'faces', 'frames.json'), 'utf8'));
+const frames = Object.fromEntries(Object.entries(cuts).map(([id, cut]) => [id, cut.frame]));
 const onDisk = fs.readdirSync(path.join(root, 'src', 'media', 'faces')).filter(f => /\.jpg$/.test(f)).map(f => f.replace(/\.jpg$/, '')).sort();
 
 test('every face owns a square of its own portrait, and the bank carries it to the game', () => {
@@ -22,10 +23,27 @@ test('every face owns a square of its own portrait, and the bank carries it to t
   const built = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(built.includes(`"id":"f2","gender":"Female"`), 'the build ships the bank');
   assert.ok(built.includes('"frame":['), 'with the frame the crop measured');
+  for (const [id, cut] of Object.entries(cuts)) assert.ok(cut.head >= 0.5 && cut.head <= 0.7, `${id} records how much of its frame the head fills`);
   const entry = read('career-entry.js');
   assert.match(entry, /const frame=face\.frame\|\|\[40,18,340\]/, 'a portrait drawn by its own frame, not a fixed window for every face');
-  assert.match(entry, /bust==='head'\?`\$\{frame\[0\]\} \$\{frame\[1\]\} \$\{frame\[2\]\} \$\{frame\[2\]\}`/, 'the head view is the face’s square');
+  assert.match(entry, /const h=Math\.min\(560,Math\.max\(300,headPx\/0\.62\)\),w=h\*0\.75/, 'the thumbnail window is sized from the head, and is the shape of every tile');
   assert.match(entry, /portrait\(\{\.\.\.p,faceId:f\.id\},'bust'\)/, 'the face strip shows the whole bust, so no head is cut in the picker');
+});
+
+test('the portrait is photographed, not faded: one card, one head size, no shade or blur', () => {
+  const entry = read('career-entry.js');
+  assert.ok(!/radialGradient id="burn/.test(entry), 'the burned-in vignette is gone');
+  assert.match(entry, /function faceScale\(p\)/, 'the screen scales the photograph, not the face');
+  assert.match(entry, /0\.56\/head/, 'a face cut tighter is shown smaller so every head reads the same size');
+  assert.match(entry, /role="img" aria-label="Manager portrait"><image/, 'the portrait is one plain image');
+  const css = read('entry.css');
+  const figure = (css.match(/\.cv2-figure\{[^}]*\}/) || [''])[0];
+  assert.ok(figure, 'the create screen has one portrait card');
+  assert.match(figure, /aspect-ratio:3\/4/, 'the card is the shape of the photograph');
+  assert.match(figure, /border-radius:13px/);
+  assert.doesNotMatch(figure, /mask-image|drop-shadow|blur/, 'no mask, no shadow, no blur: the photograph shows as it was shot');
+  assert.match(css, /\.cv2-figure svg\{display:block;height:calc\(100% \* var\(--k,1\)\)/, 'the photograph scales inside a card that never changes size');
+  assert.match(entry, /<div class="cv2-figure" style="--k:\$\{faceScale\(p\)/, 'the card carries its scale');
 });
 
 test('the press room shows the manager’s face, not his initials', () => {

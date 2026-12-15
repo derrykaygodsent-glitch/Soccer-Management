@@ -1364,3 +1364,33 @@ Not done: the bank is six men and four women, because image generation is capped
 more portraits would even the set, and `m4`/`m5` were shot tighter than the rest (66% of the frame
 against 56%), so their heads still read a shade larger than the others - the frame table absorbs it in
 thumbnails, but a re-shoot would fix it properly.
+
+## 42. The portrait is a photograph again
+
+The create screen drew the manager's bust with a radial gradient burned in behind it - a fade from
+`#0b0807` at the corners to nothing at the face - plus a CSS mask on the container. The intent was to
+dissolve the studio backdrop into the dressing room. What it actually did was shade the face, soften
+its edge and leave the bust floating, half-cut, under the Appearance picker: the screen showed a photo
+that had been smudged to fit rather than a photo that fits.
+
+The portrait is now one plain `<svg><image>` with no gradient, no mask, no drop shadow and no blur.
+The create screen frames it as a card - 3:4, hard 13px corners, a hairline border - sized with
+`min(29vh, 262px)` so it never runs under the panels at 1440x900, 1280x720 or on a phone, and it sits
+at the top of the scene like a photograph pinned to the wall.
+
+Two pieces of maths keep ten different photographs looking like one set:
+
+- `frames.json` now records `head` as well as `frame` - how much of the portrait's height the head
+  fills (0.56 for most, 0.58-0.66 for the four shot tighter). `faceScale()` renders the card's
+  photograph at `0.56 / head`, clamped to 0.70-1.08, so a head that was shot larger is shown smaller.
+  The card itself never changes size: `--k` shrinks the image inside it and the studio's own backdrop
+  fills the difference, so switching faces does not make the frame jump.
+- Thumbnails no longer crop the head square into a 3:4 tile, which pushed chins to the edge on the
+  tight shots. `portrait(p,'head')` now takes a 3:4 window *centred on the head* and sized from
+  `head` so every head fills about 62% of it - the same window shape as every tile it lands in, so
+  nothing is cropped twice. The Appearance strip keeps the full bust, which is the framing the user
+  picked out of their screenshots: a clean square bust on a dark field.
+
+`test/manager-face-surfaces.test.cjs` now reads the new table shape and asserts the photo treatment:
+no `radialGradient`, no `mask-image`/`drop-shadow`/`blur` on the figure, a 3:4 card, an image that
+scales inside a fixed frame, and a thumbnail window sized from the head. Suite: 727 passing.
