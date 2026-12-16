@@ -49,7 +49,13 @@ function seed(save,page,staffTab){
 const server=createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
   if(url.pathname!=='/')return res.writeHead(404).end();
-  const save=url.searchParams.has('empty')?{...demo,club:null,roster:[],staff:[]}:demo;
+  let save=demo;
+  if(url.searchParams.has('empty'))save={...demo,club:null,roster:[],staff:[]};
+  else if(url.searchParams.has('manual')){
+    save=JSON.parse(JSON.stringify(demo));
+    save.plans=save.plans.filter(p=>p.kind!=='training');
+    Staff.act(save,'staffTrainingOwner','manager');
+  }
   const injection=`<script>(${seed})(${JSON.stringify(save).replace(/</g,'\\u003c')},${JSON.stringify(backroom?'staff':'training')},${JSON.stringify(contractsDemo?'contracts':'overview')});</script>`;
   const html=readFileSync(path.join(__dirname,'..','index.html'),'utf8').replace('<head>','<head>'+injection);
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}).end(html);
@@ -64,14 +70,14 @@ async function check(browser,url,width,height){
     await page.goto(url);
     const room=page.locator('.training-room');
     await room.getByRole('heading',{name:'Training',exact:true}).waitFor();
-    const coaching=room.getByRole('region',{name:'Coach’s log'}), practice=room.getByRole('region',{name:'Team practice'});
+    const coaching=room.getByRole('region',{name:'Staff activity'}), practice=room.getByRole('region',{name:'Team practice'});
     await coaching.getByText(/rehearsed 4-4-2 with 11 players/).waitFor();
     await coaching.getByText('Next assignment').waitFor();
     await practice.getByText('+7 pts',{exact:true}).waitFor();
-    await practice.getByText(/BOOKING SLIP/).waitFor();
+    await practice.getByText('Booked by',{exact:true}).waitFor();
     await practice.getByText('Booked',{exact:true}).waitFor();
     assert.equal(await practice.getByRole('button',{name:'Schedule practice'}).count(),0);
-    assert.deepEqual(await room.evaluate(el=>[el,...el.querySelectorAll('.tg-log,.tg-practice,.tg-effect,.tg-heading')].filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.className)),[]);
+    assert.deepEqual(await room.evaluate(el=>[el,...el.querySelectorAll('.tg-staff-work,.tg-practice,.tg-effect,.tg-heading')].filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.className)),[]);
     assert.equal(await room.locator('details[open]').count(),0);
     if(process.env.TRAINING_SCREENSHOTS)await page.screenshot({path:`${process.env.TRAINING_SCREENSHOTS}/training-${width}.png`});
     await room.locator('summary').filter({hasText:'Training staff reports'}).click();
@@ -190,6 +196,18 @@ if(process.argv.includes('--preview')){
       await empty.getByText(backroom?'Take charge of a club to appoint staff and set responsibilities.':'No training staff assigned.',{exact:true}).waitFor();
       assert.equal(await empty.getByRole('button',{name:backroom?'Appoint':'Schedule practice'}).count(),0);
       await empty.close();
+      if(!backroom){
+        const manual=await browser.newPage({viewport:{width:390,height:660},serviceWorkers:'block'});
+        await manual.goto(url+'?manual');
+        const practice=manual.getByRole('region',{name:'Team practice'});
+        await practice.getByLabel('Practice date').selectOption(String(demo.day+4));
+        assert.equal(await practice.locator('[data-practice-out]').textContent(),'0');
+        await practice.getByRole('button',{name:'Schedule practice'}).click();
+        await practice.getByText('Booked',{exact:true}).waitFor();
+        const save=await manual.evaluate(id=>JSON.parse(localStorage.getItem('touchline.careers.v2')).find(c=>c.id===id),demo.id);
+        assert.deepEqual(save.plans.filter(p=>p.kind==='training').map(p=>p.due),[demo.day+4]);
+        await manual.close();
+      }
     }catch(error){console.error(error);process.exitCode=1;}
     finally{await browser?.close();server.close();}
   });

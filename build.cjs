@@ -11,6 +11,7 @@ const css = [read('tokens.css'), read('style.css'), read('home.css'), read('club
   .replaceAll('{{LOCAL_FOUNDER}}', () => base64('media/local-founder.webp'))
   .replaceAll('{{COMMUNITY_EVENT}}', () => base64('media/community-event.webp'))
   .replaceAll('{{MARKET_RADIO}}', () => base64('media/market-radio.webp'))
+  .replaceAll('{{TRAINING_GROUND_SCENE}}', () => base64('media/training-ground-scene.webp'))
   .replaceAll('{{HOUSEHOLD}}', () => base64('media/household.jpg'))
   .replaceAll('{{OPEN_GROUND}}', () => base64('media/open-ground.jpg'))
   .replaceAll('{{ENTRY_ROOM}}', () => base64('media/entry-room.jpg'))

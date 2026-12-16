@@ -12,7 +12,7 @@ test('training page names its coaching staff, explains their practical contribut
   const s=make();O.act(s,'staffHire','3|0');const m=s.club.staffOffice.members[3];m.duty=0;m.log=[{day:7,text:'Head coach filed the first-team week plan for 11 players.',success:true}];m.lastReview=28;m.grade=120;m.reviewResult='Overperforming';
   O.act(s,'staffTrainingOwner','manager');const html=Training.render(s,[player]);
   a.match(html,/Next assignment/);
-  a.match(html,/Manager · PLANNING/);
+  a.match(html,/Plans training<\/small><b>Manager/);
   a.match(html,/Sharpness<\/dt><dd>\+6 pts/);
   a.match(html,/first-team week plan/);
   a.match(html,/Head coach/);
