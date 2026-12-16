@@ -62,18 +62,15 @@ async function check(browser,url,viewport,hasTouch) {
     const market=room.getByRole('region',{name:'Asset marketplace',exact:true});
     await market.getByLabel('Search assets').fill('studio');
     const studioCard=market.locator('article').filter({has:p.getByRole('heading',{name:'Studio apartment',exact:true})});
-    await studioCard.getByText('Price source & purchase').click();
     a.ok(await fits(market));
     await studioCard.getByRole('button',{name:/Confirm purchase/}).click();
     a.equal((await saved()).cash,before.cash-studio.price);
     a.equal((await saved()).fund,before.fund);
     const purchased=room.getByRole('region',{name:'Purchased assets',exact:true});
-    await purchased.getByText('Manage Studio apartment',{exact:true}).click();
     await purchased.getByRole('button',{name:'Move in',exact:true}).click();
     a.equal((await saved()).familyLife.home,'marketHome');
     await p.reload();
     await openAssets();
-    await purchased.getByText('Manage Studio apartment',{exact:true}).click();
     await purchased.getByText('Current home',{exact:true}).waitFor();
     await purchased.getByRole('button',{name:/Confirm sale/}).click();
     a.equal((await saved()).cash,before.cash-studio.price+Math.floor(studio.price*studio.retention));
