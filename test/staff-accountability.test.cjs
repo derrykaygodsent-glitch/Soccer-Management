@@ -10,11 +10,13 @@ const player={id:'young',name:'Kofi Mensah',pos:'CM',age:18,nation:'Ghana',club:
 
 test('training page names its coaching staff, explains their practical contribution, and shows their reports',()=>{
   const s=make();O.act(s,'staffHire','3|0');const m=s.club.staffOffice.members[3];m.duty=0;m.log=[{day:7,text:'Head coach filed the first-team week plan for 11 players.',success:true}];m.lastReview=28;m.grade=120;m.reviewResult='Overperforming';
-  const html=Training.render(s,[]);
-  a.match(html,/team-practice coaching bonus: \+0 sharpness/);
+  O.act(s,'staffTrainingOwner','manager');const html=Training.render(s,[player]);
+  a.match(html,/Next assignment/);
+  a.match(html,/Manager · PLANNING/);
+  a.match(html,/Sharpness<\/dt><dd>\+6 pts/);
   a.match(html,/first-team week plan/);
   a.match(html,/Head coach/);
-  a.match(html,/Plan the first-team week/);
+  a.match(html,/First-team tactical rehearsal/);
   a.match(html,/Overperforming/);
 });
 

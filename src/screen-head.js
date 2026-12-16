@@ -7,7 +7,7 @@
     { id: 'today', label: 'Today', items: [
       ['home', 'Overview'], ['inbox', 'Inbox'], ['day', 'Calendar']] },
     { id: 'squad', label: 'Squad', items: [
-      ['squad', 'First team'], ['tactics', 'Tactics'], ['training', 'Training'], ['planner', 'Squad planner'],
+      ['squad', 'First team'], ['tactics', 'Tactics'], ['training', 'Training'],
       ['dynamics', 'Squad dynamics'], ['medical', 'Medical'], ['development', 'Player development'],
       ['kitOffice', 'Registration & numbers'], ['contracts', 'Contracts'], ['staff', 'Staff']] },
     { id: 'club', label: 'Club', items: [
@@ -41,8 +41,7 @@
 
     squad: { go: 'tactics', label: 'Set the line-up' },
     tactics: { go: 'fixtures', label: 'Open the next match' },
-    training: { go: 'planner', label: 'Plan the week' },
-    planner: { go: 'tactics', label: 'Open tactics' },
+    training: { go: 'day', label: 'Open the calendar' },
     dynamics: { go: 'squad', label: 'Open the squad' },
     medical: { go: 'squad', label: 'Check the squad' },
     development: { go: 'training', label: 'Open training' },

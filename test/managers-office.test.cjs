@@ -69,8 +69,9 @@ test('the office names the day, the fixture and the rooms', () => {
   for (const room of ['Matchday', 'Squad', 'Club', 'World', 'Personal', 'Career', 'Relationships', 'Finance', 'Assets', 'Settings']) {
     assert.match(frame, new RegExp(`>${room}<`), `rail is missing ${room}`);
   }
-  /* every destination the old dashboard could reach is in the rail it replaces */
-  for (const id of ['home', 'inbox', 'day', 'jobs', 'squad', 'tactics', 'training', 'planner', 'dynamics', 'medical', 'development', 'kitOffice', 'contracts', 'staff',
+  assert.doesNotMatch(frame, /data-hc-open="planner"/);
+  /* core destinations remain available in the rail */
+  for (const id of ['home', 'inbox', 'day', 'jobs', 'squad', 'tactics', 'training', 'dynamics', 'medical', 'development', 'kitOffice', 'contracts', 'staff',
     'fixtures', 'league', 'vision', 'finance', 'club', 'transfers', 'bids', 'scouting', 'intelligence', 'clubPromises', 'faOffice', 'create', 'succession',
     'district', 'neighbourhood', 'people', 'social', 'atlas', 'household', 'personal', 'profile', 'legacy']) {
     assert.match(frame, new RegExp(`data-hc-open="${id}"`), `the rail cannot reach ${id}`);

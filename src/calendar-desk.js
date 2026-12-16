@@ -220,7 +220,7 @@
     }
     const base = PLAN[p.kind];
     if (!base) return ['personal', String(p.kind).replace(/([A-Z])/g, ' $1').trim(), 'Scheduled activity', 'scheduled'];
-    let sub = base[2];
+    let sub = p.kind==='training'&&p.trainingBy?.name?`Booked by ${p.trainingBy.name}`:base[2];
     const who = p.id && (s.people?.[p.id]?.name || W.pool.find(x => x.id === p.id)?.name);
     if (who) sub = who;
     else if (['application', 'decision', 'founding', 'licence', 'mandate', 'foundersMeeting', 'director'].includes(p.kind))

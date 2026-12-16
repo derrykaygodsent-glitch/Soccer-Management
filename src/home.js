@@ -11,13 +11,13 @@
   const NOTE_KEY='touchline26.2026.clubhouse.notebook', PAUSE_KEY='touchline26.2026.calendar-pause.v1';
   const nav=[
     ['Clubhouse',[['Home','home','home'],['Inbox','mail','inbox'],['Social Feed','social','social']]],
-    ['First Team',[['Squad','i-shirt','squad'],['Squad Planner','plan','planner'],['Tactics','tactics','tactics'],['Dynamics','team','dynamics'],['Training','cone','training'],['Medical Centre','medical','medical']]],
+    ['First Team',[['Squad','i-shirt','squad'],['Tactics','tactics','tactics'],['Dynamics','team','dynamics'],['Training','cone','training'],['Medical Centre','medical','medical']]],
     ['Season',[['Schedule','calendar','fixtures'],['Competitions','cup','league']]],
     ['Club Operations',[['Scouting','radar','scouting'],['Transfers','swap','transfers'],['Staff','team','staff'],['Development Centre','trend','development']]],
     ['Front Office',[['Club Info','shield','club'],['Club Vision','case','vision'],['Finances','money','finance']]]
   ];
   const routes={
-    home:['Home','home'], inbox:['Inbox','inbox','messages'], social:['Social Feed','inbox','social'], pressroom:['Press room','pressroom'], news:['News','inbox','news'], squad:['Squad','squad'], planner:['Squad Planner','planner'],
+    home:['Home','home'], inbox:['Inbox','inbox','messages'], social:['Social Feed','inbox','social'], pressroom:['Press room','pressroom'], news:['News','inbox','news'], squad:['Squad','squad'],
     dynamics:['Dynamics','dynamics'], tactics:['Tactics','tactics'], staff:['Staff','staff'], medical:['Medical Centre','medical'], training:['Training','training'],
     fixtures:['Schedule & fixtures','schedule'], league:['Competitions & league table','competitions','competitions','PD'], day:['Calendar Desk','day','today'],
     scouting:['Scouting','scouting'], transfers:['Transfers','transfers'], club:['Club information','club'], vision:['Club Vision','vision'],

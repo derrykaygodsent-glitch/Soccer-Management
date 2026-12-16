@@ -260,32 +260,6 @@
     </section>`;
   }
 
-  function formationPanel(s, list) {
-    const shape = g.TLData?.FORMATIONS?.[s.tactic] || [];
-    let xi = [];
-    try {
-      const board = g.TLMatchBoard;
-      xi = board?.lineup ? board.lineup(s.tactic, board.active(s), list).xi || [] : [];
-    } catch { xi = []; }
-    const used = new Set();
-    const slots = shape.map((q, i) => {
-      const fromBoard = xi[i]?.player;
-      const p = fromBoard && !used.has(fromBoard.id) ? fromBoard : list.find((x) => x.pos === q.role && !used.has(x.id)) || null;
-      if (p) used.add(p.id);
-      return { role: q.role, p, x: q.x, y: q.y };
-    });
-    return `<section class="sqd-panel">
-      <header class="sqd-panel-head"><h3>Current Formation</h3><b>${esc(s.tactic || '4-4-2')}</b></header>
-      <div class="sqd-pitch">
-        ${slots.slice(0, 11).map((q) => {
-          const x = 12 + (q.y ?? .5) * 76, y = 90 - (q.x ?? .5) * 78;
-          const name = (q.p?.name || q.role || '').split(' ').at(-1).slice(0, 8);
-          return `<span style="left:${x}%;top:${y}%"><b title="${esc(q.p?.name || '')}">${esc(name)}</b><small>${esc(q.role || '')}</small></span>`;
-        }).join('')}
-      </div>
-    </section>`;
-  }
-
   function seasonPanel(s) {
     let rows = [];
     try { rows = g.TLMatchesDesk.ledger(s).played || []; } catch { rows = []; }
@@ -345,11 +319,12 @@
       <div class="sqd-scene" aria-hidden="true">${art}</div>
       <div class="sqd-in">
         ${head(s, list)}
+        ${g.TLSquadDepth?.render(s,list)||''}
         ${list.length ? `<div class="sqd-main">
           <section class="sqd-list" aria-label="First team roster">${table(s, shown, captain)}</section>
           ${card(s, picked, captain)}
         </div>
-        <div class="sqd-foot">${teamPanel(list)}${formationPanel(s, list)}${seasonPanel(s)}${nextPanel(s)}</div>`
+        <div class="sqd-foot">${teamPanel(list)}${seasonPanel(s)}${nextPanel(s)}</div>`
           : `<div class="sqd-empty sqd-empty-wide"><b>The first shirt is still open.</b><p>Invite a player from scouting and the register will fill in here.</p>
              <button type="button" class="sqd-btn" data-hc-open="scouting">Open scouting</button></div>`}
       </div>

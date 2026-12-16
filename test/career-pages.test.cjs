@@ -80,7 +80,7 @@ test('training plan shows the scheduled session and season workload totals',()=>
   const html=g.TLTrainingRoom.render(career,pool);
   a.match(html,/Team practice/);
   a.match(html,/Season training record/);
-  a.match(html,/Team sessions/);
+  a.match(html,/Player sessions/);
   a.match(html,/>10<\/dd>/);
 });
 test('player development shows individual potential estimates, specific attribute movement, coach sessions and minutes', () => {

@@ -120,13 +120,12 @@ test('the opened player shows his file, his terms and his movement', () => {
   assert.match(attributes, /data-band=/);
 });
 
-test('the four facts under the roster read the career, not a script', () => {
+test('the facts under the roster read the career, not a script', () => {
   const html = render();
   assert.match(html, /Team Overview/);
   assert.match(html, /Average Rating/);
   assert.match(html, /Squad Size/);
-  assert.match(html, /Current Formation/);
-  assert.match(html, /4-4-2/);
+  assert.doesNotMatch(html, /Current Formation|Squad Planner/);
   assert.match(html, /Season Summary/);
   assert.match(html, /Matches Played/);
   assert.match(html, /Next 3 Matches/);

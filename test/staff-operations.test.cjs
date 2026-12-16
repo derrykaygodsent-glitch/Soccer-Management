@@ -13,8 +13,8 @@ test('the backroom has specialist departments beyond three posts and renders rec
   a.equal(s.staff.length,5);
   a.equal(O.roles.length,16);
   for(const role of ['Head coach','Tactical coach','Goalkeeping coach','Fitness coach','Youth development coach','Sports scientist','Chief scout','First-team scout','Recruitment analyst','Director of football','Contract negotiator','Performance analyst','Academy manager'])a.ok(html.toLowerCase().includes(role.toLowerCase()),`missing ${role}`);
-  a.match(html,/No fixed three-person cap/);
-  a.match(html,/MONTHLY TARGET/);
+  a.match(html,/Open position/);
+  a.match(html,/Monthly target/);
   a.match(html,/Weekly responsibility/);
 });
 

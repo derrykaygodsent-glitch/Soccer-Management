@@ -45,6 +45,7 @@
       };
     }
     function go(page, tab = '', id = '', replace = false) {
+      if(page==='planner')page='squad';
       const view = views[page];
       if (page!=='home' && !view) return;
       const target = { page, tab:view?(tabsOf(view).some(([t])=>t===tab)?tab:tabsOf(view)[0]?.[0]||''):'', id:String(id||'') };

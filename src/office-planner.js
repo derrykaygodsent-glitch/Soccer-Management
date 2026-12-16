@@ -25,7 +25,6 @@
     transfers: "Transfer market",
     medical: "Medical review",
     development: "Player development",
-    planner: "Squad selection",
     dynamics: "Dressing room",
     league: "Competition briefing",
     clubPromises: "Review promises",
@@ -65,6 +64,8 @@
     ];
   }
   function option(id) {
+    // Existing diary bookings remain valid, but the retired page is not offered.
+    if(id==="planner")return {...option("squad"),id,label:"Squad selection"};
     return choices().find((x) => x.id === id);
   }
   // Desks can be used where you are. Carry the last physical location through

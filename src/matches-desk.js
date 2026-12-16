@@ -23,7 +23,7 @@
   function ledger(s){
     const club=s.club?.name, out={played:[],ahead:[]};
     if(!club)return out;
-    const key=[s.id,club,s.day,Object.keys(s.leagueScores||{}).length,JSON.stringify(s.cupScores||{}).length,(s.friendlyHistory||[]).length].join('|');
+    const key=[s.id,club,s.day,Object.keys(s.leagueScores||{}).length,JSON.stringify(s.cupScores||{}).length,(s.friendlyHistory||[]).length,JSON.stringify(s.friendly||null)].join('|');
     if(memo.has(key))return memo.get(key);
     const seen=new Set();
     const add=row=>{

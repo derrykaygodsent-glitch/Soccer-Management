@@ -7,12 +7,12 @@ const sources = fs.readdirSync(path.resolve('src'))
   .filter(name => name.endsWith('.js') || name.endsWith('.html'))
   .map(name => path.resolve('src', name));
 
-test('game disclosures render expanded by default, except secondary match checks', () => {
+test('game disclosures render expanded by default, except secondary checks and work histories', () => {
   for (const file of [...sources, path.resolve('index.html')]) {
     const text = fs.readFileSync(file, 'utf8');
     for (const match of text.matchAll(/<details\b[^>]*>/g)) {
       // Match Centre shows flagged checks first; the remaining checks stay one tap away.
-      if (match[0] === '<details class="match-prep-other">') continue;
+      if (['<details class="match-prep-other">','<details class="tg-history">','<details class="brm-earlier-reviews">','<details class="brm-recent-assignments">'].includes(match[0])) continue;
       assert.match(match[0], /(?:^|\s)open(?:\s|>)/, `${path.basename(file)} has a collapsed disclosure: ${match[0]}`);
     }
     assert.doesNotMatch(text, /i-arrow|hc-i-chevron|[\u2190-\u21ff‹›➜➤⟶▶▸►⮕]/, `${path.basename(file)} contains a directional arrow icon`);
