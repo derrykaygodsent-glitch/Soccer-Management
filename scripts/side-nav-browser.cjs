@@ -30,6 +30,7 @@ async function check(browser, url, viewport, hasTouch) {
     const footballTab = page.getByRole('button', {name:'Football', exact:true});
     const lifeTab = page.getByRole('button', {name:'Social & Life', exact:true});
     const room = page.locator('#clubPage');
+    const quick = page.getByRole('navigation', {name:'Quick links', exact:true});
     const at = id => page.waitForFunction(page => document.getElementById('homeScreen').dataset.mofPage === page, id);
     const open = nav => page.waitForFunction(id => {
       const rail = document.getElementById(id);
@@ -43,6 +44,8 @@ async function check(browser, url, viewport, hasTouch) {
     await room.locator('.mof-home').waitFor();
     assert.ok(await closed(footballTab) && await closed(lifeTab));
     assert.ok((await footballTab.boundingBox()).x < (await lifeTab.boundingBox()).x);
+    assert.ok(await quick.isVisible());
+    assert.equal(await quick.getByRole('button', {name:'Overview', exact:true}).getAttribute('aria-current'), 'page');
 
     if (!hasTouch) {
       const initial = await geometry();
@@ -50,7 +53,8 @@ async function check(browser, url, viewport, hasTouch) {
       await open(football);
       assert.ok(await closed(lifeTab));
       const left = await football.boundingBox();
-      assert.ok(left.x >= 0 && left.x < 30);
+      assert.ok(left.x >= 0 && left.x < 30 && left.height <= viewport.height * .56);
+      assert.ok(left.y + left.height < (await footballTab.boundingBox()).y);
       await page.mouse.move(left.x + 60, left.y + 30);
       assert.ok(await football.getByRole('button', {name:'Tactics', exact:true}).isVisible());
       assert.ok(await football.getByRole('button', {name:'Matches', exact:true}).isVisible());
@@ -68,14 +72,19 @@ async function check(browser, url, viewport, hasTouch) {
       await page.mouse.move(1, viewport.height / 2);
       await open(football);
       await football.getByRole('button', {name:'Lock Football panel'}).click();
-      await football.getByRole('button', {name:'Tactics', exact:true}).click();
+      await quick.getByRole('button', {name:'Tactics', exact:true}).click();
       await at('tactics');
       await open(football);
       await open(life);
       assert.equal(await football.getByRole('button', {name:'Tactics', exact:true}).getAttribute('aria-current'), 'page');
       assert.ok(await room.locator('.fm-tactics-workspace').isVisible());
       const [, pinnedLeft, pinnedRight] = await geometry();
-      assert.ok(pinnedLeft > 230 && pinnedRight > 230);
+      assert.ok(pinnedLeft <= 32 && pinnedRight <= 32);
+      assert.equal(await quick.getByRole('button', {name:'Tactics', exact:true}).getAttribute('aria-current'), 'page');
+      const quickBounds = await quick.boundingBox();
+      const roomBounds = await room.boundingBox();
+      const roomTopPadding = await room.evaluate(el => parseFloat(getComputedStyle(el).paddingTop));
+      assert.ok(roomBounds.y + roomTopPadding >= quickBounds.y + quickBounds.height);
       await page.reload();
       await open(football);
       await open(life);
@@ -110,6 +119,9 @@ async function check(browser, url, viewport, hasTouch) {
       await life.getByRole('button', {name:'Household', exact:true}).tap();
       await at('household');
       assert.ok(await closed(lifeTab));
+      await quick.getByRole('button', {name:'Matches', exact:true}).tap();
+      await at('fixtures');
+      assert.equal(await quick.getByRole('button', {name:'Matches', exact:true}).getAttribute('aria-current'), 'page');
       await footballTab.tap();
       await football.getByRole('button', {name:'Tactics', exact:true}).tap();
       await at('tactics');

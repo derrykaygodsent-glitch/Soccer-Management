@@ -84,7 +84,7 @@ test('the bar tucks on room pages and comes back from the top edge', () => {
   assert.match(css, /#homeScreen\.mof-on:not\(\[data-mof-page="home"\]\) \.mof-frame \.mof-top \{[^}]*transform: translateY\(-100%\)/);
   assert.match(css, /\.mof-frame\.is-top-open \.mof-top \{/);
   /* the page gets the room back */
-  assert.match(css, /#homeScreen\.mof-on:not\(\[data-mof-page="home"\]\) #clubPage \{ padding-top: 16px !important; \}/);
+  assert.match(css, /#homeScreen\.mof-on:not\(\[data-mof-page="home"\]\) #clubPage \{ padding-top: calc\(16px \+ var\(--mof-quick-height\)\) !important; \}/);
   /* narrow windows keep the bar */
   assert.match(css, /@media \(max-width: 900px\) \{\s*\.mof-frame \.mof-shelf \{ display: none; \}/);
 });
@@ -102,6 +102,16 @@ test('the two side panels contain direct destinations and independent locks', ()
   assert.doesNotMatch(life, /data-hc-open="tactics"/);
   assert.equal((frame.match(/data-rail-lock/g) || []).length, 2);
   assert.doesNotMatch(frame, /data-rail-(group|view|root)/);
+});
+
+test('quick links lead directly to common football and life destinations', () => {
+  const frame = office.chrome(career(), 'tactics');
+  const quick = frame.match(/<nav class="mof-quick"[^>]*>(.*?)<\/nav>/)?.[1];
+  assert.ok(quick);
+  assert.match(quick, /data-hc-open="tactics" aria-current="page"/);
+  for (const id of ['home', 'fixtures', 'transfers', 'household', 'people', 'social']) {
+    assert.match(quick, new RegExp(`data-hc-open="${id}"`));
+  }
 });
 
 test('money is written in luma, never with a currency glyph', () => {
