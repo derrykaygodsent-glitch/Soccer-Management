@@ -66,7 +66,7 @@ test('the office names the day, the fixture and the rooms', () => {
   assert.match(frame, /^<div class="mof-shelf" aria-hidden="true"><\/div><header class="mof-top">/);
   assert.match(frame, /TOUCHLINE <em>26<\/em>/);
   assert.match(frame, /Touchline News/);
-  for (const room of ['Today', 'Squad', 'Club', 'World', 'Life', 'Career', 'Relationships', 'Finance', 'Assets', 'Settings']) {
+  for (const room of ['Matchday', 'Squad', 'Club', 'World', 'Personal', 'Career', 'Relationships', 'Finance', 'Assets', 'Settings']) {
     assert.match(frame, new RegExp(`>${room}<`), `rail is missing ${room}`);
   }
   /* every destination the old dashboard could reach is in the rail it replaces */
@@ -96,6 +96,7 @@ test('the two side panels contain direct destinations and independent locks', ()
   assert.match(football, /aria-expanded="false" aria-controls="mofRail-football"[^>]*>.*<span>Football<\/span>/);
   assert.match(football, /<nav[^>]+id="mofRail-football"[^>]+inert>/);
   assert.match(football, /<h3>Squad<\/h3>.*data-hc-open="tactics" aria-current="page"/);
+  assert.match(football, /<h3>Matchday<\/h3>(?:(?!<h3>).)*data-hc-open="fixtures"/);
   assert.doesNotMatch(football, /data-hc-open="(life|people)"/);
   assert.match(life, /aria-expanded="false" aria-controls="mofRail-life"[^>]*>.*<span>Social &amp; Life<\/span>/);
   assert.match(life, /<h3>Relationships<\/h3>.*data-hc-open="people"/);

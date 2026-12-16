@@ -53,12 +53,28 @@ async function check(browser, url, viewport, hasTouch) {
       await open(football);
       assert.ok(await closed(lifeTab));
       const left = await football.boundingBox();
-      assert.ok(left.x >= 0 && left.x < 30 && left.height <= viewport.height * .56);
+      assert.ok(left.x >= 0 && left.x < 30 && left.height <= viewport.height * .69);
       assert.ok(left.y + left.height < (await footballTab.boundingBox()).y);
       await page.mouse.move(left.x + 60, left.y + 30);
       assert.ok(await football.getByRole('button', {name:'Tactics', exact:true}).isVisible());
       assert.ok(await football.getByRole('button', {name:'Matches', exact:true}).isVisible());
       assert.deepEqual(await geometry(), initial);
+      await page.mouse.move(viewport.width / 2, viewport.height / 2);
+      await page.waitForFunction(() => document.getElementById('mofRail-football').inert);
+      // Hover peeks; clicking the actual corner button keeps the menu open off-hover.
+      await footballTab.click();
+      await open(football);
+      await page.mouse.move(viewport.width / 2, viewport.height / 2);
+      await page.waitForTimeout(400);
+      assert.ok(!(await closed(footballTab)));
+      await footballTab.click();
+      assert.ok(await closed(footballTab));
+      const tab = await footballTab.boundingBox();
+      await page.mouse.move(tab.x + 5, tab.y + 5);
+      assert.ok(await closed(footballTab));
+      await page.mouse.move(viewport.width / 2, viewport.height / 2);
+      await footballTab.hover();
+      await open(football);
       await page.mouse.move(viewport.width / 2, viewport.height / 2);
       await page.waitForFunction(() => document.getElementById('mofRail-football').inert);
       await page.mouse.move(viewport.width - 1, viewport.height / 2);
@@ -107,10 +123,14 @@ async function check(browser, url, viewport, hasTouch) {
     } else {
       await footballTab.tap();
       await open(football);
+      await footballTab.tap();
+      assert.ok(await closed(footballTab));
+      await footballTab.tap();
+      await open(football);
       assert.ok(await closed(lifeTab));
       await lifeTab.tap();
       await open(life);
-      assert.ok(await closed(footballTab));
+      assert.equal(await closed(footballTab), viewport.width <= 900);
       if (viewport.width <= 900) {
         assert.equal(await life.getByRole('button', {name:'Lock Social & Life panel'}).count(), 0);
         const topBar = await page.locator('.mof-frame .mof-top').evaluate(el => [el.clientWidth, el.scrollWidth]);
@@ -122,6 +142,7 @@ async function check(browser, url, viewport, hasTouch) {
       await quick.getByRole('button', {name:'Matches', exact:true}).tap();
       await at('fixtures');
       assert.equal(await quick.getByRole('button', {name:'Matches', exact:true}).getAttribute('aria-current'), 'page');
+      if (viewport.width <= 720) assert.ok(await quick.evaluate(el => el.scrollWidth === el.clientWidth && el.scrollHeight === el.clientHeight));
       await footballTab.tap();
       await football.getByRole('button', {name:'Tactics', exact:true}).tap();
       await at('tactics');

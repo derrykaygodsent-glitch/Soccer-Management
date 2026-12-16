@@ -387,13 +387,13 @@
   };
   const QUICK = {
     football: [['home', 'Overview'], ['tactics', 'Tactics'], ['fixtures', 'Matches'], ['transfers', 'Transfers']],
-    life: [['household', 'Household'], ['people', 'People & promises'], ['social', 'News & social']]
+    life: [['household', 'Household'], ['people', 'People & Promises'], ['social', 'News & Social']]
   };
   const SIDES = Object.keys(PANELS);
   const LOCKS_KEY = 'touchline.side-panels.v1';
   const restoredLocks = (() => { try { return JSON.parse(g.localStorage.getItem(LOCKS_KEY)) || []; } catch { return []; } })();
   const panels = Object.fromEntries(SIDES.map(side => [side, {
-    mode: '', locked: Array.isArray(restoredLocks) && restoredLocks.includes(side), timer: 0
+    mode: '', locked: Array.isArray(restoredLocks) && restoredLocks.includes(side), timer: 0, suppressPeek: false
   }]));
 
   function railInner(s, page, side) {
@@ -403,8 +403,15 @@
     const entries = PANELS[side].groups.map(id => hubs.find(hub => hub.id === id)).filter(Boolean);
     const grouped = entries.filter(hub => hub.items.length > 1);
     const direct = entries.filter(hub => hub.items.length === 1).map(hub => link(hub.items[0][0], hub.label));
-    return grouped.map(hub => `<div class="mof-rail-group"><h3>${esc(hub.label)}</h3>${hub.items.map(([id, label]) => link(id, label)).join('')}</div>`).join('') +
-      `<div class="mof-rail-group"><h3>${side === 'life' ? 'Game' : 'Club office'}</h3>${direct.join('')}
+    const matchRoutes = new Set(['fixtures', 'league']);
+    const matchLinks = entries.find(hub => hub.id === 'club')?.items.filter(([id]) => matchRoutes.has(id)) || [];
+    return grouped.map(hub => {
+      const label = { today: 'Matchday', life: 'Personal' }[hub.id] || hub.label;
+      const items = hub.id === 'today' ? [...hub.items, ...matchLinks]
+        : hub.id === 'club' ? hub.items.filter(([id]) => !matchRoutes.has(id)) : hub.items;
+      return `<div class="mof-rail-group"><h3>${esc(label)}</h3>${items.map(([id, label]) => link(id, label)).join('')}</div>`;
+    }).join('') +
+      `<div class="mof-rail-group"><h3>${side === 'life' ? 'Other' : 'Club office'}</h3>${direct.join('')}
         ${side === 'life' ? `<button type="button" class="mof-rail-go" data-cloud>Cloud saves</button>
           <button type="button" class="mof-rail-go" data-fullscreen>Full screen</button>
           <button type="button" class="mof-rail-go" data-rail-main-menu>Main menu</button>` : ''}</div>`;
@@ -547,9 +554,15 @@
     try { g.localStorage.setItem(LOCKS_KEY, JSON.stringify(SIDES.filter(id => panels[id].locked))); } catch { /* optional preference */ }
   }
 
+  function hidePanel(side, restore = false) {
+    // A click must stay closed even if the mouse is still over the hover target.
+    panels[side].suppressPeek = Boolean(frame()?.querySelector(`[data-panel-side="${side}"]:hover`));
+    setPanel(side, '', {restore});
+  }
+
   function dismissPanel(side, restore = false) {
     if (desktopRail() && panels[side].locked) lockPanel(side, false);
-    setPanel(side, '', {restore});
+    hidePanel(side, restore);
   }
 
   function onFrame(event) {
@@ -558,16 +571,16 @@
     if (side && hit.closest('[data-rail-toggle]')) {
       if ((desktopRail() && panels[side].locked) || panels[side].mode === 'open') dismissPanel(side, true);
       else {
-        for (const other of SIDES) if (other !== side) setPanel(other, '');
-        const mouse = desktopRail() && event.pointerType === 'mouse' && event.detail !== 0;
-        setPanel(side, mouse ? 'peek' : 'open', {focus: event.detail === 0});
+        if (!desktopRail()) for (const other of SIDES) if (other !== side) setPanel(other, '');
+        setPanel(side, 'open', {focus: event.detail === 0});
       }
       return;
     }
     if (side && hit.closest('[data-rail-lock]')) {
       const locked = !panels[side].locked;
       lockPanel(side, locked);
-      setPanel(side, '', {restore: !locked});
+      if (locked) setPanel(side, '');
+      else hidePanel(side, true);
       return;
     }
     if (side && hit.closest('[data-rail-close]')) { dismissPanel(side, true); return; }
@@ -596,8 +609,10 @@
     const panel = panels[side];
     if (event.type === 'pointermove') {
       clearTimeout(panel.timer);
-      if (!panel.locked && !panel.mode) setPanel(side, 'peek');
-    } else if (zone !== panelZone(event.relatedTarget) && panel.mode === 'peek') {
+      if (!panel.suppressPeek && !panel.locked && !panel.mode) setPanel(side, 'peek');
+    } else if (zone !== panelZone(event.relatedTarget)) {
+      panel.suppressPeek = false;
+      if (panel.mode !== 'peek') return;
       clearTimeout(panel.timer);
       panel.timer = setTimeout(() => {
         const focused = document.activeElement;
@@ -612,10 +627,10 @@
     if (!box || box.closest('[hidden]')) return;
     if (event.type === 'keydown' && event.key === 'Escape') {
       const focused = panelZone(document.activeElement)?.dataset.panelSide;
-      if (focused && panels[focused].mode) setPanel(focused, '', {restore: true});
-      for (const side of SIDES) if (panels[side].mode) setPanel(side, '');
-    } else if (event.type === 'pointerdown') {
-      for (const side of SIDES) if (panels[side].mode && panelZone(event.target)?.dataset.panelSide !== side) setPanel(side, '');
+      if (focused && panels[focused].mode) hidePanel(focused, true);
+      for (const side of SIDES) if (panels[side].mode) hidePanel(side);
+    } else if (event.type === 'pointerdown' && !panelZone(event.target)) {
+      for (const side of SIDES) if (panels[side].mode) hidePanel(side);
     }
   }
 
@@ -681,6 +696,7 @@
     box.innerHTML = chrome(s, page);
     box.querySelector('.mof-quick').scrollLeft = quickScroll;
     SIDES.forEach((side, index) => {
+      panels[side].suppressPeek = false;
       setPanel(side, '');
       if (panels[side].locked && desktopRail()) box.querySelector(`[data-panel-side="${side}"] .mof-rail-list`).scrollTop = positions[index];
     });

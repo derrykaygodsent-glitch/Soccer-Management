@@ -672,28 +672,28 @@
 .mof-quick {
   position: absolute;
   z-index: 4;
-  inset: var(--mof-quick-top) 12px auto;
+  inset: var(--mof-quick-top) 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   height: var(--mof-quick-height);
-  padding: 3px 6px;
+  padding: 3px 14px;
   overflow: auto hidden;
   scrollbar-width: thin;
   scrollbar-color: #ffffff42 transparent;
-  background: #20191e;
-  border: 1px solid var(--mof-line);
-  border-radius: 10px;
+  background: #201b20;
+  border-bottom: 1px solid var(--mof-line);
   pointer-events: auto;
 }
-.mof-quick-group { display: flex; flex: none; align-items: center; gap: 3px; }
+.mof-quick-group { display: flex; flex: none; align-items: center; gap: 6px; }
 .mof-quick-group[data-quick-side="football"] { --mof-quick-accent: #ffd19a; }
 .mof-quick-group[data-quick-side="life"] { --mof-quick-accent: #e5bcf2; }
 .mof-quick button {
   min-height: 32px;
-  padding: 5px 10px;
-  border: 1px solid transparent;
+  padding: 4px 8px;
+  border: 1px solid var(--mof-line);
+  background: #292128;
   border-radius: 6px;
   color: var(--mof-ink);
   font: 650 13px/1 var(--ui-font-ui);
@@ -739,8 +739,8 @@
   bottom: 52px;
   display: flex;
   flex-direction: column;
-  width: min(390px, calc(100vw - 24px));
-  max-height: min(55dvh, 450px, calc(100% - 52px));
+  width: min(38vw, 375px);
+  max-height: min(68dvh, 540px, calc(100% - 52px));
   overflow: hidden;
   padding: 8px;
   visibility: hidden;
@@ -762,7 +762,7 @@
     content: "";
     position: absolute;
     bottom: 0;
-    height: min(100%, 55dvh);
+    height: min(100%, 68dvh);
     width: 8px;
     pointer-events: auto;
   }
@@ -772,13 +772,20 @@
 @media (max-width: 900px) {
   #homeScreen.mof-on .mof-frame { --mof-quick-top: 58px; }
   #homeScreen.mof-on { --mof-quick-height: 49px; }
-  .mof-quick { inset-inline: 8px; }
+  .mof-quick { padding-inline: 8px; }
+  .mof-rail { width: min(375px, calc(100vw - 24px)); }
   .mof-quick button { min-height: 38px; }
-  .mof-panel-side { top: 109px; }
+  .mof-panel-side { top: calc(60px + var(--mof-quick-height)); }
   .mof-panel-side .mof-rail-lock { display: none; }
 }
 @media (max-width: 720px) {
   .mof-frame { --mof-tab-bottom: calc(var(--ui-tap) + 16px + env(safe-area-inset-bottom)); }
+  #homeScreen.mof-on { --mof-quick-height: 86px; }
+  .mof-quick { display: grid; align-content: center; gap: 4px; grid-template-columns: minmax(0, 1fr); }
+  .mof-quick-group { display: grid; }
+  .mof-quick-group[data-quick-side="football"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mof-quick-group[data-quick-side="life"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mof-quick button { min-height: 36px; padding: 3px 2px; font-size: 12px; line-height: 1.1; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mof-rail { transition: none; }
