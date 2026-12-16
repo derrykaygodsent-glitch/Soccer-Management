@@ -321,7 +321,7 @@
 .rlh-kid-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 
 /* ---- page mount ---- */
-#homeScreen.mof-on[data-mof-page="relationships"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="relationships"] #clubPage { padding: 70px 18px 56px 30px; }
 #homeScreen.mof-on[data-mof-page="relationships"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
 #homeScreen.mof-on[data-mof-page="relationships"] #clubPage .arrival-brief,
 #homeScreen.mof-on[data-mof-page="relationships"] #clubPage .desk-alert,

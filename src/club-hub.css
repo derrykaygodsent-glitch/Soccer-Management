@@ -342,7 +342,7 @@
 .chb-table tbody tr { border-bottom: 1px solid rgba(255, 236, 220, .05); }
 
 /* the room brings its own header */
-#homeScreen.mof-on[data-mof-page="club"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="club"] #clubPage { padding: 70px 18px 56px 30px; }
 #homeScreen.mof-on[data-mof-page="club"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
 #homeScreen.mof-on[data-mof-page="club"] #clubPage .arrival-brief,
 #homeScreen.mof-on[data-mof-page="club"] #clubPage .desk-alert,

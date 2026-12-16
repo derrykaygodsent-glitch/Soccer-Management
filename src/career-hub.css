@@ -454,7 +454,7 @@
 .crh-seasons li small { font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); text-align: right; }
 
 /* ---- page mount ---- */
-#homeScreen.mof-on[data-mof-page="career"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="career"] #clubPage { padding: 70px 18px 56px 30px; }
 #homeScreen.mof-on[data-mof-page="career"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
 #homeScreen.mof-on[data-mof-page="career"] #clubPage .arrival-brief,
 #homeScreen.mof-on[data-mof-page="career"] #clubPage .desk-alert,

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="61819f27d2aeeebf83b8">
+  <meta name="tl-build" content="ae7a7ad7c79a7768e7dd">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -10225,7 +10225,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   flex: 1 1 auto;
   height: auto;
   min-height: 0;
-  padding: 80px 20px 76px 220px;
+  padding: 80px 20px 76px 30px;
   overflow: auto;
 }
 /* the overview owns the whole canvas: its own body scrolls, the scene sits still behind it */
@@ -10417,36 +10417,27 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 
 /* ---------- the rail ---------- */
 .mof-rail {
-  position: absolute;
-  top: 88px;
-  left: 26px;
-  z-index: 3;
-  width: 174px;
-  padding: 9px;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
   border: 1px solid rgba(255, 236, 220, .1);
   border-radius: 16px;
-  background: rgba(11, 7, 9, .72);
+  background: rgba(18, 11, 14, .97);
   backdrop-filter: blur(16px) saturate(1.1);
   box-shadow: 0 24px 60px rgba(0, 0, 0, .34);
 }
-.mof-rail-item { position: relative; }
 .mof-rail-go {
   display: flex;
   align-items: center;
   gap: 12px;
   width: 100%;
-  height: 50px;
-  padding: 0 13px;
-  border-radius: 11px;
-  font: 600 14.5px/1 var(--ui-font-ui);
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: left;
+  font: 650 16px/1.2 var(--ui-font-ui);
   color: var(--mof-ink);
   transition: background .15s ease, color .15s ease;
 }
-.mof-rail-go .mof-i { width: 19px; height: 19px; color: rgba(246, 238, 227, .86); }
-.mof-rail-go:hover { background: rgba(255, 240, 230, .08); }
+.mof-rail-go .mof-i { flex: none; width: 20px; height: 20px; color: rgba(246, 238, 227, .86); }
+.mof-rail-go:hover, .mof-rail-go:focus-visible { background: rgba(255, 240, 230, .08); }
 .mof-rail-go[aria-current="page"] {
   background: linear-gradient(96deg, var(--mof-red-deep), var(--mof-red) 55%, #f0313d);
   box-shadow: 0 10px 24px rgba(200, 18, 30, .38), inset 0 1px 0 rgba(255, 255, 255, .16);
@@ -10454,31 +10445,6 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 }
 .mof-rail-go[aria-current="page"] .mof-i { color: #fff; }
 .mof-rail-rule { height: 1px; background: rgba(255, 236, 220, .16); margin: 9px 8px; }
-
-.mof-fly {
-  position: absolute;
-  top: -8px;
-  left: calc(100% + 8px);
-  z-index: 5;
-  display: none;
-  min-width: 196px;
-  padding: 7px;
-  border: 1px solid var(--mof-edge);
-  border-radius: 13px;
-  background: rgba(17, 11, 13, .97);
-  box-shadow: 0 22px 50px rgba(0, 0, 0, .55);
-}
-.mof-rail-item:hover .mof-fly,
-.mof-rail-item:focus-within .mof-fly { display: block; }
-.mof-fly button {
-  display: block;
-  width: 100%;
-  padding: 9px 11px;
-  border-radius: 8px;
-  font: 500 12.5px/1.2 var(--ui-font-ui);
-  color: var(--mof-soft);
-}
-.mof-fly button:hover, .mof-fly button:focus-visible { background: rgba(255, 240, 230, .08); color: var(--mof-ink); }
 
 /* ---------- body ---------- */
 .mof-body {
@@ -10488,7 +10454,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   gap: clamp(18px, 2.6vw, 46px);
   align-items: start;
   min-height: 0;
-  padding: 22px clamp(18px, 2vw, 28px) 10px clamp(238px, 19.6vw, 326px);
+  padding: 22px clamp(18px, 2vw, 28px) 10px clamp(30px, 4vw, 64px);
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -10801,8 +10767,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   .mof-stat small { font-size: 10px; letter-spacing: .005em; overflow: hidden; text-overflow: ellipsis; }
   .mof-stat b { font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mof-stats { gap: 10px; }
-  .mof-body { padding-left: 218px; grid-template-columns: minmax(0, 1fr) clamp(360px, 42vw, 520px); }
-  .mof-rail { width: 158px; }
+  .mof-body { grid-template-columns: minmax(0, 1fr) clamp(360px, 42vw, 520px); }
   .mof-hero h1 { font-size: clamp(34px, 3.6vw, 46px); }
   .mof-open { grid-template-columns: 118px minmax(0, 1fr) auto; }
   .mof-open-art { width: 118px; }
@@ -10811,21 +10776,6 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 @media (max-width: 900px) {
   .mof { grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "top" "rail" "body" "wire"; }
   .mof-body { padding: 18px 16px 6px; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .mof-rail {
-    grid-area: rail;
-    position: static;
-    width: auto;
-    flex-direction: row;
-    overflow-x: auto;
-    margin: 8px 12px 0;
-    padding: 6px;
-    gap: 4px;
-  }
-  .mof-rail-item { flex: none; }
-  .mof-rail-go { height: 40px; padding: 0 11px; font-size: 13px; }
-  .mof-rail-go .mof-i { width: 17px; height: 17px; }
-  .mof-rail-rule { width: 1px; height: 22px; margin: 9px 4px; }
-  .mof-fly { top: calc(100% + 6px); left: 0; }
   .mof-hero { padding-top: 0; }
   .mof-hero h1 { font-size: clamp(32px, 6vw, 44px); }
   .mof-strip { height: 48px; }
@@ -10834,8 +10784,6 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 }
 @media (max-width: 720px) {
   .mof { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
-  .mof-rail { scrollbar-width: none; }
-  .mof-rail::-webkit-scrollbar { display: none; }
 }
 @media (max-width: 900px) {
   .mof-strip { min-width: 0; }
@@ -10883,8 +10831,6 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   .mof-top { padding-top: 7px; }
   .mof-strip { height: 48px; }
   .mof-brand .mof-wordmark { font-size: 26px; }
-  .mof-rail { top: 78px; }
-  .mof-rail-go { height: 45px; }
   .mof-body { padding-top: 16px; gap: 12px; }
   .mof-hero { padding-top: 6px; }
   .mof-hero h1 { font-size: clamp(34px, 3.2vw, 44px); }
@@ -10934,17 +10880,60 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   pointer-events: auto;
   background: linear-gradient(180deg, rgba(9, 5, 6, .95), rgba(9, 5, 6, .66) 58%, rgba(9, 5, 6, 0));
 }
-.mof-frame .mof-rail {
-  position: absolute;
-  top: 84px;
-  left: 22px;
-  bottom: 76px;
-  width: 182px;
-  overflow: auto;
-  overscroll-behavior: contain;
-  pointer-events: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 236, 220, .22) transparent;
+/* A narrow edge target reveals the drawer without taking up a column. */
+.mof-frame .mof-rail-edge { display: none; }
+@media (min-width: 901px) {
+  .mof-frame .mof-rail-edge {
+    position: absolute;
+    inset: 84px auto 88px 0;
+    z-index: 4;
+    display: grid;
+    align-items: center;
+    width: 26px;
+  }
+  #homeScreen.mof-on:not([data-mof-page="home"]) .mof-rail-edge { top: 18px; bottom: 18px; }
+  .mof-rail-edge::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 7px;
+    pointer-events: auto;
+  }
+  .mof-rail-edge button {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 52px;
+    border: 1px solid var(--mof-line);
+    border-left: 0;
+    border-radius: 0 9px 9px 0;
+    background: #211619;
+    color: var(--mof-soft);
+    pointer-events: auto;
+  }
+  .mof-rail-edge button:hover, .mof-rail-edge button:focus-visible { color: #fff; background: #483036; }
+  .mof-rail-edge .mof-i { width: 15px; height: 15px; }
+  .mof-frame .mof-rail {
+    position: absolute;
+    z-index: 3;
+    top: 84px;
+    left: 26px;
+    bottom: 88px;
+    width: 268px;
+    transform: translateX(calc(-100% - 50px));
+    visibility: hidden;
+    transition: transform .22s cubic-bezier(.22, .7, .2, 1), visibility 0s linear .22s;
+  }
+  #homeScreen.mof-on:not([data-mof-page="home"]) .mof-frame .mof-rail { top: 18px; bottom: 18px; }
+  .mof-frame.is-rail-open .mof-rail {
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mof-frame .mof-rail { transition: none; }
 }
 .mof-frame .mof-wire {
   position: absolute;
@@ -11008,57 +10997,38 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   }
   /* the room the bar no longer holds, given back to the page */
   #homeScreen.mof-on:not([data-mof-page="home"]) #clubPage { padding-top: 16px !important; }
-  #homeScreen.mof-on:not([data-mof-page="home"]) .mof-frame .mof-rail { top: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mof-frame .mof-top { transition: none !important; }
 }
 
-/* rail rows: the room, and the rooms inside it */
-.mof-rail-row { display: grid; grid-template-columns: minmax(0, 1fr) 26px; align-items: center; border-radius: 11px; }
-.mof-rail-twist {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 36px;
-  border-radius: 8px;
-  color: rgba(246, 238, 227, .55);
-}
-.mof-rail-twist .mof-i { width: 14px; height: 14px; transform: rotate(90deg); transition: transform .16s ease; }
-.mof-rail-item.is-open .mof-rail-twist .mof-i { transform: rotate(-90deg); }
-.mof-rail-twist:hover, .mof-rail-twist:focus-visible { color: #fff; background: rgba(255, 240, 230, .1); }
-.mof-rail-kids {
-  display: grid;
-  gap: 1px;
-  margin: 1px 0 5px 15px;
-  padding: 2px 0 2px 9px;
-  border-left: 1px solid rgba(255, 236, 220, .16);
-}
-.mof-rail-kid {
+/* A group replaces the list rather than expanding and pushing other rows down. */
+.mof-nav-view { display: grid; gap: 2px; }
+.mof-nav-view[hidden] { display: none; }
+.mof-nav-view [data-rail-group] .mof-i:last-child { margin-left: auto; width: 14px; height: 14px; color: var(--mof-soft); }
+.mof-rail-go[data-current-group="true"] { background: rgba(228, 32, 46, .18); box-shadow: inset 2px 0 0 var(--mof-red); }
+.mof-nav-view h2 { margin: 6px 12px 8px; font: 700 20px/1.2 var(--ui-font-ui); }
+.mof-rail-back {
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 100%;
-  padding: 7px 9px;
-  border-radius: 8px;
-  text-align: left;
-  font: 500 12.5px/1.15 var(--ui-font-ui);
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 9px;
   color: var(--mof-soft);
-  transition: background .14s ease, color .14s ease;
+  font: 650 14px/1 var(--ui-font-ui);
 }
-.mof-rail-kid span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mof-rail-kid:hover, .mof-rail-kid:focus-visible { background: rgba(255, 240, 230, .08); color: var(--mof-ink); }
-.mof-rail-kid[aria-current="page"] { color: #fff; background: rgba(228, 32, 46, .22); box-shadow: inset 2px 0 0 var(--mof-red); }
-.mof-rail-kid small {
+.mof-rail-back .mof-i { width: 16px; height: 16px; }
+.mof-rail-back:hover, .mof-rail-back:focus-visible { background: rgba(255, 240, 230, .08); color: var(--mof-ink); }
+.mof-rail-go small {
   margin-left: auto;
   flex: none;
-  padding: 1px 6px;
+  padding: 2px 7px;
   border-radius: 9px;
   background: var(--mof-red);
   color: #fff;
-  font: 700 10px/1.5 var(--ui-font-ui);
+  font: 700 12px/1.5 var(--ui-font-ui);
 }
-.mof-rail-solo { width: 100%; }
 
 /* top bar extras: the wallet, the way out of the week, the sections sheet */
 .mof-menu {
@@ -11118,12 +11088,10 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 }
 .mof-sheet[hidden] { display: none; }
 .mof-sheet-inner { display: grid; gap: 2px; max-width: 460px; margin: 0 auto; }
-.mof-sheet-inner .mof-rail-kids { margin-left: 12px; }
 
 /* the overview section sits under the fixed bar */
 .mof-home { padding-top: 70px; }
 @media (max-height: 810px) { .mof-home { padding-top: 62px; } }
-@media (max-width: 1240px) { .mof-frame .mof-rail { width: 162px; } }
 
 @media (max-width: 900px) {
   .mof-frame .mof-top { height: 58px; padding: 8px 10px 0; gap: 8px; }
@@ -11150,7 +11118,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   max-height: none !important;
   min-height: 0 !important;
   overflow: auto !important;
-  padding: 16px 14px 64px 206px !important;
+  padding: 16px 14px 64px 30px !important;
 }
 #homeScreen.mof-on:has(.fm-tactics-workspace) .fm-tactics-workspace:before { content: none; }
 @media (max-width: 900px) {
@@ -11185,21 +11153,12 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .mof-sheet-close:hover { background: rgba(255, 240, 230, .1); }
 .mof-frame .mof-manager b,
 .mof-frame .mof-manager small { white-space: nowrap; }
-.mof-frame .mof-rail { bottom: 88px; }
 @media (max-width: 1240px) {
   .mof-frame .mof-strip .mof-weather { display: none; }
-  .mof-frame .mof-rail { width: 156px; }
-  .mof-frame .mof-rail-kid { padding: 6px 8px; font-size: 12px; }
-  .mof-frame .mof-rail-go { height: 46px; font-size: 13.5px; }
-}
-@media (max-height: 860px) {
-  .mof-frame .mof-rail { top: 76px; }
-  .mof-frame .mof-rail-go { height: 42px; }
-  .mof-frame .mof-rail-kid { padding: 5px 8px; }
-  .mof-frame .mof-rail-kids { margin-bottom: 3px; }
 }
 
 /* history and the way to the main menu live in the rail, not the top bar */
+.mof-rail-close { margin-left: auto; }
 .mof-rail-hist { display: flex; gap: 6px; padding: 0 3px 7px; }
 .mof-rail-step {
   display: grid;
@@ -11231,17 +11190,9 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   font: 600 12.5px/1 var(--ui-font-ui);
 }
 .mof-sheet-foot button:hover { background: rgba(255, 240, 230, .1); }
-.mof-frame .mof-rail-go { height: 44px; font-size: 13.5px; }
-.mof-frame .mof-rail-kid { padding: 6px 9px; }
 .mof-frame .mof-rail-list { padding-bottom: 2px; }
 .mof-frame .mof-rail { scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .3) transparent; }
-@media (min-height: 900px) {
-  .mof-frame .mof-rail-go { height: 50px; font-size: 14.5px; }
-  .mof-frame .mof-rail-kid { padding: 7px 9px; }
-}
 @media (max-height: 940px) {
-  .mof-frame .mof-rail-go { height: 42px; font-size: 13.5px; }
-  .mof-frame .mof-rail-kid { padding: 5px 9px; font-size: 12.5px; }
   .mof-frame .mof-rail-hist { padding-bottom: 5px; }
   .mof-frame .mof-rail-step { height: 28px; }
   .mof-frame .mof-rail-rule { margin: 6px 8px; }
@@ -11262,7 +11213,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 
 /* the rail: fixed history strip, scrolling rooms, the club at the foot */
 .mof-frame .mof-rail { display: flex; flex-direction: column; overflow: hidden; padding: 9px 9px 8px; }
-.mof-frame .mof-rail-list { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .22) transparent; }
+.mof-frame .mof-rail-list { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .22) transparent; }
 .mof-frame .mof-rail-hist { flex: none; }
 .mof-club-tile {
   flex: none;
@@ -11763,7 +11714,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .sqd-keys span, .sqd-keys b { font-size: 11px; }
 .sqd-card-body { gap: 8px; }
 .sqd-note p { font-size: 11px; }
-#homeScreen.mof-on[data-mof-page="squad"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="squad"] #clubPage { padding: 70px 18px 56px 30px; }
 .sqd-in { height: calc(100dvh - 126px); }
 .sqd-head { gap: 14px; }
 .sqd-foot { gap: 11px; }
@@ -12191,7 +12142,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .chb-table tbody tr { border-bottom: 1px solid rgba(255, 236, 220, .05); }
 
 /* the room brings its own header */
-#homeScreen.mof-on[data-mof-page="club"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="club"] #clubPage { padding: 70px 18px 56px 30px; }
 #homeScreen.mof-on[data-mof-page="club"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
 #homeScreen.mof-on[data-mof-page="club"] #clubPage .arrival-brief,
 #homeScreen.mof-on[data-mof-page="club"] #clubPage .desk-alert,
@@ -12549,7 +12500,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .whb-honours span { font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
 
 /* ---- the room sits on the desk like the hub does ---- */
-#homeScreen.mof-on[data-mof-page="world"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="world"] #clubPage { padding: 70px 18px 56px 30px; }
 #homeScreen.mof-on[data-mof-page="world"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
 #homeScreen.mof-on[data-mof-page="world"] #clubPage .arrival-brief,
 #homeScreen.mof-on[data-mof-page="world"] #clubPage .desk-alert,
@@ -12849,7 +12800,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .lhb-focus-row.is-home .lhb-actions { margin-top: 4px; }
 
 /* ---- the page sits on the desk ---- */
-#homeScreen.mof-on[data-mof-page="life"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="life"] #clubPage { padding: 70px 18px 56px 30px; }
 #homeScreen.mof-on[data-mof-page="life"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
 #homeScreen.mof-on[data-mof-page="life"] #clubPage .arrival-brief,
 #homeScreen.mof-on[data-mof-page="life"] #clubPage .desk-alert,
@@ -13359,7 +13310,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .crh-seasons li small { font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); text-align: right; }
 
 /* ---- page mount ---- */
-#homeScreen.mof-on[data-mof-page="career"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="career"] #clubPage { padding: 70px 18px 56px 30px; }
 #homeScreen.mof-on[data-mof-page="career"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
 #homeScreen.mof-on[data-mof-page="career"] #clubPage .arrival-brief,
 #homeScreen.mof-on[data-mof-page="career"] #clubPage .desk-alert,
@@ -13729,7 +13680,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .rlh-kid-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 
 /* ---- page mount ---- */
-#homeScreen.mof-on[data-mof-page="relationships"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="relationships"] #clubPage { padding: 70px 18px 56px 30px; }
 #homeScreen.mof-on[data-mof-page="relationships"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
 #homeScreen.mof-on[data-mof-page="relationships"] #clubPage .arrival-brief,
 #homeScreen.mof-on[data-mof-page="relationships"] #clubPage .desk-alert,
@@ -14138,7 +14089,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
 .fnh-holding.is-owned { border-color: rgba(61, 220, 132, .28); }
 
 /* ---- page mount ---- */
-#homeScreen.mof-on[data-mof-page="finance"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="finance"] #clubPage { padding: 70px 18px 56px 30px; }
 #homeScreen.mof-on[data-mof-page="finance"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
 #homeScreen.mof-on[data-mof-page="finance"] #clubPage .arrival-brief,
 #homeScreen.mof-on[data-mof-page="finance"] #clubPage .desk-alert,
@@ -15405,13 +15356,9 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 
 /* ---- the rail: keep every room reachable on a short screen -------------- */
 @media (min-width: 861px) {
-  .mof-rail { max-height: calc(100dvh - 120px); }
   .mof-rail-list { overflow-y: auto; overflow-x: hidden; min-height: 0; scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .2) transparent; padding-right: 1px; }
   .mof-rail-list::-webkit-scrollbar { width: 5px; }
   .mof-rail-list::-webkit-scrollbar-thumb { background: rgba(255, 236, 220, .18); border-radius: 3px; }
-  .mof-rail .mof-rail-go { height: 41px; font-size: 13.5px; }
-  .mof-rail .mof-rail-kid { padding: 4px 9px; font-size: 12px; }
-  .mof-rail .mof-rail-kids { margin-bottom: 3px; }
   .mof-rail-rule { margin: 6px 8px; }
   .mof-rail-hist { margin-bottom: 4px; }
 }
@@ -44085,7 +44032,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
 
   /* ---------- the shell: one chrome for every room ---------- */
   /* The old dashboard scattered its destinations across a top rail, hub menus and a phone dock.
-     The office keeps all of them and shows the way through: five hubs that open in place,
+     The office keeps all of them and shows the way through: hubs with separate destination views,
      then the manager's own rooms. Nothing the old shell could reach is missing here. */
   const RAIL = () => {
     const hubs = g.TLScreenHead?.HUBS || [];
@@ -44124,35 +44071,29 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
     return ALIAS[page] || null;
   }
 
-  let railPinned = undefined;   // undefined = follow the page, '' = all folded, id = that room stays open
-  let frameState = null;
-  let framePage = 'home';
+  let railSection = '';
+  let railOpen = false;
+  let railHover = false;
+  let railCloseTimer = 0;
+  let sheetTrigger = null;
 
-  function railInner(s, page, prefix) {
-    const open = railPinned === undefined ? groupOf(page) : railPinned;
+  function railInner(s, page) {
+    const rows = RAIL().filter(row => !row.divider);
+    const active = groupOf(page);
     const unread = (() => { try { return g.TLDeskAttention.badges(s, 'home').counts.inbox || 0; } catch { return 0; } })();
-    return RAIL().map((row) => {
-      if (row.divider) return '<span class="mof-rail-rule" role="separator"></span>';
-      const current = row.primary === page ? ' aria-current="page"' : '';
-      if (!row.items || row.items.length < 2) {
-        return `<button type="button" class="mof-rail-go mof-rail-solo" data-hc-open="${esc(row.primary)}"${current}>${ico(row.icon)}<span>${esc(row.label)}</span></button>`;
-      }
-      const id = `${prefix}-${row.id}`;
-      const on = open === row.id;
-      const kids = row.items.map(([pid, label]) => {
-        const mark = pid === page ? ' aria-current="page"' : '';
-        const badge = pid === 'inbox' && unread ? `<small>${unread > 9 ? '9+' : unread}</small>` : '';
-        return `<button type="button" class="mof-rail-kid" data-hc-open="${esc(pid)}"${mark}><span>${esc(label)}</span>${badge}</button>`;
-      }).join('');
-      return `<div class="mof-rail-item${on ? ' is-open' : ''}">
-        <div class="mof-rail-row">
-          <button type="button" class="mof-rail-go" data-hc-open="${esc(row.primary)}"${current}>${ico(row.icon)}<span>${esc(row.label)}</span></button>
-          <button type="button" class="mof-rail-twist" data-rail-group="${esc(row.id)}" aria-expanded="${on ? 'true' : 'false'}" aria-controls="${esc(id)}" aria-label="${esc(row.label)} sections">${ico('chevron')}</button>
-        </div>
-        <div class="mof-rail-kids" id="${esc(id)}"${on ? '' : ' hidden'}>${kids}</div>
-      </div>`;
-    }).join('') + `<span class="mof-rail-rule" role="separator"></span>
-      <button type="button" class="mof-rail-go mof-rail-solo" data-rail-sheet aria-haspopup="dialog">${ico('menu')}<span>More</span></button>`;
+    const root = RAIL().map(row => {
+      if (row.divider) return '<div class="mof-rail-rule" role="separator"></div>';
+      const grouped = row.items.length > 1;
+      const target = grouped ? `data-rail-group="${esc(row.id)}"` : `data-hc-open="${esc(row.primary)}"`;
+      const current = grouped ? ` data-current-group="${active === row.id}"` : row.primary === page ? ' aria-current="page"' : '';
+      return `<button type="button" class="mof-rail-go" ${target}${current}>${ico(row.icon)}<span>${esc(row.label)}</span>${grouped ? ico('chevron') : ''}</button>`;
+    }).join('');
+    const groups = rows.filter(row => row.items.length > 1).map(row => `<div class="mof-nav-view" data-rail-view="${esc(row.id)}" hidden>
+      <button type="button" class="mof-rail-back" data-rail-root>${ico('back')}<span>All sections</span></button>
+      <h2>${esc(row.label)}</h2>
+      ${row.items.map(([id, label]) => `<button type="button" class="mof-rail-go" data-hc-open="${esc(id)}"${id === page ? ' aria-current="page"' : ''}><span>${esc(label)}</span>${id === 'inbox' && unread ? `<small>${unread > 9 ? '9+' : unread}</small>` : ''}</button>`).join('')}
+    </div>`).join('');
+    return `<div class="mof-nav-view" data-rail-view="">${root}</div>${groups}`;
   }
 
   /* the club this manager answers to, pinned at the foot of the rail */
@@ -44230,13 +44171,17 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
 
   /* ---------- the chrome as one string, so tests and the DOM agree ---------- */
   function chrome(s, page) {
-    return `<div class="mof-shelf" aria-hidden="true"></div>${topBar(s, page)}<nav class="mof-rail" data-rail-host="rail" aria-label="Rooms in the office"><div class="mof-rail-hist">
+    return `<div class="mof-shelf" aria-hidden="true"></div>${topBar(s, page)}
+      <div class="mof-rail-edge"><button type="button" data-rail-toggle aria-label="Side navigation" aria-expanded="false" aria-controls="mofRail" title="Side navigation">${ico('menu')}</button></div>
+      <nav class="mof-rail" id="mofRail" aria-label="Rooms in the office" inert><div class="mof-rail-hist">
         <button type="button" class="mof-rail-step" data-shell-back aria-label="Back" title="Back">${ico('back')}</button>
         <button type="button" class="mof-rail-step" data-shell-fwd aria-label="Forward" title="Forward">${ico('chevron')}</button>
-      </div><div class="mof-rail-list" data-rail-host="list">${railInner(s, page, 'mofKids')}</div>${clubTile(s)}</nav>
+        <button type="button" class="mof-rail-step mof-rail-close" data-rail-close aria-label="Close side navigation" title="Close side navigation">${ico('close')}</button>
+      </div><div class="mof-rail-list">${railInner(s, page)}</div>${clubTile(s)}
+      <button type="button" class="mof-rail-go mof-rail-more" data-rail-sheet aria-expanded="false" aria-controls="mofSheet">${ico('menu')}<span>More</span></button></nav>
       <div class="mof-sheet" id="mofSheet" hidden>
         <div class="mof-sheet-head"><b>Sections</b><button type="button" class="mof-sheet-close" data-rail-sheet aria-label="Close sections">${ico('close')}</button></div>
-        <div class="mof-sheet-inner" data-rail-host="sheet">${railInner(s, page, 'mofSheetKids')}</div>
+        <div class="mof-sheet-inner">${railInner(s, page)}</div>
         <div class="mof-sheet-foot">
           <button type="button" data-sheet-main-menu>Main menu</button>
           <button type="button" data-cloud>Cloud saves</button>
@@ -44249,47 +44194,116 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
   /* ---------- mounting the shell ---------- */
   function frame() { return document.getElementById('mofFrame'); }
 
-  function paintRail() {
-    const box = frame();
-    if (!box || !frameState) return;
-    for (const host of box.querySelectorAll('[data-rail-host="list"], [data-rail-host="sheet"]')) {
-      host.innerHTML = railInner(frameState, framePage, host.dataset.railHost === 'sheet' ? 'mofSheetKids' : 'mofKids');
+  const desktopRail = () => g.matchMedia('(min-width: 901px)').matches;
+
+  function showRailSection(host, section, focus) {
+    railSection = section;
+    for (const view of host.querySelectorAll('[data-rail-view]')) {
+      view.hidden = view.dataset.railView !== section;
     }
-    const railEl = box.querySelector('.mof-rail-list');
-    const openEl = railEl?.querySelector('.mof-rail-item.is-open');
-    if (railEl && openEl) {
-      const bottom = openEl.offsetTop + openEl.offsetHeight;
-      if (bottom > railEl.clientHeight + railEl.scrollTop) railEl.scrollTop = bottom - railEl.clientHeight + 12;
-      else if (openEl.offsetTop < railEl.scrollTop) railEl.scrollTop = Math.max(0, openEl.offsetTop - 8);
+    const scroller = host.querySelector('.mof-rail-list') || host;
+    scroller.scrollTop = 0;
+    if (focus) {
+      focus.focus({preventScroll: true});
+      focus.scrollIntoView({block: 'nearest'});
     }
   }
 
-  function toggleSheet(force) {
-    const box = frame();
-    if (!box) return;
-    const sheet = box.querySelector('#mofSheet');
-    const button = box.querySelector('[data-rail-sheet]');
+  function showRail(open, {hover = false, focus = false, restore = false} = {}) {
+    const box = frame(), rail = box?.querySelector('#mofRail');
+    if (!rail) return;
+    clearTimeout(railCloseTimer);
+    const trigger = box.querySelector('[data-rail-toggle]');
+    railOpen = open && desktopRail();
+    railHover = railOpen && hover;
+    rail.inert = !railOpen;
+    box.classList.toggle('is-rail-open', railOpen);
+    trigger.setAttribute('aria-expanded', String(railOpen));
+    if (!railOpen) {
+      showRailSection(rail, '');
+      if (restore && desktopRail()) trigger.focus({preventScroll: true});
+    } else if (focus) {
+      rail.querySelector('[data-rail-view=""] .mof-rail-go')?.focus({preventScroll: true});
+    }
+  }
+
+  function toggleSheet(force, opener, restore = false) {
+    const box = frame(), sheet = box?.querySelector('#mofSheet');
     if (!sheet) return;
     const open = typeof force === 'boolean' ? force : sheet.hidden;
+    if (open) {
+      sheetTrigger = opener?.closest('#mofRail') ? '[data-rail-toggle]' : '.mof-menu';
+      showRail(false);
+    }
     sheet.hidden = !open;
-    if (button) button.setAttribute('aria-expanded', String(open));
+    showRailSection(sheet, '');
+    for (const button of box.querySelectorAll('[data-rail-sheet][aria-expanded]')) button.setAttribute('aria-expanded', String(open));
+    if (open) sheet.querySelector('.mof-sheet-close')?.focus({preventScroll: true});
+    else if (restore) box.querySelector(sheetTrigger)?.focus({preventScroll: true});
   }
 
   function onFrame(event) {
-    const twist = event.target.closest('[data-rail-group]');
-    if (twist) {
-      const id = twist.dataset.railGroup;
-      railPinned = railPinned === id ? '' : id;
-      paintRail();
+    const hit = event.target;
+    const group = hit.closest('[data-rail-group]');
+    const host = hit.closest('#mofRail, #mofSheet');
+    if (group && host) {
+      const view = [...host.querySelectorAll('[data-rail-view]')].find(el => el.dataset.railView === group.dataset.railGroup);
+      showRailSection(host, group.dataset.railGroup, view?.querySelector('[data-rail-root]'));
       return;
     }
-    if (event.target.closest('[data-rail-sheet]')) { toggleSheet(); return; }
-    if (event.target.closest('[data-rail-search]')) { g.TLShellNav?.openPalette?.(); return; }
-    if (event.target.closest('[data-rail-continue]')) { document.getElementById('homeContinue')?.click(); return; }
-    if (event.target.closest('[data-shell-back]')) { document.getElementById('homeBack')?.click(); return; }
-    if (event.target.closest('[data-shell-fwd]')) { document.getElementById('homeForward')?.click(); return; }
-    if (event.target.closest('[data-sheet-main-menu]')) { toggleSheet(false); document.getElementById('newManager')?.click(); return; }
-    if (event.target.closest('.mof-sheet [data-hc-open]')) toggleSheet(false);
+    if (host && hit.closest('[data-rail-root]')) {
+      const previous = railSection;
+      showRailSection(host, '', host.querySelector(`[data-rail-group="${previous}"]`));
+      return;
+    }
+    if (hit.closest('[data-rail-toggle]')) {
+      showRail(!railOpen || railHover, {focus: event.detail === 0, restore: true});
+      return;
+    }
+    if (hit.closest('[data-rail-close]')) { showRail(false, {restore: true}); return; }
+    const sheet = hit.closest('[data-rail-sheet]');
+    if (sheet) { toggleSheet(undefined, sheet, true); return; }
+    if (hit.closest('[data-rail-search]')) { g.TLShellNav?.openPalette?.(); return; }
+    if (hit.closest('[data-rail-continue]')) { document.getElementById('homeContinue')?.click(); return; }
+    const history = hit.closest('[data-shell-back], [data-shell-fwd]');
+    if (history) {
+      document.getElementById(history.hasAttribute('data-shell-back') ? 'homeBack' : 'homeForward')?.click();
+      return;
+    }
+    if (hit.closest('[data-sheet-main-menu]')) { toggleSheet(false); document.getElementById('newManager')?.click(); return; }
+    if (host && hit.closest('[data-hc-open]')) {
+      if (host.id === 'mofSheet') toggleSheet(false); else showRail(false);
+      // The manager desk handles the route on the same click. Focus the new room after it renders.
+      queueMicrotask(() => {
+        const room = document.getElementById('clubPage');
+        if (room) { room.tabIndex = -1; room.focus({preventScroll: true}); }
+      });
+    }
+  }
+
+  const railZone = target => target?.closest?.('#mofRail, .mof-rail-edge');
+  function onRailPointer(event) {
+    if (event.pointerType !== 'mouse' || !desktopRail() || !railZone(event.target)) return;
+    if (event.type === 'pointermove') {
+      clearTimeout(railCloseTimer);
+      if (!railOpen && frame()?.querySelector('#mofSheet')?.hidden) showRail(true, {hover: true});
+    } else if (!railZone(event.relatedTarget)) {
+      clearTimeout(railCloseTimer);
+      railCloseTimer = setTimeout(() => {
+        const focused = document.activeElement;
+        if (focused?.closest('#mofRail') && focused.matches(':focus-visible')) return;
+        showRail(false);
+      }, 150);
+    }
+  }
+
+  function onRailDismiss(event) {
+    const box = frame();
+    if (!box || box.closest('[hidden]')) return;
+    if (event.type === 'keydown' && event.key === 'Escape') {
+      if (!box.querySelector('#mofSheet')?.hidden) toggleSheet(false, null, true);
+      else if (railOpen) showRail(false, {restore: true});
+    } else if (event.type === 'pointerdown' && railOpen && !railZone(event.target)) showRail(false);
   }
 
   /* the bar belongs to the overview. Every other page gets the whole window, and
@@ -44325,8 +44339,6 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
   function mount(s, page) {
     const screen = document.getElementById('homeScreen');
     if (!screen || !s) return;
-    frameState = s;
-    framePage = page;
     screen.classList.add('mof-on');
     screen.dataset.mofPage = page;
     let box = frame();
@@ -44336,16 +44348,25 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       box.className = 'mof-frame mof-skin';
       box.addEventListener('click', onFrame);
       box.addEventListener('pointermove', onFramePointer);
+      box.addEventListener('pointermove', onRailPointer);
+      box.addEventListener('pointerout', onRailPointer);
+      document.addEventListener('keydown', onRailDismiss);
+      document.addEventListener('pointerdown', onRailDismiss);
       box.addEventListener('pointerout', onFramePointer);
       box.addEventListener('focusin', onFrameFocus);
       box.addEventListener('focusout', onFrameFocus);
+      box.addEventListener('focusout', event => {
+        if (railOpen && railZone(event.target) && event.relatedTarget && !railZone(event.relatedTarget)) showRail(false);
+      });
+      g.matchMedia('(min-width: 901px)').addEventListener('change', () => showRail(false));
       screen.appendChild(box);
     }
     if (page === 'home') box.classList.remove('is-top-open');
-    const keep = box.querySelector('.mof-rail-list')?.scrollTop || 0;
+    clearTimeout(railCloseTimer);
+    railOpen = railHover = false;
+    railSection = '';
+    box.classList.remove('is-rail-open');
     box.innerHTML = chrome(s, page);
-    const rail = box.querySelector('.mof-rail-list');
-    if (rail) rail.scrollTop = keep;
   }
 
   /* ---------- the page ---------- */

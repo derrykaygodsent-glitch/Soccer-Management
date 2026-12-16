@@ -357,7 +357,7 @@
 .fnh-holding.is-owned { border-color: rgba(61, 220, 132, .28); }
 
 /* ---- page mount ---- */
-#homeScreen.mof-on[data-mof-page="finance"] #clubPage { padding: 70px 18px 56px 214px; }
+#homeScreen.mof-on[data-mof-page="finance"] #clubPage { padding: 70px 18px 56px 30px; }
 #homeScreen.mof-on[data-mof-page="finance"] #clubPage > .life-desk { display: block; max-width: none; min-width: 0; padding: 0; gap: 0; }
 #homeScreen.mof-on[data-mof-page="finance"] #clubPage .arrival-brief,
 #homeScreen.mof-on[data-mof-page="finance"] #clubPage .desk-alert,

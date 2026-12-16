@@ -83,11 +83,23 @@ test('the bar tucks on room pages and comes back from the top edge', () => {
   assert.match(css, /\.mof-frame \.mof-shelf \{/);
   assert.match(css, /#homeScreen\.mof-on:not\(\[data-mof-page="home"\]\) \.mof-frame \.mof-top \{[^}]*transform: translateY\(-100%\)/);
   assert.match(css, /\.mof-frame\.is-top-open \.mof-top \{/);
-  /* the page gets the room back, and the rail starts where the page does */
+  /* the page gets the room back */
   assert.match(css, /#homeScreen\.mof-on:not\(\[data-mof-page="home"\]\) #clubPage \{ padding-top: 16px !important; \}/);
-  assert.match(css, /#homeScreen\.mof-on:not\(\[data-mof-page="home"\]\) \.mof-frame \.mof-rail \{ top: 18px; \}/);
   /* narrow windows keep the bar: the sections sheet opens from it */
   assert.match(css, /@media \(max-width: 900px\) \{\s*\.mof-frame \.mof-shelf \{ display: none; \}/);
+});
+
+test('sections start closed and open a separate destination view', () => {
+  const frame = office.chrome(career(), 'tactics');
+  assert.match(frame, /data-rail-toggle[^>]+aria-expanded="false" aria-controls="mofRail"/);
+  assert.match(frame, /<nav[^>]+id="mofRail"[^>]+inert>/);
+  assert.match(frame, /data-rail-group="squad" data-current-group="true"/);
+  assert.match(frame, /data-rail-view="squad" hidden>\s*<button[^>]+data-rail-root/);
+  assert.match(frame, /data-hc-open="tactics" aria-current="page"/);
+  assert.doesNotMatch(frame, /mof-rail-(kids|twist)/);
+  const css = read('src', 'managers-office.css');
+  assert.match(css, /\.mof-frame \.mof-rail \{[^}]*width: 268px;[^}]*visibility: hidden;/);
+  assert.match(css, /\.mof-frame\.is-rail-open \.mof-rail \{[^}]*transform: none;[^}]*visibility: visible;/);
 });
 
 test('money is written in luma, never with a currency glyph', () => {

@@ -321,13 +321,9 @@
 
 /* ---- the rail: keep every room reachable on a short screen -------------- */
 @media (min-width: 861px) {
-  .mof-rail { max-height: calc(100dvh - 120px); }
   .mof-rail-list { overflow-y: auto; overflow-x: hidden; min-height: 0; scrollbar-width: thin; scrollbar-color: rgba(255, 236, 220, .2) transparent; padding-right: 1px; }
   .mof-rail-list::-webkit-scrollbar { width: 5px; }
   .mof-rail-list::-webkit-scrollbar-thumb { background: rgba(255, 236, 220, .18); border-radius: 3px; }
-  .mof-rail .mof-rail-go { height: 41px; font-size: 13.5px; }
-  .mof-rail .mof-rail-kid { padding: 4px 9px; font-size: 12px; }
-  .mof-rail .mof-rail-kids { margin-bottom: 3px; }
   .mof-rail-rule { margin: 6px 8px; }
   .mof-rail-hist { margin-bottom: 4px; }
 }

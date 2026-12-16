@@ -380,7 +380,7 @@
 
   /* ---------- the shell: one chrome for every room ---------- */
   /* The old dashboard scattered its destinations across a top rail, hub menus and a phone dock.
-     The office keeps all of them and shows the way through: five hubs that open in place,
+     The office keeps all of them and shows the way through: hubs with separate destination views,
      then the manager's own rooms. Nothing the old shell could reach is missing here. */
   const RAIL = () => {
     const hubs = g.TLScreenHead?.HUBS || [];
@@ -419,35 +419,29 @@
     return ALIAS[page] || null;
   }
 
-  let railPinned = undefined;   // undefined = follow the page, '' = all folded, id = that room stays open
-  let frameState = null;
-  let framePage = 'home';
+  let railSection = '';
+  let railOpen = false;
+  let railHover = false;
+  let railCloseTimer = 0;
+  let sheetTrigger = null;
 
-  function railInner(s, page, prefix) {
-    const open = railPinned === undefined ? groupOf(page) : railPinned;
+  function railInner(s, page) {
+    const rows = RAIL().filter(row => !row.divider);
+    const active = groupOf(page);
     const unread = (() => { try { return g.TLDeskAttention.badges(s, 'home').counts.inbox || 0; } catch { return 0; } })();
-    return RAIL().map((row) => {
-      if (row.divider) return '<span class="mof-rail-rule" role="separator"></span>';
-      const current = row.primary === page ? ' aria-current="page"' : '';
-      if (!row.items || row.items.length < 2) {
-        return `<button type="button" class="mof-rail-go mof-rail-solo" data-hc-open="${esc(row.primary)}"${current}>${ico(row.icon)}<span>${esc(row.label)}</span></button>`;
-      }
-      const id = `${prefix}-${row.id}`;
-      const on = open === row.id;
-      const kids = row.items.map(([pid, label]) => {
-        const mark = pid === page ? ' aria-current="page"' : '';
-        const badge = pid === 'inbox' && unread ? `<small>${unread > 9 ? '9+' : unread}</small>` : '';
-        return `<button type="button" class="mof-rail-kid" data-hc-open="${esc(pid)}"${mark}><span>${esc(label)}</span>${badge}</button>`;
-      }).join('');
-      return `<div class="mof-rail-item${on ? ' is-open' : ''}">
-        <div class="mof-rail-row">
-          <button type="button" class="mof-rail-go" data-hc-open="${esc(row.primary)}"${current}>${ico(row.icon)}<span>${esc(row.label)}</span></button>
-          <button type="button" class="mof-rail-twist" data-rail-group="${esc(row.id)}" aria-expanded="${on ? 'true' : 'false'}" aria-controls="${esc(id)}" aria-label="${esc(row.label)} sections">${ico('chevron')}</button>
-        </div>
-        <div class="mof-rail-kids" id="${esc(id)}"${on ? '' : ' hidden'}>${kids}</div>
-      </div>`;
-    }).join('') + `<span class="mof-rail-rule" role="separator"></span>
-      <button type="button" class="mof-rail-go mof-rail-solo" data-rail-sheet aria-haspopup="dialog">${ico('menu')}<span>More</span></button>`;
+    const root = RAIL().map(row => {
+      if (row.divider) return '<div class="mof-rail-rule" role="separator"></div>';
+      const grouped = row.items.length > 1;
+      const target = grouped ? `data-rail-group="${esc(row.id)}"` : `data-hc-open="${esc(row.primary)}"`;
+      const current = grouped ? ` data-current-group="${active === row.id}"` : row.primary === page ? ' aria-current="page"' : '';
+      return `<button type="button" class="mof-rail-go" ${target}${current}>${ico(row.icon)}<span>${esc(row.label)}</span>${grouped ? ico('chevron') : ''}</button>`;
+    }).join('');
+    const groups = rows.filter(row => row.items.length > 1).map(row => `<div class="mof-nav-view" data-rail-view="${esc(row.id)}" hidden>
+      <button type="button" class="mof-rail-back" data-rail-root>${ico('back')}<span>All sections</span></button>
+      <h2>${esc(row.label)}</h2>
+      ${row.items.map(([id, label]) => `<button type="button" class="mof-rail-go" data-hc-open="${esc(id)}"${id === page ? ' aria-current="page"' : ''}><span>${esc(label)}</span>${id === 'inbox' && unread ? `<small>${unread > 9 ? '9+' : unread}</small>` : ''}</button>`).join('')}
+    </div>`).join('');
+    return `<div class="mof-nav-view" data-rail-view="">${root}</div>${groups}`;
   }
 
   /* the club this manager answers to, pinned at the foot of the rail */
@@ -525,13 +519,17 @@
 
   /* ---------- the chrome as one string, so tests and the DOM agree ---------- */
   function chrome(s, page) {
-    return `<div class="mof-shelf" aria-hidden="true"></div>${topBar(s, page)}<nav class="mof-rail" data-rail-host="rail" aria-label="Rooms in the office"><div class="mof-rail-hist">
+    return `<div class="mof-shelf" aria-hidden="true"></div>${topBar(s, page)}
+      <div class="mof-rail-edge"><button type="button" data-rail-toggle aria-label="Side navigation" aria-expanded="false" aria-controls="mofRail" title="Side navigation">${ico('menu')}</button></div>
+      <nav class="mof-rail" id="mofRail" aria-label="Rooms in the office" inert><div class="mof-rail-hist">
         <button type="button" class="mof-rail-step" data-shell-back aria-label="Back" title="Back">${ico('back')}</button>
         <button type="button" class="mof-rail-step" data-shell-fwd aria-label="Forward" title="Forward">${ico('chevron')}</button>
-      </div><div class="mof-rail-list" data-rail-host="list">${railInner(s, page, 'mofKids')}</div>${clubTile(s)}</nav>
+        <button type="button" class="mof-rail-step mof-rail-close" data-rail-close aria-label="Close side navigation" title="Close side navigation">${ico('close')}</button>
+      </div><div class="mof-rail-list">${railInner(s, page)}</div>${clubTile(s)}
+      <button type="button" class="mof-rail-go mof-rail-more" data-rail-sheet aria-expanded="false" aria-controls="mofSheet">${ico('menu')}<span>More</span></button></nav>
       <div class="mof-sheet" id="mofSheet" hidden>
         <div class="mof-sheet-head"><b>Sections</b><button type="button" class="mof-sheet-close" data-rail-sheet aria-label="Close sections">${ico('close')}</button></div>
-        <div class="mof-sheet-inner" data-rail-host="sheet">${railInner(s, page, 'mofSheetKids')}</div>
+        <div class="mof-sheet-inner">${railInner(s, page)}</div>
         <div class="mof-sheet-foot">
           <button type="button" data-sheet-main-menu>Main menu</button>
           <button type="button" data-cloud>Cloud saves</button>
@@ -544,47 +542,116 @@
   /* ---------- mounting the shell ---------- */
   function frame() { return document.getElementById('mofFrame'); }
 
-  function paintRail() {
-    const box = frame();
-    if (!box || !frameState) return;
-    for (const host of box.querySelectorAll('[data-rail-host="list"], [data-rail-host="sheet"]')) {
-      host.innerHTML = railInner(frameState, framePage, host.dataset.railHost === 'sheet' ? 'mofSheetKids' : 'mofKids');
+  const desktopRail = () => g.matchMedia('(min-width: 901px)').matches;
+
+  function showRailSection(host, section, focus) {
+    railSection = section;
+    for (const view of host.querySelectorAll('[data-rail-view]')) {
+      view.hidden = view.dataset.railView !== section;
     }
-    const railEl = box.querySelector('.mof-rail-list');
-    const openEl = railEl?.querySelector('.mof-rail-item.is-open');
-    if (railEl && openEl) {
-      const bottom = openEl.offsetTop + openEl.offsetHeight;
-      if (bottom > railEl.clientHeight + railEl.scrollTop) railEl.scrollTop = bottom - railEl.clientHeight + 12;
-      else if (openEl.offsetTop < railEl.scrollTop) railEl.scrollTop = Math.max(0, openEl.offsetTop - 8);
+    const scroller = host.querySelector('.mof-rail-list') || host;
+    scroller.scrollTop = 0;
+    if (focus) {
+      focus.focus({preventScroll: true});
+      focus.scrollIntoView({block: 'nearest'});
     }
   }
 
-  function toggleSheet(force) {
-    const box = frame();
-    if (!box) return;
-    const sheet = box.querySelector('#mofSheet');
-    const button = box.querySelector('[data-rail-sheet]');
+  function showRail(open, {hover = false, focus = false, restore = false} = {}) {
+    const box = frame(), rail = box?.querySelector('#mofRail');
+    if (!rail) return;
+    clearTimeout(railCloseTimer);
+    const trigger = box.querySelector('[data-rail-toggle]');
+    railOpen = open && desktopRail();
+    railHover = railOpen && hover;
+    rail.inert = !railOpen;
+    box.classList.toggle('is-rail-open', railOpen);
+    trigger.setAttribute('aria-expanded', String(railOpen));
+    if (!railOpen) {
+      showRailSection(rail, '');
+      if (restore && desktopRail()) trigger.focus({preventScroll: true});
+    } else if (focus) {
+      rail.querySelector('[data-rail-view=""] .mof-rail-go')?.focus({preventScroll: true});
+    }
+  }
+
+  function toggleSheet(force, opener, restore = false) {
+    const box = frame(), sheet = box?.querySelector('#mofSheet');
     if (!sheet) return;
     const open = typeof force === 'boolean' ? force : sheet.hidden;
+    if (open) {
+      sheetTrigger = opener?.closest('#mofRail') ? '[data-rail-toggle]' : '.mof-menu';
+      showRail(false);
+    }
     sheet.hidden = !open;
-    if (button) button.setAttribute('aria-expanded', String(open));
+    showRailSection(sheet, '');
+    for (const button of box.querySelectorAll('[data-rail-sheet][aria-expanded]')) button.setAttribute('aria-expanded', String(open));
+    if (open) sheet.querySelector('.mof-sheet-close')?.focus({preventScroll: true});
+    else if (restore) box.querySelector(sheetTrigger)?.focus({preventScroll: true});
   }
 
   function onFrame(event) {
-    const twist = event.target.closest('[data-rail-group]');
-    if (twist) {
-      const id = twist.dataset.railGroup;
-      railPinned = railPinned === id ? '' : id;
-      paintRail();
+    const hit = event.target;
+    const group = hit.closest('[data-rail-group]');
+    const host = hit.closest('#mofRail, #mofSheet');
+    if (group && host) {
+      const view = [...host.querySelectorAll('[data-rail-view]')].find(el => el.dataset.railView === group.dataset.railGroup);
+      showRailSection(host, group.dataset.railGroup, view?.querySelector('[data-rail-root]'));
       return;
     }
-    if (event.target.closest('[data-rail-sheet]')) { toggleSheet(); return; }
-    if (event.target.closest('[data-rail-search]')) { g.TLShellNav?.openPalette?.(); return; }
-    if (event.target.closest('[data-rail-continue]')) { document.getElementById('homeContinue')?.click(); return; }
-    if (event.target.closest('[data-shell-back]')) { document.getElementById('homeBack')?.click(); return; }
-    if (event.target.closest('[data-shell-fwd]')) { document.getElementById('homeForward')?.click(); return; }
-    if (event.target.closest('[data-sheet-main-menu]')) { toggleSheet(false); document.getElementById('newManager')?.click(); return; }
-    if (event.target.closest('.mof-sheet [data-hc-open]')) toggleSheet(false);
+    if (host && hit.closest('[data-rail-root]')) {
+      const previous = railSection;
+      showRailSection(host, '', host.querySelector(`[data-rail-group="${previous}"]`));
+      return;
+    }
+    if (hit.closest('[data-rail-toggle]')) {
+      showRail(!railOpen || railHover, {focus: event.detail === 0, restore: true});
+      return;
+    }
+    if (hit.closest('[data-rail-close]')) { showRail(false, {restore: true}); return; }
+    const sheet = hit.closest('[data-rail-sheet]');
+    if (sheet) { toggleSheet(undefined, sheet, true); return; }
+    if (hit.closest('[data-rail-search]')) { g.TLShellNav?.openPalette?.(); return; }
+    if (hit.closest('[data-rail-continue]')) { document.getElementById('homeContinue')?.click(); return; }
+    const history = hit.closest('[data-shell-back], [data-shell-fwd]');
+    if (history) {
+      document.getElementById(history.hasAttribute('data-shell-back') ? 'homeBack' : 'homeForward')?.click();
+      return;
+    }
+    if (hit.closest('[data-sheet-main-menu]')) { toggleSheet(false); document.getElementById('newManager')?.click(); return; }
+    if (host && hit.closest('[data-hc-open]')) {
+      if (host.id === 'mofSheet') toggleSheet(false); else showRail(false);
+      // The manager desk handles the route on the same click. Focus the new room after it renders.
+      queueMicrotask(() => {
+        const room = document.getElementById('clubPage');
+        if (room) { room.tabIndex = -1; room.focus({preventScroll: true}); }
+      });
+    }
+  }
+
+  const railZone = target => target?.closest?.('#mofRail, .mof-rail-edge');
+  function onRailPointer(event) {
+    if (event.pointerType !== 'mouse' || !desktopRail() || !railZone(event.target)) return;
+    if (event.type === 'pointermove') {
+      clearTimeout(railCloseTimer);
+      if (!railOpen && frame()?.querySelector('#mofSheet')?.hidden) showRail(true, {hover: true});
+    } else if (!railZone(event.relatedTarget)) {
+      clearTimeout(railCloseTimer);
+      railCloseTimer = setTimeout(() => {
+        const focused = document.activeElement;
+        if (focused?.closest('#mofRail') && focused.matches(':focus-visible')) return;
+        showRail(false);
+      }, 150);
+    }
+  }
+
+  function onRailDismiss(event) {
+    const box = frame();
+    if (!box || box.closest('[hidden]')) return;
+    if (event.type === 'keydown' && event.key === 'Escape') {
+      if (!box.querySelector('#mofSheet')?.hidden) toggleSheet(false, null, true);
+      else if (railOpen) showRail(false, {restore: true});
+    } else if (event.type === 'pointerdown' && railOpen && !railZone(event.target)) showRail(false);
   }
 
   /* the bar belongs to the overview. Every other page gets the whole window, and
@@ -620,8 +687,6 @@
   function mount(s, page) {
     const screen = document.getElementById('homeScreen');
     if (!screen || !s) return;
-    frameState = s;
-    framePage = page;
     screen.classList.add('mof-on');
     screen.dataset.mofPage = page;
     let box = frame();
@@ -631,16 +696,25 @@
       box.className = 'mof-frame mof-skin';
       box.addEventListener('click', onFrame);
       box.addEventListener('pointermove', onFramePointer);
+      box.addEventListener('pointermove', onRailPointer);
+      box.addEventListener('pointerout', onRailPointer);
+      document.addEventListener('keydown', onRailDismiss);
+      document.addEventListener('pointerdown', onRailDismiss);
       box.addEventListener('pointerout', onFramePointer);
       box.addEventListener('focusin', onFrameFocus);
       box.addEventListener('focusout', onFrameFocus);
+      box.addEventListener('focusout', event => {
+        if (railOpen && railZone(event.target) && event.relatedTarget && !railZone(event.relatedTarget)) showRail(false);
+      });
+      g.matchMedia('(min-width: 901px)').addEventListener('change', () => showRail(false));
       screen.appendChild(box);
     }
     if (page === 'home') box.classList.remove('is-top-open');
-    const keep = box.querySelector('.mof-rail-list')?.scrollTop || 0;
+    clearTimeout(railCloseTimer);
+    railOpen = railHover = false;
+    railSection = '';
+    box.classList.remove('is-rail-open');
     box.innerHTML = chrome(s, page);
-    const rail = box.querySelector('.mof-rail-list');
-    if (rail) rail.scrollTop = keep;
   }
 
   /* ---------- the page ---------- */
