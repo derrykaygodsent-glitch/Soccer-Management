@@ -421,7 +421,7 @@
   function clubTile(s) {
     const club = s.club;
     if (!club) {
-      return `<button type="button" class="mof-club-tile is-open" data-hc-open="jobs">
+      return `<button type="button" class="mof-club-tile is-open" data-hc-open="jobs" data-jm-route="football">
         <span class="mof-club-mark">${ico('shield')}</span>
         <span class="mof-club-text"><b>Unattached</b><small>Find a club</small></span>
       </button>`;

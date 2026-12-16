@@ -27,12 +27,9 @@
 .world-market .wm-method{font-size:.78rem;margin-top:.6rem}
 .wm-history{padding-top:.6rem;border-top:1px solid #ffffff22}
 .ast-market-link{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.75rem 0;color:#e6d3e4;font-size:.85rem}
-.wm-district .shift-grid{margin-top:.65rem}
 @container (max-width:780px){.wm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wm-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container (max-width:440px){.wm-grid{grid-template-columns:minmax(0,1fr)}}
 @container (max-width:290px){.wm-controls{grid-template-columns:minmax(0,1fr)}}
 .world-market .wm-quiet:not([data-phone-toggle]){background:#332a3a;color:#f5e8ec;border-color:#8f768b}
 .wm-post{background:#382e3e;border:1px solid #ab8b9f66;border-radius:8px;margin-bottom:.7rem;padding:.65rem}
 .wm-post p,.wm-post button{margin-top:.35rem}
-.wm-football-jump{display:inline-block;margin-top:.55rem;color:#ffe3bc;font-weight:700}
-#football-manager-jobs{scroll-margin-top:1rem}

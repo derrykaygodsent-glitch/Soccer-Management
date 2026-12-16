@@ -29,6 +29,7 @@ function prepare(s,v){
 }
 function blockers(s,v,emblems){
  const errors=[],window=foundingWindow(s),r=terms(s),date=g.TLManagerLife.date;
+ const review=(g.TLWorkLife||require('./work-life')).workReview(s);if(review)errors.push(review);
  if(s.club)errors.push('You already manage a registered club.');
  if(s.draft)errors.push('Your founding application is already with the FA.');
  if(Object.values(s.formerClubs||{}).some(f=>f.club?.owner))errors.push('Your founding charter already belongs to your original club.');

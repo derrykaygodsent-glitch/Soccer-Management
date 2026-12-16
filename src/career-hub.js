@@ -294,7 +294,7 @@
         <h2>Building a coaching legacy</h2>
         <p>${line}</p>
         <div class="crh-actions">
-          <button type="button" class="crh-btn" data-life="go" data-v="jobs">Open the job market</button>
+          <button type="button" class="crh-btn" data-life="go" data-v="jobs" data-jm-route="football">Open the job market</button>
           <button type="button" class="crh-btn is-quiet" data-life="go" data-v="succession">Career history</button>
         </div>
       </div>
@@ -362,7 +362,7 @@
       ${cardHead('Job Opportunities', 'search', 'jobs')}
       ${s.club ? `<p class="crh-note">In post at ${esc(s.club.name)}. These boards stay open until you leave.</p>` : ''}
       <ul class="crh-job-list">${rows}</ul>
-      <div class="crh-actions"><button type="button" class="crh-btn is-quiet" data-life="go" data-v="jobs">Open the job market</button></div>
+      <div class="crh-actions"><button type="button" class="crh-btn is-quiet" data-life="go" data-v="jobs" data-jm-route="football">Open the job market</button></div>
     </article>`;
   }
   function qualsCard(ctx) {
@@ -490,7 +490,7 @@
       <article class="crh-card crh-wide">
         ${cardHead('Open manager vacancies', 'search')}
         <p class="crh-note">${s.club ? `You are in post at ${esc(s.club.name)}. Applying elsewhere opens when you leave this job.` : s.draft ? 'Your founding application is under review, so boards are not taking applications yet.' : founderGate(s) ? esc(founderGate(s)) : 'Apply to more than one club. Each board reviews its own application and may invite you to interview.'}</p>
-        ${s.interview ? `<div class="crh-interview"><b>Interview invitation · ${esc(s.interview)}</b><span>The board wants to hear how you would lead the club. Answer them on the job market desk.</span><button type="button" class="crh-btn" data-life="go" data-v="jobs">Answer the board</button></div>` : ''}
+        ${s.interview ? `<div class="crh-interview"><b>Interview invitation · ${esc(s.interview)}</b><span>The board wants to hear how you would lead the club. Answer them on the job market desk.</span><button type="button" class="crh-btn" data-life="go" data-v="jobs" data-jm-route="football">Answer the board</button></div>` : ''}
         ${list.length ? `<ul class="crh-vacancy-list">${rows}</ul>${all.length > list.length ? `<p class="crh-note">Showing ${list.length} of ${all.length} boards. The job market desk lists every vacancy with its filter.</p>` : ''}` : empty('No manager vacancies are open right now. Boards reopen them after the next round of changes.', 'jobs', 'Open the job market')}
       </article>
       ${staffCard(s)}
@@ -503,7 +503,7 @@
           <div><dt>Reputation</dt><dd>${ctx.rep.score} · ${esc(ctx.rep.tier)}</dd></div>
         </dl>
         <div class="crh-actions">
-          <button type="button" class="crh-btn" data-life="go" data-v="jobs">Job market desk</button>
+          <button type="button" class="crh-btn" data-life="go" data-v="jobs" data-jm-route="football">Job market desk</button>
           <button type="button" class="crh-btn is-quiet" data-life="go" data-v="applications">Applications</button>
         </div>
       </article>
@@ -527,7 +527,7 @@
         ${cardHead('Applications', 'book')}
         <p class="crh-note">${s.interview ? `The board at ${esc(s.interview)} has invited you to interview. Answer the board on the job market desk.` : 'Applications stay on file. A rejected or withdrawn application is not deleted; it is part of the record.'}</p>
         ${list ? `<ul class="crh-app-list">${list}</ul>` : empty('You have not applied for a manager vacancy yet.', 'jobs', 'Open the job market')}
-        ${s.interview ? `<div class="crh-actions"><button type="button" class="crh-btn" data-life="go" data-v="jobs">Answer the board</button></div>` : ''}
+        ${s.interview ? `<div class="crh-actions"><button type="button" class="crh-btn" data-life="go" data-v="jobs" data-jm-route="football">Answer the board</button></div>` : ''}
         <ol class="crh-steps">
           <li><b>Apply</b><span>A board takes two days to read the file. The same club will not look twice inside a fortnight.</span></li>
           <li><b>Interview</b><span>An invitation is not an offer. The board asks about your priorities and whether you are talking to other clubs.</span></li>
