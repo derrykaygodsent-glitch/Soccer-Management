@@ -91,7 +91,7 @@ test('the bar tucks on room pages and comes back from the top edge', () => {
 
 test('sections start closed and open a separate destination view', () => {
   const frame = office.chrome(career(), 'tactics');
-  assert.match(frame, /data-rail-toggle[^>]+aria-expanded="false" aria-controls="mofRail"/);
+  assert.match(frame, /data-rail-toggle[^>]+aria-expanded="false" aria-controls="mofRail"[^>]*>.*<span>Menu<\/span>/);
   assert.match(frame, /<nav[^>]+id="mofRail"[^>]+inert>/);
   assert.match(frame, /data-rail-group="squad" data-current-group="true"/);
   assert.match(frame, /data-rail-view="squad" hidden>\s*<button[^>]+data-rail-root/);

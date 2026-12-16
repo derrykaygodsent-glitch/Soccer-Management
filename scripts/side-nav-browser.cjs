@@ -27,8 +27,7 @@ async function check(browser, url, viewport, hasTouch) {
     }, s);
     await page.goto(url);
     const nav = page.locator('#mofRail'), sheet = page.locator('#mofSheet');
-    const edge = page.getByRole('button', {name:'Side navigation', exact:true});
-    const sheetButton = page.getByRole('button', {name:'All sections', exact:true});
+    const menu = page.getByRole('button', {name:'Menu', exact:true});
     const room = page.locator('#clubPage');
     const office = page.locator('#homeScreen');
     const at = id => page.waitForFunction(page => document.getElementById('homeScreen').dataset.mofPage === page, id);
@@ -42,23 +41,32 @@ async function check(browser, url, viewport, hasTouch) {
         const rail = document.getElementById('mofRail');
         return !rail.inert && getComputedStyle(rail).transform === 'none';
       });
-      const hoverEdge = () => page.mouse.move(1, Math.floor(viewport.height / 2));
       const initial = await geometry();
+      const menuBounds = await menu.boundingBox();
+      assert.ok(menuBounds.width >= 44 && menuBounds.height >= 44);
       if (hasTouch) {
-        await edge.tap();
+        await menu.tap();
         await checkOpen();
         await page.touchscreen.tap(viewport.width - 10, viewport.height / 2);
         await checkHidden();
-        await edge.tap();
+        await menu.tap();
       } else {
-        await hoverEdge();
+        await page.mouse.move(1, Math.floor(viewport.height / 2));
+        await menu.hover();
+        assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+        await menu.click();
         await checkOpen();
         const bounds = await nav.boundingBox();
-        assert.ok(bounds.width >= 260 && bounds.x >= 0 && bounds.y + bounds.height <= viewport.height);
+        assert.ok(bounds.width >= 260 && bounds.x >= 0 && bounds.y + bounds.height <= menuBounds.y);
         await page.mouse.move(bounds.x + 60, bounds.y + 60);
         await page.mouse.move(viewport.width - 10, viewport.height / 2);
+        // Wait longer than the old hover dismiss timer and exit animation.
+        await page.waitForTimeout(450);
+        assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+        await nav.getByRole('button', {name:'Close menu'}).click();
         await checkHidden();
-        await edge.press('Enter');
+        assert.ok(await menu.evaluate(el => el === document.activeElement));
+        await menu.press('Enter');
       }
       await checkOpen();
       assert.deepEqual(await geometry(), initial);
@@ -78,8 +86,8 @@ async function check(browser, url, viewport, hasTouch) {
       if (!hasTouch) {
         await page.keyboard.press('Escape');
         await checkHidden();
-        assert.ok(await edge.evaluate(el => el === document.activeElement));
-        await edge.press('Space');
+        assert.ok(await menu.evaluate(el => el === document.activeElement));
+        await menu.press('Space');
       }
       await squad.click();
       await nav.getByRole('button', {name:'Tactics', exact:true}).click();
@@ -88,20 +96,22 @@ async function check(browser, url, viewport, hasTouch) {
       assert.ok(parseFloat((await geometry())[1]) <= 32);
       assert.ok(await room.evaluate(el => el === document.activeElement));
       assert.ok(await room.locator('.fm-tactics-workspace').isVisible());
-      if (hasTouch) await edge.tap(); else await edge.press('Enter');
+      if (hasTouch) await menu.tap(); else await menu.press('Enter');
       await squad.click();
       assert.equal(await nav.getByRole('button', {name:'Tactics', exact:true}).getAttribute('aria-current'), 'page');
       await nav.getByRole('button', {name:'First team', exact:true}).click();
       await at('squad');
       assert.ok(parseFloat((await geometry())[1]) <= 32);
-      if (hasTouch) await edge.tap(); else await edge.press('Enter');
+      if (hasTouch) await menu.tap(); else await menu.press('Enter');
       await nav.getByRole('button', {name:'Finance', exact:true}).click();
       await at('finance');
       assert.ok(parseFloat((await geometry())[1]) <= 32);
     } else {
-      assert.equal(await edge.count(), 0);
-      await sheetButton.tap();
-      assert.equal(await sheetButton.getAttribute('aria-expanded'), 'true');
+      assert.ok(await menu.evaluate(el => el.getBoundingClientRect().right < el.nextElementSibling.getBoundingClientRect().left));
+      const topBar = await page.locator('.mof-frame .mof-top').evaluate(el => [el.clientWidth, el.scrollWidth]);
+      assert.deepEqual(topBar, [viewport.width, viewport.width]);
+      await menu.tap();
+      assert.equal(await menu.getAttribute('aria-expanded'), 'true');
       assert.ok(await sheet.evaluate(el => el.scrollWidth === el.clientWidth));
       const squad = sheet.getByRole('button', {name:'Squad', exact:true});
       await squad.tap();
@@ -110,13 +120,13 @@ async function check(browser, url, viewport, hasTouch) {
       await squad.tap();
       await page.keyboard.press('Escape');
       assert.equal(await sheet.isVisible(), false);
-      assert.ok(await sheetButton.evaluate(el => el === document.activeElement));
-      await sheetButton.tap();
+      assert.ok(await menu.evaluate(el => el === document.activeElement));
+      await menu.tap();
       await squad.tap();
       await sheet.getByRole('button', {name:'Tactics', exact:true}).tap();
       await at('tactics');
       assert.equal(await sheet.isVisible(), false);
-      assert.ok(await sheetButton.isVisible());
+      assert.ok(await menu.isVisible());
     }
     assert.ok(await office.isVisible());
     assert.deepEqual(errors, []);
@@ -133,5 +143,6 @@ async function check(browser, url, viewport, hasTouch) {
     await check(browser, url, {width:1343, height:422}, false);
     await check(browser, url, {width:1024, height:768}, true);
     await check(browser, url, {width:390, height:660}, true);
+    await check(browser, url, {width:320, height:568}, true);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

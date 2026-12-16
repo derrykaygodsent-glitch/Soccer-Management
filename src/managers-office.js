@@ -421,8 +421,6 @@
 
   let railSection = '';
   let railOpen = false;
-  let railHover = false;
-  let railCloseTimer = 0;
   let sheetTrigger = null;
 
   function railInner(s, page) {
@@ -477,13 +475,13 @@
     const place = [p.place || club?.town, p.nation].filter(Boolean).join(', ');
     const wallet = (() => { try { return W().money(s.cash); } catch { return ''; } })();
     return `<header class="mof-top">
-      <button type="button" class="mof-menu" data-rail-sheet aria-expanded="false" aria-controls="mofSheet" aria-label="All sections" title="All sections">${ico('menu')}</button>
+      <button type="button" class="mof-menu" data-rail-sheet aria-expanded="false" aria-controls="mofSheet">${ico('menu')}<span>Menu</span></button>
       <button type="button" class="mof-brand" data-hc-open="home" aria-label="Touchline 26 home">
         <span class="mof-wordmark">TOUCHLINE <em>26</em></span>
         <small>FOOTBALL · LIFE · LEGACY</small>
       </button>
       <div class="mof-strip">
-        <button type="button" class="mof-stamp" data-hc-open="day">
+        <button type="button" class="mof-stamp" data-hc-open="day" aria-label="Calendar, ${esc(stamp(s.day))}">
           ${ico('calendar')}
           <span><b>${esc(stamp(s.day))}</b><small>Week ${weekOf(s)}, Season ${seasonOf(s)}</small></span>
         </button>
@@ -520,11 +518,11 @@
   /* ---------- the chrome as one string, so tests and the DOM agree ---------- */
   function chrome(s, page) {
     return `<div class="mof-shelf" aria-hidden="true"></div>${topBar(s, page)}
-      <div class="mof-rail-edge"><button type="button" data-rail-toggle aria-label="Side navigation" aria-expanded="false" aria-controls="mofRail" title="Side navigation">${ico('menu')}</button></div>
+      <button type="button" class="mof-rail-toggle" data-rail-toggle aria-expanded="false" aria-controls="mofRail">${ico('menu')}<span>Menu</span></button>
       <nav class="mof-rail" id="mofRail" aria-label="Rooms in the office" inert><div class="mof-rail-hist">
         <button type="button" class="mof-rail-step" data-shell-back aria-label="Back" title="Back">${ico('back')}</button>
         <button type="button" class="mof-rail-step" data-shell-fwd aria-label="Forward" title="Forward">${ico('chevron')}</button>
-        <button type="button" class="mof-rail-step mof-rail-close" data-rail-close aria-label="Close side navigation" title="Close side navigation">${ico('close')}</button>
+        <button type="button" class="mof-rail-step mof-rail-close" data-rail-close aria-label="Close menu">${ico('close')}<span>Close</span></button>
       </div><div class="mof-rail-list">${railInner(s, page)}</div>${clubTile(s)}
       <button type="button" class="mof-rail-go mof-rail-more" data-rail-sheet aria-expanded="false" aria-controls="mofSheet">${ico('menu')}<span>More</span></button></nav>
       <div class="mof-sheet" id="mofSheet" hidden>
@@ -557,13 +555,11 @@
     }
   }
 
-  function showRail(open, {hover = false, focus = false, restore = false} = {}) {
+  function showRail(open, {focus = false, restore = false} = {}) {
     const box = frame(), rail = box?.querySelector('#mofRail');
     if (!rail) return;
-    clearTimeout(railCloseTimer);
     const trigger = box.querySelector('[data-rail-toggle]');
     railOpen = open && desktopRail();
-    railHover = railOpen && hover;
     rail.inert = !railOpen;
     box.classList.toggle('is-rail-open', railOpen);
     trigger.setAttribute('aria-expanded', String(railOpen));
@@ -605,7 +601,7 @@
       return;
     }
     if (hit.closest('[data-rail-toggle]')) {
-      showRail(!railOpen || railHover, {focus: event.detail === 0, restore: true});
+      showRail(!railOpen, {focus: !railOpen, restore: railOpen});
       return;
     }
     if (hit.closest('[data-rail-close]')) { showRail(false, {restore: true}); return; }
@@ -629,29 +625,13 @@
     }
   }
 
-  const railZone = target => target?.closest?.('#mofRail, .mof-rail-edge');
-  function onRailPointer(event) {
-    if (event.pointerType !== 'mouse' || !desktopRail() || !railZone(event.target)) return;
-    if (event.type === 'pointermove') {
-      clearTimeout(railCloseTimer);
-      if (!railOpen && frame()?.querySelector('#mofSheet')?.hidden) showRail(true, {hover: true});
-    } else if (!railZone(event.relatedTarget)) {
-      clearTimeout(railCloseTimer);
-      railCloseTimer = setTimeout(() => {
-        const focused = document.activeElement;
-        if (focused?.closest('#mofRail') && focused.matches(':focus-visible')) return;
-        showRail(false);
-      }, 150);
-    }
-  }
-
   function onRailDismiss(event) {
     const box = frame();
     if (!box || box.closest('[hidden]')) return;
     if (event.type === 'keydown' && event.key === 'Escape') {
       if (!box.querySelector('#mofSheet')?.hidden) toggleSheet(false, null, true);
       else if (railOpen) showRail(false, {restore: true});
-    } else if (event.type === 'pointerdown' && railOpen && !railZone(event.target)) showRail(false);
+    } else if (event.type === 'pointerdown' && railOpen && !event.target.closest('#mofRail, [data-rail-toggle]')) showRail(false);
   }
 
   /* the bar belongs to the overview. Every other page gets the whole window, and
@@ -696,22 +676,16 @@
       box.className = 'mof-frame mof-skin';
       box.addEventListener('click', onFrame);
       box.addEventListener('pointermove', onFramePointer);
-      box.addEventListener('pointermove', onRailPointer);
-      box.addEventListener('pointerout', onRailPointer);
       document.addEventListener('keydown', onRailDismiss);
       document.addEventListener('pointerdown', onRailDismiss);
       box.addEventListener('pointerout', onFramePointer);
       box.addEventListener('focusin', onFrameFocus);
       box.addEventListener('focusout', onFrameFocus);
-      box.addEventListener('focusout', event => {
-        if (railOpen && railZone(event.target) && event.relatedTarget && !railZone(event.relatedTarget)) showRail(false);
-      });
       g.matchMedia('(min-width: 901px)').addEventListener('change', () => showRail(false));
       screen.appendChild(box);
     }
     if (page === 'home') box.classList.remove('is-top-open');
-    clearTimeout(railCloseTimer);
-    railOpen = railHover = false;
+    railOpen = false;
     railSection = '';
     box.classList.remove('is-rail-open');
     box.innerHTML = chrome(s, page);

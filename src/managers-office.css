@@ -665,51 +665,41 @@
   pointer-events: auto;
   background: linear-gradient(180deg, rgba(9, 5, 6, .95), rgba(9, 5, 6, .66) 58%, rgba(9, 5, 6, 0));
 }
-/* A narrow edge target reveals the drawer without taking up a column. */
-.mof-frame .mof-rail-edge { display: none; }
+/* The Menu button stays visible in the footer; the drawer only opens on demand. */
+.mof-frame .mof-rail-toggle { display: none; }
 @media (min-width: 901px) {
-  .mof-frame .mof-rail-edge {
+  .mof-frame .mof-rail-toggle {
     position: absolute;
-    inset: 84px auto 88px 0;
+    bottom: 12px;
+    left: 16px;
     z-index: 4;
-    display: grid;
+    display: flex;
     align-items: center;
-    width: 26px;
-  }
-  #homeScreen.mof-on:not([data-mof-page="home"]) .mof-rail-edge { top: 18px; bottom: 18px; }
-  .mof-rail-edge::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 7px;
+    justify-content: center;
+    gap: 8px;
+    width: 94px;
+    height: 44px;
+    border: 1px solid rgba(255, 236, 220, .32);
+    border-radius: 10px;
+    background: #38252a;
+    color: var(--mof-ink);
+    font: 700 14px/1 var(--ui-font-ui);
     pointer-events: auto;
   }
-  .mof-rail-edge button {
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 52px;
-    border: 1px solid var(--mof-line);
-    border-left: 0;
-    border-radius: 0 9px 9px 0;
-    background: #211619;
-    color: var(--mof-soft);
-    pointer-events: auto;
-  }
-  .mof-rail-edge button:hover, .mof-rail-edge button:focus-visible { color: #fff; background: #483036; }
-  .mof-rail-edge .mof-i { width: 15px; height: 15px; }
+  .mof-rail-toggle:hover, .mof-rail-toggle:focus-visible, .mof-rail-toggle[aria-expanded="true"] { color: #fff; background: #58323b; }
+  .mof-rail-toggle .mof-i { width: 18px; height: 18px; }
   .mof-frame .mof-rail {
     position: absolute;
     z-index: 3;
     top: 84px;
-    left: 26px;
-    bottom: 88px;
+    left: 16px;
+    bottom: 68px;
     width: 268px;
     transform: translateX(calc(-100% - 50px));
     visibility: hidden;
     transition: transform .22s cubic-bezier(.22, .7, .2, 1), visibility 0s linear .22s;
   }
-  #homeScreen.mof-on:not([data-mof-page="home"]) .mof-frame .mof-rail { top: 18px; bottom: 18px; }
+  #homeScreen.mof-on:not([data-mof-page="home"]) .mof-frame .mof-rail { top: 18px; }
   .mof-frame.is-rail-open .mof-rail {
     transform: none;
     visibility: visible;
@@ -722,7 +712,7 @@
 }
 .mof-frame .mof-wire {
   position: absolute;
-  left: 16px;
+  left: 122px;
   right: 16px;
   bottom: 12px;
   margin: 0;
@@ -818,16 +808,20 @@
 /* top bar extras: the wallet, the way out of the week, the sections sheet */
 .mof-menu {
   display: none;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   flex: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  border: 1px solid rgba(255, 236, 220, .14);
-  background: rgba(11, 7, 9, .6);
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 236, 220, .28);
+  background: #38252a;
   color: var(--mof-ink);
+  font: 700 12px/1 var(--ui-font-ui);
 }
-.mof-menu .mof-i { width: 18px; height: 18px; }
+.mof-menu .mof-i { width: 16px; height: 16px; }
 .mof-wallet {
   display: flex;
   align-items: center;
@@ -881,7 +875,7 @@
 @media (max-width: 900px) {
   .mof-frame .mof-top { height: 58px; padding: 8px 10px 0; gap: 8px; }
   .mof-frame .mof-rail { display: none; }
-  .mof-frame .mof-menu { display: grid; }
+  .mof-frame .mof-menu { display: flex; }
   .mof-frame .mof-wire { display: none; }
   .mof-frame .mof-wallet span { display: none; }
   .mof-frame .mof-wallet { padding: 0 9px; margin-right: 4px; }
@@ -924,6 +918,16 @@
   .mof-frame .mof-stamp b { font-size: 11px; }
   .mof-frame .mof-tools .mof-tool { width: 30px; height: 30px; }
 }
+/* Keep the labeled Menu and the rest of the header in view on narrow phones. */
+@media (max-width: 460px) {
+  .mof-frame .mof-top { gap: 6px; }
+  .mof-frame .mof-stamp { justify-content: center; width: 34px; padding: 0; }
+  .mof-frame .mof-stamp span { display: none; }
+}
+@media (max-width: 360px) {
+  /* Mail and the notification shortcut both open the Inbox. */
+  .mof-frame .mof-tools .mof-tool:last-child { display: none; }
+}
 .mof-sheet-head {
   display: flex;
   align-items: center;
@@ -943,7 +947,6 @@
 }
 
 /* history and the way to the main menu live in the rail, not the top bar */
-.mof-rail-close { margin-left: auto; }
 .mof-rail-hist { display: flex; gap: 6px; padding: 0 3px 7px; }
 .mof-rail-step {
   display: grid;
@@ -953,6 +956,15 @@
   border-radius: 9px;
   border: 1px solid rgba(255, 236, 220, .12);
   color: rgba(246, 238, 227, .78);
+}
+.mof-rail-step.mof-rail-close {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  margin-left: auto;
+  padding: 0 9px;
+  font: 650 12px/1 var(--ui-font-ui);
 }
 .mof-rail-step .mof-i { width: 14px; height: 14px; }
 .mof-rail-step:hover { color: #fff; background: rgba(255, 240, 230, .1); }
