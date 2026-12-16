@@ -109,6 +109,7 @@ test('quick links lead directly to common football and life destinations', () =>
   const frame = office.chrome(career(), 'tactics');
   const quick = frame.match(/<nav class="mof-quick"[^>]*>(.*?)<\/nav>/)?.[1];
   assert.ok(quick);
+  assert.match(quick, /<button type="button" data-rail-main-menu>Main Menu<\/button>/);
   assert.match(quick, /data-hc-open="tactics" aria-current="page"/);
   for (const id of ['home', 'fixtures', 'transfers', 'household', 'people', 'social']) {
     assert.match(quick, new RegExp(`data-hc-open="${id}"`));

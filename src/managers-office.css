@@ -782,9 +782,7 @@
   .mof-frame { --mof-tab-bottom: calc(var(--ui-tap) + 16px + env(safe-area-inset-bottom)); }
   #homeScreen.mof-on { --mof-quick-height: 86px; }
   .mof-quick { display: grid; align-content: center; gap: 4px; grid-template-columns: minmax(0, 1fr); }
-  .mof-quick-group { display: grid; }
-  .mof-quick-group[data-quick-side="football"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .mof-quick-group[data-quick-side="life"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mof-quick-group { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mof-quick button { min-height: 36px; padding: 3px 2px; font-size: 12px; line-height: 1.1; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {

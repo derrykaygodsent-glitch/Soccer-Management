@@ -22,6 +22,8 @@ async function check(browser, url, viewport, hasTouch) {
     page.on('pageerror', error => errors.push(error));
     page.setDefaultTimeout(8000);
     await page.addInitScript(save => {
+      if (sessionStorage.getItem('side-nav-seeded')) return;
+      sessionStorage.setItem('side-nav-seeded', 'true');
       localStorage.setItem('touchline.careers.v2', JSON.stringify([save]));
       localStorage.setItem('touchline.recent.v2', save.id);
     }, s);
@@ -148,6 +150,11 @@ async function check(browser, url, viewport, hasTouch) {
       await at('tactics');
       assert.ok(await closed(footballTab));
     }
+    const mainMenu = quick.getByRole('button', {name:'Main Menu', exact:true});
+    if (hasTouch) await mainMenu.tap(); else await mainMenu.click();
+    await page.waitForFunction(() => history.state?.careerMenu && document.getElementById('homeScreen')?.hidden);
+    await quick.waitFor({state:'hidden'});
+    assert.ok(await page.evaluate(() => JSON.parse(localStorage.getItem('touchline.careers.v2')).some(c => c.id === 'side-nav-browser')));
     assert.deepEqual(errors, []);
     console.log(`${viewport.width}×${viewport.height}${hasTouch ? ' touch' : ''}: side navigation passed`);
   } finally { await context.close(); }

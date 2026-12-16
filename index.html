@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="41318ae6e3acf552f870">
+  <meta name="tl-build" content="a48e7e1f23989eb2f6cf">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -10997,9 +10997,7 @@ select.cv2-input{background-image:linear-gradient(45deg,transparent 50%,#e4d5c8 
   .mof-frame { --mof-tab-bottom: calc(var(--ui-tap) + 16px + env(safe-area-inset-bottom)); }
   #homeScreen.mof-on { --mof-quick-height: 86px; }
   .mof-quick { display: grid; align-content: center; gap: 4px; grid-template-columns: minmax(0, 1fr); }
-  .mof-quick-group { display: grid; }
-  .mof-quick-group[data-quick-side="football"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .mof-quick-group[data-quick-side="life"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mof-quick-group { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mof-quick button { min-height: 36px; padding: 3px 2px; font-size: 12px; line-height: 1.1; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -44156,7 +44154,12 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
   }
 
   function quickLinks(page) {
-    return `<nav class="mof-quick" aria-label="Quick links">${SIDES.map(side => `<div class="mof-quick-group" data-quick-side="${side}" role="group" aria-label="${esc(PANELS[side].label)} shortcuts">${QUICK[side].map(([id, label]) => `<button type="button" data-hc-open="${esc(id)}"${id === page ? ' aria-current="page"' : ''}>${esc(label)}</button>`).join('')}</div>`).join('')}</nav>`;
+    const groups = SIDES.map(side => {
+      const links = QUICK[side].map(([id, label]) => `<button type="button" data-hc-open="${esc(id)}"${id === page ? ' aria-current="page"' : ''}>${esc(label)}</button>`).join('');
+      const menu = side === 'life' ? '<button type="button" data-rail-main-menu>Main Menu</button>' : '';
+      return `<div class="mof-quick-group" data-quick-side="${side}" role="group" aria-label="${esc(PANELS[side].label)} shortcuts">${links}${menu}</div>`;
+    }).join('');
+    return `<nav class="mof-quick" aria-label="Quick links">${groups}</nav>`;
   }
 
   function sidePanel(s, page, side) {
@@ -44257,7 +44260,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
       document.getElementById(history.hasAttribute('data-shell-back') ? 'homeBack' : 'homeForward')?.click();
       return;
     }
-    if (hit.closest('[data-rail-main-menu]')) { setPanel(side, ''); document.getElementById('newManager')?.click(); return; }
+    if (hit.closest('[data-rail-main-menu]')) { if (side) setPanel(side, ''); document.getElementById('newManager')?.click(); return; }
     if ((side || hit.closest('.mof-quick')) && hit.closest('[data-hc-open]')) {
       if (side) setPanel(side, '');
       // The manager desk handles the route on the same click. Focus its new content after rendering.

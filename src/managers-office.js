@@ -490,7 +490,12 @@
   }
 
   function quickLinks(page) {
-    return `<nav class="mof-quick" aria-label="Quick links">${SIDES.map(side => `<div class="mof-quick-group" data-quick-side="${side}" role="group" aria-label="${esc(PANELS[side].label)} shortcuts">${QUICK[side].map(([id, label]) => `<button type="button" data-hc-open="${esc(id)}"${id === page ? ' aria-current="page"' : ''}>${esc(label)}</button>`).join('')}</div>`).join('')}</nav>`;
+    const groups = SIDES.map(side => {
+      const links = QUICK[side].map(([id, label]) => `<button type="button" data-hc-open="${esc(id)}"${id === page ? ' aria-current="page"' : ''}>${esc(label)}</button>`).join('');
+      const menu = side === 'life' ? '<button type="button" data-rail-main-menu>Main Menu</button>' : '';
+      return `<div class="mof-quick-group" data-quick-side="${side}" role="group" aria-label="${esc(PANELS[side].label)} shortcuts">${links}${menu}</div>`;
+    }).join('');
+    return `<nav class="mof-quick" aria-label="Quick links">${groups}</nav>`;
   }
 
   function sidePanel(s, page, side) {
@@ -591,7 +596,7 @@
       document.getElementById(history.hasAttribute('data-shell-back') ? 'homeBack' : 'homeForward')?.click();
       return;
     }
-    if (hit.closest('[data-rail-main-menu]')) { setPanel(side, ''); document.getElementById('newManager')?.click(); return; }
+    if (hit.closest('[data-rail-main-menu]')) { if (side) setPanel(side, ''); document.getElementById('newManager')?.click(); return; }
     if ((side || hit.closest('.mof-quick')) && hit.closest('[data-hc-open]')) {
       if (side) setPanel(side, '');
       // The manager desk handles the route on the same click. Focus its new content after rendering.
