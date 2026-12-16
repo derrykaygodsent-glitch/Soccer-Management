@@ -53,7 +53,10 @@ const SCOUT = { id: 'scouting', label: 'Scout players', duration: 1, start: 8, e
 global.TLOfficePlanner = {
   option: id => (id === 'shift:porter' ? SHIFT : id === 'scouting' ? SCOUT : null),
   choices: () => [SHIFT, SCOUT],
-  slots: () => [{ hour: 9, end: 13, depart: 8, trip: { hours: 1, fare: 12, energy: 8 } }],
+  slots: (s, day) => day === DAY + 1 ? [] : [
+    { hour: 9, end: 13, depart: 8, trip: { hours: 1, fare: 12, energy: 8 } },
+    { hour: 13, end: 17, depart: 12, trip: { hours: 1, fare: 12, energy: 8 } },
+  ],
   entries: s => s.appointments || [],
   today: () => undefined,
 };
@@ -173,22 +176,56 @@ test('the detail card reads the save: fixture, booking and deadline', () => {
   assert.match(bookCard, /Remove booking/);
 });
 
-test('the planner explains an activity before it is booked', () => {
-  const s = save();
-  const out = html(s, { calView: 'month', day: DAY, pick: 'shift:porter', group: 'work' });
-  assert.match(out, /What it is/);
-  assert.match(out, /Why it is here/);
-  assert.match(out, /Journey/);
-  assert.match(out, /The day/);
-  assert.match(out, /4h shift at Market exchange/);
-  assert.match(out, /09:00/);                        // available start times stay on the panel
+test('agenda opens with a selectable week, day schedule and one booking entry point', () => {
+  const out = html(save(), {});
+  assert.match(out, /data-view="agenda"/);
+  assert.strictEqual(count(out, 'class="cd-date-strip"'), 1);
+  assert.match(out, /data-cal-book>Book time/);
+  assert.match(out, /cd-agenda-head[\s\S]*?Sunday/);
+  assert.doesNotMatch(out, /data-appointment/);
 });
 
-test('the desk keeps the hooks the rest of the game clicks, and no arrow glyphs', () => {
-  const out = html(save(), { calView: 'week', day: DAY, pick: 'shift:porter', slot: 9 });
-  for (const hook of ['data-cal-view', 'data-cal-event', 'data-cal="', 'data-cal-cat', 'data-cal-plan-cat', 'data-cal-slot', 'data-cal-pick']) {
-    assert.ok(out.includes(hook), `${hook} is still emitted`);
-  }
+test('booking shows one summary with exact times, the planner itinerary, energy and cost', () => {
+  const out = html(save(), { calBooking: true, day: DAY, pick: 'shift:porter' });
+  assert.match(out, /4h shift at Market exchange/);
+  assert.match(out, /09:00–13:00/);
+  assert.match(out, /Leave 08:00 · 1h · L12 fare/);
+  assert.match(out, /22 energy \+ 8 for travel/);
+  assert.match(out, /L40 pay/);
+  assert.match(out, /data-cal-slot="9" aria-pressed="true"/);
+  assert.match(out, /data-appointment/);
+  assert.doesNotMatch(out, /class="cd-month"|class="cd-agenda"/);
+});
+
+test('booking offers dates and grouped activities before showing confirmation', () => {
+  const out = html(save(), { calBooking: true });
+  assert.match(out, /data-cal-book-date/);
+  assert.match(out, /data-cal-activity/);
+  assert.match(out, /optgroup label="Work opportunities"/);
+  assert.match(out, /data-cal-pick="shift:porter"/);
+  assert.doesNotMatch(out, /data-appointment/);
+});
+
+test('changing the slot changes the summary and the submitted time', () => {
+  const out = html(save(), { calBooking: true, day: DAY, pick: 'shift:porter', slot: 13 });
+  assert.match(out, /13:00–17:00/);
+  assert.match(out, /Leave 12:00/);
+  assert.match(out, /name="hour" value="13"/);
+});
+
+test('past and fully booked dates do not have a confirmation button', () => {
+  const booking = { calBooking: true, pick: 'shift:porter' };
+  const past = html(save(), { ...booking, day: DAY - 1 });
+  assert.match(past, /Choose today or a future date/);
+  assert.doesNotMatch(past, /data-appointment/);
+  const full = html(save(), { ...booking, day: DAY + 1 });
+  assert.match(full, /No reachable start times/);
+  assert.doesNotMatch(full, /data-appointment/);
+});
+
+test('the desk keeps the view and event hooks, and no arrow glyphs', () => {
+  const out = html(save(), { calView: 'week', day: DAY });
+  for (const hook of ['data-cal-view', 'data-cal-event', 'data-cal="', 'data-cal-cat']) assert.ok(out.includes(hook), `${hook} is still emitted`);
   assert.ok(!/[\u2190-\u21ff‹›➜➤⟶▶▸►⮕]/.test(source), 'no arrow glyphs in the calendar source');
   assert.ok(!/gradient|backdrop-filter/i.test(fs.readFileSync(path.join(__dirname, '..', 'src', 'calendar-desk.css'), 'utf8')), 'no gradients or glass in the calendar skin');
 });

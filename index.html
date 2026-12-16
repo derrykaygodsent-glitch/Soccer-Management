@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="0012099c72567937f42a">
+  <meta name="tl-build" content="9ec406453c20f1a9fa1e">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -2489,79 +2489,6 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
   .personal-accounts .venture-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
   .personal-accounts .luma-cover,.personal-accounts .org-cover{grid-column:1/-1}
 }
-/* Matches: one fixture in focus beside the six jobs that prepare it. */
-.matches-desk{max-width:1160px;width:100%;margin:auto;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-.match-nav{display:flex;gap:4px;border-bottom:1px solid #291d20;flex-wrap:wrap}
-.match-nav button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;color:#b4a193;font:inherit;font-weight:600;padding:10px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.match-nav button[aria-pressed="true"]{color:#f8efe7;border-bottom-color:#c81d29}
-.match-nav button small{color:inherit;opacity:.7;font-weight:600}
-.match-body{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-.match-next{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-.match-hero{background:#181213;border:1px solid #291d20;border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
-.match-hero-empty h2{font-size:26px}
-.match-eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b4a193;font-weight:700}
-.match-hero h2{font-size:30px;line-height:1.15;margin:0}
-.match-hero h2 em{font-style:normal;color:#b4a193;font-weight:500;padding:0 4px}
-.match-hero p{margin:0;color:#b4a193}
-.match-hero-today{border-color:#c81d29}
-.match-when{font-size:15px}
-.match-count b{color:#f8efe7}
-.match-prep{background:#181213;border:1px solid #291d20;border-radius:14px;padding:16px 18px;display:grid;gap:10px;align-content:start}
-.match-prep header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.match-prep h3{margin:0;font-size:15px}
-.match-prep header p{margin:0;color:#b4a193;font-size:13px}
-.match-prep ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.match-job{width:100%;text-align:left;appearance:none;background:none;border:0;border-radius:10px;padding:9px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
-.match-job:hover,.match-job:focus-visible{background:rgba(255,255,255,.04)}
-.match-job b{font-size:14px;font-weight:600}
-.match-job span{grid-column:1;color:#b4a193;font-size:13px}
-.match-job small{grid-column:2;grid-row:1/3;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#ff4d57}
-.match-inline-form{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:4px}
-.match-inline-form small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b4a193;font-weight:700}
-.match-inline-form>span{color:#b4a193;font-size:13px}
-.match-chips{display:flex;gap:6px}
-.match-chip{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font-size:12px;font-weight:700;background:rgba(255,255,255,.06)}
-.match-chip-w{background:rgba(200,241,105,.16);color:#ff4d57}
-.match-chip-l{background:rgba(255,120,120,.14);color:#ff9d9d}
-.match-record{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:#181213;border:1px solid #291d20;border-radius:14px;padding:14px 18px}
-.match-record div{display:grid;gap:2px}
-.match-record small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b4a193;font-weight:700}
-.match-record b{font-size:20px}
-.match-upcoming,.match-results{background:#181213;border:1px solid #291d20;border-radius:14px;padding:14px 18px}
-.match-upcoming h3,.match-results h3{margin:0 0 6px;font-size:15px}
-.match-results header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.match-results header p{margin:0;color:#b4a193;font-size:13px}
-.match-upcoming ul,.match-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.match-row{display:grid;grid-template-columns:110px 140px minmax(0,1fr) 56px 74px;gap:10px;align-items:center;padding:9px 6px;border-top:1px solid rgba(255,255,255,.06);font-size:14px}
-.match-row:first-child{border-top:0}
-.match-row time{color:#b4a193;font-variant-numeric:tabular-nums}
-.match-comp{color:#b4a193;font-size:13px}
-.match-row b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.match-side{color:#b4a193;font-size:13px}
-.match-score{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:#b4a193}
-.match-score-w{color:#ff4d57}
-.match-score-l{color:#ff9d9d}
-.match-none,.match-upcoming p{margin:0;color:#b4a193}
-@media(min-width:1000px){
-  .match-next{grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);align-items:stretch}
-  .match-hero{min-height:214px}
-}
-@media(max-width:860px){
-  .match-hero{padding:18px 16px}
-  .match-hero h2{font-size:24px}
-  .match-record{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .match-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"when score" "comp comp" "teams side";gap:2px 10px;padding:10px 4px}
-  .match-row time{grid-area:when}
-  .match-comp{grid-area:comp}
-  .match-row b{grid-area:teams;white-space:normal}
-  .match-side{grid-area:side;text-align:right}
-  .match-score{grid-area:score}
-}
-.match-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
-.match-facts div{display:grid;gap:3px}
-.match-facts dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b4a193;font-weight:700}
-.match-facts dd{margin:0;font-size:14px;color:#f8efe7}
-@media(max-width:600px){.match-facts{grid-template-columns:minmax(0,1fr);gap:8px}}
 /* Manager dossier: four named sections, and the archive turned a page at a time. */
 .manager-passport{width:100%;max-width:72rem}
 /*, and the archive turned a page at a time. */
@@ -18637,15 +18564,14 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .cd-filters button[data-empty="true"] { opacity: .55; }
 
 /* ---- main split ----------------------------------------------------------- */
-.cdesk-main { display: grid; grid-template-columns: minmax(0, 1fr) 286px; grid-template-areas: "board rail" "agenda rail" "planner planner"; gap: 12px; align-items: start; }
+.cdesk-main { display: grid; grid-template-columns: minmax(0, 1fr) 286px; grid-template-areas: "board rail" "agenda rail"; gap: 12px; align-items: start; }
 .cdesk-board { grid-area: board; min-width: 0; }
 /* In the week, the seven days are the hero: the clock and the horizon sit under them
    instead of stretching the board's row into empty space. */
-.cdesk[data-view="week"] .cdesk-main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "rail" "agenda" "planner"; }
+.cdesk[data-view="week"] .cdesk-main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "rail" "agenda"; }
 .cdesk[data-view="week"] .cdesk-rail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 .cdesk-rail { grid-area: rail; display: grid; gap: 10px; min-width: 0; }
 .cdesk-main > .cd-agenda { grid-area: agenda; }
-.cdesk-main > .cd-planner { grid-area: planner; }
 
 /* ---- month ---------------------------------------------------------------- */
 .cd-month { border: 1px solid var(--cd-line); border-radius: 3px; background: var(--cd-panel); padding: 7px; }
@@ -18993,10 +18919,9 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .cd-quiet { padding: 12px 0; color: var(--cd-mute); font-size: 11px; }
 
 /* ---- lower: agenda + planner ---------------------------------------------- */
-.cd-planner { width: 100%; }
-.cd-agenda, .cd-planner { scroll-margin-top: 58px; }
-.cd-agenda, .cd-planner { border: 1px solid var(--cd-line); border-radius: 3px; background: var(--cd-panel); padding: 12px 13px; min-width: 0; }
-.cd-agenda-head, .cd-planner-head {
+.cd-agenda { scroll-margin-top: 58px; }
+.cd-agenda { border: 1px solid var(--cd-line); border-radius: 3px; background: var(--cd-panel); padding: 12px 13px; min-width: 0; }
+.cd-agenda-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -19005,14 +18930,14 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   padding-bottom: 9px;
   border-bottom: 1px solid var(--cd-line);
 }
-.cd-agenda-head small, .cd-planner-head small {
+.cd-agenda-head small {
   font: 700 9px/1 var(--ui-font-ui);
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--cd-sign);
 }
-.cd-agenda-head h3, .cd-planner-head h3 { margin: 4px 0 2px; font-size: 17px; letter-spacing: -.01em; }
-.cd-agenda-head p, .cd-planner-head p { font-size: 11px; color: var(--cd-mute); }
+.cd-agenda-head h3 { margin: 4px 0 2px; font-size: 17px; letter-spacing: -.01em; }
+.cd-agenda-head p { font-size: 11px; color: var(--cd-mute); }
 .cd-agenda-tools { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
 .cd-agenda-tools button {
   min-height: 30px;
@@ -19127,79 +19052,6 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .cd-detail-actions button:hover { border-color: #6d5457; }
 
 /* ---- planner -------------------------------------------------------------- */
-.cd-planner-day {
-  font: 700 9.5px/1 var(--ui-font-ui);
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  color: var(--cd-mute);
-  border: 1px solid var(--cd-line);
-  border-radius: 3px;
-  padding: 4px 6px;
-  white-space: nowrap;
-}
-.cd-groups { display: flex; flex-wrap: wrap; gap: 4px; padding: 9px 0; border-bottom: 1px solid var(--cd-line); }
-.cd-groups button {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  min-height: 27px;
-  padding: 4px 8px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--cd-soft);
-  white-space: nowrap;
-}
-.cd-groups button b { font: 700 9px/1 var(--ui-font-numeric, monospace); color: var(--cd-mute); }
-.cd-groups button:hover { border-color: var(--cd-line-2); }
-.cd-groups button[aria-pressed="true"] { background: #291d20; border-color: #5d4548; color: var(--cd-ink); }
-.cd-groups button[aria-pressed="true"] b { color: var(--cd-ink); }
-.cd-groups button[data-empty="true"] { opacity: .5; }
-
-.cd-planner-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.05fr) minmax(0, 1.05fr); gap: 10px; padding-top: 10px; min-width: 0; }
-.cd-acts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; align-content: start; max-height: 322px; overflow: auto; scrollbar-width: thin; padding-right: 2px; }
-.cd-acts button {
-  display: grid;
-  gap: 1px;
-  width: 100%;
-  padding: 7px 9px;
-  border-left: 2px solid transparent;
-  border-radius: 0 4px 4px 0;
-}
-.cd-acts button:hover { background: #211719; }
-.cd-acts button[aria-pressed="true"] { background: #2a1d20; border-left-color: var(--cd-sign); }
-.cd-act-name { font-size: 12px; font-weight: 600; color: var(--cd-ink); }
-.cd-act-meta { font-size: 10px; color: var(--cd-mute); }
-
-.cd-pick, .cd-review-wrap { display: grid; gap: 8px; align-content: start; min-width: 0; }
-.cd-brief {
-  border: 1px solid var(--cd-line);
-  border-radius: 6px;
-  background: var(--cd-panel-2);
-  padding: 9px 10px;
-  display: grid;
-  gap: 5px;
-}
-.cd-brief > small { font: 700 8.5px/1 var(--ui-font-ui); letter-spacing: .13em; text-transform: uppercase; color: var(--cd-sign); }
-.cd-brief h4 { margin: 0; font-size: 13.5px; line-height: 1.3; }
-.cd-brief-rows { display: grid; gap: 0; margin: 3px 0 0; }
-.cd-brief-rows > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; padding: 4px 0; border-top: 1px solid rgba(255, 236, 220, .06); }
-.cd-brief-rows dt { font: 700 8.5px/1.45 var(--ui-font-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--cd-mute); }
-.cd-brief-rows dd { margin: 0; font-size: 10.5px; line-height: 1.4; color: var(--cd-soft); }
-.cd-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
-.cd-facts li {
-  font-size: 10px;
-  color: var(--cd-soft);
-  background: #241a1d;
-  border-radius: 3px;
-  padding: 3px 6px;
-}
-.cd-travel-note { font-size: 10.5px; color: var(--cd-mute); }
-.cd-energy { font: 700 10px/1 var(--ui-font-numeric, monospace); color: var(--cd-soft); }
-.cd-energy span { color: #6f5f55; }
-
-.cd-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px; }
 .cd-slot {
   display: grid;
   gap: 1px;
@@ -19210,10 +19062,6 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 }
 .cd-slot:hover { border-color: var(--cd-line-2); background: #1f1619; }
 .cd-slot[aria-pressed="true"] { border-color: var(--cd-sign); background: #2b1a1d; }
-.cd-slot b { font: 700 11.5px/1 var(--ui-font-numeric, monospace); color: var(--cd-ink); }
-.cd-slot span { font-size: 9.5px; color: var(--cd-mute); }
-.cd-slot small { font-size: 9px; color: #7f6d61; }
-.cd-slot-empty { font-size: 10.5px; color: var(--cd-mute); padding: 4px 1px; }
 
 .cd-booked {
   display: flex;
@@ -19240,7 +19088,6 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   gap: 6px;
 }
 .cd-review > small { font: 700 8.5px/1 var(--ui-font-ui); letter-spacing: .13em; text-transform: uppercase; color: var(--cd-sign); }
-.cd-review h4 { margin: 0; font-size: 13px; }
 .cd-review dl { display: grid; gap: 0; margin: 0; }
 .cd-review dl > div { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 6px; padding: 3px 0; }
 .cd-review dt { font-size: 10px; color: var(--cd-mute); }
@@ -19263,14 +19110,11 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 
 /* ---- responsive ----------------------------------------------------------- */
 @media (max-width: 1399px) {
-  .cdesk-main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "agenda" "planner" "rail"; }
+  .cdesk-main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "agenda" "rail"; }
   .cdesk-rail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 }
 @media (max-width: 1180px) {
   .cd-cell { min-height: 104px; }
-  .cd-planner-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
-  .cd-review-wrap { grid-column: 1 / -1; }
-  .cd-review-wrap .cd-review { max-width: 560px; }
 }
 @media (max-width: 900px) {
   .cd-head { grid-template-columns: minmax(0, 1fr); }
@@ -19279,9 +19123,6 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   .cd-whead { padding: 5px 6px 4px; }
   .cd-cell { min-height: 96px; padding: 5px; }
   .cd-row { grid-template-columns: 54px minmax(0, 1fr); }
-  .cd-planner-body { grid-template-columns: minmax(0, 1fr); }
-  .cd-review-wrap { grid-column: auto; }
-  .cd-acts { max-height: 260px; }
   .cd-detail dl > div { grid-template-columns: 78px minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
@@ -19314,22 +19155,145 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   .cd-block b { font-size: 11.5px; }
   .cd-block-meta { font-size: 9px; }
   .cd-day-strip { padding: 7px 9px; }
-  .cd-agenda, .cd-planner { padding: 10px; }
-  .cd-agenda-head, .cd-planner-head { flex-direction: column; }
+  .cd-agenda { padding: 10px; }
+  .cd-agenda-head { flex-direction: column; }
   .cd-agenda-tools { justify-content: flex-start; }
   .cd-agenda-tools button { flex: 1 1 auto; text-align: center; }
   .cd-row { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 2px 0; }
   .cd-row-time { padding: 7px 0 0 9px; font-size: 10px; color: var(--cd-tone, var(--cd-mute)); }
   .cd-row-main { padding: 4px 8px 9px 9px; }
-  .cd-planner-head h3 { font-size: 16px; }
-  .cd-planner-day { display: none; }
-  .cd-groups { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
-  .cd-groups::-webkit-scrollbar { display: none; }
-  .cd-slot-grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); max-height: none; }
   .cd-upcoming button { grid-template-columns: 32px minmax(0, 1fr); }
   .cd-up-flag { display: none; }
   .cd-detail dl > div { grid-template-columns: minmax(0, 1fr); gap: 1px; }
-  .cd-brief-rows > div { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+}
+/* Agenda and booking workspace, using the same category colours as the grids. */
+.cdesk{--cd-panel:#151e2c;--cd-panel-2:#1c2839;--cd-inset:#111a27;--cd-ink:#f0f6ff;--cd-soft:#bccade;--cd-mute:#a4b6cf;--cd-line:#2c3d55;--cd-line-2:#455973;--cd-sign:#a6d8ff;max-width:1210px;width:100%;box-sizing:border-box;margin-inline:auto;container-type:inline-size}
+.cdesk :is(.cd-head,.cd-book-head){padding:clamp(.75rem,2.3cqi,1.4rem);background:#182a40;border:1px solid #405877;border-radius:13px;align-items:center}
+.cdesk :is(.cd-title h2,.cd-book-head h2){margin:.18em 0 .1em;font:850 clamp(1.7rem,4.6cqi,3.3rem)/1.08 var(--ui-font-ui,sans-serif);letter-spacing:-.04em}
+.cdesk .cd-tools :is(.cd-book-primary,.cd-continue),.cdesk .cd-review .cd-confirm{min-height:42px;border:1px solid #547091;padding:.48rem .85rem;font-size:.8rem;font-weight:800;border-radius:7px;text-transform:none;letter-spacing:0;text-align:center}
+.cdesk .cd-tools .cd-book-primary,.cdesk .cd-review .cd-confirm{background:#b7dfff;color:#112238;border-color:#b7dfff}.cdesk .cd-tools .cd-continue{background:#223953;color:#eef6ff!important}
+.cd-toolbar,.cd-period{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;min-width:0}.cd-toolbar{padding:.32rem 0}.cd-period>b{font-size:.84rem}
+.cdesk .cd-views button[aria-pressed="true"]{background:#203955}.cdesk .cd-nav button,.cdesk .cd-views button{min-height:38px;text-transform:none;letter-spacing:0}
+.cd-agenda-filter{display:flex;justify-self:end;align-items:center;gap:.55rem;color:var(--cd-soft);font-weight:700}.cdesk :is(select,input[type=date]){box-sizing:border-box;min-width:0;min-height:42px;border:1px solid var(--cd-line-2);border-radius:7px;background:#101b2a;color:var(--cd-ink);padding:.42rem .57rem;color-scheme:dark;font:inherit}
+.cdesk :is(select,input):focus-visible{outline:2px solid var(--cd-sign);outline-offset:2px}
+.cdesk[data-view=agenda] .cdesk-main{grid-template-columns:minmax(0,1fr) 286px;grid-template-areas:"board board" "agenda rail"}.cdesk[data-view=week] .cdesk-main{grid-template-areas:"board" "agenda" "rail"}.cdesk[data-view=agenda] .cdesk-rail{grid-template-columns:minmax(0,1fr)}
+.cd-date-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem}.cdesk .cd-date-strip button{display:grid;place-items:center;min-width:0;gap:.12rem;padding:.45rem .12rem;background:var(--cd-panel);border:1px solid var(--cd-line);border-radius:8px;text-align:center;min-height:63px}.cd-date-strip button b{font-size:1.08rem}.cd-date-strip button small{font-size:.72rem}.cd-date-strip button span:not(.cd-dot){display:flex;gap:3px;min-height:7px}.cdesk .cd-date-strip button[aria-current=date] small{color:var(--cd-sign)}.cdesk .cd-date-strip button[aria-pressed=true]{background:#284563;border-color:var(--cd-sign)}
+.cdesk :is(.cd-agenda,.cd-upcoming,.cd-review,.cd-book-screen){border-radius:9px}.cdesk .cd-agenda-tools button,.cdesk .cd-free-actions button{background:#21324a;border-color:#4a607d;color:#e5f0ff}
+.cdesk .cd-book-screen{min-width:0;background:var(--cd-inset);border:1px solid #405877;overflow:hidden}.cdesk .cd-book-head{display:flex;justify-content:space-between;align-items:center;gap:.65rem;border:0;border-radius:0;border-bottom:1px solid #405877}.cd-book-head small,.cd-book-summary>small{color:var(--cd-sign);font-size:.68rem;font-weight:800;letter-spacing:.12em}
+.cd-book-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.85rem;padding:clamp(.65rem,2.3cqi,1.35rem);align-items:start}.cd-book-fields{display:grid;gap:.75rem}.cd-book-step{display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.5rem;align-items:start}.cd-book-step>span{display:grid;place-items:center;width:1.7rem;height:1.7rem;background:#243b55;border:1px solid #47688c;color:#d3eaff;border-radius:50%;font-weight:800}.cd-book-step label{display:grid;gap:.32rem;font-weight:750;color:var(--cd-ink)}.cd-book-step :is(select,input){width:100%}.cd-book-shortcuts{display:flex;flex-wrap:wrap;gap:.35rem;margin-left:2.2rem}.cd-time-step p{margin:.3rem 0 0}.cd-time-step .cd-slot-grid{display:flex;flex-wrap:wrap;gap:.36rem;margin:.32rem 0 0}.cdesk .cd-slot{min-height:38px;padding:.36rem .48rem;font-size:.78rem;font-variant-numeric:tabular-nums;font-weight:750;background:#17273a;border-color:#4e6786;color:#e1effc;text-align:center}.cdesk .cd-slot[aria-pressed=true]{background:#b7dfff;color:#162a3f;border-color:#b7dfff}
+.cdesk :is(.cd-book-head,.cd-booked,.cd-book-shortcuts,.cd-personal-options) button{min-height:38px;padding:.4rem .65rem;background:#22364e;border:1px solid #506b8a;color:#ecf5ff;border-radius:7px;text-align:center;font-size:.77rem;font-weight:720;overflow-wrap:anywhere}
+.cdesk .cd-book-summary{padding:.85rem;background:var(--cd-panel);border-color:var(--cd-line)}.cd-book-summary h3{margin:.17rem 0;font-size:1.15rem}.cd-book-summary p{overflow-wrap:anywhere}.cdesk .cd-book-summary dl{margin:.72rem 0}.cdesk .cd-book-summary .cd-book-warning{padding:.38rem .48rem;margin:.45rem 0;background:#412f21;border-left:3px solid #f6c887;color:#ffdaa7}
+.cdesk .cd-booked{margin:.6rem clamp(.65rem,2.3cqi,1.35rem) 0;background:#1d3d38;border-color:#557f70}.cd-personal-options{border-top:1px solid var(--cd-line);padding:.65rem clamp(.65rem,2.3cqi,1.35rem)}.cd-personal-options #cd-personal-options:not([hidden]){display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.45rem}
+@container(max-width:620px){.cdesk[data-view=agenda] .cdesk-main{grid-template-columns:minmax(0,1fr);grid-template-areas:"board" "agenda" "rail"}.cd-book-grid{grid-template-columns:minmax(0,1fr)}.cd-period{width:100%}.cd-agenda-filter{justify-self:start}.cd-toolbar .cd-views{max-width:100%}.cdesk .cd-views button{padding:.32rem .58rem}.cdesk :is(.cd-head,.cd-book-head){flex-wrap:wrap;justify-content:start}.cdesk .cd-tools{justify-content:flex-start}.cd-date-strip{gap:.23rem}.cdesk .cd-date-strip button{min-height:52px}.cd-date-strip button b{font-size:.96rem}.cd-date-strip button small{font-size:.62rem}}
+.cdesk .cd-tools .cd-continue{align-items:center;justify-content:center}
+
+/* Match Centre: pitch green for matchday, warm amber for work still to do. */
+.matches-desk {
+  --mc-ink:#f2f8f4; --mc-dim:#a6bdb4; --mc-accent:#c9f380; --mc-edge:#324d44;
+  --mc-panel:#15241f; --mc-pitch:#18372b;
+  box-sizing:border-box; width:100%; max-width:1180px; margin:auto;
+  display:grid; gap:14px; color:var(--mc-ink); container-type:inline-size;
+}
+.matches-desk :is(h1,h2,p,ul,dl) { margin:0; }
+.matches-desk ul { padding:0; list-style:none; }
+.matches-desk :is(button, select, summary):focus-visible { outline:2px solid var(--mc-accent); outline-offset:3px; }
+.match-updates { width:100%; max-width:1180px; margin:14px auto 0; }
+.match-heading { display:flex; justify-content:space-between; align-items:end; gap:12px; padding:9px 0 3px; }
+.match-heading h1 { font:850 clamp(1.8rem,5cqi,3.25rem)/1.02 var(--ui-font-ui,system-ui); letter-spacing:-.045em; margin:.25rem 0 0; }
+.match-heading-club { display:flex; align-items:center; gap:.55rem; font-weight:750; text-align:right; overflow-wrap:anywhere; }
+.match-crest { display:grid; place-items:center; width:32px; flex:none; }
+.match-crest svg { display:block; width:100%; height:auto; }
+.match-eyebrow { color:var(--mc-dim); font-size:.68rem; font-weight:820; text-transform:uppercase; letter-spacing:.14em; }
+.match-nav { display:flex; flex-wrap:wrap; gap:5px; border-bottom:1px solid var(--mc-edge); }
+.match-nav button,.match-actions button { cursor:pointer; font:750 .82rem/1.2 var(--ui-font-ui,system-ui); min-height:42px; padding:.57rem .9rem; color:var(--mc-ink); background:#20372e; border:1px solid #436257; border-radius:7px; }
+.match-nav button { background:transparent; color:var(--mc-dim); border-color:transparent; border-radius:8px 8px 0 0; }
+.match-nav button[aria-pressed=true] { background:#23392f; color:var(--mc-ink); border-color:var(--mc-edge); border-bottom-color:var(--mc-accent); }
+.match-body,.match-feature { display:grid; gap:12px; min-width:0; }
+.match-next { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:12px; }
+.match-next:has(.match-prep) { grid-template-columns:minmax(0,1.9fr) minmax(265px,1fr); }
+.match-hero { position:relative; isolation:isolate; overflow:hidden; display:grid; gap:13px; border:1px solid #436c59; border-radius:13px; padding:clamp(13px,2.5cqi,27px); background:var(--mc-pitch); text-align:center; }
+.match-hero:not(.match-hero-empty)::before { content:""; position:absolute; z-index:-1; pointer-events:none; inset:13px; border:1px solid #83b49b29; background:linear-gradient(90deg,transparent calc(50% - .5px),#83b49b29 50%,transparent calc(50% + .5px)),repeating-linear-gradient(90deg,#ffffff05 0 12.5%,transparent 12.5% 25%); }
+.match-hero-empty { justify-items:start; text-align:left; }
+.match-hero-empty p,.match-when { color:#c3d8cb; }
+.match-hero-today { border-color:#a9c978; }
+.match-hero-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 12px; }
+.match-hero-top .match-eyebrow { text-align:left; }
+.match-count { padding:.3rem .55rem; border:1px solid #678c62; border-radius:999px; color:#dff4c2; background:#254737; font-size:.72rem; white-space:nowrap; }
+.match-hero-today .match-count { background:var(--mc-accent); color:#162811; }
+.match-faceoff { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:clamp(6px,2cqi,20px); padding:10px 4px 3px; }
+.match-team { display:grid; justify-items:center; align-self:start; min-width:0; gap:5px; }
+.match-team .match-crest { width:clamp(45px,10cqi,100px); margin-bottom:4px; filter:drop-shadow(0 5px 8px #080f0c7a); }
+.match-team strong { font-size:clamp(.9rem,2.6cqi,1.9rem); line-height:1.13; overflow-wrap:anywhere; text-wrap:balance; }
+.match-team small { text-transform:uppercase; letter-spacing:.13em; font-size:.61rem; color:#bbd2c5; }
+.match-versus { position:relative; display:grid; place-items:center; inline-size:28px; block-size:28px; box-sizing:border-box; border:1px solid #658574; background:#1c332a; font:800 .82rem/1 var(--ui-font-ui,system-ui); color:#d5e5dc; border-radius:50%; }
+/* Anchor the pitch marking to its centre spot, not to the card height. */
+.match-centre-circle { position:absolute; top:50%; left:50%; translate:-50% -50%; box-sizing:border-box; width:clamp(58px,14cqi,160px); aspect-ratio:1; border:1px solid #83b49b39; border-radius:50%; pointer-events:none; }
+.match-when { font-size:.82rem; }
+.match-when span { color:#9cca9d; padding-inline:2px; }
+.match-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:7px; }
+.match-actions .match-main-action { background:var(--mc-accent); border-color:var(--mc-accent); color:#162811; font-weight:850; }
+.match-actions button:hover,.match-nav button:hover { filter:brightness(1.16); }
+.match-prep,.match-context,.match-record,.match-upcoming,.match-results { background:var(--mc-panel); border:1px solid var(--mc-edge); border-radius:12px; padding:clamp(12px,1.7cqi,19px); min-width:0; }
+.match-prep { display:grid; align-content:start; gap:10px; }
+.match-prep h2,.match-season-grid h2 { font-size:1.12rem; }
+.match-prep header p,.match-season-grid header span,.match-none,.match-ready { color:var(--mc-dim); font-size:.8rem; }
+.match-prep header p { margin-top:4px; }
+.match-prep ul { display:grid; gap:5px; }
+.match-job { width:100%; appearance:none; cursor:pointer; text-align:left; border:1px solid #3a554b; color:inherit; background:#1c3028; padding:.48rem .59rem; border-radius:7px; font:inherit; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 7px; min-height:44px; }
+.match-job b { font-size:.85rem; }
+.match-job span { grid-column:1/-1; color:var(--mc-dim); font-size:.75rem; overflow-wrap:anywhere; }
+.match-job small { grid-column:2; grid-row:1; align-self:center; color:#ffe0a3; text-transform:uppercase; letter-spacing:.05em; font-size:.57rem; font-weight:830; }
+.match-job-open { background:#30291d; border-color:#6d5334; }
+.match-job:hover { border-color:#9cb19e; }
+.match-prep-other summary { cursor:pointer; color:#cbddd4; font-size:.82rem; padding:.35rem 0; min-height:32px; }
+.match-prep-other summary span { float:right; }
+.match-prep-other ul { margin-top:5px; }
+.match-context { display:grid; gap:12px; }
+.match-inline-form,.match-chips { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
+.match-inline-form { gap:8px; }
+.match-inline-form small,.match-inline-form>span,.match-facts dt { color:var(--mc-dim); font-size:.74rem; }
+.match-chip { display:grid; place-items:center; width:26px; height:26px; border-radius:5px; font-size:.73rem; font-weight:800; background:#3c3a2a; color:#f5e1a7; }
+.match-chip-w,.match-score-w { background:#294936; color:#c9f49a; }
+.match-chip-l,.match-score-l { background:#4c2b30; color:#ffc3c8; }
+.match-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.match-facts div { border-left:2px solid #537669; padding-left:8px; min-width:0; }
+.match-facts dd { margin:2px 0 0; font-size:.82rem; overflow-wrap:anywhere; }
+.match-season-tools label { display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:.82rem; font-weight:750; }
+.match-season-tools select { min-height:42px; width:min(100%, 18rem); max-width:100%; min-width:0; background:#1d3028; border:1px solid #476a5a; border-radius:7px; color:var(--mc-ink); padding:0 12px; font:inherit; color-scheme:dark; }
+.match-record { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; }
+.match-record>div { display:grid; gap:2px; text-align:center; }
+.match-record small { color:var(--mc-dim); font-size:.68rem; }
+.match-record b { font-size:clamp(.94rem,2cqi,1.47rem); font-variant-numeric:tabular-nums; }
+.match-season-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
+.match-season-grid header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 8px; align-items:center; margin-bottom:9px; }
+.match-upcoming { border-top:3px solid #8cb9a9; }
+.match-results { border-top:3px solid #b2d77c; }
+.match-row { display:grid; grid-template-columns:74px minmax(0,1fr) auto; align-items:center; gap:7px; border-top:1px solid var(--mc-edge); min-height:55px; padding:6px 0; }
+.match-row[hidden] { display:none; }
+.match-row time,.match-row small { color:var(--mc-dim); font-size:.69rem; }
+.match-row-team { display:flex; align-items:center; gap:6px; min-width:0; }
+.match-row-team b,.match-row-team small { display:block; overflow-wrap:anywhere; }
+.match-row-team b { font-size:.83rem; }
+.match-kickoff,.match-score { text-align:right; font-size:.84rem; font-weight:780; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.match-kickoff small,.match-score small { display:block; }
+.match-score { padding:4px 5px; border-radius:5px; }
+.match-score-d { background:#3c3a2a; color:#f5e1a7; }
+.match-outcome { margin-right:4px; font-size:.63rem; }
+@container (max-width:740px) {
+  .match-next:has(.match-prep),.match-season-grid { grid-template-columns:minmax(0,1fr); }
+  .match-feature { display:contents; }
+  .match-hero { order:0; }
+  .match-prep { order:1; }
+  .match-context,.match-feature>* { order:2; }
+  .match-feature>.match-hero { order:0; }
+}
+@container (max-width:420px) {
+  .match-heading-club { font-size:.73rem; }
+  .match-heading-club .match-crest { width:22px; }
+  .match-row { grid-template-columns:minmax(0,1fr) auto; gap:2px 8px; }
+  .match-row time { grid-column:1; }
+  .match-row-team { grid-column:1; }
+  .match-row :is(.match-score,.match-kickoff) { grid-column:2; grid-row:1/3; }
 }
 
 /* ============================================================================
@@ -42148,27 +42112,19 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
   function head(s, ui, sel, view, scope) {
     const d = at(sel);
     const title = view === 'month' ? `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`
-      : view === 'week' ? weekRange(sel) : `${WEEKDAY[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+      : ['week','agenda'].includes(view) ? weekRange(sel) : `${WEEKDAY[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
     const step = view === 'month'
       ? (delta => idx(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + delta, 1))))
-      : (delta => sel + delta * (view === 'week' ? 7 : 1));
+      : (delta => sel + delta * (['week','agenda'].includes(view) ? 7 : 1));
     const season = g.TLTurnover.season(s.day);
     const pending = scope.filter(e => e.status === 'pending').length;
-    const next = scope.find(e => e.day >= s.day && ['fixture', 'deadline', 'pending'].includes(e.status));
-    const views = [['month', 'Month'], ['week', 'Week'], ['day', 'Day']]
+    const views = [['agenda','Agenda'], ['month', 'Month'], ['week', 'Week grid'], ['day', 'Day grid']]
       .map(([id, label]) => `<button type="button" data-cal-view="${id}" aria-pressed="${view === id}">${label}</button>`).join('');
     return `<header class="cd-head">
-      <div class="cd-title">
-        <small>CALENDAR　/　SEASON ${season}/${String(season + 1).slice(-2)}　·　WEEK ${Math.floor(s.day / 7) + 1}</small>
-        <h2>${esc(title)}</h2>
-        <p>${scope.filter(isOpen).length} ${scope.filter(isOpen).length === 1 ? 'entry' : 'entries'} in view${pending ? ` · <b>${pending} need${pending === 1 ? 's' : ''} you</b>` : ''}${next ? ` · next: ${esc(next.title)} ${esc(rel(next.day - s.day).toLowerCase())}` : ''}</p>
-      </div>
-      <div class="cd-tools">
-        <div class="cd-views" role="group" aria-label="Calendar view">${views}</div>
-        <div class="cd-nav"><button type="button" data-cal="${step(-1)}" aria-label="Previous ${view}">Previous</button><button type="button" data-cal="today">Today</button><button type="button" data-cal="${step(1)}" aria-label="Next ${view}">Next</button></div>
-        <button type="button" class="cd-continue" data-tl-do="continue">Continue</button>
-      </div>
-    </header>`;
+      <div class="cd-title"><small>MANAGER’S DIARY · SEASON ${season}/${String(season + 1).slice(-2)}</small>
+        <h2>Calendar</h2><p>${esc(long(s.day))} · ${clock(g.TLDistrictLife.state(s).hour)}${pending ? ` · <b>${pending} need${pending === 1 ? 's' : ''} you</b>` : ''}</p></div>
+      <div class="cd-tools"><button type="button" class="cd-book-primary" data-cal-book>Book time</button><button type="button" class="cd-continue" data-tl-do="continue">Continue</button></div>
+    </header><div class="cd-toolbar"><div class="cd-views" role="group" aria-label="Calendar view">${views}</div><div class="cd-period"><b>${esc(title)}</b><div class="cd-nav"><button type="button" data-cal="${step(-1)}" aria-label="Previous ${view==='agenda'?'week':view}">Previous</button><button type="button" data-cal="today">Today</button><button type="button" data-cal="${step(1)}" aria-label="Next ${view==='agenda'?'week':view}">Next</button></div></div></div>`;
   }
 
   function weekRange(sel) {
@@ -42378,7 +42334,7 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
     </section>`;
   }
 
-  function upcoming(evs, s, ui) {
+  function upcoming(evs, s, ui, limit=8) {
     const ahead = evs.filter(e => e.day >= s.day && isOpen(e));
     const scored = ahead.map(e => ({ ...e, score: rank(e) - Math.max(0, e.day - s.day) * 0.9 })).sort((a, b) => b.score - a.score);
     const picked = [], seen = new Set();
@@ -42386,7 +42342,7 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
       const key = `${e.day}:${e.title}`;
       if (seen.has(key)) continue;
       seen.add(key); picked.push(e);
-      if (picked.length === 8) break;
+      if (picked.length === limit) break;
     }
     const rows = picked.sort((a, b) => a.day - b.day || rank(b) - rank(a));
     const urgent = rows.filter(needsYou).length, due = rows.filter(e => e.status === 'deadline').length;
@@ -42397,7 +42353,7 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
         <span class="cd-up-body"><b>${esc(e.title)}</b><small><i>${esc(rel(e.day - s.day))}</i> · ${esc(tagOf(e))}${e.sub ? ' · ' + esc(e.sub) : ''}</small></span>
         ${e.status === 'pending' || e.status === 'deadline' ? `<span class="cd-up-flag">${statusWord(e.status)}</span>` : ''}
       </button></li>`).join('')}</ol>` : '<p class="cd-quiet">Nothing ahead in the diary yet.</p>'}
-      ${rows.length ? `<p class="cd-upcoming-foot">${rows.filter(e => e.kind === 'fixture').length} matchday${rows.filter(e => e.kind === 'fixture').length === 1 ? '' : 's'} in the list · ordered by what matters first, then by date.</p>` : ''}
+      ${rows.length && limit > 4 ? `<p class="cd-upcoming-foot">${rows.filter(e => e.kind === 'fixture').length} matchday${rows.filter(e => e.kind === 'fixture').length === 1 ? '' : 's'} in the list · ordered by what matters first, then by date.</p>` : ''}
     </section>`;
   }
 
@@ -42516,7 +42472,6 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
     const booked = busyHours(timed);
     const free = Math.max(0, (DAY_END - DAY_START) - booked);
     const selected = ui.ev && rows.find(e => e.id === ui.ev);
-    const isFuture = sel > s.day;
     const pending = shown.find(needsYou);
     return `<section class="cd-agenda" id="calendar-agenda">
       <header class="cd-agenda-head">
@@ -42524,20 +42479,13 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
           <p>${shown.length ? `${shown.length} ${shown.length === 1 ? 'entry' : 'entries'} · ${booked}h committed · ${free}h free` : 'Nothing booked'}</p></div>
         <div class="cd-agenda-tools">
           ${pending ? `<button type="button" class="cd-flag-btn" data-life="go" data-v="${esc(pending.page || (pending.kind === 'bid' ? 'bids' : pending.kind === 'press' || pending.kind === 'interview' ? 'interviewDesk' : 'day'))}">Resolve: ${esc(pending.title)}</button>` : ''}
-          ${isFuture ? `<button type="button" data-book="family">Family time</button><button type="button" data-book="date">Date night · ${(g.TLCurrency||require('./currency')).format(20)}</button>` : ''}
-          <button type="button" data-life="advance">Advance one day</button>
+          ${sel>=s.day?'<button type="button" data-cal-book>Book this day</button>':''}${sel===s.day?'<button type="button" data-life="advance">Advance one day</button>':''}
         </div>
       </header>
       ${shown.length ? `<ol class="cd-rows">${shown.map(e => eventRow(e, s, { selected: ui.ev })).join('')}</ol>` : `<div class="cd-free">
         <b>${ui.calCat ? `No ${catName(ui.calCat).toLowerCase()} entries` : 'The day is free'}</b>
         <p>${ui.calCat ? `${hidden} other ${hidden === 1 ? 'entry is' : 'entries are'} hidden by the filter. <button type="button" class="cd-link" data-cal-cat="">Show every category</button>` : 'Nothing is booked. Fill the day with work, a desk visit or time at home.'}</p>
-        ${ui.calCat ? '' : `<div class="cd-free-actions">
-          <button type="button" data-cal-pick="shift:porter">Book a shift</button>
-          <button type="button" data-cal-pick="scouting">Scout players</button>
-          <button type="button" data-cal-pick="tactics">Tactics session</button>
-          <button type="button" data-cal-pick="household">Household plans</button>
-          <button type="button" data-cal-pick="finance">Review accounts</button>
-        </div>`}
+        ${ui.calCat || sel<s.day ? '' : `<div class="cd-free-actions"><button type="button" data-cal-pick="shift:porter">Book a shift</button><button type="button" data-cal-pick="scouting">Schedule scouting</button></div>`}
       </div>`}
       ${hidden && shown.length ? `<p class="cd-hidden-note">${hidden} more ${hidden === 1 ? 'entry' : 'entries'} hidden by the category filter · <button type="button" class="cd-link" data-cal-cat="">show all</button></p>` : ''}
       ${detailCard(selected, s)}
@@ -42575,129 +42523,44 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
     return GROUP_OF[id] || 'club';
   }
 
-  function rowFacts(s, o) {
-    if (String(o.id).startsWith('shift:')) {
-      const job = g.TLDistrictLife.jobs[o.id.slice(6)];
-      if (job) return [`${job[3]}h`, g.TLDistrictLife.places[job[1]][0], money(g.TLFASeason.rate(s, s.profile.nation, job[2], 'wages')), `${job[4]} energy`];
-      return [`${o.duration}h`];
-    }
-    return [`${o.duration}h`, 'At your desk', `${clock(o.start)}–${clock(o.end)}`];
+  function weekStrip(s,sel,map){
+    const start=monday(sel);
+    return `<nav class="cd-date-strip" aria-label="Select a day">${Array.from({length:7},(_,i)=>{
+      const day=start+i, entries=order(tidy((map.get(day)||[]).filter(isOpen)));
+      return `<button type="button" data-cal="${day}" aria-pressed="${day===sel}" ${day===s.day?'aria-current="date"':''} aria-label="${esc(long(day))} · ${entries.length} entries"><small>${SHORT[at(day).getUTCDay()]}</small><b>${at(day).getUTCDate()}</b><span>${entries.slice(0,3).map(e=>dot(e.cat)).join('')}</span></button>`;
+    }).join('')}</nav>`;
   }
 
-  function activityFacts(s, o) {
-    const out = [];
-    if (String(o.id).startsWith('shift:')) {
-      const key = o.id.slice(6), job = g.TLDistrictLife.jobs[key];
-      if (job) {
-        const [, place, base, hours, energy] = job;
-        out.push(`${hours}h`);
-        out.push(`${clock(o.start)}–${clock(o.end)} start window`);
-        out.push(g.TLDistrictLife.places[place][0]);
-        out.push(`${energy} energy`);
-        out.push(`${money(g.TLFASeason.rate(s, s.profile.nation, base, 'wages'))} wage`);
-      }
-    } else {
-      out.push(`${o.duration}h`, 'At your desk', `${clock(o.start)}–${clock(o.end)}`);
-    }
-    return out;
-  }
-
-  function planner(s, sel, ui, load = 0) {
-    const past = sel < s.day;
-    const group = ui.planCat || 'work';
-    const choices = g.TLOfficePlanner.choices();
-    const counts = new Map();
-    for (const c of choices) {
-      const k = groupOf(c.id);
-      counts.set(k, (counts.get(k) || 0) + 1);
-    }
-    const items = choices.filter(c => groupOf(c.id) === group);
-    const pick = ui.pick ? g.TLOfficePlanner.option(ui.pick) : null;
-    const slots = pick && !past ? g.TLOfficePlanner.slots(s, sel, pick.id) : [];
-    const chosen = pick && Number.isInteger(ui.slot) ? slots.find(x => x.hour === ui.slot) : null;
-    const state = g.TLDistrictLife.state(s);
-    const travelFor = pick && String(pick.id).startsWith('shift:') && pick.place
-      ? g.TLDistrictLife.route(s, pick.place) : null;
-    const wallet = s.cash;
-
-    /* chosen activity brief: what it is, where it lands, what it costs and what it earns */
-    let brief = '<p class="cd-quiet">Pick an activity to see what it involves, what it costs and how it fits the day.</p>';
-    if (pick) {
-      const shift = String(pick.id).startsWith('shift:');
-      const job = shift ? g.TLDistrictLife.jobs[pick.id.slice(6)] : null;
-      const groupName = (GROUPS.find(x => x[0] === groupOf(pick.id)) || [, 'Diary'])[1];
-      const wage = job ? g.TLFASeason.rate(s, s.profile.nation, job[2], 'wages') : 0;
-      const facts = activityFacts(s, pick);
-      brief = `<article class="cd-brief" data-kind="${esc(group)}">
-        <small>SELECTED ACTIVITY · ${esc(groupName)}</small>
-        <h4>${esc(pick.label)}</h4>
-        <ul class="cd-facts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-        <dl class="cd-brief-rows">
-          <div><dt>What it is</dt><dd>${shift && job
-            ? `A ${pick.duration}h shift at ${esc(g.TLDistrictLife.places[job[1]][0])}, starting between ${clock(pick.start)} and ${clock(pick.end)}`
-            : `One hour at your desk opening the ${esc(groupName.toLowerCase())} work, starting between ${clock(pick.start)} and ${clock(pick.end)}`}</dd></div>
-          <div><dt>Why it is here</dt><dd>${shift && job
-            ? `${money(wage)} for the shift · wallet ${money(wallet)} · the shift itself spends ${job[4]} energy`
-            : `Desk time is charged to the day, not the wallet · wallet ${money(wallet)}`}</dd></div>
-          <div><dt>Journey</dt><dd>${travelFor
-            ? (travelFor.hours ? `${travelFor.hours}h from where you are now · ${travelFor.fare ? money(travelFor.fare) + ' fare' : 'no fare'} · ${travelFor.energy} energy` : 'No journey needed from where you are now')
-            : 'No journey: a desk can be used where you are'}</dd></div>
-          <div><dt>The day</dt><dd>${pick.duration}h${travelFor?.hours ? ` plus ${travelFor.hours}h travel` : ''} of the ${DAY_END - DAY_START}h day · energy ${state.energy}/100 before you set out</dd></div>
-        </dl>
-      </article>`;
-    }
-
-    /* slots */
-    let slotBlock = '';
-    if (pick) {
-      if (past) slotBlock = `<p class="cd-slot-empty">That date has passed. Choose today or a later day to book.</p>`;
-      else if (!slots.length) slotBlock = `<p class="cd-slot-empty">No reachable slot on ${esc(shortDate(sel))}. Every hour is taken, or the journey does not fit. Try another day.</p>`;
-      else slotBlock = `<div class="cd-slot-grid" role="group" aria-label="Available start times">${slots.map(x => `<button type="button" class="cd-slot" data-cal-slot="${x.hour}" aria-pressed="${ui.slot === x.hour}">
-        <b>${clock(x.hour)}</b><span>to ${clock(x.end)}</span>${x.trip?.hours ? `<small>Leave ${clock(x.depart)} · ${x.trip.hours}h${x.trip.fare ? ' · ' + money(x.trip.fare) : ''}</small>` : '<small>No travel</small>'}
-      </button>`).join('')}</div>`;
-    }
-
-    /* review + confirm */
-    let review = '<p class="cd-quiet">Choose a start time to review the booking.</p>';
-    if (pick && chosen) {
-      const fare = chosen.trip?.fare || 0;
-      review = `<article class="cd-review">
-        <small>BOOKING REVIEW</small>
-        <h4>${esc(pick.label)}</h4>
-        <dl>
-          <div><dt>Date</dt><dd>${esc(shortDate(sel))}</dd></div>
-          <div><dt>Time</dt><dd>${span(chosen.hour, chosen.end)} · ${pick.duration}h</dd></div>
-          <div><dt>Journey</dt><dd>${chosen.trip?.hours ? `Leave ${clock(chosen.depart)} · ${chosen.trip.hours}h · ${chosen.trip.energy} energy` : 'No travel needed'}</dd></div>
-          <div><dt>Fare</dt><dd>${fare ? money(fare) + ` of ${money(wallet)} in your wallet` : 'No fare'}</dd></div>
-          <div><dt>Energy</dt><dd>${state.energy} now, ${Math.max(0, state.energy - (chosen.trip?.energy || 0))} after the journey</dd></div>
-        </dl>
-        <form data-appointment>
-          <input type="hidden" name="id" value="${esc(pick.id)}">
-          <input type="hidden" name="hour" value="${chosen.hour}">
-          <button type="submit" class="cd-confirm">Confirm booking</button>
-        </form>
-        <p class="cd-review-note">Continue performs the journey, pays the fare and deducts the energy. A clash is refused before it is saved.</p>
-      </article>`;
-    }
-
-    const booked = ui.booked && (s.appointments || []).find(a => a.day === sel && a.hour === ui.booked.hour && a.id === ui.booked.id);
-    const bookedOpt = booked ? g.TLOfficePlanner.option(booked.id) : null;
-    return `<section class="cd-planner" id="calendar-planner">
-      <header class="cd-planner-head">
-        <div><small>BOOK TIME</small><h3>${esc(past ? shortDate(sel) : 'Plan ' + shortDate(sel))}</h3>
-          <p>${past ? 'This date has passed. Booking is closed.' : `${Math.max(0, (DAY_END - DAY_START) - load)} free hours · wallet ${money(wallet)} · energy ${state.energy}`}</p></div>
-        <span class="cd-planner-day">${esc(rel(sel - s.day))}</span>
-      </header>
-      ${booked ? `<div class="cd-booked" role="status"><b>${esc(bookedOpt?.label || 'Booking')} booked</b><span>${esc(shortDate(sel))} · ${span(booked.hour, booked.hour + (bookedOpt?.duration || 1))}${bookedOpt?.place ? ' · ' + esc(g.TLDistrictLife.places[bookedOpt.place][0]) : ''}</span><button type="button" data-cal-booked-clear>Book another</button></div>` : ''}
-      <nav class="cd-groups" aria-label="Activity categories">${GROUPS.map(([id, label]) => `<button type="button" data-cal-plan-cat="${id}" aria-pressed="${group === id}"${counts.get(id) ? '' : ' data-empty="true"'}>${label}<b>${counts.get(id) || 0}</b></button>`).join('')}</nav>
-      <div class="cd-planner-body">
-        <ul class="cd-acts">${items.map(o => `<li><button type="button" data-cal-pick="${esc(o.id)}" aria-pressed="${ui.pick === o.id}">
-          <span class="cd-act-name">${esc(o.label)}</span>
-          <span class="cd-act-meta">${rowFacts(s, o).map(esc).join(' · ')}</span>
-        </button></li>`).join('')}</ul>
-        <div class="cd-pick">${brief}<div class="cd-slots">${slotBlock}</div></div>
-        <div class="cd-review-wrap">${review}</div>
-      </div>
+  function planner(s, sel, ui, entries) {
+    const P=g.TLOfficePlanner, district=g.TLDistrictLife, past=sel<s.day;
+    const pick=ui.pick?P.option(ui.pick):null, slots=pick&&!past?P.slots(s,sel,pick.id):[];
+    const chosen=slots.find(x=>x.hour===ui.slot)||slots[0];
+    const job=pick?.id.startsWith('shift:')?district.jobs[pick.id.slice(6)]:null;
+    const checkout=chosen?(chosen.trip||{hours:0,fare:0,energy:0}):null;
+    const conflict=chosen&&entries.find(e=>e.kind!=='booking'&&isOpen(e)&&Number.isFinite(e.start)&&e.start<chosen.end&&endOf(e)>chosen.depart);
+    const options=P.choices();
+    const booked=(ui.booked?.day??sel)===sel&&ui.booked&&(s.appointments||[]).find(a=>a.day===sel&&a.hour===ui.booked.hour&&a.id===ui.booked.id);
+    const notice=ui.calPersonal&&sel>s.day;
+    return `<section class="cd-book-screen" id="calendar-planner" aria-label="Book time">
+      <header class="cd-book-head"><div><small>MANAGER’S DIARY</small><h2 tabindex="-1" id="cd-book-title">Book time</h2><p>Choose an activity and a start time. Review the journey before saving.</p></div><button type="button" data-cal-book-back>Back to calendar</button></header>
+      ${booked?`<div class="cd-booked" role="status" tabindex="-1"><b>${esc(P.option(booked.id)?.label||'Activity')} booked</b><span>${esc(shortDate(sel))} · ${span(booked.hour,booked.hour+(P.option(booked.id)?.duration||1))}</span><button type="button" data-cal-booked-clear>Book another</button><button type="button" data-cal-book-back="agenda">View day agenda</button></div>`:''}
+      <div class="cd-book-grid"><div class="cd-book-fields">
+        <div class="cd-book-step"><span>1</span><label>Date<input type="date" form="cd-book-form" data-cal-book-date value="${W.iso(sel)}" min="${W.iso(s.day)}" max="${W.iso(s.day+3650)}" required></label></div>
+        <div class="cd-book-step"><span>2</span><label>Activity<select data-cal-activity aria-label="Activity"><option value="">Choose an activity</option>${GROUPS.map(([group,label])=>{
+          const items=options.filter(o=>groupOf(o.id)===group);
+          return items.length?`<optgroup label="${esc(label)}">${items.map(o=>`<option value="${esc(o.id)}" ${pick?.id===o.id?'selected':''}>${esc(o.label)}</option>`).join('')}</optgroup>`:'';
+        }).join('')}</select></label></div>
+        ${!pick?`<div class="cd-book-shortcuts" aria-label="Common activities">${options.filter(o=>['shift:porter','scouting','tactics','household'].includes(o.id)).map(o=>`<button type="button" data-cal-pick="${esc(o.id)}">${esc(o.label)}</button>`).join('')}</div>`:''}
+        <div class="cd-book-step cd-time-step"><span>3</span><div><b>Start time</b>${past?'<p>Choose today or a future date.</p>':!pick?'<p>Choose an activity to see available times.</p>':!slots.length?'<p>No reachable start times. Try a different date or activity.</p>':`<div class="cd-slot-grid" role="group" aria-label="Available start times">${slots.map(x=>`<button type="button" class="cd-slot" data-cal-slot="${x.hour}" aria-pressed="${chosen.hour===x.hour}">${clock(x.hour)}</button>`).join('')}</div>`}</div></div>
+      </div><aside class="cd-review cd-book-summary" aria-label="Booking summary">
+        <small>AT A GLANCE</small><h3>${pick?esc(pick.label):'Booking summary'}</h3>
+        ${pick?`<p>${job?`${pick.duration}h shift at ${esc(district.places[job[1]][0])}`:`${pick.duration}h desk appointment`}</p>`:'<p>Time, travel and costs will appear here as you make your choices.</p>'}
+        ${chosen?`<dl><div><dt>When</dt><dd>${esc(shortDate(sel))} · ${span(chosen.hour,chosen.end)}</dd></div><div><dt>Journey</dt><dd>${checkout.hours?`Leave ${clock(chosen.depart)} · ${checkout.hours}h · ${checkout.fare?money(checkout.fare)+' fare':'no fare'}`:'No travel needed'}</dd></div>${job?`<div><dt>On shift</dt><dd>${money(g.TLFASeason.rate(s,s.profile.nation,job[2],'wages'))} pay · ${job[4]} energy${checkout.energy?` + ${checkout.energy} for travel`:''}${Number.isFinite(job[5])?` · ${job[5]>0?'+':''}${job[5]} trust`:''}</dd></div>`:''}</dl>
+          ${conflict?`<p class="cd-book-warning">This time overlaps ${esc(conflict.title)}. Consider a different start time.</p>`:''}
+          ${sel===s.day&&checkout.fare>s.cash?'<p class="cd-book-warning">Your current wallet does not cover the fare.</p>':''}
+          <form id="cd-book-form" data-appointment><input type="hidden" name="id" value="${esc(pick.id)}"><input type="hidden" name="hour" value="${chosen.hour}"><button class="cd-confirm" type="submit">Confirm booking</button></form><p class="cd-review-note">Booking reserves time. Travel costs and wages settle when you travel or work.</p>`:''}
+      </aside></div>
+      ${sel>s.day?`<div class="cd-personal-options"><button type="button" data-cal-personal aria-expanded="${!!notice}" aria-controls="cd-personal-options">Family time or date night</button><div id="cd-personal-options" ${notice?'':'hidden'}><button type="button" data-book="family">Schedule family time</button><button type="button" data-book="date">Book date night · ${(g.TLCurrency||require('./currency')).format(20)}</button></div></div>`:''}
     </section>`;
   }
 
@@ -42710,27 +42573,26 @@ g.TLOfficeOrganiser={calendar,inbox,classify,pending,trialTarget,ensureMailIds,m
       const hit = all.find(e => e.id === ui.ev);
       if (hit && hit.day !== sel) sel = hit.day;
     }
-    const view = ['month', 'week', 'day'].includes(ui.calView) ? ui.calView : 'month';
+    const view = ['month', 'week', 'day'].includes(ui.calView) ? ui.calView : 'agenda';
     const map = byDay(all);
-    const scopeDays = view === 'month' ? [monthStart(sel), monthEnd(sel)] : view === 'week' ? [monday(sel), monday(sel) + 6] : [sel, sel];
+    const scopeDays = view === 'month' ? [monthStart(sel), monthEnd(sel)] : ['week','agenda'].includes(view) ? [monday(sel), monday(sel) + 6] : [sel, sel];
     const scope = all.filter(e => e.day >= scopeDays[0] && e.day <= scopeDays[1]);
     if (ui.calCat && !CATLABEL[ui.calCat]) ui.calCat = '';
     const filtered = ui.calCat ? scope.filter(e => e.cat === ui.calCat) : scope;
     const filteredMap = ui.calCat ? byDay(filtered) : map;
     let decision = null;
     try { decision = g.TLGuide?.decision?.(s, g.TLCareerClock?.matchday) || null; } catch { decision = null; }
-    const dayLoad = busyHours(timeline(s, sel, tidy((map.get(sel) || []).filter(isOpen)).filter(e => Number.isFinite(e.start))));
+    if(ui.calBooking) return `<section class="cdesk" data-view="booking">${planner(s,sel,ui,map.get(sel)||[])}</section>`;
     const board = view === 'month' ? monthBoard(s, sel, filteredMap, ui)
       : view === 'week' ? weekBoard(s, sel, filteredMap, ui)
-        : dayBoard(s, sel, filteredMap, ui);
+        : view==='day'?dayBoard(s,sel,filteredMap,ui):weekStrip(s,sel,filteredMap);
     return `<section class="cdesk" data-view="${view}" data-club="${s.club ? 'yes' : 'no'}">
       ${head(s, ui, sel, view, scope)}
-      ${filters(ui, scope)}
+      ${view==='agenda'?`<label class="cd-agenda-filter">Show <select data-cal-filter aria-label="Show commitments"><option value="">All commitments</option>${CATS.map(([id,label])=>`<option value="${id}" ${ui.calCat===id?'selected':''}>${esc(label)}</option>`).join('')}</select></label>`:filters(ui, scope)}
       <div class="cdesk-main">
         <div class="cdesk-board">${board}</div>
-        <aside class="cdesk-rail">${clockRail(s, all, sel, decision)}${upcoming(all, s, ui)}</aside>
         ${agenda(s, sel, map, ui, all)}
-        ${planner(s, sel, ui, dayLoad)}
+        <aside class="cdesk-rail">${view==='agenda'?upcoming(all,s,ui,4):clockRail(s,all,sel,decision)}</aside>
       </div>
     </section>`;
   }
@@ -51079,14 +50941,13 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
 (function(g){
   'use strict';
   const W=g.TLManagerLife||require('./manager-life'), F=g.TLFASeason||require('./fa-season'), Y=g.TLTurnover||require('./season-turnover');
-  const C=g.TLCups||require('./cup-circuit'), Q=g.TLLeagueMatchday||require('./league-matchday'), K=g.TLSeasonCalendar||require('./season-calendar');
-  const D=g.TLData||require('./data'), B=g.TLMatchBoard||require('./match-board'), Dyn=g.TLDynamics||require('./team-dynamics');
+  const C=g.TLCups||require('./cup-circuit'), Dyn=g.TLDynamics||require('./team-dynamics');
+  const Crest=g.TLClubCrest||require('./club-crest');
   const Kit=g.TLKit||require('./squad-registration'), FA=g.TLFAOffice||require('./fa-office');
-  const SECTIONS=[['next','Next match'],['season','Season']];
+  const SECTIONS=[['next','Matchday'],['season','Fixtures & Results']];
   const esc=v=>g.TLClubUI.esc(v);
   const stamp=day=>new Date(W.iso(day)+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
   const long=day=>new Date(W.iso(day)+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-  const short=day=>new Date(W.iso(day)+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
   const ago=(s,day)=>day===s.day?'Today':day===s.day+1?'Tomorrow':day===s.day-1?'Yesterday':day>s.day?`In ${day-s.day} days`:`${s.day-day} days ago`;
   const memo=new Map();
 
@@ -51101,7 +50962,7 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
   function ledger(s){
     const club=s.club?.name, out={played:[],ahead:[]};
     if(!club)return out;
-    const key=[s.id,s.day,Object.keys(s.leagueScores||{}).length,JSON.stringify(s.cupScores||{}).length,(s.friendlyHistory||[]).length].join('|');
+    const key=[s.id,club,s.day,Object.keys(s.leagueScores||{}).length,JSON.stringify(s.cupScores||{}).length,(s.friendlyHistory||[]).length].join('|');
     if(memo.has(key))return memo.get(key);
     const seen=new Set();
     const add=row=>{
@@ -51139,7 +51000,19 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
   const goalsFor=f=>f.score?f.score[f.own]:null;
   const goalsAgainst=f=>f.score?f.score[1-f.own]:null;
   const result=f=>f.score?`${goalsFor(f)}-${goalsAgainst(f)}`:'';
-  const verdict=f=>!f.score?'':goalsFor(f)>goalsAgainst(f)?'W':goalsFor(f)===goalsAgainst(f)?'D':'L';
+  const verdict=f=>{
+    if(!f.score)return '';
+    const diff=goalsFor(f)-goalsAgainst(f)||(f.pens ? f.pens[f.own]-f.pens[1-f.own] : 0);
+    return diff>0?'W':diff<0?'L':'D';
+  };
+  const nextFixture=(s,L)=>L.ahead.find(f=>s.leagueSession&&(
+    f.key===s.leagueSession.key&&f.key || f.kind==='friendly'&&s.leagueSession.friendly&&f.day===s.leagueSession.day
+  ))||L.ahead[0];
+  function crest(s,name,scope){
+    const club=name===s.club?.name?s.club:s.formerClubs?.[name]?.club;
+    return `<span class="match-crest" aria-hidden="true">${Crest.svg(name,{...(club?Crest.clubOptions(club):{}),scope})}</span>`;
+  }
+  const side=f=>f.own===1?'Home':'Away';
 
   function form(s,L){
     return L.played.filter(f=>f.kind==='league').slice(0,5).map(verdict);
@@ -51148,14 +51021,14 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
   function jobs(s,L){
     let board={};
     try{board=(s.boards?.[s.boardIndex||0])||{};}catch{board={};}
-    const named=(board.ids||[]).filter(Boolean);
+    const named=(Array.isArray(board.ids)?board.ids:[]).filter(Boolean);
     const roster=W.pool.filter(p=>s.roster.includes(p.id));
     let inside={};
     try{inside=Dyn.snapshot(s,roster).players||{};}catch{inside={};}
     const out=roster.filter(p=>inside[p.id]&&inside[p.id].injuredUntil>s.day);
     const fit=roster.filter(p=>!out.includes(p));
     const heavy=fit.filter(p=>inside[p.id]&&inside[p.id].fitness<80);
-    const next=L.ahead[0];
+    const next=nextFixture(s,L);
     let numbers={};
     try{numbers=Kit.matchNumbers(s,W.pool,Y.season(s.day),'League',next?.day??s.day)||{};}catch{numbers={};}
     const missing=named.filter(id=>!numbers[id]);
@@ -51176,34 +51049,38 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
   }
 
   function hero(s,L){
-    const f=L.ahead[0];
+    const f=nextFixture(s,L);
     const friendly=()=>{try{return g.TLFieldwork?.friendlyView?.(s)||'';}catch{return '';}};
     if(!f){
-      return `<article class="match-hero match-hero-empty"><span class="match-eyebrow">NEXT MATCH</span><h2>No fixture scheduled</h2><p>${s.club?`The league has not put ${esc(s.club.name)} on a date yet. Competitions lists every round as soon as it is drawn.`:'You have no club, so there is no fixture to prepare.'}</p><div class="org-actions"><button type="button" data-life="go" data-v="${s.club?'league':'jobs'}">${s.club?'Open competitions':'Find a club'}</button></div></article>${friendly()}`;
+      return `<article class="match-hero match-hero-empty"><span class="match-eyebrow">NEXT MATCH</span><h2>No fixture scheduled</h2><p>${s.club?'Your club has no upcoming fixture in the diary.':'You have no club, so there is no fixture to prepare.'}</p><div class="match-actions"><button class="match-main-action" type="button" data-life="go" data-v="${s.club?'league':'jobs'}">${s.club?'Open competitions':'Find a club'}</button></div></article>${friendly()}`;
     }
-    const today=f.day===s.day, home=f.own===0;
-    let primary='';
-    if(today&&f.kind==='league')primary=`<button type="button" class="cc-btn cc-btn-primary" data-life="leagueMatch">${s.leagueSession?.ticks?'Resume the match':'Enter matchday'}</button>`;
-    else if(today&&f.kind==='cup')primary=`<button type="button" class="cc-btn cc-btn-primary" data-cup-match="${esc(f.key)}">Enter cup match</button>`;
-    else if(today&&f.kind==='friendly')primary=`<button type="button" class="cc-btn cc-btn-primary" data-life="friendlyMatch">Enter friendly match</button>`;
-    else primary=`<button type="button" class="cc-btn cc-btn-primary" data-life="go" data-v="tactics">Open tactics</button>`;
+    const today=f.day===s.day, resume=s.leagueSession?.ticks>0 && s.leagueSession.day===f.day && (s.leagueSession.key===f.key || s.leagueSession.friendly&&f.kind==='friendly');
+    let primary='data-life="go" data-v="tactics"', label='Prepare for match';
+    if(today||resume){
+      if(f.kind==='cup')primary=`data-cup-match="${esc(f.key)}"`;
+      else primary=`data-life="${f.kind==='friendly'?'friendlyMatch':'leagueMatch'}" data-career-fixture`;
+      label=resume?'Resume match':'Enter matchday';
+    }
     const meetings=L.played.filter(p=>[p.team,p.host].includes(f.team)&&[p.team,p.host].includes(f.host));
     const last=meetings[0];
-    const books=meetings.length?`${meetings.filter(m=>verdict(m)==='W').length}W ${meetings.filter(m=>verdict(m)==='D').length}D ${meetings.filter(m=>verdict(m)==='L').length}L`:'';
-    const facts=`<dl class="match-facts"><div><dt>Last meeting</dt><dd>${last?`${stamp(last.day)} · ${last.own===0?'Home':'Away'} · ${result(last)}`:'First meeting in the book'}</dd></div><div><dt>Against them</dt><dd>${books||'Nothing played against them yet'}</dd></div></dl>`;
-    return `<article class="match-hero${today?' match-hero-today':''}"><span class="match-eyebrow">NEXT MATCH　 /　 ${esc(f.comp)}</span>
-      <h2><span>${esc(f.team)}</span> <em>v</em> <span>${esc(f.host)}</span></h2>
-      <p class="match-when">${long(f.day)}${f.kickoff?` · ${esc(f.kickoff)}`:''} · ${home?'Home':'Away'}</p>
-      <p class="match-count">${today?'<b>Today</b> · the fixture is due before the day ends':ago(s,f.day)}</p>
-      <div class="org-actions">${primary}<button type="button" data-life="go" data-v="league">Competitions</button></div>
-      ${formStrip(s,L)}
-      ${facts}
-    </article>${f.kind!=='friendly'&&g.TLFASeason?.outsideLeague?.(s,s.profile?.nation)?friendly():''}`;
+    const venue=f.own===1?(g.TLEstate?.venue?.(s,f.day)?.name||s.club?.stadium):null;
+    const facts=`<dl class="match-facts"><div><dt>Last meeting</dt><dd>${last?`${stamp(last.day)} · ${side(last)} · ${result(last)}`:'No previous meeting'}</dd></div><div><dt>Head to head</dt><dd>${meetings.length?['W','D','L'].map(v=>meetings.filter(m=>verdict(m)===v).length+v).join(' · '):'No record yet'}</dd></div></dl>`;
+    const club=(name,where)=>`<span class="match-team">${crest(s,name,'matchday-'+where)}<strong>${esc(name)}</strong><small>${where}</small></span>`;
+    return `<article class="match-hero${today?' match-hero-today':''}">
+      <header class="match-hero-top"><span class="match-eyebrow">NEXT MATCH · ${esc(f.comp)}</span><b class="match-count">${ago(s,f.day)}</b></header>
+      <h2 class="match-faceoff">${club(f.host,'Home')}<em class="match-versus">v<span class="match-centre-circle" aria-hidden="true"></span></em>${club(f.team,'Away')}</h2>
+      <p class="match-when"><time datetime="${W.iso(f.day)}">${long(f.day)}</time> <span>·</span> ${f.kickoff?esc(f.kickoff):'Kick-off TBC'} <span>·</span> ${side(f)}${venue?' · '+esc(venue):''}</p>
+      <div class="match-actions"><button type="button" class="match-main-action" ${primary}>${label}</button><button type="button" data-match-tab="season">Fixtures &amp; Results</button></div>
+    </article><section class="match-context" aria-label="Form and head to head">${formStrip(s,L)}${facts}</section>${f.kind!=='friendly'&&g.TLFASeason?.outsideLeague?.(s,s.profile?.nation)?friendly():''}`;
   }
 
   function prep(s,L){
     const j=jobs(s,L);
-    return `<aside class="match-prep" aria-label="Preparations"><header><h3>Preparations</h3><p>${j.ready} ready · ${j.open} to look at</p></header><ul>${j.rows.map(r=>`<li><button type="button" class="match-job${r.needs?' match-job-open':''}" data-life="go" data-v="${r.go}"><b>${esc(r.label)}</b><span>${esc(r.state)}</span>${r.needs?'<small>Needs you</small>':''}</button></li>`).join('')}</ul></aside>`;
+    const list=rows=>`<ul>${rows.map(r=>`<li><button type="button" class="match-job${r.needs?' match-job-open':''}" data-life="go" data-v="${r.go}"><b>${esc(r.label)}</b><span>${esc(r.state)}</span>${r.needs?'<small>Needs you</small>':''}</button></li>`).join('')}</ul>`;
+    return `<aside class="match-prep" aria-label="Match preparation"><header><span class="match-eyebrow">BEFORE KICK-OFF</span><h2>Match preparation</h2><p>${j.open?`${j.open} need${j.open===1?'s':''} attention`:'No issues flagged'}</p></header>
+      ${j.open?list(j.rows.filter(r=>r.needs)):'<p class="match-ready">No selection, availability or registration issues flagged by the checklist.</p>'}
+      <details class="match-prep-other"><summary>${j.open?'Other checks':'View preparation checklist'} <span>${j.ready}</span></summary>${list(j.rows.filter(r=>!r.needs))}</details>
+    </aside>`;
   }
 
   function formStrip(s,L){
@@ -51213,36 +51090,39 @@ g.TLFootballDossiers={render,tabs,playerDossier};if(typeof module!=='undefined')
   }
 
   function nextView(s,L){
-    if(s.legacy?.exit)return `<article class="match-hero match-hero-empty"><span class="match-eyebrow">MATCHES</span><h2>Your management duties have ended</h2><p>No fixture will be prepared from this desk again. The career record stays open.</p><div class="org-actions"><button type="button" data-life="go" data-v="legacy">Open health and legacy</button></div></article>`;
-    return `<div class="match-next">${hero(s,L)}${prep(s,L)}</div>`;
+    if(s.legacy?.exit)return `<article class="match-hero match-hero-empty"><span class="match-eyebrow">MATCHES</span><h2>Your management duties have ended</h2><p>No fixture will be prepared from this desk again. The career record stays open.</p><div class="match-actions"><button type="button" class="match-main-action" data-life="go" data-v="legacy">Open health and legacy</button></div></article>`;
+    return `<div class="match-next"><div class="match-feature">${hero(s,L)}</div>${s.club&&L.ahead.length?prep(s,L):''}</div>`;
   }
 
-  function record(s,L){
-    const rows=L.played.filter(f=>f.kind==='league');
-    const w=rows.filter(f=>verdict(f)==='W').length, d=rows.filter(f=>verdict(f)==='D').length, l=rows.filter(f=>verdict(f)==='L').length;
-    const gf=rows.reduce((n,f)=>n+goalsFor(f),0), ga=rows.reduce((n,f)=>n+goalsAgainst(f),0);
-    return `<section class="match-record"><div><small>Played</small><b>${rows.length}</b></div><div><small>Won</small><b>${w}</b></div><div><small>Drawn</small><b>${d}</b></div><div><small>Lost</small><b>${l}</b></div><div><small>Goals</small><b>${gf}-${ga}</b></div></section>`;
+  function record(rows){
+    const tally=v=>rows.filter(f=>verdict(f)===v).length;
+    return `<section class="match-record" aria-label="Results record"><div><small>Played</small><b>${rows.length}</b></div><div><small>Won</small><b>${tally('W')}</b></div><div><small>Drawn</small><b>${tally('D')}</b></div><div><small>Lost</small><b>${tally('L')}</b></div><div><small>Goals</small><b>${rows.reduce((n,f)=>n+goalsFor(f),0)}–${rows.reduce((n,f)=>n+goalsAgainst(f),0)}</b></div></section>`;
   }
 
   function row(s,f){
-    const home=f.own===0, res=result(f);
-    return `<li class="match-row"><time datetime="${W.iso(f.day)}">${stamp(f.day)}</time><span class="match-comp">${esc(f.comp)}</span><b>${esc(f.team)} v ${esc(f.host)}</b><span class="match-side">${home?'Home':'Away'}</span>${res?`<span class="match-score match-score-${verdict(f).toLowerCase()}">${res}${f.pens?` <small>pens ${f.pens.join('·')}</small>`:''}</span>`:`<span class="match-score">${ago(s,f.day)}</span>`}</li>`;
+    const opponent=f.own===1?f.team:f.host, v=verdict(f);
+    return `<li class="match-row" data-match-kind="${esc(f.kind)}"><time datetime="${W.iso(f.day)}">${stamp(f.day)}</time><span class="match-row-team"><span><b>${esc(opponent)}</b><small>${esc(f.comp)} · ${side(f)}</small></span></span>${v?`<span class="match-score match-score-${v.toLowerCase()}"><span class="match-outcome" aria-label="${{W:'Win',D:'Draw',L:'Loss'}[v]}">${v}</span>${result(f)}${f.pens?`<small>pens ${f.pens[f.own]}-${f.pens[1-f.own]}</small>`:''}</span>`:`<span class="match-kickoff">${esc(f.kickoff||'TBC')}<small>${ago(s,f.day)}</small></span>`}</li>`;
   }
 
-  function seasonView(s,L){
-    const ahead=L.ahead.slice(0,5), played=L.played;
-    return `${record(s,L)}
-      ${ahead.length?`<section class="match-upcoming"><h3>Coming up</h3><ul>${ahead.map(f=>row(s,f)).join('')}</ul></section>`:''}
-      <section class="match-results"><header><h3>Played</h3><p>${played.length?`${played.length} match${played.length===1?'':'es'} in the book`:'Nothing has been played yet'}</p></header>
-        ${played.length?`<ul class="match-list" data-wire-stream="season" data-wire-key="matches:season" data-wire-size="14" data-wire-size-phone="8" data-wire-noun="matches">${played.map(f=>row(s,f)).join('')}</ul>`:'<p class="match-none">Results appear here as soon as a match is settled.</p>'}
-      </section>`;
+  function seasonView(s,L,filter){
+    const comps=[...new Set([...L.ahead,...L.played].map(f=>f.comp))].sort((a,b)=>a.localeCompare(b));
+    const selected=comps.includes(filter)?filter:'';
+    const filtered=rows=>selected?rows.filter(f=>f.comp===selected):rows;
+    const list=(rows,key,empty)=>rows.length?`<ul class="match-list" data-wire-stream="season" data-wire-key="matches:${key}:${esc(selected)}" data-wire-size="14" data-wire-size-phone="5" data-wire-noun="matches">${rows.map(f=>row(s,f)).join('')}</ul>`:`<p class="match-none">${empty}</p>`;
+    const ahead=filtered(L.ahead), played=filtered(L.played);
+    return `<div class="match-season-tools"><label>Competition <select data-match-filter aria-label="Competition"><option value="">All competitions</option>${comps.map(c=>`<option value="${esc(c)}" ${c===selected?'selected':''}>${esc(c)}</option>`).join('')}</select></label></div>
+      ${record(played)}
+      <div class="match-season-grid">
+        <section class="match-upcoming"><header><h2>Upcoming fixtures</h2><span>${ahead.length} scheduled</span></header>${list(ahead,'fixtures','No upcoming fixtures for this selection.')}</section>
+        <section class="match-results"><header><h2>Results</h2><span>${played.length} played</span></header>${list(played,'results','No results for this selection yet.')}</section>
+      </div>`;
   }
 
-  function render(s,view){
+  function render(s,view,filter=''){
     const here=SECTIONS.some(([id])=>id===view)?view:'next';
     const L=ledger(s);
-    const nav=`<nav class="match-nav" aria-label="Matches sections">${SECTIONS.map(([id,label])=>`<button type="button" data-match-tab="${id}" aria-pressed="${here===id}">${label}</button>`).join('')}</nav>`;
-    return `<section class="matches-desk">${nav}<div class="match-body">${here==='season'?seasonView(s,L):nextView(s,L)}</div></section>`;
+    const nav=`<nav class="match-nav" aria-label="Matches sections">${SECTIONS.map(([id,label])=>`<button type="button" data-match-tab="${id}" aria-pressed="${here===id}">${esc(label)}</button>`).join('')}</nav>`;
+    return `<section class="matches-desk"><header class="match-heading"><div><span class="match-eyebrow">CLUB FOOTBALL</span><h1>Match Centre</h1></div>${s.club?`<span class="match-heading-club">${crest(s,s.club.name,'match-heading')}${esc(s.club.name)}</span>`:''}</header>${nav}<div class="match-body">${here==='season'?seasonView(s,L,filter):nextView(s,L)}</div></section>`;
   }
 
   const api={render,SECTIONS,ledger,jobs};
@@ -51544,14 +51424,14 @@ const actionTile=(cmd,glyph,label,hint,val='')=>`<button type="button" class="li
 const photoLink=(dest,image,label,glyph)=>`<button type="button" class="hub-link" data-life="go" data-v="${dest}">${U.art(image)}<span>${U.icon(glyph)} ${label}</span></button>`;
 let squadId,squadCompare=null,squadTab='roster',rivalRead,staffTab='overview',staffFocus=null,staffRole=null;
 function playerFocus(){if(!squadId||page==='squadPlayer')return '';const p=W.pool.find(x=>x.id===squadId);return p&&g.TLSquadRoom?.context?g.TLSquadRoom.context(s,p):'';}
-let terraceClub='';let feedTab='For you';let houseView='overview';let accountView='overview';let matchView='next';let peopleView={status:'all',place:''};
+let terraceClub='';let feedTab='For you';let houseView='overview';let accountView='overview';let matchView='next',matchFilter='';let peopleView={status:'all',place:''};
 const recruitment={},competition={},organiser={},board={query:'',sel:'',sel2:''},moneyView={period:'30',view:'chart'};
 const save=()=>localStorage.setItem(key,JSON.stringify(slots));
  /* Old letters leave the bag on every step of the calendar: unread and
     unanswered letters are untouchable, the rest is held to four weeks and a
     24-letter bag. See src/mail-retention.js. */
  function prune(next){try{const R=g.TLMailRetention,O=g.TLOfficeOrganiser;if(!R||typeof O?.pending!=='function'||!Array.isArray(next?.mail))return next;R.apply(next,{isPending:m=>O.pending(next,m),protect:[organiser.mail]});}catch{}return next;}
-function enter(career,resume){g.TLCivilianJobs.reset();g.TLGuide.selectWork('civilian');g.TLAssetsHub.reset();transferView={};profileView={};dossierView={tab:'players',query:'',selected:''};worldClub='';worldManager='';worldManagerClub='';page=career.boardIntroductions&&!career.club?'interviewDesk':'home';if(resume?.view){const v=resume.view;page=v.page||page;squadId=v.squadId;worldClub=v.worldClub||'';worldManager=v.worldManager||'';worldManagerClub=v.worldManagerClub||'';atlasCode=v.atlasCode;atlasTown=v.atlasTown;atlasView=v.atlasView||'list';atlasContinent=v.atlasContinent||'';feedTab=v.feedTab||'Discussions';for(const [dest,src] of [[recruitment,v.recruitment],[competition,v.competition],[organiser,v.organiser],[profileView,v.profileView],[transferView,v.transferView],[dossierView,v.dossierView]])Object.assign(dest,src);}
+function enter(career,resume){matchView='next';matchFilter='';g.TLCivilianJobs.reset();g.TLGuide.selectWork('civilian');g.TLAssetsHub.reset();transferView={};profileView={};dossierView={tab:'players',query:'',selected:''};worldClub='';worldManager='';worldManagerClub='';page=career.boardIntroductions&&!career.club?'interviewDesk':'home';if(resume?.view){const v=resume.view;page=v.page||page;squadId=v.squadId;worldClub=v.worldClub||'';worldManager=v.worldManager||'';worldManagerClub=v.worldManagerClub||'';atlasCode=v.atlasCode;atlasTown=v.atlasTown;atlasView=v.atlasView||'list';atlasContinent=v.atlasContinent||'';feedTab=v.feedTab||'Discussions';for(const [dest,src] of [[recruitment,v.recruitment],[competition,v.competition],[organiser,v.organiser],[profileView,v.profileView],[transferView,v.transferView],[dossierView,v.dossierView]])Object.assign(dest,src);}
  try{localStorage.setItem('touchline.recent.v2',career.id);}catch{}W.activate(career);s=prune(career);$('careerStart').hidden=true;$('homeScreen').hidden=false;start(deskConfig);if(resume?.top)$('clubPage').scrollTop=resume.top;$('homeTitle').focus({preventScroll:true});}
 function install(config){deskConfig=config;g.TLCloud.init({current:()=>s||slots.find(x=>x.id===localStorage.getItem('touchline.recent.v2'))||slots.at(-1),find:id=>slots.find(x=>x.id===id),import(c){const next=slots.filter(x=>x.id!==c.id).concat(c);localStorage.setItem(key,JSON.stringify(next));slots=next;localStorage.setItem('touchline.recent.v2',c.id);}});panel=$('careerEntry');$('newManager').onclick=()=>{history.replaceState({careerMenu:true},'');location.reload();};let resumeId;try{resumeId=sessionStorage.getItem('touchline.cloud.resumeOnce');sessionStorage.removeItem('touchline.cloud.resumeOnce');}catch{}let last=history.state;try{const mark=JSON.parse(sessionStorage.getItem('touchline.desk.place'));if(last?.token&&mark?.token===last.token&&mark?.view?.page===last.view?.page)last={...last,top:mark.top};}catch{}let recent;try{recent=localStorage.getItem('touchline.recent.v2');}catch{}const id=resumeId||(!last?.careerMenu&&(last?.careerId||recent)),restored=slots.find(x=>x.id===id);if(restored){enter(restored,last?.careerId===id?last:null);return;}g.TLCareerEntry.open({panel,slots,enter,create(p){const raw=W.create(p,crypto.randomUUID?.()||String(Date.now())),n=p.takeover?W.takeover(raw,p.takeover):g.TLFieldwork.startDate(raw);slots.push(n);try{save();localStorage.setItem('touchline.recent.v2',n.id);}catch{notice='Storage unavailable. Keep this session open.';}enter(n);}});}
 const profile=()=>`${esc(s.profile.name)} · ${g.TLLegacy.age(s.legacy?.endDay?{...s,day:s.legacy.endDay}:s)} · ${s.profile.nation} · ${s.profile.job}`;
@@ -51573,7 +51453,7 @@ function views(updates=[]){const p=s.profile,roster=s.roster.map(id=>W.pool.find
  case 'dynamics':return g.TLDynamics.render(s,roster);
  case 'training':return g.TLTrainingRoom?.render?g.TLTrainingRoom.render(s,roster):card('Team training',roster.length?btn('train','Schedule team practice tomorrow'):'No players to train yet.');
  case 'medical':return g.TLDynamics.render(s,roster,true);
- case 'fixtures':return g.TLMatchesDesk.render(s,matchView);
+ case 'fixtures':return g.TLMatchesDesk.render(s,matchView,matchFilter);
  case 'day':return g.TLCalendarDesk.render(s,organiser);
  case 'world':return g.TLWorldHub?.render?g.TLWorldHub.render(s):g.TLWorldGuide.atlas(s,{view:atlasView,code:atlasCode,town:atlasTown});
  case 'life':return g.TLLifeHub?.render?g.TLLifeHub.render(s):g.TLHousehold.render(s,houseView);
@@ -51607,11 +51487,11 @@ function openSearchResult(button,root){const target=button.dataset;if(target.sea
  else return false;
  closeGlobalSearch(root,true);notice='';draw();$('clubPage').scrollTop=0;$('homeTitle').focus({preventScroll:true});return true;}
 function start({navigation,closeMore}){if(!s)return false;g.TLCurrentManager=s;navigation();const root=$('homeScreen'),nav=$('homeNav');nav.innerHTML=g.TLScreenHead.topbar();g.TLShellNav?.mount();root.querySelector('[data-cloud]').hidden=false;mountGlobalSearch(root);root.querySelector('.hc-help').hidden=false;$('homeMain').hidden=true;$('clubPage').hidden=false;$('homeBack').disabled=true;$('homeForward').disabled=true;root.querySelector('.tl-manager b').textContent=s.profile.name;root.querySelector('.tl-manager small').textContent=s.profile.job;root.querySelector('.tl-initials').innerHTML=avatar();
- const token=Math.random().toString(36),state=()=>({page,squadId,dossierView:{...dossierView},recruitment:{...recruitment},competition:{...competition},organiser:{...organiser},transferView:{...transferView},profileView:{...profileView},feedTab,atlasCode,atlasTown,atlasView,atlasContinent,worldClub,worldManager,worldManagerClub});let depth=0,furthest=0,previous=JSON.stringify(state());history.replaceState({careerId:s.id,token,depth,view:state()},'');
+ const token=Math.random().toString(36),state=()=>({page,matchView,matchFilter,squadId,dossierView:{...dossierView},recruitment:{...recruitment},competition:{...competition},organiser:{...organiser},transferView:{...transferView},profileView:{...profileView},feedTab,atlasCode,atlasTown,atlasView,atlasContinent,worldClub,worldManager,worldManagerClub});let depth=0,furthest=0,previous=JSON.stringify(state());history.replaceState({careerId:s.id,token,depth,view:state()},'');
  const checkpoint=()=>{if(history.state?.token===token)try{sessionStorage.setItem('touchline.desk.place',JSON.stringify({token,view:{page},top:$('clubPage').scrollTop}));}catch{}};window.addEventListener('pagehide',checkpoint);document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint();});
  window.addEventListener('touchline:ladder',()=>{if(page==='career')try{draw();}catch{}});
- window.addEventListener('popstate',ev=>{const h=ev.state;if(h?.token!==token)return;depth=h.depth;page=h.view.page;squadId=h.view.squadId;for(const [target,source] of [[recruitment,h.view.recruitment],[competition,h.view.competition],[organiser,h.view.organiser],[transferView,h.view.transferView],[profileView,h.view.profileView],[dossierView,h.view.dossierView]]){for(const k of Object.keys(target))delete target[k];Object.assign(target,source);}({feedTab,atlasCode,atlasTown,worldClub,worldManager,worldManagerClub}=h.view);previous=JSON.stringify(state());notice='';closeMore();draw();$('clubPage').scrollTop=0;});
- let mailPlace=null;let painted='',arrivals=new Set();function draw(){const opening=painted!==page,desk=$('clubPage'),restore=!opening&&g.TLDeskScroll.remember(desk,page==='tactics'?'.shape-field':null);painted=page;const snap=state(),serial=JSON.stringify(snap);if(serial!==previous){previous=serial;furthest=++depth;history.pushState({careerId:s.id,token,depth,view:snap},'');}$('homeBack').disabled=!depth;$('homeForward').disabled=depth>=furthest;const b=nav.querySelector(`[data-hc-open="${page}"]`);for(const item of nav.querySelectorAll('button'))item.removeAttribute('aria-current');b?.setAttribute('aria-current','page');$('homeTitle').textContent=b?.querySelector('span')?.textContent||({jobs:'Job market',interviewDesk:(s.pressConferences||[]).some(c=>c.status==='invited')&&!s.interview?'Media room':'Board interview',groundPass:'Ground invitation',legacy:'Health & legacy',household:'Household',people:'People & promises',district:'District life',squadPlayer:'Player profile',profile:'Manager profile',worldManager:'Manager profile',worldClub:'Club profile',connections:'Contacts & connections',intelligence:'Football intelligence',create:'Club registration',day:'Calendar',atlas:'World atlas'}[page])||page;$('homeSection').hidden=true;const wallet=$('headerWallet');wallet.hidden=false;wallet.textContent='Wallet '+W.money(s.cash);wallet.setAttribute('aria-label','Personal wallet: '+W.money(s.cash)+'. Open accounts');root.querySelector('.tl-club-card b').textContent=s.club?.name||'Independent manager';$('homeHeaderCrest').textContent=s.club?.emblem||'◇';const iso=W.iso(s.day),date=new Date(iso+'T12:00:00Z'),hour=String(g.TLDistrictLife.state(s).hour).padStart(2,'0')+':00';$('homeDay').textContent=date.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})+' · '+hour;$('homeDate').textContent=date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});$('homeClock').dateTime=iso+'T'+hour;$('homeCalendarLink').setAttribute('aria-label',iso+' '+hour+' · Open calendar');const {counts,actions,dirty,fresh,details}=g.TLDeskAttention.badges(s,page);if(opening)arrivals.clear();for(const [id] of fresh)arrivals.add(id);const items=[...arrivals].map(id=>details.get(id)).filter(Boolean);if(dirty){try{save();}catch{notice='Read status could not be saved.';}}for(const node of nav.querySelectorAll('[data-hc-open]')){const k=node.dataset.hcOpen,badge=node.querySelector('small');badge.textContent=[counts[k]?(counts[k]+(k==='inbox'?' unread':' new')):'',actions[k]?actions[k]+' to review':''].filter(Boolean).join(' · ');badge.hidden=!badge.textContent;}for(const group of nav.querySelectorAll('details'))group.querySelector('summary').classList.toggle('desk-updated',!!group.querySelector('.desk-badge:not([hidden])'));$('homeTabs').innerHTML=(depth?'<button class="hc-tab manager-return" data-manager-back aria-label="Back to previous screen"> Back</button>':'')+[['home','home','Overview'],['day','calendar','Calendar'],['inbox','calendar','Inbox'+(counts.inbox?' · '+counts.inbox+' unread':'')],['profile','team','Profile']].map(([dest,ic,label])=>`<button class="hc-tab life-nav-tile" data-life="go" data-v="${dest}" ${page===dest?'aria-current="page"':''}>${U.icon(ic)} ${label}</button>`).join('');const pageBody=views(items),modernPage=/class="(?:mof-home|ast|sth|chb|whb|lhb|crh|rlh|fh|sqd|tac)\b/.test(pageBody),pageHead=!modernPage&&g.TLDeskPageHead?.has(page)?g.TLDeskPageHead.render(page,s):'';$('clubPage').innerHTML=`<div class="life-desk ${opening?'opening-page':''} ${page==='home'?'life-home':''}${modernPage?'':' ds-legacy'}"><p role="status">${esc(notice)}</p>${Object.entries(actions).filter(([,v])=>v&&page!=='tactics').map(([k,v])=>`<button class="desk-alert" data-life="go" data-v="${k==='home'?'interviewDesk':k}">${v} to review · ${{create:'Club entry deadline',home:'Board interview',kitOffice:'Registration deadlines',bids:'Transfer talks',neighbourhood:'Community invitation'}[k]}</button>`).join('')}${page==='transfers'&&items.length?`<details open class="tc-brief"><summary>Desk briefing · ${items.length} new</summary>${g.TLDeskAttention.digest(items)}</details>`:g.TLDeskAttention.digest(items)}${pageHead}${pageBody}</div>`;g.TLManagersOffice?.mount?.(s,page);g.TLEntityLinks?.link(root,s);g.TLDeskAttention.mark($('clubPage'),s,page,items);g.TLTableHeadings.bind(desk,s.id,page);g.TLListPager?.apply(desk,page+'::'+s.id);g.TLWirePager?.apply(desk);if(restore)restore();else desk.scrollTop=0;}
+ window.addEventListener('popstate',ev=>{const h=ev.state;if(h?.token!==token)return;depth=h.depth;page=h.view.page;matchView=h.view.matchView||'next';matchFilter=h.view.matchFilter||'';squadId=h.view.squadId;for(const [target,source] of [[recruitment,h.view.recruitment],[competition,h.view.competition],[organiser,h.view.organiser],[transferView,h.view.transferView],[profileView,h.view.profileView],[dossierView,h.view.dossierView]]){for(const k of Object.keys(target))delete target[k];Object.assign(target,source);}({feedTab,atlasCode,atlasTown,worldClub,worldManager,worldManagerClub}=h.view);previous=JSON.stringify(state());notice='';closeMore();draw();$('clubPage').scrollTop=0;});
+ let mailPlace=null;let painted='',arrivals=new Set();function draw(){const opening=painted!==page,desk=$('clubPage'),restore=!opening&&g.TLDeskScroll.remember(desk,page==='tactics'?'.shape-field':null);painted=page;const snap=state(),serial=JSON.stringify(snap);if(serial!==previous){previous=serial;furthest=++depth;history.pushState({careerId:s.id,token,depth,view:snap},'');}$('homeBack').disabled=!depth;$('homeForward').disabled=depth>=furthest;const b=nav.querySelector(`[data-hc-open="${page}"]`);for(const item of nav.querySelectorAll('button'))item.removeAttribute('aria-current');b?.setAttribute('aria-current','page');$('homeTitle').textContent=b?.querySelector('span')?.textContent||({jobs:'Job market',interviewDesk:(s.pressConferences||[]).some(c=>c.status==='invited')&&!s.interview?'Media room':'Board interview',groundPass:'Ground invitation',legacy:'Health & legacy',household:'Household',people:'People & promises',district:'District life',squadPlayer:'Player profile',profile:'Manager profile',worldManager:'Manager profile',worldClub:'Club profile',connections:'Contacts & connections',intelligence:'Football intelligence',create:'Club registration',day:'Calendar',atlas:'World atlas'}[page])||page;$('homeSection').hidden=true;const wallet=$('headerWallet');wallet.hidden=false;wallet.textContent='Wallet '+W.money(s.cash);wallet.setAttribute('aria-label','Personal wallet: '+W.money(s.cash)+'. Open accounts');root.querySelector('.tl-club-card b').textContent=s.club?.name||'Independent manager';$('homeHeaderCrest').textContent=s.club?.emblem||'◇';const iso=W.iso(s.day),date=new Date(iso+'T12:00:00Z'),hour=String(g.TLDistrictLife.state(s).hour).padStart(2,'0')+':00';$('homeDay').textContent=date.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})+' · '+hour;$('homeDate').textContent=date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});$('homeClock').dateTime=iso+'T'+hour;$('homeCalendarLink').setAttribute('aria-label',iso+' '+hour+' · Open calendar');const {counts,actions,dirty,fresh,details}=g.TLDeskAttention.badges(s,page);if(opening)arrivals.clear();for(const [id] of fresh)arrivals.add(id);const items=[...arrivals].map(id=>details.get(id)).filter(Boolean);if(dirty){try{save();}catch{notice='Read status could not be saved.';}}for(const node of nav.querySelectorAll('[data-hc-open]')){const k=node.dataset.hcOpen,badge=node.querySelector('small');badge.textContent=[counts[k]?(counts[k]+(k==='inbox'?' unread':' new')):'',actions[k]?actions[k]+' to review':''].filter(Boolean).join(' · ');badge.hidden=!badge.textContent;}for(const group of nav.querySelectorAll('details'))group.querySelector('summary').classList.toggle('desk-updated',!!group.querySelector('.desk-badge:not([hidden])'));$('homeTabs').innerHTML=(depth?'<button class="hc-tab manager-return" data-manager-back aria-label="Back to previous screen"> Back</button>':'')+[['home','home','Overview'],['day','calendar','Calendar'],['inbox','calendar','Inbox'+(counts.inbox?' · '+counts.inbox+' unread':'')],['profile','team','Profile']].map(([dest,ic,label])=>`<button class="hc-tab life-nav-tile" data-life="go" data-v="${dest}" ${page===dest?'aria-current="page"':''}>${U.icon(ic)} ${label}</button>`).join('');const pageBody=views(items),modernPage=/class="(?:mof-home|matches-desk|ast|sth|chb|whb|lhb|crh|rlh|fh|sqd|tac)\b/.test(pageBody),pageHead=!modernPage&&g.TLDeskPageHead?.has(page)?g.TLDeskPageHead.render(page,s):'';const digest=g.TLDeskAttention.digest(items);$('clubPage').innerHTML=`<div class="life-desk ${opening?'opening-page':''} ${page==='home'?'life-home':''}${modernPage?'':' ds-legacy'}"><p role="status">${esc(notice)}</p>${Object.entries(actions).filter(([,v])=>v&&page!=='tactics').map(([k,v])=>`<button class="desk-alert" data-life="go" data-v="${k==='home'?'interviewDesk':k}">${v} to review · ${{create:'Club entry deadline',home:'Board interview',kitOffice:'Registration deadlines',bids:'Transfer talks',neighbourhood:'Community invitation'}[k]}</button>`).join('')}${page==='fixtures'?'':page==='transfers'&&items.length?`<details open class="tc-brief"><summary>Desk briefing · ${items.length} new</summary>${digest}</details>`:digest}${pageHead}${pageBody}${page==='fixtures'&&items.length?`<div class="match-updates">${digest}</div>`:''}</div>`;g.TLManagersOffice?.mount?.(s,page);g.TLEntityLinks?.link(root,s);g.TLDeskAttention.mark($('clubPage'),s,page,items);g.TLTableHeadings.bind(desk,s.id,page);g.TLListPager?.apply(desk,page+'::'+s.id);g.TLWirePager?.apply(desk);if(restore)restore();else desk.scrollTop=0;}
  function stageCrest(id){
   const club=g.TLHomeData?.clubs?.[id], label=club?.short||club?.name?.slice(0,3)||'FC', fill=club?.primary||'#245b82', ink=club?.secondary||'#f2d78b';
   return `<span class="ms-inline-crest" aria-label="${g.TLClubUI.esc(club?.name||label)}" style="--crest-fill:${fill};--crest-ink:${ink}"><b>${g.TLClubUI.esc(label)}</b></span>`;
@@ -51631,14 +51511,14 @@ function start({navigation,closeMore}){if(!s)return false;g.TLCurrentManager=s;n
   if(!store.value.session&&!store.enter())return notice='Matchday could not be opened. Return to Calendar and try again.';
   return g.TLClubMatch.create({store,crest:stageCrest,portrait:()=>'',onReturn(){draw();}}).open();
  }
- function openMatch(kind,cupKey){if(kind==='leagueMatch'&&!s.club?.foundingRoute)return openStagedLeagueMatch();return g.TLDistrictView.open({career:s,friendly:kind==='friendlyMatch',cupKey:cupKey,league:!!cupKey||['leagueMatch','friendlyMatch'].includes(kind),commit(next){if(next.mail?.[0]!==s.mail?.[0]&&next.mail?.[0]?.report)g.TLManagerProfile.capture(s,next,'match');if(kind==='leagueMatch'&&!next.leagueSession)W.activate(next);slots=slots.map(x=>x.id===s.id?next:x);s=next;try{save();}catch{notice='Storage unavailable. Keep this session open.';}},onReturn(id){if(id){page='scouting';recruitment.id=id;recruitment.tab='Report';}draw();}});}
+ function openMatch(kind,cupKey,careerFixture=false){if(kind==='leagueMatch'&&!careerFixture&&!s.club?.foundingRoute)return openStagedLeagueMatch();return g.TLDistrictView.open({career:s,friendly:kind==='friendlyMatch',cupKey:cupKey,league:!!cupKey||['leagueMatch','friendlyMatch'].includes(kind),commit(next){if(next.mail?.[0]!==s.mail?.[0]&&next.mail?.[0]?.report)g.TLManagerProfile.capture(s,next,'match');if(kind==='leagueMatch'&&!next.leagueSession)W.activate(next);slots=slots.map(x=>x.id===s.id?next:x);s=next;try{save();}catch{notice='Storage unavailable. Keep this session open.';}},onReturn(id){if(id){page='scouting';recruitment.id=id;recruitment.tab='Report';}draw();}});}
  function playDue(){const f=s.leagueSession;if(s.practice){openMatch('visitGround');return true;}if(f){openMatch(f.friendly?'friendlyMatch':'leagueMatch',f.cup?f.key:null);return true;}if(!g.TLCareerClock.matchday(s))return false;if(g.TLFieldwork.match(s))openMatch('friendlyMatch');else if(g.TLLeagueMatchday.fixture(s)?.day===s.day)openMatch('leagueMatch');else{const cup=g.TLCups.circuit(s,W.pool).flatMap(c=>c.rounds.flat()).find(f=>!f.result&&f.day===s.day&&[f.team,f.host].includes(s.club?.name));if(cup)openMatch('cupMatch',cup.key);}return true;}
  let advancing=false;
  let skipped='';function promptTask(t){const id=t[0]+':'+s.day;if(skipped===id)return false;page=t[3];notice=t[2];draw();$('clubPage').scrollTop=0;const d=document.createElement('dialog');d.className='clock-run';const optional=!['interview','practice'].includes(t[0])&&!s.leagueSession;d.innerHTML=`<small>YOUR DECISION</small><h2>${esc(t[1])}</h2><p>${esc(t[2])}</p><button>Review now</button> ${optional?'<button data-later>Leave it for now</button>':''}`;document.body.append(d);d.onclick=e=>{if(!e.target.closest('button'))return;if(e.target.hasAttribute('data-later'))skipped=id;d.close();};d.onclose=()=>d.remove();d.showModal();return true;}
  async function continueCareer(){if(advancing||playDue())return;advancing=true;const clock=g.TLCareerClock,dialog=document.createElement('dialog');dialog.className='continue-screen';dialog.setAttribute('aria-label','Processing the career calendar');dialog.innerHTML='<div data-week><header><small>TOUCHLINE　/　CAREER CALENDAR</small><h2>Opening your diary</h2></header></div><footer><span class="clock-indicator" aria-hidden="true"></span><p role="status"></p><button type="button">Stop here</button></footer>';document.body.append(dialog);let cancelled=false,due=null,openMail=false,appointment=false;const stopAtBooking=()=>{if(!g.TLOfficePlanner.today(s))return false;appointment=true;change('arriveTime');return true;};const pause=ms=>new Promise(r=>setTimeout(r,ms)),paint=task=>{dialog.querySelector('[data-week]').innerHTML=g.TLContinueCalendar.render(s,task);dialog.querySelector('[role=status]').textContent=W.date(s.day)+' · '+(task?'Preparing today’s activity':'Processing calendar');};dialog.querySelector('button').onclick=()=>{cancelled=true;};dialog.oncancel=e=>{e.preventDefault();cancelled=true;};dialog.showModal();
  try{await pause(30);if(!cancelled&&!stopAtBooking()){const task=g.TLGuide.decision(s,clock.matchday)||(s.day===(s.startDay||0)&&!s.club&&!s.draft&&!s.plans.length&&!s.appointments?.length?['first','Plan your first day','Visit the job market for work. Choose Leave it for now if you want to pass time instead.','jobs']:null);if(task&&skipped!==task[0]+':'+s.day)due=task;paint(due);await pause(650);}const limit=s.day+28;while(!cancelled&&!due&&!appointment&&s.day<limit){const old=s,next=W.act(old,'advance');slots=slots.map(c=>c.id===next.id?next:c);s=next;save();if(s.leagueSession||clock.matchday(s)){due=['match','Matchday','Enter the ground','day'];break;}if(stopAtBooking())break;const why=clock.stop(next,old,clock.matchday);due=g.TLGuide.decision(s,clock.matchday);paint(due);if(why||due){notice=why||due[2];dialog.querySelector('[role=status]').textContent=W.date(s.day)+' · '+notice;openMail=!due&&s.mail.some(m=>m.day===s.day);await pause(480);break;}notice='Calendar catch-up complete.';await pause(190);}if(cancelled)notice='Calendar paused on '+W.date(s.day)+'.';}catch(err){due=null;openMail=false;notice='Calendar stopped: '+err.message;}finally{advancing=false;dialog.close();dialog.remove();if(appointment){page='day';organiser.day=s.day;if(notice==='Recorded in your career.')notice='Scheduled appointment · '+g.TLOfficePlanner.time(g.TLOfficePlanner.today(s).hour);}if(openMail&&!cancelled){page='inbox';organiser.mail=null;}draw();if(due&&!cancelled&&!playDue())promptTask(due);}}
  function showEncounter(){const markup=g.TLHousehold.sceneView(s);let d=document.querySelector('dialog[data-encounter]');if(!markup){if(d){d.close();d.remove();}return;}if(!d){d=document.createElement('dialog');d.dataset.encounter='';d.className='clock-run';document.body.append(d);d.addEventListener('cancel',ev=>{ev.preventDefault();change('houseScene',s.household?.scene?'bye':'close');});d.onclick=ev=>{const b=ev.target.closest('[data-scene]');if(b)change('houseScene',b.dataset.scene);};}d.innerHTML=markup;if(!d.open)d.showModal();}
- function change(cmd,v){if(cmd==='advance'&&playDue())return;try{const next=prune(W.act(s,cmd,v));slots=slots.map(x=>x.id===s.id?next:x);s=next;if(cmd==='careerRetire')page='legacy';if(cmd==='houseScene'&&v==='contact')page='household';if(cmd==='mediaEnter')page='pressroom';if(cmd==='mediaLeave'||cmd==='mediaDecline')page='inbox';if(['boardVisit','answer','pressAnswer'].includes(cmd))page='interviewDesk';notice=cmd==='apply'?'Application submitted. Follow Touchline Wire for the rumour and press response.':['houseScene','houseText','houseCommit','houseEnd'].includes(cmd)?next.activity:cmd==='register'?'Application submitted. See your hearing receipt below.':cmd==='advance'?'A new day has begun. Check your inbox.':['workContact','workDeal','assetBuy','assetSell','assetMoveIn','assetDrive','civilianShift','civilianApply','civilianAccept','civilianLeave','personalInvest','funding','districtJob','districtTravel','districtMeet','districtWait','districtRest'].includes(cmd)?next.activity:'Recorded in your career.';if(cmd==='mediaEnter')notice='You take your seat. The panel is waiting.';if(cmd==='mediaAnswer')notice='Answer on the record.';if(cmd==='mediaDelegate')notice='The assistant has taken the remaining questions.';if(cmd==='mediaEnd')notice='The session is closed.';if(cmd==='mediaDecline')notice='Invitation declined. The press office has been told.';if(cmd==='mediaLeave')notice='You leave the press room.';try{save();}catch{notice='Not saved to this device. Keep this session open.';}}catch(e){notice=e.message;}draw();showEncounter();}
+ function change(cmd,v){if(cmd==='advance'&&playDue())return;try{const next=prune(W.act(s,cmd,v));slots=slots.map(x=>x.id===s.id?next:x);s=next;if(cmd==='bookTime'&&page==='day'){organiser.booked=v;organiser.pick=null;organiser.slot=null;organiser.calBooking=true;}if(cmd==='careerRetire')page='legacy';if(cmd==='houseScene'&&v==='contact')page='household';if(cmd==='mediaEnter')page='pressroom';if(cmd==='mediaLeave'||cmd==='mediaDecline')page='inbox';if(['boardVisit','answer','pressAnswer'].includes(cmd))page='interviewDesk';notice=cmd==='apply'?'Application submitted. Follow Touchline Wire for the rumour and press response.':['houseScene','houseText','houseCommit','houseEnd'].includes(cmd)?next.activity:cmd==='register'?'Application submitted. See your hearing receipt below.':cmd==='advance'?'A new day has begun. Check your inbox.':['workContact','workDeal','assetBuy','assetSell','assetMoveIn','assetDrive','civilianShift','civilianApply','civilianAccept','civilianLeave','personalInvest','funding','districtJob','districtTravel','districtMeet','districtWait','districtRest'].includes(cmd)?next.activity:'Recorded in your career.';if(cmd==='mediaEnter')notice='You take your seat. The panel is waiting.';if(cmd==='mediaAnswer')notice='Answer on the record.';if(cmd==='mediaDelegate')notice='The assistant has taken the remaining questions.';if(cmd==='mediaEnd')notice='The session is closed.';if(cmd==='mediaDecline')notice='Invitation declined. The press office has been told.';if(cmd==='mediaLeave')notice='You leave the press room.';try{save();}catch{notice='Not saved to this device. Keep this session open.';}}catch(e){notice=e.message;}draw();showEncounter();}
  function filterVacancies(search,more=false){
   const board=search.closest('.manager-job-market'),compact=board.querySelector('[data-jm-vacancies]'),q=search.value.toLowerCase().trim();
   let matches=0;const size=compact?(more?Number(compact.dataset.shown||7)+7:7):Infinity;
@@ -51653,8 +51533,23 @@ function start({navigation,closeMore}){if(!s)return false;g.TLCurrentManager=s;n
  function kitFields(title){return [...root.querySelectorAll('[data-kit-id]')].filter(i=>i.dataset.kitList===title)}
  function kitBox(title){return [...root.querySelectorAll('[data-kit-box]')].find(x=>x.dataset.kitList===title)}
  function shirtChoices(el){return Object.fromEntries((Array.isArray(el)?el:[...el.querySelectorAll('[data-kit-id]')]).filter(i=>i.value&&!i.disabled).map(i=>[i.dataset.kitId,Number(i.value)]));}
- g.TLBoardRoom.bind(root,change,draw);g.TLClubHub.bind(root,change,draw);g.TLWorldHub.bind(root,change,draw);g.TLLifeHub.bind(root,change,draw);g.TLCareerHub.bind(root,change,draw);g.TLRelationshipsHub.bind(root,change,draw);g.TLFinanceHub.bind(root,change,draw);g.TLAssetsHub.bind(root,change,draw);g.TLCivilianJobs.bind(root,()=>s);g.TLAssetMarket.bind(root,()=>s);g.TLSettingsHub.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.closest('[data-post]')){const post=e.target.closest('[data-post]');organiser[post.dataset.post]=post.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.matches('button[data-post]')){organiser[b.dataset.post]=b.value;organiser.mail=null;draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}prune(next);slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='loanRepay'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+' from club funds? This settles a directors’ loan and the money leaves the club account.','Repay a directors’ loan','Confirm repayment'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal-booked-clear')){organiser.booked=null;draw();return;}
-if(b.hasAttribute('data-cal-view')||b.hasAttribute('data-cal-cat')||b.hasAttribute('data-cal-plan-cat')||b.hasAttribute('data-cal-pick')||b.hasAttribute('data-cal-slot')||b.hasAttribute('data-cal-event')){if(b.dataset.calView)organiser.calView=b.dataset.calView;else if(b.hasAttribute('data-cal-cat'))organiser.calCat=b.dataset.calCat;else if(b.hasAttribute('data-cal-plan-cat')){organiser.planCat=b.dataset.calPlanCat;organiser.pick=null;organiser.slot=null;}else if(b.hasAttribute('data-cal-pick')){organiser.pick=b.dataset.calPick;organiser.planCat=g.TLCalendarDesk.groupOf(b.dataset.calPick);organiser.slot=null;organiser.booked=null;}else if(b.hasAttribute('data-cal-slot'))organiser.slot=Number(b.dataset.calSlot);else if(b.hasAttribute('data-cal-event')){organiser.ev=organiser.ev===b.dataset.calEvent?null:b.dataset.calEvent;}draw();return;}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);organiser.ev=null;organiser.slot=null;organiser.booked=null;draw();return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
+ g.TLBoardRoom.bind(root,change,draw);g.TLClubHub.bind(root,change,draw);g.TLWorldHub.bind(root,change,draw);g.TLLifeHub.bind(root,change,draw);g.TLCareerHub.bind(root,change,draw);g.TLRelationshipsHub.bind(root,change,draw);g.TLFinanceHub.bind(root,change,draw);g.TLAssetsHub.bind(root,change,draw);g.TLCivilianJobs.bind(root,()=>s);g.TLAssetMarket.bind(root,()=>s);g.TLSettingsHub.bind(root,change,draw);root.addEventListener('change',e=>{if(e.target.matches('[data-match-filter]')){matchFilter=e.target.value;draw();root.querySelector('[data-match-filter]')?.focus({preventScroll:true});return;}if(e.target.matches('[data-cal-book-date],[data-cal-activity],[data-cal-filter]')){const el=e.target;let hook;if(el.hasAttribute('data-cal-book-date')){if(!el.value||!el.checkValidity()){el.reportValidity();return;}organiser.day=Math.round((Date.parse(el.value+'T00:00:00Z')-Date.parse(W.iso(0)+'T00:00:00Z'))/86400000);organiser.booked=null;organiser.slot=null;hook='[data-cal-book-date]';}else if(el.hasAttribute('data-cal-activity')){organiser.pick=el.value||null;organiser.slot=null;organiser.booked=null;hook='[data-cal-activity]';}else {organiser.calCat=el.value;organiser.ev=null;hook='[data-cal-filter]';}draw();root.querySelector(hook)?.focus({preventScroll:true});return;}if(e.target.matches('[data-kit-id]')){const title=e.target.dataset.kitList,fields=kitFields(title),box=kitBox(title);if(box)box.querySelector('[data-kit-count]').textContent=Object.keys(shirtChoices(fields)).length+' of '+box.dataset.cap+' selected';g.TLKit.refreshNumbers(fields);try{g.TLKit.remember(s,W.pool,{title,numbers:shirtChoices(fields)});save();if(box)box.querySelector('[data-kit-status]').textContent='Draft saved on this device.';}catch(err){if(box)box.querySelector('[data-kit-status]').textContent='Draft not saved: '+err.message;}}else if(e.target.matches('[data-terrace-club]')){terraceClub=e.target.value;draw();}else if(e.target.matches('[data-appointment] [name=id]')){e.target.form.elements.hour.innerHTML=g.TLOfficePlanner.hours(s,organiser.day??s.day,e.target.value);}else if(e.target.closest('[data-post]')){const post=e.target.closest('[data-post]');organiser[post.dataset.post]=post.value;organiser.mail=null;draw();}else if(e.target.matches('[data-comp-country]')){competition.nation=e.target.value;draw();}else if(e.target.dataset.leader){competition[{pos:'leaderPos',club:'leaderClub',min:'leaderMin'}[e.target.dataset.leader]]=e.target.value;competition.leaderPage=0;draw();root.querySelector(`[data-leader="${e.target.dataset.leader}"]`)?.focus({preventScroll:true});}else if(e.target.dataset.recFilter){recruitment[e.target.dataset.recFilter]=e.target.value;recruitment.page=0;if(e.target.closest('.directory-filters'))recruitment.filtersOpen=true;draw();root.querySelector(`[data-rec-filter="${e.target.dataset.recFilter}"]`)?.focus({preventScroll:true});}else if(e.target.matches('[data-atlas-country]')){chooseCountry(e.target.value);root.querySelector('[data-atlas-country]').focus({preventScroll:true});}else if(e.target.matches('[data-atlas-town]')){atlasCode=e.target.closest('section').querySelector('[data-atlas-country]').value;atlasTown=e.target.value;draw();root.querySelector('[data-atlas-town]').focus({preventScroll:true});}else if(e.target.hasAttribute('data-squad-compare-pick')){squadCompare=e.target.value&&e.target.value!==squadId?e.target.value:null;draw();$('clubPage').scrollTop=0;}else if(e.target.hasAttribute('data-staff-duty'))change('staffDuty',e.target.dataset.staffDuty+'|'+e.target.value);else if(e.target.hasAttribute('data-staff-target'))change('staffTarget',e.target.dataset.staffTarget+'|'+e.target.value);else if(e.target.dataset.plan)change(e.target.dataset.plan,e.target.value);});root.addEventListener('contextmenu',e=>{const link=e.target.closest?.('.auto-entity-link,[data-dossier-open],.world-entity-link[data-world-manager],.world-entity-link[data-world-club],.world-entity-link[data-world-league],.world-entity-link[data-league-player],.world-entity-link[data-squad-player]');if(!link)return;e.preventDefault();root.querySelector('.entity-context-menu')?.remove();const menu=document.createElement('div');menu.className='entity-context-menu';menu.setAttribute('role','menu');menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-190))+'px';menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-54))+'px';const action=document.createElement('button');action.type='button';action.textContent='Open dossier';action.setAttribute('role','menuitem');action.dataset.entityContextOpen='1';for(const [k,v] of Object.entries(link.dataset))if(k!=='entityContextOpen')action.dataset[k]=v;menu.append(action);root.append(menu);action.focus();});root.addEventListener('click',async e=>{if(!e.target.closest('.hc-global-search'))closeGlobalSearch(root,false);const b=e.target.closest('button');if(!b)return;if(b.dataset.entityContextOpen){root.querySelector('.entity-context-menu')?.remove();if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();}else openSearchResult(b,root);return;}if(b.hasAttribute('data-global-result')){openSearchResult(b,root);return;}if(b.dataset.dossierTab){dossierView.tab=b.dataset.dossierTab;dossierView.selected='';delete dossierView.limit;draw();return;}if(b.hasAttribute('data-dossier-more')){dossierView.limit=(dossierView.limit||25)+25;draw();(root.querySelector('[data-dossier-more]')||root.querySelector('.dossier-content .tl-range'))?.focus({preventScroll:true});return;}if(b.dataset.dossierOpen){dossierView.selected=b.dataset.dossierOpen;const type=dossierView.selected.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;page='intelligence';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-dossier-back')){dossierView.selected='';draw();return;}if(b.dataset.dossierAction==='page'){page=b.dataset.v;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.dossierAction==='dossier'){dossierView.selected=b.dataset.v;const type=b.dataset.v.split('|')[0];dossierView.tab=({owner:'governance',board:'governance',stadium:'clubs',referee:'competitions',agent:'agents',staff:'staff',competition:'competitions',club:'clubs',manager:'managers',player:'players'})[type]||dossierView.tab;draw();return;}if(b.dataset.dossierAction==='player'){page='scouting';recruitment.id=b.dataset.v;recruitment.tab='Report';const target=W.pool.find(p=>p.id===b.dataset.v);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.life==='mediaAnswer'){let value;try{value=JSON.parse(b.dataset.v);}catch{return;}value.comment=document.querySelector('[data-media-comment]')?.value||'';change('mediaAnswer',value);return;}if(b.dataset.life==='pressAnswer'){const [id,answer]=b.dataset.v.split('|');change('pressAnswer',{id,answer});return;}if(b.dataset.faAction==='licence'){change('faLicence');return;}if(b.dataset.faPay){change('faPay',b.dataset.faPay);return;}if(['shareBuy','boardDividend'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+(b.dataset.life==='shareBuy'?' from your personal wallet? Voting seats will not change.':' from club funds? A failed vote still uses this 28-day review.'),'Boardroom decision','Confirm'))return;if(b.dataset.life==='staffDismiss'&&!await g.TLCareerFiles.confirm('End this appointment and pay one week of severance from club funds? Outstanding wages remain payable.','Dismiss staff member','Dismiss'))return;if(b.dataset.life==='staffApprove'){const a=s.club?.staffOffice?.approvals?.find(x=>x.id===b.dataset.v&&x.status==='pending');if(!a)return;if(!await g.TLCareerFiles.confirm(`${a.name} · ${a.grade}/100 recommendation. Staff prepared a ${W.money(a.fee)} fee and ${W.money(a.wage)}/week contract. Transfer talks begin only after you sign.`, 'Manager signature required','Sign & submit offer'))return;change('staffApprove',b.dataset.v);return;}if(b.dataset.life==='personalInvest'&&!await g.TLCareerFiles.confirm(b.closest('article').querySelector('p').textContent,'Personal investment',b.textContent.trim()))return;if(b.dataset.life==='sponsorSign'){if(await g.TLCareerFiles.confirm(b.closest('article').textContent+' Production costs are non-refundable.', 'Sign exclusive partnership','Sign agreement'))change('sponsorSign',b.dataset.v);return;}if(b.hasAttribute('data-post-reset')){Object.assign(organiser,{query:'',filter:'All mail',order:'Newest first',mail:null});draw();return;}if(b.matches('button[data-post]')){organiser[b.dataset.post]=b.value;organiser.mail=null;draw();return;}if(b.dataset.kitJump){page='kitOffice';draw();const el=kitBox(b.dataset.kitJump);if(el)el.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-file-kit')){const title=b.dataset.fileKit,numbers=shirtChoices(kitFields(title)),prev=g.TLKit.at(s,s.club.name,g.TLTurnover.season(s.day),title,s.day),rows=W.pool.filter(p=>s.roster.includes(p.id)),omitted=rows.filter(p=>!numbers[p.id]).map(p=>p.name),changed=rows.filter(p=>prev?.numbers[p.id]&&numbers[p.id]&&prev.numbers[p.id]!==numbers[p.id]).map(p=>p.name+' #'+prev.numbers[p.id]+' to #'+numbers[p.id]);if(await g.TLCareerFiles.confirm(`${Object.keys(numbers).length} players for ${title}. Omitted: ${omitted.join(', ')||'none'}. Changed shirts: ${changed.join(', ')||'none'}. This becomes the match eligibility list.`, 'File competition list','Confirm filing'))change('kitFile',{title,numbers});return;}if(b.hasAttribute('data-remove-current')){if(await g.TLCareerFiles.confirm(`Remove ${s.profile.name} and this career from this device? Cloud saves and other careers stay untouched. This replaces the last deleted career in the recovery slot.`,'Delete local career','Delete career')){try{g.TLCareerFiles.remove(localStorage,s.id);location.reload();}catch(err){notice=err.message;draw();}}return;}if(b.hasAttribute('data-season-break')){if(s.interview||s.practice||s.leagueSession){notice='Finish the interview or practice before going on holiday.';draw();return;}if(!await g.TLCareerFiles.confirm('Advance your career to 1 July? A scheduled decision or booking will end the holiday early.'))return;const start=g.TLTurnover.season(s.day),target=Math.min(g.TLTurnover.dayOf(start+1,6,1),...s.plans.map(x=>x.due),...g.TLOfficePlanner.entries(s).filter(p=>p.day>=s.day&&!s.legacy?.exit).map(x=>x.day));let next=s;while(next.day<target&&!next.interview){next=W.act(next,'advance');if(next.legacy?.history?.[0]?.day===next.day)break;}prune(next);slots=slots.map(x=>x.id===s.id?next:x);s=next;notice='Back from holiday · '+W.date(s.day);try{save();}catch{notice='Storage unavailable. Keep this session open.';}draw();return;}if(b.dataset.bidCounter){const row=b.closest('article');change('bidReply',['counter',b.dataset.bidCounter,row.querySelector('[data-bid-fee]').value,row.querySelector('[data-bid-share]').value].join('|'));return;}if(b.dataset.life==='neighbourChoice'&&['buyCar','sellCar','share','pledge'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='relocateInvite'&&!await g.TLCareerFiles.confirm('Pay travel and relocation support from your wallet now? The player and family can still decline.','Fund an invitation',b.textContent.trim()))return;if(b.dataset.life==='bookFlight'&&!await g.TLCareerFiles.confirm('Pay for the return flight and the full stay from your wallet? Local work and matches will be unavailable during the trip.','Book scouting trip',b.textContent.trim()))return;if(b.dataset.life==='funding'&&['borrow','theft'].includes(b.dataset.v)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='estateMotion'&&!await g.TLCareerFiles.confirm('Put this proposal to a vote? If approved, the club pays the displayed cost immediately.'))return;if(b.dataset.life==='loanRepay'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+' from club funds? This settles a directors’ loan and the money leaves the club account.','Repay a directors’ loan','Confirm repayment'))return;if(b.dataset.life==='marketOrder'&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'? If the clubs can complete registration tomorrow, the fee will be paid automatically.'))return;if(b.dataset.life==='clubResign'&&!await g.TLCareerFiles.confirm('Resign now? Club funds, contracts and property stay behind. This is not retirement.'))return;if(b.dataset.life==='careerRetire'&&!await g.TLCareerFiles.confirm('Permanently retire from management in this save? Your world and family will continue.'))return;if(b.dataset.life==='legacyMortality'&&b.dataset.v==='on'&&!await g.TLCareerFiles.confirm('Enable an optional later-life death and memorial? You can disable it before the farewell ends.'))return;if(['homeProperty','homeMove','familyGrow'].includes(b.dataset.life)&&!await g.TLCareerFiles.confirm(b.textContent.trim()+'?'))return;if(b.dataset.life==='houseEnd'&&!await g.TLCareerFiles.confirm('End this relationship? This will be remembered in your career.'))return;if(b.dataset.worldClub||b.dataset.worldClubId){worldClub=clubNameForTarget(b.dataset.worldClub,b.dataset.worldClubId);if(!worldClub){notice='That club is no longer in the world registry.';draw();return;}page=worldClub===s.club?.name?'club':'worldClub';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.guideCountry){atlasCode=b.dataset.guideCountry;atlasTown=b.dataset.guidePlace||null;page='atlas';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldManager){if(b.dataset.worldManager.startsWith('user:'))page='profile';else{worldManager=b.dataset.worldManager;worldManagerClub=b.dataset.worldManagerClub||'';page='worldManager';}notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.atlasView){atlasView=b.dataset.atlasView;page='atlas';draw();root.querySelector(`[data-atlas-view="${atlasView}"]`)?.focus({preventScroll:true});return;}if(b.hasAttribute('data-atlas-continent')){atlasContinent=b.dataset.atlasContinent;for(const btn of root.querySelectorAll('[data-atlas-continent]'))btn.setAttribute('aria-pressed',String(btn===b));for(const grp of root.querySelectorAll('.atlas-group'))grp.hidden=!!atlasContinent&&grp.dataset.continent!==atlasContinent;return;}if(b.dataset.atlasChoose){atlasCode=b.dataset.atlasChoose;atlasTown=null;atlasView='map';page='atlas';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.worldLeague){competition.nation=b.dataset.worldLeague;competition.tab='Table';page='league';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.leaguePlayer){page='scouting';recruitment.id=b.dataset.leaguePlayer;recruitment.tab='Report';const target=W.pool.find(p=>p.id===recruitment.id);if(target&&!g.TLFieldwork.known(s,target))recruitment.public=true;else delete recruitment.public;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.sqdFilter){g.TLManagersSquad?.set({filter:b.dataset.sqdFilter,pick:''});draw();return;}if(b.dataset.sqdPick){g.TLManagersSquad?.set({pick:b.dataset.sqdPick});draw();return;}if(b.dataset.sqdTab){g.TLManagersSquad?.set({tab:b.dataset.sqdTab});draw();return;}if(b.dataset.squadTab){squadTab=b.dataset.squadTab;page='squad';draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffTab){staffTab=b.dataset.staffTab;draw();$('clubPage').scrollTop=0;return;}if(b.dataset.staffFocus){staffFocus=Number(b.dataset.staffFocus);draw();return;}if(b.dataset.staffRole){staffRole=Number(b.dataset.staffRole);draw();return;}if(b.hasAttribute('data-player-context-clear')){squadId=null;squadCompare=null;draw();return;}if(b.dataset.squadPlayer){if(squadId!==b.dataset.squadPlayer)squadCompare=null;squadId=b.dataset.squadPlayer;page='squadPlayer';notice='';draw();$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-cal-book')||b.hasAttribute('data-cal-pick')){
+ const open=!organiser.calBooking;organiser.calBooking=true;organiser.ev=null;organiser.booked=null;organiser.slot=null;
+ if((organiser.day??s.day)<s.day)organiser.day=undefined;
+ if(b.dataset.calPick)organiser.pick=b.dataset.calPick;draw();
+ if(open){$('clubPage').scrollTop=0;root.querySelector('#cd-book-title')?.focus({preventScroll:true});}else root.querySelector('[data-cal-activity]')?.focus({preventScroll:true});return;
+}if(b.hasAttribute('data-cal-book-back')){
+ if(b.dataset.calBookBack==='agenda'){organiser.calView='agenda';organiser.calCat='';}
+ Object.assign(organiser,{calBooking:false,calPersonal:false,pick:null,slot:null,booked:null});draw();$('clubPage').scrollTop=0;root.querySelector('[data-cal-book]')?.focus({preventScroll:true});return;
+}if(b.hasAttribute('data-cal-personal')){organiser.calPersonal=!organiser.calPersonal;draw();root.querySelector('[data-cal-personal]')?.focus({preventScroll:true});return;}
+if(b.hasAttribute('data-cal-booked-clear')){organiser.booked=null;draw();root.querySelector('[data-cal-activity]')?.focus({preventScroll:true});return;}
+if(b.hasAttribute('data-cal-view')||b.hasAttribute('data-cal-cat')||b.hasAttribute('data-cal-slot')||b.hasAttribute('data-cal-event')){
+ let focus;if(b.dataset.calView){organiser.calView=b.dataset.calView;focus='[data-cal-view][aria-pressed="true"]';}
+ else if(b.hasAttribute('data-cal-cat')){organiser.calCat=b.dataset.calCat;organiser.ev=null;focus='[data-cal-cat][aria-pressed="true"], [data-cal-filter]';}
+ else if(b.hasAttribute('data-cal-slot')){organiser.slot=Number(b.dataset.calSlot);focus='[data-cal-slot][aria-pressed="true"]';}
+ else{const hit=g.TLCalendarDesk.events(s).find(e=>e.id===b.dataset.calEvent);if(hit)organiser.day=hit.day;organiser.ev=organiser.ev===b.dataset.calEvent?null:b.dataset.calEvent;focus=organiser.ev?'.cd-detail':'.cd-agenda-head h3';}
+ draw();const node=root.querySelector(focus);if(node){if(!node.matches('button,select'))node.tabIndex=-1;node.focus({preventScroll:!b.hasAttribute('data-cal-event')});}return;
+}if(b.hasAttribute('data-cal')){organiser.day=b.dataset.cal==='today'?undefined:Number(b.dataset.cal);organiser.ev=null;organiser.slot=null;organiser.booked=null;draw();root.querySelector('.cd-date-strip [aria-pressed="true"], .cd-cell[aria-pressed="true"]')?.focus({preventScroll:true});return;}if(b.dataset.inboxFilter){organiser.filter=b.dataset.inboxFilter;organiser.mail=null;draw();return;}if(b.hasAttribute('data-mail')||b.hasAttribute('data-read-mail')||b.hasAttribute('data-update-mail')){
  const desk=$('clubPage'),rail=desk.querySelector('.mail-layout>aside'),readerStep=b.hasAttribute('data-read-mail'),back=b.dataset.mail==='list',fromAlert=b.hasAttribute('data-update-mail');
  const railTop=rail?.scrollTop||0,outer=desk.scrollTop;
  if(!back&&!readerStep&&!fromAlert)mailPlace={rail:railTop,outer,id:b.dataset.mail};
@@ -51667,7 +51562,7 @@ if(b.hasAttribute('data-cal-view')||b.hasAttribute('data-cal-cat')||b.hasAttribu
  if(back){list?.querySelector(`[data-mail="${mailPlace?.id}"]`)?.focus({preventScroll:true});}
  else if(article&&(readerStep||fromAlert||!list?.offsetWidth)){article.setAttribute('tabindex','-1');article.focus({preventScroll:true});article.scrollIntoView({block:'start',behavior:'instant'});}
  else list?.querySelector(`[data-mail="${organiser.mail}"]`)?.focus({preventScroll:true});
- return;}if(b.dataset.unbook){change('cancelTime',{day:organiser.day??s.day,hour:+b.dataset.unbook});return;}if(b.dataset.attend){const a=g.TLOfficePlanner.today(s);if(!a)return;change('attendTime',+b.dataset.attend);if(!s.appointments?.some(x=>x.day===a.day&&x.hour===a.hour)){if(a.id.startsWith('shift:'))g.TLGuide.selectWork('district');page=a.id.startsWith('shift:')?'jobs':a.id;draw();}return;}if(b.dataset.book){change('bookDiary',{task:b.dataset.book,day:organiser.day});return;}if(b.id==='homeBack'||b.hasAttribute('data-manager-back')){if(depth)history.back();return;}if(b.id==='homeForward'){if(depth<furthest)history.forward();return;}if(b.dataset.lmPeriod){moneyView.period=b.dataset.lmPeriod;draw();root.querySelector(`[data-lm-period="${moneyView.period}"]`)?.focus({preventScroll:true});return;}if(b.dataset.lmView){moneyView.view=b.dataset.lmView;draw();root.querySelector(`[data-lm-view="${moneyView.view}"]`)?.focus({preventScroll:true});return;}if(b.dataset.lmAccount||b.dataset.lmMore){const panel=b.closest('.lm-statement'),account=b.dataset.lmAccount||b.dataset.lmCurrent;panel.outerHTML=g.TLLuma.statement(s,account,Number(b.dataset.lmMore)||3,g.TLLuma.windowFrom(s,moneyView.period),g.TLLuma.windowLabel(s,moneyView.period));root.querySelector(b.dataset.lmMore?'.lm-more':`[data-lm-account="${account}"]`)?.focus({preventScroll:true});return;}if(b.dataset.transferScope){transferView.scope=b.dataset.transferScope;transferView.tab=b.dataset.transferScope==='world'?'world':(transferView.tab==='out'?'out':'in');transferView.index=0;transferView.page=0;draw();return;}if(b.dataset.transferPage){transferView.page=Math.max(0,(Number(transferView.page)||0)+Number(b.dataset.transferPage));transferView.index=transferView.page*g.TLTransferCentre.per;draw();return;}if(b.dataset.transferTab||b.hasAttribute('data-transfer-index')){if(b.dataset.transferTab){transferView.tab=b.dataset.transferTab;transferView.index=0;transferView.page=0;}else transferView.index=Number(b.dataset.transferIndex);draw();return;}if(b.dataset.profileView||b.dataset.profileKind||b.hasAttribute('data-profile-more')){if(b.dataset.profileView)profileView.tab=b.dataset.profileView;if(b.dataset.profileKind){profileView.kind=b.dataset.profileKind;profileView.limit=30;}if(b.hasAttribute('data-profile-more'))profileView.limit=(profileView.limit||30)+30;draw();return;}if(b.dataset.fixFilter){competition.fixFilter=b.dataset.fixFilter;delete competition.fixRound;draw();root.querySelector(`[data-fix-filter="${competition.fixFilter}"]`)?.focus({preventScroll:true});return;}if(b.dataset.fixRound){const step=Number(b.dataset.fixRound),shown=root.querySelector('.fix-head b')?.textContent||'',at=Number((shown.match(/(\d+)/)||[])[1]);competition.fixRound=Math.max(1,at+step);draw();root.querySelector(`.fix-head [data-fix-round="${step}"]`)?.focus({preventScroll:true});return;}if(b.dataset.leaderPage){const shown=root.querySelector('.lead-pager span')?.textContent||'',at=Number((shown.match(/Page (\d+)/)||[])[1])||1;competition.leaderPage=Math.max(0,at-1+Number(b.dataset.leaderPage));draw();root.querySelector(`[data-leader-page="${b.dataset.leaderPage}"]`)?.focus({preventScroll:true});return;}if(b.dataset.compTab||b.dataset.compMetric){const tabView=!!b.dataset.compTab;competition[tabView?'tab':'metric']=b.dataset.compTab||b.dataset.compMetric;competition.leaderPage=0;draw();root.querySelector(tabView?`[data-comp-tab="${competition.tab}"]`:`[data-comp-metric="${competition.metric}"]`)?.focus({preventScroll:true});return;}if(b.dataset.rivalRead){rivalRead=b.dataset.rivalRead;draw();return;}if(b.dataset.newsTopic||b.dataset.hideStory||b.dataset.showStory){g.TLWorldService.adjust(s,b.dataset.newsTopic?'topic':b.dataset.hideStory?'hide':'show',b.dataset.newsTopic||b.dataset.hideStory||b.dataset.showStory,b.dataset.storyLabel);try{save();}catch{notice='Feed settings not saved on this device.';}draw();return;}if(b.hasAttribute('data-trial-edit')){const f=b.form;f.querySelector('[data-trial-fields]').hidden=false;f.elements.role.value=g.TLTerraceTrials.suggest(f.elements.text.value)||'ANY';return;}if(b.hasAttribute('data-trial-confirm')||b.hasAttribute('data-trial-plain')){const f=b.form;if(!f.reportValidity())return;const text=f.elements.text.value,trial=b.hasAttribute('data-trial-confirm')?{role:f.elements.role.value,days:+f.elements.days.value}:null;change('networkPost',{text,trial});return;}if(b.dataset.inviteTrialist){change('networkInvite',{post:b.dataset.trialSource,id:b.dataset.inviteTrialist});return;}if(b.dataset.matchTab){matchView=b.dataset.matchTab;draw();if(!e.detail)root.querySelector(`[data-match-tab="${matchView}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.peopleStatus){peopleView.status=b.dataset.peopleStatus;draw();if(!e.detail)root.querySelector(`[data-people-status="${peopleView.status}"]`)?.focus?.({preventScroll:true});return;}if(b.hasAttribute('data-people-place')){peopleView.place=b.dataset.peoplePlace;draw();if(!e.detail)root.querySelector(`[data-people-place="${peopleView.place}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.accountTab){accountView=b.dataset.accountTab;draw();if(!e.detail)root.querySelector(`[data-account-tab="${accountView}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.houseTab){houseView=b.dataset.houseTab;draw();if(!e.detail)root.querySelector(`[data-house-tab="${houseView}"]`)?.focus?.({preventScroll:true});return;}if(b.hasAttribute('data-thread-toggle')){const id=b.dataset.threadFor||'';s.networkFocus=s.networkFocus===id?null:id;draw();root.querySelector(`[data-thread-for="${s.networkFocus||''}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.clubAccount||b.hasAttribute('data-terrace-home')){terraceClub=b.dataset.clubAccount||'';draw();root.querySelector('.terrace-directory')?.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-mail-terrace')){page='social';feedTab='Discussions';terraceClub='';notice='';draw();const post=[...root.querySelectorAll('[data-terrace-post]')].find(p=>p.dataset.terracePost===b.dataset.mailTerrace),app=post&&[...post.querySelectorAll('[data-trial-applicant]')].find(a=>a.dataset.trialApplicant===b.dataset.mailApplicant);if(app)app.focus({preventScroll:true});(app||post||root.querySelector('.terrace'))?.scrollIntoView({block:'center'});return;}if(b.dataset.networkStory){terraceClub='';feedTab='Discussions';s.networkFocus=b.dataset.networkStory;draw();return;}if(b.dataset.pulseTab){feedTab=b.dataset.pulseTab;draw();return;}if(b.dataset.pulseLike){const id=b.dataset.pulseLike,likes=s.pulseLikes||[];s.pulseLikes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];try{save();}catch{notice='Reaction not saved to this device.';}draw();return;}if((s.legacy?.exit||s.legacy?.until>s.day)&&['visitGround','leagueMatch','friendlyMatch'].includes(b.dataset.life)){notice='Your management duties are paused or ended.';draw();return;}if(s.trip&&['visitGround','leagueMatch','friendlyMatch'].includes(b.dataset.life)){notice='You are scouting abroad until '+W.date(s.trip.end)+'.';draw();return;}if(b.dataset.life==='visitGround'&&!s.practice&&g.TLDistrict.visit(s)&&s.practices?.at(-1)?.day!==s.day){if(g.TLDistrictLife.state(s).place!=='ground'){page='district';notice='Choose Community ground to travel to practice.';draw();return;}if(!g.TLDistrictLife.state(s).done.includes('practice')){try{const next=W.act(s,'districtPractice');slots=slots.map(x=>x.id===s.id?next:x);s=next;save();}catch(err){notice=err.message;draw();return;}}}if(b.dataset.cupMatch||['visitGround','leagueMatch','friendlyMatch'].includes(b.dataset.life)){openMatch(b.dataset.life,b.dataset.cupMatch);return;}if(['boardSel','boardPick'].includes(b.dataset.life)){if(b.dataset.life==='boardSel')board.sel=b.dataset.v;else board.sel2=b.dataset.v;notice='';draw();return;}if(b.dataset.life?.startsWith('rec')){const cmd=b.dataset.life;let msg='';const FILTERS=['nation','age','source','query','pos','order','contract','status'];
+ return;}if(b.dataset.unbook){change('cancelTime',{day:organiser.day??s.day,hour:+b.dataset.unbook});return;}if(b.dataset.attend){const a=g.TLOfficePlanner.today(s);if(!a)return;change('attendTime',+b.dataset.attend);if(!s.appointments?.some(x=>x.day===a.day&&x.hour===a.hour)){if(a.id.startsWith('shift:'))g.TLGuide.selectWork('district');page=a.id.startsWith('shift:')?'jobs':a.id;draw();}return;}if(b.dataset.book){change('bookDiary',{task:b.dataset.book,day:organiser.day});return;}if(b.id==='homeBack'||b.hasAttribute('data-manager-back')){if(depth)history.back();return;}if(b.id==='homeForward'){if(depth<furthest)history.forward();return;}if(b.dataset.lmPeriod){moneyView.period=b.dataset.lmPeriod;draw();root.querySelector(`[data-lm-period="${moneyView.period}"]`)?.focus({preventScroll:true});return;}if(b.dataset.lmView){moneyView.view=b.dataset.lmView;draw();root.querySelector(`[data-lm-view="${moneyView.view}"]`)?.focus({preventScroll:true});return;}if(b.dataset.lmAccount||b.dataset.lmMore){const panel=b.closest('.lm-statement'),account=b.dataset.lmAccount||b.dataset.lmCurrent;panel.outerHTML=g.TLLuma.statement(s,account,Number(b.dataset.lmMore)||3,g.TLLuma.windowFrom(s,moneyView.period),g.TLLuma.windowLabel(s,moneyView.period));root.querySelector(b.dataset.lmMore?'.lm-more':`[data-lm-account="${account}"]`)?.focus({preventScroll:true});return;}if(b.dataset.transferScope){transferView.scope=b.dataset.transferScope;transferView.tab=b.dataset.transferScope==='world'?'world':(transferView.tab==='out'?'out':'in');transferView.index=0;transferView.page=0;draw();return;}if(b.dataset.transferPage){transferView.page=Math.max(0,(Number(transferView.page)||0)+Number(b.dataset.transferPage));transferView.index=transferView.page*g.TLTransferCentre.per;draw();return;}if(b.dataset.transferTab||b.hasAttribute('data-transfer-index')){if(b.dataset.transferTab){transferView.tab=b.dataset.transferTab;transferView.index=0;transferView.page=0;}else transferView.index=Number(b.dataset.transferIndex);draw();return;}if(b.dataset.profileView||b.dataset.profileKind||b.hasAttribute('data-profile-more')){if(b.dataset.profileView)profileView.tab=b.dataset.profileView;if(b.dataset.profileKind){profileView.kind=b.dataset.profileKind;profileView.limit=30;}if(b.hasAttribute('data-profile-more'))profileView.limit=(profileView.limit||30)+30;draw();return;}if(b.dataset.fixFilter){competition.fixFilter=b.dataset.fixFilter;delete competition.fixRound;draw();root.querySelector(`[data-fix-filter="${competition.fixFilter}"]`)?.focus({preventScroll:true});return;}if(b.dataset.fixRound){const step=Number(b.dataset.fixRound),shown=root.querySelector('.fix-head b')?.textContent||'',at=Number((shown.match(/(\d+)/)||[])[1]);competition.fixRound=Math.max(1,at+step);draw();root.querySelector(`.fix-head [data-fix-round="${step}"]`)?.focus({preventScroll:true});return;}if(b.dataset.leaderPage){const shown=root.querySelector('.lead-pager span')?.textContent||'',at=Number((shown.match(/Page (\d+)/)||[])[1])||1;competition.leaderPage=Math.max(0,at-1+Number(b.dataset.leaderPage));draw();root.querySelector(`[data-leader-page="${b.dataset.leaderPage}"]`)?.focus({preventScroll:true});return;}if(b.dataset.compTab||b.dataset.compMetric){const tabView=!!b.dataset.compTab;competition[tabView?'tab':'metric']=b.dataset.compTab||b.dataset.compMetric;competition.leaderPage=0;draw();root.querySelector(tabView?`[data-comp-tab="${competition.tab}"]`:`[data-comp-metric="${competition.metric}"]`)?.focus({preventScroll:true});return;}if(b.dataset.rivalRead){rivalRead=b.dataset.rivalRead;draw();return;}if(b.dataset.newsTopic||b.dataset.hideStory||b.dataset.showStory){g.TLWorldService.adjust(s,b.dataset.newsTopic?'topic':b.dataset.hideStory?'hide':'show',b.dataset.newsTopic||b.dataset.hideStory||b.dataset.showStory,b.dataset.storyLabel);try{save();}catch{notice='Feed settings not saved on this device.';}draw();return;}if(b.hasAttribute('data-trial-edit')){const f=b.form;f.querySelector('[data-trial-fields]').hidden=false;f.elements.role.value=g.TLTerraceTrials.suggest(f.elements.text.value)||'ANY';return;}if(b.hasAttribute('data-trial-confirm')||b.hasAttribute('data-trial-plain')){const f=b.form;if(!f.reportValidity())return;const text=f.elements.text.value,trial=b.hasAttribute('data-trial-confirm')?{role:f.elements.role.value,days:+f.elements.days.value}:null;change('networkPost',{text,trial});return;}if(b.dataset.inviteTrialist){change('networkInvite',{post:b.dataset.trialSource,id:b.dataset.inviteTrialist});return;}if(b.dataset.matchTab){matchView=b.dataset.matchTab;draw();if(!e.detail||!b.closest('.match-nav'))root.querySelector(`.match-nav [data-match-tab="${matchView}"]`)?.focus({preventScroll:true});$('clubPage').scrollTop=0;return;}if(b.dataset.peopleStatus){peopleView.status=b.dataset.peopleStatus;draw();if(!e.detail)root.querySelector(`[data-people-status="${peopleView.status}"]`)?.focus?.({preventScroll:true});return;}if(b.hasAttribute('data-people-place')){peopleView.place=b.dataset.peoplePlace;draw();if(!e.detail)root.querySelector(`[data-people-place="${peopleView.place}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.accountTab){accountView=b.dataset.accountTab;draw();if(!e.detail)root.querySelector(`[data-account-tab="${accountView}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.houseTab){houseView=b.dataset.houseTab;draw();if(!e.detail)root.querySelector(`[data-house-tab="${houseView}"]`)?.focus?.({preventScroll:true});return;}if(b.hasAttribute('data-thread-toggle')){const id=b.dataset.threadFor||'';s.networkFocus=s.networkFocus===id?null:id;draw();root.querySelector(`[data-thread-for="${s.networkFocus||''}"]`)?.focus?.({preventScroll:true});return;}if(b.dataset.clubAccount||b.hasAttribute('data-terrace-home')){terraceClub=b.dataset.clubAccount||'';draw();root.querySelector('.terrace-directory')?.scrollIntoView({block:'start'});return;}if(b.hasAttribute('data-mail-terrace')){page='social';feedTab='Discussions';terraceClub='';notice='';draw();const post=[...root.querySelectorAll('[data-terrace-post]')].find(p=>p.dataset.terracePost===b.dataset.mailTerrace),app=post&&[...post.querySelectorAll('[data-trial-applicant]')].find(a=>a.dataset.trialApplicant===b.dataset.mailApplicant);if(app)app.focus({preventScroll:true});(app||post||root.querySelector('.terrace'))?.scrollIntoView({block:'center'});return;}if(b.dataset.networkStory){terraceClub='';feedTab='Discussions';s.networkFocus=b.dataset.networkStory;draw();return;}if(b.dataset.pulseTab){feedTab=b.dataset.pulseTab;draw();return;}if(b.dataset.pulseLike){const id=b.dataset.pulseLike,likes=s.pulseLikes||[];s.pulseLikes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];try{save();}catch{notice='Reaction not saved to this device.';}draw();return;}if((s.legacy?.exit||s.legacy?.until>s.day)&&['visitGround','leagueMatch','friendlyMatch'].includes(b.dataset.life)){notice='Your management duties are paused or ended.';draw();return;}if(s.trip&&['visitGround','leagueMatch','friendlyMatch'].includes(b.dataset.life)){notice='You are scouting abroad until '+W.date(s.trip.end)+'.';draw();return;}if(b.dataset.life==='visitGround'&&!s.practice&&g.TLDistrict.visit(s)&&s.practices?.at(-1)?.day!==s.day){if(g.TLDistrictLife.state(s).place!=='ground'){page='district';notice='Choose Community ground to travel to practice.';draw();return;}if(!g.TLDistrictLife.state(s).done.includes('practice')){try{const next=W.act(s,'districtPractice');slots=slots.map(x=>x.id===s.id?next:x);s=next;save();}catch(err){notice=err.message;draw();return;}}}if(b.dataset.cupMatch||['visitGround','leagueMatch','friendlyMatch'].includes(b.dataset.life)){openMatch(b.dataset.life,b.dataset.cupMatch,b.hasAttribute('data-career-fixture'));return;}if(['boardSel','boardPick'].includes(b.dataset.life)){if(b.dataset.life==='boardSel')board.sel=b.dataset.v;else board.sel2=b.dataset.v;notice='';draw();return;}if(b.dataset.life?.startsWith('rec')){const cmd=b.dataset.life;let msg='';const FILTERS=['nation','age','source','query','pos','order','contract','status'];
  if(cmd==='recReset'){for(const k of FILTERS)delete recruitment[k];recruitment.page=0;}
  if(cmd==='recOpen'){recruitment.id=b.dataset.v;recruitment.tab='Report';}
  if(cmd==='recBack')recruitment.id=null;
@@ -51680,7 +51575,7 @@ if(b.hasAttribute('data-cal-view')||b.hasAttribute('data-cal-cat')||b.hasAttribu
  if(cmd==='recViewForget'){const n=Number(b.dataset.v),list=g.TLScoutCentre.views(s),gone=list[n];g.TLScoutCentre.setViews(s,list.filter((_,i)=>i!==n));msg=gone?'View forgotten · '+gone.name:'View forgotten.';}
  if(cmd==='recViewSave'){const input=root.querySelector('[data-rec-view-save] input'),name=(input?(input.value||'').trim():'').slice(0,28)||((recruitment.nation||s.profile.nation)+' · '+({GK:'Goalkeeper',DC:'Centre-back',FB:'Full-back',DM:'Holding midfielder',CM:'Central midfielder',AM:'Attacking midfielder',W:'Winger',ST:'Striker'}[recruitment.pos]||'All positions'));g.TLScoutCentre.setViews(s,[...g.TLScoutCentre.views(s).filter(v=>v.name!==name),{name,nation:recruitment.nation||s.profile.nation,age:recruitment.age,source:recruitment.source,query:recruitment.query,pos:recruitment.pos||'',order:recruitment.order,contract:recruitment.contract,status:recruitment.status,only:!!recruitment.only}]);msg='View saved · '+name;}
  notice=msg;draw();if(cmd==='recOpen'||cmd==='recBack')$('clubPage').scrollTop=0;return;}if(b.hasAttribute('data-jm-income')){g.TLGuide.toggleIncome();draw();root.querySelector('[data-jm-income]')?.focus({preventScroll:true});return;}if(b.hasAttribute('data-jm-vacancy-more')){filterVacancies(b.closest('.manager-job-market').querySelector('[data-vacancy-search]'),true);return;}if(b.dataset.jmTab&&g.TLGuide.selectWork(b.dataset.jmTab)){draw();root.querySelector(`[data-jm-tab="${b.dataset.jmTab}"]`)?.focus({preventScroll:true});return;}if(b.id==='homeMore')return;const dest=b.dataset.hcOpen||(b.dataset.life==='go'?b.dataset.v:b.id==='homeCalendarLink'?'day':null);if(dest){if(dest==='jobs'&&b.dataset.jmRoute)g.TLGuide.selectWork(b.dataset.jmRoute);page=dest;notice='';closeMore();draw();$('clubPage').scrollTop=0;}else if(b.id==='homeContinue')continueCareer();else if(b.dataset.tlDo==='continue')continueCareer();else if(b.dataset.life)change(b.dataset.life,b.dataset.v);});function worksheet(form){const v=Object.fromEntries(new FormData(form));s.faWorksheet=v;const issues=g.TLFAHearing.blockers(s,v,W.emblems);form.querySelector('[data-founder-preview]').innerHTML=g.TLFounderStudio.preview(s,v);for(const card of form.querySelectorAll('[data-founder-strip]'))card.innerHTML=g.TLFounderStudio.stripPreview(s,v,card.dataset.founderStrip);const status=form.querySelector('#faStatus');try{save();status.textContent='Design saved on this device. '+(issues.join(' ')||'Ready to submit.');}catch{status.textContent='Design kept in this session only. '+issues.join(' ');}return issues;}
- root.addEventListener('input',e=>{if(e.target.form?.matches('[data-founder-studio]'))worksheet(e.target.form);if(e.target.hasAttribute?.('data-board-search')){const q=e.target.value.trim().toLowerCase();board.query=e.target.value;const table=root.querySelector('[data-board-table="holders"]'),count=root.querySelector('[data-board-count]');if(table){const rows=[...table.tBodies[0].rows];let shown=0;for(const tr of rows){const hit=!q||tr.textContent.toLowerCase().includes(q);tr.hidden=!hit;if(hit)shown+=1;}const none=root.querySelector('.br-none');if(none)none.hidden=!!shown;if(count)count.textContent=q?`Showing ${shown} of ${rows.length} holders`:`${rows.length} ${rows.length===1?'holder':'holders'}`;}}});root.addEventListener('change',e=>{if(e.target.matches('[data-founder-destination]')){founderDestination=e.target.value;draw();root.querySelector('[data-founder-destination]')?.focus({preventScroll:true});}});root.addEventListener('submit',e=>{if(e.target.matches('[data-founder-travel],[data-founder-papers]')){e.preventDefault();change(e.target.matches('[data-founder-travel]')?'founderTravelApply':'foundingPapers',Object.fromEntries(new FormData(e.target)));return;}if(e.target.matches('[data-dossier-search-form]')){e.preventDefault();dossierView.query=e.target.querySelector('[data-dossier-search]').value;dossierView.selected='';delete dossierView.limit;draw();return;}if(e.target.matches('[data-board-interview]')){e.preventDefault();const f=e.target;change('answer',{priority:f.elements.priority.value,motivation:f.elements.motivation.value});return;}if(e.target.matches('[data-staff-cap]')){e.preventDefault();change('staffBudget',new FormData(e.target).get('cap'));return;}if(e.target.matches('[data-appointment]')){e.preventDefault();const f=new FormData(e.target);const booking={id:f.get('id'),hour:+f.get('hour')};organiser.pick=null;organiser.slot=null;organiser.booked=booking;change('bookTime',{day:organiser.day??s.day,hour:booking.hour,id:booking.id});return;}if(e.target.matches('[data-network-post]')){e.preventDefault();const f=e.target,text=f.elements.text.value,role=g.TLTerraceTrials.suggest(text),fields=f.querySelector('[data-trial-fields]');if(role||!fields.hidden){if(fields.hidden)f.elements.role.value=role;fields.hidden=false;f.elements.role.focus({preventScroll:true});}else change('networkPost',text);return;}if(e.target.matches('[data-network-join],[data-network-reply]')){e.preventDefault();const f=e.target,v=new FormData(f);if(f.hasAttribute('data-network-join'))change('networkJoin',v.get('handle'));else change('networkReply',{id:f.dataset.networkReply,text:v.get('text')});return;}if(e.target.matches('[data-fa-appeal]')){e.preventDefault();const f=e.target;change('faAppeal',{id:f.dataset.faAppeal,grounds:f.elements.grounds.value});return;}if(e.target.matches('[data-founder-studio]')){e.preventDefault();const issues=worksheet(e.target);if(e.target.id==='faForm'&&e.submitter?.hasAttribute('data-file-founder')&&!issues.length)change('register',s.faWorksheet);else e.target.querySelector('#faStatus').focus();}});draw();showEncounter();return true;}
+ root.addEventListener('input',e=>{if(e.target.form?.matches('[data-founder-studio]'))worksheet(e.target.form);if(e.target.hasAttribute?.('data-board-search')){const q=e.target.value.trim().toLowerCase();board.query=e.target.value;const table=root.querySelector('[data-board-table="holders"]'),count=root.querySelector('[data-board-count]');if(table){const rows=[...table.tBodies[0].rows];let shown=0;for(const tr of rows){const hit=!q||tr.textContent.toLowerCase().includes(q);tr.hidden=!hit;if(hit)shown+=1;}const none=root.querySelector('.br-none');if(none)none.hidden=!!shown;if(count)count.textContent=q?`Showing ${shown} of ${rows.length} holders`:`${rows.length} ${rows.length===1?'holder':'holders'}`;}}});root.addEventListener('change',e=>{if(e.target.matches('[data-founder-destination]')){founderDestination=e.target.value;draw();root.querySelector('[data-founder-destination]')?.focus({preventScroll:true});}});root.addEventListener('submit',e=>{if(e.target.matches('[data-founder-travel],[data-founder-papers]')){e.preventDefault();change(e.target.matches('[data-founder-travel]')?'founderTravelApply':'foundingPapers',Object.fromEntries(new FormData(e.target)));return;}if(e.target.matches('[data-dossier-search-form]')){e.preventDefault();dossierView.query=e.target.querySelector('[data-dossier-search]').value;dossierView.selected='';delete dossierView.limit;draw();return;}if(e.target.matches('[data-board-interview]')){e.preventDefault();const f=e.target;change('answer',{priority:f.elements.priority.value,motivation:f.elements.motivation.value});return;}if(e.target.matches('[data-staff-cap]')){e.preventDefault();change('staffBudget',new FormData(e.target).get('cap'));return;}if(e.target.matches('[data-appointment]')){e.preventDefault();const f=new FormData(e.target);change('bookTime',{day:organiser.day??s.day,hour:Number(f.get('hour')),id:f.get('id')});const feedback=root.querySelector('.cd-booked')||root.querySelector('.life-desk > [role=status]');if(feedback){feedback.tabIndex=-1;feedback.focus();}return;}if(e.target.matches('[data-network-post]')){e.preventDefault();const f=e.target,text=f.elements.text.value,role=g.TLTerraceTrials.suggest(text),fields=f.querySelector('[data-trial-fields]');if(role||!fields.hidden){if(fields.hidden)f.elements.role.value=role;fields.hidden=false;f.elements.role.focus({preventScroll:true});}else change('networkPost',text);return;}if(e.target.matches('[data-network-join],[data-network-reply]')){e.preventDefault();const f=e.target,v=new FormData(f);if(f.hasAttribute('data-network-join'))change('networkJoin',v.get('handle'));else change('networkReply',{id:f.dataset.networkReply,text:v.get('text')});return;}if(e.target.matches('[data-fa-appeal]')){e.preventDefault();const f=e.target;change('faAppeal',{id:f.dataset.faAppeal,grounds:f.elements.grounds.value});return;}if(e.target.matches('[data-founder-studio]')){e.preventDefault();const issues=worksheet(e.target);if(e.target.id==='faForm'&&e.submitter?.hasAttribute('data-file-founder')&&!issues.length)change('register',s.faWorksheet);else e.target.querySelector('#faStatus').focus();}});draw();showEncounter();return true;}
 g.TLManagerDesk={install,start};})(window);
 
 ;

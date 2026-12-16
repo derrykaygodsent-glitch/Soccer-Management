@@ -434,27 +434,19 @@
   function head(s, ui, sel, view, scope) {
     const d = at(sel);
     const title = view === 'month' ? `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`
-      : view === 'week' ? weekRange(sel) : `${WEEKDAY[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+      : ['week','agenda'].includes(view) ? weekRange(sel) : `${WEEKDAY[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
     const step = view === 'month'
       ? (delta => idx(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + delta, 1))))
-      : (delta => sel + delta * (view === 'week' ? 7 : 1));
+      : (delta => sel + delta * (['week','agenda'].includes(view) ? 7 : 1));
     const season = g.TLTurnover.season(s.day);
     const pending = scope.filter(e => e.status === 'pending').length;
-    const next = scope.find(e => e.day >= s.day && ['fixture', 'deadline', 'pending'].includes(e.status));
-    const views = [['month', 'Month'], ['week', 'Week'], ['day', 'Day']]
+    const views = [['agenda','Agenda'], ['month', 'Month'], ['week', 'Week grid'], ['day', 'Day grid']]
       .map(([id, label]) => `<button type="button" data-cal-view="${id}" aria-pressed="${view === id}">${label}</button>`).join('');
     return `<header class="cd-head">
-      <div class="cd-title">
-        <small>CALENDAR　/　SEASON ${season}/${String(season + 1).slice(-2)}　·　WEEK ${Math.floor(s.day / 7) + 1}</small>
-        <h2>${esc(title)}</h2>
-        <p>${scope.filter(isOpen).length} ${scope.filter(isOpen).length === 1 ? 'entry' : 'entries'} in view${pending ? ` · <b>${pending} need${pending === 1 ? 's' : ''} you</b>` : ''}${next ? ` · next: ${esc(next.title)} ${esc(rel(next.day - s.day).toLowerCase())}` : ''}</p>
-      </div>
-      <div class="cd-tools">
-        <div class="cd-views" role="group" aria-label="Calendar view">${views}</div>
-        <div class="cd-nav"><button type="button" data-cal="${step(-1)}" aria-label="Previous ${view}">Previous</button><button type="button" data-cal="today">Today</button><button type="button" data-cal="${step(1)}" aria-label="Next ${view}">Next</button></div>
-        <button type="button" class="cd-continue" data-tl-do="continue">Continue</button>
-      </div>
-    </header>`;
+      <div class="cd-title"><small>MANAGER’S DIARY · SEASON ${season}/${String(season + 1).slice(-2)}</small>
+        <h2>Calendar</h2><p>${esc(long(s.day))} · ${clock(g.TLDistrictLife.state(s).hour)}${pending ? ` · <b>${pending} need${pending === 1 ? 's' : ''} you</b>` : ''}</p></div>
+      <div class="cd-tools"><button type="button" class="cd-book-primary" data-cal-book>Book time</button><button type="button" class="cd-continue" data-tl-do="continue">Continue</button></div>
+    </header><div class="cd-toolbar"><div class="cd-views" role="group" aria-label="Calendar view">${views}</div><div class="cd-period"><b>${esc(title)}</b><div class="cd-nav"><button type="button" data-cal="${step(-1)}" aria-label="Previous ${view==='agenda'?'week':view}">Previous</button><button type="button" data-cal="today">Today</button><button type="button" data-cal="${step(1)}" aria-label="Next ${view==='agenda'?'week':view}">Next</button></div></div></div>`;
   }
 
   function weekRange(sel) {
@@ -664,7 +656,7 @@
     </section>`;
   }
 
-  function upcoming(evs, s, ui) {
+  function upcoming(evs, s, ui, limit=8) {
     const ahead = evs.filter(e => e.day >= s.day && isOpen(e));
     const scored = ahead.map(e => ({ ...e, score: rank(e) - Math.max(0, e.day - s.day) * 0.9 })).sort((a, b) => b.score - a.score);
     const picked = [], seen = new Set();
@@ -672,7 +664,7 @@
       const key = `${e.day}:${e.title}`;
       if (seen.has(key)) continue;
       seen.add(key); picked.push(e);
-      if (picked.length === 8) break;
+      if (picked.length === limit) break;
     }
     const rows = picked.sort((a, b) => a.day - b.day || rank(b) - rank(a));
     const urgent = rows.filter(needsYou).length, due = rows.filter(e => e.status === 'deadline').length;
@@ -683,7 +675,7 @@
         <span class="cd-up-body"><b>${esc(e.title)}</b><small><i>${esc(rel(e.day - s.day))}</i> · ${esc(tagOf(e))}${e.sub ? ' · ' + esc(e.sub) : ''}</small></span>
         ${e.status === 'pending' || e.status === 'deadline' ? `<span class="cd-up-flag">${statusWord(e.status)}</span>` : ''}
       </button></li>`).join('')}</ol>` : '<p class="cd-quiet">Nothing ahead in the diary yet.</p>'}
-      ${rows.length ? `<p class="cd-upcoming-foot">${rows.filter(e => e.kind === 'fixture').length} matchday${rows.filter(e => e.kind === 'fixture').length === 1 ? '' : 's'} in the list · ordered by what matters first, then by date.</p>` : ''}
+      ${rows.length && limit > 4 ? `<p class="cd-upcoming-foot">${rows.filter(e => e.kind === 'fixture').length} matchday${rows.filter(e => e.kind === 'fixture').length === 1 ? '' : 's'} in the list · ordered by what matters first, then by date.</p>` : ''}
     </section>`;
   }
 
@@ -802,7 +794,6 @@
     const booked = busyHours(timed);
     const free = Math.max(0, (DAY_END - DAY_START) - booked);
     const selected = ui.ev && rows.find(e => e.id === ui.ev);
-    const isFuture = sel > s.day;
     const pending = shown.find(needsYou);
     return `<section class="cd-agenda" id="calendar-agenda">
       <header class="cd-agenda-head">
@@ -810,20 +801,13 @@
           <p>${shown.length ? `${shown.length} ${shown.length === 1 ? 'entry' : 'entries'} · ${booked}h committed · ${free}h free` : 'Nothing booked'}</p></div>
         <div class="cd-agenda-tools">
           ${pending ? `<button type="button" class="cd-flag-btn" data-life="go" data-v="${esc(pending.page || (pending.kind === 'bid' ? 'bids' : pending.kind === 'press' || pending.kind === 'interview' ? 'interviewDesk' : 'day'))}">Resolve: ${esc(pending.title)}</button>` : ''}
-          ${isFuture ? `<button type="button" data-book="family">Family time</button><button type="button" data-book="date">Date night · ${(g.TLCurrency||require('./currency')).format(20)}</button>` : ''}
-          <button type="button" data-life="advance">Advance one day</button>
+          ${sel>=s.day?'<button type="button" data-cal-book>Book this day</button>':''}${sel===s.day?'<button type="button" data-life="advance">Advance one day</button>':''}
         </div>
       </header>
       ${shown.length ? `<ol class="cd-rows">${shown.map(e => eventRow(e, s, { selected: ui.ev })).join('')}</ol>` : `<div class="cd-free">
         <b>${ui.calCat ? `No ${catName(ui.calCat).toLowerCase()} entries` : 'The day is free'}</b>
         <p>${ui.calCat ? `${hidden} other ${hidden === 1 ? 'entry is' : 'entries are'} hidden by the filter. <button type="button" class="cd-link" data-cal-cat="">Show every category</button>` : 'Nothing is booked. Fill the day with work, a desk visit or time at home.'}</p>
-        ${ui.calCat ? '' : `<div class="cd-free-actions">
-          <button type="button" data-cal-pick="shift:porter">Book a shift</button>
-          <button type="button" data-cal-pick="scouting">Scout players</button>
-          <button type="button" data-cal-pick="tactics">Tactics session</button>
-          <button type="button" data-cal-pick="household">Household plans</button>
-          <button type="button" data-cal-pick="finance">Review accounts</button>
-        </div>`}
+        ${ui.calCat || sel<s.day ? '' : `<div class="cd-free-actions"><button type="button" data-cal-pick="shift:porter">Book a shift</button><button type="button" data-cal-pick="scouting">Schedule scouting</button></div>`}
       </div>`}
       ${hidden && shown.length ? `<p class="cd-hidden-note">${hidden} more ${hidden === 1 ? 'entry' : 'entries'} hidden by the category filter · <button type="button" class="cd-link" data-cal-cat="">show all</button></p>` : ''}
       ${detailCard(selected, s)}
@@ -861,129 +845,44 @@
     return GROUP_OF[id] || 'club';
   }
 
-  function rowFacts(s, o) {
-    if (String(o.id).startsWith('shift:')) {
-      const job = g.TLDistrictLife.jobs[o.id.slice(6)];
-      if (job) return [`${job[3]}h`, g.TLDistrictLife.places[job[1]][0], money(g.TLFASeason.rate(s, s.profile.nation, job[2], 'wages')), `${job[4]} energy`];
-      return [`${o.duration}h`];
-    }
-    return [`${o.duration}h`, 'At your desk', `${clock(o.start)}–${clock(o.end)}`];
+  function weekStrip(s,sel,map){
+    const start=monday(sel);
+    return `<nav class="cd-date-strip" aria-label="Select a day">${Array.from({length:7},(_,i)=>{
+      const day=start+i, entries=order(tidy((map.get(day)||[]).filter(isOpen)));
+      return `<button type="button" data-cal="${day}" aria-pressed="${day===sel}" ${day===s.day?'aria-current="date"':''} aria-label="${esc(long(day))} · ${entries.length} entries"><small>${SHORT[at(day).getUTCDay()]}</small><b>${at(day).getUTCDate()}</b><span>${entries.slice(0,3).map(e=>dot(e.cat)).join('')}</span></button>`;
+    }).join('')}</nav>`;
   }
 
-  function activityFacts(s, o) {
-    const out = [];
-    if (String(o.id).startsWith('shift:')) {
-      const key = o.id.slice(6), job = g.TLDistrictLife.jobs[key];
-      if (job) {
-        const [, place, base, hours, energy] = job;
-        out.push(`${hours}h`);
-        out.push(`${clock(o.start)}–${clock(o.end)} start window`);
-        out.push(g.TLDistrictLife.places[place][0]);
-        out.push(`${energy} energy`);
-        out.push(`${money(g.TLFASeason.rate(s, s.profile.nation, base, 'wages'))} wage`);
-      }
-    } else {
-      out.push(`${o.duration}h`, 'At your desk', `${clock(o.start)}–${clock(o.end)}`);
-    }
-    return out;
-  }
-
-  function planner(s, sel, ui, load = 0) {
-    const past = sel < s.day;
-    const group = ui.planCat || 'work';
-    const choices = g.TLOfficePlanner.choices();
-    const counts = new Map();
-    for (const c of choices) {
-      const k = groupOf(c.id);
-      counts.set(k, (counts.get(k) || 0) + 1);
-    }
-    const items = choices.filter(c => groupOf(c.id) === group);
-    const pick = ui.pick ? g.TLOfficePlanner.option(ui.pick) : null;
-    const slots = pick && !past ? g.TLOfficePlanner.slots(s, sel, pick.id) : [];
-    const chosen = pick && Number.isInteger(ui.slot) ? slots.find(x => x.hour === ui.slot) : null;
-    const state = g.TLDistrictLife.state(s);
-    const travelFor = pick && String(pick.id).startsWith('shift:') && pick.place
-      ? g.TLDistrictLife.route(s, pick.place) : null;
-    const wallet = s.cash;
-
-    /* chosen activity brief: what it is, where it lands, what it costs and what it earns */
-    let brief = '<p class="cd-quiet">Pick an activity to see what it involves, what it costs and how it fits the day.</p>';
-    if (pick) {
-      const shift = String(pick.id).startsWith('shift:');
-      const job = shift ? g.TLDistrictLife.jobs[pick.id.slice(6)] : null;
-      const groupName = (GROUPS.find(x => x[0] === groupOf(pick.id)) || [, 'Diary'])[1];
-      const wage = job ? g.TLFASeason.rate(s, s.profile.nation, job[2], 'wages') : 0;
-      const facts = activityFacts(s, pick);
-      brief = `<article class="cd-brief" data-kind="${esc(group)}">
-        <small>SELECTED ACTIVITY · ${esc(groupName)}</small>
-        <h4>${esc(pick.label)}</h4>
-        <ul class="cd-facts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-        <dl class="cd-brief-rows">
-          <div><dt>What it is</dt><dd>${shift && job
-            ? `A ${pick.duration}h shift at ${esc(g.TLDistrictLife.places[job[1]][0])}, starting between ${clock(pick.start)} and ${clock(pick.end)}`
-            : `One hour at your desk opening the ${esc(groupName.toLowerCase())} work, starting between ${clock(pick.start)} and ${clock(pick.end)}`}</dd></div>
-          <div><dt>Why it is here</dt><dd>${shift && job
-            ? `${money(wage)} for the shift · wallet ${money(wallet)} · the shift itself spends ${job[4]} energy`
-            : `Desk time is charged to the day, not the wallet · wallet ${money(wallet)}`}</dd></div>
-          <div><dt>Journey</dt><dd>${travelFor
-            ? (travelFor.hours ? `${travelFor.hours}h from where you are now · ${travelFor.fare ? money(travelFor.fare) + ' fare' : 'no fare'} · ${travelFor.energy} energy` : 'No journey needed from where you are now')
-            : 'No journey: a desk can be used where you are'}</dd></div>
-          <div><dt>The day</dt><dd>${pick.duration}h${travelFor?.hours ? ` plus ${travelFor.hours}h travel` : ''} of the ${DAY_END - DAY_START}h day · energy ${state.energy}/100 before you set out</dd></div>
-        </dl>
-      </article>`;
-    }
-
-    /* slots */
-    let slotBlock = '';
-    if (pick) {
-      if (past) slotBlock = `<p class="cd-slot-empty">That date has passed. Choose today or a later day to book.</p>`;
-      else if (!slots.length) slotBlock = `<p class="cd-slot-empty">No reachable slot on ${esc(shortDate(sel))}. Every hour is taken, or the journey does not fit. Try another day.</p>`;
-      else slotBlock = `<div class="cd-slot-grid" role="group" aria-label="Available start times">${slots.map(x => `<button type="button" class="cd-slot" data-cal-slot="${x.hour}" aria-pressed="${ui.slot === x.hour}">
-        <b>${clock(x.hour)}</b><span>to ${clock(x.end)}</span>${x.trip?.hours ? `<small>Leave ${clock(x.depart)} · ${x.trip.hours}h${x.trip.fare ? ' · ' + money(x.trip.fare) : ''}</small>` : '<small>No travel</small>'}
-      </button>`).join('')}</div>`;
-    }
-
-    /* review + confirm */
-    let review = '<p class="cd-quiet">Choose a start time to review the booking.</p>';
-    if (pick && chosen) {
-      const fare = chosen.trip?.fare || 0;
-      review = `<article class="cd-review">
-        <small>BOOKING REVIEW</small>
-        <h4>${esc(pick.label)}</h4>
-        <dl>
-          <div><dt>Date</dt><dd>${esc(shortDate(sel))}</dd></div>
-          <div><dt>Time</dt><dd>${span(chosen.hour, chosen.end)} · ${pick.duration}h</dd></div>
-          <div><dt>Journey</dt><dd>${chosen.trip?.hours ? `Leave ${clock(chosen.depart)} · ${chosen.trip.hours}h · ${chosen.trip.energy} energy` : 'No travel needed'}</dd></div>
-          <div><dt>Fare</dt><dd>${fare ? money(fare) + ` of ${money(wallet)} in your wallet` : 'No fare'}</dd></div>
-          <div><dt>Energy</dt><dd>${state.energy} now, ${Math.max(0, state.energy - (chosen.trip?.energy || 0))} after the journey</dd></div>
-        </dl>
-        <form data-appointment>
-          <input type="hidden" name="id" value="${esc(pick.id)}">
-          <input type="hidden" name="hour" value="${chosen.hour}">
-          <button type="submit" class="cd-confirm">Confirm booking</button>
-        </form>
-        <p class="cd-review-note">Continue performs the journey, pays the fare and deducts the energy. A clash is refused before it is saved.</p>
-      </article>`;
-    }
-
-    const booked = ui.booked && (s.appointments || []).find(a => a.day === sel && a.hour === ui.booked.hour && a.id === ui.booked.id);
-    const bookedOpt = booked ? g.TLOfficePlanner.option(booked.id) : null;
-    return `<section class="cd-planner" id="calendar-planner">
-      <header class="cd-planner-head">
-        <div><small>BOOK TIME</small><h3>${esc(past ? shortDate(sel) : 'Plan ' + shortDate(sel))}</h3>
-          <p>${past ? 'This date has passed. Booking is closed.' : `${Math.max(0, (DAY_END - DAY_START) - load)} free hours · wallet ${money(wallet)} · energy ${state.energy}`}</p></div>
-        <span class="cd-planner-day">${esc(rel(sel - s.day))}</span>
-      </header>
-      ${booked ? `<div class="cd-booked" role="status"><b>${esc(bookedOpt?.label || 'Booking')} booked</b><span>${esc(shortDate(sel))} · ${span(booked.hour, booked.hour + (bookedOpt?.duration || 1))}${bookedOpt?.place ? ' · ' + esc(g.TLDistrictLife.places[bookedOpt.place][0]) : ''}</span><button type="button" data-cal-booked-clear>Book another</button></div>` : ''}
-      <nav class="cd-groups" aria-label="Activity categories">${GROUPS.map(([id, label]) => `<button type="button" data-cal-plan-cat="${id}" aria-pressed="${group === id}"${counts.get(id) ? '' : ' data-empty="true"'}>${label}<b>${counts.get(id) || 0}</b></button>`).join('')}</nav>
-      <div class="cd-planner-body">
-        <ul class="cd-acts">${items.map(o => `<li><button type="button" data-cal-pick="${esc(o.id)}" aria-pressed="${ui.pick === o.id}">
-          <span class="cd-act-name">${esc(o.label)}</span>
-          <span class="cd-act-meta">${rowFacts(s, o).map(esc).join(' · ')}</span>
-        </button></li>`).join('')}</ul>
-        <div class="cd-pick">${brief}<div class="cd-slots">${slotBlock}</div></div>
-        <div class="cd-review-wrap">${review}</div>
-      </div>
+  function planner(s, sel, ui, entries) {
+    const P=g.TLOfficePlanner, district=g.TLDistrictLife, past=sel<s.day;
+    const pick=ui.pick?P.option(ui.pick):null, slots=pick&&!past?P.slots(s,sel,pick.id):[];
+    const chosen=slots.find(x=>x.hour===ui.slot)||slots[0];
+    const job=pick?.id.startsWith('shift:')?district.jobs[pick.id.slice(6)]:null;
+    const checkout=chosen?(chosen.trip||{hours:0,fare:0,energy:0}):null;
+    const conflict=chosen&&entries.find(e=>e.kind!=='booking'&&isOpen(e)&&Number.isFinite(e.start)&&e.start<chosen.end&&endOf(e)>chosen.depart);
+    const options=P.choices();
+    const booked=(ui.booked?.day??sel)===sel&&ui.booked&&(s.appointments||[]).find(a=>a.day===sel&&a.hour===ui.booked.hour&&a.id===ui.booked.id);
+    const notice=ui.calPersonal&&sel>s.day;
+    return `<section class="cd-book-screen" id="calendar-planner" aria-label="Book time">
+      <header class="cd-book-head"><div><small>MANAGER’S DIARY</small><h2 tabindex="-1" id="cd-book-title">Book time</h2><p>Choose an activity and a start time. Review the journey before saving.</p></div><button type="button" data-cal-book-back>Back to calendar</button></header>
+      ${booked?`<div class="cd-booked" role="status" tabindex="-1"><b>${esc(P.option(booked.id)?.label||'Activity')} booked</b><span>${esc(shortDate(sel))} · ${span(booked.hour,booked.hour+(P.option(booked.id)?.duration||1))}</span><button type="button" data-cal-booked-clear>Book another</button><button type="button" data-cal-book-back="agenda">View day agenda</button></div>`:''}
+      <div class="cd-book-grid"><div class="cd-book-fields">
+        <div class="cd-book-step"><span>1</span><label>Date<input type="date" form="cd-book-form" data-cal-book-date value="${W.iso(sel)}" min="${W.iso(s.day)}" max="${W.iso(s.day+3650)}" required></label></div>
+        <div class="cd-book-step"><span>2</span><label>Activity<select data-cal-activity aria-label="Activity"><option value="">Choose an activity</option>${GROUPS.map(([group,label])=>{
+          const items=options.filter(o=>groupOf(o.id)===group);
+          return items.length?`<optgroup label="${esc(label)}">${items.map(o=>`<option value="${esc(o.id)}" ${pick?.id===o.id?'selected':''}>${esc(o.label)}</option>`).join('')}</optgroup>`:'';
+        }).join('')}</select></label></div>
+        ${!pick?`<div class="cd-book-shortcuts" aria-label="Common activities">${options.filter(o=>['shift:porter','scouting','tactics','household'].includes(o.id)).map(o=>`<button type="button" data-cal-pick="${esc(o.id)}">${esc(o.label)}</button>`).join('')}</div>`:''}
+        <div class="cd-book-step cd-time-step"><span>3</span><div><b>Start time</b>${past?'<p>Choose today or a future date.</p>':!pick?'<p>Choose an activity to see available times.</p>':!slots.length?'<p>No reachable start times. Try a different date or activity.</p>':`<div class="cd-slot-grid" role="group" aria-label="Available start times">${slots.map(x=>`<button type="button" class="cd-slot" data-cal-slot="${x.hour}" aria-pressed="${chosen.hour===x.hour}">${clock(x.hour)}</button>`).join('')}</div>`}</div></div>
+      </div><aside class="cd-review cd-book-summary" aria-label="Booking summary">
+        <small>AT A GLANCE</small><h3>${pick?esc(pick.label):'Booking summary'}</h3>
+        ${pick?`<p>${job?`${pick.duration}h shift at ${esc(district.places[job[1]][0])}`:`${pick.duration}h desk appointment`}</p>`:'<p>Time, travel and costs will appear here as you make your choices.</p>'}
+        ${chosen?`<dl><div><dt>When</dt><dd>${esc(shortDate(sel))} · ${span(chosen.hour,chosen.end)}</dd></div><div><dt>Journey</dt><dd>${checkout.hours?`Leave ${clock(chosen.depart)} · ${checkout.hours}h · ${checkout.fare?money(checkout.fare)+' fare':'no fare'}`:'No travel needed'}</dd></div>${job?`<div><dt>On shift</dt><dd>${money(g.TLFASeason.rate(s,s.profile.nation,job[2],'wages'))} pay · ${job[4]} energy${checkout.energy?` + ${checkout.energy} for travel`:''}${Number.isFinite(job[5])?` · ${job[5]>0?'+':''}${job[5]} trust`:''}</dd></div>`:''}</dl>
+          ${conflict?`<p class="cd-book-warning">This time overlaps ${esc(conflict.title)}. Consider a different start time.</p>`:''}
+          ${sel===s.day&&checkout.fare>s.cash?'<p class="cd-book-warning">Your current wallet does not cover the fare.</p>':''}
+          <form id="cd-book-form" data-appointment><input type="hidden" name="id" value="${esc(pick.id)}"><input type="hidden" name="hour" value="${chosen.hour}"><button class="cd-confirm" type="submit">Confirm booking</button></form><p class="cd-review-note">Booking reserves time. Travel costs and wages settle when you travel or work.</p>`:''}
+      </aside></div>
+      ${sel>s.day?`<div class="cd-personal-options"><button type="button" data-cal-personal aria-expanded="${!!notice}" aria-controls="cd-personal-options">Family time or date night</button><div id="cd-personal-options" ${notice?'':'hidden'}><button type="button" data-book="family">Schedule family time</button><button type="button" data-book="date">Book date night · ${(g.TLCurrency||require('./currency')).format(20)}</button></div></div>`:''}
     </section>`;
   }
 
@@ -996,27 +895,26 @@
       const hit = all.find(e => e.id === ui.ev);
       if (hit && hit.day !== sel) sel = hit.day;
     }
-    const view = ['month', 'week', 'day'].includes(ui.calView) ? ui.calView : 'month';
+    const view = ['month', 'week', 'day'].includes(ui.calView) ? ui.calView : 'agenda';
     const map = byDay(all);
-    const scopeDays = view === 'month' ? [monthStart(sel), monthEnd(sel)] : view === 'week' ? [monday(sel), monday(sel) + 6] : [sel, sel];
+    const scopeDays = view === 'month' ? [monthStart(sel), monthEnd(sel)] : ['week','agenda'].includes(view) ? [monday(sel), monday(sel) + 6] : [sel, sel];
     const scope = all.filter(e => e.day >= scopeDays[0] && e.day <= scopeDays[1]);
     if (ui.calCat && !CATLABEL[ui.calCat]) ui.calCat = '';
     const filtered = ui.calCat ? scope.filter(e => e.cat === ui.calCat) : scope;
     const filteredMap = ui.calCat ? byDay(filtered) : map;
     let decision = null;
     try { decision = g.TLGuide?.decision?.(s, g.TLCareerClock?.matchday) || null; } catch { decision = null; }
-    const dayLoad = busyHours(timeline(s, sel, tidy((map.get(sel) || []).filter(isOpen)).filter(e => Number.isFinite(e.start))));
+    if(ui.calBooking) return `<section class="cdesk" data-view="booking">${planner(s,sel,ui,map.get(sel)||[])}</section>`;
     const board = view === 'month' ? monthBoard(s, sel, filteredMap, ui)
       : view === 'week' ? weekBoard(s, sel, filteredMap, ui)
-        : dayBoard(s, sel, filteredMap, ui);
+        : view==='day'?dayBoard(s,sel,filteredMap,ui):weekStrip(s,sel,filteredMap);
     return `<section class="cdesk" data-view="${view}" data-club="${s.club ? 'yes' : 'no'}">
       ${head(s, ui, sel, view, scope)}
-      ${filters(ui, scope)}
+      ${view==='agenda'?`<label class="cd-agenda-filter">Show <select data-cal-filter aria-label="Show commitments"><option value="">All commitments</option>${CATS.map(([id,label])=>`<option value="${id}" ${ui.calCat===id?'selected':''}>${esc(label)}</option>`).join('')}</select></label>`:filters(ui, scope)}
       <div class="cdesk-main">
         <div class="cdesk-board">${board}</div>
-        <aside class="cdesk-rail">${clockRail(s, all, sel, decision)}${upcoming(all, s, ui)}</aside>
         ${agenda(s, sel, map, ui, all)}
-        ${planner(s, sel, ui, dayLoad)}
+        <aside class="cdesk-rail">${view==='agenda'?upcoming(all,s,ui,4):clockRail(s,all,sel,decision)}</aside>
       </div>
     </section>`;
   }
