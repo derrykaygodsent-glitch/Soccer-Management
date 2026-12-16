@@ -85,21 +85,23 @@ test('the bar tucks on room pages and comes back from the top edge', () => {
   assert.match(css, /\.mof-frame\.is-top-open \.mof-top \{/);
   /* the page gets the room back */
   assert.match(css, /#homeScreen\.mof-on:not\(\[data-mof-page="home"\]\) #clubPage \{ padding-top: 16px !important; \}/);
-  /* narrow windows keep the bar: the sections sheet opens from it */
+  /* narrow windows keep the bar */
   assert.match(css, /@media \(max-width: 900px\) \{\s*\.mof-frame \.mof-shelf \{ display: none; \}/);
 });
 
-test('sections start closed and open a separate destination view', () => {
+test('the two side panels contain direct destinations and independent locks', () => {
   const frame = office.chrome(career(), 'tactics');
-  assert.match(frame, /data-rail-toggle[^>]+aria-expanded="false" aria-controls="mofRail"[^>]*>.*<span>Menu<\/span>/);
-  assert.match(frame, /<nav[^>]+id="mofRail"[^>]+inert>/);
-  assert.match(frame, /data-rail-group="squad" data-current-group="true"/);
-  assert.match(frame, /data-rail-view="squad" hidden>\s*<button[^>]+data-rail-root/);
-  assert.match(frame, /data-hc-open="tactics" aria-current="page"/);
-  assert.doesNotMatch(frame, /mof-rail-(kids|twist)/);
-  const css = read('src', 'managers-office.css');
-  assert.match(css, /\.mof-frame \.mof-rail \{[^}]*width: 268px;[^}]*visibility: hidden;/);
-  assert.match(css, /\.mof-frame\.is-rail-open \.mof-rail \{[^}]*transform: none;[^}]*visibility: visible;/);
+  const football = frame.slice(frame.indexOf('data-panel-side="football"'), frame.indexOf('data-panel-side="life"'));
+  const life = frame.slice(frame.indexOf('data-panel-side="life"'));
+  assert.match(football, /aria-expanded="false" aria-controls="mofRail-football"[^>]*>.*<span>Football<\/span>/);
+  assert.match(football, /<nav[^>]+id="mofRail-football"[^>]+inert>/);
+  assert.match(football, /<h3>Squad<\/h3>.*data-hc-open="tactics" aria-current="page"/);
+  assert.doesNotMatch(football, /data-hc-open="(life|people)"/);
+  assert.match(life, /aria-expanded="false" aria-controls="mofRail-life"[^>]*>.*<span>Social &amp; Life<\/span>/);
+  assert.match(life, /<h3>Relationships<\/h3>.*data-hc-open="people"/);
+  assert.doesNotMatch(life, /data-hc-open="tactics"/);
+  assert.equal((frame.match(/data-rail-lock/g) || []).length, 2);
+  assert.doesNotMatch(frame, /data-rail-(group|view|root)/);
 });
 
 test('money is written in luma, never with a currency glyph', () => {

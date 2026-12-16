@@ -38,7 +38,8 @@
     pin: 'M12 20.6s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10ZM12 13.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2',
     weather: 'M12 4.6v2M6.8 6.8l1.4 1.4M17.2 6.8l-1.4 1.4M7.8 17.4h8.6a3.4 3.4 0 0 0 .2-6.8 4.8 4.8 0 0 0-9.2 1.2 2.9 2.9 0 0 0 .4 5.6Z',
     plus: 'M12 5.6v12.8M5.6 12h12.8',
-    menu: 'M4 7h16M4 12h16M4 17h16',
+    lock: 'M5.5 10.5h13v9h-13zM8 10.5V7a4 4 0 0 1 8 0v3.5M12 14v2',
+    unlock: 'M5.5 10.5h13v9h-13zM8 10.5V7a4 4 0 0 1 7.5-2M12 14v2',
     close: 'M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6'
   };
   function ico(name, cls) {
@@ -379,67 +380,28 @@
   }
 
   /* ---------- the shell: one chrome for every room ---------- */
-  /* The old dashboard scattered its destinations across a top rail, hub menus and a phone dock.
-     The office keeps all of them and shows the way through: hubs with separate destination views,
-     then the manager's own rooms. Nothing the old shell could reach is missing here. */
-  const RAIL = () => {
+  /* The game and the manager's life are two flat directories. Keep route names in the hub map. */
+  const PANELS = {
+    football: { label: 'Football', icon: 'ball', groups: ['today', 'squad', 'club', 'career', 'finance'] },
+    life: { label: 'Social & Life', icon: 'heart', groups: ['life', 'relationships', 'world', 'assets', 'settings'] }
+  };
+  const SIDES = Object.keys(PANELS);
+  const LOCKS_KEY = 'touchline.side-panels.v1';
+  const restoredLocks = (() => { try { return JSON.parse(g.localStorage.getItem(LOCKS_KEY)) || []; } catch { return []; } })();
+  const panels = Object.fromEntries(SIDES.map(side => [side, {
+    mode: '', locked: Array.isArray(restoredLocks) && restoredLocks.includes(side), timer: 0
+  }]));
+
+  function railInner(s, page, side) {
     const hubs = g.TLScreenHead?.HUBS || [];
-    const find = (id) => hubs.find((h) => h.id === id);
-    const grouped = (id, label, icon, primary) => {
-      const items = find(id)?.items || [];
-      return { id, label, icon, primary, items };
-    };
-    return [
-      grouped('today', 'Today', 'home', 'home'),
-      grouped('squad', 'Squad', 'team', 'squad'),
-      grouped('club', 'Club', 'shield', 'club'),
-      grouped('world', 'World', 'globe', 'world'),
-      grouped('life', 'Life', 'heart', 'life'),
-      grouped('career', 'Career', 'case', 'career'),
-      grouped('relationships', 'Relationships', 'users', 'relationships'),
-      { divider: true },
-      { id: 'money', label: 'Finance', icon: 'money', primary: 'finance', items: [] },
-      { id: 'assets', label: 'Assets', icon: 'home', primary: 'assets', items: [] },
-      { id: 'settings', label: 'Settings', icon: 'gear', primary: 'settings', items: [] }
-    ];
-  };
-
-  /* Rows reached from inside another room still open the room they belong to. */
-  const ALIAS = {
-    squadPlayer: 'squad', kitOffice: 'squad', bids: 'club', worldClub: 'world', worldManager: 'world',
-    interviewDesk: 'today', groundPass: 'world', searchAgent: 'club', search: 'today'
-  };
-
-  function groupOf(page) {
-    for (const row of RAIL()) {
-      if (row.divider) continue;
-      if (row.primary === page) return row.id;
-      if ((row.items || []).some(([id]) => id === page)) return row.id;
-    }
-    return ALIAS[page] || null;
-  }
-
-  let railSection = '';
-  let railOpen = false;
-  let sheetTrigger = null;
-
-  function railInner(s, page) {
-    const rows = RAIL().filter(row => !row.divider);
-    const active = groupOf(page);
     const unread = (() => { try { return g.TLDeskAttention.badges(s, 'home').counts.inbox || 0; } catch { return 0; } })();
-    const root = RAIL().map(row => {
-      if (row.divider) return '<div class="mof-rail-rule" role="separator"></div>';
-      const grouped = row.items.length > 1;
-      const target = grouped ? `data-rail-group="${esc(row.id)}"` : `data-hc-open="${esc(row.primary)}"`;
-      const current = grouped ? ` data-current-group="${active === row.id}"` : row.primary === page ? ' aria-current="page"' : '';
-      return `<button type="button" class="mof-rail-go" ${target}${current}>${ico(row.icon)}<span>${esc(row.label)}</span>${grouped ? ico('chevron') : ''}</button>`;
+    const link = (id, label) => `<button type="button" class="mof-rail-go" data-hc-open="${esc(id)}"${id === page ? ' aria-current="page"' : ''}><span>${esc(label)}</span>${id === 'inbox' && unread ? `<small>${unread > 9 ? '9+' : unread}</small>` : ''}</button>`;
+    return PANELS[side].groups.map(id => {
+      const hub = hubs.find(h => h.id === id);
+      if (!hub) return '';
+      if (hub.items.length === 1) return link(hub.items[0][0], hub.label);
+      return `<div class="mof-rail-group"><h3>${esc(hub.label)}</h3>${hub.items.map(([id, label]) => link(id, label)).join('')}</div>`;
     }).join('');
-    const groups = rows.filter(row => row.items.length > 1).map(row => `<div class="mof-nav-view" data-rail-view="${esc(row.id)}" hidden>
-      <button type="button" class="mof-rail-back" data-rail-root>${ico('back')}<span>All sections</span></button>
-      <h2>${esc(row.label)}</h2>
-      ${row.items.map(([id, label]) => `<button type="button" class="mof-rail-go" data-hc-open="${esc(id)}"${id === page ? ' aria-current="page"' : ''}><span>${esc(label)}</span>${id === 'inbox' && unread ? `<small>${unread > 9 ? '9+' : unread}</small>` : ''}</button>`).join('')}
-    </div>`).join('');
-    return `<div class="mof-nav-view" data-rail-view="">${root}</div>${groups}`;
   }
 
   /* the club this manager answers to, pinned at the foot of the rail */
@@ -475,7 +437,6 @@
     const place = [p.place || club?.town, p.nation].filter(Boolean).join(', ');
     const wallet = (() => { try { return W().money(s.cash); } catch { return ''; } })();
     return `<header class="mof-top">
-      <button type="button" class="mof-menu" data-rail-sheet aria-expanded="false" aria-controls="mofSheet">${ico('menu')}<span>Menu</span></button>
       <button type="button" class="mof-brand" data-hc-open="home" aria-label="Touchline 26 home">
         <span class="mof-wordmark">TOUCHLINE <em>26</em></span>
         <small>FOOTBALL · LIFE · LEGACY</small>
@@ -515,98 +476,98 @@
     </footer>`;
   }
 
-  /* ---------- the chrome as one string, so tests and the DOM agree ---------- */
+  function sidePanel(s, page, side) {
+    const {label, icon} = PANELS[side];
+    return `<div class="mof-panel-side mof-panel-${side}" data-panel-side="${side}">
+      <button type="button" class="mof-rail-toggle" data-rail-toggle aria-expanded="false" aria-controls="mofRail-${side}">${ico(icon)}<span>${esc(label)}</span></button>
+      <nav class="mof-rail" id="mofRail-${side}" aria-labelledby="mofRailTitle-${side}" inert>
+        <div class="mof-rail-head">
+          <h2 id="mofRailTitle-${side}">${esc(label)}</h2>
+          <button type="button" class="mof-rail-step mof-rail-lock" data-rail-lock data-locked="false" aria-label="Lock ${esc(label)} panel">${ico('lock')}<span>Lock</span></button>
+          <button type="button" class="mof-rail-step" data-rail-close aria-label="Close ${esc(label)} panel">${ico('close')}</button>
+        </div>
+        <div class="mof-rail-list">${railInner(s, page, side)}
+          ${side === 'life' ? `<div class="mof-rail-group"><h3>Game</h3>
+            <button type="button" class="mof-rail-go" data-cloud>Cloud saves</button>
+            <button type="button" class="mof-rail-go" data-fullscreen>Full screen</button>
+            <button type="button" class="mof-rail-go" data-rail-main-menu>Main menu</button>
+          </div>` : ''}
+        </div>
+        ${side === 'football' ? `<div class="mof-rail-foot">
+          <button type="button" class="mof-rail-step" data-shell-back aria-label="Back" title="Back">${ico('back')}</button>
+          <button type="button" class="mof-rail-step" data-shell-fwd aria-label="Forward" title="Forward">${ico('chevron')}</button>
+          ${clubTile(s)}
+        </div>` : ''}
+      </nav>
+    </div>`;
+  }
+
   function chrome(s, page) {
     return `<div class="mof-shelf" aria-hidden="true"></div>${topBar(s, page)}
-      <button type="button" class="mof-rail-toggle" data-rail-toggle aria-expanded="false" aria-controls="mofRail">${ico('menu')}<span>Menu</span></button>
-      <nav class="mof-rail" id="mofRail" aria-label="Rooms in the office" inert><div class="mof-rail-hist">
-        <button type="button" class="mof-rail-step" data-shell-back aria-label="Back" title="Back">${ico('back')}</button>
-        <button type="button" class="mof-rail-step" data-shell-fwd aria-label="Forward" title="Forward">${ico('chevron')}</button>
-        <button type="button" class="mof-rail-step mof-rail-close" data-rail-close aria-label="Close menu">${ico('close')}<span>Close</span></button>
-      </div><div class="mof-rail-list">${railInner(s, page)}</div>${clubTile(s)}
-      <button type="button" class="mof-rail-go mof-rail-more" data-rail-sheet aria-expanded="false" aria-controls="mofSheet">${ico('menu')}<span>More</span></button></nav>
-      <div class="mof-sheet" id="mofSheet" hidden>
-        <div class="mof-sheet-head"><b>Sections</b><button type="button" class="mof-sheet-close" data-rail-sheet aria-label="Close sections">${ico('close')}</button></div>
-        <div class="mof-sheet-inner">${railInner(s, page)}</div>
-        <div class="mof-sheet-foot">
-          <button type="button" data-sheet-main-menu>Main menu</button>
-          <button type="button" data-cloud>Cloud saves</button>
-          <button type="button" data-fullscreen>Full screen</button>
-        </div>
-      </div>
+      ${SIDES.map(side => sidePanel(s, page, side)).join('')}
       ${wire(s)}`;
   }
 
-  /* ---------- mounting the shell ---------- */
   function frame() { return document.getElementById('mofFrame'); }
-
   const desktopRail = () => g.matchMedia('(min-width: 901px)').matches;
+  const panelZone = target => target?.closest?.('[data-panel-side]');
 
-  function showRailSection(host, section, focus) {
-    railSection = section;
-    for (const view of host.querySelectorAll('[data-rail-view]')) {
-      view.hidden = view.dataset.railView !== section;
-    }
-    const scroller = host.querySelector('.mof-rail-list') || host;
-    scroller.scrollTop = 0;
-    if (focus) {
-      focus.focus({preventScroll: true});
-      focus.scrollIntoView({block: 'nearest'});
-    }
+  function paintPanel(side) {
+    const screen = document.getElementById('homeScreen');
+    const zone = frame()?.querySelector(`[data-panel-side="${side}"]`);
+    if (!zone) return;
+    const {mode, locked} = panels[side];
+    const pinned = locked && desktopRail();
+    const open = pinned || Boolean(mode);
+    zone.classList.toggle('is-rail-open', open);
+    screen.classList.toggle(`mof-pin-${side}`, pinned);
+    zone.querySelector('.mof-rail').inert = !open;
+    zone.querySelector('[data-rail-toggle]').setAttribute('aria-expanded', String(open));
+    const lock = zone.querySelector('[data-rail-lock]');
+    lock.dataset.locked = String(pinned);
+    lock.setAttribute('aria-label', `${pinned ? 'Unlock' : 'Lock'} ${PANELS[side].label} panel`);
+    lock.innerHTML = `${ico(pinned ? 'unlock' : 'lock')}<span>${pinned ? 'Unlock' : 'Lock'}</span>`;
   }
 
-  function showRail(open, {focus = false, restore = false} = {}) {
-    const box = frame(), rail = box?.querySelector('#mofRail');
-    if (!rail) return;
-    const trigger = box.querySelector('[data-rail-toggle]');
-    railOpen = open && desktopRail();
-    rail.inert = !railOpen;
-    box.classList.toggle('is-rail-open', railOpen);
-    trigger.setAttribute('aria-expanded', String(railOpen));
-    if (!railOpen) {
-      showRailSection(rail, '');
-      if (restore && desktopRail()) trigger.focus({preventScroll: true});
-    } else if (focus) {
-      rail.querySelector('[data-rail-view=""] .mof-rail-go')?.focus({preventScroll: true});
-    }
+  function setPanel(side, mode, {focus = false, restore = false} = {}) {
+    const zone = frame()?.querySelector(`[data-panel-side="${side}"]`);
+    if (!zone) return;
+    clearTimeout(panels[side].timer);
+    panels[side].mode = mode;
+    paintPanel(side);
+    if (restore) zone.querySelector('[data-rail-toggle]').focus({preventScroll: true});
+    else if (focus) zone.querySelector('.mof-rail-go')?.focus({preventScroll: true});
   }
 
-  function toggleSheet(force, opener, restore = false) {
-    const box = frame(), sheet = box?.querySelector('#mofSheet');
-    if (!sheet) return;
-    const open = typeof force === 'boolean' ? force : sheet.hidden;
-    if (open) {
-      sheetTrigger = opener?.closest('#mofRail') ? '[data-rail-toggle]' : '.mof-menu';
-      showRail(false);
-    }
-    sheet.hidden = !open;
-    showRailSection(sheet, '');
-    for (const button of box.querySelectorAll('[data-rail-sheet][aria-expanded]')) button.setAttribute('aria-expanded', String(open));
-    if (open) sheet.querySelector('.mof-sheet-close')?.focus({preventScroll: true});
-    else if (restore) box.querySelector(sheetTrigger)?.focus({preventScroll: true});
+  function lockPanel(side, locked) {
+    panels[side].locked = locked;
+    try { g.localStorage.setItem(LOCKS_KEY, JSON.stringify(SIDES.filter(id => panels[id].locked))); } catch { /* optional preference */ }
+  }
+
+  function dismissPanel(side, restore = false) {
+    if (desktopRail() && panels[side].locked) lockPanel(side, false);
+    setPanel(side, '', {restore});
   }
 
   function onFrame(event) {
     const hit = event.target;
-    const group = hit.closest('[data-rail-group]');
-    const host = hit.closest('#mofRail, #mofSheet');
-    if (group && host) {
-      const view = [...host.querySelectorAll('[data-rail-view]')].find(el => el.dataset.railView === group.dataset.railGroup);
-      showRailSection(host, group.dataset.railGroup, view?.querySelector('[data-rail-root]'));
+    const zone = panelZone(hit), side = zone?.dataset.panelSide;
+    if (side && hit.closest('[data-rail-toggle]')) {
+      if ((desktopRail() && panels[side].locked) || panels[side].mode === 'open') dismissPanel(side, true);
+      else {
+        for (const other of SIDES) if (other !== side) setPanel(other, '');
+        const mouse = desktopRail() && event.pointerType === 'mouse' && event.detail !== 0;
+        setPanel(side, mouse ? 'peek' : 'open', {focus: event.detail === 0});
+      }
       return;
     }
-    if (host && hit.closest('[data-rail-root]')) {
-      const previous = railSection;
-      showRailSection(host, '', host.querySelector(`[data-rail-group="${previous}"]`));
+    if (side && hit.closest('[data-rail-lock]')) {
+      const locked = !panels[side].locked;
+      lockPanel(side, locked);
+      setPanel(side, '', {restore: !locked});
       return;
     }
-    if (hit.closest('[data-rail-toggle]')) {
-      showRail(!railOpen, {focus: !railOpen, restore: railOpen});
-      return;
-    }
-    if (hit.closest('[data-rail-close]')) { showRail(false, {restore: true}); return; }
-    const sheet = hit.closest('[data-rail-sheet]');
-    if (sheet) { toggleSheet(undefined, sheet, true); return; }
+    if (side && hit.closest('[data-rail-close]')) { dismissPanel(side, true); return; }
     if (hit.closest('[data-rail-search]')) { g.TLShellNav?.openPalette?.(); return; }
     if (hit.closest('[data-rail-continue]')) { document.getElementById('homeContinue')?.click(); return; }
     const history = hit.closest('[data-shell-back], [data-shell-fwd]');
@@ -614,10 +575,10 @@
       document.getElementById(history.hasAttribute('data-shell-back') ? 'homeBack' : 'homeForward')?.click();
       return;
     }
-    if (hit.closest('[data-sheet-main-menu]')) { toggleSheet(false); document.getElementById('newManager')?.click(); return; }
-    if (host && hit.closest('[data-hc-open]')) {
-      if (host.id === 'mofSheet') toggleSheet(false); else showRail(false);
-      // The manager desk handles the route on the same click. Focus the new room after it renders.
+    if (hit.closest('[data-rail-main-menu]')) { setPanel(side, ''); document.getElementById('newManager')?.click(); return; }
+    if (side && hit.closest('[data-hc-open]')) {
+      setPanel(side, '');
+      // The manager desk handles the route on the same click. Focus its new content after rendering.
       queueMicrotask(() => {
         const room = document.getElementById('clubPage');
         if (room) { room.tabIndex = -1; room.focus({preventScroll: true}); }
@@ -625,13 +586,34 @@
     }
   }
 
+  function onRailPointer(event) {
+    if (!desktopRail() || event.pointerType !== 'mouse') return;
+    const zone = panelZone(event.target), side = zone?.dataset.panelSide;
+    if (!side) return;
+    const panel = panels[side];
+    if (event.type === 'pointermove') {
+      clearTimeout(panel.timer);
+      if (!panel.locked && !panel.mode) setPanel(side, 'peek');
+    } else if (zone !== panelZone(event.relatedTarget) && panel.mode === 'peek') {
+      clearTimeout(panel.timer);
+      panel.timer = setTimeout(() => {
+        const focused = document.activeElement;
+        if (zone.contains(focused) && focused.matches(':focus-visible')) return;
+        setPanel(side, '');
+      }, 180);
+    }
+  }
+
   function onRailDismiss(event) {
     const box = frame();
     if (!box || box.closest('[hidden]')) return;
     if (event.type === 'keydown' && event.key === 'Escape') {
-      if (!box.querySelector('#mofSheet')?.hidden) toggleSheet(false, null, true);
-      else if (railOpen) showRail(false, {restore: true});
-    } else if (event.type === 'pointerdown' && railOpen && !event.target.closest('#mofRail, [data-rail-toggle]')) showRail(false);
+      const focused = panelZone(document.activeElement)?.dataset.panelSide;
+      if (focused && panels[focused].mode) setPanel(focused, '', {restore: true});
+      for (const side of SIDES) if (panels[side].mode) setPanel(side, '');
+    } else if (event.type === 'pointerdown') {
+      for (const side of SIDES) if (panels[side].mode && panelZone(event.target)?.dataset.panelSide !== side) setPanel(side, '');
+    }
   }
 
   /* the bar belongs to the overview. Every other page gets the whole window, and
@@ -676,19 +658,27 @@
       box.className = 'mof-frame mof-skin';
       box.addEventListener('click', onFrame);
       box.addEventListener('pointermove', onFramePointer);
+      box.addEventListener('pointermove', onRailPointer);
+      box.addEventListener('pointerout', onRailPointer);
+      box.addEventListener('focusout', event => {
+        const zone = panelZone(event.target), side = zone?.dataset.panelSide;
+        if (side && panels[side].mode === 'peek' && panelZone(event.relatedTarget) !== zone && !zone.matches(':hover')) setPanel(side, '');
+      });
       document.addEventListener('keydown', onRailDismiss);
       document.addEventListener('pointerdown', onRailDismiss);
       box.addEventListener('pointerout', onFramePointer);
       box.addEventListener('focusin', onFrameFocus);
       box.addEventListener('focusout', onFrameFocus);
-      g.matchMedia('(min-width: 901px)').addEventListener('change', () => showRail(false));
+      g.matchMedia('(min-width: 901px)').addEventListener('change', () => SIDES.forEach(side => setPanel(side, '')));
       screen.appendChild(box);
     }
     if (page === 'home') box.classList.remove('is-top-open');
-    railOpen = false;
-    railSection = '';
-    box.classList.remove('is-rail-open');
+    const positions = SIDES.map(side => box.querySelector(`[data-panel-side="${side}"] .mof-rail-list`)?.scrollTop || 0);
     box.innerHTML = chrome(s, page);
+    SIDES.forEach((side, index) => {
+      setPanel(side, '');
+      if (panels[side].locked && desktopRail()) box.querySelector(`[data-panel-side="${side}"] .mof-rail-list`).scrollTop = positions[index];
+    });
   }
 
   /* ---------- the page ---------- */
