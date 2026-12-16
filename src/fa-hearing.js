@@ -1,5 +1,6 @@
 (function(g){'use strict';
 const D=g.TLData||require('./data'),atlas=g.TLMeridian||require('./meridian'),F=g.TLFASeason||require('./fa-season');
+const Studio=()=>g.TLFounderStudio||require('./founder-studio');
 const Rules=()=>g.TLFoundingRules||require('./founding-rules'), C=()=>g.TLCurrency||require('./currency');
 const money=(s,n)=>C().format(n,s.profile.nation);
 function terms(s){const r=Rules().active(s);return r?{...r,minimum:r.fee+r.reserve}:{fee:5000,reserve:20000,minimum:25000};}
@@ -36,10 +37,12 @@ function blockers(s,v,emblems){
  if(!window.active)errors.push(window.closed?'Club founding window closed. Applications reopen '+date(window.open)+'.':'Club founding applications open on '+date(window.open)+'.');
  if(r.papers&&s.foundingPapers?.nation!==s.profile.nation)errors.push('Prepare the local founding paperwork first.');
  else if(r.papers&&s.day<s.foundingPapers.due)errors.push('Your founding paperwork will be ready on '+date(s.foundingPapers.due)+'.');
- if(!v?.name?.trim())errors.push('Enter a club name.');
- if(v?.name?.trim()&&Object.values(g.TLManagerLife?.nations||{}).flat().some(n=>n.toLowerCase()===v.name.trim().toLowerCase()))errors.push('That club name is already registered.');
- if(!v?.nick?.trim())errors.push('Enter a nickname.');
- if(!emblems.includes(v?.emblem))errors.push('Choose a club emblem.');
+ const name=typeof v?.name==='string'?v.name.normalize('NFC').trim().replace(/\s+/g,' ').slice(0,48):'';
+ if(!name)errors.push('Enter a club name.');
+ if(name&&[...Object.values(g.TLManagerLife?.nations||{}).flat(),...(s.faRecords||[]).flatMap(r=>r.approved)].some(n=>n.toLowerCase()===name.toLowerCase()))errors.push('That club name is already registered.');
+ if(typeof v?.nick!=='string'||!v.nick.trim())errors.push('Enter a nickname.');
+ if(v?.studio==='1')errors.push(...Studio().valid(s,v));
+ else if(!emblems.includes(v?.emblem))errors.push('Choose a club emblem.');
  if(s.fund<r.minimum)errors.push(`Add ${money(s,r.minimum-s.fund)} to club savings. Personal cash does not count.`);
  return errors;
 }
@@ -53,17 +56,17 @@ function application(s){
  if(s.club)return `<p><b>Registered:</b> ${e(s.club.name)}</p>`;
  if(s.draft){
   const h=s.draft.hearing,due=h?.due??s.plans.find(x=>['founding','licence'].includes(x.kind))?.due;
-  return `<section class="fa-receipt"><small>SUBMITTED · AWAITING DECISION</small><h3>${e(s.draft.emblem)} ${e(s.draft.name)}</h3><p>${e(s.draft.nick)} · Founding application fee paid: ${money(s,s.draft.fee??5000)}.</p><p>Hearing: <b>${due!=null?date(due):'Date pending'}${h?.hour?' at '+e(h.hour)+' local time':''}</b>${h?.ground?', '+e(h.ground):''}. Your application remains active if the window closes. Advance the calendar for the decision.</p><button data-life="go" data-v="day">Open calendar</button></section>`;
+  return `<section class="fa-receipt"><small>SUBMITTED · AWAITING DECISION</small><h3>${e(s.draft.emblem)} ${e(s.draft.name)}</h3><p>${e(s.draft.nick)} · Founding application fee paid: ${money(s,s.draft.fee??5000)}.</p><p>Hearing: <b>${due!=null?date(due):'Date pending'}${h?.hour?' at '+e(h.hour)+' local time':''}</b>${h?.ground?', '+e(h.ground):''}. Your application remains active if the window closes. Advance the calendar for the decision.</p><button data-life="go" data-v="day">Open calendar</button></section>${s.draft.identity?`<aside class="founder-preview founder-filed" aria-label="Filed club identity">${Studio().preview(s,s.faWorksheet,s.draft)}</aside>`:''}`;
  }
- const r=terms(s),window=foundingWindow(s),v=s.faWorksheet||{name:'',nick:'',emblem:W.emblems[0]},h=s.worldVersion&&hearing(s),rules=handbook(s);
+ const r=terms(s),window=foundingWindow(s),v=Studio().values(s,s.faWorksheet),h=s.worldVersion&&hearing(s),rules=handbook(s);
  const receipt=last&&!last.ok?`<p class="fa-receipt"><b>Last decision · ${date(last.day)}:</b> ${e(last.reason)} Your fee was refunded.${window.retry?' You can correct your application and use the extra hearing window before league filing opens.':' You can keep scouting or look for work while you prepare another application.'}</p>`:'';
+ const design=Studio().form(s,window.active,blockers(s,v,W.emblems).join(' ')||'Ready to submit.');
  const budget=`<p>Club savings: <b>${money(s,s.fund)}</b> / ${money(s,r.minimum)} required. Filing costs ${money(s,r.fee)}; ${money(s,r.reserve)} must stay with the club.</p>`;
  if(!window.active){
   const timing=window.closed?`The previous founding window closed on ${date(window.previousClose)}. Applications reopen on <b>${date(window.open)}</b> and close on ${date(window.close)}.`:`The next founding window opens on <b>${date(window.open)}</b> and closes on ${date(window.close)}.`;
-  return `${receipt}<section class="fa-window-status ${window.closed?'is-closed':'is-upcoming'}"><small>CLUB FOUNDING</small><h3>${window.closed?'Founding window closed':'Applications are not open yet'}</h3><p>${timing}</p><p>This window is separate from year-round licensing applications for existing clubs and from league entry.</p>${budget}${s.faWorksheet?.name?'<p>Your draft details are saved locally, but no application has been submitted and no fee has been charged.</p>':''}</section>${rules}<div class="cp-actions"><button data-life="go" data-v="finance">Review club savings</button><button data-life="go" data-v="scouting">Meet players</button><button data-life="go" data-v="jobs">Find work</button></div>`;
+  return `${receipt}<section class="fa-window-status ${window.closed?'is-closed':'is-upcoming'}"><small>CLUB FOUNDING</small><h3>${window.closed?'Founding window closed':'Applications are not open yet'}</h3><p>${timing}</p><p>This window is separate from year-round licensing applications for existing clubs and from league entry.</p>${budget}${s.faWorksheet?.name?'<p>Your draft details are saved locally, but no application has been submitted and no fee has been charged.</p>':''}</section>${design}${rules}<div class="cp-actions"><button data-life="go" data-v="finance">Review club savings</button><button data-life="go" data-v="scouting">Meet players</button><button data-life="go" data-v="jobs">Find work</button></div>`;
  }
- const issues=blockers(s,v,W.emblems);
- return `${receipt}<p class="fa-open-window"><b>Club-founding applications are open.</b> Submit by ${date(window.close)}. If filed today, the hearing is on ${date(h?.due??s.day+3)}${h?.hour?' at '+h.hour+' local time':''}. This window is separate from year-round licensing applications for existing clubs and from league entry.</p>${budget}${rules}<form id="faForm" class="life-form" novalidate><label>Club name<input name="name" required maxlength="48" value="${e(v.name)}"></label><label>Nickname<input name="nick" required maxlength="32" value="${e(v.nick)}"></label><label>Emblem<select name="emblem">${W.emblems.map(k=>`<option ${k===v.emblem?'selected':''}>${e(k)}</option>`).join('')}</select></label><p id="faStatus" role="status" tabindex="-1">${e(issues.join(' ')||'Ready to submit.')}</p><button type="submit" class="cc-btn" aria-describedby="faStatus">Submit founding application</button></form><button data-life="go" data-v="finance">Open finances</button>`;
+ return `${receipt}<p class="fa-open-window"><b>Club-founding applications are open.</b> Submit by ${date(window.close)}. If filed today, the hearing is on ${date(h?.due??s.day+3)}${h?.hour?' at '+h.hour+' local time':''}. This window is separate from year-round licensing applications for existing clubs and from league entry.</p>${budget}${design}${rules}<button data-life="go" data-v="finance">Open finances</button>`;
 }
 function entryStatus(s,entry){
  const W=g.TLManagerLife,date=W.date;

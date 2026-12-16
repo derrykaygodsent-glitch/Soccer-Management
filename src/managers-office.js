@@ -110,11 +110,11 @@
   }
   /* A club's arms: the crest generator draws heraldry from the name and colours, so the same
      club always wears the same shield. The glyph, when a club has one, becomes the charge. */
-  function crest(name, glyph) {
+  function crest(name, glyph, club) {
     const mark = glyph && String(glyph).length <= 2 ? String(glyph) : null;
     try {
       const C = g.TLClubCrest || require('./club-crest');
-      return `<span class="mof-crest" aria-hidden="true">${C.svg(name, mark ? { glyph: mark } : {})}</span>`;
+      return `<span class="mof-crest" aria-hidden="true">${C.svg(name, { ...(club?.identity ? C.clubOptions(club) : mark ? {glyph:mark} : {}), scope:'manager-office' })}</span>`;
     } catch {
       const h = hash(name), [base, ink, dark] = CREST[h % CREST.length];
       return `<span class="mof-crest"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="${base}" stroke="${ink}" stroke-opacity=".55" stroke-width="2.2"/><text x="32" y="42" text-anchor="middle" font-family="Barlow Condensed, Inter, sans-serif" font-weight="700" font-size="22" fill="${ink}">${esc(mark ? mark.toUpperCase() : initials(name))}</text></svg></span>`;
@@ -173,7 +173,7 @@
       <div class="mof-next-art" aria-hidden="true">${U().art ? U().art('floodlights') : ''}</div>
       <header class="mof-card-head"><span class="mof-chip">${ico('trophy')}</span><div><h2>Next Match</h2><p>${esc(comp)}${esc(round)} · ${home ? 'Home' : 'Away'}</p></div><button type="button" class="mof-primary" data-hc-open="tactics">Set the team</button></header>
       <div class="mof-versus">
-        <div class="mof-side">${crest(club.name, club.emblem)}<b>${esc(club.name)}</b></div>
+        <div class="mof-side">${crest(club.name, club.emblem, club)}<b>${esc(club.name)}</b></div>
         <span class="mof-vs">VS</span>
         <div class="mof-side">${crest(opponent)}<b>${esc(opponent)}</b></div>
       </div>
@@ -435,7 +435,7 @@
       if (pos) line = `${pos}${pos % 100 >= 11 && pos % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][pos % 10] || 'th'} in the league`;
     } catch { /* pre-season */ }
     return `<button type="button" class="mof-club-tile" data-hc-open="club">
-      <span class="mof-club-mark">${crest(club.name, club.emblem)}</span>
+      <span class="mof-club-mark">${crest(club.name, club.emblem, club)}</span>
       <span class="mof-club-text"><b>${esc(club.name)}</b><small>${esc(line)}</small></span>
     </button>`;
   }

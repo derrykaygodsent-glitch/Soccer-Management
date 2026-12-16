@@ -70,14 +70,17 @@
   function colours(s) {
     const name = s.club?.name || s.name || 'Club';
     const crest = safe(() => (g.TLClubCrest || require('./club-crest')), null);
+    const custom = crest?.clubOptions(s.club);
     const seeded = crest ? safe(() => crest.design(name), null) : null;
     return {
-      primary: s.club?.primary || seeded?.primary || '#c81d29',
-      secondary: s.club?.secondary || seeded?.secondary || '#f6eee3',
-      source: s.club?.primary ? 'chosen' : 'seeded',
+      primary: custom?.primary || seeded?.primary || '#c81d29',
+      secondary: custom?.secondary || seeded?.secondary || '#f6eee3',
+      source: custom?.primary ? 'chosen' : 'seeded',
     };
   }
   function kitOf(s, opts = {}) {
+    const custom = (g.TLFounderStudio || require('./founder-studio')).kit(s.club, opts.away ? 'away' : 'home');
+    if (custom) return custom;
     const c = colours(s);
     const crest = safe(() => (g.TLClubCrest || require('./club-crest')), null);
     if (!crest) return { shirt: c.primary, shorts: '#12100f', socks: '#12100f', trim: c.secondary, collar: c.secondary, number: '#f8f3e7' };
@@ -98,6 +101,7 @@
     </svg>`;
   }
   function kitCard(s) {
+    if (s.club?.identity) return `<section class="chb-card chb-kit"><header class="chb-card-head"><h3>${ico('shirt')}Registered strips</h3></header>${(g.TLFounderStudio || require('./founder-studio')).collection(s.club)}</section>`;
     const c = colours(s), k = kitOf(s);
     const pal = safe(() => (g.TLClubCrest || require('./club-crest')).PALETTE, []) || [];
     /* the first swatch is always the club's own pair, so a manager can hand the badge its colours
@@ -226,10 +230,9 @@
   }
 
   function crest(s, size) {
-    const c = colours(s);
     const name = s.club?.name || s.name || 'Club';
     let art;
-    try { art = (g.TLClubCrest || require('./club-crest')).svg(name, { ...(c.source === 'chosen' ? { primary: c.primary, secondary: c.secondary } : {}), compact: size !== 'lg' }); }
+    try { const C = g.TLClubCrest || require('./club-crest'); art = C.svg(name, { ...C.clubOptions(s.club), compact: size !== 'lg', scope: 'club-hub' }); }
     catch { art = `<b>${esc(initials(name))}</b>`; }
     return `<span class="chb-crest${size === 'lg' ? ' is-lg' : ''}" aria-hidden="true">${art}</span>`;
   }
@@ -254,7 +257,7 @@
         ${crest(s, 'lg')}
         <div class="chb-hero-text">
           <h2>${esc(ctx.club?.name || 'No club')}</h2>
-          <p class="chb-hero-meta">${esc(ctx.nation)}${ctx.club?.stadium ? ' · ' + esc(ctx.club.stadium) : ''}</p>
+          <p class="chb-hero-meta">${esc(ctx.nation)}${ctx.club?.identity?.town ? ' · ' + esc(ctx.club.identity.town) : ''}${(ctx.ground?.name || ctx.club?.stadium) ? ' · ' + esc(ctx.ground?.name || ctx.club.stadium) : ''}</p>
           <p class="chb-hero-sub">${esc(ctx.club?.nick || 'The first team')} · ${ctx.club?.founded ? 'Est. ' + esc(ctx.club.founded) : status}</p>
           <div class="chb-hero-chips">
             <span>${esc(ctx.row ? ordinal(ctx.row.rank) + ' in the league' : 'No table position')}</span>
@@ -341,7 +344,7 @@
     const shirt = (label, fill, ink) => `<figure class="chb-shirt"><svg viewBox="0 0 42 38" aria-hidden="true"><path d="m14 2-8 3-5 9 7 4 3-5-1 22q11 2 22 0l-1-22 3 5 7-4-5-9-8-3q-7 6-14 0Z" fill="${fill}" stroke="${ink}" stroke-width="1.1"/><path d="m15 2 6 6 6-6" fill="none" stroke="${ink}" stroke-width="1.1"/></svg><figcaption>${label}</figcaption></figure>`;
     return `<section class="chb-card chb-identity">
       ${cardHead('Kit & Identity', 'shirt', 'kitOffice')}
-      <div class="chb-shirts">${shirt('Home', c.primary, c.secondary)}${shirt('Away', c.secondary, c.primary)}</div>
+      ${ctx.club?.identity ? (g.TLFounderStudio || require('./founder-studio')).collection(ctx.club) : `<div class="chb-shirts">${shirt('Home', c.primary, c.secondary)}${shirt('Away', c.secondary, c.primary)}</div>`}
       <p class="chb-identity-line">${esc(ctx.club?.emblem || '◇')} ${esc(ctx.club?.nick || ctx.club?.name || '')}</p>
       <p class="chb-identity-note">${ctx.lists.length ? `${ctx.lists.length} ${ctx.lists.length === 1 ? 'list' : 'lists'} filed this season` : 'No match list filed yet'}</p>
     </section>`;

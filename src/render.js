@@ -13,6 +13,23 @@
   const mix = (a, b, t) => a + (b - a) * t;
   const surname = p => p.name.split(' ').pop();
   const paint = (ctx, x, y, r, fill) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = fill; ctx.fill(); };
+  // A thin treatment makes custom strips visible without hiding the marker number.
+  function trimMarker(ctx, x, y, r, strip) {
+    if (!strip || strip.pattern === 'solid') return;
+    ctx.save(); ctx.clip();
+    ctx.fillStyle = strip.trim;
+    ctx.globalAlpha = .85;
+    if (strip.pattern === 'hoops') {
+      for (const i of [-.73,.48]) ctx.fillRect(x-r,y+i*r,r*2,r*.23);
+    } else if (strip.pattern === 'stripes') {
+      for (const i of [-.72,.49]) ctx.fillRect(x+i*r,y-r,r*.23,r*2);
+    } else if (strip.pattern === 'halves') ctx.fillRect(x+r*.37,y-r,r,r*2);
+    else if (strip.pattern === 'sash') {
+      ctx.translate(x,y); ctx.rotate(.72); ctx.fillRect(-r,r*.40,r*2,r*.26);
+    }
+    ctx.restore();
+  }
+
 
   function round(ctx, x, y, w, h, radius) {
     const r = Math.min(radius, w / 2, h / 2);
@@ -398,6 +415,7 @@
           ctx.strokeStyle = selected ? '#defaaf' : '#d9e8c9b0'; ctx.lineWidth = 1.1; ctx.stroke();
         }
         paint(ctx, x, y, r, kit);
+        if (!keeper && !wall) trimMarker(ctx,x,y,r,club.strip);
         ctx.strokeStyle = '#f1f3e7eb'; ctx.lineWidth = wall ? .68 : Math.max(.75, Math.min(1.25, r * .145)); ctx.stroke();
         if (carded) {
           ctx.beginPath(); ctx.arc(x, y, r + 2.5, 0, TAU);

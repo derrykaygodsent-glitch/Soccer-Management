@@ -2,6 +2,12 @@
 
 A manager on **Start Your Own Club** can open **Club founding** before registering a club, compare destinations, and relocate. This does not require setting the destination as the manager's original country at character creation.
 
+## Design the club
+
+In **Club founding → Create your club**, choose the club name, nickname, home town and proposed ground name. Build a crest from shapes, backgrounds, symbols, initials and colours, then choose shirt, trim and shorts/socks colours and patterns for the home, away and third strips. The preview updates as you work and the career keeps a local draft even outside the filing window.
+
+Submitting freezes the design for the hearing. An approved club keeps it in the club profile, registration office and matches. The ground name carries onto a stadium lease or purchase, but choosing a name does not provide a venue. Paperwork, filing fees, the hearing and league entry still apply.
+
 ## The move
 
 1. Pick a destination. The quote gives the capital-to-capital route, household size, preparation time, and an itemised personal cost. It shows the total in both currencies.

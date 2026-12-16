@@ -60,6 +60,7 @@ function render(s, pool) {
   const register = Object.values(s.kitRegister || {}).flat().filter(r => r.club === s.club.name).sort((a, b) => b.day - a.day);
   return `<section class="kit-office">
     <header class="kit-band">${g.TLClubUI.art('dressing')}<div><small>Team administration</small><h2>Lists &amp; shirt numbers</h2><p>${e(s.club.name)} · ${y}/${y + 1} · ${cs.length} ${cs.length === 1 ? 'list' : 'lists'} · ${filed} shirts on file${missing ? ` · ${missing} ${missing === 1 ? 'player is' : 'players are'} off every list` : ''}</p></div></header>
+    ${s.club.identity?`<article class="org-agenda founder-registered"><h3>Registered strips</h3>${(g.TLFounderStudio || require('./founder-studio')).collection(s.club)}</article>`:''}
     <p class="kit-note">Shirt changes are saved as a draft as you go. Choose Review &amp; file list to make them official. Choose No shirt to leave a player off that list. If you don’t file, the office keeps existing numbers where possible and files a default list at the deadline.</p>
     <div class="kit-lists">${listCards}</div>
     <article class="kit-table-card">

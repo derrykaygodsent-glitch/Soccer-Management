@@ -79,7 +79,7 @@
   function crest(club) {
     try {
       const C = global.TLClubCrest || require('./club-crest');
-      return C.svg(club.name || club.short || club.id, { primary: club.primary, secondary: club.secondary });
+      return C.svg(club.name || club.short || club.id, { ...C.clubOptions(club), scope:'match-ui' });
     } catch {
       return `<svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="${club.primary || '#7d1b22'}"/></svg>`;
     }
@@ -152,15 +152,16 @@
     state.meta = Object.fromEntries(state.match.teams.flatMap(t => t.players.map(p => [p.id, p])));
     document.documentElement.style.setProperty('--home', home.primary);
     document.documentElement.style.setProperty('--away', away.primary);
-    text('fixtureTitle', home.stadium);
+    const venue = state.careerMatch && restored.venue || home.stadium;
+    text('fixtureTitle', venue);
     text('fixtureCompetition', config.competition || 'Friendly');
-    text('stadiumStamp', home.stadium);
+    text('stadiumStamp', venue);
     $('fixtureTeams').innerHTML = `${html(home.name)} <span>vs</span> ${html(away.name)}`;
     const own = team().club;
     text('nameH', home.short); text('nameA', away.short); text('teamTitle', own.name);
     const getCrest = c => club ? club.crest(c.id) : crest(c);
     $('badgeH').innerHTML = getCrest(home); $('badgeA').innerHTML = getCrest(away); $('lineupCrest').innerHTML=getCrest(own);
-    text('clubGroundLabel',`${home.stadium} · ${config.competition}`);
+    text('clubGroundLabel',`${venue} · ${config.competition}`);
     setSound(config.sound, false);
     setFeed(state.ready?'The players are in position. Kick off when you’re ready.':'Match restored. Press Resume when you’re ready.', null);
     $('clubWaiting').hidden=true;
@@ -272,7 +273,7 @@
       checkpoint(null,true);
       state.ready = false; state.paused = false; state.acc = 0;
       setSound(state.sound, true); A.whistle(false);
-      const event = { type: 'kickoff', minute: 1, team: 0, text: `We’re underway at ${m.teams[0].club.stadium}.`, key: true };
+      const event = { type: 'kickoff', minute: 1, team: 0, text: `We’re underway at ${m.venue || m.teams[0].club.stadium}.`, key: true };
       state.events.push(event); setFeed(event.text, event, 'Kick-off');
       startOpening();
     } else {

@@ -224,7 +224,10 @@
     if (lum(dark) > lum(light)) [dark, light] = [light, dark];
     /* the book's own pair (or a manager who happened to pick exactly it) is worn faithfully */
     const faithful = !!real && (!opts.primary || opts.primary === real[0]) && (!opts.secondary || opts.secondary === real[1]);
-    if (faithful) {
+    if (opts.custom) {
+      dark = primary;
+      light = contrast(primary, secondary) >= 3.2 ? secondary : inkOn(primary);
+    } else if (faithful) {
       /* A real club keeps its own colours, but a badge still has to read. Claret beside navy
          (Barcelona) or sky beside white (Lazio) keeps the field and swaps the ink for a neutral:
          a pale shield takes dark lettering, a deep one takes cream. */
@@ -236,20 +239,21 @@
       /* a washed-out pair reads as cardboard: give the light colour a little more life */
       if (Math.abs(rgb(light)[0] - rgb(light)[2]) < 12 && Math.abs(rgb(light)[1] - rgb(light)[2]) < 12) light = '#f7efdf';
     }
-    const shapeKey = opts.shape || (real && SHAPES[real[2]] && real[2]) || ['roundel', 'shield', 'shield', 'roundel', 'shield', 'pennant', 'roundel', 'shield', 'banner', 'shield'][(h >>> 3) % 10];
-    const pattern = (opts.pattern && PATTERNS[opts.pattern] && opts.pattern) || (real && PATTERNS[real[3]] && real[3]) || ['solid', 'solid', 'halvesV', 'quarters', 'hoops', 'stripes', 'solid', 'sash'][(h >>> 7) % 8];
+    const shapeKey = (Object.hasOwn(SHAPES, opts.shape) && opts.shape) || (real && SHAPES[real[2]] && real[2]) || ['roundel', 'shield', 'shield', 'roundel', 'shield', 'pennant', 'roundel', 'shield', 'banner', 'shield'][(h >>> 3) % 10];
+    const pattern = (Object.hasOwn(PATTERNS, opts.pattern) && opts.pattern) || (real && PATTERNS[real[3]] && real[3]) || ['solid', 'solid', 'halvesV', 'quarters', 'hoops', 'stripes', 'solid', 'sash'][(h >>> 7) % 8];
     const realMark = real && MARKS[real[4]] ? real[4] : null;
     const wantsMark = realMark ? true : ['shield', 'pennant', 'banner'].includes(shapeKey) ? (h >>> 11) % 10 < 5 : false;
-    const markKey = opts.glyph ? null : realMark || (!wantsMark ? null : ['star', 'ball', 'crescent'][(h >>> 13) % 3]);
+    const markKey = opts.mark === 'none' ? null : Object.hasOwn(MARKS, opts.mark) ? opts.mark : opts.glyph ? null : realMark || (!wantsMark ? null : ['star', 'ball', 'crescent'][(h >>> 13) % 3]);
     return {
       name: String(name || 'Club'),
       primary, secondary, dark, light,
-      field: dark, ink: light,
+      field: dark, ink: light, accent: opts.custom ? secondary : light,
       shape: shapeKey, pattern, mark: markKey, compact: !!opts.compact,
       monogram: monogram(name), ring: shortName(name),
       glyph: opts.glyph && String(opts.glyph).length <= 2 && [...String(opts.glyph)].every(ch => GLYPH_OK(ch)) ? String(opts.glyph).slice(0, 2).toUpperCase() : null,
       stars: Math.max(0, Math.min(5, Number(opts.stars) || 0)),
-      id: 'cb' + h.toString(36),
+      id: 'cb' + (opts.scope ? hash(name + ':' + opts.scope) : h).toString(36),
+      custom: !!opts.custom,
     };
   }
 
@@ -267,7 +271,7 @@
   function svg(name, opts = {}) {
     const d = design(name, opts);
     const shape = SHAPES[d.shape];
-    const paint = PATTERNS[d.pattern](d.light);
+    const paint = PATTERNS[d.pattern](d.accent);
     const rim = mix(d.dark, '#0b0709', 0.6);
     const letters = d.glyph || d.monogram;
     const boxes = [];
@@ -280,12 +284,14 @@
       boxes.push(`<circle cx="${x}" cy="${y}" r="${r - 1.2}" fill="none" stroke="${d.light}" stroke-opacity=".55" stroke-width="1.1"/>`);
       /* a compact badge drops the ring lettering: a league table may draw forty of them */
       if (d.ring.length >= 3 && !d.compact) boxes.push(ringWord(d.ring, ringInk, x, y, r - 4.3, 4.8, -152, -28));
-      boxes.push(`<circle cx="${x}" cy="${y}" r="${inner}" fill="${d.light}"/>`);
+      boxes.push(`<circle cx="${x}" cy="${y}" r="${inner}" fill="${d.custom && d.pattern !== 'solid' ? d.dark : d.light}"/>`);
       boxes.push(`<circle cx="${x}" cy="${y}" r="${inner}" fill="none" stroke="${d.dark}" stroke-width="1.5"/>`);
-      if (d.mark && !d.glyph && !d.compact) {
+      if (d.custom && d.pattern !== 'solid') boxes.push(`<g clip-path="url(#${d.id}-disc)">${PATTERNS[d.pattern](d.accent)}</g><circle cx="${x}" cy="${y}" r="${inner * .76}" fill="${d.light}"/>`);
+      if (d.mark && (d.custom || !d.glyph && !d.compact)) {
         /* the charge sits in the middle of the roundel; the club's letters ride the ring around it */
-        const size = inner * 1.55;
-        boxes.push(`<g transform="translate(${(x - size / 2).toFixed(2)} ${(y - size / 2 + 0.4).toFixed(2)}) scale(${(size / 24).toFixed(3)})">${MARKS[d.mark](d.field)}</g>`);
+        const size = inner * (d.custom ? 1.15 : 1.55);
+        boxes.push(`<g transform="translate(${(x - size / 2).toFixed(2)} ${(y - size / 2 + (d.custom ? -3 : 0.4)).toFixed(2)}) scale(${(size / 24).toFixed(3)})">${MARKS[d.mark](d.field)}</g>`);
+        if (d.custom) boxes.push(word(letters, d.field, x, y + 10, 6, 0.55));
       } else {
         boxes.push(word(letters, d.field, x, y + 0.4, inner * (letters.length > 1 ? 0.8 : 1.04), letters.length > 1 ? 0.8 : 0));
       }
@@ -297,7 +303,7 @@
       boxes.push(`<g clip-path="url(#${d.id})"><rect x="0" y="${band.y}" width="64" height="${band.h}" fill="${d.light}"/><rect x="0" y="${band.y}" width="64" height="1.6" fill="${d.dark}" fill-opacity=".55"/><rect x="0" y="${band.y + band.h - 1.6}" width="64" height="1.6" fill="${d.dark}" fill-opacity=".55"/></g>`);
       /* The charge sits on a light boss above the band, so it reads whether the field under it is
          solid, striped or halved: a castle on black-and-white stripes is a castle, not a gap. */
-      const markAbove = d.mark && !d.glyph && !d.compact;
+      const markAbove = d.mark && (d.custom || !d.glyph && !d.compact);
       if (markAbove) {
         const top = 4.6, room = band.y - top;
         const size = Math.max(9, Math.min(19, room)), cx = 32, cy = top + room / 2 + 0.2;
@@ -313,13 +319,20 @@
       ? Array.from({ length: d.stars }, (_, i) => `<g transform="translate(${(32 - d.stars * 4.2 + i * 8.4).toFixed(1)} 3.4) scale(0.34)">${MARKS.star(d.light)}</g>`).join('')
       : '';
     return `<svg class="tl-crest" viewBox="0 0 64 72" role="img" aria-hidden="true" focusable="false"><title>${esc(d.name)}</title>` +
-      `<defs><clipPath id="${d.id}"><path d="${shape.outer}"/></clipPath></defs>` +
+      `<defs><clipPath id="${d.id}"><path d="${shape.outer}"/></clipPath>${d.custom && shape.disc ? `<clipPath id="${d.id}-disc"><circle cx="${shape.disc.x}" cy="${shape.disc.y}" r="${shape.disc.inner}"/></clipPath>` : ''}</defs>` +
       boxes.join('') + stars + `</svg>`;
   }
 
   const badge = (name, opts = {}) => `<span class="tl-badge${opts.size ? ' is-' + opts.size : ''}" aria-hidden="true">${svg(name, opts)}</span>`;
 
-  const api = { svg, badge, design, kit, monogram, shortName, word, ringWord, hash, PALETTE, SHAPES, PATTERNS, MARKS, GLYPHS: G };
+  function clubOptions(club) {
+    const custom = club?.identity?.crest;
+    if (!custom) return {primary:club?.primary, secondary:club?.secondary};
+    const valid = v => typeof v === 'string' && /^#[\da-f]{6}$/i.test(v);
+    return { custom:true, shape:custom.shape, pattern:custom.pattern, mark:custom.mark || 'none', glyph:custom.initials,
+      primary:valid(custom.primary) ? custom.primary : undefined, secondary:valid(custom.secondary) ? custom.secondary : undefined };
+  }
+  const api = { clubOptions, svg, badge, design, kit, monogram, shortName, word, ringWord, hash, PALETTE, SHAPES, PATTERNS, MARKS, GLYPHS: G };
   g.TLClubCrest = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);
