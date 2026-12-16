@@ -38,7 +38,7 @@ const mediaFiles = {
   briefing: 'club-briefing.webp', dressing: 'club-dressing.webp', quayside: 'club-quayside.webp',
   supporters: 'club-supporters.webp', training: 'club-training.webp', silverware: 'club-silverware.webp',
   ground: 'open-ground.jpg', overlook: 'ambition-overlook.jpg', household: 'household.jpg',
-  officeDusk: 'office-dusk.jpg',
+  officeDusk: 'office-dusk.jpg', squadDynamics: 'squad-dynamics-dressing-room.webp',
   hero: 'world-hero.jpg', life: 'world-life.jpg', career: 'world-career.jpg', club: 'world-club.jpg',
   world: 'world-world.jpg', job: 'world-job.jpg', pitch: 'world-pitch.jpg', roads: 'world-roads.jpg',
   trophy: 'world-trophy.jpg'

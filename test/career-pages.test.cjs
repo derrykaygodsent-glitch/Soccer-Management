@@ -96,12 +96,39 @@ test('player development shows individual potential estimates, specific attribut
   a.equal(g.TLCareerDevelopment.ceiling(pool[1]),90);
   a.equal(g.TLCareerDevelopment.ceiling(pool[2]),75);
 });
-test('dynamics flags the unhappy player and knock, explains match impact, and shows talk cooldown', () => {
-  const html = g.TLDynamics.render(career, pool);
-  a.match(html, /Friction|unhappy|Knock/i);
-  a.match(html, /Cohesion/);
-  a.match(html,/Low morale can affect match readiness/);
+test('Dynamics separates morale from settling, puts mediation beside disagreements and leaves injuries to Medical', () => {
+  const state={...career,dressing:{...career.dressing,people:{...career.dressing.people,p4:{...career.dressing.people.p4,settled:42}}}};
+  const html = g.TLDynamics.render(state, pool);
+  a.equal((html.match(/class="sd-topic"/g)||[]).length,3);
+  a.match(html, /sd-topic">Unhappy/);
+  a.match(html, /sd-topic">Still settling in/);
+  a.match(html, /sd-topic">Friction/);
+  a.match(html, /Friction[\s\S]*?<button type="button" disabled>Mediate/);
   a.match(html,/Conversation follow-up available/);
+  a.match(html,/welcome\|p4\|/);
+  a.doesNotMatch(html, /Expected return|Sharpness|Condition/);
+});
+test('Dynamics says when there are no concerns and leaves player detail to its own view',()=>{
+  const state={...career,dressing:null};
+  const html=g.TLDynamics.render(state,pool);
+  a.match(html,/No morale or relationship concerns right now/);
+  a.doesNotMatch(html,/class="sd-concerns"/);
+  a.doesNotMatch(html,/data-life="roomTalk"/);
+});
+test('Dynamics hierarchy uses captaincy appointments and relationship filters do not change career data',()=>{
+  const state={...career,armband:['p2','p4','gone']}, original=JSON.stringify(state);
+  const hierarchy=g.TLDynamics.render(state,pool,false,{tab:'hierarchy'});
+  a.match(hierarchy,/aria-label="Squad leadership hierarchy"/);
+  a.match(hierarchy,/<details class="sd-squad-tier">/);
+  a.match(hierarchy,/<small>Captain<\/small><b>Haru Vale/);
+  a.match(hierarchy,/<small>Third in line<\/small><b>Not assigned/);
+  const relationships=g.TLDynamics.render(state,pool,false,{tab:'relationships',player:'p2'});
+  a.match(relationships,/value="p2" selected/);
+  a.match(relationships,/sd-topic">Friction/);
+  a.doesNotMatch(relationships,/sd-topic">Friends/);
+  const concerns=g.TLDynamics.render(state,pool,false,{tab:'concerns'});
+  a.match(concerns,/Player mood and settling/);
+  a.equal(JSON.stringify(state),original);
 });
 test('medical view gives return dates, distinguishes condition from injury, and lists medical staff only',()=>{
   const med={...career,dressing:{...career.dressing,people:{...career.dressing.people,p2:{...career.dressing.people.p2,fitness:64}}}};
