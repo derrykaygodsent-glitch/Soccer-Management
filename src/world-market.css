@@ -1,0 +1,38 @@
+/* Shared, searchable employment and purchase desks. */
+.world-market{container-type:inline-size;color:#faf2ed;background:#201b27;border:1px solid #9d82994d;border-radius:12px;padding:clamp(.7rem,2vw,1.15rem);margin:.9rem 0;min-width:0}
+.world-market :is(h3,h4,p){margin:0;line-height:1.35;overflow-wrap:anywhere}
+.world-market header{margin-bottom:.85rem}
+.world-market header h3{font-size:clamp(1.35rem,3vw,1.8rem);margin:.15rem 0 .3rem}
+.world-market small{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#f1c78e;font-weight:700}
+.world-market p{color:#ded0dd;font-size:.86rem}
+.world-market button:not([data-phone-toggle]){box-sizing:border-box;min-height:38px;max-width:100%;padding:.38rem .62rem;background:#ede0d2;color:#241927;border:1px solid #e0d4ca;border-radius:6px;font-size:.83rem;font-weight:750;overflow-wrap:anywhere;cursor:pointer}
+.world-market button:disabled{opacity:.5;cursor:default}
+.world-market a{color:#ffd5a1}
+.world-market :is(button,select,input,summary,a):focus-visible{outline:2px solid #ffdaad;outline-offset:2px}
+.wm-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:.55rem;margin:0 0 .75rem}
+.wm-controls label{display:grid;gap:.22rem;font-size:.8rem;font-weight:700;color:#f5ece8;min-width:0}
+.wm-controls :is(select,input){box-sizing:border-box;width:100%;min-width:0;min-height:40px;padding:.35rem .42rem;background:#332a3a;color:#fff7f2;border:1px solid #816f83;border-radius:6px;font:inherit;color-scheme:dark}
+.wm-controls input::placeholder{color:#dbcbdb}
+.world-market .wm-results{margin-bottom:.5rem;font-weight:700;color:#f8e1c6}
+.wm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.wm-card{display:grid;align-content:start;min-width:0;gap:.3rem;padding:.65rem;background:#312838;border:1px solid #ffffff22;border-radius:8px}
+.wm-card h4{font-size:1.02rem}
+.wm-card .wm-price{display:block;font-size:1.21rem;line-height:1.12;color:#fff2d8;overflow-wrap:anywhere}
+.wm-price span{font-size:.76rem;color:#ded0dd}
+.world-market details{margin:.15rem 0;color:#efe0eb}
+.world-market summary{cursor:pointer;font-size:.82rem;font-weight:700;line-height:1.25;padding:.2rem 0;color:#f1c78e}
+.world-market details p,.world-market details button{margin:.25rem 0}
+.world-market .wm-block{color:#e7c5bc;font-size:.78rem}
+.wm-pager{display:flex;align-items:center;justify-content:center;gap:.75rem;margin-top:.7rem;font-size:.85rem}
+.world-market .wm-method{font-size:.78rem;margin-top:.6rem}
+.wm-history{padding-top:.6rem;border-top:1px solid #ffffff22}
+.ast-market-link{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.75rem 0;color:#e6d3e4;font-size:.85rem}
+.wm-district .shift-grid{margin-top:.65rem}
+@container (max-width:780px){.wm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wm-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:440px){.wm-grid{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:290px){.wm-controls{grid-template-columns:minmax(0,1fr)}}
+.world-market .wm-quiet:not([data-phone-toggle]){background:#332a3a;color:#f5e8ec;border-color:#8f768b}
+.wm-post{background:#382e3e;border:1px solid #ab8b9f66;border-radius:8px;margin-bottom:.7rem;padding:.65rem}
+.wm-post p,.wm-post button{margin-top:.35rem}
+.wm-football-jump{display:inline-block;margin-top:.55rem;color:#ffe3bc;font-weight:700}
+#football-manager-jobs{scroll-margin-top:1rem}

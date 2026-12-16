@@ -67,6 +67,8 @@ function settle(s,event){
   s.lastPost={nation:t.to,club:null,day:s.day};
   delete s.faWorksheet;delete s.foundingPapers;delete s.faDecision;
   const d=s.districtLife;if(d){d.place='home';d.hour=8;d.energy=Math.min(d.energy??85,45);d.trust=0;d.contacts=[];d.done=[];d.streak=0;delete d.street;}
+  if(s.assetPortfolio){delete s.assetPortfolio.residence;delete s.assetPortfolio.vehicle;}
+  if(s.civilianWork){delete s.civilianWork.post;delete s.civilianWork.application;}
   if(s.familyLife){s.familyLife.home='studio';s.plans=s.plans.filter(p=>p.kind!=='homeRent');s.plans.push({kind:'homeRent',id:'studio',due:s.day+7});}
   if(s.enterprise?.post||s.enterprise?.stall){(s.formerLocalWork||=[]).push({nation:t.from,day:s.day,post:s.enterprise.post,stall:s.enterprise.stall});delete s.enterprise.post;delete s.enterprise.stall;note(s,'Your old local post and stall, if held, have closed. The income does not transfer to your new home.');}
   currency().set(t.to);

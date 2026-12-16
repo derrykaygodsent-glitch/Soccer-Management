@@ -6,6 +6,7 @@
 (function (g) {
   'use strict';
 
+  const Market = () => g.TLAssetMarket || require('./asset-market');
   const U = () => g.TLClubUI || {};
   const W = () => g.TLManagerLife || {};
   const esc = (v) => (U().esc ? U().esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
@@ -17,7 +18,7 @@
     if (!iso) return 'not dated';
     try { return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); } catch { return iso; }
   };
-  const TABS = [['overview', 'Overview'], ['properties', 'Properties'], ['vehicles', 'Vehicles'], ['businesses', 'Businesses'], ['investments', 'Investments'], ['club', 'Club Facilities'], ['other', 'Other Assets']];
+  const TABS = [['overview', 'Overview'], ['market', 'Marketplace'], ['properties', 'Properties'], ['vehicles', 'Vehicles'], ['businesses', 'Businesses'], ['investments', 'Investments'], ['club', 'Club Facilities'], ['other', 'Other Assets']];
   const COLOURS = { properties: '#3b82f6', vehicles: '#22c55e', businesses: '#f0b95a', investments: '#a855f7', other: '#7e8b96' };
 
   const PATHS = {
@@ -49,7 +50,7 @@
   const view = { tab: 'overview', pick: { properties: 0, vehicles: 0, businesses: 0, investments: 0 } };
   let shelf = { properties: 0, vehicles: 0, businesses: 0, investments: 0 };
   const set = (patch) => Object.assign(view, patch || {});
-  const reset = () => { view.tab = 'overview'; view.pick = { properties: 0, vehicles: 0, businesses: 0, investments: 0 }; };
+  const reset = () => { Market().reset(); view.tab = 'overview'; view.pick = { properties: 0, vehicles: 0, businesses: 0, investments: 0 }; };
 
   const iconOf = (group) => ({ properties: 'home', vehicles: 'car', businesses: 'building', investments: 'trend', other: 'key' }[group] || 'home');
 
@@ -61,7 +62,7 @@
     const car = nb.car || null;
     const rate = (n) => safe(() => g.TLFASeason.rate(s, s.profile.nation, n), n);
     const cash = Number(s.cash) || 0;
-    const homeText = safe(() => g.TLFamilyPaths.titles[FL.home], 'Home');
+    const homeText = Market().home(s)?.name || safe(() => g.TLFamilyPaths.titles[FL.home], 'Home');
 
     const properties = [];
     if (E.property) properties.push({ id: 'flat', name: 'A place of your own', place: s.profile.nation, status: 'Owned', value: 45000, art: 'household', note: `Bought ${shortDate(E.property.acquired)}` });
@@ -84,8 +85,15 @@
       businesses: businesses.reduce((a, x) => a + x.value, 0),
       investments: investments.reduce((a, x) => a + x.value, 0)
     };
-    const personalTotal = totals.properties + totals.vehicles + totals.businesses + totals.investments;
-    shelf = { properties: properties.length, vehicles: vehicles.length, businesses: businesses.length, investments: investments.length };
+    const bought = Market().holdings(s);
+    totals.other = 0;
+    for (const a of bought) if (Object.hasOwn(totals,a.group)) totals[a.group] += Market().value(a);
+    const personalTotal = Object.values(totals).reduce((sum,n)=>sum+n,0);
+    const marketArt={properties:'household',vehicles:'quayside',businesses:'market'};
+    const overviewAssets=Object.fromEntries(Object.entries(marketArt).map(([group,art])=>[group,bought.filter(a=>a.group===group).map(a=>({
+      name:a.name,place:a.nation,status:Market().activeVehicle(s)?.key===a.key?'In use':'Owned',value:Market().value(a),art,note:'Marketplace purchase'
+    }))]));
+    shelf = { properties: properties.length+overviewAssets.properties.length, vehicles: vehicles.length+overviewAssets.vehicles.length, businesses: businesses.length+overviewAssets.businesses.length, investments: investments.length };
 
     /* the club's own property and the value of the squad */
     const gov = (s.club && s.club.governance) || null;
@@ -102,17 +110,17 @@
     ] : [];
     const clubTotal = clubRows.reduce((a, x) => a + x.value, 0);
 
-    const propertyAdded = E.property && day - Number(E.property.acquired) <= 365 ? 45000 : 0;
-    const vehicleChange = car ? rate(2800) - rate(4800) : 0;
-    const businessProfit = Number(E.venture && E.venture.paid) || 0 + (Number(E.stall && E.stall.paid) || 0);
-    const investmentReturn = (Number(E.lastInterest) || 0) + (Number(E.lastShares) || 0);
+    const propertyAdded = (E.property && day - Number(E.property.acquired) <= 365 ? 45000 : 0)+bought.filter(a=>a.group==='properties'&&day-a.day<=365).reduce((n,a)=>n+a.cost,0);
+    const vehicleChange=(car?rate(2800)-rate(4800):0)+bought.filter(a=>a.group==='vehicles').reduce((n,a)=>n+Market().value(a)-a.cost,0);
+    const businessProfit = (Number(E.venture?.paid)||0)+(Number(E.stall?.paid)||0)+bought.reduce((n,a)=>n+(a.earned||0),0);
+    const investmentReturn = (Number(E.lastInterest) || 0) + (Number(E.lastShares) || 0)+(s.assetPortfolio?.billProfit||0);
     const personalDelta = propertyAdded + vehicleChange + businessProfit + investmentReturn;
     const clubDelta = gateNet + sponsorRevenue;
 
     const performance = [
       { id: 'property', label: 'Property added this season', value: propertyAdded, icon: 'home', note: propertyAdded ? 'A completed purchase in this career' : 'No property bought this season' },
-      { id: 'vehicle', label: 'Vehicle value change', value: vehicleChange, icon: 'car', note: car ? 'Resale price against the purchase price' : 'No vehicle in the household' },
-      { id: 'business', label: 'Business profit to date', value: businessProfit, icon: 'building', note: businessProfit ? 'Weekly takings already paid into the wallet' : 'No business has traded yet' },
+      { id: 'vehicle', label: 'Vehicle value change', value: vehicleChange, icon: 'car', note: totals.vehicles ? 'Resale price against the purchase price' : 'No vehicle in the household' },
+      { id: 'business', label: 'Business payouts to date', value: businessProfit, icon: 'building', note: businessProfit ? 'Weekly takings already paid into the wallet' : 'No business has traded yet' },
       { id: 'invest', label: 'Investment return to date', value: investmentReturn, icon: 'trend', note: investmentReturn ? 'Interest already paid into the wallet' : 'No investment has matured yet' }
     ];
 
@@ -127,7 +135,7 @@
 
     return {
       day, cash, clubName: (s.club && s.club.name) || 'No club yet',
-      properties, vehicles, businesses, investments, totals, personalTotal,
+      properties, vehicles, businesses, investments, totals, personalTotal, bought, overviewAssets,
       personalDelta, clubDelta, clubRows, clubTotal,
       clubCash: Number(s.fund) || 0,
       venue, gates, gateNet, sponsor,
@@ -178,7 +186,7 @@
   </header>`;
 
   function groupCard(ctx, group) {
-    const items = ctx[group] || [];
+    const items = [...(ctx[group] || []), ...ctx.overviewAssets[group]];
     const label = { properties: 'My Properties', vehicles: 'My Vehicles', businesses: 'My Businesses' }[group];
     const index = Math.min(view.pick[group] || 0, Math.max(0, items.length - 1));
     const item = items[index];
@@ -320,16 +328,17 @@
 
   function propertiesRoom(s, ctx) {
     const buying = ctx.properties.some((p) => p.id === 'build');
+    const np=ctx.properties.length+ctx.bought.filter(a=>a.group==='properties').length;
     return `<div class="ast-room">
       <div class="ast-room-main">
         <article class="ast-card">
           ${head('Your property', 'home')}
           <div class="ast-money-row">
-            <div><b class="ast-huge">${money(ctx.totals.properties)}</b><small>${ctx.properties.length} ${ctx.properties.length === 1 ? 'property' : 'properties'} held</small></div>
+            <div><b class="ast-huge">${money(ctx.totals.properties)}</b><small>${np} ${np === 1 ? 'property' : 'properties'} held</small></div>
             <div class="ast-home-state">${chip(`Home: ${esc(ctx.household.home)}`)}</div>
           </div>
-          ${assetGrid(ctx.properties, 'No property is in your name yet. The household address is rented or borrowed.')}
-          <p class="ast-note">Property is valued at what it cost to buy or build. The family home and a separate place of your own are both counted.</p>
+          ${assetGrid(ctx.properties, ctx.bought.some(a=>a.group==='properties') ? 'Marketplace properties are shown below.' : 'No property is in your name yet. The household address is rented or borrowed.')}
+          <p class="ast-note">Legacy property uses purchase or construction cost. Marketplace holdings use estimated resale value.</p>
         </article>
         <article class="ast-card">
           ${head('Buy or build', 'key')}
@@ -371,7 +380,7 @@
         <article class="ast-card">
           ${head('The household vehicle', 'car')}
           <div class="ast-money-row">
-            <div><b class="ast-huge">${money(ctx.totals.vehicles)}</b><small>${car ? 'Resale value today' : 'No vehicle owned'}</small></div>
+            <div><b class="ast-huge">${money(ctx.totals.vehicles)}</b><small>${ctx.totals.vehicles?'Vehicle assets today':'No vehicle owned'}</small></div>
             ${car ? chip(car.status, 'good') : ''}
           </div>
           ${car ? `<div class="ast-vehicle">
@@ -388,10 +397,10 @@
         </article>
         <article class="ast-card">
           ${head('Buy a vehicle', 'car')}
-          ${car ? `<p class="ast-none">The household already has a car. Sell the current one before buying another.</p>` : `<div class="ast-buy is-one">
+          ${car ? `<p class="ast-none">One district hatchback is available here. Use the marketplace to buy additional vehicles.</p>` : `<div class="ast-buy is-one">
             <article class="ast-buy-item"><h4>Used hatchback</h4><p>Reliable, unglamorous and paid for in one go. Resale value falls as soon as you drive it away.</p><button type="button" class="ast-price" data-life="neighbourChoice" data-v="buyCar"${s.cash < ctx.fixed.carCost ? ' disabled title="Not enough in your wallet"' : ''}>${money(ctx.fixed.carCost)}</button>${s.cash < ctx.fixed.carCost ? '<small class="ast-off">Not enough in your wallet</small>' : ''}</article>
           </div>`}
-          <p class="ast-note">Travel by bus costs a fare and time. Driving costs fuel money but saves an hour and two energy on every trip.</p>
+          <p class="ast-note">Cars and scooters use fuel. Bicycles have no fare but use energy. Activate a marketplace vehicle below.</p>
         </article>
       </div>
       <aside class="ast-room-side">
@@ -581,7 +590,7 @@
 
   function render(s) {
     const ctx = read(s);
-    const body = view.tab === 'properties' ? propertiesRoom(s, ctx)
+    const body = view.tab === 'market' ? Market().render(s) : view.tab === 'properties' ? propertiesRoom(s, ctx)
       : view.tab === 'vehicles' ? vehiclesRoom(s, ctx)
         : view.tab === 'businesses' ? businessesRoom(s, ctx)
           : view.tab === 'investments' ? investmentsRoom(s, ctx)
@@ -589,9 +598,13 @@
               : view.tab === 'other' ? otherRoom(s, ctx)
                 : overview(ctx);
     const tabs = TABS.map(([id, label]) => `<button type="button" data-ast-tab="${id}" aria-pressed="${view.tab === id}" aria-current="${view.tab === id ? 'page' : 'false'}">${esc(label)}</button>`).join('');
+    const marketGroup = TABS.some(([id])=>id===view.tab) && !['overview','market','club'].includes(view.tab) ? view.tab : '';
+    const buyLink = view.tab==='market'||view.tab==='club' ? '' : `<div class="ast-market-link"><button type="button" class="ast-btn" data-ast-shop="${marketGroup||'properties'}">${marketGroup?'Shop '+esc(TABS.find(([id])=>id===marketGroup)[1].toLowerCase()):'Browse the marketplace'}</button><span>${ctx.bought.length} marketplace purchases held</span></div>`;
+    const owned = view.tab==='club'||view.tab==='overview'?'':Market().owned(s,marketGroup);
+    const np=ctx.properties.length+ctx.bought.filter(a=>a.group==='properties').length;
     const chips = [
       `${ico('chart')}${money(ctx.personalTotal)} personal`,
-      `${ico('home')}${ctx.properties.length} ${ctx.properties.length === 1 ? 'property' : 'properties'}`,
+      `${ico('home')}${np} ${np === 1 ? 'property' : 'properties'}`,
       `${ico('shield')}${money(ctx.clubTotal)} club assets`
     ].join('');
     return `<section class="ast" aria-label="Assets">
@@ -602,13 +615,15 @@
           <div class="ast-chips">${chips}</div>
           <nav class="ast-tabs" aria-label="Asset sections">${tabs}</nav>
         </header>
-        ${body}
+        ${buyLink}${body}${owned}
       </div>
     </section>`;
   }
 
   function bind(root, change, draw) {
     root.addEventListener('click', (ev) => {
+      const shop=ev.target.closest?.('[data-ast-shop]');
+      if(shop){Market().select(shop.dataset.astShop);view.tab='market';draw();return;}
       const t = ev.target.closest && ev.target.closest('[data-ast-tab]');
       if (t) { view.tab = t.dataset.astTab; draw(); return; }
       const c = ev.target.closest && ev.target.closest('[data-ast-cycle]');

@@ -52,19 +52,23 @@
   const convert = (n, nation) => Math.round(Math.abs(Number(n) || 0) * row(nation).rate) * (n < 0 ? -1 : 1);
   /* A whole amount in the country's money, grouped, with no symbol. */
   const number = (n, nation) => group.format(Math.abs(convert(n, nation)));
-  /* The money itself, in the country's own shape: £1,200 · GH¢18,420 · 6,420 zł. */
+  /* Display a value already denominated in the local currency, including precise wages. */
+  const decimal = new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function local(n, nation, digits=0) {
+    if (!Number.isFinite(n)) return '·';
+    const r=row(nation), body=(digits===2&&r.code!=='JPY'?decimal:group).format(Math.abs(n));
+    const text=r.after?`${body} ${r.symbol}`:r.space?`${r.symbol} ${body}`:`${r.symbol}${body}`;
+    return (n<0?'−':'')+text;
+  }
   function format(n, nation) {
-    if (!Number.isSafeInteger(n)) return '·';
-    const r = row(nation), body = number(n, nation);
-    const text = r.after ? `${body} ${r.symbol}` : r.space ? `${r.symbol} ${body}` : `${r.symbol}${body}`;
-    return (n < 0 ? '−' : '') + text;
+    return Number.isSafeInteger(n) ? local(convert(n,nation),nation) : '·';
   }
   const symbol = (nation) => row(nation).symbol;
   const code = (nation) => row(nation).code;
   const name = (nation) => row(nation).name;
   const rate = (nation) => row(nation).rate;
   const api = {
-    format, number, convert, symbol, code, name, rate, set, get, nationOf,
+    format, local, number, convert, symbol, code, name, rate, set, get, nationOf,
     table: MONEY, nations: Object.keys(MONEY), fallback: FALLBACK, read: '25 November 2026',
   };
   g.TLCurrency = api;
