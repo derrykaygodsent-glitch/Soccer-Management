@@ -68,6 +68,7 @@ if ((url || key) && (!/^https:\/\/[a-z0-9.-]+$/i.test(url) || !/^sb_publishable_
 const engine = require('node:crypto').createHash('sha256').update(files.slice(0,files.indexOf('ui.js')).map(read).join('\n')).digest('hex');
 const js = files.map(name => `/* ===== ${name} ===== */\n${read(name)}`).join('\n;\n')
   .replace('/* @WORLD_PLAYERS@ */ null', () => read('world-players.json'))
+  .replace('/* @VERIFIED_SQUADS@ */ null', () => read('data/verified-squads.json'))
   .replace('/* @WORLD_VERSION@ */ null', () => read('world-version.json'))
   .replace('/* @CLOUD@ */ {}', () => JSON.stringify({url,key,engine}))
   .replace('/* @HOME_PORTRAITS@ */ {}', () => JSON.stringify(portraits))

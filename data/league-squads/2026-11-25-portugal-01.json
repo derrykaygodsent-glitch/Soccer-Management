@@ -1,0 +1,331 @@
+{
+  "edition": "2026-11-25-liga-portugal-01",
+  "checked": "2026-11-25",
+  "method": "liga-portugal",
+  "notes": [
+    "Opening batch: four of 18 Portugal atlas slots. Matchday 11 corroborates selected players, not every player in live squad listings. The 25 November cutoff applies to dated evidence; these are not frozen registrations.",
+    "First-team lists and match evidence take precedence over reserve and stale rows. Ages use identifiable birthdates where available; no injury information is imported.",
+    "Transfermarkt estimates are dated references, not completed fees; article prose figures take precedence over live price widgets."
+  ],
+  "clubs": [
+    {
+      "clubId": "POR-benfica",
+      "url": "https://www.fotmob.com/teams/9772/squad/benfica",
+      "matchSheet": "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/11/08/futebol-cronica-estrela-da-amadora-benfica-11-jornada-liga-betclic",
+      "matchDate": "2026-11-08",
+      "leagueMatch": "https://www.ligaportugal.pt/news/29039/media-kits-jornada-11-da-liga-portugal-betclic",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "groups": {
+        "Goalkeepers": "Anatoliy Trubin|1|25|Ukraine\nSamuel Soares|24|24|Portugal\nDiogo Ferreira|50|19|Portugal",
+        "Defenders": "Clément Lenglet|2|31|France\nAlessandro Circati|3|23|Australia\nAlexander Bah|6|28|Denmark\nSamuel Dahl|26|23|Sweden\nGabriel Índio|33|18|Brazil\nSouffian El Karouani|34|26|Morocco\nTomás Araújo|44|24|Portugal\nDaniel Banjaqui|58|18|Portugal\nJosé Neto|62|18|Portugal",
+        "Midfielders": "Enzo Barrenechea|5|25|Argentina\nFredrik Aursnes|8|30|Norway\nGeorgiy Sudakov|10|24|Ukraine\nJakub Kamiński|13|24|Poland\nManu Silva|16|25|Portugal\nLeandro Barreiro|18|26|Luxembourg\nClaudio Echeverri|30|20|Argentina\nJoão Palhinha|36|31|Portugal",
+        "Forwards": "Dodi Lukébakio|11|29|Belgium\nVangelis Pavlidis|14|28|Greece\nAndreas Schjelderup|21|22|Norway\nJhon Durán|22|22|Colombia\nGianluca Prestianni|25|20|Argentina\nRafa Silva|27|33|Portugal\nAnísio Cabral|72|18|Portugal"
+      },
+      "positions": {
+        "anatoliy-trubin": "GK",
+        "samuel-soares": "GK",
+        "diogo-ferreira": "GK",
+        "clement-lenglet": "DC",
+        "alessandro-circati": "DC",
+        "alexander-bah": "FB",
+        "samuel-dahl": "FB",
+        "gabriel-indio": "DC",
+        "souffian-el-karouani": "FB",
+        "tomas-araujo": "DC",
+        "daniel-banjaqui": "FB",
+        "jose-neto": "FB",
+        "enzo-barrenechea": "DM",
+        "fredrik-aursnes": "DM",
+        "georgiy-sudakov": "AM",
+        "jakub-kaminski": "AM",
+        "manu-silva": "DM",
+        "leandro-barreiro": "DM",
+        "claudio-echeverri": "AM",
+        "joao-palhinha": "DM",
+        "dodi-lukebakio": "W",
+        "vangelis-pavlidis": "ST",
+        "andreas-schjelderup": "W",
+        "jhon-duran": "ST",
+        "gianluca-prestianni": "W",
+        "rafa-silva": "W",
+        "anisio-cabral": "ST"
+      },
+      "publicValues": [
+        {
+          "player": "Anatoliy Trubin",
+          "eur": 20000000,
+          "url": "https://www.transfermarkt.com/liga-portugal-market-values-samu-drops-again-prestianni-doubles-his-market-value/view/news/487931",
+          "asOf": "2026-09-29"
+        },
+        {
+          "player": "Gianluca Prestianni",
+          "eur": 40000000,
+          "url": "https://www.transfermarkt.com/liga-portugal-market-values-samu-drops-again-prestianni-doubles-his-market-value/view/news/487931",
+          "asOf": "2026-09-29"
+        }
+      ],
+      "officialSquad": "https://www.slbenfica.pt/en-US/Futebol/plantel-principal",
+      "competition": "Liga Portugal Betclic",
+      "supplements": {
+        "Diogo Ferreira": "https://www.slbenfica.pt/en-us/futebol/plantel-principal/ferreira-diogo"
+      }
+    },
+    {
+      "clubId": "POR-porto",
+      "url": "https://www.fotmob.com/teams/9773/squad/fc-porto",
+      "matchSheet": "https://www.fcporto.pt/pt/noticias/20261108-pt-os-onze-dragoes-de-inicio-em-guimaraes",
+      "matchDate": "2026-11-08",
+      "leagueMatch": "https://www.ligaportugal.pt/news/29039/media-kits-jornada-11-da-liga-portugal-betclic",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "groups": {
+        "Goalkeepers": "Cláudio Ramos|14|35|Portugal\nJoão Costa|24|30|Portugal\nJoão Afonso|50|19|Portugal\nDiogo Costa|99|27|Portugal",
+        "Defenders": "Jakub Kiwior|4|26|Poland\nJan Bednarek|5|30|Poland\nChris Smalling|6|37|England\nZaidu Sanusi|12|29|Nigeria\nNehuén Pérez|18|26|Argentina\nAlberto Costa|20|23|Portugal\nDominik Prpić|21|22|Croatia\nSouza|33|20|Brazil\nMartim Fernandes|52|20|Portugal\nFrancisco Moura|74|27|Portugal",
+        "Midfielders": "Victor Froholdt|8|20|Denmark\nGabri Veiga|10|24|Spain\nPablo Rosario|13|29|Dominican Republic\nVasco Sousa|15|23|Portugal\nHwang In-beom|16|30|South Korea\nAlan Varela|22|25|Argentina\nGabriel Mec|37|18|Brazil\nSeko Fofana|42|31|Ivory Coast\nMateus Mide|89|18|Portugal",
+        "Forwards": "William Gomes|7|20|Brazil\nSamu Aghehowa|9|22|Spain\nPepê|11|29|Brazil\nBorja Sainz|17|25|Spain\nAndré Silva|19|31|Portugal\nSantiago Giménez|29|25|Mexico\nOskar Pietuszewski|77|18|Poland"
+      },
+      "positions": {
+        "claudio-ramos": "GK",
+        "joao-costa": "GK",
+        "joao-afonso": "GK",
+        "diogo-costa": "GK",
+        "jakub-kiwior": "DC",
+        "jan-bednarek": "DC",
+        "chris-smalling": "DC",
+        "zaidu-sanusi": "FB",
+        "nehuen-perez": "DC",
+        "alberto-costa": "FB",
+        "dominik-prpic": "DC",
+        "souza": "WB",
+        "martim-fernandes": "FB",
+        "francisco-moura": "FB",
+        "victor-froholdt": "CM",
+        "gabri-veiga": "CM",
+        "pablo-rosario": "CM",
+        "vasco-sousa": "AM",
+        "hwang-in-beom": "DM",
+        "alan-varela": "DM",
+        "gabriel-mec": "AM",
+        "seko-fofana": "CM",
+        "william-gomes": "W",
+        "samu-aghehowa": "ST",
+        "pepe": "W",
+        "borja-sainz": "W",
+        "andre-silva": "ST",
+        "santiago-gimenez": "ST",
+        "oskar-pietuszewski": "W",
+        "mateus-mide": "AM"
+      },
+      "publicValues": [
+        {
+          "player": "Samu Aghehowa",
+          "eur": 40000000,
+          "url": "https://www.transfermarkt.com/liga-portugal-market-values-samu-drops-again-prestianni-doubles-his-market-value/view/news/487931",
+          "asOf": "2026-09-29"
+        }
+      ],
+      "officialSquad": "https://www.fcporto.pt/pt/noticias/20260725-pt-os-numeros-das-camisolas-para-2026-27",
+      "competition": "Liga Portugal Betclic",
+      "supplements": {
+        "Chris Smalling": "https://www.fcporto.pt/pt/noticias/20260930-pt-conheco-a-historia-deste-clube-sei-que-e-tudo-sobre-ganhar",
+        "Souza": "https://www.fcporto.pt/pt/noticias/20261028-pt-o-onze-portista-para-a-estreia-na-taca-da-liga",
+        "Gabriel Mec": "https://www.fcporto.pt/pt/noticias/20261028-pt-o-onze-portista-para-a-estreia-na-taca-da-liga",
+        "Seko Fofana": "https://www.fcporto.pt/pt/noticias/20260826-pt-seko-fofana-de-volta-ao-fc-porto",
+        "Mateus Mide": "https://www.fcporto.pt/pt/noticias/20261028-pt-o-onze-portista-para-a-estreia-na-taca-da-liga"
+      }
+    },
+    {
+      "clubId": "POR-sporting-cp",
+      "url": "https://www.fotmob.com/teams/9768/squad/sporting-cp",
+      "matchSheet": "https://www.zerozero.pt/jogo/2026-11-07-sporting-moreirense/12278197",
+      "matchDate": "2026-11-07",
+      "leagueMatch": "https://www.ligaportugal.pt/news/29039/media-kits-jornada-11-da-liga-portugal-betclic",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "groups": {
+        "Goalkeepers": "Rui Silva|1|32|Portugal\nKaique Pereira|30|23|Brazil\nDiego Callai|41|22|Italy\nFrancisco Silva|99|21|Portugal",
+        "Defenders": "Zeno Debast|6|23|Belgium\nNuno Santos|11|31|Portugal\nGeorgios Vagiannidis|13|25|Greece\nMoncef Zekri|18|18|Morocco\nMaxi Araújo|20|26|Uruguay\nIván Fresneda|22|22|Spain\nGonçalo Inácio|25|25|Portugal\nRodrigo Dias|50|21|Portugal\nIbrahima Ba|55|21|Senegal\nSalvador Blopa|70|19|Portugal\nEduardo Quaresma|72|24|Portugal\nEduardo Felicíssimo|73|19|Portugal",
+        "Midfielders": "Silas Andersen|4|22|Denmark\nSergi Altimira|5|25|Spain\nJoão Simões|8|19|Portugal\nRodrigo Zalazar|17|27|Uruguay\nPedro Lima|21|23|Brazil\nIssa Doumbia|77|23|Italy",
+        "Forwards": "Fotis Ioannidis|7|26|Greece\nRafael Nel|9|21|Portugal\nGeny Catamo|10|25|Mozambique\nNestory Irankunda|19|20|Australia\nJesse Derry|28|19|England\nLuís Guilherme|31|20|Brazil\nFlávio Gonçalves|58|19|Portugal\nRodrigo Rodrigues|76|18|Portugal\nLuis Suárez|97|28|Colombia"
+      },
+      "positions": {
+        "rui-silva": "GK",
+        "kaique-pereira": "GK",
+        "diego-callai": "GK",
+        "francisco-silva": "GK",
+        "zeno-debast": "DC",
+        "nuno-santos": "FB",
+        "georgios-vagiannidis": "FB",
+        "moncef-zekri": "FB",
+        "maxi-araujo": "FB",
+        "ivan-fresneda": "FB",
+        "goncalo-inacio": "DC",
+        "rodrigo-dias": "FB",
+        "ibrahima-ba": "DC",
+        "salvador-blopa": "FB",
+        "eduardo-quaresma": "DC",
+        "eduardo-felicissimo": "DC",
+        "silas-andersen": "DM",
+        "sergi-altimira": "DM",
+        "joao-simoes": "DM",
+        "rodrigo-zalazar": "AM",
+        "pedro-lima": "CM",
+        "issa-doumbia": "CM",
+        "fotis-ioannidis": "ST",
+        "rafael-nel": "ST",
+        "geny-catamo": "W",
+        "nestory-irankunda": "W",
+        "jesse-derry": "W",
+        "luis-guilherme": "W",
+        "flavio-goncalves": "W",
+        "rodrigo-rodrigues": "W",
+        "luis-suarez": "ST"
+      },
+      "publicValues": [
+        {
+          "player": "Gonçalo Inácio",
+          "eur": 35000000,
+          "url": "https://www.transfermarkt.com/liga-portugal-market-values-samu-drops-again-prestianni-doubles-his-market-value/view/news/487931",
+          "asOf": "2026-09-29"
+        },
+        {
+          "player": "Geny Catamo",
+          "eur": 35000000,
+          "url": "https://www.transfermarkt.com/liga-portugal-market-values-samu-drops-again-prestianni-doubles-his-market-value/view/news/487931",
+          "asOf": "2026-09-29"
+        },
+        {
+          "player": "Flávio Gonçalves",
+          "eur": 15000000,
+          "url": "https://www.transfermarkt.com/liga-portugal-market-values-samu-drops-again-prestianni-doubles-his-market-value/view/news/487931",
+          "asOf": "2026-09-29"
+        }
+      ],
+      "officialSquad": "https://www.sporting.pt/en/football/main-team/squad",
+      "competition": "Liga Portugal Betclic",
+      "supplements": {
+        "Francisco Silva": "https://www.uefa.com/uefachampionsleague/clubs/players/250169894--francisco-silva/",
+        "Pedro Lima": "https://www.sporting.pt/en/news/football/main-team/2026-05-28/sporting-cp-sign-pedro-lima"
+      }
+    },
+    {
+      "clubId": "POR-braga",
+      "url": "https://www.fotmob.com/teams/10264/squad/braga",
+      "matchSheet": "https://scbraga.pt/pt/events/rio-ave-fc-vs-sc-braga-/summary/statistics",
+      "matchDate": "2026-11-08",
+      "leagueMatch": "https://www.ligaportugal.pt/news/29039/media-kits-jornada-11-da-liga-portugal-betclic",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "groups": {
+        "Goalkeepers": "Tiago Sá|12|31|Portugal\nBernardo Fontes|31|24|Brazil\nJoão Carvalho|78|22|Portugal",
+        "Defenders": "Víctor Gómez|2|26|Spain\nSikou Niakaté|4|27|Mali\nDiogo Travassos|7|22|Portugal\nGustaf Lagerbielke|14|26|Sweden\nSergio Barcia|22|25|Spain\nBright Arrey-Mbi|26|23|Germany\nAdrian Barišić|37|25|Bosnia and Herzegovina\nAdrian Bajrami|44|24|Switzerland",
+        "Midfielders": "Vítor Carvalho|6|29|Brazil\nJoão Moutinho|8|40|Portugal\nTomás Marqués|16|20|Spain\nDenis Huseinbašić|23|25|Bosnia and Herzegovina\nJean-Baptiste Gorby|29|24|France\nDemir Tıknaz|34|22|Turkey\nDiego Rodrigues|50|21|Portugal",
+        "Forwards": "Fran Navarro|9|28|Spain\nPau Víctor|10|24|Spain\nGabriel Silva|11|24|Brazil\nJovan Milošević|17|21|Serbia\nJonas Wind|19|27|Denmark\nMário Dorgeles|20|22|Ivory Coast\nRicardo Horta|21|32|Portugal\nGabri Martínez|77|23|Spain\nFlinto Costa|98|19|Portugal\nJoão Aragão|72|18|Portugal"
+      },
+      "positions": {
+        "tiago-sa": "GK",
+        "bernardo-fontes": "GK",
+        "victor-gomez": "WB",
+        "sikou-niakate": "DC",
+        "diogo-travassos": "WB",
+        "gustaf-lagerbielke": "DC",
+        "sergio-barcia": "DC",
+        "bright-arrey-mbi": "DC",
+        "adrian-barisic": "DC",
+        "adrian-bajrami": "DC",
+        "vitor-carvalho": "DM",
+        "joao-moutinho": "CM",
+        "tomas-marques": "CM",
+        "denis-huseinbasic": "CM",
+        "jean-baptiste-gorby": "CM",
+        "demir-t-knaz": "DM",
+        "diego-rodrigues": "CM",
+        "joao-aragao": "W",
+        "fran-navarro": "ST",
+        "pau-victor": "ST",
+        "gabriel-silva": "W",
+        "jovan-milosevic": "ST",
+        "jonas-wind": "ST",
+        "mario-dorgeles": "W",
+        "ricardo-horta": "W",
+        "gabri-martinez": "W",
+        "flinto-costa": "W",
+        "joao-carvalho": "GK"
+      },
+      "publicValues": [
+        {
+          "player": "Ricardo Horta",
+          "eur": 9000000,
+          "url": "https://www.transfermarkt.com/ricardo-horta/profil/spieler/261927",
+          "asOf": "2026-05-28"
+        }
+      ],
+      "competition": "Liga Portugal Betclic",
+      "supplements": {
+        "João Carvalho": "https://www.fotmob.com/players/1633013/joao-carvalho",
+        "Flinto Costa": "https://www.abola.pt/futebol/jogo/rio-ave-sc-braga-11216343/liveblog"
+      }
+    }
+  ],
+  "loanMoves": [
+    {
+      "player": "Claudio Echeverri",
+      "fromClubId": "ENG-manchester-city",
+      "toClubId": "POR-benfica",
+      "url": "https://www.slbenfica.pt/en-us/agora/noticias/2026/09/02/futebol-benfica-echeverri-reforco-contratacao",
+      "asOf": "2026-09-02"
+    }
+  ],
+  "baselineMoves": [
+    {
+      "player": "João Moutinho",
+      "fromId": "m1:POL-rak-w-cz-stochowa:14",
+      "toClubId": "POR-braga",
+      "url": "https://www.abola.pt/futebol/jogo/rio-ave-sc-braga-11216343/liveblog",
+      "asOf": "2026-11-08"
+    },
+    {
+      "player": "Bernardo Fontes",
+      "fromId": "m1:BRA-red-bull-bragantino:1",
+      "toClubId": "POR-braga",
+      "url": "https://scbraga.pt/equipa-principal-dia-3-da-epoca-2026-27/",
+      "asOf": "2026-06-24"
+    },
+    {
+      "player": "Gianluca Prestianni",
+      "fromId": "m1:COL-atl-tico-nacional:18",
+      "toClubId": "POR-benfica",
+      "url": "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/11/08/futebol-cronica-estrela-da-amadora-benfica-11-jornada-liga-betclic",
+      "asOf": "2026-11-08"
+    },
+    {
+      "player": "Luis Suárez",
+      "fromId": "m1:COL-independiente-medell-n:18",
+      "toClubId": "POR-sporting-cp",
+      "url": "https://www.sporting.pt/en/football/main-team/squad/luis-javier-suarez-charris",
+      "asOf": null
+    },
+    {
+      "player": "Enzo Barrenechea",
+      "fromId": "m1:COL-patriotas:11",
+      "toClubId": "POR-benfica",
+      "url": "https://www.slbenfica.pt/en-US/Futebol/plantel-principal",
+      "asOf": null
+    },
+    {
+      "player": "Santiago Giménez",
+      "fromId": "m1:MEX-le-n:17",
+      "toClubId": "POR-porto",
+      "url": "https://www.fcporto.pt/pt/noticias/20260831-pt-santiago-gimenez-e-dragao",
+      "asOf": "2026-08-31"
+    },
+    {
+      "player": "Zaidu Sanusi",
+      "fromId": "m1:EGY-enppi:4",
+      "toClubId": "POR-porto",
+      "url": "https://www.fcporto.pt/pt/futebol/fcporto/jogador/zaidu",
+      "asOf": null
+    }
+  ]
+}

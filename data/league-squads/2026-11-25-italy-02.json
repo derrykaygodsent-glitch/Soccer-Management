@@ -1,0 +1,254 @@
+{
+  "method": "serie-a",
+  "edition": "2026-11-25-serie-a-02",
+  "checked": "2026-11-25",
+  "notes": [
+    "2026/27 Flashscore squad listings compared with the 21–22 November official club match reports for round 12. A match report checks the competition season and matchday selection, not every squad-list member or registration status.",
+    "Shirt conflicts between first-team and depth entries stay unresolved on depth rows; the game assigns available numbers. Ages and finer roles are gameplay metadata. Unknown nationalities are left blank.",
+    "The Pinamonti valuation is the dated May estimate from before his move; Lazio membership and squad number come from the 2026/27 squad and November match report, not the valuation profile."
+  ],
+  "clubs": [
+    {
+      "clubId": "ITA-milan",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/ac-milan/8Sa8HInO/squad/",
+      "matchSheet": "https://www.acmilan.com/en/news/articles/serie-a/2026-11-22/ac-milan-hits-five-at-san-siro",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Leo Paul Bouyer|41|18|France\nMike Maignan|16|31|France\nMatteo Pittarella|37|18|Italy\nPietro Terracciano|1|36|Italy\nLorenzo Torriani|96|21|Italy",
+        "Defenders": "Davide Bartesaghi|33|20|Italy\nEl Hadji Malick Cisse|48|18|\nKoni De Winter|5|24|Belgium\nSankhoun Diawara|13|20|Senegal\nPervis Estupinan|2|28|Ecuador\nMatteo Gabbia|46|27|Italy\nMario Gila|34|26|Spain\nStrahinja Pavlovic|31|25|Serbia\nNirash Perera|47|19|\nFilippo Terracciano|42|23|Italy\nFikayo Tomori|23|28|England\nValeri Vladimirov|35|18|Bulgaria",
+        "Midfielders": "Alphadjo Cisse|70|20|Italy\nSilvano Vos|55|21|Netherlands\nChristian Comotto|28|18|Italy\nArdon Jashari|30|24|Switzerland\nRuben Loftus-Cheek|8|30|England\nLuka Modric|14|41|Croatia\nDiego Moreira|22|22|Belgium\nYunus Musah|80|23|United States\nLorenzo Ossola|40|19|Italy\nFabio Pandolfi|50|18|Italy\nAdrien Rabiot|12|31|France\nAlexis Saelemaekers|56|27|Belgium",
+        "Forwards": "Francesco Camarda|73|18|Italy\nSamuel Chukwueze|21|27|Nigeria\nOmari Hutchinson|20|23|England\nLuca Menon|49|17|Italy\nChristian Pulisic|11|28|United States\nGoncalo Ramos|9|25|Portugal"
+      },
+      "positions": {
+        "davide-bartesaghi": "FB",
+        "pervis-estupinan": "FB",
+        "filippo-terracciano": "FB",
+        "alphadjo-cisse": "AM",
+        "diego-moreira": "W",
+        "alexis-saelemaekers": "W",
+        "samuel-chukwueze": "W",
+        "omari-hutchinson": "W",
+        "christian-pulisic": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Christian Pulisic",
+          "eur": 40000000,
+          "url": "https://www.transfermarkt.com/christian-pulisic/profil/spieler/315779",
+          "asOf": "2026-05-29"
+        },
+        {
+          "player": "Goncalo Ramos",
+          "eur": 50000000,
+          "url": "https://www.transfermarkt.com/goncalo-ramos/profil/spieler/550550",
+          "asOf": "2026-07-22"
+        }
+      ]
+    },
+    {
+      "clubId": "ITA-frosinone",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/frosinone/pfo9H1Wp/squad/",
+      "matchSheet": "https://www.acmilan.com/en/news/articles/serie-a/2026-11-22/ac-milan-hits-five-at-san-siro",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Sebastiano Desplanches|91|23|Italy\nLorenzo Palmisani|22|22|Italy\nMatteo Pisseri|12|35|Italy",
+        "Defenders": "Kevin Akpoguma|25|31|Nigeria\nWisdom Amey|5|21|Italy\nGabriele Bracaglia|79|23|Italy\nGabriele Calvani|3|22|Italy\nGiorgio Cittadini|2|24|Italy\nOmar Fayed|74|23|Egypt\nIlario Monterisi|30|24|Italy\nAnthony Oyono|20|25|Gabon\nEnzo Tchato|90|24|Cameroon\nAleksa Terzic|71|27|Serbia",
+        "Midfielders": "Giacomo Calo|14|28|Italy\nMatteo Cichella|16|21|Italy\nAnouar El Azzouzi|34|25|Morocco\nFlorian Grillitsch|27|31|Austria\nLuis Hasa|70|22|Italy\nBen Kone|92|26|Ivory Coast\nPatrizio Masini|73|25|Italy\nRomano Schmid|10|26|Austria",
+        "Forwards": "Daniel Birligea|11|26|Romania\nTomas Bobcek|89|25|Slovakia\nSeydou Fini|40|20|Italy\nFares Ghedjemis|7|24|France\nGiorgi Kvernadze|17|23|Georgia\nAntonio Raimondo|9|22|Italy\nAlessio Zerbin|24|27|Italy"
+      },
+      "positions": {
+        "anthony-oyono": "FB",
+        "enzo-tchato": "WB",
+        "aleksa-terzic": "FB",
+        "florian-grillitsch": "DM",
+        "romano-schmid": "AM",
+        "seydou-fini": "W",
+        "fares-ghedjemis": "W",
+        "giorgi-kvernadze": "W",
+        "alessio-zerbin": "W"
+      }
+    },
+    {
+      "clubId": "ITA-lazio",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/lazio/URcSl02h/squad/",
+      "matchSheet": "https://www.sslazio.it/it/news/match-report/serie-a-enilive-or-lazio-lecce-le-formazioni-ufficiali-a2026",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Christos Mandas|35|25|Greece\nEdoardo Motta|40|21|Italy\nDavide Renzetti|47|20|Italy",
+        "Defenders": "Filipe Bordon|76|21|Brazil\nRicardo Bordon|33|20|Brazil\nDanilho Doekhi|5|28|Netherlands\nRomano Floriani Mussolini|15|23|Italy\nManuel Lazzari|29|32|Italy\nDiogo Leite|2|27|Portugal\nAdam Marusic|77|34|Montenegro\nAlfonso Pedraza|23|30|Spain\nLuca Pellegrini|3|27|Italy\nOliver Provstgaard|25|23|Denmark\nJosip Sutalo|37|26|Croatia\nNuno Tavares|17|26|Portugal",
+        "Midfielders": "Reda Belahyane|21|22|Morocco\nDanilo Cataldi|32|32|Italy\nFisayo Dele-Bashiru|7|25|Nigeria\nValerio Farcomeni|71|20|Italy\nDavide Frattesi|16|27|Italy\nBruno Galassi|8|19|Italy\nAdrian Przyborek|28|18|Poland\nNicolo Rovella|6|24|Italy\nKenneth Taylor|24|24|Netherlands",
+        "Forwards": "Matteo Cancellieri|22|24|Italy\nAlbert Gudmundsson|80|29|Iceland\nGustav Isaksen|11|25|Denmark\nTijjani Noslin|14|27|Netherlands\nAndrea Pinamonti|9|27|Italy\nFederico Serra|63|20|Italy\nMattia Zaccagni|10|31|Italy"
+      },
+      "positions": {
+        "romano-floriani-mussolini": "FB",
+        "manuel-lazzari": "FB",
+        "adam-marusic": "FB",
+        "alfonso-pedraza": "FB",
+        "luca-pellegrini": "FB",
+        "nuno-tavares": "FB",
+        "reda-belahyane": "DM",
+        "danilo-cataldi": "DM",
+        "adrian-przyborek": "AM",
+        "nicolo-rovella": "DM",
+        "matteo-cancellieri": "W",
+        "gustav-isaksen": "W",
+        "mattia-zaccagni": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Andrea Pinamonti",
+          "eur": 15000000,
+          "url": "https://www.transfermarkt.com/andrea-pinamonti/profil/spieler/315865",
+          "asOf": "2026-05-29"
+        }
+      ]
+    },
+    {
+      "clubId": "ITA-torino",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/torino/MZFZnvX4/squad/",
+      "matchSheet": "https://sscnapoli.it/en/stagione/calendario/serie-a::Football_Match::dec209353af94fbf91dd6a654ce80f55",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Lucas Perri|20|28|Brazil\nDiego Mascardi|26|20|Italy\nLapo Siviero|76|20|Italy",
+        "Defenders": "Rafik Belghali|45|24|Algeria\nCristiano Biraghi|3|34|Italy\nManuel Carrascosa|63|18|Spain\nSaul Coco|23|27|Equatorial Guinea\nEray Comert|5|28|Switzerland\nPietro Comuzzo|15|21|Italy\nNiccolo Fortini|29|20|Italy\nArdian Ismajli|44|30|Albania\nNathan Patterson|2|25|Scotland\nRicardo Rodriguez|13|34|Switzerland",
+        "Midfielders": "Daniel Braganca|21|27|Portugal\nAlessio Cacciamani|77|19|Italy\nCesare Casadei|22|23|Italy\nKian Fitz-Jim|28|23|Netherlands\nGvidas Gineitis|66|22|Lithuania\nEmirhan Ilkhan|6|22|Turkey\nZalan Kugyela|96|19|Hungary\nAndrea Luongo|79|18|Italy\nRolando Mandragora|8|29|Italy\nGaetano Oristanio|11|24|Italy\nNikola Vlasic|10|29|Croatia",
+        "Forwards": "Zakaria Aboukhlal|7|26|Morocco\nChe Adams|19|30|Scotland\nSandro Kulenovic|17|26|Croatia\nPietro Pellegri|9|25|Italy\nGiovanni Simeone|18|31|Argentina\nDuvan Zapata|91|35|Colombia"
+      },
+      "positions": {
+        "rafik-belghali": "WB",
+        "cristiano-biraghi": "WB",
+        "niccolo-fortini": "WB",
+        "nathan-patterson": "FB",
+        "ricardo-rodriguez": "FB",
+        "alessio-cacciamani": "W",
+        "rolando-mandragora": "DM",
+        "gaetano-oristanio": "AM",
+        "nikola-vlasic": "AM",
+        "zakaria-aboukhlal": "W"
+      }
+    },
+    {
+      "clubId": "ITA-juventus",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/juventus/C06aJvIB/squad/",
+      "matchSheet": "https://www.juventus.com/it/news/articoli/serie-a-juventus-venezia-la-partita",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Kamil Grabara|1|27|Poland\nStefano Mangiapoco|?|22|Italy\nNeto|33|37|Brazil\nCarlo Pinsoglio|23|36|Italy\nRiccardo Radu|40|19|Romania\nGuglielmo Vicario|25|30|Italy",
+        "Defenders": "Bremer|3|29|Brazil\nJuan Cabal|32|25|Colombia\nAndrea Cambiaso|20|26|Italy\nZeki Celik|2|29|Turkey\nChristian Corradi|38|21|Italy\nFederico Gatti|4|28|Italy\nPierre Kalulu|15|26|France\nLloyd Kelly|6|28|England\nJhon Lucumi|26|28|Colombia\nNiccolo Rizzo|?|19|Italy\nDaniele Rugani|24|32|Italy",
+        "Midfielders": "Douglas Luiz|12|28|Brazil\nTeun Koopmeiners|8|28|Netherlands\nManuel Locatelli|5|28|Italy\nGrady Makiobo|?|19|Belgium\nWeston McKennie|22|28|United States\nAugusto Owusu|?|21|Italy\nFilippo Pagnucco|16|20|Italy\nPape Matar Sarr|29|24|Senegal\nKhephren Thuram|19|25|France\nStefano Turco|34|21|Italy",
+        "Forwards": "Kerim Alajbegovic|17|18|Bosnia and Herzegovina\nJeremie Boga|13|29|Ivory Coast\nFrancisco Conceicao|7|23|Portugal\nArman Durmisi|?|18|Albania\nJeff Ekhator|18|20|Italy\nDestiny Elimoghale|?|17|Italy\nNicolas Gonzalez|31|28|Argentina\nRandal Kolo Muani|9|27|France\nAntonio Merola|21|19|Italy\nArkadiusz Milik|14|32|Poland\nJustin Oboavwoduo|?|20|England\nNick Woltemade|27|24|Germany\nKenan Yildiz|10|21|Turkey\nEdon Zhegrova|11|27|Kosovo"
+      },
+      "positions": {
+        "juan-cabal": "FB",
+        "andrea-cambiaso": "WB",
+        "zeki-celik": "FB",
+        "manuel-locatelli": "DM",
+        "kerim-alajbegovic": "W",
+        "jeremie-boga": "W",
+        "francisco-conceicao": "W",
+        "nicolas-gonzalez": "W",
+        "kenan-yildiz": "W",
+        "edon-zhegrova": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Kenan Yildiz",
+          "eur": 75000000,
+          "url": "https://www.transfermarkt.com/kenan-yildiz/profil/spieler/845654",
+          "asOf": "2026-05-29"
+        }
+      ]
+    },
+    {
+      "clubId": "ITA-inter",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/inter/Iw7eKK25/squad/",
+      "matchSheet": "https://www.inter.it/en/news/atalanta-vs-inter-serie-a-2026-2027",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Raffaele Di Gennaro|12|33|Italy\nJosep Martinez|1|28|Spain\nIvan Provedel|49|32|Italy\nAlain Taho|40|19|Albania",
+        "Defenders": "Manuel Akanji|25|31|Switzerland\nAlessandro Bastoni|95|27|Italy\nYann Bisseck|31|25|Germany\nLeonardo Bovio|46|18|Italy\nCarlos Augusto|30|27|Brazil\nFederico Dimarco|32|29|Italy\nLeon Jakirovic|51|18|Croatia\nBenjamin Pavard|28|30|France\nDjed Spence|99|26|England\nFrancesco Stante|45|21|Italy\nJohn Stones|6|32|England",
+        "Midfielders": "Nicolo Barella|23|29|Italy\nLeonardo Bovo|?|21|Italy\nHakan Calhanoglu|20|32|Turkey\nAndy Diouf|17|23|France\nCurtis Jones|21|25|England\nLuis Henrique|11|24|Brazil\nHenrikh Mkhitaryan|22|37|Armenia\nAleksandar Stankovic|5|21|Serbia\nPetar Sucic|8|23|Croatia\nPiotr Zielinski|7|32|Poland",
+        "Forwards": "Ange-Yoan Bonny|14|23|France\nFrancesco Pio Esposito|94|21|Italy\nMatteo Lavelli|53|20|Italy\nLautaro Martinez|10|29|Argentina\nMattia Mosconi|48|19|Italy\nMarcus Thuram|9|29|France"
+      },
+      "positions": {
+        "carlos-augusto": "WB",
+        "federico-dimarco": "WB",
+        "djed-spence": "WB",
+        "hakan-calhanoglu": "DM",
+        "luis-henrique": "W",
+        "aleksandar-stankovic": "DM",
+        "mattia-mosconi": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Lautaro Martinez",
+          "eur": 85000000,
+          "url": "https://www.transfermarkt.com/lautaro-martinez/profil/spieler/406625",
+          "asOf": "2026-05-29"
+        }
+      ]
+    },
+    {
+      "clubId": "ITA-atalanta",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/atalanta/8C9JjMXu/squad/",
+      "matchSheet": "https://www.inter.it/en/news/atalanta-vs-inter-serie-a-2026-2027",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Marco Carnesecchi|29|26|Italy\nPiotr Pardel|60|21|Poland\nThomas Pompei|22|20|Italy\nMattia Sonzogni|51|17|Italy\nMarco Sportiello|57|34|Italy",
+        "Defenders": "Raoul Bellanova|16|26|Italy\nLorenzo Bernasconi|47|23|Italy\nJavison Idele|2|19|Italy\nIsaac Isoa|?|18|\nSead Kolasinac|23|33|Bosnia and Herzegovina\nOdilon Kossounou|3|25|Ivory Coast\nThomas Kristensen|31|24|Denmark\nJacopo Mirra|14|20|Italy\nRelja Obric|40|20|Slovenia\nMatteo Plaia|5|20|Italy\nGiorgio Scalvini|42|22|Italy\nDavide Zappacosta|77|34|Italy",
+        "Midfielders": "Charles De Ketelaere|17|25|Belgium\nEderson|13|27|Brazil\nEljif Elmas|99|27|North Macedonia\nGianluca Gaetano|70|26|Italy\nFranck Kessie|19|29|Ivory Coast\nSergej Levak|?|20|Croatia\nMario Pasalic|8|31|Croatia\nKaelas Pounga Digne|?|20|\nLazar Samardzic|10|24|Serbia\nFederico Steffanoni|21|18|Italy\nNicola Zalewski|59|24|Poland",
+        "Forwards": "Nikola Krstovic|90|26|Montenegro\nGiacomo Raspadori|18|26|Italy\nJonathan Rowe|11|23|England\nGianluca Scamacca|9|27|Italy\nKamaldeen Sulemana|7|24|Ghana"
+      },
+      "positions": {
+        "raoul-bellanova": "WB",
+        "lorenzo-bernasconi": "FB",
+        "davide-zappacosta": "WB",
+        "charles-de-ketelaere": "AM",
+        "eljif-elmas": "AM",
+        "gianluca-gaetano": "AM",
+        "lazar-samardzic": "AM",
+        "nicola-zalewski": "W",
+        "jonathan-rowe": "W",
+        "kamaldeen-sulemana": "W"
+      }
+    },
+    {
+      "clubId": "ITA-lecce",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/lecce/G8lYsMgU/squad/",
+      "matchSheet": "https://www.sslazio.it/it/news/match-report/serie-a-enilive-or-lazio-lecce-le-formazioni-ufficiali-a2026",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Marco Bleve|1|31|Italy\nAlexandru Borbei|32|23|Romania\nWladimiro Falcone|30|31|Italy\nChristian Lupo|12|17|Italy\nPlamen Penev|?|18|Bulgaria",
+        "Defenders": "Ali Dembele|2|22|France\nSadik Fofana|8|23|Togo\nAntonino Gallo|25|26|Italy\nKialonda Gaspar|4|29|Angola\nGaby Jean|18|26|France\nCorrie Ndaba|3|26|Ireland\nElijah Scott|31|20|England\nJamil Siebert|5|24|Germany\nTiago Gabriel|44|21|Portugal\nMarlon Ubani|70|21|Germany\nDanilo Veiga|17|24|Portugal",
+        "Midfielders": "Medon Berisha|10|23|Albania\nLassana Coulibaly|29|30|Mali\nOmri Gandelman|16|26|Israel\nOlaf Gorter|28|21|Netherlands\nIvan Ilic|20|25|Serbia\nMohamed Kaba|77|25|France\nNiko Kovac|80|21|\nYoussef Maleh|14|28|Morocco\nJoel Monteiro|99|27|Switzerland\nKonan N'Dri|11|26|Ivory Coast\nOumar Ngom|79|22|Mauritania",
+        "Forwards": "Paco Esteban|22|20|Spain\nAmar Fatah|7|22|Sweden\nWillem Geubbels|69|25|France\nHjalte Laerke|?|19|Denmark\nSantiago Pierotti|50|25|Argentina\nNikola Stulic|9|25|Serbia"
+      },
+      "positions": {
+        "ali-dembele": "FB",
+        "antonino-gallo": "FB",
+        "danilo-veiga": "FB",
+        "lassana-coulibaly": "DM",
+        "joel-monteiro": "W",
+        "konan-n-dri": "W",
+        "amar-fatah": "W",
+        "santiago-pierotti": "W"
+      }
+    }
+  ]
+}

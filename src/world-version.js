@@ -14,6 +14,99 @@
   const version = () => manifest.dataVersion || 'unversioned';
   const info = () => ({ version: version(), season: manifest.season || '', snapshot: manifest.snapshot || '', sources: manifest.sources || [], counts: manifest.counts || {} });
 
+  const reviewed = /* @VERIFIED_SQUADS@ */ null || require('./data/verified-squads.json');
+  const rosterEdition = () => reviewed.latest;
+  // Releases are append-only deltas. Older careers resolve the same chain they started with.
+  function editionClubs(key) {
+    if (!Object.hasOwn(reviewed.editions,key)) return null;
+    const chain=[], seen=new Set();
+    while (key) {
+      if (seen.has(key)||!Object.hasOwn(reviewed.editions,key)) throw Error('Invalid squad edition history');
+      seen.add(key);
+      chain.unshift(reviewed.editions[key]);
+      key=reviewed.parents?.[key];
+    }
+    const clubs=Object.create(null);
+    for (const batch of chain) {
+      Object.assign(clubs,batch);
+      for (const roster of Object.values(batch)) for (const move of roster.loanMoves||[]) {
+        const name=Object.keys(clubs).find(name=>clubs[name].clubId===move.fromClubId);
+        if (!name) continue;
+        const from=clubs[name], values={...from.values};
+        delete values[move.playerId];
+        clubs[name]={...from,players:from.players.filter(row=>row[0]!==move.playerId),...(from.values?{values}:{})};
+      }
+    }
+    return clubs;
+  }
+  const reviewedClubs = edition => Object.keys(editionClubs(edition)||{});
+  const squadReview = (s, club) => {const clubs=editionClubs(s?.rosterEdition);return clubs&&Object.hasOwn(clubs,club)?clubs[club]:null;};
+
+  // A published market value is a dated estimate, not a completed fee. Convert EUR into
+  // the game's accounting unit (GBP) once: all budgets and negotiations already use GBP.
+  const market = reviewed.marketValues || {};
+  const poundsFromEuro = eur => Math.round(eur / (g.TLCurrency || require('./currency')).rate('France'));
+  function valuation(player, data, previous, roster) {
+    const ability = data.ROLE_WEIGHTS[player.pos](player.attrs);
+    const id = /^m1:([^:]+):verified:([^:]+)$/.exec(player.id);
+    const inlineQuotes = ['flashscore','premier-league','laliga','serie-a','bundesliga','ligue-1','netherlands','liga-portugal'].includes(roster?.method);
+    const quote = inlineQuotes && id && Object.hasOwn(roster.values || {},id[2]) ? roster.values[id[2]] : null;
+    if (quote && !previous) return {value:poundsFromEuro(quote.eur), marketReference:{...quote}};
+    const price = !inlineQuotes && id && market.players?.[`${id[1]}:${id[2]}`];
+    if (price && !previous) {
+      const [eur, source, asOf] = price;
+      return {value:poundsFromEuro(eur), marketReference:{eur, url:market.sources[source], asOf, checked:market.checked}};
+    }
+    const profile = player.club && market.profiles?.[player.home || player.nation];
+    if (!profile) return {value:Math.round((ability/50)**5*100000/100)*100, marketReference:null};
+    if (previous?.id === player.id && (price || previous?.marketReference)) {
+      // After time passes in a career, the result is simulated rather than an unchanged public quote.
+      const before = data.ROLE_WEIGHTS[previous.pos](previous.attrs);
+      return {value:Math.max(1000,Math.round(previous.value*Math.max(.8,Math.min(1.2,1+(ability-before)*.018-(player.age>30?.09:0)))/100)*100), marketReference:null};
+    }
+    const ageFactor = player.age < 19 ? .7 : player.age > 30 ? Math.max(.45, 1 - (player.age - 30) * .1) : 1;
+    const roleFactor = player.pos === 'GK' ? .85 : 1;
+    const euros = Math.round(((profile.baselineEur + (ability-65)*1600)*ageFactor*roleFactor)/5000)*5000;
+    return {value:poundsFromEuro(Math.max(profile.minEur,Math.min(profile.maxEur,euros))), marketReference:null};
+  }
+
+  /* A reviewed club is a whole roster replacement, never a merge with national-pool names.
+     For incomplete player attributes, use an in-game estimate, not a fabricated external rating. */
+  function verifiedRows(edition, snapshot, data) {
+    const clubs = editionClubs(edition);
+    if (!clubs) return snapshot.rows;
+    const removed = new Set(Object.values(clubs).flatMap(club=>club.excludeLegacyIds||[]));
+    const rows = snapshot.rows.filter(r => !Object.hasOwn(clubs, r[2]) && !removed.has(r[0]));
+    const keyFor = name => name.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    for (const [club, roster] of Object.entries(clubs)) {
+      const peers = snapshot.rows.filter(r => r[2] === club);
+      const reserved = new Set(roster.players.map(p => p[4]).filter(Boolean));
+      let spare = 1;
+      const byName = new Map();
+      if (['premier-league','laliga','serie-a','bundesliga','ligue-1','netherlands','liga-portugal'].includes(roster.method)) for (const peer of peers) {
+        const key=keyFor(peer[3]);
+        byName.set(key, byName.has(key)?null:peer);
+      }
+      for (const [key, name, role, age, num, nation] of roster.players) {
+        const id = `m1:${roster.clubId}:verified:${key}`;
+        const sameRole = peers.filter(row => row[4] === role);
+        const model = sameRole.length ? sameRole : peers;
+        const match = byName.get(key);
+        const ratings = match && (match[4]==='GK')===(role==='GK') && age!=null && Math.abs(match[5]-age)<=2
+          ? match.slice(7,7+snapshot.keys.length) : snapshot.keys.map((attr,i) => {
+          const base = model.length ? model.reduce((total,row)=>total+row[7+i],0)/model.length : 8;
+          const difference = (data.seedFor(id + ':' + attr) >>> 0) % 3 - 1;
+          return Math.min(20,Math.max(1,Math.round(base + difference)));
+        });
+        while (reserved.has(spare)) spare++;
+        const shirt = num || spare;
+        reserved.add(shirt);
+        rows.push([id,nation || roster.nation,club,name,role,age ?? 22,shirt,...ratings,null]);
+      }
+    }
+    return rows;
+  }
+
   const row = p => [p.id, p.name, p.pos, p.age, p.num, Number.isFinite(p.ovr) ? p.ovr : null, ...Object.values(p.attrs || {})];
 
   /* Copy the clubs' players into the save. Called once per club; a player already frozen is left
@@ -54,6 +147,6 @@
     return `Squads: ${String(data).replace(/^fc27-/, 'FC27 ')}`;
   }
 
-  g.TLWorldVersion = { version, info, pin, apply, label, manifest };
+  g.TLWorldVersion = { version, info, pin, apply, label, manifest, rosterEdition, squadReview, editionClubs, reviewedClubs, verifiedRows, valuation };
   if (typeof module !== 'undefined' && module.exports) module.exports = g.TLWorldVersion;
 })(typeof window === 'undefined' ? global : window);

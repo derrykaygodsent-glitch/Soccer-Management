@@ -77,22 +77,33 @@
   const fit = (v) => Math.max(0, Math.min(5, Math.round((Number(v?.fitness) || 0) / 20)));
   const posName = (pos) => g.TLScoutCentre?.names?.[pos] || pos;
   const money = (n) => (Number(n) ? W().money(n) : W().money(0));
+  const refDate = day => day && new Date(day+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  const refAmount = r => `€${r.eur.toLocaleString('en-GB')}`;
+  const valueNote = p => p.marketReference ? `${refAmount(p.marketReference)} public estimate · ${p.marketReference.asOf ? 'valued '+refDate(p.marketReference.asOf) : 'checked '+refDate(p.marketReference.checked)} · not a transfer fee` : 'In-game estimate · no published value used';
   const slug = (v) => String(v || '').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 
   /* ---------- the header ---------- */
   function head(s, list) {
     const value = list.reduce((n, p) => n + (Number(p.value) || 0), 0);
     const bill = list.reduce((n, p) => n + wageOf(s, p), 0);
+    const version=g.TLWorldVersion, review=version?.squadReview(s,s.club?.name);
+    const latest=review||version?.squadReview({rosterEdition:version.rosterEdition()},s.club?.name);
+    const reviewDate=review&&refDate(review.checked);
+    const publication=review?.published?`published ${refDate(review.published)} · `:'';
+    const worldFootball=review?.sources?.squad?.startsWith('https://www.worldfootball.net/');
+    const provider=({flashscore:'Flashscore','premier-league':'Premier League',laliga:'LaLiga','serie-a':'Flashscore',bundesliga:'Bundesliga','ligue-1':'FotMob','liga-portugal':worldFootball?'WorldFootball':'FotMob',netherlands:worldFootball?'WorldFootball':'Club squad'})[review?.method]||'';
+    const source=review?`${review.season}${review.competition?` ${review.competition}`:''} starting squad · ${provider?`${provider} snapshot · listed players only · `:''}${publication}checked ${reviewDate}`:latest?'Older starting squad · the reviewed roster is available in new careers.':s.club&&!s.club.owner?'Starting squad not yet reviewed':'';
     return `<header class="sqd-head">
       <div class="sqd-title">
         <h1>Squad</h1>
         <p>First Team · <b>${list.length}</b> ${list.length === 1 ? 'Player' : 'Players'}</p>
+        ${source?`<small class="sqd-roster-source">${esc(source)}</small>${provider?` <a class="sqd-roster-source" href="${esc(review.sources.squad)}" target="_blank" rel="noopener noreferrer">${esc(provider)} source</a>${review.sources.officialSquad?` <a class="sqd-roster-source" href="${esc(review.sources.officialSquad)}" target="_blank" rel="noopener noreferrer">Official squad</a>`:''}${review.matchDate?` <a class="sqd-roster-source" href="${esc(review.sources.matchSheet)}" target="_blank" rel="noopener noreferrer">Match check (${esc(refDate(review.matchDate))})</a>`:''}`:''}`:''}
       </div>
       <nav class="sqd-filters" aria-label="Filter the squad">
         ${FILTERS.map(([id, label]) => `<button type="button" data-sqd-filter="${id}" aria-pressed="${view.filter === id}">${esc(label)}</button>`).join('')}
       </nav>
       <div class="sqd-vitals">
-        <div><small>Squad Value</small><b>${esc(money(value))}</b></div>
+        <div><small title="Total of public and in-game estimates, not guaranteed transfer fees">Squad Value</small><b>${esc(money(value))}</b></div>
         <div><small>Wage Bill</small><b>${bill ? esc(money(bill)) : 'No wages'}</b></div>
       </div>
     </header>`;
@@ -118,7 +129,7 @@
         <td><span class="sqd-fit" data-bars="${bars}" title="Fitness ${Math.round(Number(v.fitness) || 0)}%">${'<i></i>'.repeat(5)}</span></td>
         <td><span class="sqd-mood" data-tone="${mo.tone}" title="Morale ${Number.isFinite(Number(v.mood)) ? Math.round(v.mood) + '%' : 'not recorded'}"><i data-m="${mo.mark}"></i>${esc(mo.label)}</span></td>
         <td class="sqd-term">${esc(termOf(s, p))}</td>
-        <td class="sqd-value">${esc(money(p.value))}</td>
+        <td class="sqd-value" title="${esc(valueNote(p))}">${esc(money(p.value))}<small class="sqd-value-basis">${p.marketReference ? 'Public est.' : 'Game est.'}</small></td>
       </tr>`;
     }).join('');
   }
@@ -218,6 +229,7 @@
         ['Wage', c ? money(c.wage) : 'No agreed terms'], ['Contract expires', termOf(s, p)]]
         .map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('')}
     </dl>
+    <p class="sqd-value-note">${esc(valueNote(p))}${p.marketReference ? ` · <a href="${esc(p.marketReference.url)}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}</p>
     <div class="sqd-keys">
       <small>Key Attributes</small>
       ${keys.slice(0, 5).map((k) => `<div><span>${esc(label(k))}</span><b data-v="${Math.round(ratings[k] || 0)}">${Math.round(ratings[k] || 0)}</b></div>`).join('')}

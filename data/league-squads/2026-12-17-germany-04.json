@@ -1,0 +1,185 @@
+{
+  "method": "bundesliga",
+  "edition": "2026-12-17-bundesliga-04",
+  "checked": "2026-12-17",
+  "notes": [
+    "Official Bundesliga squad cards supply names, shirt numbers, listed nationalities and broad positions. The November 21–22 matches corroborate selected players and the competition, not the entire depth chart.",
+    "The live pages include later-season fixtures and are not frozen registration lists. Age metadata comes from unambiguous FC27 birthdate matches or separate public player profiles; age data is not evidence of membership.",
+    "The dated Transfermarkt references are published estimates, not fees. Later market updates are outside this edition cutoff.",
+    "Mario Vušković (#44) is on the league card; Hamburger SV confirmed his return to play on 15 November: https://www.hsv.de/en/news/1-1-draw-against-hajduk-vuskovic-s-comeback-sparks-emotional-scenes-at-the-volksparkstadion ."
+  ],
+  "clubs": [
+    {
+      "clubId": "GER-werder-bremen",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/sv-werder-bremen/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/werder-bremen-hamburg-match-report-highlights-matchday-10-40103",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Karl Hein|1|24|Estonia\nMarkus Kolke|25|36|Germany\nAlexander Schlager|30|30|Austria\nStefan Smarkalev|37|19|Bulgaria",
+        "Defenders": "Olivier Deman|2|26|Belgium\nOskar Wójcik|3|23|Poland\nNiklas Stark|4|31|Germany\nAmos Pieper|5|28|Germany\nMitchell Weiser|8|32|Germany\nArthur|13|23|Brazil\nMoussa Ndiaye|16|24|Senegal\nFelix Agu|27|27|Nigeria\nMarco Friedl|32|28|Austria\nMick Schmetgens|33|19|Germany\nLuca Höcker|35|19|Germany\nMats Heitmann|36|20|Germany\nRamiz Hamouda|40|18|United States",
+        "Midfielders": "Jens Stage|6|30|Denmark\nSenne Lynen|14|27|Belgium\nLudovit Reis|15|26|Slovakia\nEren Dinkçi|18|25|Germany\nChuki|20|22|Spain\nDariusz Stalmach|23|21|Poland\nSkelly Alvero|28|24|France\nDarwin Soylu|34|19|Germany\nArian Römers|42|19|Germany\nYouri Regeer|44|23|Netherlands",
+        "Forwards": "Keke Topp|9|22|Germany\nNiclas Füllkrug|10|33|Germany\nJustin Njinmah|11|26|Germany\nMarco Grüll|17|28|Austria\nKenny Quetant|19|20|Haiti\nCedric Itten|26|29|Switzerland\nSalim Musah|29|20|Germany\nPaul Erevbenagie|38|19|Germany\nKarlo Šimić|41|19|Germany"
+      },
+      "positions": {
+        "olivier-deman": "WB",
+        "mitchell-weiser": "WB",
+        "arthur": "FB",
+        "moussa-ndiaye": "FB",
+        "felix-agu": "WB",
+        "senne-lynen": "DM",
+        "eren-dinkci": "W",
+        "chuki": "AM",
+        "justin-njinmah": "W",
+        "marco-grull": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Justin Njinmah",
+          "eur": 5000000,
+          "url": "https://www.transfermarkt.com/justin-njinmah/profil/spieler/596153",
+          "asOf": "2026-05-27"
+        }
+      ]
+    },
+    {
+      "clubId": "GER-sc-freiburg",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/sport-club-freiburg/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/elversberg-sport-club-freiburg-match-report-highlights-matchday-10-40077",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Mio Backhaus|1|22|Germany\nFlorian Müller|21|29|Germany\nJannik Huth|24|32|Germany",
+        "Defenders": "Philipp Lienhart|3|30|Austria\nAnthony Jung|5|35|Germany\nLukas Kübler|17|34|Germany\nBerkay Yilmaz|27|21|Germany\nMatthias Ginter|28|32|Germany\nPhilipp Treu|29|26|Germany\nChristian Günter|30|33|Germany\nJordy Makengo|33|25|DR Congo\nMax Rosenfelder|37|23|Germany\nBruno Ogbus|43|21|Switzerland",
+        "Midfielders": "Patrick Osterhage|6|26|Germany\nMaximilian Eggestein|8|30|Germany\nYuito Suzuki|14|25|Japan\nYannik Engelhardt|16|25|Germany\nNiklas Beste|19|27|Germany\nRihito Yamamoto|20|25|Japan\nFlorent Muslija|23|28|Kosovo\nVincenzo Grifo|32|33|Italy\nRouven Tarnutzer|39|19|Germany",
+        "Forwards": "Derry Scherhant|7|24|Germany\nLucas Höler|9|32|Germany\nCyriaque Irié|22|21|Burkina Faso\nIgor Matanović|31|23|Croatia\nMateo Zelic|40|20|Germany\nKeisuke Gotō|42|21|Japan"
+      },
+      "positions": {
+        "lukas-kubler": "FB",
+        "berkay-yilmaz": "FB",
+        "philipp-treu": "WB",
+        "christian-gunter": "WB",
+        "jordy-makengo": "FB",
+        "patrick-osterhage": "DM",
+        "yuito-suzuki": "AM",
+        "yannik-engelhardt": "DM",
+        "niklas-beste": "W",
+        "florent-muslija": "AM",
+        "vincenzo-grifo": "W",
+        "derry-scherhant": "W",
+        "cyriaque-irie": "W",
+        "mateo-zelic": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Igor Matanović",
+          "eur": 40000000,
+          "url": "https://www.transfermarkt.com/igor-matanovic/profil/spieler/605268/sort/matches",
+          "asOf": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "clubId": "GER-elversberg",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/sv-elversberg/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/elversberg-sport-club-freiburg-match-report-highlights-matchday-10-40077",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Frank Lehmann|1|37|Germany\nElias Etringer|12|19|Germany\nNicolas Kristof|20|26|Germany\nTim Boss|28|33|Germany",
+        "Defenders": "Nicholas Mickelson|2|27|Thailand\nFlorian Le Joncour|3|31|France\nLuis Seifert|4|22|Germany\nLukas Pinckert|19|26|Germany\nLasse Günther|21|23|Germany\nLuca Sirch|26|27|Germany\nJan Gyamerah|30|31|Ghana\nMaximilian Rohr|31|31|Germany\nFelix Keidel|43|23|Germany",
+        "Midfielders": "Amara Condé|6|29|Germany\nMaurice Krattenmacher|7|21|Germany\nŁukasz Poręba|8|26|Poland\nNoah Darvich|10|20|Germany\nRaïf Adam|15|21|Germany\nFrederik Schmahl|17|23|Germany\nLukas Petkov|25|26|Bulgaria\nTom Zimmerschied|29|28|Germany\nFrancis Onyeka|40|19|Germany",
+        "Forwards": "Noel Futkeu|9|24|Germany\nLuca Pfeiffer|16|30|Germany\nLuca Schnellbacher|24|32|Germany\nCole Campbell|39|20|United States\nDavid Mokwa|42|22|France"
+      },
+      "positions": {
+        "nicholas-mickelson": "FB",
+        "lasse-gunther": "WB",
+        "jan-gyamerah": "FB",
+        "felix-keidel": "FB",
+        "amara-conde": "DM",
+        "maurice-krattenmacher": "AM",
+        "ukasz-poreba": "DM",
+        "noah-darvich": "AM",
+        "lukas-petkov": "W",
+        "tom-zimmerschied": "W",
+        "francis-onyeka": "AM",
+        "cole-campbell": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Noel Futkeu",
+          "eur": 5000000,
+          "url": "https://www.transfermarkt.com/noel-futkeu/profil/spieler/675535",
+          "asOf": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "clubId": "GER-hamburger-sv",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/hamburger-sv/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/werder-bremen-hamburg-match-report-highlights-matchday-10-40103",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Daniel Heuer Fernandes|1|34|Germany\nSander Tangvik|12|24|Norway\nElias Lahti|40|17|Finland\nFernando Dickes|41|19|Germany",
+        "Defenders": "David Møller Wolfe|3|24|Norway\nZakaria El Ouahdi|7|24|Morocco\nWarmed Omari|17|26|Comoros\nJordan Torunarigha|23|29|Nigeria\nNicolás Capaldo|24|28|Argentina\nMiro Muheim|28|28|Switzerland\nSebastiaan Bornauw|33|27|Belgium\nLouis Lemke|37|17|Germany\nJoel Agyekum|39|21|Germany\nShafiq Nandja|43|19|Germany\nMario Vušković|44|25|Croatia\nJason Bissi-Mouelle|48|18|Germany",
+        "Midfielders": "Bilal Nadir|4|23|Morocco\nMartin Adeline|5|23|France\nAlbert Sambi Lokonga|6|27|Belgium\nImmanuël Pherai|10|25|Suriname\nAlbert Grønbæk|11|25|Denmark\nFábio Vieira|20|26|Portugal\nNicolai Remberg|21|26|Germany\nKofi Amoako|22|21|Germany\nKelvin Ojo|46|19|Germany",
+        "Forwards": "Terem Moffi|9|27|Nigeria\nYussuf Poulsen|15|32|Denmark\nBakery Jatta|18|28|Gambia\nOtto Stange|19|19|Germany\nPatson Daka|27|28|Zambia\nAlexander Røssing-Lelesiit|38|19|Norway\nJannes von Diczelski|47|17|Germany"
+      },
+      "positions": {
+        "david-m-ller-wolfe": "WB",
+        "zakaria-el-ouahdi": "WB",
+        "miro-muheim": "WB",
+        "louis-lemke": "FB",
+        "albert-sambi-lokonga": "DM",
+        "immanuel-pherai": "AM",
+        "albert-gr-nb-k": "AM",
+        "fabio-vieira": "AM",
+        "nicolai-remberg": "DM",
+        "kofi-amoako": "DM",
+        "bakery-jatta": "W",
+        "alexander-r-ssing-lelesiit": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Fábio Vieira",
+          "eur": 15000000,
+          "url": "https://www.transfermarkt.com/fabio-vieira/profil/spieler/537598",
+          "asOf": "2026-12-10"
+        }
+      ]
+    }
+  ],
+  "ageSources": [
+    "data/ea-cache/fc27-players-2026-09.csv",
+    "https://www.sportschau.de/live-und-ergebnisse/verein/te2135/werder-bremen-ii/kader-team",
+    "https://www.footballdatabase.eu/en/club/team/2233-werder_breme/2026-2027",
+    "https://www.kicker.de/mateo-zelic/spieler-news",
+    "https://www.transfermarkt.com/hamburger-sv/startseite/verein/41",
+    "https://www.sport.de/fussball/te943/hamburger-sv/kader/",
+    "https://www.bundesliga.com/en/player/moussa-ndiaye",
+    "https://www.bundesliga.com/en/player/niklas-beste",
+    "https://www.bundesliga.com/en/player/mario-vuskovic",
+    "https://www.bundesliga.com/en/player/kofi-amoako"
+  ],
+  "baselineMoves": [
+    {
+      "player": "Youri Regeer",
+      "fromId": "m1:NED-ajax:10",
+      "toClubId": "GER-werder-bremen",
+      "url": "https://www.werder.de/en/news/first-team/2026-2027/regeer-loan-31082026",
+      "asOf": "2026-08-31"
+    },
+    {
+      "player": "Maximilian Rohr",
+      "fromId": "m1:POL-rak-w-cz-stochowa:6",
+      "toClubId": "GER-elversberg",
+      "url": "https://www.bundesliga.com/en/player/maximilian-rohr",
+      "asOf": null
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "edition": "2026-11-25-ligue-1-01",
+  "method": "ligue-1",
+  "checked": "2026-11-25",
+  "notes": [
+    "Live squad listings, not a frozen registration record. Squad pages provide ages, shirts, nationality and role evidence; club profiles and dated team sheets resolve selected rows. The fixtures corroborate selected players, not all depth entries.",
+    "Nice: used the club’s 2026/27 active first-team list to resolve the FotMob desktop/mobile differences, excluding the loaned-out section. Junior Mandza and Xavier Mandza are the same player; the club uses Junior and lists him as a midfielder.",
+    "PSG supplement birth dates and roles for Arthur Bar and David Boly cross-checked against https://www.mondefootball.fr/teams/te1457/paris-saint-germain/squad/ and https://www.transfermarkt.us/boly/alletore/spieler/1193405/verein_id/583/wettbewerb/. Only dates of birth and positions were taken from those pages.",
+    "Prices are dated Transfermarkt market estimates, not fees or the live undated model values in the squad tables."
+  ],
+  "clubs": [
+    {
+      "clubId": "FRA-paris-saint-germain",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/9847/squad/paris-saint-germain",
+      "matchSheet": "https://www.psg.fr/en/matches/mens-football/20262027/nice-vs-paris-2026-11-21",
+      "matchDate": "2026-11-21",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73916/summary",
+      "groups": {
+        "Goalkeepers": "Alessandro Longoni|16|18|Italy\nLucas Chevalier|30|25|France\nMatvey Safonov|39|27|Russia\nArthur Bar|90|16|France",
+        "Defenders": "Achraf Hakimi|2|28|Morocco\nBeraldo|4|23|Brazil\nMarquinhos|5|32|Brazil\nIllia Zabarnyi|6|24|Ukraine\nLucas Digne|12|33|France\nLucas Hernández|21|30|France\nNuno Mendes|25|24|Portugal\nDavid Boly|42|17|France\nWillian Pacho|51|25|Ecuador",
+        "Midfielders": "Fabián Ruiz|8|30|Spain\nVitinha|17|26|Portugal\nSenny Mayulu|24|20|France\nDro Fernández|27|18|Spain\nWarren Zaïre-Emery|33|20|France\nQuentin Ndjantou|47|19|France\nJoão Neves|87|22|Portugal",
+        "Forwards": "Khvicha Kvaratskhelia|7|25|Georgia\nFerran Torres|9|26|Spain\nOusmane Dembélé|10|29|France\nMaghnes Akliouche|11|24|France\nDésiré Doué|14|21|France\nMika Godts|22|21|Belgium"
+      },
+      "positions": {
+        "alessandro-longoni": "GK",
+        "lucas-chevalier": "GK",
+        "matvey-safonov": "GK",
+        "arthur-bar": "GK",
+        "achraf-hakimi": "FB",
+        "beraldo": "DC",
+        "marquinhos": "DC",
+        "illia-zabarnyi": "DC",
+        "lucas-digne": "FB",
+        "lucas-hernandez": "FB",
+        "nuno-mendes": "FB",
+        "david-boly": "FB",
+        "willian-pacho": "DC",
+        "fabian-ruiz": "CM",
+        "vitinha": "CM",
+        "senny-mayulu": "CM",
+        "dro-fernandez": "CM",
+        "warren-zaire-emery": "CM",
+        "quentin-ndjantou": "CM",
+        "joao-neves": "CM",
+        "khvicha-kvaratskhelia": "W",
+        "ferran-torres": "ST",
+        "ousmane-dembele": "ST",
+        "maghnes-akliouche": "W",
+        "desire-doue": "W",
+        "mika-godts": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Ousmane Dembélé",
+          "eur": 100000000,
+          "url": "https://www.transfermarkt.com/ousmane-dembele/marktwertverlauf/spieler/288230",
+          "asOf": "2026-06-01"
+        }
+      ],
+      "supplements": {
+        "Alessandro Longoni": "https://www.psg.fr/en/players/alessandro-longoni",
+        "Arthur Bar": "https://www.psg.fr/en/content/the-paris-squad-to-host-as-roma-ucl-league-phase-2026-2027",
+        "David Boly": "https://www.psg.fr/en/content/the-paris-squad-to-host-as-roma-ucl-league-phase-2026-2027"
+      }
+    },
+    {
+      "clubId": "FRA-nice",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/9831/squad/nice",
+      "matchSheet": "https://www.psg.fr/en/matches/mens-football/20262027/nice-vs-paris-2026-11-21",
+      "officialSquad": "https://www.ogcnice.com/fr/f/equipes/2026-2027/equipe-pro",
+      "matchDate": "2026-11-21",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73916/summary",
+      "groups": {
+        "Goalkeepers": "Yéhvann Diouf|23|27|Senegal\nMartin Ponsot|60|17|France\nTeddy Boulhendi|77|25|Algeria",
+        "Defenders": "Ali Abdi|2|32|Tunisia\nMohamed Abdelmonem|5|27|Egypt\nNiels Nkounkou|27|26|France\nAntoine Mendy|33|22|Senegal\nAlidu Seidu|36|26|Ghana\nYoussouf Ndayishimiye|55|28|Burundi\nMoïse Bombito|64|26|Canada\nHamza Koutoune|84|20|Morocco\nJonathan Clauss|92|34|France",
+        "Midfielders": "Hicham Boudaoui|6|27|Algeria\nGauthier Hein|7|30|France\nMorgan Sanson|8|32|France\nSofiane Diop|10|26|Morocco\nLaurent Abergel|19|33|France\nIssiaga Camara|22|21|Guinea\nAxel Witsel|28|37|Belgium\nNassim Laarej|34|17|Morocco\nJunior Mandza|35|17|France\nDjibril Coulibaly|39|18|France\nEverton|87|19|France\nSalis Abdul Samed|99|26|Ghana",
+        "Forwards": "Mohammed Amoura|9|26|Algeria\nElye Wahi|11|23|Ivory Coast\nIsak Jansson|21|24|Sweden\nNathan N'Goumou|29|26|Cameroon\nZoumana Diallo|44|21|Mali"
+      },
+      "positions": {
+        "yehvann-diouf": "GK",
+        "martin-ponsot": "GK",
+        "teddy-boulhendi": "GK",
+        "ali-abdi": "FB",
+        "mohamed-abdelmonem": "DC",
+        "niels-nkounkou": "WB",
+        "antoine-mendy": "DC",
+        "alidu-seidu": "DC",
+        "youssouf-ndayishimiye": "DC",
+        "moise-bombito": "DC",
+        "hamza-koutoune": "DC",
+        "jonathan-clauss": "WB",
+        "hicham-boudaoui": "DM",
+        "gauthier-hein": "AM",
+        "morgan-sanson": "CM",
+        "sofiane-diop": "AM",
+        "laurent-abergel": "DM",
+        "issiaga-camara": "CM",
+        "axel-witsel": "DM",
+        "nassim-laarej": "AM",
+        "junior-mandza": "CM",
+        "djibril-coulibaly": "DM",
+        "everton": "DM",
+        "salis-abdul-samed": "DM",
+        "mohammed-amoura": "ST",
+        "elye-wahi": "ST",
+        "isak-jansson": "W",
+        "nathan-n-goumou": "ST",
+        "zoumana-diallo": "ST"
+      },
+      "publicValues": [
+        {
+          "player": "Elye Wahi",
+          "eur": 18000000,
+          "url": "https://www.transfermarkt.com/elye-wahi/marktwertverlauf/spieler/659542",
+          "asOf": "2026-06-01"
+        }
+      ],
+      "supplements": {
+        "Junior Mandza": "https://www.ogcnice.com/fr/fiche/4921/junior-mandza.html",
+        "Elye Wahi": "https://www.ogcnice.com/en/article/130720/elye-wahi-returns-home.html"
+      }
+    },
+    {
+      "clubId": "FRA-lyon",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/9748/squad/lyon",
+      "matchSheet": "https://www.losc.fr/actualites/2026-11-21/losc-ol-le-compte-rendu",
+      "matchDate": "2026-11-21",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73912/summary",
+      "groups": {
+        "Goalkeepers": "Dominik Greif|1|29|Slovakia\nJustin Bengui|25|21|France\nRémy Descamps|40|30|France",
+        "Defenders": "Nicolás Tagliafico|3|34|Argentina\nZachary Athekame|13|21|Switzerland\nAbner|16|26|Brazil\nMoussa Niakhaté|19|30|Senegal\nFelix Bacher|20|26|Austria\nRuben Kluivert|21|25|Netherlands\nClinton Mata|22|34|Angola\nMohamed Ouédraogo|76|23|Burkina Faso",
+        "Midfielders": "Mads Bidstrup|2|25|Denmark\nTanner Tessmann|6|25|United States\nCorentin Tolisso|8|32|France\nKhalis Merah|18|19|France\nTyler Morton|23|24|England\nNoah Nartey|99|21|Denmark",
+        "Forwards": "Ernest Nuamah|7|23|Ghana\nPavel Šulc|10|25|Czech Republic\nKeito Nakamura|11|26|Japan\nLoïs Openda|17|26|Belgium\nJulien Duranville|24|20|Belgium\nKaïl Boudache|26|20|Algeria\nAlejandro Gomes Rodríguez|32|18|England\nRémi Himbert|45|18|France"
+      },
+      "positions": {
+        "dominik-greif": "GK",
+        "justin-bengui": "GK",
+        "remy-descamps": "GK",
+        "nicolas-tagliafico": "FB",
+        "zachary-athekame": "FB",
+        "abner": "FB",
+        "moussa-niakhate": "DC",
+        "felix-bacher": "DC",
+        "ruben-kluivert": "DC",
+        "clinton-mata": "DC",
+        "mohamed-ouedraogo": "WB",
+        "mads-bidstrup": "CM",
+        "tanner-tessmann": "CM",
+        "corentin-tolisso": "CM",
+        "khalis-merah": "AM",
+        "tyler-morton": "DM",
+        "noah-nartey": "CM",
+        "ernest-nuamah": "W",
+        "pavel-sulc": "ST",
+        "keito-nakamura": "W",
+        "lois-openda": "ST",
+        "julien-duranville": "W",
+        "kail-boudache": "W",
+        "alejandro-gomes-rodriguez": "W",
+        "remi-himbert": "ST"
+      },
+      "publicValues": [
+        {
+          "player": "Khalis Merah",
+          "eur": 15000000,
+          "url": "https://www.transfermarkt.com/khalis-merah/profil/spieler/1187942",
+          "asOf": "2026-06-01"
+        }
+      ],
+      "supplements": {
+        "Justin Bengui": "https://www.uefa.com/uefaeuropaleague/clubs/players/250140951--justin-bengui/"
+      }
+    },
+    {
+      "clubId": "FRA-lille",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/8639/squad/lille",
+      "matchSheet": "https://www.losc.fr/actualites/2026-11-21/losc-ol-le-compte-rendu",
+      "matchDate": "2026-11-21",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73912/summary",
+      "groups": {
+        "Goalkeepers": "Berke Özer|1|26|Turkey\nOrlando Gill|12|26|Paraguay",
+        "Defenders": "Loun Srdanovic|2|20|Switzerland\nNathan Ngoy|3|23|Belgium\nAlexsandro|4|27|Brazil\nRomain Perraud|15|29|France\nTiago Santos|22|24|Portugal\nTanguy Nianzou|23|24|France\nCalvin Verdonk|24|29|Indonesia\nIsaac Cossier|26|19|France\nMaxima Goffi|38|18|France",
+        "Midfielders": "Nabil Bentaleb|6|32|Algeria\nHákon Arnar Haraldsson|10|23|Iceland\nMaurits Kjærgaard|14|23|Denmark\nNgal Ayel Mukau|17|22|DR Congo\nBenjamin André|21|36|France",
+        "Forwards": "Dilane Bakwa|7|24|France\nEthan Mbappé|8|19|France\nOlivier Giroud|9|40|France\nOsame Sahraoui|11|25|Morocco\nAyase Ueda|18|28|Japan\nBaşar Önal|19|22|Turkey\nGaëtan Perrin|28|30|France\nHamza Igamane|29|24|Morocco\nSoriba Diaoune|35|19|France"
+      },
+      "positions": {
+        "berke-ozer": "GK",
+        "orlando-gill": "GK",
+        "loun-srdanovic": "FB",
+        "nathan-ngoy": "DC",
+        "alexsandro": "DC",
+        "romain-perraud": "FB",
+        "tiago-santos": "FB",
+        "tanguy-nianzou": "DC",
+        "calvin-verdonk": "FB",
+        "isaac-cossier": "DC",
+        "maxima-goffi": "DC",
+        "nabil-bentaleb": "DM",
+        "hakon-arnar-haraldsson": "AM",
+        "maurits-kj-rgaard": "CM",
+        "ngal-ayel-mukau": "CM",
+        "benjamin-andre": "DM",
+        "dilane-bakwa": "W",
+        "ethan-mbappe": "W",
+        "olivier-giroud": "ST",
+        "osame-sahraoui": "W",
+        "ayase-ueda": "ST",
+        "basar-onal": "W",
+        "gaetan-perrin": "W",
+        "hamza-igamane": "ST",
+        "soriba-diaoune": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Ayase Ueda",
+          "eur": 20000000,
+          "url": "https://www.transfermarkt.com/ayase-ueda/profil/spieler/589128",
+          "asOf": "2026-07-22"
+        }
+      ],
+      "supplements": {
+        "Loun Srdanovic": "https://www.losc.fr/joueurs/loun-srdanovic",
+        "Maxima Goffi": "https://www.losc.fr/joueurs/maxima-goffi",
+        "Soriba Diaoune": "https://www.losc.fr/joueurs/soriba-diaoune-0"
+      }
+    }
+  ],
+  "baselineMoves": [
+    {
+      "player": "Alidu Seidu",
+      "fromId": "m1:FRA-rennes:5",
+      "toClubId": "FRA-nice",
+      "url": "https://www.ogcnice.com/en/article/130857/alidu-seidu-joins-ogc-nice-on-loan.html",
+      "asOf": "2026-09-18"
+    },
+    {
+      "player": "Alidu Seidu",
+      "fromId": "m1:EGY-ismaily:6",
+      "toClubId": "FRA-nice",
+      "url": "https://www.ogcnice.com/en/article/130857/alidu-seidu-joins-ogc-nice-on-loan.html",
+      "asOf": "2026-09-18"
+    },
+    {
+      "player": "Alidu Seidu",
+      "fromId": "m1:KEN-nairobi-city-stars:9",
+      "toClubId": "FRA-nice",
+      "url": "https://www.ogcnice.com/en/article/130857/alidu-seidu-joins-ogc-nice-on-loan.html",
+      "asOf": "2026-09-18"
+    },
+    {
+      "player": "Alidu Seidu",
+      "fromId": "m1:KEN-kenya-commercial-bank:3",
+      "toClubId": "FRA-nice",
+      "url": "https://www.ogcnice.com/en/article/130857/alidu-seidu-joins-ogc-nice-on-loan.html",
+      "asOf": "2026-09-18"
+    },
+    {
+      "player": "Alidu Seidu",
+      "fromId": "m1:KEN-muhoroni-youth:6",
+      "toClubId": "FRA-nice",
+      "url": "https://www.ogcnice.com/en/article/130857/alidu-seidu-joins-ogc-nice-on-loan.html",
+      "asOf": "2026-09-18"
+    },
+    {
+      "player": "Sofiane Diop",
+      "fromId": "m1:TUR-antalyaspor:12",
+      "toClubId": "FRA-nice",
+      "url": "https://www.ogcnice.com/fr/f/equipes/2026-2027/equipe-pro",
+      "asOf": null
+    },
+    {
+      "player": "Yéhvann Diouf",
+      "fromId": "m1:POL-rak-w-cz-stochowa:1",
+      "toClubId": "FRA-nice",
+      "url": "https://www.ogcnice.com/fr/f/equipes/2026-2027/equipe-pro",
+      "asOf": null
+    },
+    {
+      "player": "Salis Abdul Samed",
+      "fromId": "m1:EGY-al-ahly:10",
+      "toClubId": "FRA-nice",
+      "url": "https://www.ogcnice.com/fr/f/equipes/2026-2027/equipe-pro",
+      "asOf": null
+    },
+    {
+      "player": "Mohamed Abdelmonem",
+      "fromId": "m1:EGY-ceramica-cleopatra:6",
+      "toClubId": "FRA-nice",
+      "url": "https://www.ogcnice.com/fr/f/equipes/2026-2027/equipe-pro",
+      "asOf": null
+    },
+    {
+      "player": "Mohamed Abdelmonem",
+      "fromId": "m1:EGY-pharco:4",
+      "toClubId": "FRA-nice",
+      "url": "https://www.ogcnice.com/fr/f/equipes/2026-2027/equipe-pro",
+      "asOf": null
+    },
+    {
+      "player": "Mohamed Abdelmonem",
+      "fromId": "m1:EGY-baladeyet-el-mahalla:7",
+      "toClubId": "FRA-nice",
+      "url": "https://www.ogcnice.com/fr/f/equipes/2026-2027/equipe-pro",
+      "asOf": null
+    },
+    {
+      "player": "Mohamed Abdelmonem",
+      "fromId": "m1:KEN-bandari:8",
+      "toClubId": "FRA-nice",
+      "url": "https://www.ogcnice.com/fr/f/equipes/2026-2027/equipe-pro",
+      "asOf": null
+    },
+    {
+      "player": "Ayase Ueda",
+      "fromId": "m1:NED-feyenoord:17",
+      "toClubId": "FRA-lille",
+      "url": "https://www.losc.fr/joueurs/ayase-ueda",
+      "asOf": "2026-08-31"
+    },
+    {
+      "player": "Orlando Gill",
+      "fromId": "m1:ARG-san-lorenzo:1",
+      "toClubId": "FRA-lille",
+      "url": "https://www.losc.fr/actualites/2026-08-26/le-gardien-international-paraguayen-orlando-gill-est-lillois",
+      "asOf": "2026-08-26"
+    },
+    {
+      "player": "Ernest Nuamah",
+      "fromId": "m1:NGA-el-kanemi-warriors:18",
+      "toClubId": "FRA-lyon",
+      "url": "https://www.ol.fr/en/football/roster/players/ernest-nuamah",
+      "asOf": null
+    },
+    {
+      "player": "Nicolás Tagliafico",
+      "fromId": "m1:COL-c-cuta-deportivo:6",
+      "toClubId": "FRA-lyon",
+      "url": "https://www.ol.fr/fr/actualites/corentin-tolisso-mon-objectif-c-etait-de-rester-au-club-vous-connaissez-mon-amour-pour-l-ol",
+      "asOf": "2026-07-08"
+    },
+    {
+      "player": "Clinton Mata",
+      "fromId": "m1:COL-c-cuta-deportivo:7",
+      "toClubId": "FRA-lyon",
+      "url": "https://www.ol.fr/fr/actualites/corentin-tolisso-mon-objectif-c-etait-de-rester-au-club-vous-connaissez-mon-amour-pour-l-ol",
+      "asOf": "2026-07-08"
+    }
+  ]
+}

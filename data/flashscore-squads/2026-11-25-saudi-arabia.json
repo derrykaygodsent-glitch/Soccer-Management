@@ -1,0 +1,372 @@
+{
+  "edition": "2026-11-25-flashscore-06",
+  "checked": "2026-11-25",
+  "clubs": [
+    {
+      "clubId": "SAU-al-hilal",
+      "url": "https://www.flashscore.com/team/al-hilal/hxxcePl9/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit. Selected profile histories date Martinelli, Watkins and Summerville arrivals before the review cutoff. Martinelli’s €70m recorded transfer fee is not the market-value quote.",
+      "groups": {
+        "Goalkeepers": "Rayan Al Dossary|35|22\nMohammed Al Owais|33|35\nMohammed Al Rubaie|17|29\nBono|37|35|Morocco",
+        "Defenders": "Yusuf Akcicek|4|20|Turkey\nMishaal Al Dawood|55|18\nMoteb Al Harbi|24|26\nSaad Al Mutairi|44|20\nMohammed Al Sarnoukh|73|19\nHamad Al Yami|88|27\nTheo Hernandez|19|29|France\nKalidou Koulibaly|3|35|Senegal\nAli Lajami|78|30\nHassan Tambakti|87|27\nSaud Haroun|36|21",
+        "Midfielders": "Abdullah Al Anazi|93|23\nNasser Al Dawsari|6|27\nSalem Al Dawsari|29|35\nNawaf Al Habashi|77|28\nMurad Al Hawsawi|18|25\nSuhayb Al Zaid|96|22\nMohamed Kanno|28|32\nMohammed Mahzari|2|24\nSergej Milinkovic-Savic|22|31|Serbia\nRuben Neves|8|29|Portugal",
+        "Forwards": "Saimon Bouabre|70|20|France\nSabri Dahal|72|18\nSultan Mandash|27|32\nGabriel Martinelli|7|25|Brazil\nMohamed Meite|75|19|France\nCrysencio Summerville|38|25|Netherlands\nOllie Watkins|11|30|England\nLouay Labidi|42|19"
+      },
+      "publicValues": [
+        {
+          "player": "Gabriel Martinelli",
+          "eur": 44700000,
+          "url": "https://www.flashscore.com/player/martinelli/dITe5M88/transfers/"
+        },
+        {
+          "player": "Ollie Watkins",
+          "eur": 25200000,
+          "url": "https://www.flashscore.com/player/watkins-ollie/rHnOkDD8/"
+        },
+        {
+          "player": "Crysencio Summerville",
+          "eur": 44700000,
+          "url": "https://www.flashscore.com/player/summerville-crysencio/EaRET7t6/"
+        }
+      ],
+      "playerSources": {
+        "Gabriel Martinelli": "https://www.flashscore.com/player/martinelli/dITe5M88/",
+        "Ollie Watkins": "https://www.flashscore.com/player/watkins-ollie/rHnOkDD8/",
+        "Crysencio Summerville": "https://www.flashscore.com/player/summerville-crysencio/EaRET7t6/"
+      }
+    },
+    {
+      "clubId": "SAU-al-nassr",
+      "url": "https://www.flashscore.com/team/al-nassr/h4I89ZuE/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit. Shirt 50 is listed for Majed Qasheesh and Mohammed Maran; unresolved for both. The two goalkeepers without published ages are retained without an age.",
+      "groups": {
+        "Goalkeepers": "Nawaf Al Aqidi|1|26\nRaghed Al Najjar|36|30\nAbdulrahman Al Otaibi|53|18\nBento|24|27|Brazil\nAbdulhadi Al Alwan|22|?\nSultan Al Mas|66|?",
+        "Defenders": "Abdulelah Al Amri|5|29\nSultan Al Ghannam|2|32\nSalem Al Najdi|83|23\nSaad Al Nasser|6|25\nNader Al Sharari|4|30\nAwad Aman|70|21\nNawaf Boushal|12|27\nInigo Martinez|26|35|Spain\nMajed Qasheesh|50|25\nMohamed Simakan|3|26|France\nAyman Yahya|23|25",
+        "Midfielders": "Hayder Abdulkareem|8|22|Iraq\nRakan Al Ghamdi|56|21\nAbdullah Al Khaibari|17|30\nSami Al Najei|14|29\nSamu Costa|11|26|Portugal",
+        "Forwards": "Abdullah Al Hamdan|9|27\nAngelo|20|21|Brazil\nKingsley Coman|21|30|France\nAbdulrahman Ghareeb|29|29\nSaad Haqawi|60|21\nJoao Felix|79|27|Portugal\nSadio Mane|10|34|Senegal\nMohammed Maran|50|25\nCristiano Ronaldo|7|41|Portugal\nAbdulrahman Sufyani|94|18"
+      },
+      "publicValues": [
+        {
+          "player": "Cristiano Ronaldo",
+          "eur": 10100000,
+          "url": "https://www.flashscore.com/player/ronaldo-cristiano/WGOY4FSt/transfers/"
+        }
+      ],
+      "playerSources": {
+        "Cristiano Ronaldo": "https://www.flashscore.com/player/ronaldo-cristiano/WGOY4FSt/"
+      }
+    },
+    {
+      "clubId": "SAU-al-ittihad",
+      "url": "https://www.flashscore.com/team/al-ittihad/QmsyAjWh/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit. Shirts 88 and 23 are repeated and left unresolved. Richard Rios appears as a Benfica loanee; this capture records squad membership, not contract or loan terms.",
+      "groups": {
+        "Goalkeepers": "Mohammed Al Absi|50|24\nOsama Al Mermesh|88|23\nPredrag Rajkovic|1|31|Serbia",
+        "Defenders": "Ahmed Al Julaydan|32|22\nSaad Al Mousa|6|24\nMuhannad Al Shanqiti|13|27\nMohammed Barnawi|66|21\nMuath Fagihy|42|24\nHassan Kadesh|15|34\nAhmed Sharahili|20|32\nJan-Carlo Simic|4|21|Serbia",
+        "Midfielders": "Faris Abdi|25|27\nHamed Al Ghamdi|80|27\nMukhtar Ali|8|29\nHoussem Aouar|10|28|Algeria\nMohammed Fallatah|41|19\nRakan Kaabi|60|24\nDion Lopy|30|24|Senegal\nDanilo Pereira|2|35|Portugal\nRichard Rios|5|26|Colombia\nGeorginio Wijnaldum|23|36|Netherlands\nAdnan Al Bishri|88|20\nMohammed Hazazi|33|20",
+        "Forwards": "Ahmed Al Ghamdi|27|25\nMarwan Al Sahafi|22|22\nFarhah Al Shamrani|29|20\nSaleh Al Shehri|11|33\nSteven Bergwijn|34|29|Netherlands\nYoussef En Nesyri|21|29|Morocco\nGeorge Ilenikhena|9|20|France\nSuhayb Al Hawsawi|38|19\nNawaf Al Jadaani|23|20\nRoger|78|21|Portugal"
+      },
+      "publicValues": [
+        {
+          "player": "Richard Rios",
+          "eur": 25200000,
+          "url": "https://www.flashscore.com/player/richard-rios/GY9OlUCK/transfers/"
+        }
+      ],
+      "playerSources": {
+        "Richard Rios": "https://www.flashscore.com/player/richard-rios/GY9OlUCK/"
+      }
+    },
+    {
+      "clubId": "SAU-al-ahli",
+      "url": "https://www.flashscore.com/team/al-ahli-sc/0MHmoCY0/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit. Withheld both #25 Faisal Fallatah/Falatah rows: same displayed age and shirt, near-identical names but different profile IDs and role groups; distinct identities not established.",
+      "groups": {
+        "Goalkeepers": "Abdullah Abdo|62|24\nAbdulrahman Al Sanbi|1|25\nEdouard Mendy|16|34|Senegal\nSalman Al Jadany|72|22\nAli Bakhashwin|22|18",
+        "Defenders": "Zakaria Al Hawsawi|2|25\nSaeed Baattia|15|26\nSaad Balobaid|31|26\nMerih Demiral|28|28|Turkey\nRayan Hamidou|46|24\nIbanez|3|28|Brazil\nAbubacarr Sedi Kinteh|24|20|Gambia\nMohammed Sulaiman|5|22",
+        "Midfielders": "Mohammed Abdulrahman|29|23\nSaleh Abu Al Shamat|47|24\nZiyad Al Johani|30|25\nMeshal Al Mutairi|11|27\nValentin Atangana|6|21|France\nArtem Bondarenko|19|26|Ukraine\nIbrahima Diaby|4|19\nNaif Masoud|66|25\nEduard Spertsyan|8|26|Armenia\nWael Al Johani|37|?\nIbrahim Azzam|23|18\nZiyad Mallah|40|21",
+        "Forwards": "Ramez Al Attar|87|20\nFiras Al Buraikan|9|26\nGaleno|13|29|Brazil\nMatheus Goncalves|20|21|Brazil\nAbdullah Radif|21|23\nIvan Toney|17|30|England\nTrincao|7|26|Portugal\nSalem Abdullah|49|18\nOsama Al Daghmah|35|18"
+      },
+      "publicValues": [
+        {
+          "player": "Trincao",
+          "eur": 40300000,
+          "url": "https://www.flashscore.com/player/trincao/vmYemyQS/transfers/"
+        }
+      ],
+      "playerSources": {
+        "Trincao": "https://www.flashscore.com/player/trincao/vmYemyQS/"
+      }
+    },
+    {
+      "clubId": "SAU-al-shabab",
+      "url": "https://www.flashscore.com/team/al-shabab/Gzqmz0ya/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit. Withheld the two #12 Sultan Al Anazi/Al Anzi rows pending identity reconciliation.",
+      "groups": {
+        "Goalkeepers": "Abdulaziz Al Awardi|23|24\nMohammed Al Mahasneh|33|29\nMory Diaw|1|33|Senegal\nMuhammad Al Otaibi|60|18",
+        "Defenders": "Dhari Al Anazi|21|26\nAli Al Bulayhi|55|37\nAbdullah Al Hawsawi|27|30\nMohammed Al Shwirekh|2|28\nMohamed Al Thani|17|29\nMamadou Thierno Barry|3|21\nTin Jedvaj|4|31|Croatia\nAli Makki|5|27\nLazar Stojanovic|15|21|Serbia",
+        "Midfielders": "Adel Abbas|35|18\nYacine Adli|29|26|France\nAli Al Asmari|40|29\nYazeed Al Dosari|56|18\nAwad Al Nashri|6|24\nJosh Brownhill|8|30|England\nThomas Partey|18|33|Ghana\nAbdulaziz Al Hadhood|74|21",
+        "Forwards": "Hammam Al Hammami|22|22\nHamad Al Khorayef|99|21\nAbdulrahman Al Oboud|24|31\nYannick Carrasco|10|33|Belgium\nMurad Khadhari|97|23\nRoger Martinez|9|32|Colombia\nAbdullah Matuq|37|23\nDaniel Podence|11|31|Portugal\nRicardo Mathias|49|20|Brazil"
+      }
+    },
+    {
+      "clubId": "SAU-al-ettifaq",
+      "url": "https://www.flashscore.com/team/al-ettifaq-fc/ncrXAWGn/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit. Withheld the same-age Hawsawi Abdulbasit and Hawswi goalkeeper rows as a possible duplicate; did not assume two players or pick a number.",
+      "groups": {
+        "Goalkeepers": "Ahmad Al Rehaili|23|32\nTurki Ba Al Jawsh|92|23\nMarek Rodak|1|30|Slovakia",
+        "Defenders": "Abdullah Al Bishi|15|19\nMeshal Al Alaeli|13|22\nTurki Al Madani|39|19\nMadallah Al Olayan|33|32\nRadhi Al Otaibi|61|26\nMeshal Al Sibyani|87|25\nJack Hendry|4|31|Scotland\nAbdullah Khateeb|70|31\nAbdullah Madu|3|33\nPedro Henrique|5|31|Brazil\nMarzouq Tambakti|78|23\nNasser Al Fihani|?|18\nAbdullah Balharith|?|?",
+        "Midfielders": "Yasir Al Shammari|58|22\nBersant Celina|43|30|Kosovo\nOndrej Duda|11|32|Slovakia\nAbdulelah Hawsawi|77|25\nAbdoulaye Kante|42|21|Ivory Coast\nAlvaro Medran|10|32|Spain\nRiyadh Sharahili|26|33\nMohammed Al Khalaf|?|18",
+        "Forwards": "Ziyad Al Ghamdi|29|21\nKhalid Al Ghannam|7|26\nJalal Al Salem|24|21\nMoussa Dembele|9|30|France\nMatija Gluscevic|71|22|Serbia\nSultan Harun|99|20\nJordan Larsson|17|29|Sweden\nRayane Messi|80|19|France\nAli Al Essa|88|18\nAbdulhakim Maghfori|20|20"
+      }
+    },
+    {
+      "clubId": "SAU-al-taawoun",
+      "url": "https://www.flashscore.com/team/al-taawon/WjJkJilj/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit. Repeated shirts 4 and 31 remain unresolved.",
+      "groups": {
+        "Goalkeepers": "Abdullah Al Jadani|30|35\nAbdulrahman Al Senaid|25|20\nMailson|1|30|Brazil\nAbdulrahman Al Ghamdi|39|20",
+        "Defenders": "Nasser Al Haleel|4|26\nAdeeb Al Hassan|27|22\nNawaf Al Hawairy|43|17\nBassam Al Hurayji|6|26\nMuteb Al Mufarrij|32|30\nAwn Al Saluli|93|28\nZineddine Belaid|5|27|Algeria\nJair Collahuazo|55|20|Ecuador",
+        "Midfielders": "Faris Al Ghamdi|16|23\nAbdulmalik Al Marwani|31|21\nMohammed Al Saedi|45|21\nRakan Al Tulayhi|23|24\nNedim Bajrami|10|27|Albania\nOscar Dorley|19|28|Liberia\nAschraf El Mahdioui|18|30|Netherlands\nAdel Fallatah|63|21\nAbdulrahman Hendi|70|23\nIbrahim Mahnashi|40|27\nMustapha Samb|4|21\nAbdulrahman Al Harbi|31|21",
+        "Forwards": "Mohammed Al Aqel|17|26\nBassem Al Arini|20|22\nMohammed Al Kuwaykibi|7|32\nLuay Al Mohaimeed|94|18\nYounes El Bahraoui|47|21|Morocco\nParfait Guiagon|8|25|Ivory Coast\nAbderrazak Hamdallah|9|36|Morocco\nMarin Petkov|88|23|Bulgaria\nSaif Rajab|14|22\nIbrahim Al Zahrani|85|20\nAli Sharahili|87|20"
+      }
+    },
+    {
+      "clubId": "SAU-al-fateh",
+      "url": "https://www.flashscore.com/team/al-fateh/OIDqIbjd/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit.",
+      "groups": {
+        "Goalkeepers": "Walid Al Enezi|94|30\nHabib Al Watyan|31|30\nAdrian Semper|1|28|Croatia",
+        "Defenders": "Ziyad Al Jari|4|25\nAbdul Ilah Al Khaibari|16|29\nAbdul Rahman Al Khaibre|22|26\nMontadhar Al Shqaq|63|21\nAbdulaziz Al Suwailem|78|20\nAli Alamine|27|21\nBin Mahmoud|87|25\nKennedy Boateng|3|30|Togo\nRobin Kelder|19|21\nOthman Al Othman|88|23\nFaisal Darisi|5|29",
+        "Midfielders": "Abdul Al Fawaz|18|18\nAli Al Hassan|6|29\nMohammed Al Sahihi|25|20\nMihai Lixandru|8|25|Romania\nMarwane Saadane|17|34|Morocco\nZaydou Youssouf|28|27|Comoros\nIbrahim Al Abood|38|19\nMehdi Al Aboud|24|21",
+        "Forwards": "Faisal Al Abdulwahed|80|21\nAli Al Masoud|29|22\nSaad Al Sharfa|49|22\nFahad Al Zubaidi|7|24\nMourad Batna|11|36|Morocco\nHossam Essadak|20|21|Morocco\nLukas Haraslin|10|30|Slovakia\nWilfried Kanga|9|28|Ivory Coast\nJefferson Ramos|21|21\nSorriso|23|21"
+      }
+    },
+    {
+      "clubId": "SAU-al-fayha",
+      "url": "https://www.flashscore.com/team/al-fayha/Meknfpi2/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit.",
+      "groups": {
+        "Goalkeepers": "Abdulraouf Al Duqayl|1|31\nSattam Al Shammari|13|22\nOrlando Mosquera|52|31|Panama",
+        "Defenders": "Mohammed Al Baqawi|22|31\nAl Baraa Adawi|29|22\nMohammed Al Dowaish|47|22\nAli Al Harshan|42|20\nTurki Al Jaadi|12|23\nMakhir Al Rashidi|2|27\nZiyad Al Sahafi|21|32\nAhmed Bamsaud|24|31\nOmar Colley|25|34|Gambia\nPaulo Oliveira|15|34|Portugal\nHameed Hazazi|84|?",
+        "Midfielders": "Mansour Al Beshe|14|26\nNawaf Al Harthi|7|28\nAli Al Hussain|6|21\nAbdullah Al Qahtani|20|27\nAlfa Semedo|30|29|Guinea-Bissau\nFahad Alhubayshi|43|20\nHugo Moura|5|28|Brazil\nYago Souza|40|20|Brazil\nDanyal Al Habeeb|67|20\nAbdullah Khulaif Alanazi|55|21",
+        "Forwards": "Malek Al Abdulmanam|9|28\nSultan Al Jarbi|27|27\nRayan Enad|77|25\nJason Remeseiro|23|32|Spain\nLazaro|17|24|Brazil\nFashion Sakala|10|29|Zambia\nMouath Al Habib|92|20\nMohammed Hakami|72|18"
+      }
+    },
+    {
+      "clubId": "SAU-al-khaleej",
+      "url": "https://www.flashscore.com/team/al-khaleej/UanWW9fq/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit. Repeated shirts 90 and 97 remain unresolved.",
+      "groups": {
+        "Goalkeepers": "Ibrahim Mohammed Abbas|1|21\nMarwan Al Haidari|96|30\nAnthony Moris|49|36|Luxembourg\nQassim Mutawaa|90|?",
+        "Defenders": "Sajjad Al Akieli|94|?\nAbdullah Al Hafith|17|33\nSaeed Al Hamsal|39|30\nHamad Al Jayzani|2|33\nMohammed Al Khabrani|3|33\nFawaz Al Saqour|27|30\nAli Al Shaafi|14|24\nRaed Al Shanqiti|29|20\nHamid Al Zahri|25|?\nAhmed Asiri|13|35\nKiki Kouyate|4|29|Mali\nPedro Rebocho|5|31|Portugal",
+        "Midfielders": "Ali Abdoulraouf|24|22\nMiguel Crespo|19|30|Portugal\nAngelo Fulgini|10|30|France\nZiyad Hantoul|93|?\nMajed Kanabah|12|33\nOmar Mascarell|8|33|Equatorial Guinea\nAbdoulie Mboge|88|19|Gambia\nBader Munshi|16|27\nSultan Al Dossary|97|19\nAl Hassan Al Dubais|98|?",
+        "Forwards": "Saleh Al Amri|11|33\nHussein Al Eisa|28|25\nThamer Al Khaibri|90|21\nAbdulmajeed Al Khathami|92|21\nFahad Al Rashidi|97|29\nNawaf Al Saadi|18|26\nMusa Barrow|99|28|Gambia\nMateo Benegas|9|20|Argentina\nDiogo Wilson|20|19\nMansour Hamzi|15|34\nJoshua King|7|34|Norway\nAbdulrahman Al Triki|91|?"
+      },
+      "publicValues": [
+        {
+          "player": "Mateo Benegas",
+          "eur": 254000,
+          "url": "https://www.flashscore.com/player/benegas-mateo-daniel/EHRh6fRq/"
+        }
+      ],
+      "playerSources": {
+        "Mateo Benegas": "https://www.flashscore.com/player/benegas-mateo-daniel/EHRh6fRq/"
+      }
+    },
+    {
+      "clubId": "SAU-al-riyadh",
+      "url": "https://www.flashscore.com/team/al-riyadh/l6Iu2w06/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit.",
+      "groups": {
+        "Goalkeepers": "Milan Borjan|82|39|Canada\nEmad Fida|97|29\nJan Petek|28|21|Slovenia",
+        "Defenders": "Rodrigo Abascal|26|32|Uruguay\nOsama Al Boardi|13|27\nSultan Al Essa|2|21\nMohammed Al Khaibari|67|24\nAwad Dahal|32|21\nSulaiman Hazazi|12|23\nHussam Majrashi|5|23\nHussain Qasim|23|29\nAhmed Al Anazi|76|?",
+        "Midfielders": "Fahad Al Jayzani|79|22\nYasser Al Musa|3|24\nHussain Al Shurafa|19|24\nFaisal Al Sobhi|16|27\nEssam Bahri|14|21\nKader Keita|6|26|Ivory Coast\nVictor Lekhal|22|32|Algeria\nBernard Mensah|43|32|Ghana",
+        "Forwards": "Battal Al Harthi|20|21\nHassan Al Ali|11|25\nHussain Al Raqwani|17|21\nLeandro Antunes|77|29|Portugal\nSalman Matar|29|21\nTeddy Okou|10|28|France\nMamadou Sylla|9|32|Senegal\nTrezeguet|7|32|Egypt"
+      }
+    },
+    {
+      "clubId": "SAU-abha",
+      "url": "https://www.flashscore.com/team/abha/lnEqnhJf/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit.",
+      "groups": {
+        "Goalkeepers": "Abdulrahman Al Bouq|21|27\nDonovan Leon|16|34|French Guiana\nMustafa Malayekah|26|40",
+        "Defenders": "Mohammed Al Dawsari|23|27\nAbdullah Al Fahad|19|32\nNawaf Al Gulaymish|66|21\nHazim Al Zahrani|24|27\nAbdou Diallo|22|30|Senegal\nJurien Gaari|3|32|Curacao\nAbdulbasit Hindi|37|29",
+        "Midfielders": "Mohammed Al Zaid|39|22\nNasser Al Daajani|8|29\nSafwan Al Johani|80|23\nBader Al Mutairi|28|22\nBasil Al Sayyali|4|25\nKhaled Al Shamrani|12|27\nFaisal Al Subiani|6|23\nAmar Al Yuhaybi|90|20\nMateo Borrell|55|20\nAbdulkarim Darisi|17|23\nMajed Dawran|29|23\nNabil Fekir|10|33|France\nLoreintz Rosier|32|28|France",
+        "Forwards": "Feras Al Ghamdi|7|27\nKeshim Al Qahtani|20|26\nMichy Batshuayi|44|33|Belgium\nKamil Boumedmed|9|19\nAlimani Gory|11|30|France\nGeorges-Kevin N'Koudou|14|31|Cameroon"
+      },
+      "publicValues": [
+        {
+          "player": "Nabil Fekir",
+          "eur": 5100000,
+          "url": "https://www.flashscore.com/player/fekir-nabil/xG1QmowQ/"
+        },
+        {
+          "player": "Michy Batshuayi",
+          "eur": 1800000,
+          "url": "https://www.flashscore.com/player/batshuayi-michy/CKyKL1ff/"
+        }
+      ],
+      "playerSources": {
+        "Nabil Fekir": "https://www.flashscore.com/player/fekir-nabil/xG1QmowQ/",
+        "Michy Batshuayi": "https://www.flashscore.com/player/batshuayi-michy/CKyKL1ff/"
+      }
+    },
+    {
+      "clubId": "SAU-al-hazem",
+      "url": "https://www.flashscore.com/team/al-hazem-rass/YZFeqj3D/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/saudi-professional-league/standings/AmMLTTJU/standings/overall/"
+      ],
+      "reviewNote": "Saudi Professional League provides 2026/27 club context; the undated direct squad table is not a registration audit.",
+      "groups": {
+        "Goalkeepers": "Majed Al Ghamdi|33|28\nYazan Al Ruwaili|1|21\nJindrich Stanek|36|30|Czech Republic\nIbrahim Zaied|23|36",
+        "Defenders": "Farhan Al Azzmi|12|31\nAbdurahman Al Dakheel|34|30\nAbdulaziz Al Harbi|82|23\nAhmed Al Nakhli|27|24\nSaud Al Rashid|2|28\nAbdullah Al Shanqiti|13|27\nJaser Ateeq|95|20\nMohamed Ben Hamida|3|31|Tunisia\nSultan Tunkar|4|28",
+        "Midfielders": "Abdulaziz Al Dwehe|22|26\nAyman Al Hujaili|98|28\nMohammed Al Yami|5|24\nAboubacar Bah|24|21\nSofiane Bendebka|28|34|Algeria\nMory Konate|8|33|Guinea\nBonheur Mugisha|17|26|Rwanda\nAmir Sayoud|10|36|Algeria\nHassan Idris|90|21",
+        "Forwards": "Khalid Abduljawad|88|21\nElton Acolatse|7|31|Netherlands\nMohammed Al Hamdani|77|25\nAhmed Al Shamrani|70|24\nWaleed Al Shanqiti|11|32\nAmadou Bamba Dieng|21|21\nAboubacar Diakite|29|19\nAfimico Pululu|9|27|DR Congo\nNawaf Al Bishri|20|20"
+      }
+    },
+    {
+      "clubId": "SAU-al-wehda",
+      "url": "https://www.flashscore.com/team/al-wehda/fqHipWm7/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/division-1/standings/rchHWuWo/standings/overall/"
+      ],
+      "reviewNote": "Division 1 provides 2026/27 club context; the undated direct squad table is not a registration audit.",
+      "groups": {
+        "Goalkeepers": "Jassim Al Oshbaan|34|32\nAbdurahman Al Shammari|44|26\nKhaled Al Sharif|21|18",
+        "Defenders": "Rawaf Al Maqadi|5|23\nAhmed Al Omaisi|28|22\nSaad Al Qahtani|19|21\nAli Al Salem|3|28\nHusein Al Shuwaish|33|38\nWalid Ayyash|14|22\nAdil Khadhari|7|23\nBander Whaeshi|66|24\nAbdullah Reda|87|21\nHadi Hattan Asiri|15|20",
+        "Midfielders": "Ahmed Al Jaweed|6|31\nSalem Al Maqadi|24|24\nFahad Al Taleb|29|23\nDino Halilovic|16|28|Croatia\nYahya Khurmi|67|28\nMuralha|11|33|Brazil\nPeter Olayinka|9|31|Nigeria",
+        "Forwards": "Majed Abdullah|97|20\nSatem Al Lehiyani|17|22\nDarwin Gonzalez|20|32|Venezuela\nMorato|12|34|Brazil\nSaif Al Omari|99|23"
+      }
+    },
+    {
+      "clubId": "SAU-al-okhdood",
+      "url": "https://www.flashscore.com/team/al-okhdood/tKjRGGMC/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/division-1/standings/rchHWuWo/standings/overall/"
+      ],
+      "reviewNote": "Division 1 provides 2026/27 club context; the undated direct squad table is not a registration audit.",
+      "groups": {
+        "Goalkeepers": "Ali Al Amri|28|32\nRakan Al Najjar|1|31\nSaad Al Qarni|92|24",
+        "Defenders": "Mohammed Abu Abd|21|24\nAli Al Makrami|13|23\nNawaf Al Hawsawi|50|26\nYousef Al Zaraia|24|29\nAlex Nascimento|5|27|Brazil\nAbdullah Hazazi|4|31\nFaisal Mashbi Al Hadri|78|22\nMohammed Talal Al Hasaniyyah|23|22",
+        "Midfielders": "Nasser Al Bishi|15|24\nAhmed Al Daghrir|22|19\nHassan Al Harbi|73|32\nBandar Ahmad Al Hotailah|99|?\nMohammed Al Jahif|11|28\nIbrahim Ashi|88|22\nAhmed Majrashi|96|21\nSaud Salem|19|21\nSaif Balhareth|12|20",
+        "Forwards": "Agi|7|33\nKhaled Al Lazam|37|27\nZinho Gano|93|33|Guinea-Bissau\nNasser Alsaiari Alawadhi|94|?\nRui Pedro|10|28|Portugal\nBalla Sangare|9|26"
+      }
+    },
+    {
+      "clubId": "SAU-al-raed",
+      "url": "https://www.flashscore.com/team/al-raed/WfHC8geK/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/division-1/standings/rchHWuWo/standings/overall/"
+      ],
+      "reviewNote": "Division 1 provides 2026/27 club context; the undated direct squad table is not a registration audit.",
+      "groups": {
+        "Goalkeepers": "Mohammed Al Khaibari|74|21\nMohammed Al Otaibi|88|25\nRaed Ozaybi|1|25\nFeras Al Rajhi|22|19",
+        "Defenders": "Hassan Al Asmari|12|24\nMohammed Al Dawsari|38|23\nAbdullah Al Harbi|40|37\nBandar Al Shamrani|4|23\nBader Al Shardi|24|24\nTamim Al Shuqayran|2|19\nMunif Doshy|3|29\nRedouane Mennioui|13|27\nAbdulrahman Sahhari|87|21\nZiyad Al Refaei|33|22\nAhmad Mustafa|14|?",
+        "Midfielders": "Ayman Al Blwi|18|21\nYousef Al Harbi|6|29\nMaher Al Khwailed|94|?\nMohamed Al Sufyani|11|27\nClaude Gnolou|79|23\nAdam Idris|21|?\nOmar Shami|8|22\nSolomon Tweh|5|22|Liberia\nAbdulaziz Madbash|28|?",
+        "Forwards": "Meshari Al Oufi|16|21\nSaad Al Salouli|10|28\nHamoud Al Shammari|20|26\nNawaf Hazazi|77|24\nMoussa Kone|9|29|Senegal\nKhaled Narey|7|32|Germany\nMazen Reda|72|18"
+      }
+    },
+    {
+      "clubId": "SAU-damac",
+      "url": "https://www.flashscore.com/team/damac/xfAehSWL/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/division-1/standings/rchHWuWo/standings/overall/"
+      ],
+      "reviewNote": "Division 1 provides 2026/27 club context; the undated direct squad table is not a registration audit. Repeated shirt 22 remains unresolved.",
+      "groups": {
+        "Goalkeepers": "Ahmed Al Asiri|22|35\nMoataz Al Baqaawi|33|28\nNaser Al Ghamdi|30|25\nAhmed Al Rashidi|47|24",
+        "Defenders": "Jawad Al Hassan|23|21\nSanousi Al Hawsawi|12|28\nNoor Al Rashidi|4|31\nAbdullah Al Yousif|72|29\nAbdelkader Bedrane|3|34|Algeria\nHassan Rabei|5|23\nYahya Sunbul|7|28\nRiyadh Yami|24|20",
+        "Midfielders": "Ibrahim Al Harbi|15|31\nOsama Al Khalaf|88|29\nIssam Al Qarni|6|31\nAbdulaziz Al Shahrani|10|32\nKhalid Hazazi|19|21\nAhmed Namazi|77|22\nMorlaye Sylla|2|28|Guinea\nNaif Al Ghamdi|14|20\nMohammed Asiri|22|20",
+        "Forwards": "Freej Al Jizani|99|23\nMohammad Al Salkhadi|17|25\nYakou Meite|11|30|Ivory Coast\nYahya Naji|80|27\nMohammed Al Omari|25|21"
+      }
+    },
+    {
+      "clubId": "SAU-al-orubah",
+      "url": "https://www.flashscore.com/team/al-orubah/A3ZAc2rn/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/saudi-arabia/division-1/standings/rchHWuWo/standings/overall/"
+      ],
+      "reviewNote": "Division 1 provides 2026/27 club context; the undated direct squad table is not a registration audit. Repeated shirts 5, 50 and 99 remain unresolved. Both #50 names are retained as listed, with their ages and shirts unknown.",
+      "groups": {
+        "Goalkeepers": "Hatem Al Juhani|26|30\nRafi Al Ruwaili|1|36\nSaud Al Ruwaili|22|22",
+        "Defenders": "Mohammed Al Amri|5|35\nZiyad Al Hunaiti|4|29\nHamed Al Maqati|11|33\nAli Al Sultan|66|25\nMohammed Al Zubaidi|16|29\nRaed Faraj|42|20\nRabee Hawsawi|27|28\nPaulo Vitor|33|25|Brazil\nOsama Al Rashed|41|21",
+        "Midfielders": "Abdulaziz Al Fhaigi|88|23\nAbdulaziz Al Harabi|6|29\nRayan Al Hazmi|17|19\nQassem Al Hussain|28|?\nRashed Al Lehyani|49|21\nFarraj Al Rasheed|18|22\nFahad Al Rashidi|80|35\nMohammed Krishan|5|25\nNao Maome|50|?\nMohammed Nizar|50|?\nKhaled Zakaria|8|26\nMohammed Al Mohaini|14|22",
+        "Forwards": "Hisham Al Dubais|7|25\nAmmar Al Harfi|13|25\nAbdullah Othman Abaa Al Khail|20|?\nLoay Al Shahrani|24|29\nOmar Al Sharari|19|23\nHassan Al Solan|99|29\nFamara Diedhiou|9|34|Senegal\nAbdulaziz Masnom|99|20\nAbdellah Zoubir|10|35|France"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "edition": "2026-11-25-flashscore-02",
+  "checked": "2026-11-25",
+  "clubs": [
+    {
+      "clubId": "NGA-bendel-insurance",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/bendel/pxviQfX7/",
+      "groups": {
+        "Goalkeepers": "Joshua Baba|12|22\nAmas Obasogie|12|26|Nigeria\nJoseph Orysa|32|",
+        "Defenders": "Chizoba Amaefule|35|32\nDenis Chigozie|14|32\nEfa Enabulele|15|30\nEfe Enabulele|15|24\nGabriel Lekan|28|\nStanley Okorom|23|32\nHenry Onyia|3|21",
+        "Midfielders": "Fatai Abdullahi|8|26\nChijioke Akuneto|8|29\nDaniel Edeh|16|24\nJonathan James Naisa|10|19\nFreedom Wuchirwe|13|",
+        "Forwards": "Chisom Chikatara|19|32\nEmmanuel Dung|25|\nChinedu Nwosu|11|18\nSolomon Kayode Oke|21|26\nLawal Suraju|9|20\nEfe Ubiomo|37|\nWisdom Udom|7|"
+      },
+      "playerSources": {
+        "Amas Obasogie": "https://www.flashscore.com/player/obasogie-amas/YeKaSbZQ/",
+        "Chisom Chikatara": "https://www.flashscore.com/player/chikatara-chisom/lMLbKiy2/"
+      },
+      "publicValues": [
+        {
+          "player": "Amas Obasogie",
+          "eur": 176000,
+          "url": "https://www.flashscore.com/player/obasogie-amas/YeKaSbZQ/"
+        }
+      ]
+    },
+    {
+      "clubId": "NGA-kwara-united",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/kwara/2VT1zt5c/",
+      "groups": {
+        "Goalkeepers": "Suraj Ayeleso|1|35\nNurudeen Badmus|33|21",
+        "Defenders": "Ali Ferinyaro|2|\nJimoh Gbadamosi|5|27\nJonathan Hannafin|19|\nJaguar Ogbonnaya|12|\nAbdulrahman Olanrewaju|15|24\nSaheed Olaniyi|26|20\nAliu Salawudeen|39|27",
+        "Midfielders": "Abdulsalam Abdulsalam|17|26\nGabriel Abutu|20|\nAkeem Akanni|3|\nMohammed Alao|10|\nShamsudeen Ashimu|7|\nSomtochukwu Ezenabo|15|18\nToyeeb Gidado|8|31\nPhilip Ozor|4|27",
+        "Forwards": "Alex Jerry|9|23\nBright Babatunde|2|28\nGideon Chukwu|7|\nEmmanuel Ini|21|\nAdeshina Gata|18|27\nGoodluck Ogbolu|40|19\nMuhammed Sanni|11|"
+      },
+      "playerSources": {
+        "Suraj Ayeleso": "https://www.flashscore.com/player/ayeleso-suraj/n5opV6ns/"
+      }
+    }
+  ]
+}

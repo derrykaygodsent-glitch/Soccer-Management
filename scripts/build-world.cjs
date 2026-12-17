@@ -15,9 +15,9 @@
  * The rule the user set: a real club has a real squad. Where openfootball published the season's
  * line-ups (England, Spain, Italy, Germany, France) the players are the men who actually played.
  * Everywhere else the names come from that country's real pool of footballers, so the person is
- * real even where the club tie is the game's. The only fiction left is scouting: how good a real
- * player is, expressed as the sixteen ratings the match engine reads, and the free agents who
- * have no club.
+ * real even where the club tie is a simulation assumption, not a verified registration. Dated
+ * club corrections are kept separately in src/data/verified-squads.json so rebuilding this
+ * baseline cannot silently overwrite them or replace player IDs in existing careers.
  */
 'use strict';
 const fs = require('node:fs'), path = require('node:path');

@@ -1,0 +1,216 @@
+{
+  "method": "serie-a",
+  "edition": "2026-11-25-serie-a-03",
+  "checked": "2026-11-25",
+  "notes": [
+    "2026/27 Flashscore squad listings compared with the 21–23 November official club match reports for round 12. A match report checks the competition season and matchday selection, not every squad-list member or registration status.",
+    "Shirt conflicts between first-team and depth entries stay unresolved on depth rows; the game assigns available numbers. Ages and finer roles are gameplay metadata. Unknown nationalities are left blank.",
+    "These are curated game squads, not frozen registration records. Uncorroborated zero-minute rows with shirt conflicts are omitted.",
+    "The Mastantuono market estimate is a June reference from before his Fiorentina loan. All reference dates are the dates shown with the estimate in the provider profile header, not transfer dates or fees."
+  ],
+  "clubs": [
+    {
+      "clubId": "ITA-fiorentina",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/fiorentina/Q3A3IbXH/squad/",
+      "matchSheet": "https://www.acmonza.com/en/news/monza-fiorentina-match-report-23112026/",
+      "matchDate": "2026-11-23",
+      "groups": {
+        "Goalkeepers": "Oliver Christensen|53|27|Denmark\nLuca Lezzerini|19|31|Italy\nDavid de Gea|43|36|Spain",
+        "Defenders": "Dodo|2|28|Brazil\nRadu Dragusin|3|24|Romania\nAlejandro Jimenez|20|21|Spain\nJoao Mario|17|26|Portugal\nMarin Pongracic|5|29|Croatia\nLuca Ranieri|6|27|Italy\nVictor Valdepenas|21|20|Spain\nViery|33|21|Brazil",
+        "Midfielders": "Arthur Atta|14|23|France\nMarco Brescianini|4|26|Italy\nNicolo Fagioli|44|25|Italy\nChrist Inao Oulai|42|20|Ivory Coast\nCher Ndour|27|22|Italy\nAntonio Pirro|26|18|Italy",
+        "Forwards": "Beto|23|28|Guinea-Bissau\nWilfried Gnonto|29|23|Italy\nFranco Mastantuono|30|19|Argentina\nBrando Mazzeo|72|19|Italy\nAlieu Njie|25|21|Sweden\nMateo Pellegrino|32|24|Argentina\nPedro Goncalves|28|28|Portugal"
+      },
+      "positions": {
+        "dodo": "FB",
+        "alejandro-jimenez": "FB",
+        "joao-mario": "FB",
+        "victor-valdepenas": "FB",
+        "wilfried-gnonto": "W",
+        "franco-mastantuono": "W",
+        "alieu-njie": "W",
+        "pedro-goncalves": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Franco Mastantuono",
+          "eur": 45000000,
+          "url": "https://www.transfermarkt.com/franco-mastantuono/profil/spieler/1057316",
+          "asOf": "2026-06-05"
+        }
+      ]
+    },
+    {
+      "clubId": "ITA-udinese",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/udinese/rXw8YKDE/squad/",
+      "matchSheet": "https://www.bolognafc.it/en/bologna-1-1-udinese-4/",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Bartosz Mrozek|41|26|Poland\nMaduka Okoye|40|27|Nigeria\nDaniele Padelli|93|41|Italy",
+        "Defenders": "James Abankwah|14|22|Ireland\nDavid Alaba|5|34|Austria\nNicolo Bertola|13|23|Italy\nEnzo Ebosse|77|27|Cameroon\nChristian Kabasele|27|35|Belgium\nHassane Kamara|11|32|Ivory Coast\nMatteo Palma|16|18|Germany\nOumar Solet|28|26|France\nMergim Vojvoda|23|31|Kosovo\nAlessandro Zanoli|59|26|Italy",
+        "Midfielders": "Juan Arizala|20|21|Colombia\nGiorgi Chakvetadze|30|27|Georgia\nJurgen Ekkelenkamp|32|26|Netherlands\nUnai Gomez|46|23|Spain\nLazar Jovanovic|91|20|Serbia\nJesper Karlstrom|8|31|Sweden\nSandi Lovric|4|28|Slovenia\nLennon Miller|38|20|Scotland\nJakub Piotrowski|24|29|Poland\nNicolo Zaniolo|10|27|Italy\nOier Zarraga|6|27|Spain",
+        "Forwards": "Vakoun Issouf Bayo|15|29|Ivory Coast\nKeinan Davis|9|28|England\nIdrissa Gueye|7|20|Senegal\nGiulio Vinciati|45|19|Italy"
+      },
+      "positions": {
+        "hassane-kamara": "WB",
+        "mergim-vojvoda": "WB",
+        "alessandro-zanoli": "WB",
+        "juan-arizala": "W",
+        "giorgi-chakvetadze": "AM",
+        "jurgen-ekkelenkamp": "AM",
+        "unai-gomez": "AM",
+        "lazar-jovanovic": "W",
+        "jesper-karlstrom": "DM",
+        "sandi-lovric": "CM",
+        "nicolo-zaniolo": "AM"
+      },
+      "publicValues": [
+        {
+          "player": "Maduka Okoye",
+          "eur": 10000000,
+          "url": "https://www.transfermarkt.com/maduka-okoye/profil/spieler/340353",
+          "asOf": "2026-05-29"
+        }
+      ]
+    },
+    {
+      "clubId": "ITA-roma",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/as-roma/zVqqL0ma/squad/",
+      "matchSheet": "https://www.parmacalcio1913.com/en/main-news/serie-a-enilive-parma-1-5-roma/",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Giorgio De Marzi|70|19|Italy\nPierluigi Gollini|95|31|Italy\nLevente Kilvinger|12|17|Hungary\nMile Svilar|99|27|Serbia\nDevis Vasquez|32|28|Colombia",
+        "Defenders": "Leonardo Balerdi|26|27|Argentina\nDaniele Ghilardi|87|23|Italy\nMario Hermoso|22|31|Spain\nKonstantinos Koulierakis|3|22|Greece\nEmanuele Lulli|77|19|Italy\nGianluca Mancini|23|30|Italy\nNahuel Molina|20|28|Argentina\nEvan N'Dicka|5|27|Ivory Coast\nDevyne Rensch|2|23|Netherlands\nWesley Franca|43|23|Brazil",
+        "Midfielders": "Bryan Cristante|4|31|Italy\nAlessandro Di Nunzio|10|19|Italy\nGioele Giammattei|19|17|Italy\nManu Kone|17|25|France\nRodrigo Mora|86|19|Portugal\nLorenzo Pellegrini|7|30|Italy\nNiccolo Pisilli|61|22|Italy\nMarten de Roon|15|35|Netherlands",
+        "Forwards": "Antonio Arena|?|17|Italy\nSantiago Castro|9|22|Argentina\nPaulo Dybala|21|33|Argentina\nDonyell Malen|14|27|Netherlands\nMatias Soule|18|23|Argentina"
+      },
+      "positions": {
+        "emanuele-lulli": "WB",
+        "nahuel-molina": "WB",
+        "devyne-rensch": "FB",
+        "wesley-franca": "WB",
+        "bryan-cristante": "DM",
+        "rodrigo-mora": "AM",
+        "lorenzo-pellegrini": "AM",
+        "marten-de-roon": "DM",
+        "matias-soule": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Donyell Malen",
+          "eur": 55000000,
+          "url": "https://www.transfermarkt.com/donyell-malen/profil/spieler/326029",
+          "asOf": "2026-09-22"
+        }
+      ]
+    },
+    {
+      "clubId": "ITA-bologna",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/bologna/0M9xNN8N/squad/",
+      "matchSheet": "https://www.bolognafc.it/en/bologna-1-1-udinese-4/",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Matteo Franceschelli|82|18|Italy\nGiacomo Giacomone|75|18|Italy\nUkko Happonen|72|19|Finland\nMassimo Pessina|25|18|Italy\nLukasz Skorupski|1|35|Poland",
+        "Defenders": "Rahim Alhassane|23|24|Niger\nNicolo Casale|16|28|Italy\nMatteo Darmian|36|36|Italy\nLorenzo De Silvestri|29|38|Italy\nEivind Fauske Helland|5|21|Norway\nEmil Holm|2|26|Sweden\nTorbjorn Heggem|14|27|Norway\nJuan Miranda|33|26|Spain\nArthur Theate|3|26|Belgium\nMartin Vitik|41|23|Czech Republic\nNadir Zortea|20|27|Italy",
+        "Midfielders": "Mikel Amondarain|8|21|Spain\nOussama El Azzouzi|17|25|Morocco\nLewis Ferguson|19|27|Scotland\nMarco Libra|18|18|Italy\nNikola Moro|6|28|Croatia\nJens Odgaard|21|27|Denmark\nTommaso Pobega|4|27|Italy",
+        "Forwards": "Federico Bernardeschi|10|32|Italy\nNicolo Cambiaghi|28|25|Italy\nArtem Dovbyk|9|29|Ukraine\nJay Enem|22|23|Netherlands\nSamuel Mbangula|11|22|Belgium\nRiccardo Orsolini|7|29|Italy\nRoberto Piccoli|91|25|Italy"
+      },
+      "positions": {
+        "rahim-alhassane": "FB",
+        "matteo-darmian": "FB",
+        "lorenzo-de-silvestri": "FB",
+        "emil-holm": "WB",
+        "juan-miranda": "WB",
+        "nadir-zortea": "WB",
+        "oussama-el-azzouzi": "DM",
+        "nikola-moro": "DM",
+        "jens-odgaard": "AM",
+        "federico-bernardeschi": "W",
+        "nicolo-cambiaghi": "W",
+        "samuel-mbangula": "W",
+        "riccardo-orsolini": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Riccardo Orsolini",
+          "eur": 15000000,
+          "url": "https://www.transfermarkt.com/riccardo-orsolini/profil/spieler/368482",
+          "asOf": "2026-05-29"
+        }
+      ]
+    },
+    {
+      "clubId": "ITA-monza",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/monza/4YSMlwj7/squad/",
+      "matchSheet": "https://www.acmonza.com/en/news/monza-fiorentina-match-report-23112026/",
+      "matchDate": "2026-11-23",
+      "groups": {
+        "Goalkeepers": "Aljaz Strajnar|43|19|Slovenia\nDemba Thiam|20|28|Senegal\nNoel Tornqvist|1|24|Sweden",
+        "Defenders": "Valentin Antov|6|26|Bulgaria\nAdam Bakoune|24|20|Italy\nSamuele Birindelli|19|27|Italy\nAndrea Carboni|44|25|Italy\nSaba Goglichidze|2|22|Georgia\nEddy Kouadio|60|20|Italy\nLorenzo Lucchesi|3|23|Italy\nRicardo Mangas|7|28|Portugal\nYvan Kouadio Maye|5|20|France\nJan Ziolkowski|4|21|Poland",
+        "Midfielders": "Ebenezer Akinsanmiro|14|22|Nigeria\nLeonardo Colombo|21|21|Italy\nAndrea Colpani|28|27|Italy\nMichael Folorunsho|90|28|Italy\nMathis Mout|80|19|France\nFoe Ondoa|8|20|France\nMatteo Pessina|32|29|Italy\nIdrissa Toure|27|28|Germany",
+        "Forwards": "Patrick Ciurria|26|31|Italy\nPatrick Cutrone|10|28|Italy\nOmari Forson|11|22|England\nDany Mota|47|28|Portugal\nCyril Ngonge|16|26|Belgium\nJay Robinson|46|19|England\nGustavo Varela|9|21|Portugal\nExequiel Zeballos|22|24|Argentina"
+      },
+      "positions": {
+        "adam-bakoune": "FB",
+        "samuele-birindelli": "WB",
+        "ricardo-mangas": "WB",
+        "andrea-colpani": "AM",
+        "foe-ondoa": "AM",
+        "patrick-ciurria": "W",
+        "omari-forson": "W",
+        "cyril-ngonge": "W",
+        "jay-robinson": "W",
+        "exequiel-zeballos": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Gustavo Varela",
+          "eur": 5000000,
+          "url": "https://www.transfermarkt.com/gustavo-varela/profil/spieler/931900",
+          "asOf": "2026-09-22"
+        }
+      ]
+    },
+    {
+      "clubId": "ITA-parma",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/parma/6DxlaxHN/squad/",
+      "matchSheet": "https://www.parmacalcio1913.com/en/main-news/serie-a-enilive-parma-1-5-roma/",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Edoardo Corvi|40|25|Italy\nGiovanni Daffara|30|21|Italy\nSimone Ghidotti|22|26|Italy\nAlessandro Mazzocchi|75|18|Italy",
+        "Defenders": "Sascha Britschgi|27|20|Switzerland\nFranco Carboni|29|23|Argentina\nEnrico Delprato|15|26|Italy\nDiego Carlos|34|33|Brazil\nDominik Drobnic|72|19|Slovenia\nAbdoulaye Ndiaye|3|24|Senegal\nKarlo Pajsar|71|18|Croatia\nMariano Troilo|37|23|Argentina\nLautaro Valenti|5|27|Argentina\nEmanuele Valeri|14|27|Italy",
+        "Midfielders": "Pontus Almqvist|11|27|Sweden\nAdrian Bernabe|10|25|Spain\nBenjamin Cremaschi|8|21|United States\nGiovanni Fabbian|80|23|Italy\nMandela Keita|16|24|Belgium\nAbdou-Salam Konate|47|20|France\nHans Nicolussi Caviglia|41|26|Italy\nChristian Ordonez|32|22|Argentina\nVincent Sierro|4|31|Switzerland",
+        "Forwards": "Thomas De Martis|25|18|Argentina\nOusmane Diallo|7|19|Spain\nNesta Elphege|23|25|France\nMatija Frigan|20|23|Croatia\nSimone Lontani|76|18|Italy\nDavid Romero|9|23|Argentina\nEl Bilal Toure|19|25|Mali"
+      },
+      "positions": {
+        "sascha-britschgi": "WB",
+        "franco-carboni": "FB",
+        "emanuele-valeri": "WB",
+        "pontus-almqvist": "W",
+        "giovanni-fabbian": "AM",
+        "mandela-keita": "DM",
+        "hans-nicolussi-caviglia": "DM",
+        "ousmane-diallo": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Adrian Bernabe",
+          "eur": 15000000,
+          "url": "https://www.transfermarkt.com/adrian-bernabe/profil/spieler/466802",
+          "asOf": "2026-05-29"
+        }
+      ]
+    }
+  ]
+}

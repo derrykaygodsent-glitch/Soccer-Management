@@ -1,0 +1,905 @@
+{
+  "edition": "2026-11-25-ligue-1-02",
+  "method": "ligue-1",
+  "checked": "2026-11-25",
+  "notes": [
+    "The edition uses a 25 November evidence cutoff for explicit match and value dates. Live FotMob and club tables show listed membership, not frozen registration records. Seven Matchday 11 fixtures and their dated reports corroborate selected players. Ages use identifiable birthdates where available; otherwise the squad or supplementary profile reports the age.",
+    "Marseille uses its official squad card for reserve keepers and selected omitted players. De Lange uses the club’s No. 1; Bezahaf has no captured shirt because the club card lists No. 42 twice. Keeper ages were cross-checked at https://www.transfermarkt.com/olympique-marseille-b/startseite/verein/8524.",
+    "Le Havre: keep Dongopandji’s No. 33 corroborated by match coverage and leave Moussier unnumbered. Ebroni Gnoan is not captured because his 2026/27 club status conflicts across listings. Strasbourg uses Essugo as No. 14 from the dated match lineup; Mara remains listed without a shirt.",
+    "A dated market estimate may predate a player’s current club or promotion; in particular Pagis, Maja and Mafouta. Provider estimates without a valuation date are not imported. Earlier estimates are not represented as current prices.",
+    "Exact baseline IDs are removed only for corroborated identities. Paris FC’s Otávio Ataíde is distinct from Frankfurt’s Otávio; Le Havre goalkeeper Alex Teixeira is distinct from the older Brazilian outfielder. The unidentified Deportivo Cali baseline Otávio is retained pending evidence that links it to a specific player."
+  ],
+  "clubs": [
+    {
+      "clubId": "FRA-strasbourg",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/9848/squad/strasbourg",
+      "matchSheet": "https://www.rcstrasbourgalsace.fr/en/racing-stade-brestois-29-0-1-3/",
+      "matchDate": "2026-11-21",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73918/summary",
+      "officialSquad": "https://www.rcstrasbourgalsace.fr/en/first-team-2026-2027/",
+      "groups": {
+        "Goalkeepers": "Filip Jörgensen|1|24|Denmark\nMiłosz Piekutowski|12|20|Poland\nGabriel Kerckaert|60|19|France",
+        "Defenders": "Genesis Antwi|16|19|Sweden\nJeyland Mitchell|4|22|Costa Rica\nIsmaël Doukouré|6|23|France\nLucas Høgsberg|24|20|Denmark\nKarim Coulibaly|31|19|Germany\nMateo Del Blanco|15|23|Argentina\nOso|36|23|Spain\nYoann Becker|43|17|France",
+        "Midfielders": "Maxi Oyedele|8|22|Poland\nPape Demba Diop|21|23|Senegal\nSamir El Mourabet|29|21|Morocco\nDário Essugo|14|21|Portugal\nGiovanni Reyna|10|24|United States\nSebastian Nanasi|11|24|Sweden\nBenjamin Brantlind|45|18|Sweden\nOmari Kellyman|26|21|England\nTyrese Noubissie|28|17|France",
+        "Forwards": "Diogo Sousa|23|20|Portugal\nSamuel Amo-Ameyaw|7|20|England\nGessime Yassine|80|21|Morocco\nFábio Baldé|19|21|Portugal\nMartial Godo|20|23|Ivory Coast\nJoaquín Panichelli|9|24|Argentina\nSékou Mara|?|24|France\nDeivid Washington|17|21|Brazil\nJacobo Ortega|30|20|Spain\nConrad Harder|40|21|Denmark"
+      },
+      "positions": {
+        "filip-jorgensen": "GK",
+        "mi-osz-piekutowski": "GK",
+        "genesis-antwi": "FB",
+        "jeyland-mitchell": "DC",
+        "ismael-doukoure": "DC",
+        "lucas-h-gsberg": "DC",
+        "karim-coulibaly": "DC",
+        "mateo-del-blanco": "FB",
+        "oso": "FB",
+        "maxi-oyedele": "DM",
+        "pape-demba-diop": "DM",
+        "diogo-sousa": "W",
+        "samir-el-mourabet": "DM",
+        "dario-essugo": "CM",
+        "giovanni-reyna": "AM",
+        "sebastian-nanasi": "AM",
+        "samuel-amo-ameyaw": "W",
+        "gessime-yassine": "W",
+        "fabio-balde": "W",
+        "martial-godo": "W",
+        "benjamin-brantlind": "CM",
+        "joaquin-panichelli": "ST",
+        "sekou-mara": "ST",
+        "deivid-washington": "ST",
+        "omari-kellyman": "AM",
+        "jacobo-ortega": "ST",
+        "conrad-harder": "ST",
+        "gabriel-kerckaert": "GK",
+        "yoann-becker": "DC",
+        "tyrese-noubissie": "CM"
+      },
+      "publicValues": [
+        {
+          "player": "Joaquín Panichelli",
+          "eur": 35000000,
+          "url": "https://www.transfermarkt.com/joaquin-panichelli/marktwertverlauf/spieler/1064871",
+          "asOf": "2026-06-01"
+        }
+      ],
+      "supplements": {
+        "Gabriel Kerckaert": "https://www.rcstrasbourgalsace.fr/les-numeros-maillot-de-lequipe-professionnelle-2026-2027/",
+        "Yoann Becker": "https://www.whoscored.com/news/Y9Qk_tisy0We9a20C-ZL2g/show/strasbourg-vs-brest-confirmed-lineups",
+        "Tyrese Noubissie": "https://www.whoscored.com/news/Y9Qk_tisy0We9a20C-ZL2g/show/strasbourg-vs-brest-confirmed-lineups",
+        "Dário Essugo": "https://www.whoscored.com/news/Y9Qk_tisy0We9a20C-ZL2g/show/strasbourg-vs-brest-confirmed-lineups"
+      }
+    },
+    {
+      "clubId": "FRA-brest",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/8521/squad/brest",
+      "matchSheet": "https://www.rcstrasbourgalsace.fr/en/racing-stade-brestois-29-0-1-3/",
+      "matchDate": "2026-11-21",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73918/summary",
+      "officialSquad": "https://www.sb29.bzh/mercato-2026.php",
+      "groups": {
+        "Goalkeepers": "Egil Selvik|1|29|Norway\nMathieu Patouillet|30|22|France\nRomain Cagnon|49|29|France\nNoé Poillion|16|19|France",
+        "Defenders": "Luck Zogbé|20|21|Ivory Coast\nKenny Lala|70|35|Martinique\nGautier Lloris|4|31|France\nBrendan Chardonnet|5|31|France\nLucas Tousart|29|29|France\nBradley Locko|2|24|France\nJustin Bourgault|18|21|France\nRaphaël Le Guen|71|20|France",
+        "Midfielders": "Mamady Diambou|6|24|Mali\nHugo Magnetti|8|28|France\nJoris Chotard|13|25|France\nJoseph Nongé|7|21|Belgium\nKamory Doumbia|23|23|Mali\nSamba Diop|24|19|Senegal",
+        "Forwards": "Noah Edjouma|11|21|France\nMama Baldé|17|31|Guinea-Bissau\nPathé Mboup|9|23|Senegal\nGiovani Versini|10|22|France\nLudovic Ajorque|19|32|France\nDjylian N'Guessan|39|18|France\nIbrahim Kanté|21|19|France"
+      },
+      "positions": {
+        "egil-selvik": "GK",
+        "mathieu-patouillet": "GK",
+        "romain-cagnon": "GK",
+        "luck-zogbe": "FB",
+        "kenny-lala": "FB",
+        "gautier-lloris": "DC",
+        "brendan-chardonnet": "DC",
+        "lucas-tousart": "DC",
+        "bradley-locko": "FB",
+        "justin-bourgault": "FB",
+        "mamady-diambou": "DM",
+        "hugo-magnetti": "DM",
+        "joris-chotard": "DM",
+        "joseph-nonge": "AM",
+        "kamory-doumbia": "AM",
+        "noah-edjouma": "W",
+        "mama-balde": "W",
+        "pathe-mboup": "W",
+        "giovani-versini": "ST",
+        "ludovic-ajorque": "ST",
+        "djylian-n-guessan": "ST",
+        "noe-poillion": "GK",
+        "raphael-le-guen": "DC",
+        "samba-diop": "AM",
+        "ibrahim-kante": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Kamory Doumbia",
+          "eur": 9000000,
+          "url": "https://www.transfermarkt.com/kamory-doumbia/marktwertverlauf/spieler/671594",
+          "asOf": "2026-06-01"
+        }
+      ],
+      "supplements": {
+        "Noah Edjouma": "https://www.sb29.bzh/10-09-26-mercato-a-lattaque.php",
+        "Djylian N'Guessan": "https://www.sb29.bzh/10-09-26-mercato-a-lattaque.php",
+        "Noé Poillion": "https://www.sb29.bzh/02-06-26-cap-a-l-ouest-pour-noe-poillion.php",
+        "Samba Diop": "https://www.sb29.bzh/17-07-26-premier-contrat-pro-pour-samba-diop.php",
+        "Raphaël Le Guen": "https://www.sb29.bzh/mercato-2026.php",
+        "Ibrahim Kanté": "https://www.whoscored.com/news/Y9Qk_tisy0We9a20C-ZL2g/show/strasbourg-vs-brest-confirmed-lineups"
+      }
+    },
+    {
+      "clubId": "FRA-monaco",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/9829/squad/monaco",
+      "matchSheet": "https://www.asmonaco.com/en/news/short-on-finishing-touch-as-monaco-fight-back-to-snatch-a-draw-against-auxerre",
+      "matchDate": "2026-11-21",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73915/summary",
+      "groups": {
+        "Goalkeepers": "Lukáš Hrádecký|1|37|Finland\nPhilipp Köhn|16|28|Switzerland",
+        "Defenders": "Vanderson|2|25|Brazil\nIlane Touré|49|20|France\nJordan Teze|4|27|Netherlands\nEric Dier|15|32|England\nMohammed Salisu|22|27|Ghana\nSadibou Sané|72|22|Senegal\nChristian Mawissa|13|21|France\nFlávio Nazinho|20|23|Portugal",
+        "Midfielders": "Denis Zakaria|6|30|Switzerland\nLamine Camara|8|22|Senegal\nAnis Soubeir|46|19|Morocco\nEdan Diop|37|22|France\nSafouane Benzahra|47|18|Morocco\nAleksandr Golovin|10|30|Russia\nTakumi Minamino|18|31|Japan\nMamadou Coulibaly|28|22|France\nPape Cabral|19|19|France",
+        "Forwards": "Ansu Fati|31|24|Spain\nMathys Detourbet|7|19|France\nStanis Idumbo|17|21|DR Congo\nIlies Belmokhtar|48|18|Morocco\nFolarin Balogun|9|25|United States\nMatthis Abline|11|23|France\nMika Biereth|14|23|Denmark\nParis Brunner|29|20|Germany"
+      },
+      "positions": {
+        "lukas-hradecky": "GK",
+        "philipp-kohn": "GK",
+        "vanderson": "FB",
+        "ilane-toure": "FB",
+        "jordan-teze": "DC",
+        "eric-dier": "DC",
+        "mohammed-salisu": "DC",
+        "sadibou-sane": "DC",
+        "christian-mawissa": "FB",
+        "flavio-nazinho": "FB",
+        "denis-zakaria": "DM",
+        "lamine-camara": "DM",
+        "anis-soubeir": "DM",
+        "edan-diop": "CM",
+        "safouane-benzahra": "CM",
+        "aleksandr-golovin": "AM",
+        "takumi-minamino": "AM",
+        "ansu-fati": "W",
+        "mamadou-coulibaly": "CM",
+        "mathys-detourbet": "W",
+        "stanis-idumbo": "W",
+        "ilies-belmokhtar": "W",
+        "folarin-balogun": "ST",
+        "matthis-abline": "ST",
+        "mika-biereth": "ST",
+        "paris-brunner": "ST",
+        "pape-cabral": "CM"
+      },
+      "publicValues": [
+        {
+          "player": "Lamine Camara",
+          "eur": 40000000,
+          "url": "https://www.transfermarkt.com/lamine-camara/marktwertverlauf/spieler/918969",
+          "asOf": "2026-06-01"
+        }
+      ],
+      "supplements": {
+        "Pape Cabral": "https://www.asmonaco.com/en/news/pape-cabral-signe-son-premier-contrat-professionnel"
+      }
+    },
+    {
+      "clubId": "FRA-auxerre",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/8583/squad/auxerre",
+      "matchSheet": "https://www.aja.fr/laja-ramene-un-point-de-monaco-1-1-j11/",
+      "matchDate": "2026-11-21",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73915/summary",
+      "officialSquad": "https://www.aja.fr/equipes/equipe-pro/",
+      "groups": {
+        "Goalkeepers": "Paul Nardi|1|32|France\nMamadou Diop|23|26|Mauritania\nLouis Mezerette|37|20|France",
+        "Defenders": "Lamine Sy|27|24|Senegal\nMarvin Senaya|29|25|Ghana\nAxel Tuanzebe|4|29|DR Congo\nChrist Makosso|15|22|Congo\nSinaly Diomandé|20|25|Ivory Coast\nBryan Okoh|24|23|Switzerland\nClément Akpa|92|25|Ivory Coast\nSékou Fofana|93|23|France\nFredrik Oppegård|22|24|Norway\nRayan Mandengue|32|20|Cameroon\nTelli Siwe|13|21|France",
+        "Midfielders": "Arthur Piedfort|46|21|Belgium\nKévin Danois|5|22|France\nAssane Dioussé|6|29|Senegal\nNaouirou Ahamada|8|24|France\nPierre Ekwah|17|24|France\nDanny Namaso|10|26|Cameroon",
+        "Forwards": "Romain Faivre|21|28|France\nRémy Labeau Lascary|3|23|France\nAristide Zossou|77|21|Ivory Coast\nCameron Archer|9|24|England"
+      },
+      "positions": {
+        "paul-nardi": "GK",
+        "mamadou-diop": "GK",
+        "lamine-sy": "FB",
+        "marvin-senaya": "FB",
+        "axel-tuanzebe": "DC",
+        "christ-makosso": "DC",
+        "sinaly-diomande": "DC",
+        "bryan-okoh": "DC",
+        "clement-akpa": "DC",
+        "sekou-fofana": "FB",
+        "fredrik-oppegard": "WB",
+        "arthur-piedfort": "DM",
+        "kevin-danois": "CM",
+        "assane-diousse": "CM",
+        "naouirou-ahamada": "CM",
+        "pierre-ekwah": "CM",
+        "danny-namaso": "AM",
+        "romain-faivre": "W",
+        "rayan-mandengue": "WB",
+        "remy-labeau-lascary": "W",
+        "aristide-zossou": "W",
+        "cameron-archer": "ST",
+        "telli-siwe": "DC",
+        "louis-mezerette": "GK"
+      },
+      "publicValues": [
+        {
+          "player": "Kévin Danois",
+          "eur": 20000000,
+          "url": "https://www.transfermarkt.com/kevin-danois/profil/spieler/743496",
+          "asOf": "2026-06-01"
+        }
+      ],
+      "supplements": {
+        "Telli Siwe": "https://www.aja.fr/joueur/telli-siwe-2/",
+        "Louis Mezerette": "https://www.aja.fr/joueur/louis-mezerette/"
+      }
+    },
+    {
+      "clubId": "FRA-toulouse",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/9941/squad/toulouse",
+      "matchSheet": "https://www.rclens.fr/fr/compte-rendu-rclens-toulousefc-20261121",
+      "matchDate": "2026-11-21",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73911/summary",
+      "officialSquad": "https://www.toulousefc.com/equipes/equipe-professionnelle/effectif",
+      "groups": {
+        "Goalkeepers": "Guillaume Restes|16|21|France\nMathys Niflore|60|19|France\nThéo Collin|1|20|France\nNaïme Saïd Mchindra|30|21|Comoros",
+        "Defenders": "Niko Sigur|14|23|Canada\nIsmaïl Diallo|94|23|France\nRafik Messali|22|23|Algeria\nRasmus Nicolaisen|2|29|Denmark\nMark McKenzie|3|27|United States\nSeny Koumbassa|5|19|France\nChrist Tapé|12|20|Ivory Coast\nAron Dønnum|15|28|Norway\nDavid Odogu|19|20|Germany\nFrédéric Efuele Ngoyala|25|21|DR Congo\nGaëtan Bakhouche|44|21|France\nThibaud-Dorian Garondo|42|20|France",
+        "Midfielders": "Mathis Amougou|18|20|France\nAlexis Vossah|6|18|France\nCristian Cásseres|23|26|Venezuela\nNiklas Schmidt|31|28|Germany\nThomas Jørgensen|8|21|Denmark\nAbu Francis|17|25|Ghana\nSantiago Hidalgo|9|21|Argentina\nAdam El Ouali|38|20|France\nDarris Zema|69|19|France",
+        "Forwards": "Julián Vignolo|7|19|Argentina\nSion Oppong|11|19|Sweden\nJacen Russell-Rowe|13|24|Canada\nCasper Tengstedt|20|26|Denmark\nAymen Amaaouch|49|17|France\nIlyas Azizi|37|18|France\nWassim Dardake|47|18|Morocco"
+      },
+      "positions": {
+        "guillaume-restes": "GK",
+        "mathys-niflore": "GK",
+        "niko-sigur": "FB",
+        "ismail-diallo": "FB",
+        "mathis-amougou": "CM",
+        "rafik-messali": "WB",
+        "rasmus-nicolaisen": "DC",
+        "mark-mckenzie": "DC",
+        "seny-koumbassa": "DC",
+        "christ-tape": "FB",
+        "alexis-vossah": "DM",
+        "cristian-casseres": "DM",
+        "niklas-schmidt": "DM",
+        "thomas-j-rgensen": "CM",
+        "abu-francis": "CM",
+        "aron-d-nnum": "WB",
+        "santiago-hidalgo": "AM",
+        "julian-vignolo": "W",
+        "sion-oppong": "W",
+        "jacen-russell-rowe": "ST",
+        "casper-tengstedt": "ST",
+        "theo-collin": "GK",
+        "naime-said-mchindra": "GK",
+        "david-odogu": "DC",
+        "frederic-efuele-ngoyala": "DC",
+        "gaetan-bakhouche": "DC",
+        "thibaud-dorian-garondo": "DC",
+        "adam-el-ouali": "CM",
+        "darris-zema": "CM",
+        "aymen-amaaouch": "W",
+        "wassim-dardake": "W",
+        "ilyas-azizi": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Guillaume Restes",
+          "eur": 18000000,
+          "url": "https://www.transfermarkt.com/guillaume-restes/profil/spieler/912902",
+          "asOf": "2026-06-01"
+        }
+      ],
+      "supplements": {
+        "Théo Collin": "https://www.toulousefc.com/equipes/equipe-professionnelle/theo-collin",
+        "Naïme Saïd Mchindra": "https://www.toulousefc.com/equipes/equipe-professionnelle/effectif",
+        "David Odogu": "https://www.toulousefc.com/equipes/equipe-professionnelle/effectif",
+        "Frédéric Efuele Ngoyala": "https://www.toulousefc.com/equipes/equipe-professionnelle/effectif",
+        "Gaëtan Bakhouche": "https://www.toulousefc.com/equipes/equipe-professionnelle/effectif",
+        "Thibaud-Dorian Garondo": "https://www.toulousefc.com/equipes/equipe-professionnelle/effectif",
+        "Adam El Ouali": "https://www.toulousefc.com/equipes/equipe-professionnelle/effectif",
+        "Darris Zema": "https://www.toulousefc.com/equipes/equipe-professionnelle/effectif",
+        "Aymen Amaaouch": "https://www.toulousefc.com/equipes/equipe-professionnelle/effectif",
+        "Wassim Dardake": "https://www.toulousefc.com/equipes/equipe-professionnelle/effectif",
+        "Ilyas Azizi": "https://www.toulousefc.com/equipes/equipe-professionnelle/effectif"
+      }
+    },
+    {
+      "clubId": "FRA-lens",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/8588/squad/lens",
+      "matchSheet": "https://www.rclens.fr/fr/compte-rendu-rclens-toulousefc-20261121",
+      "matchDate": "2026-11-21",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73911/summary",
+      "groups": {
+        "Goalkeepers": "Régis Gurtner|1|39|France\nMathieu Gorgelin|16|36|France\nRobin Risser|40|21|France",
+        "Defenders": "Maik Nawrocki|3|25|Poland\nNidal Čelik|4|20|Bosnia and Herzegovina\nSamson Baidoo|6|22|Austria\nJhoanner Chávez|13|24|Ecuador\nJean-Clair Todibo|20|26|France\nJonathan Gradit|24|34|France\nIsmaëlo Ganiou|25|21|France\nSouleymane Sagnan|31|21|Mali\nKyllian Antonio|32|18|France\nRuben Aguilar|2|33|France\nMichał Skóras|22|26|Poland\nSaud Abdulhamid|23|27|Saudi Arabia\nMatthieu Udol|14|30|France",
+        "Midfielders": "Andrija Bulatović|5|19|Montenegro\nYacine Titraoui|8|23|Algeria\nAmadou Haidara|21|28|Mali\nMichaël Cuisance|27|27|France\nFlorian Sotoca|7|36|France\nFlorian Thauvin|10|33|France\nMezian Mesloub|38|17|Portugal",
+        "Forwards": "Junior Kadile|28|23|DR Congo\nMoussa Diarra|37|19|Ivory Coast\nThorgan Hazard|9|33|Belgium\nOdsonne Édouard|11|28|France\nAbdallah Sima|19|25|Senegal\nFranjo Ivanović|29|23|Croatia"
+      },
+      "positions": {
+        "regis-gurtner": "GK",
+        "mathieu-gorgelin": "GK",
+        "robin-risser": "GK",
+        "maik-nawrocki": "DC",
+        "nidal-celik": "DC",
+        "samson-baidoo": "DC",
+        "jhoanner-chavez": "WB",
+        "jean-clair-todibo": "DC",
+        "jonathan-gradit": "DC",
+        "ismaelo-ganiou": "DC",
+        "souleymane-sagnan": "DC",
+        "kyllian-antonio": "DC",
+        "ruben-aguilar": "WB",
+        "micha-skoras": "WB",
+        "saud-abdulhamid": "WB",
+        "matthieu-udol": "WB",
+        "andrija-bulatovic": "DM",
+        "yacine-titraoui": "DM",
+        "amadou-haidara": "DM",
+        "michael-cuisance": "CM",
+        "florian-sotoca": "AM",
+        "florian-thauvin": "AM",
+        "mezian-mesloub": "AM",
+        "junior-kadile": "W",
+        "moussa-diarra": "W",
+        "thorgan-hazard": "ST",
+        "odsonne-edouard": "ST",
+        "abdallah-sima": "ST",
+        "franjo-ivanovic": "ST"
+      },
+      "publicValues": [
+        {
+          "player": "Robin Risser",
+          "eur": 30000000,
+          "url": "https://www.transfermarkt.com/robin-risser/profil/spieler/743515",
+          "asOf": "2026-06-01"
+        }
+      ]
+    },
+    {
+      "clubId": "FRA-troyes",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/10242/squad/troyes",
+      "matchSheet": "https://www.estac.fr/estac-3-1-le-havre-les-troyens-renversent-le-hac-au-stade-de-laube/",
+      "matchDate": "2026-11-20",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73919/summary",
+      "groups": {
+        "Goalkeepers": "Zacharie Boucher|1|34|Madagascar\nPatrick Beach|33|23|Australia\nHillel Konaté|40|31|Burkina Faso",
+        "Defenders": "Lucas Maronnier|2|26|France\nYvann Titi|44|20|France\nMichel Diaz|4|23|Ivory Coast\nAdrien Monfray|6|35|France\nAnis Ouzenadji|3|20|France\nPaolo Gozzi|5|25|Italy\nIsmaël Boura|14|26|Comoros\nLassana Simakha|34|19|France",
+        "Midfielders": "Mouhamed Diop|8|26|Senegal\nAlexandre Phliponeau|26|26|France\nIron Gomis|11|27|France\nJérémy Le Douaron|9|28|France\nAntoine Mille|17|29|France\nDermane Karim|29|22|Togo\nIdrissa Soukouna|36|18|France",
+        "Forwards": "Hugo Picard|22|23|France\nMerwan Ifnaou|10|27|France\nKandet Diawara|7|26|Guinea\nRenaud Ripart|20|33|France\nTimothé Nkada|23|27|France"
+      },
+      "positions": {
+        "zacharie-boucher": "GK",
+        "patrick-beach": "GK",
+        "hillel-konate": "GK",
+        "lucas-maronnier": "FB",
+        "yvann-titi": "FB",
+        "michel-diaz": "DC",
+        "adrien-monfray": "DC",
+        "anis-ouzenadji": "FB",
+        "paolo-gozzi": "FB",
+        "ismael-boura": "FB",
+        "mouhamed-diop": "DM",
+        "alexandre-phliponeau": "DM",
+        "iron-gomis": "CM",
+        "hugo-picard": "W",
+        "jeremy-le-douaron": "AM",
+        "antoine-mille": "CM",
+        "dermane-karim": "AM",
+        "merwan-ifnaou": "W",
+        "kandet-diawara": "W",
+        "renaud-ripart": "ST",
+        "timothe-nkada": "ST",
+        "lassana-simakha": "DC",
+        "idrissa-soukouna": "CM"
+      },
+      "publicValues": [
+        {
+          "player": "Antoine Mille",
+          "eur": 2500000,
+          "url": "https://www.transfermarkt.com/antoine-mille/marktwertverlauf/spieler/807653",
+          "asOf": "2026-05-26"
+        }
+      ],
+      "supplements": {
+        "Lassana Simakha": "https://www.fotmob.com/matches/le-havre-vs-troyes/3axz38",
+        "Idrissa Soukouna": "https://www.fotmob.com/matches/le-havre-vs-troyes/3axz38"
+      }
+    },
+    {
+      "clubId": "FRA-le-havre",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/9746/squad/le-havre",
+      "matchSheet": "https://www.estac.fr/estac-3-1-le-havre-les-troyens-renversent-le-hac-au-stade-de-laube/",
+      "matchDate": "2026-11-20",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73919/summary",
+      "groups": {
+        "Goalkeepers": "Arnaud Bodart|16|28|Belgium\nAlex Teixeira|40|19|France\nLionel Mpasi-Nzau|77|32|DR Congo\nGauthier Gallon|93|33|France",
+        "Defenders": "Elias Jelert|12|23|Denmark\nAhmed Touba|5|28|Algeria\nJunior Mwanga|6|23|France\nAyumu Seko|15|26|Japan\nVincent Sasso|23|35|France\nStephan Zagadou|29|18|France\nBocar Wade|35|18|France\nTimothée Pembélé|32|24|France\nEnzo Koffi|27|20|France\nLamine N'Diaye|97|21|Senegal\nDjibril Ouziad|20|17|France",
+        "Midfielders": "Rassoul Ndiaye|14|24|Senegal\nMathéo Bodmer|21|22|France\nSimon Ebonog|26|22|France\nDaren Mosengo|78|20|France\nAmir Richardson|7|24|Morocco\nLouis Moussier|?|20|France\nThomas Rousseau|34|18|France\nFelix Mambimbi|10|25|Switzerland\nKaito Mizuta|17|26|Japan\nSota Nakamura|30|24|Japan\nIsmaïl Bouneb|44|20|France\nGuy Zohouri|24|19|France",
+        "Forwards": "Hakim Dongopandji|33|19|France\nJosh Maja|9|27|Nigeria\nJoan Tincrès|19|20|France\nMbwana Samatta|25|33|Tanzania\nRayan Fofana|38|20|Ivory Coast"
+      },
+      "positions": {
+        "arnaud-bodart": "GK",
+        "alex-teixeira": "GK",
+        "lionel-mpasi-nzau": "GK",
+        "gauthier-gallon": "GK",
+        "elias-jelert": "FB",
+        "ahmed-touba": "DC",
+        "junior-mwanga": "DC",
+        "ayumu-seko": "DC",
+        "vincent-sasso": "DC",
+        "stephan-zagadou": "DC",
+        "bocar-wade": "DC",
+        "timothee-pembele": "DC",
+        "enzo-koffi": "FB",
+        "lamine-n-diaye": "FB",
+        "djibril-ouziad": "WB",
+        "rassoul-ndiaye": "DM",
+        "matheo-bodmer": "DM",
+        "simon-ebonog": "DM",
+        "daren-mosengo": "DM",
+        "amir-richardson": "CM",
+        "louis-moussier": "CM",
+        "thomas-rousseau": "CM",
+        "felix-mambimbi": "AM",
+        "kaito-mizuta": "AM",
+        "sota-nakamura": "AM",
+        "hakim-dongopandji": "W",
+        "josh-maja": "ST",
+        "joan-tincres": "ST",
+        "mbwana-samatta": "ST",
+        "rayan-fofana": "ST",
+        "ismail-bouneb": "CM",
+        "guy-zohouri": "CM"
+      },
+      "publicValues": [
+        {
+          "player": "Josh Maja",
+          "eur": 4500000,
+          "url": "https://www.transfermarkt.com/josh-maja/profil/spieler/453824",
+          "asOf": "2026-05-28"
+        }
+      ],
+      "supplements": {
+        "Hakim Dongopandji": "https://www.espn.com/soccer/team/squad/_/id/3236/le-havre-ac",
+        "Guy Zohouri": "https://www.fotmob.com/matches/le-havre-vs-troyes/3axz38"
+      }
+    },
+    {
+      "clubId": "FRA-marseille",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/8592/squad/marseille",
+      "matchSheet": "https://madeinfoot.ouest-france.fr/infos/article-ligue-1-om-le-mans-fc-les-compos-officielles-546656.html",
+      "matchDate": "2026-11-22",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73914/summary",
+      "officialSquad": "https://www.om.fr/fr/equipe/hommes",
+      "groups": {
+        "Goalkeepers": "Jeffrey de Lange|1|28|Netherlands\nJelle Van Neck|40|22|Belgium\nIbrahim Gomis|41|21|Morocco\nThéo Vermot|92|29|France",
+        "Defenders": "Timothy Weah|22|26|United States\nCJ Egan-Riley|4|23|England\nDerek Cornelius|13|29|Canada\nBamo Meïté|18|24|Ivory Coast\nNayef Aguerd|21|30|Morocco\nUlisses Garcia|25|30|Switzerland\nEmerson Palmieri|33|32|Italy\nAlexi Koum|46|20|France\nKelyann Bezahaf|?|20|Algeria",
+        "Midfielders": "Tochukwu Nnadi|6|23|Nigeria\nGeoffrey Kondogbia|19|33|Central African Republic\nPierre-Emile Højbjerg|23|31|Denmark\nAngel Gomes|7|26|England\nHimad Abdelli|8|27|Algeria\nNouhoum Kamissoko|42|21|Mali",
+        "Forwards": "Keyliane Abdallah|48|20|France\nAmine Harit|77|29|Morocco\nIgor Paixão|14|26|Brazil\nAmine Gouiri|9|26|Algeria\nNeal Maupay|11|30|France\nFaris Moumbagna|29|26|Cameroon\nTadjidine Mmadi|43|19|France"
+      },
+      "positions": {
+        "jeffrey-de-lange": "GK",
+        "jelle-van-neck": "GK",
+        "ibrahim-gomis": "GK",
+        "theo-vermot": "GK",
+        "timothy-weah": "FB",
+        "cj-egan-riley": "DC",
+        "derek-cornelius": "DC",
+        "bamo-meite": "DC",
+        "nayef-aguerd": "DC",
+        "ulisses-garcia": "FB",
+        "emerson-palmieri": "FB",
+        "alexi-koum": "FB",
+        "tochukwu-nnadi": "DM",
+        "geoffrey-kondogbia": "DM",
+        "pierre-emile-h-jbjerg": "DM",
+        "angel-gomes": "AM",
+        "himad-abdelli": "AM",
+        "keyliane-abdallah": "W",
+        "amine-harit": "W",
+        "igor-paixao": "W",
+        "amine-gouiri": "ST",
+        "neal-maupay": "ST",
+        "faris-moumbagna": "ST",
+        "nouhoum-kamissoko": "DM",
+        "kelyann-bezahaf": "FB",
+        "tadjidine-mmadi": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Igor Paixão",
+          "eur": 35000000,
+          "url": "https://www.transfermarkt.com/igor-paixao/marktwertverlauf/spieler/653610",
+          "asOf": "2026-06-01"
+        }
+      ],
+      "supplements": {
+        "Jeffrey de Lange": "https://www.om.fr/fr/equipe/hommes",
+        "Jelle Van Neck": "https://www.om.fr/fr/equipe/hommes",
+        "Ibrahim Gomis": "https://www.om.fr/fr/equipe/hommes",
+        "Théo Vermot": "https://www.om.fr/fr/equipe/hommes",
+        "Alexi Koum": "https://www.om.fr/fr/equipe/hommes",
+        "Nouhoum Kamissoko": "https://www.om.fr/fr/equipe/hommes",
+        "Kelyann Bezahaf": "https://www.om.fr/fr/equipe/hommes",
+        "Tadjidine Mmadi": "https://www.om.fr/fr/equipe/hommes"
+      }
+    },
+    {
+      "clubId": "FRA-lorient",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/8689/squad/lorient",
+      "matchSheet": "https://www.staderennais.com/actualites/ligue-1-mcdonalds/statu-quo-apres-le-derby-1-1",
+      "matchDate": "2026-11-22",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73913/summary",
+      "groups": {
+        "Goalkeepers": "Benjamin Leroy|1|37|France\nBingourou Kamara|21|30|Senegal\nYvon Mvogo|38|32|Switzerland",
+        "Defenders": "Montassar Talbi|3|28|Tunisia\nFormose Mendy|5|25|Senegal\nNathaniel Adjei|32|24|Ghana\nNosa Edward Obaretin|55|23|Italy\nSouleymane Touré|95|23|France\nSrdjan Kuzmić|30|22|Slovenia\nThéo Le Bris|11|24|France\nDembo Sylla|20|24|Guinea\nPanos Katseris|77|25|Greece\nArsène Kouassi|43|22|Burkina Faso",
+        "Midfielders": "Alec Georgen|2|28|France\nNoah Cadiou|8|28|Guadeloupe\nArthur Avom|62|21|Cameroon\nNoah Mbamba|72|21|DR Congo\nBandiougou Fadiga|7|25|France\nJean-Victor Makengo|17|28|France\nSouleymane Faye|19|23|Senegal\nGabin Bernardeau|33|20|France",
+        "Forwards": "Isak Steiner Jensen|10|22|Denmark\nMohamed Bamba|9|24|Ivory Coast\nAiyegun Tosin|15|28|Benin\nIbrahima Baldé|18|23|France"
+      },
+      "positions": {
+        "benjamin-leroy": "GK",
+        "bingourou-kamara": "GK",
+        "yvon-mvogo": "GK",
+        "montassar-talbi": "DC",
+        "formose-mendy": "DC",
+        "nathaniel-adjei": "DC",
+        "nosa-edward-obaretin": "DC",
+        "souleymane-toure": "DC",
+        "srdjan-kuzmic": "FB",
+        "theo-le-bris": "WB",
+        "dembo-sylla": "WB",
+        "panos-katseris": "WB",
+        "arsene-kouassi": "WB",
+        "alec-georgen": "DM",
+        "noah-cadiou": "DM",
+        "arthur-avom": "DM",
+        "noah-mbamba": "DM",
+        "bandiougou-fadiga": "AM",
+        "jean-victor-makengo": "AM",
+        "souleymane-faye": "AM",
+        "gabin-bernardeau": "AM",
+        "isak-steiner-jensen": "W",
+        "mohamed-bamba": "ST",
+        "aiyegun-tosin": "ST",
+        "ibrahima-balde": "ST"
+      },
+      "publicValues": [
+        {
+          "player": "Montassar Talbi",
+          "eur": 8000000,
+          "url": "https://www.transfermarkt.com/montassar-talbi/profil/spieler/496706",
+          "asOf": "2026-06-01"
+        }
+      ]
+    },
+    {
+      "clubId": "FRA-rennes",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/9851/squad/rennes",
+      "matchSheet": "https://www.staderennais.com/actualites/ligue-1-mcdonalds/statu-quo-apres-le-derby-1-1",
+      "matchDate": "2026-11-22",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73913/summary",
+      "groups": {
+        "Goalkeepers": "Nicolas Lemaître|16|29|France\nBrice Samba|30|32|France\nKilian Belazzoug|60|20|France",
+        "Defenders": "Bryan Reynolds|14|25|United States\nPrzemysław Frankowski|95|31|Poland\nCharlie Cresswell|4|24|England\nGonçalo Oliveira|5|20|Portugal\nAnthony Rouault|24|25|France\nAbdelhamid Aït Boudlal|48|20|Morocco\nMahamadou Nagida|18|21|Cameroon\nQuentin Merlin|26|24|France",
+        "Midfielders": "Adrien Thomasson|28|32|France\nSebastian Szymański|17|27|Poland\nValentin Rongier|21|31|France\nMahdi Camara|45|28|France\nDjaoui Cissé|6|22|France\nHenrick Do Marcolino|65|20|France",
+        "Forwards": "Mousa Al Tamari|11|29|Jordan\nLudovic Blas|10|28|Martinique\nElías Legendre|35|18|Ecuador\nArnaud Nordin|70|28|France\nEstéban Lepaul|9|26|France\nEliezer Mayenda|12|21|Spain\nBoulaye Dia|22|30|Senegal\nIssa Soumaré|90|26|Senegal"
+      },
+      "positions": {
+        "nicolas-lemaitre": "GK",
+        "brice-samba": "GK",
+        "bryan-reynolds": "FB",
+        "przemys-aw-frankowski": "FB",
+        "charlie-cresswell": "DC",
+        "goncalo-oliveira": "DC",
+        "anthony-rouault": "DC",
+        "abdelhamid-ait-boudlal": "DC",
+        "mahamadou-nagida": "FB",
+        "quentin-merlin": "FB",
+        "adrien-thomasson": "DM",
+        "sebastian-szymanski": "CM",
+        "valentin-rongier": "CM",
+        "mahdi-camara": "CM",
+        "mousa-al-tamari": "W",
+        "ludovic-blas": "W",
+        "elias-legendre": "W",
+        "arnaud-nordin": "W",
+        "esteban-lepaul": "ST",
+        "eliezer-mayenda": "ST",
+        "boulaye-dia": "ST",
+        "issa-soumare": "ST",
+        "kilian-belazzoug": "GK",
+        "djaoui-cisse": "CM",
+        "henrick-do-marcolino": "CM"
+      },
+      "publicValues": [
+        {
+          "player": "Estéban Lepaul",
+          "eur": 35000000,
+          "url": "https://www.transfermarkt.com/esteban-lepaul/marktwertverlauf/spieler/461607",
+          "asOf": "2026-06-01"
+        }
+      ],
+      "supplements": {
+        "Boulaye Dia": "https://www.staderennais.com/en/news/le-recap-du-mercato-rouge-et-noir",
+        "Kilian Belazzoug": "https://www.staderennais.com/en/player/show/134",
+        "Djaoui Cissé": "https://www.staderennais.com/en/player/show/102",
+        "Henrick Do Marcolino": "https://www.staderennais.com/equipe-pro/henrick-do-marcolino"
+      }
+    },
+    {
+      "clubId": "FRA-angers",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/8121/squad/angers",
+      "matchSheet": "https://parisfc.fr/equipe-pro/le-paris-fc-se-regale-face-a-angers-et-signe-une-grande-victoire-collective-4-0/",
+      "matchDate": "2026-11-22",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73917/summary",
+      "officialSquad": "https://angers-sco.fr/equipe-pro/effectif/",
+      "groups": {
+        "Goalkeepers": "Anthony Lopes|1|36|Portugal\nIanis Sacko|50|17|Mali\nMelvin Zinga|16|24|Congo\nOumar Pona|40|20|France",
+        "Defenders": "Carlens Arcus|2|30|Haiti\nOusmane Camara|4|23|Mali\nJordan Lefort|21|33|Mauritania\nEmmanuel Biumla|24|21|France\nLilian Rao-Lisoa|27|26|France\nJoseph Kalulu|17|21|France\nMarius Louër|20|19|France\nMaël Gernigon|34|17|France",
+        "Midfielders": "Branco van den Boomen|8|31|Netherlands\nYassin Belkhdim|14|24|Morocco\nJules Bouffandeau|37|17|France\nHaris Belkebla|93|32|Algeria\nLouis Mouton|6|24|France\nBané Diatta|36|18|France",
+        "Forwards": "Harouna Djibirin|11|20|Cameroon\nJim Allevinah|18|31|Gabon\nAmine Sbaï|10|26|Morocco\nAnthony Bermont|26|21|France\nMamadou Diallo|35|16|France\nUsman Simbakoli|7|24|Central African Republic\nProsper Peter|9|19|France\nAmine El Ouazzani|19|25|Morocco"
+      },
+      "positions": {
+        "anthony-lopes": "GK",
+        "ianis-sacko": "GK",
+        "carlens-arcus": "FB",
+        "ousmane-camara": "DC",
+        "jordan-lefort": "DC",
+        "emmanuel-biumla": "DC",
+        "lilian-rao-lisoa": "WB",
+        "joseph-kalulu": "WB",
+        "branco-van-den-boomen": "CM",
+        "yassin-belkhdim": "CM",
+        "jules-bouffandeau": "CM",
+        "haris-belkebla": "DM",
+        "louis-mouton": "AM",
+        "bane-diatta": "AM",
+        "harouna-djibirin": "W",
+        "jim-allevinah": "W",
+        "amine-sbai": "W",
+        "anthony-bermont": "W",
+        "mamadou-diallo": "W",
+        "usman-simbakoli": "ST",
+        "prosper-peter": "ST",
+        "amine-el-ouazzani": "ST",
+        "melvin-zinga": "GK",
+        "oumar-pona": "GK",
+        "marius-louer": "FB",
+        "mael-gernigon": "FB"
+      },
+      "publicValues": [
+        {
+          "player": "Prosper Peter",
+          "eur": 15000000,
+          "url": "https://www.transfermarkt.com/prosper-peter/marktwertverlauf/spieler/1103958",
+          "asOf": "2026-06-01"
+        }
+      ],
+      "supplements": {
+        "Melvin Zinga": "https://angers-sco.fr/equipe-pro/effectif/",
+        "Oumar Pona": "https://angers-sco.fr/equipe-pro/effectif/",
+        "Marius Louër": "https://angers-sco.fr/equipe-pro/effectif/",
+        "Maël Gernigon": "https://angers-sco.fr/equipe-pro/effectif/"
+      }
+    },
+    {
+      "clubId": "FRA-paris-fc",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/6379/squad/paris-fc",
+      "matchSheet": "https://parisfc.fr/equipe-pro/le-paris-fc-se-regale-face-a-angers-et-signe-une-grande-victoire-collective-4-0/",
+      "matchDate": "2026-11-22",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73917/summary",
+      "groups": {
+        "Goalkeepers": "Kevin Trapp|1|36|Germany\nObed Nkambadio|16|23|France\nIbrahim Meïté|50|22|France",
+        "Defenders": "Yoan Koré|25|22|France\nEmmanuel Mbemba|3|18|France\nMoustapha Mbow|5|26|Senegal\nOtávio Ataíde|6|24|Brazil\nSamir Chergui|31|27|Algeria\nDiego Coppola|42|22|Italy\nHamari Traoré|14|34|Mali\nNhoa Sangui|19|20|France\nThibault De Smet|28|28|Belgium",
+        "Midfielders": "Adama Camara|17|30|Mali\nVincent Marchetti|4|29|France\nPatrick Zabi|8|20|Ivory Coast\nMaxime Lopez|20|28|France\nPierre Lees-Melou|33|33|France\nRudy Matondo|23|18|France\nPablo Pagis|7|23|France",
+        "Forwards": "Ilan Kebbal|10|28|Algeria\nJonathan Ikoné|93|28|France\nLuca Koleosho|15|22|Italy\nMoses Simon|27|31|Nigeria\nLassine Sinayoko|9|26|Mali\nJean-Philippe Krasso|11|29|Ivory Coast\nOmar Sissoko|18|20|France"
+      },
+      "positions": {
+        "kevin-trapp": "GK",
+        "obed-nkambadio": "GK",
+        "adama-camara": "CM",
+        "yoan-kore": "FB",
+        "emmanuel-mbemba": "DC",
+        "moustapha-mbow": "DC",
+        "otavio-ataide": "DC",
+        "samir-chergui": "DC",
+        "diego-coppola": "DC",
+        "hamari-traore": "FB",
+        "nhoa-sangui": "FB",
+        "thibault-de-smet": "FB",
+        "vincent-marchetti": "DM",
+        "patrick-zabi": "DM",
+        "maxime-lopez": "DM",
+        "pierre-lees-melou": "DM",
+        "rudy-matondo": "CM",
+        "pablo-pagis": "AM",
+        "ilan-kebbal": "W",
+        "jonathan-ikone": "W",
+        "luca-koleosho": "W",
+        "moses-simon": "W",
+        "lassine-sinayoko": "ST",
+        "jean-philippe-krasso": "ST",
+        "omar-sissoko": "ST",
+        "ibrahim-meite": "GK"
+      },
+      "publicValues": [
+        {
+          "player": "Pablo Pagis",
+          "eur": 15000000,
+          "url": "https://www.transfermarkt.com/pablo-pagis/profil/spieler/810411",
+          "asOf": "2026-06-01"
+        }
+      ],
+      "supplements": {
+        "Ibrahim Meïté": "https://parisfc.fr/pro-homme-joueurs/ibrahim-meite/",
+        "Moustapha Mbow": "https://parisfc.fr/en/pro-men/players-staff/",
+        "Otávio Ataíde": "https://parisfc.fr/en/pro-men/players-staff/"
+      }
+    },
+    {
+      "clubId": "FRA-le-mans",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.fotmob.com/teams/8682/squad/le-mans",
+      "matchSheet": "https://madeinfoot.ouest-france.fr/infos/article-ligue-1-om-le-mans-fc-les-compos-officielles-546656.html",
+      "matchDate": "2026-11-22",
+      "leagueMatch": "https://ligue1.com/fr/feuille-de-match/l1_championship_match_73914/summary",
+      "groups": {
+        "Goalkeepers": "Ewan Hatfout|1|26|France\nNicolas Kocik|98|28|France\nAugustin Delbecque|55|24|France",
+        "Defenders": "Harold Voyer|5|29|Martinique\nNoa Boissé|15|20|France\nRaúl Torrente|16|25|Spain\nSamuel Yohou|17|35|France\nThéo Eyoum|21|24|France\nDjibril Sidibé|19|34|France\nYasser Larouci|76|25|Algeria\nLucas Buadés|18|28|France\nRayan Bamba|26|22|France",
+        "Midfielders": "Alexandre Lauray|8|29|France\nLucas Bretelle|29|24|France\nEdwin Quarshie|6|31|Central African Republic\nAdil Bourabaa|11|21|Algeria\nMartin Rossignol|27|23|France\nJean Vercruysse|10|26|France\nDaouda Traoré|23|20|France",
+        "Forwards": "Billal Brahimi|7|26|Algeria\nWilliam Harhouz|20|26|France\nLucas Calodat|22|24|France\nAntoine Rabillard|9|31|France\nHabib Diallo|13|31|Senegal\nLouis Mafouta|14|32|Central African Republic\nDame Gueye|25|31|Senegal\nErwan Colas|28|29|France"
+      },
+      "positions": {
+        "ewan-hatfout": "GK",
+        "nicolas-kocik": "GK",
+        "harold-voyer": "DC",
+        "noa-boisse": "DC",
+        "raul-torrente": "DC",
+        "samuel-yohou": "DC",
+        "theo-eyoum": "DC",
+        "djibril-sidibe": "WB",
+        "yasser-larouci": "FB",
+        "alexandre-lauray": "DM",
+        "lucas-bretelle": "DM",
+        "edwin-quarshie": "CM",
+        "adil-bourabaa": "CM",
+        "martin-rossignol": "CM",
+        "billal-brahimi": "W",
+        "william-harhouz": "W",
+        "lucas-buades": "WB",
+        "rayan-bamba": "WB",
+        "jean-vercruysse": "AM",
+        "daouda-traore": "AM",
+        "lucas-calodat": "W",
+        "antoine-rabillard": "ST",
+        "habib-diallo": "ST",
+        "louis-mafouta": "ST",
+        "dame-gueye": "ST",
+        "erwan-colas": "ST",
+        "augustin-delbecque": "GK"
+      },
+      "publicValues": [
+        {
+          "player": "Louis Mafouta",
+          "eur": 1000000,
+          "url": "https://www.transfermarkt.com/louis-mafouta/marktwertverlauf/spieler/461790",
+          "asOf": "2026-05-26"
+        }
+      ],
+      "supplements": {
+        "Augustin Delbecque": "https://lemansfc.fr/index.php?actu=4084&amp=&section=actualites-contenu"
+      }
+    }
+  ],
+  "baselineMoves": [
+    {
+      "player": "Casper Tengstedt",
+      "fromId": "m1:NED-feyenoord:18",
+      "toClubId": "FRA-toulouse",
+      "url": "https://www.toulousefc.com/play/blog/2026/08/casper-tengstedt-sixieme-recrue-du-mercato-estival-toulousain",
+      "asOf": "2026-08-31"
+    },
+    {
+      "player": "Djibril Sidibé",
+      "fromId": "m1:NED-az-alkmaar:7",
+      "toClubId": "FRA-le-mans",
+      "url": "https://www.lemansfc.fr/index.php?section=actualites-contenu&actu=4125",
+      "asOf": "2026-08-18"
+    },
+    {
+      "player": "Kevin Trapp",
+      "fromId": "m1:NED-volendam:1",
+      "toClubId": "FRA-paris-fc",
+      "url": "https://www.fotmob.com/teams/6379/squad/paris-fc",
+      "asOf": null
+    },
+    {
+      "player": "Bradley Locko",
+      "fromId": "m1:POR-vit-ria-guimar-es:6",
+      "toClubId": "FRA-brest",
+      "url": "https://www.sb29.bzh/mercato-2026.php",
+      "asOf": null
+    },
+    {
+      "player": "Adama Camara",
+      "fromId": "m1:POL-jagiellonia-bia-ystok:12",
+      "toClubId": "FRA-paris-fc",
+      "url": "https://www.fotmob.com/teams/6379/squad/paris-fc",
+      "asOf": null
+    },
+    {
+      "player": "Vanderson",
+      "fromId": "m1:BRA-cear:7",
+      "toClubId": "FRA-monaco",
+      "url": "https://www.asmonaco.com/en/news/short-on-finishing-touch-as-monaco-fight-back-to-snatch-a-draw-against-auxerre",
+      "asOf": "2026-11-21"
+    },
+    {
+      "player": "Emerson Palmieri",
+      "fromId": "m1:ARG-godoy-cruz:9",
+      "toClubId": "FRA-marseille",
+      "url": "https://www.om.fr/fr/equipe/hommes",
+      "asOf": null
+    },
+    {
+      "player": "Bryan Reynolds",
+      "fromId": "m1:USA-seattle-sounders:6",
+      "toClubId": "FRA-rennes",
+      "url": "https://www.staderennais.com/en/news/linternational-americain-bryan-reynolds-en-renfort",
+      "asOf": "2026-07-09"
+    },
+    {
+      "player": "Mark McKenzie",
+      "fromId": "m1:USA-new-york-red-bulls:5",
+      "toClubId": "FRA-toulouse",
+      "url": "https://www.rclens.fr/fr/compte-rendu-rclens-toulousefc-20261121",
+      "asOf": "2026-11-21"
+    },
+    {
+      "player": "Luca Koleosho",
+      "fromId": "m1:MEX-pumas-unam:10",
+      "toClubId": "FRA-paris-fc",
+      "url": "https://parisfc.fr/pro-homme-joueurs/luca-koleosho/",
+      "asOf": null
+    },
+    {
+      "player": "Mohammed Salisu",
+      "fromId": "m1:EGY-enppi:8",
+      "toClubId": "FRA-monaco",
+      "url": "https://www.fotmob.com/teams/9829/squad/monaco",
+      "asOf": null
+    },
+    {
+      "player": "Nathaniel Adjei",
+      "fromId": "m1:EGY-al-ittihad-alexandria:8",
+      "toClubId": "FRA-lorient",
+      "url": "https://www.fotmob.com/teams/8689/squad/lorient",
+      "asOf": null
+    }
+  ]
+}

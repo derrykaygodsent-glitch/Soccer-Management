@@ -1,0 +1,195 @@
+{
+  "method": "serie-a",
+  "edition": "2026-11-25-serie-a-01",
+  "checked": "2026-11-25",
+  "notes": [
+    "2026/27 first-team squad listings cross-checked with dated November match sheets or callups. Match evidence corroborates the clubs and selections for those games; it does not attest every listed player or their eligibility.",
+    "Retained current-season squad-list names supported by the November selection or season context, prioritizing November match evidence over stale 2025/26 listings. Excludes uncertain depth rows. Ages and specialist roles are for game setup. Missing or colliding numbers are unresolved.",
+    "The market references are dated Transfermarkt estimates, not fees."
+  ],
+  "clubs": [
+    {
+      "clubId": "ITA-sassuolo",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/sassuolo/QDdvI0zl/squad/",
+      "matchSheet": "https://www.tuttofantacalcio.it/ultime-dai-campi/serie-a-formazioni-ufficiali-sassuolo-genoa-difesa-el-shharawy-fantacalcio-35443",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Arijanet Muric|49|27|Kosovo\nGiacomo Satalino|12|27|Italy\nStefano Turati|80|25|Italy\nLorenzo Nyarko|22|18|Italy",
+        "Defenders": "Duje Caleta-Car|15|30|Croatia\nFali Cande|5|28|Guinea-Bissau\nSimone Cinquegrano|46|22|Italy\nJosh Doig|3|24|Scotland\nJay Idzes|21|26|Indonesia\nFedde Leysen|16|23|Belgium\nRafael Obrador|33|22|Spain\nCas Odenthal|26|26|Netherlands\nEdoardo Pieragnolo|70|23|Italy\nIgnace Van der Brempt|20|24|Belgium\nGiorgio Vezzosi|36|19|Italy\nSebastian Walukiewicz|6|26|Poland",
+        "Midfielders": "Vasilije Adzic|17|20|Montenegro\nDarryl Bakola|50|18|France\nAndrea Ghion|8|26|Italy\nArmand Lauriente|45|27|France\nLuca Lipani|35|21|Italy\nNemanja Matic|18|38|Serbia\nIbrahim Sulemana|55|23|Ghana\nKristian Thorstvedt|42|27|Norway\nCristian Volpato|7|22|Italy",
+        "Forwards": "Domenico Berardi|10|32|Italy\nKieron Bowie|9|23|Scotland\nBenjamin Dominguez|25|23|Argentina\nSebastiano Esposito|94|24|Italy\nGabriel Kulla|14|18|Albania\nNicholas Pierini|77|28|Italy\nLaurs Skjellerup|19|24|Denmark"
+      },
+      "positions": {
+        "simone-cinquegrano": "WB",
+        "josh-doig": "WB",
+        "rafael-obrador": "WB",
+        "edoardo-pieragnolo": "WB",
+        "ignace-van-der-brempt": "WB",
+        "vasilije-adzic": "AM",
+        "armand-lauriente": "W",
+        "nemanja-matic": "DM",
+        "ibrahim-sulemana": "DM",
+        "cristian-volpato": "AM",
+        "domenico-berardi": "W",
+        "benjamin-dominguez": "W",
+        "nicholas-pierini": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Domenico Berardi",
+          "eur": 7000000,
+          "url": "https://www.transfermarkt.com/domenico-berardi/profil/spieler/177843",
+          "asOf": "2026-05-29"
+        }
+      ]
+    },
+    {
+      "clubId": "ITA-napoli",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/napoli/69Dxbc61/squad/",
+      "matchSheet": "https://sscnapoli.it/news/i-convocati-per-il-match-contro-il-torino",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Nikita Contini|14|30|Italy\nAlex Meret|1|29|Italy\nVanja Milinkovic-Savic|32|29|Serbia\nDavid Spinelli|12|18|Italy",
+        "Defenders": "Benoit Badiashile|5|25|France\nSam Beukema|31|28|Netherlands\nGiovanni Di Lorenzo|22|33|Italy\nCostantino Favasuli|2|22|Italy\nLuca Marianucci|35|22|Italy\nRafa Marin|16|24|Spain\nMathias Olivera|17|29|Uruguay\nAmir Rrahmani|13|32|Kosovo\nLeonardo Spinazzola|37|33|Italy",
+        "Midfielders": "Andre-Frank Zambo Anguissa|99|31|Cameroon\nKevin De Bruyne|11|35|Belgium\nBilly Gilmour|6|25|Scotland\nStanislav Lobotka|68|31|Slovakia\nScott McTominay|8|29|Scotland\nAntonio Vergara|26|23|Italy",
+        "Forwards": "Alisson Santos|27|24|Brazil\nDavid Neres|7|29|Brazil\nGiovane|23|22|Brazil\nRasmus Hojlund|19|23|Denmark\nNoa Lang|70|27|Netherlands\nLorenzo Lucca|20|26|Italy\nMilton Pereyra|36|18|Argentina\nMatteo Politano|21|33|Italy"
+      },
+      "positions": {
+        "giovanni-di-lorenzo": "FB",
+        "costantino-favasuli": "WB",
+        "mathias-olivera": "FB",
+        "leonardo-spinazzola": "WB",
+        "kevin-de-bruyne": "AM",
+        "stanislav-lobotka": "DM",
+        "antonio-vergara": "AM",
+        "alisson-santos": "W",
+        "david-neres": "W",
+        "noa-lang": "W",
+        "matteo-politano": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Rasmus Hojlund",
+          "eur": 60000000,
+          "url": "https://www.transfermarkt.com/rasmus-hojlund/profil/spieler/610442",
+          "asOf": "2026-05-29"
+        }
+      ]
+    },
+    {
+      "clubId": "ITA-como",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/como/ttyLthOA/squad/",
+      "matchSheet": "https://comofootball.com/en/como-1907-cagliari-2-0-match-report/",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Jean Butez|1|31|France\nLorenzo Ginelli|12|17|Italy\nRobert Sanchez|97|28|Spain\nMauro Vigorito|22|36|Italy",
+        "Defenders": "Trevoh Chalobah|99|27|England\nYan Couto|27|24|Brazil\nAlberto Dossena|13|28|Italy\nEdoardo Goldaniga|18|33|Italy\nFederico Grilli|?|19|Italy\nKaiki|16|23|Brazil\nWilly Kambwala|53|22|DR Congo\nMarc Oliver Kempf|2|31|Germany\nJacobo Ramon|4|21|Spain\nIvan Smolcic|28|26|Croatia\nAlex Valle|3|22|Spain",
+        "Midfielders": "Martin Baturina|20|23|Croatia\nMaxence Caqueret|8|26|France\nRiccardo Cassano|49|17|Italy\nLucas Da Cunha|7|25|France\nAdrian Lahdo|15|18|Sweden\nMattia Liberali|30|19|Italy\nLuis Milla|6|32|Spain\nMatteo Papaccioli|54|18|Italy\nNico Paz|10|22|Argentina\nMaximo Perrone|5|23|Argentina\nSamuele Ricci|21|25|Italy",
+        "Forwards": "Jayden Addai|42|21|Netherlands\nAssane Diao|11|21|Senegal\nAnastasios Douvikas|9|27|Greece\nKevin Fustini|?|17|Italy\nMoise Kean|90|26|Italy\nJesus Rodriguez|17|21|Spain"
+      },
+      "positions": {
+        "yan-couto": "WB",
+        "kaiki": "FB",
+        "ivan-smolcic": "FB",
+        "alex-valle": "FB",
+        "martin-baturina": "AM",
+        "mattia-liberali": "AM",
+        "nico-paz": "AM",
+        "maximo-perrone": "DM",
+        "samuele-ricci": "DM",
+        "jayden-addai": "W",
+        "assane-diao": "W",
+        "jesus-rodriguez": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Nico Paz",
+          "eur": 80000000,
+          "url": "https://www.transfermarkt.com/nico-paz/profil/spieler/948294",
+          "asOf": "2026-05-29"
+        }
+      ]
+    },
+    {
+      "clubId": "ITA-venezia",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/venezia/MkPmVv50/squad/",
+      "matchSheet": "https://en.veneziafc.it/news/the-squad-list-for-juventus-venezia-fc",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Matteo Grandi|23|34|Italy\nLorenzo Montipo|96|29|Italy\nAlessio Pozzi|28|26|Italy\nFilip Stankovic|1|24|Serbia",
+        "Defenders": "Armel Bella-Kotchap|17|24|Germany\nThierry Correia|14|27|Portugal\nAlejandro Gomes Furtado|95|18|England\nRedouane Halhal|25|23|Morocco\nRidgeciano Haps|5|33|Suriname\nJuan Jesus|15|35|Brazil\nPasquale Mazzocchi|70|31|Italy\nRufai Mohammed|16|20|Ghana\nMatias Moreno|2|23|Argentina\nRichie Sagrado|20|22|Belgium\nJoel Schingtienne|3|24|Belgium",
+        "Midfielders": "Toma Basic|26|29|Croatia\nLorenzo Berardi|36|20|Italy\nGianluca Busio|6|24|United States\nMatteo Dagasso|30|22|Italy\nAlfred Duncan|32|33|Ghana\nLamine Fanne|8|22|Spain\nAntoine Hainaut|18|24|France\nThorir Johann Helgason|21|26|Iceland\nKornel Lisman|56|20|Poland\nSimone Panada|55|24|Italy\nKike Perez|71|29|Spain\nSimon Sohm|19|25|Switzerland",
+        "Forwards": "Akor Adams|45|26|Nigeria\nAndrea Adorante|9|26|Italy\nToni Fernandez|77|18|Spain\nLion Lauberbach|29|28|Germany\nAlbion Rrahmani|7|26|Kosovo\nJohn Yeboah|10|26|Ecuador"
+      },
+      "positions": {
+        "thierry-correia": "FB",
+        "ridgeciano-haps": "WB",
+        "pasquale-mazzocchi": "WB",
+        "richie-sagrado": "WB",
+        "toni-fernandez": "W",
+        "john-yeboah": "W"
+      }
+    },
+    {
+      "clubId": "ITA-cagliari",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/cagliari/SCGVmKHb/squad/",
+      "matchSheet": "https://comofootball.com/en/como-1907-cagliari-2-0-match-report/",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Elia Caprile|1|25|Italy\nBoris Radunovic|23|30|Serbia\nAlen Sherri|12|29|Albania",
+        "Defenders": "Giuseppe Aurelio|24|26|Italy\nNicola Grandu|36|20|Italy\nRiyad Idrissi|3|21|Italy\nRaphael Kofler|22|21|Italy\nYerry Mina|26|32|Colombia\nAdam Obert|33|24|Slovakia\nZe Pedro|2|29|Portugal\nJuan Rodriguez|15|21|Uruguay\nYukinari Sugawara|28|26|Japan",
+        "Midfielders": "Michel Adopo|8|26|France\nDemi Akarakiri|30|18|England\nAlessandro Deiola|14|31|Italy\nJacopo Fazzini|10|23|Italy\nRoberto Gagliardini|21|32|Italy\nJoseph Liteta|27|20|Zambia\nDaniel Maldini|70|25|Italy\nYanis Massolin|79|23|France\nAlessandro Romano|4|20|Switzerland\nIvan Sulev|32|20|Bulgaria\nHarry Winks|6|30|England",
+        "Forwards": "Riccardo Ciervo|20|24|Italy\nAlieu Fadera|39|25|Gambia\nMattia Felici|17|25|Italy\nKevin Carlos|9|25|Spain\nPaul Mendy|31|19|Senegal\nM'Bala Nzola|18|30|Angola\nAlessandro Sugamele|35|19|Italy\nYael Trepy|19|20|Italy"
+      },
+      "positions": {
+        "giuseppe-aurelio": "FB",
+        "riyad-idrissi": "WB",
+        "yukinari-sugawara": "FB",
+        "daniel-maldini": "AM",
+        "yanis-massolin": "AM",
+        "riccardo-ciervo": "W",
+        "alieu-fadera": "W",
+        "mattia-felici": "W"
+      }
+    },
+    {
+      "clubId": "ITA-genoa",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.flashscore.com/team/genoa/d0PJxeie/squad/",
+      "matchSheet": "https://www.tuttofantacalcio.it/ultime-dai-campi/serie-a-formazioni-ufficiali-sassuolo-genoa-difesa-el-shharawy-fantacalcio-35443",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Justin Bijlow|1|28|Netherlands\nDaniele Sommariva|39|29|Italy\nFranz Stolz|99|25|Austria",
+        "Defenders": "Mamedi Doucoure|74|19|Italy\nCody Drameh|16|24|England\nKingsley Ehizibue|3|31|Nigeria\nLukas Klisys|14|19|Lithuania\nAlessandro Marcandalli|27|24|Italy\nMario Mitaj|2|23|Albania\nLeo Ostigard|5|26|Norway\nSebastian Otoa|34|22|Denmark\nDavid Puczka|31|21|Austria\nStefano Sabelli|20|33|Italy\nJohan Vasquez|22|28|Mexico\nMarcelo Vaz|85|19|Portugal",
+        "Midfielders": "Amorim|4|21|Portugal\nTommaso Baldanzi|8|23|Italy\nMikael Egill Ellertsson|77|24|Iceland\nMorten Frendrup|32|25|Denmark\nFranz-Ethan Meichtry|11|21|Switzerland\nRobinho Jr.|21|19|Brazil\nDjibril Sow|97|29|Switzerland\nHamed Junior Traore|25|26|Ivory Coast",
+        "Forwards": "Lorenzo Colombo|29|24|Italy\nStephan El Shaarawy|92|34|Italy\nElias Havel|17|23|Austria\nJunior Messias|10|35|Brazil\nMilutin Osmajic|18|27|Montenegro\nLorenzo Venturino|76|20|Italy\nVitinha|9|26|Portugal\nSamuel Wiafe|71|18|Ghana"
+      },
+      "positions": {
+        "cody-drameh": "FB",
+        "kingsley-ehizibue": "WB",
+        "mario-mitaj": "WB",
+        "david-puczka": "WB",
+        "stefano-sabelli": "WB",
+        "tommaso-baldanzi": "AM",
+        "mikael-egill-ellertsson": "W",
+        "morten-frendrup": "DM",
+        "robinho-jr": "AM",
+        "hamed-junior-traore": "AM",
+        "stephan-el-shaarawy": "W",
+        "junior-messias": "W",
+        "lorenzo-venturino": "W"
+      }
+    }
+  ]
+}

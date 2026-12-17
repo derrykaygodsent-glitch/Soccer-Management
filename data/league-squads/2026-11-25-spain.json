@@ -1,0 +1,513 @@
+{
+  "method": "laliga",
+  "edition": "2026-11-25-laliga-01",
+  "checked": "2026-11-25",
+  "scope": "https://www.laliga.com/en-GB/laliga-easports/clubs",
+  "notes": [
+    "The 20 official LALIGA EA SPORTS club pages explicitly show 2026/27. Snapshot includes players displayed in the four playing groups, including selected youth; it is not a full registration or loan-status register.",
+    "Each club page supplies player membership, displayed names, squad group, nationality and squad numbers where listed. Common display-name expansions and finer gameplay positions are editorial; ages are approximated from the listed birth dates.",
+    "Unknown numbers use ?; the game assigns a free number without asserting it is official. Nationality reflects the league squad page, not a separate citizenship audit.",
+    "Transfermarkt references use the amounts in the dated editorial text, not dynamically updated player cards embedded in that article."
+  ],
+  "clubs": [
+    {
+      "clubId": "ESP-real-madrid",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/real-madrid/squad",
+      "groups": {
+        "Goalkeepers": "Thibaut Courtois|1|34|Belgium\nAndriy Lunin|13|27|Ukraine\nSergio Mestre|26|21|Spain\nJavi Navarro|31|19|Spain\nIllia Voloshyn|39|19|Ukraine",
+        "Defenders": "Raul Asencio|2|23|Spain\nEder Militao|3|28|Brazil\nDean Huijsen|4|21|Spain\nTrent Alexander-Arnold|12|28|England\nIbrahima Konate|16|27|France\nMarc Cucurella|17|28|Spain\nAlvaro Carreras|18|23|Spain\nAntonio Rudiger|22|33|Germany\nFerland Mendy|23|31|France\nDenzel Dumfries|24|30|Netherlands\nMario Rivas|33|19|Spain",
+        "Midfielders": "Jude Bellingham|5|23|England\nEduardo Camavinga|6|24|France\nFederico Valverde|8|28|Uruguay\nAurelien Tchouameni|14|26|France\nArda Guler|15|21|Turkey\nBernardo Silva|20|32|Portugal\nBrahim Diaz|21|27|Morocco\nThiago Pitarch|27|19|Spain\nJorge Cestero|29|20|Spain\nSergio|38|19|Spain",
+        "Forwards": "Vinicius Junior|7|26|Brazil\nEndrick|9|20|Brazil\nKylian Mbappe|10|27|France\nRodrygo|11|25|Brazil\nCarlos Espi|19|21|Spain\nYan Diomande|25|20|Ivory Coast\nAlexis Ciria|36|18|Spain"
+      },
+      "positions": {
+        "trent-alexander-arnold": "FB",
+        "marc-cucurella": "FB",
+        "alvaro-carreras": "FB",
+        "ferland-mendy": "FB",
+        "denzel-dumfries": "WB",
+        "jude-bellingham": "AM",
+        "aurelien-tchouameni": "DM",
+        "arda-guler": "AM",
+        "brahim-diaz": "AM",
+        "vinicius-junior": "W",
+        "rodrygo": "W",
+        "yan-diomande": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Vinicius Junior",
+          "eur": 140000000,
+          "asOf": "2026-06-05",
+          "url": "https://www.transfermarkt.com/laliga-market-values-kylian-mbappe-drops-by-euro-20m-julian-alvarez-hits-euro-100m-benchmark/view/news/480455"
+        },
+        {
+          "player": "Kylian Mbappe",
+          "eur": 180000000,
+          "asOf": "2026-06-05",
+          "url": "https://www.transfermarkt.com/laliga-market-values-kylian-mbappe-drops-by-euro-20m-julian-alvarez-hits-euro-100m-benchmark/view/news/480455"
+        }
+      ]
+    },
+    {
+      "clubId": "ESP-athletic-club",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/athletic-club/squad",
+      "groups": {
+        "Goalkeepers": "Unai Simon|1|29|Spain\nAlex Padilla|13|23|Mexico",
+        "Defenders": "Dani Vivian|3|27|Spain\nAitor Paredes|4|26|Spain\nYeray Alvarez|5|31|Spain\nJesus Areso|12|27|Spain\nAymeric Laporte|14|32|Spain\nHugo Rincon|15|23|Spain\nYuri Berchiche|17|36|Spain\nAlejandro Rego|20|23|Spain\nIbon Monreal|30|21|Spain\nJohaneko Louis-Jean|31|22|France\nLarrea|36|20|Spain",
+        "Midfielders": "Benat Prados|6|25|Spain\nOihan Sancet|8|26|Spain\nInigo Ruiz de Galarreta|16|33|Spain\nMikel Jauregizar|18|23|Spain\nRobert Navarro|23|24|Spain\nIgor Gerenabarrena|24|23|Spain\nSelton|44|19|Spain",
+        "Forwards": "Alex Berenguer|7|31|Spain\nInaki Williams|9|32|Ghana\nNico Williams|10|24|Spain\nGorka Guruzeta|11|30|Spain\nMaroan Sannadi|21|25|Morocco\nNico Serrano|22|23|Spain\nAlvaro Djalo|25|27|Guinea-Bissau\nPeio Canales|28|21|Spain\nImga|33|17|Spain\nVizcay|34|21|Spain\nConde|35|21|Spain"
+      },
+      "positions": {
+        "jesus-areso": "FB",
+        "hugo-rincon": "FB",
+        "yuri-berchiche": "FB",
+        "johaneko-louis-jean": "FB",
+        "oihan-sancet": "AM",
+        "robert-navarro": "AM",
+        "alex-berenguer": "W",
+        "inaki-williams": "W",
+        "nico-williams": "W",
+        "nico-serrano": "W",
+        "alvaro-djalo": "W"
+      }
+    },
+    {
+      "clubId": "ESP-deportivo-la-corua",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/rc-deportivo/squad",
+      "groups": {
+        "Goalkeepers": "German Parreno|1|33|Spain\nLeo Roman|13|26|Spain\nAdrian Ferllo|25|28|Spain",
+        "Defenders": "Adria Altimira|2|25|Spain\nArnau Comas|3|26|Spain\nLucas Noubi|4|21|Belgium\nDani Barcia|5|23|Spain\nGiacomo Quagliata|12|26|Italy\nMiguel Loureiro|15|30|Spain\nAngelino|17|29|Spain\nJose Maria Gimenez|20|31|Uruguay\nEde|22|19|Poland\nXimo Navarro|23|36|Spain\nXabi Campos|29|18|Spain",
+        "Midfielders": "Marc Casado|6|23|Spain\nDiego Villares|8|30|Spain\nYeremay Hernandez|10|23|Spain\nDavid Mella|11|21|Spain\nRiki Rodriguez|14|29|Spain\nLorenzo Amatucci|16|22|Italy\nJonathan Asp Jensen|18|20|Denmark\nMario Soriano|21|24|Spain\nRuben Lopez|35|22|Spain\nYayo|36|22|Spain\nNoe|37|19|Spain",
+        "Forwards": "Pierre-Emerick Aubameyang|7|37|Gabon\nZakaria Eddahchouri|9|26|Netherlands\nLuismi Cruz|19|25|Spain\nAdama Traore|24|30|Spain\nMartin|31|21|Spain\nBil Nsongo|32|22|Cameroon\nKevin|33|21|Spain"
+      },
+      "positions": {
+        "adria-altimira": "FB",
+        "giacomo-quagliata": "FB",
+        "angelino": "FB",
+        "ximo-navarro": "FB",
+        "marc-casado": "DM",
+        "yeremay-hernandez": "W",
+        "david-mella": "W",
+        "mario-soriano": "AM",
+        "luismi-cruz": "W",
+        "adama-traore": "W"
+      }
+    },
+    {
+      "clubId": "ESP-atltico-madrid",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/atletico-de-madrid/squad",
+      "groups": {
+        "Goalkeepers": "Juan Musso|1|32|Argentina\nJan Oblak|13|33|Slovenia\nSalvador Esquivel|25|21|Spain",
+        "Defenders": "David Hancko|17|28|Slovakia\nMarc Pubill|18|23|Spain\nCristian Romero|21|28|Argentina\nAlejandro Grimaldo|22|31|Spain\nRobin Le Normand|24|30|Spain\nDominguez|27|16|Spain\nDaniel Martinez|30|22|Spain\nJavier Gil|45|20|Spain",
+        "Midfielders": "Obed Vargas|3|21|Mexico\nRodrigo Mendoza|4|21|Spain\nJohnny Cardoso|5|25|United States\nKoke|6|34|Spain\nLee Kang-in|7|25|South Korea\nPablo Barrios|8|23|Spain\nAlex Baena|10|25|Spain\nMarcos Llorente|14|31|Spain\nArnau Ortiz|16|25|Spain\nMorten Hjulmand|23|27|Denmark\nRomeo|26|19|Spain\nCastillo|46|20|Spain",
+        "Forwards": "Alexander Sorloth|9|30|Norway\nAdemola Lookman|11|29|Nigeria\nJonathan David|15|26|Canada\nJulian Alvarez|19|26|Argentina\nGiuliano Simeone|20|23|Argentina\nCubo|29|18|Spain\nDomenech|43|19|Spain"
+      },
+      "positions": {
+        "marc-pubill": "FB",
+        "alejandro-grimaldo": "WB",
+        "johnny-cardoso": "DM",
+        "lee-kang-in": "AM",
+        "alex-baena": "AM",
+        "morten-hjulmand": "DM",
+        "ademola-lookman": "W",
+        "giuliano-simeone": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Julian Alvarez",
+          "eur": 100000000,
+          "asOf": "2026-06-05",
+          "url": "https://www.transfermarkt.com/laliga-market-values-kylian-mbappe-drops-by-euro-20m-julian-alvarez-hits-euro-100m-benchmark/view/news/480455"
+        }
+      ]
+    },
+    {
+      "clubId": "ESP-getafe",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/getafe-cf/squad",
+      "groups": {
+        "Goalkeepers": "Jiri Letacek|1|27|Czech Republic\nDavid Soria|13|33|Spain\nFerrer|35|19|Spain",
+        "Defenders": "Djene Dakonam|2|34|Togo\nDavinchi|3|19|Spain\nSaba Sazonov|4|24|Georgia\nAbdel Abqar|5|27|Morocco\nDani Carvajal|14|34|Spain\nSebastian Boselli|15|22|Uruguay\nKiko Femenia|17|35|Spain\nZaid Romero|24|26|Argentina\nJean Ives Valou|26|20|Ivory Coast\nB. Gassama|40|18|Spain",
+        "Midfielders": "Mario Martin|6|22|Spain\nNemanja Gudelj|8|35|Serbia\nRamon Terrats|11|26|Spain\nFrancho Serrano|16|25|Spain\nChristantus Uche|18|23|Nigeria\nAndres Garcia|21|23|Spain\nJohan Mojica|22|34|Colombia\nOrel Mangala|23|28|Belgium\nRisco|28|21|Spain\nCurro|29|22|Spain\nOscar Lopez|30|20|Bolivia\nMoha|31|22|Morocco\nJ. Martinez|34|22|Spain\nMady M|39|19|Spain",
+        "Forwards": "Juanmi|7|33|Spain\nBorja Mayoral|9|29|Spain\nMartin Satriano|10|25|Uruguay\nEnes Unal|19|29|Turkey\nIvan|20|23|Spain\nIbra Drj|27|19|Gambia\nJoselu|32|22|Spain\nM. Achraf|33|20|Morocco\nDanfakha|36|17|Spain"
+      },
+      "positions": {
+        "davinchi": "FB",
+        "dani-carvajal": "FB",
+        "kiko-femenia": "FB",
+        "nemanja-gudelj": "DM",
+        "orel-mangala": "DM"
+      }
+    },
+    {
+      "clubId": "ESP-barcelona",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/fc-barcelona/squad",
+      "groups": {
+        "Goalkeepers": "Joan Garcia|1|25|Spain\nWojciech Szczesny|13|36|Poland\nDominik Livakovic|25|31|Croatia\nEder Aller|31|19|Spain\nIker Rodriguez|35|18|Spain",
+        "Defenders": "Joao Cancelo|2|32|Portugal\nAlejandro Balde|3|23|Spain\nPau Cubarsi|5|19|Spain\nXavi Espart|12|19|Spain\nAndreas Christensen|15|30|Denmark\nGerard Martin|18|24|Spain\nJules Kounde|23|28|France\nEric Garcia|24|25|Spain\nCortes|26|21|Spain\nJordi Pesquer|33|17|Spain\nGuillem Victor|40|19|Spain\nAlex Campos|41|18|Spain",
+        "Midfielders": "Brian|4|20|Spain\nGavi|6|22|Spain\nFermin Lopez|7|23|Spain\nPedri|8|24|Spain\nRodri|16|30|Spain\nRoony Bardghji|19|21|Sweden\nDani Olmo|20|28|Spain\nFrenkie de Jong|21|29|Netherlands\nMarc Bernal|22|19|Spain\nEbrima Tunkara|30|16|Spain\nOrian Goren|32|17|Israel",
+        "Forwards": "Gabriel Jesus|9|29|Brazil\nLamine Yamal|10|19|Spain\nRaphinha|11|29|Brazil\nKarim Adeyemi|14|24|Germany\nAnthony Gordon|17|25|England\nBisiwu|27|18|Belgium\nHamza Abdelkarim|29|18|Egypt"
+      },
+      "positions": {
+        "joao-cancelo": "FB",
+        "alejandro-balde": "FB",
+        "gerard-martin": "FB",
+        "jules-kounde": "FB",
+        "fermin-lopez": "AM",
+        "rodri": "DM",
+        "roony-bardghji": "W",
+        "dani-olmo": "AM",
+        "marc-bernal": "DM",
+        "lamine-yamal": "W",
+        "raphinha": "W",
+        "karim-adeyemi": "W",
+        "anthony-gordon": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Lamine Yamal",
+          "eur": 200000000,
+          "asOf": "2026-06-05",
+          "url": "https://www.transfermarkt.com/laliga-market-values-kylian-mbappe-drops-by-euro-20m-julian-alvarez-hits-euro-100m-benchmark/view/news/480455"
+        },
+        {
+          "player": "Raphinha",
+          "eur": 70000000,
+          "asOf": "2026-06-05",
+          "url": "https://www.transfermarkt.com/laliga-market-values-kylian-mbappe-drops-by-euro-20m-julian-alvarez-hits-euro-100m-benchmark/view/news/480455"
+        }
+      ]
+    },
+    {
+      "clubId": "ESP-valencia",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/valencia-cf/squad",
+      "groups": {
+        "Goalkeepers": "Stole Dimitrievski|1|32|North Macedonia\nCristian Rivero|13|28|Spain\nKayne van Oevelen|25|23|Netherlands",
+        "Defenders": "Copete|3|27|Spain\nMouctar Diakhaby|4|29|Guinea\nCesar Tarrega|5|24|Spain\nJustin de Haas|12|26|Netherlands\nJose Gaya|14|31|Spain\nDimitri Foulquier|20|33|Guadeloupe\nJesus Vazquez|21|23|Spain\nArnau Martinez|22|23|Spain\nPablo Maffeo|24|29|Argentina\nPanach|29|20|Spain\nGamon|31|19|Spain\nI. Cordoba|36|21|Spain\nM. Navarro|41|22|Spain",
+        "Midfielders": "Guido Rodriguez|2|32|Argentina\nArnaut Danjuma|7|29|Netherlands\nJavi Guerra|8|23|Spain\nHarvey Elliott|10|23|England\nLuis Rioja|11|33|Spain\nAliou Dieng|15|29|Mali\nPepelu|18|28|Spain\nFilip Ugrinic|23|27|Switzerland\nMayol|33|18|Spain\nJaume Dura|38|18|Spain\nRyunosuke Sato|39|20|Japan",
+        "Forwards": "Umar Sadiq|6|29|Nigeria\nHugo Duro|9|27|Spain\nDani Raba|19|31|Spain\nDavid Otorbi|27|19|Spain\nAimar|37|20|Spain\nTenes|?|29|Spain"
+      },
+      "positions": {
+        "jose-gaya": "FB",
+        "dimitri-foulquier": "FB",
+        "jesus-vazquez": "FB",
+        "arnau-martinez": "FB",
+        "pablo-maffeo": "FB",
+        "guido-rodriguez": "DM",
+        "arnaut-danjuma": "W",
+        "harvey-elliott": "AM",
+        "luis-rioja": "W",
+        "aliou-dieng": "DM",
+        "pepelu": "DM",
+        "david-otorbi": "W"
+      }
+    },
+    {
+      "clubId": "ESP-mlaga",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/malaga-cf/squad",
+      "groups": {
+        "Goalkeepers": "Alfonso Herrero|1|32|Spain\nCarlos Lopez|13|22|Spain\nAndres|30|22|Spain",
+        "Defenders": "Carlos Puga|3|26|Spain\nEinar Galilea|4|32|Spain\nAlex Pastor|5|27|Spain\nSalinas|12|26|Spain\nRecio|15|23|Spain\nMurillo|16|25|Spain\nFernando Calero|20|31|Spain\nJuan Berrocal|25|27|Spain\nOscar|26|22|Spain\nRafita|31|22|Spain\nAdam Aznou|39|20|Morocco",
+        "Midfielders": "Jens Cajuste|2|27|Sweden\nRamon Enriquez|6|25|Spain\nCarlos Dotor|8|25|Spain\nDavid Larrubia|10|24|Spain\nRafa R.|14|23|Spain\nMartinez|18|28|Spain\nJuan Cruz|19|26|Spain\nDani Lorenzo|22|23|Spain\nIzan M.|23|20|Spain\nOtu Jr|28|21|Nigeria",
+        "Forwards": "Haitam Abaida|7|24|Morocco\nChupe|9|22|Spain\nJoaquin Munoz|11|27|Spain\nEneko Jauregi|17|30|Spain\nNino|21|22|Spain\nJuani|32|19|Spain"
+      },
+      "positions": {
+        "carlos-puga": "FB",
+        "salinas": "FB",
+        "adam-aznou": "FB",
+        "david-larrubia": "W",
+        "juan-cruz": "W",
+        "haitam-abaida": "W",
+        "joaquin-munoz": "W"
+      }
+    },
+    {
+      "clubId": "ESP-real-betis",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/real-betis/squad",
+      "groups": {
+        "Goalkeepers": "Alvaro Valles|1|29|Spain\nDiego Conde|13|28|Spain\nYan|30|17|Ukraine\nManu G.|31|19|Spain\nAlvaro de Pablo|40|24|Spain\nA. Postigo|51|20|Spain",
+        "Defenders": "Hector Bellerin|2|31|Spain\nDiego Llorente|3|33|Spain\nNatan|4|25|Brazil\nMarc Bartra|5|35|Spain\nFran Garcia|11|27|Spain\nValentin Gomez|16|23|Argentina\nJunior Firpo|23|30|Dominican Republic",
+        "Midfielders": "Facundo Bernal|6|23|Uruguay\nPablo Fornals|8|30|Spain\nAngel Ortiz|12|22|Spain\nIker|14|25|Spain\nAlvaro Fidalgo|15|29|Mexico\nRodrigo Riquelme|17|26|Spain\nNelson Deossa|18|26|Colombia\nGiovani Lo Celso|20|30|Argentina\nMarc Roca|21|30|Spain\nIsco|22|34|Spain\nDani Ceballos|25|30|Spain\nRica Funez|37|19|Spain\nIker Corralejo|50|19|Spain",
+        "Forwards": "Antony|7|26|Brazil\nCucho Hernandez|9|27|Colombia\nAbde Ezzalzouli|10|24|Morocco\nTroy Parrott|19|24|Ireland\nAitor Ruibal|24|30|Spain\nMorante|27|19|Spain\nRodrigo Marina|29|20|Spain\nBorja Alonso|39|22|Spain"
+      },
+      "positions": {
+        "hector-bellerin": "FB",
+        "fran-garcia": "FB",
+        "junior-firpo": "FB",
+        "facundo-bernal": "DM",
+        "pablo-fornals": "AM",
+        "rodrigo-riquelme": "W",
+        "giovani-lo-celso": "AM",
+        "marc-roca": "DM",
+        "isco": "AM",
+        "antony": "W",
+        "abde-ezzalzouli": "W"
+      }
+    },
+    {
+      "clubId": "ESP-rayo-vallecano",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/rayo-vallecano/squad",
+      "groups": {
+        "Goalkeepers": "Dani Cardenas|1|29|Spain\nAugusto Batalla|13|30|Argentina\nEmil Audero|25|29|Indonesia\nAdrian Molina|30|21|Spain",
+        "Defenders": "Andrei Ratiu|2|28|Romania\nLuiz Felipe|5|29|Italy\nMujaid Sadick|15|26|Spain\nAdria Pedrosa|17|28|Spain\nIvan Balliu|20|34|Albania\nPelayo|22|23|Spain\nFlorian Lejeune|24|35|France\nDe Las Sias|26|20|Spain\nLozano|27|20|Spain\nJozhua Vertrouwd|33|22|Netherlands",
+        "Midfielders": "Marash Kumbulla|3|26|Albania\nPedro Diaz|4|28|Spain\nPathe Ciss|6|32|Senegal\nIsi Palazon|7|31|Spain\nUnai Lopez|8|31|Spain\nRandy Nteka|11|28|Angola\nAlvaro Garcia|18|34|Spain\nJorge de Frutos|19|29|Spain\nFran Perez|21|24|Spain\nOscar Valentin|23|32|Spain\nBecerra|28|20|Spain\nM. Roman|31|20|Spain\nG. Bouare|36|22|Spain",
+        "Forwards": "Alemao|9|28|Brazil\nSergio Camello|10|25|Spain\nGeorgiy Tsitaishvili|14|26|Georgia\nAlonso|34|20|Spain\nRayane|37|21|Spain\nRaul de Tomas|?|32|Spain"
+      },
+      "positions": {
+        "andrei-ratiu": "FB",
+        "adria-pedrosa": "FB",
+        "ivan-balliu": "FB",
+        "pathe-ciss": "DM",
+        "isi-palazon": "W",
+        "alvaro-garcia": "W",
+        "jorge-de-frutos": "W",
+        "fran-perez": "W",
+        "oscar-valentin": "DM",
+        "georgiy-tsitaishvili": "W"
+      }
+    },
+    {
+      "clubId": "ESP-levante",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/levante-ud/squad",
+      "groups": {
+        "Goalkeepers": "Pablo Campos|1|24|Spain\nMathew Ryan|13|34|Australia\nAlfonso Primo|32|22|Spain\nIhor Galdin|36|16|Ukraine",
+        "Defenders": "Aissa Mandi|2|35|Algeria\nIfeanyi Ndukwe|3|18|Austria\nDela|4|27|Spain\nMarcos Cabello|14|22|Spain\nVictor Garcia|17|29|Spain\nJeremy Toljan|22|32|Germany\nManu Sanchez|23|26|Spain\nNacho Perez|29|18|Spain\nMarc Santos|33|16|Spain\nHuseini|35|20|Ghana\nA. Moya|39|21|Spain",
+        "Midfielders": "Hugo Sotelo|5|22|Spain\nRequena|6|22|Spain\nJon Ander Olasagasti|8|26|Spain\nAxel Tape|16|19|France\nEnzo Bardeli|18|25|France\nOriol Rey|20|28|Spain\nThiago Fernandez|24|22|Argentina\nP. Cortes|27|19|Spain\nManel Usedo|34|19|Spain\nAldiyar|37|18|Kazakhstan\nCalatrava|38|21|Spain",
+        "Forwards": "Roger Brugue|7|30|Spain\nIvan Romero|9|25|Spain\nPetar Ratkov|10|23|Serbia\nYanis Musuayi|11|19|Belgium\nEtta Eyong|21|23|Cameroon\nLuismi Perez|26|18|Spain"
+      },
+      "positions": {
+        "jeremy-toljan": "FB",
+        "manu-sanchez": "FB",
+        "oriol-rey": "DM",
+        "thiago-fernandez": "W",
+        "roger-brugue": "W"
+      }
+    },
+    {
+      "clubId": "ESP-alavs",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/d-alaves/squad",
+      "groups": {
+        "Goalkeepers": "Antonio Sivera|1|30|Spain\nAgustin Rodriguez|13|25|Argentina\nSwiderski|31|21|Canada\nMontero|33|21|Spain",
+        "Defenders": "Nicolas Valentini|2|25|Argentina\nYoussef|3|21|Morocco\nFacundo Garces|5|27|Malaysia\nAngel P.|7|24|Spain\nHugo Novoa|12|23|Spain\nNahuel Tenaglia|14|30|Argentina\nVille Koski|16|24|Finland\nJonny Otto|17|32|Spain\nMikel R.|18|24|Spain\nXanet Olaiz|27|21|Spain\nBallestero|30|22|Spain\nM. De Aramaiona|32|20|Spain",
+        "Midfielders": "Denis Suarez|4|32|Spain\nAnder Guevara|6|29|Spain\nAntonio Blanco|8|26|Spain\nCarles Alena|10|28|Spain\nPablo Ibanez|19|28|Spain\nAbde Rebbach|21|28|Algeria\nCarlos Protesoni|23|28|Uruguay\nSelu Diallo|24|23|Guinea\nIzei|29|19|Spain",
+        "Forwards": "Mariano Diaz|9|33|Dominican Republic\nToni Martinez|11|29|Spain\nLucas Boye|15|30|Argentina\nManas|20|23|Spain\nMiguel|22|23|Spain"
+      },
+      "positions": {
+        "hugo-novoa": "FB",
+        "nahuel-tenaglia": "FB",
+        "jonny-otto": "FB",
+        "denis-suarez": "AM",
+        "ander-guevara": "DM",
+        "antonio-blanco": "DM",
+        "abde-rebbach": "W",
+        "carlos-protesoni": "DM"
+      }
+    },
+    {
+      "clubId": "ESP-elche",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/elche-c-f/squad",
+      "groups": {
+        "Goalkeepers": "Matias Dituro|1|39|Argentina\nAlejandro Iturbe|13|23|Spain",
+        "Defenders": "Buba Sangare|2|19|Spain\nRoy Revivo|3|23|Israel\nBambo Diaby|4|28|Spain\nPedro Bigas|6|36|Spain\nKevin Jappert|15|24|Argentina\nVictor Chust|23|26|Spain\nMatia Barzic|26|22|Croatia",
+        "Midfielders": "Federico Redondo|5|23|Argentina\nYago Santiago|7|23|Spain\nMarc Aguado|8|26|Spain\nFacundo Buonanotte|10|21|Argentina\nGerman Valera|11|24|Spain\nGonzalo Villar|12|28|Spain\nMartim Neto|16|23|Portugal\nJosan|17|36|Spain\nThomas Lemar|18|31|France\nDiang|19|28|DR Congo\nTete Morente|20|29|Spain\nRuben Sanchez|22|25|Spain\nAdam B.|27|21|Morocco\nPadilla|30|20|Spain\nMinguez|36|18|Spain\nMorcillo|47|20|Spain",
+        "Forwards": "Ezequiel Ponce|9|29|Argentina\nFer Nino|14|26|Spain\nLucas Cepeda|21|24|Chile\nAbiel Osorio|24|24|Argentina\nAli Houary|29|21|Morocco\nPiera|33|22|Spain"
+      },
+      "positions": {
+        "buba-sangare": "FB",
+        "roy-revivo": "FB",
+        "federico-redondo": "DM",
+        "yago-santiago": "W",
+        "facundo-buonanotte": "AM",
+        "german-valera": "W",
+        "josan": "W",
+        "tete-morente": "W",
+        "lucas-cepeda": "W"
+      }
+    },
+    {
+      "clubId": "ESP-sevilla",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/sevilla-fc/squad",
+      "groups": {
+        "Goalkeepers": "Odysseas Vlachodimos|1|32|Greece\nFran Gonzalez|13|21|Spain\nRafa Romero|33|23|Spain",
+        "Defenders": "Juan Iglesias|2|28|Spain\nJulio Diaz|3|21|Spain\nKike Salas|4|24|Spain\nAndres Castrin|5|23|Spain\nArouna Sangante|12|24|Senegal\nFabio Cardoso|15|32|Portugal\nGabriel Suazo|17|29|Chile\nJose Angel Carmona|22|24|Spain\nMarcao|23|30|Brazil\nManuel Angel|26|18|Spain\nIker Munoz|34|22|Spain\nTamiou K.|45|20|Germany\nAdrian|48|19|Spain",
+        "Midfielders": "Lucien Agoume|6|24|France\nGiorgi Kochorashvili|8|27|Georgia\nManu Bueno|14|22|Spain\nJon Guridi|18|31|Spain\nYoussouf Fofana|24|27|France\nNico Guillen|27|18|Spain\nEdu Altozano|39|20|Spain",
+        "Forwards": "Alfon Gonzalez|7|27|Spain\nRobbie Ure|9|22|Scotland\nPeque|10|24|Spain\nRuben Vargas|11|28|Switzerland\nIsaac Romero|16|26|Spain\nLucas Stassin|19|21|Belgium\nFelix|20|25|Portugal\nChidera Ejuke|21|28|Nigeria\nJesus Cruz|29|19|Spain\nMiguel Sierra|30|22|Spain\nIbra|37|19|Senegal\nJesuly|38|20|Spain\nScuri|46|21|Spain"
+      },
+      "positions": {
+        "juan-iglesias": "FB",
+        "julio-diaz": "FB",
+        "gabriel-suazo": "FB",
+        "jose-angel-carmona": "FB",
+        "lucien-agoume": "DM",
+        "alfon-gonzalez": "W",
+        "ruben-vargas": "W",
+        "felix": "W",
+        "chidera-ejuke": "W"
+      }
+    },
+    {
+      "clubId": "ESP-celta-vigo",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/rc-celta/squad",
+      "groups": {
+        "Goalkeepers": "Altay Bayindir|1|28|Turkey\nIonut Radu|13|29|Romania\nIvan Villar|25|29|Spain",
+        "Defenders": "Carl Starfelt|2|31|Sweden\nMarcos Alonso|3|35|Spain\nMikayil Faye|4|22|Senegal\nSergio Carreira|5|26|Spain\nAlvaro Nunez|15|26|Spain\nJavi Rueda|17|24|Spain\nYoel Lago|18|22|Spain\nJavi Rodriguez|20|23|Spain\nSebastian Caceres|21|27|Uruguay\nRibes|27|22|Spain\nMilla|35|20|Cameroon",
+        "Midfielders": "Ilaix Moriba|6|23|Guinea\nMiguel Roman|8|23|Spain\nAleix Febas|14|30|Spain\nHugo Gonzalez|16|23|Spain\nWilliot Swedberg|19|22|Sweden\nJavi Galan|22|32|Spain\nHugo Alvarez|23|23|Spain\nAntanon|28|19|Spain\nBurcio|30|20|Spain\nAngel Arcos|31|20|Spain",
+        "Forwards": "Borja Iglesias|7|33|Spain\nFerran Jutgla|9|27|Spain\nIago Aspas|10|39|Spain\nPablo Duran|11|25|Spain\nCouhaib Driouech|24|24|Morocco\nJones El-Abdellaoui|39|20|Morocco"
+      },
+      "positions": {
+        "sergio-carreira": "FB",
+        "alvaro-nunez": "FB",
+        "javi-rueda": "WB",
+        "williot-swedberg": "AM",
+        "hugo-alvarez": "W",
+        "couhaib-driouech": "W",
+        "jones-el-abdellaoui": "W"
+      }
+    },
+    {
+      "clubId": "ESP-espanyol",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/rcd-espanyol/squad",
+      "groups": {
+        "Goalkeepers": "Angel Fortuno|1|25|Spain\nMarko Dmitrovic|13|34|Serbia\nLlorenc|31|21|Spain",
+        "Defenders": "Andoni Gorosabel|2|30|Spain\nQuilindschy Hartman|3|25|Netherlands\nUrko Gonzalez|4|25|Spain\nClemens Riedel|5|23|Germany\nLeandro Cabrera|6|35|Uruguay\nUnai Nunez|14|29|Spain\nVanja Drkusic|16|27|Slovenia\nR. Hinojo|21|21|Spain\nOmar El Hilali|23|23|Morocco\nTimera|27|21|France\nJose Angel|32|20|Spain",
+        "Midfielders": "Javi Puado|7|28|Spain\nEdu Exposito|8|30|Spain\nPol Lozano|10|27|Spain\nBryan Gil|15|25|Spain\nGabriel Moscardo|20|21|Brazil\nBauza|26|21|Spain\nJan Peries|33|19|Spain\nA. Santiago|36|19|Spain",
+        "Forwards": "Roberto Fernandez|9|24|Spain\nPere Milla|11|34|Spain\nJofre Carreras|17|25|Spain\nMarcos|18|23|Spain\nKike Garcia|19|37|Spain\nCala|22|26|Spain\nTyrhys Dolan|24|24|England\nJavi H.|28|22|Spain\nMullerat|29|19|Spain\nMakar|34|18|Russia"
+      },
+      "positions": {
+        "andoni-gorosabel": "FB",
+        "quilindschy-hartman": "FB",
+        "omar-el-hilali": "FB",
+        "javi-puado": "W",
+        "bryan-gil": "W",
+        "gabriel-moscardo": "DM",
+        "jofre-carreras": "W",
+        "tyrhys-dolan": "W"
+      }
+    },
+    {
+      "clubId": "ESP-real-sociedad",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/real-sociedad/squad",
+      "groups": {
+        "Goalkeepers": "Alex Remiro|1|31|Spain\nUnai Marrero|13|25|Spain\nAitor Fraga|32|23|Spain",
+        "Defenders": "Jon Aramburu|2|24|Venezuela\nAihen Munoz|3|29|Spain\nIgor Zubeldia|5|29|Spain\nJon Martin|6|20|Spain\nJon Pacheco|16|25|Spain\nSergio Gomez|17|26|Spain\nMamadou Sarr|19|21|Senegal\nAlvaro Odriozola|20|30|Spain\nHector Fort|22|20|Spain\nLebarbier|28|22|France\nKita|33|21|Japan\nBeitia|34|22|Spain",
+        "Midfielders": "Gorrotxa|4|24|Spain\nAnder Barrenetxea|7|24|Spain\nBenat Turrientes|8|24|Spain\nGoncalo Guedes|11|29|Portugal\nJob Ochieng|12|23|Kenya\nTakefusa Kubo|14|25|Japan\nPablo Marin|15|23|Spain\nCarlos Soler|18|29|Spain\nYangel Herrera|21|28|Venezuela\nArsen Zakharyan|23|23|Russia\nLuka Sucic|24|24|Croatia\nAguirre|26|19|Spain\nMarchal|29|19|Spain\nDiaz|30|20|Spain",
+        "Forwards": "Orri Oskarsson|9|22|Iceland\nMikel Oyarzabal|10|29|Spain\nCarrera|27|21|Spain"
+      },
+      "positions": {
+        "jon-aramburu": "FB",
+        "aihen-munoz": "FB",
+        "sergio-gomez": "FB",
+        "alvaro-odriozola": "FB",
+        "hector-fort": "FB",
+        "ander-barrenetxea": "W",
+        "goncalo-guedes": "W",
+        "job-ochieng": "W",
+        "takefusa-kubo": "W",
+        "arsen-zakharyan": "AM"
+      }
+    },
+    {
+      "clubId": "ESP-villarreal",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/villarreal-cf/squad",
+      "groups": {
+        "Goalkeepers": "Luiz Junior|1|25|Brazil\nRuben Gomez|13|24|Spain\nPeter Gulacsi|25|36|Hungary",
+        "Defenders": "Logan Costa|2|25|Cape Verde\nAlex Freeman|3|22|United States\nPau Navarro|6|21|Spain\nJuan Foyth|8|28|Argentina\nRenato Veiga|12|23|Portugal\nSantiago Mourino|15|24|Uruguay\nCarlos Romero|20|25|Spain\nSergi Cardona|23|27|Spain",
+        "Midfielders": "A. Diatta|5|21|Senegal\nAlberto Moleiro|10|23|Spain\nSanti Comesana|14|30|Spain\nMacia|16|18|Spain\nTajon Buchanan|17|27|Canada\nPape Gueye|18|27|Senegal\nNicolas Pepe|19|31|Ivory Coast\nNathan Saliba|24|22|Canada\nNizar|27|21|Spain\nJ. Gaitan|28|19|Spain\nCheikh|30|21|Senegal\nBonafe|32|20|Spain\nMauro|37|18|Spain\nBarrera|38|19|Spain",
+        "Forwards": "Gerard Moreno|7|34|Spain\nGeorges Mikautadze|9|26|Georgia\nIlias Akhomach|11|22|Morocco\nTani Oluwaseyi|21|26|Canada\nAyoze Perez|22|33|Spain\nA. Garcia|29|21|Spain"
+      },
+      "positions": {
+        "alex-freeman": "FB",
+        "carlos-romero": "FB",
+        "sergi-cardona": "FB",
+        "alberto-moleiro": "AM",
+        "tajon-buchanan": "W",
+        "pape-gueye": "DM",
+        "nicolas-pepe": "W",
+        "ilias-akhomach": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Alberto Moleiro",
+          "eur": 50000000,
+          "asOf": "2026-06-05",
+          "url": "https://www.transfermarkt.com/laliga-market-values-kylian-mbappe-drops-by-euro-20m-julian-alvarez-hits-euro-100m-benchmark/view/news/480455"
+        }
+      ]
+    },
+    {
+      "clubId": "ESP-osasuna",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/c-a-osasuna/squad",
+      "groups": {
+        "Goalkeepers": "Sergio Herrera|1|33|Spain\nAitor Fernandez|13|35|Spain\nRafa Fernandez|31|22|Spain\nBermejo|32|17|Spain",
+        "Defenders": "Jorge Herrando|5|25|Spain\nDiego Rico|15|33|Spain\nValentin Rosier|19|30|France\nEnzo Boyomo|22|25|Cameroon\nAlejandro Catena|24|32|Spain\nArguibide|27|21|Spain\nSantos|35|21|Spain\nRockson|48|22|Ghana",
+        "Midfielders": "Lucas Torro|6|32|Spain\nJon Moncayola|7|28|Spain\nIker Munoz|8|24|Spain\nMoi Gomez|16|32|Spain\nRaul Moro|18|23|Spain\nRomain Del Castillo|20|30|France\nJonathan Dubasin|21|26|Spain\nAbel Bretones|23|26|Spain\nMauro|26|21|Spain\nA. Osambela|29|22|Spain",
+        "Forwards": "Raul Garcia de Haro|9|26|Spain\nAimar Oroz|10|24|Spain\nKike Barja|11|29|Spain\nRuben Garcia|14|33|Spain\nAnte Budimir|17|35|Croatia\nA. Bonel|30|18|Spain"
+      },
+      "positions": {
+        "diego-rico": "FB",
+        "valentin-rosier": "FB",
+        "lucas-torro": "DM",
+        "raul-moro": "W",
+        "romain-del-castillo": "W",
+        "jonathan-dubasin": "W",
+        "kike-barja": "W",
+        "ruben-garcia": "W"
+      }
+    },
+    {
+      "clubId": "ESP-racing-santander",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.laliga.com/en-GB/clubs/r-racing-club/squad",
+      "groups": {
+        "Goalkeepers": "Eriksson|1|20|Sweden\nJulen Agirrezabala|13|25|Spain\nLaro|31|20|Spain",
+        "Defenders": "Alvaro Mantilla|2|26|Spain\nAaron|3|29|Spain\nManu Hernando|4|28|Spain\nInigo|6|28|Spain\nFacu|16|23|Uruguay\nSalinas|17|19|Spain\nPedro|22|22|Brazil\nJeanuel Belocian|24|21|France\nAlvaro|26|22|Spain\nHector|28|21|Spain\nGaby|39|19|Spain",
+        "Midfielders": "Pablo Ramon|5|25|Spain\nAndre Almeida|8|26|Portugal\nMaguette|14|23|Senegal\nMatteo Prati|18|22|Italy\nIker Luque|19|21|Spain\nSergio Canales|20|35|Spain\nIvan Martin|23|27|Spain\nVallecillo|29|20|Spain\nCastellanos|33|21|Spain\nHugo|38|19|Spain\nSolorzano|41|21|Spain",
+        "Forwards": "Giorgi Guliashvili|7|25|Georgia\nJuan Carlos Arana|9|26|Spain\nInigo Vicente|10|28|Spain\nAndres Martin|11|27|Spain\nAsier Villalibre|12|29|Spain\nPablo G.|15|20|Spain\nYassir Zabiri|21|21|Morocco\nJunior Bita|42|21|Equatorial Guinea\nLaso|43|18|Spain"
+      },
+      "positions": {
+        "iker-luque": "W",
+        "sergio-canales": "AM",
+        "inigo-vicente": "W",
+        "andres-martin": "W"
+      }
+    }
+  ]
+}

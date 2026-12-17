@@ -1,0 +1,67 @@
+{
+  "edition": "2026-11-25-flashscore-01",
+  "checked": "2026-11-25",
+  "clubs": [
+    {
+      "clubId": "NGA-niger-tornadoes",
+      "url": "https://www.flashscore.com/team/niger-tornadoes/l2xyIbkT/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "groups": {
+        "Goalkeepers": "Jerry Isaac|1|\nDerrick Julu|13|24|Liberia\nSuleiman Abubakar|35|",
+        "Defenders": "Abdulazeez Yusuf|21|22\nSunday Akinmoladun|5|29\nMohammed Aliyu|3|33\nUsman Audu|23|\nDavid Bukar Damboama|25|\nJohn Godwin|30|\nAbba Khalid|18|20\nMoses Obiafudo|4|\nMohammed Goyi|3|33",
+        "Midfielders": "Musa Bashir|18|\nBabatunde Hannafi|19|19\nDaniel Hussaini|16|\nRickson Mendos|15|19\nMichael Nelson|19|\nIfeanyi Okoye|14|34\nMichael Olalusi|26|22\nOluwaseun Badejo|8|26\nIbrahim Sabiu|4|",
+        "Forwards": "Sadeeq Abubakar|20|19\nMusa Afeez|22|23\nSadiq Auwal|27|21\nWasiu Jimoh|6|30\nTasiu Lawal|11|29\nAbbati Musa|29|\nIsmail Sarki|9|24\nBashiru Usman|32|\nAbdullahi Zulkifilu|28|"
+      },
+      "playerSources": {
+        "Derrick Julu": "https://www.flashscore.com/team/liberia/UZzaxY9t/"
+      }
+    },
+    {
+      "clubId": "NGA-kano-pillars",
+      "url": "https://www.flashscore.com/team/kano-pillars/8fXi1zgC/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "groups": {
+        "Goalkeepers": "Frank Onyebuchi|31|\nMohammed Galadima|1|25\nMuttaka Musa|31|",
+        "Defenders": "Ali Abdullahi|2|22\nSamuel Agu|27|22\nMustapha Jibrin|18|25\nMubarak Karmami|29|\nFabian Maduabuchi|13|29\nAbdullahi Musa|5|30\nChinedu Ozor|3|33\nFahad Usman|30|25\nManu|16|",
+        "Midfielders": "Rabiu Ali|10|46\nRivio Ayemwenre|20|27\nIbrahim Yahaya|19|23\nIbrahim Inuwa||22\nMustapha Jawad|4|22\nAminu Mohammed|14|22\nSalihu Nasiru|25|20\nAbdulraheem Shola|26|19",
+        "Forwards": "Abba Adam|24|\nMustapha Mohammed|18|\nAhmed Musa|7|34|Nigeria\nSikiru Alimi|29|30\nFriday Ubong|14|28\nMustapha Umar|11|20\nNazifi Yahya|9|25"
+      },
+      "publicValues": [
+        {
+          "player": "Sikiru Alimi",
+          "eur": 190000,
+          "url": "https://www.flashscore.com/player/sikiru-alimi/Ikiz79nO/transfers/"
+        }
+      ]
+    },
+    {
+      "clubId": "NGA-plateau-united",
+      "url": "https://www.flashscore.com/team/plateau-united/8QFGSB43/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "groups": {
+        "Goalkeepers": "John Amah|22|23\nMichael George|12|\nOkiemute Odah|30|37",
+        "Defenders": "Mustapha Abdullahi|3|30\nAlex Aghahowa|26|33\nUmar Ahmed|2|\nGodspower Akekoromowei|23|\nTarabina Biweribo|6|23\nJoshua Dabo|29|\nWisdom Ndon|3|22\nIbrahim Yahaya|25|26\nAndrew Majalisa|24|23\nIkouwem Utin|13|26",
+        "Midfielders": "Jimmy Ambrose|35|29\nBentley|23|37\nVictor Dawa|32|26\nKehinde Lawal|20|20\nPaul Magit|37|18\nSilas Nenrot|8|24\nGafar Saka|9|23\nWisdom Magbisa|14|28\nSabbath Mancha|31|\nPaul Samson|7|26\nVincent Temitope|7|22\nJonathan Okechukwu|16|\nAbdulsalam Mubarak||",
+        "Forwards": "Yusuf Abdullahi|25|20\nSadiq Adamu|35|29\nSeiyefa Jackson|17|19\nSamuel Kalu|17|25\nAnas Yusuf|34|22\nOssy Martins|10|25\nMonday Gideon|27|25\nDayo Ojo|10|33"
+      }
+    },
+    {
+      "clubId": "NGA-ikorodu-city",
+      "url": "https://www.flashscore.com/team/ikorodu-city/KIgj4VpG/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "groups": {
+        "Goalkeepers": "Itodo Ocheme|1|\nFaisal Umar|24|\nMicheal Atata|||Nigeria",
+        "Defenders": "Afeez Bankole|6|22\nDaniel Idoko|19|\nEmmanuel Ikechukwu|11|\nLight King|3|19\nEmmanuel Mathias||40\nGift Udoh|30|\nElijah Ujunwa|27|19",
+        "Midfielders": "Tomisin Adebayo|18|\nAderemi Adeoye|9|19\nAbayomi Ayodeji|10|20\nUmar Azimi|26|17\nDennis Mse|18|19\nRasheed Owolabi|16|",
+        "Forwards": "Moses Bada|8|\nIkechukwu Junior||\nMusa Malik|40|18\nDonald Obiajulu|15|\nFarouk Salami|29|23\nTomiwa Awojobi|7|18"
+      },
+      "playerSources": {
+        "Micheal Atata": "https://www.flashscore.com/player/atata-micheal/WSfbbZfC/"
+      }
+    }
+  ]
+}
