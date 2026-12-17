@@ -1078,3 +1078,14 @@
 .ev-answers { display: flex; flex-wrap: wrap; gap: 6px; }
 .ev-answer { appearance: none; font: inherit; font-size: .8rem; padding: 6px 10px; border-radius: 999px; border: 1px solid #7d2a31; background: #281c1f; color: #fff4f1; cursor: pointer; }
 .ev-answer:hover { background: #7d1119; }
+
+/* Keep navigation separate from Continue and reachable without opening a drawer. */
+.mof-frame .mof-history{display:flex;align-items:center;gap:3px;flex:none;padding:2px;border:1px solid #55434b;border-radius:7px;background:#1d171b}
+.mof-frame .mof-history button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:3px 6px;background:transparent;border:0;border-radius:4px;color:#f9ede2;font:700 11px/1 var(--ui-font-ui);white-space:nowrap}
+.mof-frame .mof-history button:enabled:hover{background:#46343d}.mof-frame .mof-history button:focus-visible{outline:2px solid #e7bfa0;outline-offset:-1px}
+.mof-frame .mof-history button:disabled{color:#9d8d94;background:none;cursor:default}
+.mof-frame .mof-history .mof-i{width:14px;height:14px}
+.mof-frame .mof-history-mobile{display:none}
+@media (max-width:900px){.mof-frame .mof-history-desktop{display:none}.mof-frame .mof-history-mobile{display:flex}.mof-frame .mof-history-mobile button{min-height:36px;min-width:38px}}
+@media (max-width:540px){.mof-frame .mof-history-mobile button span{display:none}}
+@media (max-width:460px){.mof-frame .mof-tools .mof-tool:last-child{display:none}}

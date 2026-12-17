@@ -22,7 +22,7 @@
   const TYPE_LABEL = {
     appointment: 'Managerial application', 'pre-match': 'Pre-match briefing', postmatch: 'Post-match conference',
     signing: 'New signing', injury: 'Medical update', contract: 'Contract talks', trophy: 'Trophy presentation',
-    deadline: 'Transfer deadline', draw: 'Competition draw', breaking: 'Breaking news'
+    registration: 'Squad registration', deadline: 'Transfer deadline', draw: 'Competition draw', breaking: 'Breaking news'
   };
 
   function stateOf(s) {

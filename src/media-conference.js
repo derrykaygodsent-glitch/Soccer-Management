@@ -30,6 +30,11 @@ function responseOptions(type, target, facts={}){
   {id:'exclusive',tone:'evasive',label:'Keep private applications confidential.',line:'I do not discuss private applications before a club makes a decision.',truth:0,board:0,supporters:0,dressing:1},
   {id:'deny',tone:'defensive',label:'Deny the rumour.',line:'There is nothing I wish to add to that rumour.',truth:-2,board:-2,supporters:-1,dressing:-1}
  ];
+ if(type==='registration')return [
+  {id:'explain-list',tone:'honest',label:'Explain that this is a competition squad decision, not a verdict on the player.',line:'We had to make a decision about this competition’s list. It does not erase what the player brings to this club.',truth:2,board:1,supporters:1,dressing:1},
+  {id:'back-player',tone:'supportive',label:`Back ${target?.name||'the player'} without making a selection promise.`,line:`${target?.name||'The player'} has my respect and remains part of this club. I won’t make promises about a future list.`,truth:2,board:0,supporters:1,dressing:2,playerMood:3},
+  {id:'keep-private',tone:'diplomatic',label:'Keep the details between you and the player.',line:'I understand why people are asking, but that conversation belongs inside the club.',truth:1,board:0,supporters:0,dressing:1}
+ ];
  if(target&&['player','performance','postmatch'].includes(type))return [
   {id:'back-player',tone:'supportive',label:`Back ${target.name} and recognise their contribution.`,line:`${target.name} has our backing. One performance never tells the whole story.`,truth:1,board:0,supporters:1,dressing:2,playerMood:4},
   {id:'specific-praise',tone:'positive',label:`Praise ${target.name} for the specific work they did.`,line:`${target.name} earned that praise with the work they showed today.`,truth:2,board:1,supporters:1,dressing:2,playerMood:5},
@@ -59,6 +64,7 @@ function create(id,type,context={},history=[]){
  else if(type==='injury')slots=['medical','player','return'];
  else if(type==='contract')slots=['future','player','expectation'];
  else if(type==='trophy')slots=['achievement','players','future'];
+ else if(type==='registration')slots=['registration-omission'];
  else if(type==='deadline')slots=['business','player','squad'];
  else if(type==='draw')slots=['opponent','route','expectation'];
  else slots=['breaking','context','next'];
@@ -79,13 +85,14 @@ function create(id,type,context={},history=[]){
    else if(key==='future')prompt=`Your contract situation is attracting attention. What can you tell supporters about your future?`;
    else if(key==='achievement')prompt=`You have won ${ctx.trophy||'silverware'}. Where does this achievement rank in your career?`;
    else if(key==='players')prompt=`Which players deserve particular credit for this achievement?`;
+   else if(key==='registration-omission'){target=ctx.player;prompt=`${target?.name||'An established player'} was left off the ${ctx.competition||'competition'} list. Why did you leave them out?`;}
    else if(key==='business')prompt=`The deadline has passed. Are you satisfied with the club’s transfer business?`;
    else if(key==='route')prompt=`What is the route to the next round after drawing ${ctx.opponent||'this opponent'}?`;
    else if(key==='breaking')prompt=ctx.prompt||'A major story has emerged around the club. What is your response?';
    else prompt=ctx.summary?`How does this development affect ${ctx.summary}?`:`What message do you have for the supporters after this development?`;
    questions.push(question(key,prompt,reporter,target,facts,type,history));
  }
- return {id,type,title:({appointment:'Managerial application', 'pre-match':'Pre-match briefing',postmatch:'Post-match press conference',signing:'New signing conference',injury:'Medical update interview',contract:'Contract interview',trophy:'Trophy celebration',deadline:'Transfer deadline interview',draw:'Competition draw interview',breaking:'Breaking-news interview'})[type]||'Media conference',club:ctx.club||null,nation:ctx.nation||null,outlet:ctx.outlet||questions[0]?.journalistId||'Touchline Wire',day:ctx.day??0,context:ctx,questions,answers:[],status:'invited',display:'room'};
+ return {id,type,title:({appointment:'Managerial application', 'pre-match':'Pre-match briefing',postmatch:'Post-match press conference',signing:'New signing conference',injury:'Medical update interview',contract:'Contract interview',trophy:'Trophy celebration',registration:'Squad registration interview',deadline:'Transfer deadline interview',draw:'Competition draw interview',breaking:'Breaking-news interview'})[type]||'Media conference',club:ctx.club||null,nation:ctx.nation||null,outlet:ctx.outlet||questions[0]?.journalistId||'Touchline Wire',day:ctx.day??0,context:ctx,questions,answers:[],status:'invited',display:'room'};
 }
 function personality(media){const counts=media?.personality||{},entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]),[trait,n]=entries[0]||[];if(!trait||n<3)return 'Still emerging';return ({diplomatic:'The Diplomat',analytical:'The Tactical Professor',provocative:'The Controversial Manager',supportive:'The Players’ Champion',evasive:'The Media Enemy',mindgames:'The Mind Games Specialist',honest:'The Straight-Talking Manager',confident:'The Confident Builder'})[trait]||'The Straight-Talking Manager';}
 function effect(s,c,q,opt,comment='',players=[]){

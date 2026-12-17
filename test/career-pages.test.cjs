@@ -83,18 +83,38 @@ test('training plan shows the scheduled session and season workload totals',()=>
   a.match(html,/Player sessions/);
   a.match(html,/>10<\/dd>/);
 });
-test('player development shows individual potential estimates, specific attribute movement, coach sessions and minutes', () => {
-  const html = g.TLCareerDevelopment.render(career);
-  a.match(html, /Youth development/);
-  a.match(html, /Estimated potential/);
-  a.match(html, /UP \+1/);
-  a.match(html, /DOWN -1/);
+test('development prioritizes recovery, keeps recorded change distinct from potential and makes actionable suggestions', () => {
+  const original=JSON.stringify(career);
+  const initial=g.TLCareerDevelopment.render(career);
+  a.match(initial,/id="dvx-player">Luca Novak/);
+  a.match(initial,/Expected return/);
+  a.match(initial,/Last season’s attribute review/);
+  a.match(initial,/Pace<\/b><strong data-loss="true">-1/);
+  const html=g.TLCareerDevelopment.render(career,'p2');
+  a.match(html, /Recorded attribute changes/);
   a.match(html, /Passing/);
   a.match(html, /Youth Coach/);
-  a.match(html, /2\/4 toward the next attribute increase/);
-  a.match(html, /540/, 'minutes should be shown');
+  a.match(html, /Build sharpness/);
+  a.match(html, /Individual staff sessions<\/dt><dd>6/);
+  a.match(html, /Match minutes<\/dt><dd>90/);
+  a.match(html, /90 estimated potential/);
+  a.doesNotMatch(html, /2\/4|first-team ready|cp-kpis|org-cover/i);
+  a.match(g.TLCareerDevelopment.render(career,'p1'), /Match minutes<\/dt><dd>540/);
   a.equal(g.TLCareerDevelopment.ceiling(pool[1]),90);
   a.equal(g.TLCareerDevelopment.ceiling(pool[2]),75);
+  a.equal(JSON.stringify(career),original);
+});
+test('development includes 23-year-olds and still works for a senior-only squad', () => {
+  const prospect=player('p5','Jules Antwi','ST',23,'Kay FC');
+  pool.push(prospect);
+  try {
+    const html=g.TLCareerDevelopment.render({...career,roster:['p1','p5']});
+    a.match(html,/id="dvx-player">Jules Antwi/);
+    a.match(html,/Find match minutes/);
+    const senior=g.TLCareerDevelopment.render({...career,roster:['p1']},'unknown');
+    a.match(senior,/No players aged 23 or under/);
+    a.match(senior,/id="dvx-player">Amar Neri/);
+  } finally {pool.pop();}
 });
 test('Dynamics separates morale from settling, puts mediation beside disagreements and leaves injuries to Medical', () => {
   const state={...career,dressing:{...career.dressing,people:{...career.dressing.people,p4:{...career.dressing.people.p4,settled:42}}}};

@@ -441,6 +441,11 @@
   }
 
   /* ---------- top bar ---------- */
+  function historyControls(position) {
+    const button = (id, hook, label, icon) => `<button type="button" ${hook} aria-label="${label}" title="${label}"${g.document?.getElementById(id)?.disabled !== false ? ' disabled' : ''}>${ico(icon)}<span>${label}</span></button>`;
+    return `<div class="mof-history mof-history-${position}" role="group" aria-label="Navigation history">${button('homeBack','data-shell-back','Back','back')}${button('homeForward','data-shell-fwd','Forward','chevron')}</div>`;
+  }
+
   function topBar(s, page) {
     const p = s.profile || {};
     const club = s.club;
@@ -454,6 +459,7 @@
         <span class="mof-wordmark">TOUCHLINE <em>26</em></span>
         <small>FOOTBALL · LIFE · LEGACY</small>
       </button>
+      ${historyControls('mobile')}
       <div class="mof-strip">
         <button type="button" class="mof-stamp" data-hc-open="day" aria-label="Calendar, ${esc(stamp(s.day))}">
           ${ico('calendar')}
@@ -494,8 +500,8 @@
       const links = QUICK[side].map(([id, label]) => `<button type="button" data-hc-open="${esc(id)}"${id === page ? ' aria-current="page"' : ''}>${esc(label)}</button>`).join('');
       const menu = side === 'life' ? '<button type="button" data-rail-main-menu>Main Menu</button>' : '';
       return `<div class="mof-quick-group" data-quick-side="${side}" role="group" aria-label="${esc(PANELS[side].label)} shortcuts">${links}${menu}</div>`;
-    }).join('');
-    return `<nav class="mof-quick" aria-label="Quick links">${groups}</nav>`;
+    });
+    return `<nav class="mof-quick" aria-label="Quick links">${groups[0]}${historyControls('desktop')}${groups[1]}</nav>`;
   }
 
   function sidePanel(s, page, side) {
@@ -510,8 +516,6 @@
         </div>
         <div class="mof-rail-list">${railInner(s, page, side)}</div>
         ${side === 'football' ? `<div class="mof-rail-foot">
-          <button type="button" class="mof-rail-step" data-shell-back aria-label="Back" title="Back">${ico('back')}</button>
-          <button type="button" class="mof-rail-step" data-shell-fwd aria-label="Forward" title="Forward">${ico('chevron')}</button>
           ${clubTile(s)}
         </div>` : ''}
       </nav>
@@ -698,7 +702,11 @@
     if (page === 'home') box.classList.remove('is-top-open');
     const quickScroll = box.querySelector('.mof-quick')?.scrollLeft || 0;
     const positions = SIDES.map(side => box.querySelector(`[data-panel-side="${side}"] .mof-rail-list`)?.scrollTop || 0);
+    const focused = document.activeElement?.closest('.mof-history button');
+    const group = focused?.closest('.mof-history-mobile') ? '.mof-history-mobile' : '.mof-history-desktop';
+    const direction = focused?.hasAttribute('data-shell-back') ? 'data-shell-back' : 'data-shell-fwd';
     box.innerHTML = chrome(s, page);
+    if(focused) (box.querySelector(`${group} [${direction}]:enabled`) || box.querySelector(`${group} button:enabled`))?.focus({preventScroll:true});
     box.querySelector('.mof-quick').scrollLeft = quickScroll;
     SIDES.forEach((side, index) => {
       panels[side].suppressPeek = false;

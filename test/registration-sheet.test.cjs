@@ -1,62 +1,50 @@
-/* Registration is one sheet: a column per competition, one row per player, and the draft still
-   saves per list however the selects are laid out. */
-const test = require('node:test');
-const assert = require('node:assert');
-const fs = require('node:fs');
-const path = require('node:path');
-
-const read = name => fs.readFileSync(path.join(__dirname, '..', 'src', name), 'utf8');
-const page = read('squad-registration.js');
-const desk = read('manager-desk.js');
-const css = read('office.css');
-
-test('one sheet, one row per player, a column per competition', () => {
-  assert.match(page, /<table class="player-directory kit-grid" data-sort-table="kit" data-tl-table="cards">/, 'the sheet is a single table');
-  assert.match(page, /<th data-col="pref">Request<\/th>\$\{head\}/, 'name, position and request, then one header per list');
-  const head = page.slice(page.indexOf('const head ='), page.indexOf('const body ='));
-  assert.match(head, /cs\.map\(c => `<th scope="col">\$\{e\(c\.title\)\}<\/th>`\)/, 'a header per list');
-  const body = page.slice(page.indexOf('const body ='), page.indexOf('const register ='));
-  assert.match(body, /cs\.map\(c => \{/, 'and a cell per list for every player');
-  assert.match(body, /data-kit-id="\$\{e\(p\.id\)\}" data-kit-list="\$\{e\(c\.title\)\}"/, 'each select names its player and its list');
-  assert.doesNotMatch(page, /data-kit-list="\$\{e\(c\.title\)\}" data-cap[\s\S]{0,400}<table/, 'no longer one table per list');
+const test=require('node:test'), a=require('node:assert/strict'), K=require('../src/squad-registration'), W=require('../src/manager-life');
+global.TLManagerLife=W;global.TLClubUI={esc:String};
+function setup(){
+  const s=W.create({name:'Ari',age:30,gender:'Male',nation:'Ghana',job:'Community coach',marital:'Single',children:[],face:'Oval',skin:'Brown',path:'apply'},'registration-sheet');
+  W.activate(s);s.club={name:'Asante Kotoko'};s.roster=W.pool.filter(p=>p.club===s.club.name).map(p=>p.id);s.day=0;
+  return {s,pool:W.pool,c:K.contests(s,W.pool)[0]};
+}
+test('one selected competition opens a draft sheet with independent inclusion and shirt controls',()=>{
+  const {s,pool,c}=setup(),original=JSON.stringify(s),cup=K.contests(s,pool).find(x=>x.title==='National Cup');
+  const html=K.render(s,pool,{title:cup.title});
+  a.match(html,/Registration &amp; numbers/);
+  a.match(html,/data-reg-title="National Cup" aria-pressed="true"/);
+  a.match(html,/data-kit-box="National Cup"/);
+  a.doesNotMatch(html,/data-kit-box="League"/);
+  a.match(html,/data-kit-include=/);a.match(html,/data-kit-id=/);
+  a.match(html,/No list filed/);a.match(html,/Review &amp; file/);
+  a.equal(JSON.stringify(s),original);
+  a.match(K.render(s,pool,{title:c.title}),/data-kit-box="League"/);
 });
-
-test('a locked list still shows the number instead of hiding it', () => {
-  assert.match(page, /class="kit-shut">\$\{!eligible\([^)]*\) \? '·' : nums\[p\.id\] \? '#' \+ nums\[p\.id\] : 'No shirt'\}/, 'a filed number is printed when the window is closed');
+test('included player can lack a shirt; review blocks filing without changing eligibility or other drafts',()=>{
+  const {s,pool,c}=setup(), initial=K.draft(s,pool,c), [id]=Object.keys(initial);
+  K.file(s,pool,{title:c.title,numbers:initial});s.day++;
+  const saved={...initial,[id]:null};
+  K.remember(s,pool,{title:c.title,numbers:saved});
+  const reload=JSON.parse(JSON.stringify(s)),draft=K.editList(reload,pool,c),report=K.review(reload,pool,c,draft);
+  a.equal(draft[id],null);a.match(report.problems.join(' '),/1 missing shirt number/);
+  a.deepEqual(report.removed,[]);
+  a.equal(K.matchNumbers(reload,pool,K.current(reload)[0].year,c.title,reload.day)[id],initial[id]);
+  a.throws(()=>K.file(reload,pool,{title:c.title,numbers:draft}),/unique/);
+  const cup=K.contests(reload,pool).find(x=>x.title==='National Cup');
+  a.equal(K.editList(reload,pool,cup)[id],K.draft(reload,pool,cup)[id]);
+  a.match(K.render(reload,pool),/Assign 1 missing shirt number/);
 });
-
-test('each list states its window, its count and its own file button', () => {
-  const card = page.slice(page.indexOf('return `<article class="kit-list"'), page.indexOf('}).join(\'\');'));
-  assert.match(card, /data-kit-list="\$\{e\(c\.title\)\}" data-kit-box="\$\{e\(c\.title\)\}" data-cap="\$\{c\.cap\}"/, 'the list box carries the key, cap and a stable box name');
-  assert.match(card, /class="kit-state \$\{open \? 'is-open' : ''\}">\$\{rec \? 'Filed' : 'Provisional'\}/, 'filed or provisional');
-  assert.match(card, /windowCard\(s, c, W\.iso\)/, 'the windows are kept');
-  assert.match(card, /data-kit-count>\$\{Object\.keys\(nums\)\.length\} of \$\{c\.cap\} selected/, 'the count survives');
-  assert.match(card, /data-file-kit="\$\{e\(c\.title\)\}">Review &amp; file list/, 'and the file button names its list rather than relying on nesting');
-  assert.match(card, /data-life="kitExplain"/, 'the explanation buttons stay');
+test('locked view displays actual filed numbers and not draft additions',()=>{
+  const {s,pool,c}=setup(), list=K.draft(s,pool,c), [id]=Object.keys(list);
+  K.file(s,pool,{title:c.title,numbers:list});s.day++;K.remember(s,pool,{title:c.title,numbers:{...list,[id]:null}});s.day=c.first;
+  const html=K.render(s,pool);
+  a.match(html,/Locked/);a.match(html,/Read-only list/);a.match(html,new RegExp(`class="reg-number">#${list[id]}`));
+  a.doesNotMatch(html,/data-kit-include=|data-file-kit=|Draft change/);
 });
-
-test('the desk resolves a list by name, so the selects can live outside the card', () => {
-  assert.match(desk, /function kitFields\(title\)\{return \[\.\.\.root\.querySelectorAll\('\[data-kit-id\]'\)\]\.filter\(i=>i\.dataset\.kitList===title\)\}/, 'fields are found by list name');
-  assert.match(desk, /function kitBox\(title\)\{return \[\.\.\.root\.querySelectorAll\('\[data-kit-box\]'\)\]\.find\(x=>x\.dataset\.kitList===title\)\}/, 'so is the card');
-  assert.match(desk, /const title=e\.target\.dataset\.kitList,fields=kitFields\(title\),box=kitBox\(title\)/, 'a change updates its own list only');
-  assert.match(desk, /g\.TLKit\.refreshNumbers\(fields\)/, 'the duplicate guard runs over that list');
-  assert.match(desk, /if\(b\.hasAttribute\('data-file-kit'\)\)\{const title=b\.dataset\.fileKit,numbers=shirtChoices\(kitFields\(title\)\)/, 'filing reads the same fields');
-  assert.match(desk, /const el=kitBox\(b\.dataset\.kitJump\)/, 'a mail jump scrolls to the card');
-});
-
-test('search filters the sheet, not a list', () => {
-  assert.match(desk, /const q=ev\.target\.value\.trim\(\)\.toLowerCase\(\),rows=Array\.from\(root\.querySelectorAll\('\.kit-grid tbody tr'\)\)/, 'the search filters the sheet rows');
-  assert.match(desk, /const count=root\.querySelector\('\[data-kit-search-count\]'\)/, 'and states the range on the sheet');
-});
-
-test('the history is a paged log with written dates', () => {
-  assert.match(page, /class="kit-history-log" data-wire-stream="kit" data-wire-key="kit:history" data-wire-size="12" data-wire-size-phone="8" data-wire-noun="lists"/, 'twelve lists on a desk, eight on a phone');
-  assert.match(page, /const written = iso =>/, 'dates are written out');
-  assert.doesNotMatch(page, /<span>\$\{W\.date\(r\.day\)\}<\/span>/, 'not machine dates');
-});
-
-test('a phone keeps the sheet a table so both lists stay reachable', () => {
-  assert.match(css, /\.kit-table-card table\.kit-grid\{display:table;width:100%/, 'the sheet stays a table on a phone');
-  assert.match(css, /\.kit-table-card \.directory-scroll\{overflow-x:auto\}/, 'and scrolls sideways rather than dropping a column');
-  assert.match(css, /@media\(min-width:1100px\)\{\s*\.kit-lists\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/, 'two list cards across a desk');
+test('review distinguishes withdrawals, additions and number changes against the official list',()=>{
+  const {s,pool,c}=setup(), list=K.draft(s,pool,c), [omitted,renumbered]=Object.keys(list);
+  const added=omitted;delete list[omitted];
+  K.file(s,pool,{title:c.title,numbers:list});s.day++;
+  const modified={...list,[added]:99},withdrawn=Object.keys(list)[2];delete modified[withdrawn];modified[renumbered]=98;
+  const report=K.review(s,pool,c,modified);
+  a.deepEqual(report.added,[pool.find(p=>p.id===added).name]);
+  a.deepEqual(report.removed,[pool.find(p=>p.id===withdrawn).name]);
+  a.match(report.changed[0],/#98$/);
 });

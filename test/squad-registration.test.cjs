@@ -5,3 +5,35 @@ test('managed match uses the filed squad and shirts, checkpoint and simulated st
 test('departure and return eligibility, defaults and cup list binding',()=>{const s=setup(),pool=W.pool,y=Y.season(s.day),c=K.contests(s,pool).find(x=>x.title==='National Cup'),nums=K.draft(s,pool,c);K.file(s,pool,{title:c.title,numbers:nums});const id=Object.keys(nums)[0],rec=K.at(s,s.club.name,y,c.title,0),old=s.club.name;s.moves=[{id,day:1,from:old,to:'Other'}];s.day=2;a.ok(!K.poolAt(s,pool,rec,2).some(p=>p.id===id));s.moves.push({id,day:3,from:'Other',to:old});s.day=4;a.ok(K.poolAt(s,pool,rec,4).some(p=>p.id===id));s.club={name:'Other'};a.ok(!K.draft(s,pool,c)[id]);a.equal(K.defaultLoss(s,{numbers:{[id]:1},own:0,key:'match',team:'Other',host:old}).leagueScores.match.score[1],3);});
 test('advance and deadline reminders are distinct, idempotent and leave deadline day playable',()=>{const s=setup(),pool=W.pool,c=K.contests(s,pool)[0];for(const day of [c.first-4,c.first-1]){s.day=day;K.remind(s,pool);K.remind(s,pool);a.equal(s.mail.filter(m=>m.kit==='League'&&m.day===day).length,1);}a.ok(K.windowOpen(s,c));K.file(s,pool,{title:c.title,numbers:K.draft(s,pool,c)});const t=JSON.parse(JSON.stringify(s));t.day=c.close;K.remind(t,pool);a.ok(t.mail.some(m=>m.kit===c.title&&m.start===c.reopen&&m.end===t.day));});
 test('unfiled shirt edits survive reloading the career without changing match numbers',()=>{const s=setup(),pool=W.pool,c=K.contests(s,pool)[0],initial=K.draft(s,pool,c),id=Object.keys(initial)[0],edited={...initial,[id]:99};K.remember(s,pool,{title:c.title,numbers:edited});const resumed=JSON.parse(JSON.stringify(s));a.deepEqual(K.editList(resumed,pool,c),edited);a.deepEqual(K.matchNumbers(resumed,pool,Y.season(s.day),c.title,s.day),initial);K.file(resumed,pool,{title:c.title,numbers:edited});a.deepEqual(resumed.kitDrafts,{});});
+
+test('routine filings, draft omissions and routine renumbering stay out of public coverage',()=>{
+ const s=setup(),pool=W.pool.map(p=>({...p,age:27})),c=K.contests(s,pool)[0],list=K.draft(s,pool,c);
+ K.file(s,pool,{title:c.title,numbers:list});a.equal(s.kitWire,undefined);a.equal(s.pressConferences?.length||0,0);
+ s.day++;const id=Object.keys(list)[0];s.armband=[id];const pending={...list};delete pending[id];
+ K.remember(s,pool,{title:c.title,numbers:pending});a.equal(s.kitWire,undefined);a.equal(s.pressConferences?.length||0,0);
+ K.file(s,pool,{title:c.title,numbers:{...list,[id]:99}});a.equal(s.kitWire,undefined);
+});
+test('a fit captain omitted from an official list creates one local story and a targeted press question',()=>{
+ const s=setup(),pool=W.pool.map(p=>({...p,age:27})),[league,cup]=K.contests(s,pool),list=K.draft(s,pool,league);
+ const captain=pool.find(p=>p.pos==='ST'&&list[p.id]);s.armband=[captain.id];
+ K.file(s,pool,{title:league.title,numbers:list});s.day++;
+ delete list[captain.id];K.file(s,pool,{title:league.title,numbers:list});
+ const [news]=s.kitWire;a.equal(news.kind,'omission');a.equal(news.nation,'Ghana');a.equal(news.playerId,captain.id);
+ const c=s.pressConferences.find(x=>x.type==='registration');a.equal(c.questions.length,1);a.equal(c.questions[0].targetPlayerId,captain.id);a.match(c.questions[0].prompt,/League list/);a.ok(s.mail.some(m=>m.pressConferenceId===c.id));
+ const cupList=K.draft(s,pool,cup);delete cupList[captain.id];K.file(s,pool,{title:cup.title,numbers:cupList});a.equal(s.kitWire.length,1);
+ const result=require('../src/football-press').answer(s,c.id,'explain-list');a.equal(result.complete,true);a.match(c.headline,/omission/);
+});
+test('a first young inclusion and a significant shirt handover are news but not press invitations',()=>{
+ const s=setup(),pool=W.pool.map(p=>({...p,age:p.name==='Victor Eletu'?21:26})),c=K.contests(s,pool)[0],list=K.draft(s,pool,c);
+ const young=pool.find(p=>list[p.id]&&p.name==='Victor Eletu');
+ K.file(s,pool,{title:c.title,numbers:list});a.equal(s.kitWire[0].kind,'first-list');a.equal(s.kitWire[0].playerId,young.id);
+ const previous=Object.keys(list).find(id=>list[id]===10), replacement=Object.keys(list).find(id=>list[id]===11);
+ s.armband=[previous];s.day++;K.file(s,pool,{title:c.title,numbers:{...list,[previous]:11,[replacement]:10}});
+ a.equal(s.kitWire[0].kind,'shirt');a.match(s.kitWire[0].headline,/No\. 10/);a.equal(s.pressConferences?.length||0,0);
+});
+test('automatic filing and injured-captain omissions do not invite the press',()=>{
+ const s=setup(),pool=W.pool.map(p=>({...p,age:27})),c=K.contests(s,pool)[0],list=K.draft(s,pool,c),captain=pool.find(p=>p.pos==='ST'&&list[p.id]);
+ s.armband=[captain.id];const R=require('../src/team-dynamics');s.dressing=R.room(s);s.dressing.people[captain.id]={...R.state(s,captain),injuredUntil:3};
+ delete list[captain.id];K.file(s,pool,{title:c.title,numbers:list});a.equal(s.kitWire,undefined);a.equal(s.pressConferences?.length||0,0);
+ const t=setup();t.day=K.contests(t,W.pool)[0].first-1;K.seal(t,W.pool);a.equal(t.kitWire,undefined);a.equal(t.pressConferences?.length||0,0);
+});
