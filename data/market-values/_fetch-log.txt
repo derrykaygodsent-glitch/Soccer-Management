@@ -1,5 +1,27 @@
 npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
 
-added 50 packages in 3s
+added 50 packages in 2s
+[get] direct 1 202 2411 https://www.transfermarkt.com/navigation/wettbewerbe
+[get] direct 2 202 2411 https://www.transfermarkt.com/navigation/wettbewerbe
+[get] direct 3 202 2411 https://www.transfermarkt.com/navigation/wettbewerbe
+[get] direct 4 202 2411 https://www.transfermarkt.com/navigation/wettbewerbe
+[get] direct 5 202 2411 https://www.transfermarkt.com/navigation/wettbewerbe
+[get] direct 6 202 2411 https://www.transfermarkt.com/navigation/wettbewerbe
+[get] direct 7 202 2411 https://www.transfermarkt.com/navigation/wettbewerbe
+[get] direct 8 202 2411 https://www.transfermarkt.com/navigation/wettbewerbe
+[get] fallback 202 2411 https://www.transfermarkt.co.uk/navigation/wettbewerbe
+[get] fallback 522 7263 https://api.allorigins.win/raw?url=https%3A%2F%2Fwww.transfermarkt.com%2Fnavigat
+[get] fallback 521 7000 https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fwww.transfermarkt.com%2Fna
+[get] fallback 401 81 https://corsproxy.io/?url=https%3A%2F%2Fwww.transfermarkt.com%2Fnavigation%2Fwet
+[get] direct 1 202 2411 https://www.transfermarkt.com/premier-league/startseite
+[get] direct 2 202 2411 https://www.transfermarkt.com/premier-league/startseite
+[get] direct 3 202 2411 https://www.transfermarkt.com/premier-league/startseite
+[get] direct 4 202 2411 https://www.transfermarkt.com/premier-league/startseite
+[get] direct 5 202 2411 https://www.transfermarkt.com/premier-league/startseite
+[get] direct 6 202 2411 https://www.transfermarkt.com/premier-league/startseite
+[get] direct 7 202 2411 https://www.transfermarkt.com/premier-league/startseite
+[get] direct 8 202 2411 https://www.transfermarkt.com/premier-league/startseite
+[get] fallback 202 2411 https://www.transfermarkt.co.uk/premier-league/startseite
+[get] fallback 200 2411 https://api.allorigins.win/raw?url=https%3A%2F%2Fwww.transfermarkt.com%2Fpremier
 ### failures
-england: startseite 202 challenge https://www.transfermarkt.com/premier-league/startseite
+england: slug premier-league not in navigation

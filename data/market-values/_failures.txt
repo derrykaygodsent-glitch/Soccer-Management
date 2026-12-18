@@ -1,1 +1,1 @@
-england: startseite 202 challenge https://www.transfermarkt.com/premier-league/startseite
+england: slug premier-league not in navigation
