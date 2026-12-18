@@ -1,43 +1,43 @@
-node: v22.24.0  head: 39d03dce89fe80da5b368308aa3e2f8a9aa490a3
+node: v22.24.0  head: 9fbaa55b4ab71dda635e1652f5f88eb2fa1032ee
 total 168
-drwxr-xr-x 2 runner runner   4096 Dec 18 19:39 .
-drwxr-xr-x 5 runner runner   4096 Dec 18 19:38 ..
--rw-r--r-- 1 runner runner     63 Dec 18 19:39 _diag.txt
--rw-r--r-- 1 runner runner     46 Dec 18 19:38 _failures.txt
--rw-r--r-- 1 runner runner 151396 Dec 18 19:39 _sample.html
--rw-r--r-- 1 runner runner    238 Dec 18 19:39 england.json
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:43 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:43 ..
+-rw-r--r-- 1 runner runner     63 Dec 18 19:43 _diag.txt
+-rw-r--r-- 1 runner runner     46 Dec 18 19:43 _failures.txt
+-rw-r--r-- 1 runner runner 151396 Dec 18 19:43 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 19:43 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: 39d03dce89fe80da5b368308aa3e2f8a9aa490a3
+node: v22.24.0  head: 9fbaa55b4ab71dda635e1652f5f88eb2fa1032ee
 total 168
-drwxr-xr-x 2 runner runner   4096 Dec 18 19:39 .
-drwxr-xr-x 5 runner runner   4096 Dec 18 19:38 ..
--rw-r--r-- 1 runner runner     63 Dec 18 19:39 _diag.txt
--rw-r--r-- 1 runner runner     46 Dec 18 19:38 _failures.txt
--rw-r--r-- 1 runner runner 151396 Dec 18 19:39 _sample.html
--rw-r--r-- 1 runner runner    238 Dec 18 19:39 england.json
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:43 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:43 ..
+-rw-r--r-- 1 runner runner     63 Dec 18 19:43 _diag.txt
+-rw-r--r-- 1 runner runner     46 Dec 18 19:43 _failures.txt
+-rw-r--r-- 1 runner runner 151396 Dec 18 19:43 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 19:43 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: 39d03dce89fe80da5b368308aa3e2f8a9aa490a3
+node: v22.24.0  head: 9fbaa55b4ab71dda635e1652f5f88eb2fa1032ee
 total 168
-drwxr-xr-x 2 runner runner   4096 Dec 18 19:39 .
-drwxr-xr-x 5 runner runner   4096 Dec 18 19:38 ..
--rw-r--r-- 1 runner runner     63 Dec 18 19:39 _diag.txt
--rw-r--r-- 1 runner runner     46 Dec 18 19:38 _failures.txt
--rw-r--r-- 1 runner runner 151396 Dec 18 19:39 _sample.html
--rw-r--r-- 1 runner runner    238 Dec 18 19:39 england.json
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:43 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:43 ..
+-rw-r--r-- 1 runner runner     63 Dec 18 19:43 _diag.txt
+-rw-r--r-- 1 runner runner     46 Dec 18 19:43 _failures.txt
+-rw-r--r-- 1 runner runner 151396 Dec 18 19:43 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 19:43 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: 39d03dce89fe80da5b368308aa3e2f8a9aa490a3
+node: v22.24.0  head: 9fbaa55b4ab71dda635e1652f5f88eb2fa1032ee
 total 168
-drwxr-xr-x 2 runner runner   4096 Dec 18 19:39 .
-drwxr-xr-x 5 runner runner   4096 Dec 18 19:38 ..
--rw-r--r-- 1 runner runner     63 Dec 18 19:39 _diag.txt
--rw-r--r-- 1 runner runner     46 Dec 18 19:38 _failures.txt
--rw-r--r-- 1 runner runner 151396 Dec 18 19:39 _sample.html
--rw-r--r-- 1 runner runner    238 Dec 18 19:39 england.json
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:43 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:43 ..
+-rw-r--r-- 1 runner runner     63 Dec 18 19:43 _diag.txt
+-rw-r--r-- 1 runner runner     46 Dec 18 19:43 _failures.txt
+-rw-r--r-- 1 runner runner 151396 Dec 18 19:43 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 19:43 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: 39d03dce89fe80da5b368308aa3e2f8a9aa490a3
+node: v22.24.0  head: 9fbaa55b4ab71dda635e1652f5f88eb2fa1032ee
 total 168
-drwxr-xr-x 2 runner runner   4096 Dec 18 19:39 .
-drwxr-xr-x 5 runner runner   4096 Dec 18 19:38 ..
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:43 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:43 ..
 -r
 == data/market-values/_failures.txt
 england: slug premier-league not in navigation
