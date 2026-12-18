@@ -73,11 +73,12 @@ async function browserGet(url) {
     await page.evaluateOnNewDocument(() => {
       Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
     });
-    const resp = await bounded(page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 }), 35000, null);
+    const resp = await bounded(page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 }), 25000, null);
     let html = '';
     for (let i = 0; i < 15; i++) {
-      html = await bounded(page.content(), 5000, '');
-      if (html && !html.includes('awsWafCookieDomainList') && html.length > 10000) break;
+      html = await bounded(page.content(), 3000, '');
+      if (!html) break;
+      if (!html.includes('awsWafCookieDomainList') && html.length > 10000) break;
       await sleep(1000);
     }
     let status = resp ? resp.status() : 200;
