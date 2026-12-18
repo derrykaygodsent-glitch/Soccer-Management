@@ -70,29 +70,40 @@ async function httpGet(url) {
   return { status: res.status, text: await res.text() };
 }
 
-async function get(url, tries = 6) {
+async function get(url, tries = 8) {
   const challenge = (status, text) => status === 202 || (status === 200 && text.length < 500);
+  const log = (...a) => { if (process.env.MV_VERBOSE || process.env.GITHUB_ACTIONS) console.log('[get]', ...a); };
   let lastStatus = 0;
   let wasChallenge = false;
   for (let attempt = 1; attempt <= tries; attempt++) {
     let status = 0, text = '';
-    try { ({ status, text } = await httpGet(url)); } catch (err) { lastStatus = 0; wasChallenge = true; }
+    try { ({ status, text } = await httpGet(url)); } catch (err) { log('throw', attempt, err.message); }
     lastStatus = status || lastStatus;
     wasChallenge = status ? challenge(status, text) : true;
-    if (status >= 200 && status < 300 && !wasChallenge) return text;
+    if (status >= 200 && status < 300 && !wasChallenge) { log('direct ok', status, text.length, url); return text; }
+    log('direct', attempt, status, text.length, url);
     const retryable = wasChallenge || status === 429 || status >= 500;
-    if (retryable && attempt < tries) { await sleep(4000 * attempt); continue; }
+    if (retryable && attempt < tries) { await sleep(5000 * attempt); continue; }
     break;
   }
-  /* Last resorts: the .co.uk mirror (different bot rules) and a public CORS proxy whose IPs
-     transfermarkt has no reason to challenge. */
+  /* Last resorts: the .co.uk mirror and public proxies, whose IPs transfermarkt does not
+     associate with this runner. */
   const alt = url.replace('www.transfermarkt.com', 'www.transfermarkt.co.uk');
-  for (const candidate of [alt, 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url)]) {
-    if (!wasChallenge || candidate === url) continue;
-    try {
-      const res = await httpGet(candidate);
-      if (res.status >= 200 && res.status < 300 && !challenge(res.status, res.text)) return res.text;
-    } catch {}
+  const proxies = [
+    alt,
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
+    'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url),
+    'https://corsproxy.io/?url=' + encodeURIComponent(url),
+  ];
+  if (wasChallenge) {
+    for (const candidate of proxies) {
+      if (candidate === url) continue;
+      try {
+        const res = await httpGet(candidate);
+        log('fallback', res.status, res.text.length, candidate.slice(0, 80));
+        if (res.status >= 200 && res.status < 300 && !challenge(res.status, res.text)) return res.text;
+      } catch (err) { log('fallback throw', err.message); }
+    }
   }
   throw Error(lastStatus + (wasChallenge ? ' challenge' : '') + ' ' + url);
 }
