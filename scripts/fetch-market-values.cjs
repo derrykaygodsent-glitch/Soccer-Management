@@ -56,42 +56,41 @@ async function get(url, tries = 4) {
   }
 }
 
-/* "€1.50m", "€175Th.", "€220.00m", "€25" — the number transfermarkt writes, in euros. */
+/* "€220.00M", "€175Th.", "€1.50m", "€25" — the number transfermarkt writes, in euros. */
 function euros(text) {
-  const m = /^€\s*([\d.,]+)\s*(bn|m|Th\.)?\s*$/.exec(String(text).replace(/\s+/g, ' ').trim());
+  const m = /^€\s*([\d.,]+)\s*(bn|th\.?|m|t)?\s*$/i.exec(String(text).replace(/\s+/g, ' ').trim());
   if (!m) return null;
   const n = Number(m[1].replace(/.(?=\d{3}(?:\D|$))/g, '').replace(',', '.'));
   if (!Number.isFinite(n)) return null;
-  const unit = m[2] === 'bn' ? 1e9 : m[2] === 'm' ? 1e6 : m[2] === 'Th.' ? 1e3 : 1;
-  return Math.round(n * unit);
+  const unit = (m[2] || '').toLowerCase();
+  const scale = unit.startsWith('bn') ? 1e9 : unit.startsWith('th') || unit.startsWith('t') ? 1e3 : unit.startsWith('m') ? 1e6 : 1;
+  return Math.round(n * scale);
 }
 
 const strip = html => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#\d+;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
-/* One market-values table row: player (with profile url), club (with verein id) and value. */
+/* transfermarkt's market-value rows nest a position table inside the player cell, so rows are
+ * anchored on the per-player value link (/marktwertverlauf/spieler/ID) and the club and name are
+ * the nearest preceding links of that player's own row. */
 function parseRows(html) {
   const rows = [];
-  for (const chunk of html.split(/<tr\b[^>]*>/i).slice(1)) {
-    const player = new RegExp('<a[^>]+href="[^"]*?/profil/spieler/(\\d+)[^"]*"[^>]*>([\\s\\S]*?)</a>', 'i').exec(chunk);
-    if (!player) { if (process.env.MV_DEBUG) console.log('skip: no player'); continue; }
-    const clubLink = new RegExp('<a[^>]+href="[^"]*?/(?:startseite|kader)/verein/(\\d+)[^"]*"[^>]*>([\\s\\S]*?)</a>', 'i').exec(chunk);
-    const valueCell = new RegExp('<td[^>]+class="[^"]*rechts[^"]*"[^>]*>([\\s\\S]*?)</td>', 'i').exec(chunk)
-      || /€\s*[\d.,]+\s*(?:bn|m|Th\.)?/i.exec(chunk);
-    let name = strip(player[2]);
-    if (!name) name = (/title="([^"]+)"/.exec(player[0]) || [])[1] || '';
-    if (!name) { if (process.env.MV_DEBUG) console.log('skip: no name', JSON.stringify(player && player[2])); continue; }
-    const club = clubLink ? strip(clubLink[2]) : '';
-    const clubImg = clubLink ? (new RegExp('<img[^>]+(?:alt|title)="([^"]+)"', 'i').exec(clubLink[2]) || []) : [];
-    const clubName = club || clubImg[1] || '';
-    const rawValue = valueCell ? strip(valueCell[1]) : '';
+  const valueRe = /\/marktwertverlauf\/spieler\/(\d+)[^"]*"[^>]*>([^<]*€[^<]*)<\/a>/g;
+  for (const m of html.matchAll(valueRe)) {
+    const playerId = m[1];
+    const rawValue = m[2].trim();
     const value = euros(rawValue);
-    if (!clubName || value == null || value <= 0) { if (process.env.MV_DEBUG) console.log('skip: fields', { clubName, value, rawValue }); continue; }
+    if (value == null || value <= 0) continue;
+    const before = html.slice(Math.max(0, m.index - 6000), m.index);
+    const clubs = [...before.matchAll(/<a title="([^"]+)" href="[^"]*?\/(?:startseite|kader)\/verein\/(\d+)/g)];
+    const players = [...before.matchAll(/<a title="([^"]+)" href="[^"]*?\/profil\/spieler\/(\d+)/g)];
+    const same = players.filter(p => p[2] === playerId);
+    if (!same.length || !clubs.length) continue;
     rows.push({
-      name,
-      club: clubName,
-      clubId: clubLink ? clubLink[1] : null,
-      playerId: player[1],
-      url: 'https://www.transfermarkt.com/x/profil/spieler/' + player[1],
+      name: same[same.length - 1][1],
+      club: clubs[clubs.length - 1][1],
+      clubId: clubs[clubs.length - 1][2],
+      playerId,
+      url: 'https://www.transfermarkt.com/x/profil/spieler/' + playerId,
       value,
       raw: rawValue,
     });
