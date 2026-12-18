@@ -345,6 +345,34 @@ const isLigaBetplaySquad=c=>{
   return c.season==='2026'&&pin&&c.url===pin[0]&&c.matchSheet===pin[1]&&c.matchDate===pin[2]&&
     c.leagueMatch===ligaBetplayLeagueMatch;
 };
+const mlsLeagueMatch='https://www.mlssoccer.com/news/audi-2026-mls-cup-playoffs-field-set-and-wild-card-match-schedule-announced';
+const mlsSquads={
+  'USA-la-galaxy':['https://www.fotmob.com/teams/6637/squad/la-galaxy','https://www.fotmob.com/matches/real-salt-lake-vs-la-galaxy/1g7r4n','2026-11-08'],
+  'USA-lafc':['https://www.fotmob.com/teams/867280/squad/los-angeles-fc','https://www.fotmob.com/matches/los-angeles-fc-vs-st-louis-city/xm2qlfzm#6580840','2026-11-24'],
+  'USA-seattle-sounders':['https://www.fotmob.com/teams/130394/squad/seattle-sounders-fc','https://www.fotmob.com/matches/real-salt-lake-vs-seattle-sounders-fc/4b7c0hu#6580834','2026-11-20'],
+  'USA-portland-timbers':['https://www.fotmob.com/teams/307690/squad/portland-timbers','https://www.fotmob.com/matches/fc-dallas-vs-portland-timbers/mnrhsos#6580836','2026-11-21'],
+  'USA-san-jose-earthquakes':['https://www.fotmob.com/teams/6603/squad/san-jose-earthquakes','https://www.fotmob.com/matches/san-jose-earthquakes-vs-houston-dynamo-fc/1trfsc#6580839','2026-11-25'],
+  'USA-colorado-rapids':['https://www.fotmob.com/teams/8314/squad/colorado-rapids','https://www.fotmob.com/matches/fc-dallas-vs-colorado-rapids/1sg7nz','2026-11-08'],
+  'USA-real-salt-lake':['https://www.fotmob.com/teams/6606/squad/real-salt-lake','https://www.fotmob.com/matches/real-salt-lake-vs-vancouver-whitecaps/moueiyr#6665007','2026-11-23'],
+  'USA-minnesota-united':['https://www.fotmob.com/teams/207242/squad/minnesota-united','https://www.fotmob.com/matches/san-jose-earthquakes-vs-minnesota-united/ai57clu','2026-11-08'],
+  'USA-sporting-kansas-city':['https://www.fotmob.com/teams/6604/squad/sporting-kansas-city','https://www.fotmob.com/matches/sporting-kansas-city-vs-san-diego-fc/ilvaop7y','2026-11-08'],
+  'USA-fc-dallas':['https://www.fotmob.com/teams/6399/squad/fc-dallas','https://www.fotmob.com/matches/fc-dallas-vs-portland-timbers/mnrhsos#6580836','2026-11-21'],
+  'USA-austin-fc':['https://www.fotmob.com/teams/1218886/squad/austin-fc','https://www.fotmob.com/matches/portland-timbers-vs-austin-fc/evaku77m','2026-11-08'],
+  'USA-houston-dynamo':['https://www.fotmob.com/teams/8259/squad/houston-dynamo-fc','https://www.fotmob.com/matches/san-jose-earthquakes-vs-houston-dynamo-fc/1trfsc#6580839','2026-11-25'],
+  'USA-chicago-fire':['https://www.fotmob.com/teams/6397/squad/chicago-fire-fc','https://www.fotmob.com/matches/chicago-fire-fc-vs-charlotte-fc/bailzapa#6580835','2026-11-22'],
+  'USA-columbus-crew':['https://www.fotmob.com/teams/6001/squad/columbus-crew','https://www.fotmob.com/matches/columbus-crew-vs-inter-miami-cf/5ynw6fqp#6580837','2026-11-21'],
+  'USA-inter-miami':['https://www.fotmob.com/teams/960720/squad/inter-miami-cf','https://www.fotmob.com/matches/columbus-crew-vs-inter-miami-cf/5ynw6fqp#6580837','2026-11-21'],
+  'USA-new-york-city-fc':['https://www.fotmob.com/teams/546238/squad/new-york-city-fc','https://www.fotmob.com/matches/dc-united-vs-new-york-city-fc/1y7avzxq','2026-11-07'],
+  'USA-new-york-red-bulls':['https://www.fotmob.com/teams/6514/squad/new-york-red-bulls','https://www.fotmob.com/matches/red-bull-new-york-vs-atlanta-united/3vx0s0jm','2026-11-07'],
+  'USA-philadelphia-union':['https://www.fotmob.com/teams/191716/squad/philadelphia-union','https://www.fotmob.com/matches/new-england-revolution-vs-philadelphia-union/915i9ls#6580838','2026-11-21'],
+  'USA-atlanta-united':['https://www.fotmob.com/teams/773958/squad/atlanta-united','https://www.fotmob.com/matches/red-bull-new-york-vs-atlanta-united/3vx0s0jm','2026-11-07'],
+  'USA-nashville-sc':['https://www.fotmob.com/teams/915807/squad/nashville-sc','https://www.fotmob.com/matches/fc-cincinnati-vs-nashville-sc/h4cat8m3#6665006','2026-11-22'],
+};
+const isMlsSquad=c=>{
+  const pin=mlsSquads[c.clubId];
+  return c.season==='2026'&&pin&&c.url===pin[0]&&c.matchSheet===pin[1]&&c.matchDate===pin[2]&&
+    c.leagueMatch===mlsLeagueMatch;
+};
 const portugalSupplements={
   "POR-vitria-guimares": {"Lucas Furtado": "https://www.zerozero.pt/jogo/2026-11-21-vitoria-sc-sc-braga/12799244", "Alioune Ndoye": "https://www.zerozero.pt/jogo/2026-11-21-vitoria-sc-sc-braga/12799244", "Lohann Doucet": "https://vitoriasc.pt/2026/07/14/lohann-doucet-e-conquistador-ate-2029/", "Arnel Jakupović": "https://vitoriasc.pt/2026/09/02/arnel-jakupovic-e-reforco-dos-conquistadores/"},
   "POR-estoril": {"Longin Bimai": "https://www.fotmob.com/teams/7842/squad/estoril"},
@@ -363,7 +391,7 @@ const marketHistory=s=>sourcePath(s,'www.transfermarkt.com',/^\/[a-z0-9-]+\/mark
 const marketArticle=s=>sourcePath(s,'www.transfermarkt.com',/^\/[a-z0-9-]+\/view\/news\/\d+\/?$/);
 const marketProfile=s=>sourcePath(s,'www.transfermarkt.com',/^\/[a-z0-9-]+\/profil\/spieler\/\d+(?:\/1000|\/sort\/matches)?\/?$/);
 const rolesByGroup={Goalkeepers:['GK'],Defenders:['DC','FB','WB'],Midfielders:['DM','CM','AM','W'],Forwards:['ST','W']};
-const methods={flashscore:'Flashscore','premier-league':'Premier League',laliga:'LaLiga','serie-a':'Serie A',bundesliga:'Bundesliga','ligue-1':'Ligue 1',netherlands:'Dutch','liga-portugal':'Liga Portugal','super-lig':'Süper Lig',ekstraklasa:'Ekstraklasa',brasileirao:'Brasileirão','liga-profesional':'Liga Profesional','liga-betplay':'Liga BetPlay'};
+const methods={flashscore:'Flashscore','premier-league':'Premier League',laliga:'LaLiga','serie-a':'Serie A',bundesliga:'Bundesliga','ligue-1':'Ligue 1',netherlands:'Dutch','liga-portugal':'Liga Portugal','super-lig':'Süper Lig',ekstraklasa:'Ekstraklasa',brasileirao:'Brasileirão','liga-profesional':'Liga Profesional','liga-betplay':'Liga BetPlay',mls:'MLS'};
 const reviewedLoans=[
   ["Matheus França", "ENG-crystal-palace", "POR-alverca", "https://www.cpfc.co.uk/news/announcement/matheus-franca-heads-to-alverca-on-loan/", "2026-09-04", "Matheus Franca"],
   ["Leo Shahar", "ENG-newcastle-united", "POR-arouca", "https://www.newcastleunited.com/en/news/leo-shahar-joins-fc-arouca-on-loan", "2026-09-04"],
@@ -455,8 +483,8 @@ function number(v,min,max,label){if(!v||v==='?')return null;if(!/^\d+$/.test(v)|
 function append(capture,current){
   const {edition,checked,clubs,method='flashscore'}=capture;
   if(!Object.hasOwn(methods,method)||!date(checked)||typeof edition!=='string'||!edition.startsWith(`${checked}-${method}-`)||Object.hasOwn(current.editions,edition))fail(`A new, dated ${Object.hasOwn(methods,method)?methods[method]:'squad'} edition is required`);
-  const premier=method==='premier-league',laliga=method==='laliga',serieA=method==='serie-a',bundesliga=method==='bundesliga',ligue1=method==='ligue-1',dutch=method==='netherlands',portugal=method==='liga-portugal',superLig=method==='super-lig',ekstraklasa=method==='ekstraklasa',brasileirao=method==='brasileirao',ligaProfesional=method==='liga-profesional',ligaBetplay=method==='liga-betplay';
-  const matched=serieA||bundesliga||ligue1||dutch||portugal||superLig||ekstraklasa||brasileirao||ligaProfesional||ligaBetplay,flashscore=!premier&&!laliga&&!matched;
+  const premier=method==='premier-league',laliga=method==='laliga',serieA=method==='serie-a',bundesliga=method==='bundesliga',ligue1=method==='ligue-1',dutch=method==='netherlands',portugal=method==='liga-portugal',superLig=method==='super-lig',ekstraklasa=method==='ekstraklasa',brasileirao=method==='brasileirao',ligaProfesional=method==='liga-profesional',ligaBetplay=method==='liga-betplay',mls=method==='mls';
+  const matched=serieA||bundesliga||ligue1||dutch||portugal||superLig||ekstraklasa||brasileirao||ligaProfesional||ligaBetplay||mls,flashscore=!premier&&!laliga&&!matched;
   if(premier&&(!date(capture.published)||capture.published>checked||!leagueNews(capture.url)||!leagueNews(capture.registration)||capture.url===capture.registration))fail('Expected dated, distinct Premier League squad and registration articles');
   if(!Array.isArray(clubs)||!clubs.length)fail('No squad captures');
   const next=structuredClone(current),batch={};
@@ -467,7 +495,7 @@ function append(capture,current){
     if(flashscore&&(!isFlashscore(c.url)||!/^\/team\/[^/]+\/[A-Za-z0-9]{8}\/(?:squad\/|results\/|standings\/)?$/.test(new URL(c.url).pathname)))fail(`${club.name}: expected a Flashscore team page`);
     if(premier&&(!c.clubId.startsWith('ENG-')||c.playerSources||c.url))fail(`${club.name}: not a supported Premier League capture`);
     if(laliga&&(!isLaLigaSquad(c.url,c.clubId)||c.playerSources))fail(`${club.name}: expected its official LaLiga squad page`);
-    if(matched&&(!(portugal?isPortugalSquad(c):superLig?isSuperLigSquad(c):ekstraklasa?isEkstraklasaSquad(c):ligaProfesional?isLigaProfesionalSquad(c):ligaBetplay?isLigaBetplaySquad(c):brasileirao?isBrasileiraoSquad(c):dutch?isDutchSquad(c):ligue1?isLigue1Squad(c):(serieA?isSerieASquad:isBundesligaSquad)(c.url,c.matchSheet,c.matchDate,c.clubId))||c.playerSources||!date(c.matchDate)||c.matchDate>checked))fail(`${club.name}: expected its ${methods[method]} squad and dated match evidence`);
+    if(matched&&(!(portugal?isPortugalSquad(c):superLig?isSuperLigSquad(c):ekstraklasa?isEkstraklasaSquad(c):ligaProfesional?isLigaProfesionalSquad(c):ligaBetplay?isLigaBetplaySquad(c):mls?isMlsSquad(c):brasileirao?isBrasileiraoSquad(c):dutch?isDutchSquad(c):ligue1?isLigue1Squad(c):(serieA?isSerieASquad:isBundesligaSquad)(c.url,c.matchSheet,c.matchDate,c.clubId))||c.playerSources||!date(c.matchDate)||c.matchDate>checked))fail(`${club.name}: expected its ${methods[method]} squad and dated match evidence`);
     const source=premier?{squad:capture.url,registration:capture.registration}:matched?{squad:c.url,matchSheet:c.matchSheet}:{squad:c.url}, players=[],ids=new Set(),profileIds=new Set(),names=new Map(),shirts=new Map();
     for(const [group,role] of Object.entries(roles)){
       const body=c.groups?.[group];
@@ -505,7 +533,7 @@ function append(capture,current){
       const key=`player:${row[0]}`;
       source[key]=url;row[6].push(key);
     }
-    if(ligue1||dutch||portugal||superLig||ekstraklasa||brasileirao||ligaProfesional||ligaBetplay){
+    if(ligue1||dutch||portugal||superLig||ekstraklasa||brasileirao||ligaProfesional||ligaBetplay||mls){
       source.leagueMatch=c.leagueMatch;
       if((ligue1||portugal)&&c.officialSquad)source.officialSquad=c.officialSquad;
       if(dutch&&c.details)source.details=c.details;
