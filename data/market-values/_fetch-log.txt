@@ -2,4 +2,4 @@ npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use requir
 
 added 50 packages in 3s
 ### failures
-england: startseite 404 https://www.transfermarkt.com/premier-league/startseite
+england: startseite 202 challenge https://www.transfermarkt.com/premier-league/startseite
