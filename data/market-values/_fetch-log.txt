@@ -2,9 +2,9 @@ npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use requir
 
 added 76 packages in 4s
 [get] direct 1 202 2411 https://www.transfermarkt.com/navigation/wettbewerbe
-[get] direct ok 200 158638 https://www.transfermarkt.com/navigation/wettbewerbe
-[get] direct ok 200 147022 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1
-[page] england 1 rows 25 bytes 147022
-[get] direct ok 200 145912 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/2
-[page] england 2 rows 25 bytes 145912
+[get] direct ok 200 158076 https://www.transfermarkt.com/navigation/wettbewerbe
+[get] direct ok 200 145806 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1
+[page] england 1 rows 25 bytes 145806
+[get] direct ok 200 145716 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/2
+[page] england 2 rows 25 bytes 145716
 - **england**: 25 players · values €220.00M, €120.00M, €110.00M, €100.00M, €90.00M · first: Manchester City — Erling Haaland — €220000000 | Manchester City — Elliot Anderson — €120000000 | Chelsea FC — Morgan Rogers — €120000000
