@@ -44,16 +44,35 @@ function note(markdown) {
   if (f) { try { fs.appendFileSync(f, markdown + '\n'); } catch {} }
 }
 
-async function get(url, tries = 4) {
-  for (let attempt = 1; ; attempt++) {
-    const res = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'en-GB,en;q=0.9' }, redirect: 'follow' });
-    if (res.ok) return await res.text();
-    if ((res.status === 429 || res.status >= 500) && attempt < tries) {
-      await sleep(2000 * attempt);
-      continue;
-    }
-    throw Error(res.status + ' ' + url);
+async function get(url, tries = 5) {
+  const headers = {
+    'user-agent': UA,
+    'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    'accept-language': 'en-GB,en;q=0.9',
+  };
+  const challenge = (status, text) => status === 202 || (status === 200 && text.length < 500);
+  let lastStatus = 0;
+  let wasChallenge = false;
+  for (let attempt = 1; attempt <= tries; attempt++) {
+    const res = await fetch(url, { headers, redirect: 'follow' });
+    const text = await res.text();
+    lastStatus = res.status;
+    wasChallenge = challenge(res.status, text);
+    if (res.ok && !wasChallenge) return text;
+    const retryable = wasChallenge || res.status === 429 || res.status >= 500;
+    if (retryable && attempt < tries) { await sleep(3000 * attempt); continue; }
+    break;
   }
+  /* Last resort: the .co.uk mirror carries the same pages under different bot rules. */
+  const alt = url.replace('www.transfermarkt.com', 'www.transfermarkt.co.uk');
+  if (wasChallenge && alt !== url) {
+    try {
+      const res = await fetch(alt, { headers, redirect: 'follow' });
+      const text = await res.text();
+      if (res.ok && !challenge(res.status, text)) return text;
+    } catch {}
+  }
+  throw Error(lastStatus + (wasChallenge ? ' challenge' : '') + ' ' + url);
 }
 
 /* "€220.00M", "€175Th.", "€1.50m", "€25" — the number transfermarkt writes, in euros. */
