@@ -4,6 +4,10 @@
 name: Fetch Transfermarkt market values
 
 on:
+  push:
+    paths:
+      - 'scripts/fetch-market-values.cjs'
+      - '.github/workflows/market-values.yml'
   workflow_dispatch:
     inputs:
       leagues:
@@ -29,7 +33,7 @@ jobs:
           node-version: '22'
 
       - name: Fetch the market value lists
-        run: node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues }}"
+        run: node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues || 'england' }}"
 
       - name: Upload the captures
         uses: actions/upload-artifact@v4
