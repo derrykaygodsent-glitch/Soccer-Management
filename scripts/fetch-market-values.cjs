@@ -69,7 +69,7 @@ async function browserGet(url) {
       Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
     });
     const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 15; i++) {
       const html = await page.content();
       if (!html.includes('awsWafCookieDomainList') && html.length > 10000) break;
       await sleep(1000);
@@ -110,7 +110,7 @@ async function httpGet(url) {
   return { status: res.status, text: await res.text() };
 }
 
-async function get(url, tries = 8) {
+async function get(url, tries = 3) {
   const challenge = (status, text) => status === 202 || (status === 200 && text.length < 10000);
   let challengeSaved = false;
   const log = (...a) => { if (process.env.MV_VERBOSE || process.env.GITHUB_ACTIONS) console.log('[get]', ...a); };
@@ -128,27 +128,18 @@ async function get(url, tries = 8) {
       try { fs.writeFileSync(path.join(OUT, '_challenge.html'), text); } catch {}
     }
     const retryable = wasChallenge || status === 429 || status >= 500;
-    if (retryable && attempt < tries) { await sleep(5000 * attempt); continue; }
+    if (retryable && attempt < tries) { await sleep(4000 * attempt); continue; }
     break;
   }
   /* Last resorts: the .co.uk mirror and public proxies, whose IPs transfermarkt does not
      associate with this runner. */
   const alt = url.replace('www.transfermarkt.com', 'www.transfermarkt.co.uk');
-  const proxies = [
-    alt,
-    'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
-    'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url),
-    'https://corsproxy.io/?url=' + encodeURIComponent(url),
-  ];
-  if (wasChallenge) {
-    for (const candidate of proxies) {
-      if (candidate === url) continue;
-      try {
-        const res = await httpGet(candidate);
-        log('fallback', res.status, res.text.length, candidate.slice(0, 80));
-        if (res.status >= 200 && res.status < 300 && !challenge(res.status, res.text)) return res.text;
-      } catch (err) { log('fallback throw', err.message); }
-    }
+  if (wasChallenge && alt !== url) {
+    try {
+      const res = await httpGet(alt);
+      log('fallback', res.status, res.text.length, alt);
+      if (res.status >= 200 && res.status < 300 && !challenge(res.status, res.text)) return res.text;
+    } catch (err) { log('fallback throw', err.message); }
   }
   throw Error(lastStatus + (wasChallenge ? ' challenge' : '') + ' ' + url);
 }
