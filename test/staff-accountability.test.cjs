@@ -1,20 +1,22 @@
 const test=require('node:test'),a=require('node:assert/strict');
-const money=n=>'₥'+Number(n||0).toLocaleString('en-GB');
-global.TLManagerLife={date:d=>'Day '+d,money};
+const money=n=>'L'+Number(n||0).toLocaleString('en-GB');
+global.TLManagerLife={date:d=>'Day '+d,iso:d=>'Day '+d,money};
 global.TLLuma={format:money,record:()=>{}};
 global.TLClubUI={esc:v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;'),art:()=>''};
 global.TLDynamics=require('../src/team-dynamics');
 const O=require('../src/staff-office'),Training=require('../src/training-room'),Development=require('../src/career-development'),W=require('../src/manager-life'),FA=require('../src/fa-hearing');
-const make=()=>({id:'accountability',club:{name:'Kay FC'},profile:{nation:'Zandora',name:'Manager'},staff:[],fund:500000,cash:5000,day:0,roster:[],mail:[],plans:[]});
-const player={id:'young',name:'Kofi Mensah',pos:'CM',age:18,nation:'Zandora',club:'Kay FC',attrs:{pace:12,passing:13,shooting:11,tackling:10,dribbling:12,positioning:12,composure:11,aggression:10,workRate:12,stamina:12,handling:8,reflexes:8}};
+const make=()=>({id:'accountability',club:{name:'Kay FC'},profile:{nation:'Ghana',name:'Manager'},staff:[],fund:500000,cash:5000,day:0,roster:[],mail:[],plans:[]});
+const player={id:'young',name:'Kofi Mensah',pos:'CM',age:18,nation:'Ghana',club:'Kay FC',attrs:{pace:12,passing:13,shooting:11,tackling:10,dribbling:12,positioning:12,composure:11,aggression:10,workRate:12,stamina:12,handling:8,reflexes:8}};
 
 test('training page names its coaching staff, explains their practical contribution, and shows their reports',()=>{
   const s=make();O.act(s,'staffHire','3|0');const m=s.club.staffOffice.members[3];m.duty=0;m.log=[{day:7,text:'Head coach filed the first-team week plan for 11 players.',success:true}];m.lastReview=28;m.grade=120;m.reviewResult='Overperforming';
-  const html=Training.render(s,[]);
-  a.match(html,/team-practice coaching bonus: \+0 sharpness/);
+  O.act(s,'staffTrainingOwner','manager');const html=Training.render(s,[player]);
+  a.match(html,/Next assignment/);
+  a.match(html,/Plans training<\/small><b>Manager/);
+  a.match(html,/Sharpness<\/dt><dd>\+6 pts/);
   a.match(html,/first-team week plan/);
   a.match(html,/Head coach/);
-  a.match(html,/Plan the first-team week/);
+  a.match(html,/First-team tactical rehearsal/);
   a.match(html,/Overperforming/);
 });
 
@@ -35,11 +37,12 @@ test('monthly staff rating compares delivered work with the agreed target and pr
 });
 
 test('club-founding applications close on their own FA window while submitted hearings remain active',()=>{
-  const s=W.create({name:'Nia',age:30,gender:'Female',nation:'Zandora',job:'Community coach',marital:'Single',children:[],face:'Oval',skin:'Brown',path:'found'},'licence-status'),form={name:'Trial Harbour FC',nick:'Harbours',emblem:'★'};
+  const s=W.create({name:'Nia',age:30,gender:'Female',nation:'Ghana',job:'Community coach',marital:'Single',children:[],face:'Oval',skin:'Brown',path:'found'},'licence-status'),form={name:'Trial Harbour FC',nick:'Harbours',emblem:'★'};
   let window=FA.foundingWindow(s);
   s.day=window.open;W.activate(s);window=FA.foundingWindow(s);
   a.equal(window.active,true);
-  s.fund=25000;
+  s.fund=FA.terms(s).minimum;
+  s.foundingPapers={nation:s.profile.nation,due:s.day};
   a.deepEqual(FA.blockers(s,form,W.emblems),[]);
   const open=FA.application(s);
   a.match(open,/Club-founding applications are open/);

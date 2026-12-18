@@ -1,0 +1,43 @@
+/* Founding workshop and the same strip artwork in the club dossier. */
+.founder-studio{container-type:inline-size;display:grid;gap:1rem;margin:1rem 0;padding:clamp(.75rem,2vw,1.5rem);border:1px solid #ffffff24;border-radius:14px;background:#191520;color:#f8f1e9;min-width:0}
+.founder-studio :is(h3,h4,p),.founder-preview :is(h3,p){margin:0}
+.founder-kicker,.founder-studio .founder-kicker{display:block;color:#ecd19c;font-size:.73rem;letter-spacing:.11em;text-transform:uppercase;font-weight:750}
+.founder-studio-head h3{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.12;margin:.28rem 0}
+.founder-studio-head p,.founder-help,.founder-actions p{color:#d4c8d7;line-height:1.4}
+.founder-studio-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.8rem;align-items:start}
+.founder-controls{display:grid;gap:.75rem;min-width:0}
+.founder-studio fieldset{min-width:0;margin:0;border:1px solid #ffffff26;border-radius:9px;padding:.75rem}
+.founder-studio legend{color:#ffe5b1;padding:0 .35rem;font-weight:700}
+.founder-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.founder-studio label{display:grid;gap:.3rem;align-content:start;min-width:0;color:#f5e9ef;font-size:.85rem;font-weight:600}
+.founder-studio :is(input:not([type=hidden]),select){display:block;box-sizing:border-box;width:100%;min-width:0;min-height:40px;border:1px solid #69596e;border-radius:6px;padding:.46rem .5rem;background:#2a2231;color:#fff9f0;font:inherit;color-scheme:dark}
+.founder-studio input::placeholder{color:#c5b5c8;opacity:1}
+.founder-studio input[type=color]{padding:.2rem .32rem;cursor:pointer}
+.founder-studio :is(input,select,button):focus-visible{outline:2px solid #ffe2a8;outline-offset:2px}
+.founder-studio .founder-help{font-size:.78rem;margin-top:.65rem}
+.founder-preview{min-width:0;background:radial-gradient(ellipse at top left,#484053,#221b2b 72%);border:1px solid #ffffff22;border-radius:11px;padding:1rem;color:#fcf4e7}
+.founder-preview-brand{display:flex;align-items:center;gap:.75rem;padding-bottom:1rem;border-bottom:1px solid #ffffff26}
+.founder-preview-brand .tl-crest{width:clamp(48px,9vw,78px);height:auto;flex-shrink:0}
+.founder-preview-brand div{min-width:0;overflow-wrap:anywhere}
+.founder-preview-brand h3{margin:.17rem 0;font-size:1.3rem;line-height:1.13}
+.founder-preview-brand p:not(.founder-kicker){font-size:.8rem;color:#eee0ed}
+.founder-strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:.7rem 0 0}
+.founder-strips figure{margin:0;padding:.35rem .15rem;background:#ffffff0b;border-radius:6px;text-align:center;min-width:0}
+.founder-strip-art{display:block;width:100%;max-width:86px;height:auto;margin:auto}
+.founder-strips figcaption{font-size:.75rem;font-weight:700;margin:.15rem 0;color:#f5e9ef}
+.founder-kit-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.founder-kit-controls{min-width:0;background:#ffffff08;padding:.55rem;border-radius:6px}
+.founder-kit-controls h4{margin:0 0 .45rem;font-size:.95rem}
+.founder-kit-controls .founder-fields label:first-child{grid-column:1/-1}
+.founder-actions{display:grid;gap:.55rem}
+.founder-actions div{display:flex;gap:.45rem;flex-wrap:wrap}
+.founder-actions button[data-file-founder]{background:#f2d598;color:#211725;border-color:#f2d598}
+.founder-filed{max-width:32rem;margin:.7rem 0}
+.club-file-emblem .tl-crest{width:1.15em;height:1.3em;vertical-align:middle}
+@container (max-width: 690px){.founder-studio-grid{grid-template-columns:minmax(0,1fr)}.founder-preview{grid-row:1}.founder-kit-fields{grid-template-columns:minmax(0,1fr)}.founder-kit-controls .founder-fields label:first-child{grid-column:auto}}
+@container (max-width: 345px){.founder-fields{grid-template-columns:minmax(0,1fr)}}
+.founder-kit-edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(42px,24%);align-items:center;gap:.4rem}
+.founder-kit-edit [data-founder-strip]{background:#ffffff08;border-radius:6px}
+.founder-kit-edit .founder-strip-art{max-width:62px}
+@container (max-width: 345px){.founder-kit-edit .founder-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.founder-kit-edit .founder-fields label:first-child{grid-column:1/-1}}
+.founder-registered .founder-strips{max-width:25rem}

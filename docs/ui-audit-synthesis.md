@@ -1,8 +1,8 @@
-# Soccer Management — Visual / UX Audit (supplied synthesis)
+# Soccer Management, Visual / UX Audit (supplied synthesis)
 
 > **Provenance:** supplied by the project owner on 25 November 2026, synthesised from seven
 > structured screen-group reviews. Stored here verbatim in substance; only table formatting
-> was normalised. **This is advisory direction, not implementation instruction** — it is one
+> was normalised. **This is advisory direction, not implementation instruction**, it is one
 > of three evidence sources:
 >
 > | Document | What it is | Authority |
@@ -18,13 +18,13 @@
 
 ## Executive summary
 
-Soccer Management has a distinctive, credible football-management identity: dark clubhouse and office surfaces, lime active states, ice/teal secondary accents, football photography and art, pitches, crests, official sheets, broadcast scenes, editorial letters, and room metaphors. The strongest moments are those where the interface makes time, consequence and the next managerial decision visible — Continue, unread or response states, calendar commitments, squad readiness, matchday progression, scouting decisions, transfer stories, and career milestones.
+Soccer Management has a distinctive, credible football-management identity: dark clubhouse and office surfaces, lime active states, ice/teal secondary accents, football photography and art, pitches, crests, official sheets, broadcast scenes, editorial letters, and room metaphors. The strongest moments are those where the interface makes time, consequence and the next managerial decision visible, Continue, unread or response states, calendar commitments, squad readiness, matchday progression, scouting decisions, transfer stories, and career milestones.
 
 The central UX risk is **accumulation**. Many screens are individually polished but collectively behave like dense legacy control panels: long sidebars, duplicated entry points, stacked cards, repeated player records, prose-heavy explanations, large peer-level tab sets, wide tables, silent result caps, and mobile layouts that mostly stack desktop content. The product does not need fewer systems; it needs clearer priority, progressive disclosure, stable local navigation, explicit status and deadline treatments, and purpose-built mobile representations.
 
 The highest-value redesign work is to establish a shared information architecture and visual hierarchy across the shell, Squad, operations, world intelligence, life/social, tactics and career/governance families. Home should become a concise command center; Inbox should make urgency and actionability scannable; Calendar and planner should expose the next commitment and reachable slots; football operations should share a Squad/Operations navigation model; tactics should have one canonical destination; database-like views should disclose counts and support filters and continuation; and consequential decisions should use consistent preflight and confirmation patterns.
 
-The **Tactics route is treated here as the current baseline**. It already received the previously implemented shell/workspace/navigation restoration. The recommendations below assess the restored route's visual hierarchy, density, scope clarity, responsive behavior and relationship to preparation/matchday — not a request to redo that restoration or change functionality.
+The **Tactics route is treated here as the current baseline**. It already received the previously implemented shell/workspace/navigation restoration. The recommendations below assess the restored route's visual hierarchy, density, scope clarity, responsive behavior and relationship to preparation/matchday, not a request to redo that restoration or change functionality.
 
 ## 1. Scope and method
 
@@ -48,13 +48,13 @@ The synthesis uses only the supplied review findings. No additional screenshots,
 
 - A coherent football-office language runs through most of the product: navy and charcoal surfaces, lime active/positive states, teal or ice-blue secondary accents, amber warnings, raised cards, restrained borders and uppercase editorial eyebrows.
 - The product feels like a management game rather than a generic admin dashboard when it uses football-specific metaphors: pitches, shirts, formations, crests, official sheets, broadcast overlays, dugouts, dressing rooms, transfer routes, scouting radars, career journals and federation rooms.
-- Editorial and cinematic moments — Home, player dossiers, transfer deal rooms, matchday, manager profiles, district covers and career entry — give the game personality and emotional continuity.
+- Editorial and cinematic moments, Home, player dossiers, transfer deal rooms, matchday, manager profiles, district covers and career entry, give the game personality and emotional continuity.
 - Visible focus rings, semantic current/pressed states, ARIA labels and reduced-motion handling are valuable foundations. Statuses are often paired with text tags rather than color alone.
 - Responsive CSS shows real intent through drawer breakpoints, auto-fit grids, table overflow, stacked rooms, touch targets and reduced motion.
 
 ### Risks in the identity
 
-- Typography is uneven. Premium editorial heroes coexist with 8–12px utility copy, tiny uppercase labels and low-contrast metadata. This creates a split between "premium game" and "compressed legacy dashboard."
+- Typography is uneven. Premium editorial heroes coexist with 8-12px utility copy, tiny uppercase labels and low-contrast metadata. This creates a split between "premium game" and "compressed legacy dashboard."
 - Dark borders and similar rounded cards are used too frequently. Surface treatment often carries hierarchy that should instead come from composition, alignment, spacing, type scale and explicit status.
 - Related areas use different visual dialects: newer squad workspaces, older office surfaces, tactics board-room screens, matchday rooms, archives, green guides and passport treatments. Personality can remain, but shared tokens and hierarchy should make them feel like one product.
 - Atmospheric copy is often allowed to compete with the decision surface. Narrative is an asset when it frames a choice; it becomes friction when it precedes a deadline, eligibility state, filter or action that should be immediately scannable.
@@ -120,13 +120,13 @@ The synthesis uses only the supplied review findings. No additional screenshots,
 
 **IA and navigation.** Retain the shell's compact left rail, but make Today, Inbox, Calendar and Continue the persistent daily loop. Put Football, Life in town and Settings into expandable secondary groups. On every deep screen, expose an active section label and breadcrumb/context so the drawer does not strand the user. Home should link to the full Calendar rather than rendering an ever-growing schedule.
 
-**Responsive and mobile concerns.** The 980px drawer breakpoint and scrim are good foundations. At 320–375px, menu, search, clock and Continue compete in one row; prioritize menu, title, Continue and one compact status icon, with search and wallet in a second row or drawer. Home needs a single-column Today stack, not a narrower copy of every desktop card. Calendar should be agenda-first on mobile with a compact date strip. Inbox's list-only/reader-only switch at the 640px breakpoint is appropriate; add an explicit back-to-list control and keep unread/due state in the reader header. Planner inputs and actions should become full-width 44px controls.
+**Responsive and mobile concerns.** The 980px drawer breakpoint and scrim are good foundations. At 320-375px, menu, search, clock and Continue compete in one row; prioritize menu, title, Continue and one compact status icon, with search and wallet in a second row or drawer. Home needs a single-column Today stack, not a narrower copy of every desktop card. Calendar should be agenda-first on mobile with a compact date strip. Inbox's list-only/reader-only switch at the 640px breakpoint is appropriate; add an explicit back-to-list control and keep unread/due state in the reader header. Planner inputs and actions should become full-width 44px controls.
 
 **Pagination, list density and future-state layout**
 
-- Inbox: show `1–25 of N`, preserve filter state, support next unread/next due, and paginate or virtualize long histories.
+- Inbox: show `1-25 of N`, preserve filter state, support next unread/next due, and paginate or virtualize long histories.
 - Calendar: add month/year picker, week/list view, `+N` overflow and next-event jump; add a text legend.
-- Home: show the next 3–5 commitments and link to View all in Calendar.
+- Home: show the next 3-5 commitments and link to View all in Calendar.
 - Planner: add previous/next day and first reachable slot shortcuts.
 
 Future desktop Home: a Matchday command center with one primary next decision, next fixture/date, unread/response counts and Continue; below, Today's agenda and Decisions alongside squad/club snapshot and Coming up. Future mobile: a sticky action rail followed by next decision, next match and unread/response counts, with guide prose and pathways collapsed.
@@ -152,7 +152,7 @@ Future desktop Home: a Matchday command center with one primary next decision, n
 
 **Responsive and mobile concerns.** Default to stacked player cards on mobile, keeping table mode for power users. Make lineup slots a compact horizontal chip row with XI/bench grouping. Keep dossier identity, KPIs and actions in a compact sticky header. Registration needs selected-count/deadline bar and filters for selected, no shirt, conflict and ineligible. Development needs list mode, search, sort and a sticky summary. Medical/dynamics should prioritize urgent groups, with relationship and diary content collapsed.
 
-**Pagination, list density and future-state layout.** Use grouped roster views with visible `N shown`; do not paginate active XI. Add page size and sortable columns to stats. Keep selected registration players pinned while progressively revealing the unselected queue. Development should use ranked views with 6–12 visible rows/cards and Show all. Do not paginate urgent medical items; collapse or paginate the full background list.
+**Pagination, list density and future-state layout.** Use grouped roster views with visible `N shown`; do not paginate active XI. Add page size and sortable columns to stats. Keep selected registration players pinned while progressively revealing the unselected queue. Development should use ranked views with 6-12 visible rows/cards and Show all. Do not paginate urgent medical items; collapse or paginate the full background list.
 
 Future roster layout: summary rail for formation, XI, unavailable and next fixture; formation/bench strip; searchable roster with sticky player identity and one action column; rules in a collapsible footer. Future dossier: portrait/identity/availability hero, KPI rail for ability/potential/value/condition/role fit, attributes and role fit beside selection history/development/medical timeline. Future registration: competition/deadline/validation command header, pinned selected list, searchable queue and inline conflicts.
 
@@ -162,7 +162,7 @@ Future roster layout: summary rail for formation, XI, unavailable and next fixtu
 
 **Baseline note.** The Tactics route already received the previously implemented shell/workspace/navigation restoration. This audit treats that restored route as the current baseline. It does not propose undoing or redoing the restoration; it identifies remaining visual, information-architecture and responsive opportunities across Tactics and its connected preparation/matchday journey.
 
-**Strengths.** The tactics workspace has an authentic model: Team Shape, Team Instructions and Player Instructions, phase switching, formation summary, familiarity/intensity meters and review warnings. The pitch visualizer makes intent concrete through shirts, roles, arrows and selectable markers. Preparation has a strong ritual — opposition XI, assistant advice, briefing feedback, official team sheet and broadcast preview. The match tunnel gives progression a visible eight-step spine. Live match prioritizes score, pitch, playback and touchline deck, while post-match evidence distinguishes observed, calculated and estimated interpretation. Season Book covers a broad archive.
+**Strengths.** The tactics workspace has an authentic model: Team Shape, Team Instructions and Player Instructions, phase switching, formation summary, familiarity/intensity meters and review warnings. The pitch visualizer makes intent concrete through shirts, roles, arrows and selectable markers. Preparation has a strong ritual, opposition XI, assistant advice, briefing feedback, official team sheet and broadcast preview. The match tunnel gives progression a visible eight-step spine. Live match prioritizes score, pitch, playback and touchline deck, while post-match evidence distinguishes observed, calculated and estimated interpretation. Season Book covers a broad archive.
 
 **Observed problems**
 
@@ -226,7 +226,7 @@ Future roster layout: summary rail for formation, XI, unavailable and next fixtu
 
 **Responsive and mobile concerns.** Keep league tables as deliberate horizontal-scroll surfaces with a sticky toolbar and explanation. Fixtures should be date/round cards. Player stats should become ranked cards. Dossier category pills need counts and clear-search. Atlas requires a Browse countries list or select below the map and larger region hit areas. Club and manager heroes should precede secondary history; manager history should show a recent slice and filters.
 
-**Pagination, list density and future-state layout.** Group Fixtures by round/month and offer Upcoming, Results and All. Show 25 Player stats rows at a time with filters and result counts. Every sliced Football Intelligence category needs `Showing x–y of N` and Load more. Atlas needs browse parity rather than pagination. Competition history should use season navigation.
+**Pagination, list density and future-state layout.** Group Fixtures by round/month and offer Upcoming, Results and All. Show 25 Player stats rows at a time with filters and result counts. Every sliced Football Intelligence category needs `Showing x, y of N` and Load more. Atlas needs browse parity rather than pagination. Competition history should use season navigation.
 
 **Priority.** **Critical:** Establish shared world-intelligence navigation and breadcrumbs. **High:** Re-architect Competition tabs, fixture browsing and database result continuation; make Atlas usable without map precision. **Medium:** Separate overview from history and improve scope/legend/filter comprehension.
 
@@ -247,7 +247,7 @@ Future roster layout: summary rail for formation, XI, unavailable and next fixtu
 
 **IA and navigation.** Use stable social scopes: Wire, Terrace, Local, World and My feed, with My feed remaining a feed. District should have a location hero, HUD, Today at this place action rail, active commitments, opportunities, travel and recent diary. People should separate Encounter log, Promises, Contacts and Introductions. Household should use Relationship, Money, Circle, Family and Journal sections, with a single recommended action.
 
-**Responsive and mobile concerns.** Add Stories/Table watch switching on mobile. Collapse Terrace threads by default and make reply composition contextual. Keep district action rail near the HUD. Household needs pinned relationship/reserve summary and section tabs or accordions. Test 320–375px with long names, money and relationship choices; full-width actions are safer than ambiguous wrapping.
+**Responsive and mobile concerns.** Add Stories/Table watch switching on mobile. Collapse Terrace threads by default and make reply composition contextual. Keep district action rail near the HUD. Household needs pinned relationship/reserve summary and section tabs or accordions. Test 320-375px with long names, money and relationship choices; full-width actions are safer than ambiguous wrapping.
 
 **Pagination, list density and future-state layout.** Add older-edition controls to Wire, day separators and More from this week to Terrace. Expose Recent versus Archive for diary, album and contact histories. Add People filters for status, due date, place and encounter type. Add Contacts search by name, organization, nation and contact kind. Reuse club-people search/filter/empty-state patterns without importing its desktop density.
 
@@ -356,7 +356,7 @@ Aim for a **managerial command system**, not a sci-fi ornament layer. Keep the d
 - Keep title/context, primary action and key state in the first viewport.
 - Use full-width high-consequence actions, bottom sheets, drawers, accordions and deliberate card/table modes.
 - Preserve safe-area space, focus visibility and sticky-control visibility.
-- Test 320–375px for long labels, money, names, statuses and relationship choices.
+- Test 320-375px for long labels, money, names, statuses and relationship choices.
 
 ### Pagination and tables
 
@@ -399,9 +399,9 @@ Nothing below changes the advisory text above; it calibrates it.
 | "Long single-page surfaces" | `social` **13.39×** a phone viewport (11.52× desktop), `staff` **9.13×** | Agreed, and worse than "long" suggests |
 | "Inbox is an unbounded stream" | 150 controls at 1440 on a real career (71 when empty) | Agreed; 150 is the number to design against |
 | "Silent result caps" | Every capped array we measured had no range text | Agreed |
-| "Tiny labels, 8–12px utility copy" | Sweep minimum **7 px**, widespread 8–10 px metadata | Agreed; Phase 0 sets an 11 px floor |
+| "Tiny labels, 8-12px utility copy" | Sweep minimum **7 px**, widespread 8-10 px metadata | Agreed; Phase 0 sets an 11 px floor |
 | "Tables not decision-safe on phones" | 4 tables overflowed at 390/768/1440; after Step B only `league` still does at 390 | Partly fixed; contract still needed |
 | "Sidebar overload" | 26 destinations in the rail, **35** reachable ids in the shell | Agreed |
 | "Headers compete" | Bar was 457 px wide on a 390 px screen; title width 0 | Fixed in Step B |
-| "Color-only statuses" | 0 contrast failures remain after Step B, but colour still carries state in chips | Agreed — needs the status contract |
+| "Color-only statuses" | 0 contrast failures remain after Step B, but colour still carries state in chips | Agreed, needs the status contract |
 | "Mobile stacks desktop content" | 207 of 208 phone states still scroll a nested container | Agreed |

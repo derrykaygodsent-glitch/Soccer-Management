@@ -1,0 +1,670 @@
+/* ==========================================================================
+   console.css, the language from docs/console-redesign.md, applied screen by screen.
+   Loaded last: what is here retires the card-and-border rules underneath as each
+   screen moves across. Nothing in this file draws a card, a border or a rule.
+   First screens: the splash and the career centre.
+   ========================================================================== */
+
+#careerStart{
+  --ink:#080a0c;
+  --paper:#f7ece2;
+  --meta:#cab8aa;
+  --quiet:#947f74;
+  --ghost:#574346;
+  --act:#ff5b64;
+  --info:#91e2d4;
+  --attn:#a8bdf5;
+  --gutter:clamp(22px,4.4vw,72px);
+  background:var(--ink);
+  color:var(--paper);
+}
+
+/* ---- primitives ---------------------------------------------------------- */
+
+/* A label above a thing. The only all caps voice on a screen. */
+.hud-kicker{
+  margin:0;
+  font:650 11px/1 var(--ui-font-ui);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--meta);
+}
+
+/* The build that is on screen, so a stale browser copy can be named out loud. */
+@media (max-width:640px){.hud-build{display:none}}
+.hud-build{
+  margin-left:8px;
+  padding:2px 5px;
+  border-radius:4px;
+  background:#ffffff14;
+  font:600 9px/1 var(--ui-font-ui);
+  letter-spacing:.1em;
+  color:#cab8aa;
+}
+
+/* The one big line on a screen. */
+#careerStart .hud-display{
+  margin:0;
+  font:750 clamp(30px,4.4vw,56px)/1.02 var(--ui-font-ui);
+  letter-spacing:-.03em;
+  color:var(--paper);
+}
+
+/* Instrument readouts: label above figure, nothing drawn around either. */
+#careerStart .hud-figures{
+  display:flex;
+  flex-wrap:wrap;
+  gap:clamp(22px,3.6vw,52px);
+  margin:0;
+  padding:0;
+}
+#careerStart .hud-figures>div{display:grid;gap:7px;min-width:0}
+#careerStart .hud-figures dt{
+  font:650 10px/1 var(--ui-font-ui);
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  color:var(--quiet);
+}
+#careerStart .hud-figures dd{
+  margin:0;
+  font:750 clamp(19px,2.1vw,26px)/1 var(--ui-font-ui);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
+  color:var(--paper);
+}
+
+/* The one action on a screen: a wash of lime, no border, no radius. */
+#careerStart .hud-action{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  gap:16px;
+  min-height:52px;
+  padding:15px 22px;
+  border:0;
+  border-radius:0;
+  background:var(--act);
+  color:#0d0f13;
+  font:750 clamp(16px,1.5vw,19px)/1 var(--ui-font-ui);
+  letter-spacing:-.01em;
+  cursor:pointer;
+  transition:background .12s linear,transform .06s linear;
+}
+#careerStart .hud-action:hover{background:#e0242f}
+#careerStart .hud-action:active{transform:scale(.985)}
+#careerStart .hud-action i{display:inline-flex;color:#0d0f13;transition:transform .12s ease-out}
+#careerStart .hud-action i svg{width:19px;height:19px;fill:currentColor}
+#careerStart .hud-action:hover i{transform:translateX(3px)}
+
+/* Anything optional: a word, no fill. */
+#careerStart .hud-ghost{
+  appearance:none;
+  border:0;
+  padding:10px 0;
+  background:none;
+  color:var(--meta);
+  font:650 12px/1 var(--ui-font-ui);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+#careerStart .hud-ghost:hover{color:var(--paper)}
+
+/* The console "press to start": the key, the verb, a breathing line under it. */
+#careerStart .hud-prompt{
+  appearance:none;
+  display:grid;
+  justify-items:end;
+  gap:9px;
+  border:0;
+  padding:0;
+  background:none;
+  color:var(--paper);
+  cursor:pointer;
+}
+#careerStart .hud-prompt-label{
+  font:750 clamp(19px,1.9vw,25px)/1 var(--ui-font-ui);
+  letter-spacing:-.015em;
+}
+#careerStart .hud-key{
+  font:700 10px/1 var(--ui-font-ui);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--act);
+}
+#careerStart .hud-prompt .hud-key{animation:hud-breathe 2.6s ease-in-out infinite}
+
+/* A row in the save list. */
+#careerStart .hud-rows{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#careerStart .hud-row{
+  appearance:none;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:16px;
+  width:100%;
+  min-height:56px;
+  padding:6px 0;
+  border:0;
+  background:none;
+  color:var(--paper);
+  text-align:left;
+  cursor:pointer;
+}
+#careerStart .hud-row-face{width:34px;height:34px;overflow:hidden;display:block;filter:saturate(.9)}
+#careerStart .hud-row-face svg,#careerStart .hud-row-face img{width:100%;height:100%;object-fit:cover;display:block}
+#careerStart .hud-row-name{font:650 14px/1.2 var(--ui-font-ui)}
+#careerStart .hud-row-meta{font:600 11px/1 var(--ui-font-ui);letter-spacing:.06em;color:var(--quiet);text-align:right}
+#careerStart .hud-row:hover .hud-row-name{color:var(--act)}
+
+/* ---- shell chrome -------------------------------------------------------- */
+
+/* Cloud saves and friends are utilities, not actions: they whisper. */
+#careerStart .display-controls{
+  position:fixed;
+  right:var(--gutter);
+  bottom:14px;
+  z-index:2;
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+#careerStart .display-controls button,
+#careerStart .display-controls a{
+  appearance:none;
+  border:0;
+  border-radius:0;
+  padding:6px 0;
+  background:none;
+  color:var(--ghost);
+  font:650 9px/1 var(--ui-font-ui);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  text-decoration:none;
+  cursor:pointer;
+}
+#careerStart .display-controls button:hover,
+#careerStart .display-controls a:hover{color:var(--meta)}
+
+/* The bar at the top of every screen after the splash. */
+#careerStart[data-entry="menu"] .entry-bar{
+  min-height:0;
+  padding:0;
+  gap:14px;
+  align-items:center;
+}
+#careerStart[data-entry="menu"] .entry-brand-type{font-family:var(--ui-font-ui);letter-spacing:-.01em}
+#careerStart[data-entry="menu"] .entry-brand-type em{border-left:0;padding-left:.2em;color:var(--quiet);letter-spacing:.02em}
+#careerStart[data-entry="menu"] .entry-kicker{color:var(--meta);letter-spacing:.2em}
+
+/* ---- the splash ---------------------------------------------------------- */
+
+#careerStart[data-entry="splash"] #careerEntry{
+  padding:0;
+  gap:0;
+  min-height:100dvh;
+  background:none;
+}
+/* The photograph comes from office.css, so it is embedded once. The scrim rides on ::after. */
+#careerStart[data-entry="splash"] #careerScene{
+  background-position:50% 50%;
+}
+#careerStart[data-entry="splash"] #careerScene::before{display:none}
+#careerStart[data-entry="splash"] #careerScene::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(0deg,#100b0ce8 0%,#100b0cb8 26%,#100b0c1c 64%,#100b0c00 90%),
+    linear-gradient(90deg,#100b0c96 0%,#100b0c24 48%,transparent 74%);
+  /* the lights come down as the name arrives */
+  animation:door-scrim 1.5s cubic-bezier(.3,.6,.3,1) both;
+}
+/* ---- how the door introduces itself -------------------------------------
+   The photograph settles, the crest and the edition line arrive, the wordmark
+   is built letter by letter (each letter rises out of a blur, staggered by the
+   --order it was painted with), the year lands, a red rule draws under the name,
+   then the line, the prompt and the footer. 1.9s in total; the ident holds for
+   9.5s or until Space, Enter or a click anywhere ends it. */
+#careerStart[data-entry="splash"] .door-brand{animation:door-rise .75s .1s cubic-bezier(.2,.7,.3,1) both}
+.door-word{position:relative}
+.door-word::after{
+  content:'';
+  position:absolute;
+  left:.02em;
+  right:.06em;
+  bottom:-.1em;
+  height:.022em;
+  background:linear-gradient(90deg,var(--act) 0%,#c81d2900 92%);
+  transform:scaleX(0);
+  transform-origin:left center;
+  animation:door-rule .8s 1.02s cubic-bezier(.2,.75,.25,1) both;
+}
+.door-word span{
+  animation:door-letter .7s cubic-bezier(.16,.84,.28,1) both;
+  animation-delay:calc(.32s + var(--order) * .058s);
+}
+.door-year{animation:door-year .55s 1.06s cubic-bezier(.2,.8,.2,1) both}
+.door-tag{animation:door-rise .65s 1.18s cubic-bezier(.2,.7,.3,1) both}
+.door-press{animation:door-rise .65s 1.34s cubic-bezier(.2,.7,.3,1) both}
+.door-press .hud-key{animation:hud-breathe 2.6s 2s ease-in-out infinite}
+.door-meta{animation:door-rise .65s 1.5s cubic-bezier(.2,.7,.3,1) both}
+@keyframes door-scrim{from{opacity:.3}to{opacity:1}}
+@keyframes door-rise{from{opacity:0;transform:translate3d(0,.55em,0)}to{opacity:1;transform:none}}
+@keyframes door-letter{
+  0%{opacity:0;transform:translate3d(0,.46em,0);filter:blur(14px)}
+  62%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:none;filter:blur(0)}
+}
+@keyframes door-year{
+  0%{opacity:0;transform:translate3d(0,-.5em,0) scale(.7)}
+  62%{opacity:1}
+  100%{opacity:1;transform:none}
+}
+@keyframes door-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.door-splash{
+  position:relative;
+  z-index:1;
+  min-height:100dvh;
+  box-sizing:border-box;
+  display:grid;
+  grid-template-rows:auto 1fr auto auto;
+  gap:clamp(18px,2.4vw,30px);
+  padding:clamp(26px,4vw,54px) var(--gutter) clamp(20px,2.6vw,34px);
+}
+.door-ident{
+  display:grid;
+  align-content:end;
+  gap:clamp(12px,1.6vw,20px);
+}
+.door-brand{display:flex;align-items:center;gap:14px}
+.door-brand svg{width:44px;height:44px}
+.door-lockup{
+  margin:0;
+  display:flex;
+  align-items:flex-start;
+  gap:.18em;
+  font:750 clamp(52px,9.2vw,146px)/.86 var(--ui-font-ui);
+  letter-spacing:-.055em;
+  color:var(--paper);
+}
+.door-word{display:inline-flex}
+.door-word span{display:inline-block}
+.door-year{
+  font-style:normal;
+  font-size:.3em;
+  line-height:1;
+  letter-spacing:-.02em;
+  margin-top:.14em;
+  color:var(--paper);
+  font-variant-numeric:tabular-nums;
+}
+.door-tag{
+  margin:0;
+  max-width:34ch;
+  font:500 clamp(14px,1.3vw,17px)/1.45 var(--ui-font-ui);
+  letter-spacing:-.005em;
+  color:#c3d6cb;
+}
+.door-press{
+  justify-self:end;
+  align-self:end;
+}
+#careerStart .hud-hint{
+  font:650 9.5px/1 var(--ui-font-ui);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#8ea299;
+}
+.door-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 26px;
+  font:650 9.5px/1 var(--ui-font-ui);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ghost);
+}
+#careerStart .door-meta button{
+  appearance:none;border:0;border-radius:0;background:none;padding:0;
+  color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;
+}
+.door-meta button:hover{color:var(--meta)}
+
+/* ---- the career centre --------------------------------------------------- */
+
+#careerStart[data-entry="menu"] #careerEntry{
+  padding:clamp(20px,2.6vw,34px) 0 clamp(44px,5vw,60px);
+  gap:0;
+  min-height:100dvh;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  background:none;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+#careerStart[data-entry="menu"] #careerScene{background-position:50% 50%}
+#careerStart[data-entry="menu"] #careerScene::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,#100b0cc4 0%,#100b0c8c 24%,#100b0c2c 50%,#100b0c00 76%),
+    linear-gradient(180deg,#100b0c80 0%,#100b0c10 16%,#100b0c00 42%,#100b0c30 70%,#100b0c9e 100%);
+}
+.door-slot{
+  position:relative;
+  z-index:1;
+  flex:1;
+  display:grid;
+  align-content:center;
+  gap:clamp(14px,1.7vw,22px);
+  max-width:min(46rem,100%);
+  animation:hud-advance .18s ease-out both;
+}
+.door-line{
+  margin:0;
+  max-width:46ch;
+  font:500 clamp(14px,1.15vw,16px)/1.55 var(--ui-font-ui);
+  color:#dccdbf;
+}
+.door-press{display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(16px,2.4vw,28px);margin-top:clamp(10px,1.6vw,20px)}
+#careerStart .door-meta{position:relative;z-index:1;padding-top:0;border-top:0}
+#careerStart[data-entry="menu"] .door-meta{padding-top:clamp(16px,2.4vw,26px)}
+
+@keyframes hud-boot{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hud-advance{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes hud-breathe{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* ---- the phone, composed for the phone ----------------------------------- */
+
+@media (max-width:640px){
+  #careerStart{--gutter:20px}
+
+  /* splash: the lockup low, the prompt a full width band at the thumb. */
+  #careerStart[data-entry="splash"] #careerScene{background-position:64% 46%}
+  #careerStart[data-entry="splash"] #careerScene::after{
+    background:
+      linear-gradient(180deg,#100b0c7d 0%,#100b0c2c 20%,#100b0c5c 48%,#100b0cd2 70%,#100b0cf2 86%,#100b0cfc 96%);
+  }
+  .door-splash{
+    grid-template-rows:1fr auto auto;
+    gap:26px;
+    padding:calc(20px + env(safe-area-inset-top)) var(--gutter) calc(18px + env(safe-area-inset-bottom));
+  }
+  .door-brand svg{width:34px;height:34px}
+  .door-lockup{font-size:clamp(50px,16.6vw,72px);letter-spacing:-.055em}
+  .door-tag{max-width:30ch;font-size:15px}
+  .door-press{justify-self:stretch;align-self:end}
+  #careerStart .hud-prompt{
+    justify-items:start;
+    gap:7px;
+    width:100%;
+    padding:12px 0 16px;
+  }
+  #careerStart .hud-prompt-label{font-size:20px}
+  .door-meta{gap:4px 18px;font-size:9px;letter-spacing:.16em;padding-bottom:26px}
+  .door-meta span:nth-child(3){display:none}
+  #careerStart .display-controls{right:var(--gutter);bottom:calc(8px + env(safe-area-inset-bottom));gap:14px}
+  #careerStart .display-controls button,#careerStart .display-controls a{font-size:8.5px}
+
+  /* career centre: one column, figures as a tight row, action under the thumb. */
+  #careerStart[data-entry="menu"] #careerScene{background-position:56% 62%}
+  #careerStart[data-entry="menu"] #careerScene::after{
+    background:
+      linear-gradient(180deg,#100b0c5c 0%,#100b0c9e 22%,#100b0cf0 44%,#080a0c 56%,#080a0c 100%);
+  }
+  #careerStart[data-entry="menu"] #careerEntry{
+    padding:calc(18px + env(safe-area-inset-top)) 0 calc(26px + env(safe-area-inset-bottom));
+  }
+  #careerStart .entry-bar .entry-brand-type{display:none}
+  #careerStart .entry-kicker{font-size:8.5px;letter-spacing:.13em;margin-right:-.13em}
+  .door-slot{align-content:end;gap:14px}
+  #careerStart .hud-display{font-size:clamp(28px,8.6vw,36px)}
+  #careerStart .hud-figures{gap:20px}
+  #careerStart .hud-figures dd{font-size:19px}
+  .door-press{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:12px}
+  .door-press .hud-action{grid-column:1/-1}
+  .door-press .hud-ghost{justify-self:start}
+  #careerStart .hud-action{
+    width:100%;
+    justify-content:space-between;
+    min-height:56px;
+    padding:17px 20px;
+  }
+  #careerStart[data-entry="menu"] .door-meta{padding-bottom:24px;font-size:9px}
+  #careerStart[data-entry="menu"] .door-meta span:nth-child(2){display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .door-ident,.door-press,.door-slot,.door-brand,.door-word span,.door-word::after,.door-year,.door-tag,.door-meta{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+  #careerStart[data-entry="splash"] #careerScene::after{animation:none!important}
+  #careerStart .hud-prompt .hud-key{animation:none;opacity:.8}
+}
+
+/* ==========================================================================
+   The console main menu. Measured against the owner's reference: one full
+   bleed photograph of a living town, a thin bar of destinations, a heavy
+   oblique headline, four hub cards whose photographs bleed inside the card,
+   a continue panel and a band of tiles standing in the world. Type and
+   spacing are set in vw so the composition keeps the reference's proportions
+   at every desktop width. Add .is-flat to drop the panels back to scrims.
+   ========================================================================== */
+
+#careerStart{
+  --fd-card:linear-gradient(96deg,#120d0de0 0%,#120d0db3 54%,#120d0d52 100%);
+  --fd-card-hover:linear-gradient(96deg,#181213e8 0%,#181213c4 54%,#18121366 100%);
+  --fd-shade:0 16px 34px #030a09a6;
+  --fd-radius:clamp(7px,.48vw,9px);
+}
+#careerStart.is-flat{
+  --fd-card:linear-gradient(96deg,#120d0db0,#120d0d3d);
+  --fd-card-hover:linear-gradient(96deg,#181213d0,#18121352);
+  --fd-shade:0 10px 24px #030a0990;
+  --fd-radius:0;
+}
+/* the bar owns the chrome on this screen */
+#careerStart[data-entry="menu"] .display-controls{display:none}
+
+/* the photograph is painted by #careerScene, one layer, edge to edge */
+
+/* the bar */
+#careerStart[data-entry="menu"] .fd-bar{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(14px,2vw,30px);
+  padding:clamp(13px,1.55vw,25px) var(--gutter);
+}
+#careerStart[data-entry="menu"] .fd-logo{display:flex;align-items:center;gap:clamp(8px,.7vw,13px)}
+#careerStart[data-entry="menu"] .fd-logo>svg{width:clamp(28px,2vw,36px);height:clamp(28px,2vw,36px);flex:none}
+#careerStart[data-entry="menu"] .fd-logo-copy{display:grid;gap:4px}
+#careerStart[data-entry="menu"] .fd-logo-copy b{display:flex;align-items:baseline;gap:1px;font:800 clamp(18px,1.5vw,27px)/1 var(--ui-font-ui);letter-spacing:-.04em;color:#fff;transform:skewX(-7deg)}
+#careerStart[data-entry="menu"] .fd-logo-copy em{font-style:normal;font-size:.78em;color:var(--act)}
+#careerStart[data-entry="menu"] .fd-logo-copy small{font:650 clamp(6px,.42vw,8px)/1 var(--ui-font-ui);letter-spacing:.34em;text-transform:uppercase;color:#d5c4b6}
+
+#careerStart[data-entry="menu"] .fd-nav{display:flex;align-items:center;justify-content:center;gap:clamp(5px,.45vw,9px);min-width:0;overflow:hidden}
+#careerStart[data-entry="menu"] .fd-tab{
+  appearance:none;
+  border:0;
+  background:transparent;
+  padding:clamp(7px,.62vw,11px) clamp(10px,.9vw,16px);
+  border-radius:999px;
+  font:600 clamp(12px,.98vw,17px)/1 var(--ui-font-ui);
+  letter-spacing:-.01em;
+  color:#e2eee5;
+  white-space:nowrap;
+  cursor:pointer;
+  text-shadow:0 1px 8px #030a09cc;
+  transition:background .12s linear,color .12s linear;
+}
+#careerStart[data-entry="menu"] .fd-tab:hover{background:#ffffff17;color:#fff}
+#careerStart[data-entry="menu"] .fd-tab.is-on{background:#ffffff1c;color:#fff;font-weight:700;box-shadow:inset 0 1px 0 #ffffff2b}
+
+#careerStart[data-entry="menu"] .fd-user{
+  display:flex;
+  align-items:center;
+  gap:clamp(8px,.62vw,12px);
+  min-width:0;
+  padding:clamp(5px,.34vw,6px) clamp(10px,.85vw,15px) clamp(5px,.34vw,6px) clamp(5px,.34vw,6px);
+  border-radius:999px;
+  background:#120d0db3;
+  box-shadow:inset 0 1px 0 #ffffff26,0 10px 24px #030a097a;
+}
+#careerStart[data-entry="menu"] .fd-user-face{width:clamp(28px,2.05vw,36px);height:clamp(28px,2.05vw,36px);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#181213;flex:none}
+#careerStart[data-entry="menu"] .fd-user-face svg, #careerStart[data-entry="menu"] .fd-user-face img{width:100%;height:100%;object-fit:cover;display:block}
+#careerStart[data-entry="menu"] .fd-user-copy{display:grid;gap:3px;min-width:0}
+#careerStart[data-entry="menu"] .fd-user-copy b{font:700 clamp(11px,.76vw,13px)/1 var(--ui-font-ui);color:#f7ece2;white-space:nowrap}
+#careerStart[data-entry="menu"] .fd-user-copy small{font:600 clamp(9px,.62vw,10.5px)/1 var(--ui-font-ui);color:#dbcbbe;white-space:nowrap}
+#careerStart[data-entry="menu"] .fd-user-copy small::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--act);margin-right:6px;vertical-align:1px}
+
+
+/* headline and hubs */
+#careerStart[data-entry="menu"] .fd-body{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(300px,25vw,430px);
+  align-items:center;
+  gap:clamp(24px,3.4vw,62px);
+  padding:clamp(6px,1.2vw,18px) var(--gutter) 0;
+  flex:1 1 auto;
+  min-height:0;
+}
+#careerStart[data-entry="menu"] .fd-lead{display:grid;gap:clamp(11px,1.15vw,20px);max-width:min(40rem,100%);align-content:center}
+#careerStart[data-entry="menu"] .fd-headline{
+  margin:0;
+  display:grid;
+  font:750 clamp(30px,3.62vw,62px)/.9 var(--ui-font-ui);
+  letter-spacing:-.045em;
+  text-transform:uppercase;
+  color:#fff;
+  text-shadow:0 3px 26px #030a09b3;
+}
+#careerStart[data-entry="menu"] .fd-headline>span,
+#careerStart[data-entry="menu"] .fd-headline em{display:block;transform:skewX(-9deg);transform-origin:left bottom}
+#careerStart[data-entry="menu"] .fd-headline em{
+  font:700 clamp(38px,4.7vw,82px)/.98 Kalam,cursive;
+  text-transform:none;
+  letter-spacing:-.02em;
+  color:var(--act);
+  margin-top:-.04em;
+  text-shadow:0 3px 26px #030a09cc;
+}
+#careerStart[data-entry="menu"] .fd-blurb{
+  margin:0;
+  max-width:44ch;
+  font:500 clamp(12.5px,.95vw,16px)/1.55 var(--ui-font-ui);
+  color:#d5e4da;
+  text-shadow:0 1px 12px #030a09b3;
+}
+
+#careerStart[data-entry="menu"] .fd-hubs{display:grid;gap:clamp(9px,.9vw,16px);align-content:center;grid-auto-rows:auto;align-self:center}
+#careerStart[data-entry="menu"] .fd-hub{
+  appearance:none;
+  position:relative;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) clamp(84px,7.2vw,118px) auto;
+  align-items:center;
+  gap:clamp(10px,.9vw,16px);
+  height:clamp(96px,8.6vw,124px);
+  padding:0 clamp(8px,.6vw,11px) 0 clamp(12px,1.15vw,20px);
+  overflow:hidden;
+  background:var(--fd-card);
+  border:0;
+  border-radius:var(--fd-radius);
+  color:#f7ece2;
+  text-align:left;
+  cursor:pointer;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%);
+  filter:drop-shadow(0 14px 26px #030a0999);
+  transition:transform .16s ease-out;
+}
+#careerStart[data-entry="menu"] .fd-hub:hover{background:var(--fd-card-hover);transform:translateX(-4px)}
+#careerStart[data-entry="menu"] .fd-hub--now{--fd-card:linear-gradient(96deg,#241a17f2 0%,#150f0fcc 54%,#120d0d5c 100%)}
+#careerStart[data-entry="menu"] .fd-hub--now .fd-hub-mark{color:var(--act)}
+#careerStart[data-entry="menu"] .fd-hub--now .fd-hub-copy small{color:#e6d7c8}
+#careerStart[data-entry="menu"] .fd-hub-mark{display:grid;place-items:center;width:clamp(24px,1.95vw,34px);height:clamp(24px,1.95vw,34px);color:#fff;flex:none}
+#careerStart[data-entry="menu"] .fd-hub-mark svg{width:100%;height:100%;fill:currentColor}
+#careerStart[data-entry="menu"] .fd-hub-copy{display:grid;gap:clamp(3px,.3vw,6px);min-width:0;position:relative;z-index:1}
+#careerStart[data-entry="menu"] .fd-hub-copy b{font:750 clamp(16px,1.27vw,23px)/1.05 var(--ui-font-ui);letter-spacing:-.03em}
+#careerStart[data-entry="menu"] .fd-hub-copy small{font:500 clamp(11px,.8vw,13.5px)/1.34 var(--ui-font-ui);color:#dfd0c3}
+/* the photograph lives inside the card, full height, bleeding out of its left edge */
+#careerStart[data-entry="menu"] .fd-hub-photo{
+  position:relative;
+  width:100%;
+  height:calc(100% - 14px);
+  overflow:hidden;
+  border-radius:5px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 46%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 46%);
+}
+#careerStart[data-entry="menu"] .fd-hub-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease-out}
+#careerStart[data-entry="menu"] .fd-hub-copy small br{display:block;content:""}
+#careerStart[data-entry="menu"] .fd-hub:hover .fd-hub-photo img{transform:scale(1.04)}
+#careerStart[data-entry="menu"] .fd-hub-go{position:relative;z-index:2;margin-right:clamp(2px,.25vw,5px);display:grid;place-items:center;width:clamp(18px,1.3vw,23px);height:clamp(18px,1.3vw,23px);color:#fff;filter:drop-shadow(0 1px 4px #030a09cc)}
+#careerStart[data-entry="menu"] .fd-hub-go svg{width:100%;height:100%;fill:currentColor}
+
+
+/* ---- the phone, composed for the phone ----------------------------------- */
+@media (max-width:640px){
+  #careerStart[data-entry="menu"] .fd-bar{
+    grid-row:1;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    gap:10px;
+    padding:calc(12px + env(safe-area-inset-top)) var(--gutter) 6px;
+  }
+  #careerStart[data-entry="menu"] .fd-logo>svg{width:28px;height:28px}
+  #careerStart[data-entry="menu"] .fd-logo-copy b{font-size:18px}
+  #careerStart[data-entry="menu"] .fd-logo-copy small{font-size:6px;letter-spacing:.26em}
+  #careerStart[data-entry="menu"] .fd-user{display:none}
+  #careerStart[data-entry="menu"] .fd-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:2px;padding:2px 0 4px;margin-inline:-4px}
+  #careerStart[data-entry="menu"] .fd-nav::-webkit-scrollbar{display:none}
+  #careerStart[data-entry="menu"] .fd-tab{padding:7px 11px;font-size:11.5px}
+  #careerStart[data-entry="menu"] #careerScene{background-position:64% 50%}
+  #careerStart[data-entry="menu"] #careerScene::after{
+    background:
+      linear-gradient(180deg,#100b0c8a 0%,#100b0c1f 20%,#100b0c4d 40%,#100b0ca8 58%,#100b0cdc 74%,#100b0cf0 88%);
+  }
+  #careerStart[data-entry="menu"] .fd-body{display:contents}
+  /* display:contents drops the stacking context the wrappers carried, so the fixed
+     photograph would paint over the words. Each item carries its own layer instead. */
+  #careerStart[data-entry="menu"] .fd-lead,
+  #careerStart[data-entry="menu"] .fd-hubs{position:relative;z-index:2}
+  #careerStart[data-entry="menu"] .fd-lead{gap:9px;padding:0 var(--gutter) 12px}
+  #careerStart[data-entry="menu"] .fd-headline{font-size:clamp(28px,8.8vw,36px)}
+  #careerStart[data-entry="menu"] .fd-headline em{font-size:clamp(34px,10.8vw,44px)}
+  #careerStart[data-entry="menu"] .fd-blurb{font-size:12px;max-width:none}
+  #careerStart[data-entry="menu"] .fd-hubs{align-self:stretch;margin-top:auto;gap:7px;padding:0 var(--gutter) calc(14px + env(safe-area-inset-bottom))}
+  #careerStart[data-entry="menu"] .fd-hub{height:auto;padding:8px 8px 8px 10px;gap:10px;grid-template-columns:auto minmax(0,1fr) 64px auto;clip-path:none}
+  /* the phone rows trade their sentence for a picture, except where the sentence is the news */
+  #careerStart[data-entry="menu"] .fd-hub-copy small{display:none}
+  #careerStart[data-entry="menu"] .fd-hub--now .fd-hub-copy small{display:block;margin-top:2px;font-size:11px;line-height:1.25;color:#dfd0c3}
+  #careerStart[data-entry="menu"] .fd-hub-photo{width:100%;height:44px;border-radius:5px}
+  #careerStart[data-entry="menu"] .fd-hub-mark{width:26px;height:26px}
+  #careerStart[data-entry="menu"] .fd-hub-copy b{font-size:16px}
+}
+
+/* ---- short windows: paddings and gaps give way first, then the cards ---- */
+
+@media (max-height:830px){
+  #careerStart[data-entry="menu"] #careerEntry{padding-bottom:clamp(14px,2.6vh,42px)}
+  #careerStart[data-entry="menu"] .fd-bar{padding-bottom:clamp(8px,1.5vh,18px)}
+  #careerStart[data-entry="menu"] .fd-hubs{gap:clamp(7px,1.05vh,13px)}
+  #careerStart[data-entry="menu"] .fd-hub{height:clamp(88px,7.4vw,108px)}
+  #careerStart[data-entry="menu"] .fd-hub-copy small{font-size:clamp(10.5px,.78vw,12.5px);line-height:1.28}
+}
+
+@media (max-height:660px){
+  #careerStart[data-entry="menu"] .fd-headline{font-size:clamp(26px,3.3vw,40px)}
+  #careerStart[data-entry="menu"] .fd-blurb{font-size:13px;line-height:1.45}
+  #careerStart[data-entry="menu"] #careerEntry{padding-bottom:16px}
+}
+
+/* A section that cannot open yet: quiet copy, not a link. */
+/* the entry stylesheet fades every disabled button; these read instead of vanishing */
+#careerStart[data-entry="menu"] .fd-tab.is-locked{color:#8c776d;opacity:.55;cursor:not-allowed}
+#careerStart[data-entry="menu"] .fd-tab.is-locked:hover{color:#8c776d;background:none}

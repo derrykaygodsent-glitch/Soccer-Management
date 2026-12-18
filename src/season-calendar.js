@@ -20,7 +20,7 @@
     make(date('2026-10-26',19,45),'nbu','wst','PD'),
     make(date('2026-10-27',14),'mer','kgd','PD')
   ];
-  // Continue the published fixture list with Riverside's outstanding home and away league dates.
+  // Continue the published fixture list with Rennes's outstanding home and away league dates.
   const used=new Set(base.filter(f=>f.comp==='PD').map(f=>`${f.home}:${f.away}`));
   let n=0;
   const remaining=H.standings.map(r=>r.id).filter(x=>x!==R);
@@ -33,7 +33,7 @@
   }
   base.push(clubFixture({id:'2027-07-26-hpt',date:date('2027-07-26',15),venue:'H',opponent:'hpt',comp:'FR',stage:'Pre-season'}));
   // A circle schedule yields one home and one away meeting per opponent.
-  // Pin Riverside's pre-announced fixtures to their actual dates, and fill
+  // Pin Rennes's pre-announced fixtures to their actual dates, and fill
   // each of those same rounds with the corresponding background pairings.
   const pairOrder=['crt','kgd','efc','oak','crl','hpt','swl','wst','sby','brk','ard','dun','ash','red','val','nbu','elm','lyd','mer'];
   const rounds=new Map(), circle=[R,...pairOrder];

@@ -54,7 +54,7 @@
     if (p.injury) score -= 45;
     return score;
   }
-  const shapeLabel = s => s.replace(/-/g, '–');
+  const shapeLabel = s => s.replace(/-/g, '·');
   const portraitKit = color => color === '#334155' ? '#647690' : color === '#15803d' ? '#35a75c' : color;
   const viewingMatch = () => !$('matchScreen').hidden;
   const activeDialog = () => ['setupDialog', 'deskDialog', 'breakDialog'].some(id => $(id).open);
@@ -74,9 +74,15 @@
   const eventStamp = ev => state.club&&ev.t!=null ? seasonMatch().eventTime(ev) : clockMinute(ev.minute);
   const clockAt = t => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
+  /* The crest on the setup screen and in the match chrome. Same generator as the desk, so a
+     club looks the same on the team sheet as it does in the office. */
   function crest(club) {
-    const fore = club.id === 'swl' ? '#243947' : '#f5f4e9';
-    return `<svg viewBox="0 0 24 27" aria-hidden="true" style="color:${fore}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2.1 3.9 12 1l9.9 2.9v9.6c0 5.1-4 9.5-9.9 12.4-5.9-2.9-9.9-7.3-9.9-12.4Z" fill="${club.primary}" stroke="#f6f5e5" stroke-width="1.05"/><path d="M3.8 13.25 20.2 5.5v7.65c0 4.15-2.6 8.12-8.2 10.95-4.7-2.4-7.7-5.9-8.2-10.85Z" fill="#111f18" fill-opacity=".16"/><g stroke="currentColor" stroke-width="1.12">${marks[club.id] || ''}</g></svg>`;
+    try {
+      const C = global.TLClubCrest || require('./club-crest');
+      return C.svg(club.name || club.short || club.id, { ...C.clubOptions(club), scope:'match-ui' });
+    } catch {
+      return `<svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 11v27c0 16-12.5 26-28 32C16.5 64 4 54 4 38V11Z" fill="${club.primary || '#7d1b22'}"/></svg>`;
+    }
   }
 
   function text(id, next) {
@@ -146,15 +152,16 @@
     state.meta = Object.fromEntries(state.match.teams.flatMap(t => t.players.map(p => [p.id, p])));
     document.documentElement.style.setProperty('--home', home.primary);
     document.documentElement.style.setProperty('--away', away.primary);
-    text('fixtureTitle', home.stadium);
+    const venue = state.careerMatch && restored.venue || home.stadium;
+    text('fixtureTitle', venue);
     text('fixtureCompetition', config.competition || 'Friendly');
-    text('stadiumStamp', home.stadium);
+    text('stadiumStamp', venue);
     $('fixtureTeams').innerHTML = `${html(home.name)} <span>vs</span> ${html(away.name)}`;
     const own = team().club;
     text('nameH', home.short); text('nameA', away.short); text('teamTitle', own.name);
     const getCrest = c => club ? club.crest(c.id) : crest(c);
     $('badgeH').innerHTML = getCrest(home); $('badgeA').innerHTML = getCrest(away); $('lineupCrest').innerHTML=getCrest(own);
-    text('clubGroundLabel',`${home.stadium} · ${config.competition}`);
+    text('clubGroundLabel',`${venue} · ${config.competition}`);
     setSound(config.sound, false);
     setFeed(state.ready?'The players are in position. Kick off when you’re ready.':'Match restored. Press Resume when you’re ready.', null);
     $('clubWaiting').hidden=true;
@@ -192,7 +199,7 @@
     const score = `${homeScore}:${awayScore}`;
     if ($('score').dataset.score !== score) {
       $('score').dataset.score = score;
-      $('score').innerHTML = `${homeScore}<span class="score-dash">–</span>${awayScore}`;
+      $('score').innerHTML = `${homeScore}<span class="score-dash">·</span>${awayScore}`;
       attr($('score'), 'aria-label', `${m.teams[0].club.name} ${homeScore}, ${m.teams[1].club.name} ${awayScore}`);
     }
     const restart = viewingRestart();
@@ -266,7 +273,7 @@
       checkpoint(null,true);
       state.ready = false; state.paused = false; state.acc = 0;
       setSound(state.sound, true); A.whistle(false);
-      const event = { type: 'kickoff', minute: 1, team: 0, text: `We’re underway at ${m.teams[0].club.stadium}.`, key: true };
+      const event = { type: 'kickoff', minute: 1, team: 0, text: `We’re underway at ${m.venue || m.teams[0].club.stadium}.`, key: true };
       state.events.push(event); setFeed(event.text, event, 'Kick-off');
       startOpening();
     } else {
@@ -842,7 +849,7 @@
     }
     const [h, a] = state.match.teams;
     text('breakTitle', type === 'ht' ? 'Half time' : 'Full time');
-    $('breakScore').innerHTML = `<span>${html(h.club.short)}</span><strong>${h.score} – ${a.score}</strong><span>${html(a.club.short)}</span>`;
+    $('breakScore').innerHTML = `<span>${html(h.club.short)}</span><strong>${h.score}-${a.score}</strong><span>${html(a.club.short)}</span>`;
     $('breakStats').innerHTML = statsMarkup(true);
     if(state.careerMatch&&type==='ft'){const summary=state.careerMatch.finish();if(summary){const note=document.createElement('p');note.textContent=summary;$('breakStats').append(note);}}
     text('btnBreakContinue', type === 'ht' ? 'Second half' : state.careerMatch?'Return to office':'Rematch');

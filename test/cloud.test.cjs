@@ -21,7 +21,7 @@ test('private slot round trip, replay, RLS and stale revision rejection',async t
   const m=Q.create(s.fixture(),s.value.session);for(let i=0;i<400;i++)m.step(V.STEP);
   const cmd={type:'tactic',change:{formation:'3-5-2',line:0}};Q.applyCommand(m,0,cmd);s.checkpoint(Q.ticks(m),cmd,true);
   const career={format:1,engine:'test',season:s.value,club:c.value,extras:['Laptops notes',null,null]};
-  const write=(slot,rev)=>db.query('select * from public.touchline_save($1,$2,$3,$4)',[slot,rev,'Riverside',JSON.stringify(career)]);
+  const write=(slot,rev)=>db.query('select * from public.touchline_save($1,$2,$3,$4)',[slot,rev,'Rennes',JSON.stringify(career)]);
   await db.exec(`set role authenticated;set app.uid='${alice}'`);
   const {slot_id:id}= (await write(null,0)).rows[0];
   assert.equal((await write(id,1)).rows[0].saved_revision,2);assert.deepEqual((await write(id,1)).rows,[]);

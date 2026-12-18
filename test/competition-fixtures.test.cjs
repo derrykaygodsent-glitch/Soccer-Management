@@ -5,7 +5,7 @@ const path = require('node:path');
 
 /* The competition module reaches for browser globals at call time; the pure helpers do not. */
 global.window = global;
-global.TLManagerLife = { date: d => d, atlas: { countries: [] }, nations: {}, pool: [], district: () => ({}) };
+global.TLManagerLife = { date: d => d, iso: d => d, atlas: { countries: [] }, nations: {}, pool: [], district: () => ({}) };
 global.TLClubUI = { esc: v => String(v), art: () => '' };
 global.TLData = { seedFor: () => 0 };
 global.TLTurnover = { season: () => 2027, round: () => 1 };
@@ -47,8 +47,8 @@ test('a score is found by the fixture pair the league simulated', () => {
 
 test('a one-day round reads as one date, a two-day round as a span', () => {
   assert.equal(C.spanText('2027-11-13', '2027-11-13'), '13 Nov 2027');
-  assert.equal(C.spanText('2027-11-13', '2027-11-14'), '13–14 Nov 2027');
-  assert.equal(C.spanText('2027-11-28', '2027-12-02'), '28 Nov 2027 – 2 Dec 2027');
+  assert.equal(C.spanText('2027-11-13', '2027-11-14'), '13 to 14 Nov 2027');
+  assert.equal(C.spanText('2027-11-28', '2027-12-02'), '28 Nov 2027 to 2 Dec 2027');
 });
 
 test('positions group the way a manager asks about them', () => {

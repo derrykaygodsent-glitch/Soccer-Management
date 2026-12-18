@@ -6,20 +6,20 @@
   const start = at(10, 26, 17, 15);
   const homeId = 'rvr';
   const manager = 'Alex Mercer';
-  const division = 'Touchline Premier Division';
+  const division = 'Ligue 1';
   const local = [
     ['wst', 'Westhaven', '#28608d', '#f3e4a5'], ['sby', 'Stonebury', '#9a263f', '#f6dee3'],
     ['brk', 'Brockley FC', '#21395b', '#e4c272'], ['ard', 'Arden City', '#2d7849', '#e1f2d8'],
     ['dun', 'Dunmore', '#8b3844', '#f5c880'], ['ash', 'Ashcombe', '#5555a0', '#dce0fa'],
-    ['red', 'Redwick', '#b53a39', '#f7ebd0'], ['val', 'Valemoor', '#2c7183', '#ccedee'],
+    ['red', 'Hallowmere', '#b53a39', '#f7ebd0'], ['val', 'Valemoor', '#2c7183', '#ccedee'],
     ['crt', 'Creston', '#572b65', '#f4e5f8'], ['elm', 'Elmbrook', '#1e5d42', '#eeefb5'],
     ['lyd', 'Lydden County', '#a43d37', '#f3e4ce'], ['mer', 'Mereford', '#3b567f', '#d3e7f9']
-  ].map(([id, name, primary, secondary]) => ({ id, name, primary, secondary, short: id.toUpperCase() }));
+  ].map(([id, name, primary, secondary]) => ({ id, name, nation: 'France', primary, secondary, short: id.toUpperCase() }));
   const clubs = Object.fromEntries([...D.CLUBS, ...local].map(c => [c.id, c]));
   const f = (date, venue, opponent, comp, score = null, stage = '') => ({
     id: `${new Date(date).toISOString().slice(0, 10)}-${opponent}`, date, venue, opponent, comp, score, stage
   });
-  // Riverside scores are always first here. Views put the host on the left when
+  // Rennes scores are always first here. Views put the host on the left when
   // presenting a match report. Historical fixtures do not open the live engine.
   const fixtures = [
     f(at(7, 13), 'A', 'mer', 'FR', [2, 2]),
@@ -107,8 +107,8 @@
     const days = Math.floor(date / 86400000) - Math.floor(now / 86400000);
     return days > 0 ? `${days} ${days === 1 ? 'day' : 'days'}` : 'Today';
   };
-  const currency = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
-  const money = amount => currency.format(amount);
+  /* Money is read in the career's own country at display time; nothing stored changes. */
+  const money = amount => (global.TLCurrency || require('./currency')).format(Math.round(Number(amount) || 0));
   const millions = money;
   const api = { start, homeId, manager, division, clubs, fixtures, homeFixtures, form, next, competition, fixtureCompetition, matchConfig, standings, positionHistory, opponentManager,
     squad, portraitFor, leaders, finance, shortDate, calendar, leadTime, ordinal, money, millions };

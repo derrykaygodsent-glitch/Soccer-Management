@@ -5,7 +5,9 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
   const icon = name => `<svg class="hc-icon" aria-hidden="true"><use href="#${name.startsWith('i-')?name:'hc-i-'+name}"/></svg>`;
   const media = /* @CLUB_MEDIA@ */ {};
-  const art = (name, alt = '') => `<img class="cc-art" src="${media[name]}" alt="${esc(alt)}" width="640" height="360">`;
+  /* A key with no picture renders nothing: a broken frame is worse than white space. */
+  const art = (name, alt = '') => media[name] ? `<img class="cc-art" src="${media[name]}" alt="${esc(alt)}" width="640" height="360">` : '';
+  const hasArt = name => !!media[name];
   const attr = (name, value) => value == null || value === '' ? '' : ` ${name}="${esc(value)}"`;
   const btn = (caption, cmd, val, options = {}) => `<button type="button" class="cc-btn${options.kind?' cc-btn-'+options.kind:''}" data-c-do="${esc(cmd)}"${attr('data-c-val',val)}${attr('aria-label',options.label)}${options.pressed==null?'':` aria-pressed="${!!options.pressed}"`}${options.disabled?' disabled':''}>${options.icon?icon(options.icon):''}${esc(caption)}${options.arrow?icon('chevron'):''}</button>`;
   const link = (page, label, tab, key, kind = 'outline', arrow = true) => `<button type="button" class="cc-btn${kind?' cc-btn-'+kind:''}" data-c-go="${esc(page)}"${attr('data-c-tab',tab)}${attr('data-c-id',key)}>${esc(label)}${arrow?icon('chevron'):''}</button>`;
@@ -27,7 +29,27 @@
   const editForm = (command, id, fields, submit, description = '') => `<form class="cc-edit" data-c-form="${esc(command)}"${attr('data-c-val',id)}>${description?`<p class="cc-muted">${esc(description)}</p>`:''}${fields}<p class="cc-form-error" role="alert" hidden></p><div class="cc-actions"><button class="cc-btn cc-btn-primary" type="button" data-c-submit>${esc(submit)}</button></div></form>`;
   const stars = number => `<span class="cc-stars" role="img" aria-label="${number} out of 5 stars"><span aria-hidden="true">★★★★★</span><span aria-hidden="true" style="width:${20*number}%">★★★★★</span></span>`;
   const grade = letter => `<b class="cc-grade ${letter.startsWith('A')?'cc-good':'cc-lime'}" aria-label="Recommendation ${esc(letter)}">${esc(letter)}</b>`;
-  const avatar = (c, name, id, extra = '') => `<span class="cc-avatar ${extra}" aria-hidden="true">${c.portrait(id)?`<img src="${c.portrait(id)}" alt="" width="45" height="52">`:esc(initials(name))}</span>`;
+  /* One person, one face: the key is the person's id when a screen has one, the name when it does
+     not, and the same key is used by every other screen. */
+  const personHints = (id, name) => {
+    const CH = global.TLCharacters;
+    if (!CH) return null;
+    const p = id && C.players && C.players[id];
+    return CH.hintsFor(name, { gender: CH.genderOf(name), age: p ? p.age : undefined, nation: p && C.nation ? C.nation[p.nation] : undefined });
+  };
+  /* The manager is photographed, not drawn: the clubhouse rows show the same portrait as his own
+     file, so one man never wears two faces. */
+  const managerFace = name => {
+    const m = global.TLCurrentManager, p = m && m.profile;
+    if (!p || !p.name || p.name !== name) return '';
+    return global.TLCareerEntry && global.TLCareerEntry.portrait ? global.TLCareerEntry.portrait(p, 'head') : '';
+  };
+  const avatar = (c, name, id, extra = '') => {
+    const CH = global.TLCharacters, hints = personHints(id, name);
+    const key = CH && CH.keyFor(id ? 'person' : 'name', id || name);
+    const face = managerFace(name) || (CH && key ? CH.head(key, hints) : '');
+    return `<span class="cc-avatar ${extra}" aria-hidden="true">${face || esc(initials(name))}</span>`;
+  };
   const rank = rating => `<span class="cc-rating ${rating>=7.15?'cc-good':rating>=6.8?'cc-info':'cc-warn'}">${Number(rating).toFixed(2)}</span>`;
   const num = n => new Intl.NumberFormat('en-GB').format(n);
   const compact = H.money;
@@ -48,7 +70,7 @@
   function score(c,f,large = false) {
     const left=f.venue==='A'?f.opponent:H.homeId, right=f.venue==='A'?H.homeId:f.opponent;
     const numbers=f.score?(f.venue==='A'?[f.score[1],f.score[0]]:f.score):null;
-    return `<div class="cc-score${large?' cc-score-art':''}">${large?art('floodlights'):''}<div class="cc-score-line"><div>${c.crest(left)}<span>${esc(H.clubs[left].name)}</span></div><strong>${numbers?numbers.join(' – '):'v'}</strong><div>${c.crest(right)}<span>${esc(H.clubs[right].name)}</span></div></div></div>`;
+    return `<div class="cc-score${large?' cc-score-art':''}">${large?art('floodlights'):''}<div class="cc-score-line"><div>${c.crest(left)}<span>${esc(H.clubs[left].name)}</span></div><strong>${numbers?numbers.join('-'):'v'}</strong><div>${c.crest(right)}<span>${esc(H.clubs[right].name)}</span></div></div></div>`;
   }
   const resource = (small,big,description,symbol = 'money') => `<div class="cc-resource"><span class="cc-resource-icon">${icon(symbol)}</span><div><strong>${esc(small)}</strong><div>${big}</div>${description?`<small>${esc(description)}</small>`:''}</div></div>`;
   const breakdown = entries => `<dl class="cc-breakdown">${entries.map(([name,amount])=>`<div><dt>${esc(name)}</dt><dd>${H.money(amount)}</dd></div>`).join('')}</dl>`;
@@ -61,6 +83,6 @@
   const lookup = (rows,id) => rows.find(x=>x.id===id);
   const textMatch = (q,...values) => !q||values.some(v=>String(v||'').toLocaleLowerCase('en-GB').includes(q.trim().toLocaleLowerCase('en-GB')));
   const tabs = (...entries) => options(entries);
-  global.TLClubUI = { views:{}, H,C,art,esc,icon,btn,link,card,empty,values,tag,result,resultColor,form,initials,select,search,check,
+  global.TLClubUI = { views:{}, H,C,art,hasArt,esc,icon,btn,link,card,empty,values,tag,result,resultColor,form,initials,select,search,check,
     formSelect,formField,editForm,stars,grade,avatar,rank,num,compact,stamp,month,week,nation,scroll,table,tr,meter,spark,clubName,standings,score,resource,breakdown,chart,lookup,textMatch,optionTags,tabs };
 })(window);

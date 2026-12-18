@@ -1,0 +1,40 @@
+{
+  "edition": "2026-11-25-flashscore-03",
+  "checked": "2026-11-25",
+  "clubs": [
+    {
+      "clubId": "EGY-pyramids-fc",
+      "url": "https://www.flashscore.com/team/pyramids/zyHMiDZ6/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "groups": {
+        "Goalkeepers": "Ahmed El Shenawy|1|35\nMahmoud Gad|28|28\nHazem Gamal|31|21\nZiyad Haithem|16|20",
+        "Defenders": "Khaled Awad|24|23\nMohamed Chibi|15|33|Morocco\nEyad El Askalany|34|21\nKarim Hafez|29|30\nMohamed Hamdi|21|31\nAhmed Samy|4|34",
+        "Midfielders": "Walid El Karti|18|32\nAhmed Fawzi|35|24\nHamed Hamdan|5|26\nMohanad Lasheen|14|30\nNasser Maher|22|29\nYoussef Obama|7|30\nOtta|23|23\nMahmoud Saber|8|25\nAhmed Tawfik|12|35",
+        "Forwards": "Ahmed Abdelkader|9|27\nNadir Benbouali|13|26\nDodo El Gabas|26|38\nEwerton|32|29\nOdeh Fakhoury|25|20\nMostafa Fathi|11|32\nAli Hamouda|38|\nAbdelrahman Magdi|20|29\nZalaka|17|27\nMostafa Ziko|30|29"
+      },
+      "playerSources": {
+        "Mohamed Chibi": "https://www.flashscore.com/player/chibi-mohamed/fo9gX6v9/"
+      },
+      "publicValues": [
+        {
+          "player": "Nasser Maher",
+          "eur": 587000,
+          "url": "https://www.flashscore.com/player/maher-nasser/EHrI18gb/transfers/"
+        }
+      ]
+    },
+    {
+      "clubId": "EGY-smouha",
+      "url": "https://www.flashscore.com/team/smouha/t6WUYDaO/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "groups": {
+        "Goalkeepers": "Haidar|16|22\nAhmed Mayhoub|28|30\nHussein Taimour|1|26",
+        "Defenders": "Ahmed Abdel Rasoul|4|30\nAbdelrahman Amer|6|35\nMohamed Desouki|3|28\nAli Gamal|30|27\nOmar Mohsen|25|20\nClement Niyigena|13|25\nMohamed Ragab|24|27",
+        "Midfielders": "Mohamed Adel|19|31\nAhmed Amin|99|22\nKhaled El Ghandour|10|32\nAhmed El Nadry|17|27\nAmr El Sisi|7|32\nSamir Fekri|8|31\nHesham Hafez|2|25\nMohamed Kone|66|21\nSamadou Attidjikou|15|22\nMohamed Samiae|22|26",
+        "Forwards": "Hady Amer|77|21\nPape Badji|20|27\nHesham Balaha|27|30\nGabriel Chukwudi|29|23\nFady Farid|23|29\nMohamed Farouk|11|27\nMarwan Hamdi|9|25\nMakarona|14|24\nMohamed Abdelghani|21|24\nAhmed Saleh|88|21"
+      }
+    }
+  ]
+}

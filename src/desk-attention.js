@@ -5,13 +5,13 @@ const showMoney=n=>(g.TLLuma||require('./luma')).format(n);
   function describe(s, desk, r) {
     const name=id=>g.TLManagerLife.pool?.find(p=>p.id===id)?.name||String(id);
     if(Array.isArray(r)){const [id,v]=r;if(desk==='scouting')return `${name(v)} · scouting report from ${id}`;if(desk==='kitOffice')return `${v} · filed ${g.TLManagerLife.date(id)}`;if(desk==='medical')return `${name(id)} · recovery until ${g.TLManagerLife.date(v)}`;if(desk==='development')return `${name(id)} · ${v.sessions} training sessions, ${v.minutes} match minutes`;return `${name(id)} · contact updated`;}
-    if(typeof r==='string')return ['squad','tactics','planner'].includes(desk)?name(r):r;
+    if(typeof r==='string')return ['squad','tactics'].includes(desk)?name(r):r;
     if(typeof r==='number')return `Season review · ${r}`;
     if(r.kind&&r.due!=null)return `${String(r.kind).replace(/([A-Z])/g,' $1')} · ${name(r.id)} · ${g.TLManagerLife.date(r.due)}`;
     if(r.label&&r.personal!=null)return `${r.label} · wallet ${showMoney(r.personal)}, club ${showMoney(r.club)}`;
     if(r.approved)return 'FA hearing · '+r.approved.join(', ');
     if(desk==='bids')return `${r.name} · ${r.to} · ${r.status}`;
-    if(desk==='fixtures')return `${r.team} ${r.result?.join('–')||'v'} ${r.host}`;
+    if(desk==='fixtures')return `${r.team} ${r.result?.join('·')||'v'} ${r.host}`;
     if(desk==='transfers')return `${name(r.id)} · From ${r.from||'Free agent'} to ${r.to||'Released'}`;
     return r.title||r.text||r.name||r.club||r.opponent||r.label||`Record dated ${g.TLManagerLife.date(r.day??s.day)}`;
   }
@@ -53,7 +53,6 @@ const showMoney=n=>(g.TLLuma||require('./luma')).format(n);
         .filter((r) => r?.club === s.club?.name)
         .map((r) => [r.day, r.title]),
     );
-    recent("planner", s.roster);
     recent("tactics", s.roster);
     recent(
       "development",
@@ -119,7 +118,7 @@ const showMoney=n=>(g.TLLuma||require('./luma')).format(n);
     return { counts, actions, dirty, fresh, details };
   }
   // Keep the arrival snapshot for this visit, including while filtering or sorting the desk.
-  function digest(items){if(!items.length)return '';const e=g.TLClubUI.esc,row=x=>`<li><small class="attention-tag">New</small> ${x.mail!=null?`<button data-update-mail="${e(x.mail)}">Open ${e(x.label)}</button>`:e(x.label)}</li>`;return `<section class="arrival-brief"><small>DESK BRIEFING</small><h3>New since your last visit · ${items.length}</h3><ul>${items.slice(0,3).map(row).join('')}</ul>${items.length>3?`<details open><summary>Show ${items.length-3} more</summary><ul>${items.slice(3).map(row).join('')}</ul></details>`:''}</section>`;}
+  function digest(items){if(!items.length)return '';const e=g.TLClubUI.esc,row=x=>`<li><small class="attention-tag">New</small> ${x.mail!=null?`<button data-update-mail="${e(x.mail)}">Open ${e(x.label)}</button>`:e(x.label)}</li>`;return `<section class="arrival-brief"><small>DESK BRIEFING</small><h3>New since your last visit · ${items.length}</h3><ul>${items.slice(0,3).map(row).join('')}</ul>${items.length>3?`<button type="button" class="arrival-more" data-hc-open="inbox">All ${items.length} in the inbox</button>`:''}</section>`;}
   function mark(root,s,page,items){const tags=new WeakMap();function tag(node,text){if(!node)return;const used=tags.get(node)||[];if(used.includes(text))return;tags.set(node,[...used,text]);const chip=document.createElement('small');chip.className='attention-tag'+(text==='Needs response'?' due':'');chip.textContent=text;node.append(' ',chip);}
     const find=(attr,val)=>[...root.querySelectorAll('['+attr+']')].find(el=>el.getAttribute(attr)===String(val));
     for(const x of items){const r=x.record;if(page==='scouting'&&Array.isArray(r)){const cell=[...root.querySelectorAll('[data-life=recOpen]')].find(el=>el.dataset.v===r[1]);tag(cell?.closest('th'),'New');}if(page==='squad'&&typeof r==='string')tag(find('data-squad-player',r)?.closest('th'),'New');if(page==='bids'&&r)tag(find('data-bid-id',r.id)?.querySelector('h3'),'New');if(page==='kitOffice'&&Array.isArray(r))tag(find('data-kit-list',r[1])?.closest('details')?.querySelector('summary'),'New');if(page==='social'){const story=x.story||(r&&(s.kitWire?.includes(r)?'register:'+r.id:s.transferWire?.includes(r)?'transfer:'+r.id+':'+r.day:'district:'+r.day+r.title));if(story)tag(find('data-pulse-like',story)?.closest('article')?.querySelector('header'),'New');}}

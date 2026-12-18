@@ -16,7 +16,7 @@ global.TLClubUI = {
 
 function start() {
   const s = W.create({
-    name: 'Nia Bell', age: 31, gender: 'Female', nation: 'Valdoria',
+    name: 'Nia Bell', age: 31, gender: 'Female', nation: 'England',
     job: 'Community coach', marital: 'Single', children: [], face: 'Oval',
     skin: 'Brown', path: 'found',
   }, 'contact-network');
@@ -43,7 +43,8 @@ test('professional exchanges are saved to a reputation-scored contacts notebook'
   assert.match(html, /Nora Bell/);
   assert.match(html, /Reputation/);
   assert.match(html, /Ask for an introduction/);
-  assert.match(Household.render(s), /data-v="connections"/);
+  assert.match(Household.render(s), /data-house-tab="circle"/, 'the household offers its circle of contacts from the section nav');
+  assert.match(Household.render(s, 'circle'), /data-v="connections"/, 'and the notebook opens from that section');
   assert.match(People.render(s, 'people'), /data-v="connections"/);
 });
 
@@ -53,7 +54,7 @@ test('earned reputation makes the introduction chain deliver local access, club 
   const local = Circle.step(s, s.household, source, mail);
   assert.match(local.outcome, /trusted local contact/);
   assert.equal(s.connections.people[0].role, Circle.details(s, source).link);
-  assert.ok(Talent.connections(s, W.pool).includes('Valdoria'));
+  assert.ok(Talent.connections(s, W.pool).includes('England'));
   assert.equal(s.household.circleProgress[source.id].level, 1);
 
   s.day += 14;

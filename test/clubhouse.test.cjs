@@ -31,7 +31,7 @@ test('Home, Schedule and the historical report share one dated fixture list and 
   assert.equal(C.leagues[0].rows,H.standings);
 });
 
-test('first-team roles, leaders and Quick Pick use the deterministic Riverside roster',()=>{
+test('first-team roles, leaders and Quick Pick use the deterministic Rennes roster',()=>{
   assert.deepEqual(C.roster.map(p=>p.id),H.squad.map(p=>p.id));
   const forward=C.players[C.leaders.forward], winger=C.players[C.leaders.winger];
   assert.equal(forward.goals,16); assert.equal(forward.rating,8.38);
@@ -99,10 +99,10 @@ test('scout reports and transfer drafts do not spend cash; budget adjustments pr
 });
 
 test('planning changes validate known identifiers and preserve the cup fixture',()=>{
-  const state=S.normalize({offers:{fake:10,marin:-1},focus:[{id:'portugal',region:'unlisted'}],sheet:[{toString:null},'rvr_11','rvr_17','rvr_17'],budgetShift:'21000'});
+  const state=S.normalize({offers:{fake:10,marin:-1},focus:[{id:'vasmark',region:'unlisted'}],sheet:[{toString:null},'rvr_11','rvr_17','rvr_17'],budgetShift:'21000'});
   assert.deepEqual(state.offers,{});assert.deepEqual(state.focus,[]);assert.equal(state.budgetShift,0);
   assert.equal(state.sheet[0],null);assert.equal(state.sheet[1],null);assert.equal(state.sheet[2],'rvr_17');assert.equal(state.sheet[3],null);
-  const focus={id:'test-focus',region:'Finland',pos:'CM',priority:'High'};
+  const focus={id:'test-focus',region:'Africa',pos:'CM',priority:'High'};
   let s=S.reduce(state,'focus-put',focus);assert.deepEqual(s.focus,[focus]);
   s=S.reduce(s,'focus-put',{...focus,priority:'Low'});assert.equal(s.focus[0].priority,'Low');
   s=S.reduce(s,'focus-delete',focus.id);assert.deepEqual(s.focus,[]);
@@ -121,7 +121,7 @@ test('every enabled clubhouse destination and tab renders in the offline bundle'
   const context={document:{readyState:'loading',addEventListener(){}}};context.window=context;
   for (const [,source] of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)) runInNewContext(source,context);
   const views=context.TLClubUI.views;
-  const names=['inbox','schedule','squad','planner','scouting','transfers','club','competitions','vision','dynamics','staff','development','finance','tactics','player','day','medical','training'];
+  const names=['inbox','schedule','squad','scouting','transfers','club','competitions','vision','dynamics','staff','development','finance','tactics','player','day','medical','training'];
   assert.deepEqual(Object.keys(views).sort(),names.sort());
   const s=context.TLClubState.normalize(), fiscal=context.TLClubState.budgets(s);
   const season=context.TLSeasonState.open(undefined,s.sheet), ledger=season.value, api=context.TLSeasonCalendar;
@@ -135,7 +135,7 @@ test('every enabled clubhouse destination and tab renders in the offline bundle'
     for(const [,target] of html.matchAll(/data-c-go="([^"]+)"/g)) assert.ok(target==='home'||views[target],`${key}/${tab} routes to ${target}`);
     count++;
   }
-  assert.equal(count,75);
+  assert.equal(count,74);
   const home=context.TLClubOffice.clubhouse(ctx);
   assert.match(home,/Manager’s Office[\s\S]+Fixture list[\s\S]+The Terrace/);
   assert.match(home,/16 goals/);

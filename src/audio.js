@@ -2,15 +2,17 @@
 (function (global) {
   'use strict';
   const Audio = {
-    ctx: null, master: null, crowdGain: null, crowdFilter: null, muted: false, ready: false,
+    ctx: null, master: null, crowdGain: null, crowdLevel: null, crowdFilter: null, muted: false, ready: false, volume: 0.9, crowd: 1,
     init() {
       if (this.ready) return;
       try {
         const AC = global.AudioContext || global.webkitAudioContext;
         if (!AC) return;
         this.ctx = new AC();
+        const saved = global.TLPrefs ? global.TLPrefs.all() : null;
+        if (saved) { this.volume = Math.max(0, Math.min(1, saved.master / 100)); this.crowd = Math.max(0, Math.min(1, saved.crowd / 100)); }
         this.master = this.ctx.createGain();
-        this.master.gain.value = 0.9;
+        this.master.gain.value = this.muted ? 0 : this.volume;
         this.master.connect(this.ctx.destination);
         // crowd: looping brown noise -> lowpass -> gain
         const len = this.ctx.sampleRate * 3;
@@ -27,7 +29,8 @@
         this.crowdFilter = this.ctx.createBiquadFilter();
         this.crowdFilter.type = 'lowpass'; this.crowdFilter.frequency.value = 650; this.crowdFilter.Q.value = 0.4;
         this.crowdGain = this.ctx.createGain(); this.crowdGain.gain.value = 0.05;
-        src.connect(this.crowdFilter); this.crowdFilter.connect(this.crowdGain); this.crowdGain.connect(this.master);
+        this.crowdLevel = this.ctx.createGain(); this.crowdLevel.gain.value = this.crowd;
+        src.connect(this.crowdFilter); this.crowdFilter.connect(this.crowdGain); this.crowdGain.connect(this.crowdLevel); this.crowdLevel.connect(this.master);
         src.start();
         // slow swell LFO
         const lfo = this.ctx.createOscillator(); lfo.frequency.value = 0.07;
@@ -39,7 +42,19 @@
     resume() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
     setMuted(m) {
       this.muted = m;
-      if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 0.9, this.ctx.currentTime, 0.05);
+      if (this.master) this.master.gain.setTargetAtTime(m ? 0 : this.volume, this.ctx.currentTime, 0.05);
+    },
+    setVolume(percent) {
+      const n = Number(percent);
+      if (!Number.isFinite(n)) return;
+      this.volume = Math.max(0, Math.min(1, n / 100));
+      if (this.master && !this.muted) this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.05);
+    },
+    setCrowd(percent) {
+      const n = Number(percent);
+      if (!Number.isFinite(n)) return;
+      this.crowd = Math.max(0, Math.min(1, n / 100));
+      if (this.crowdLevel) this.crowdLevel.gain.setTargetAtTime(this.crowd, this.ctx.currentTime, 0.08);
     },
     excitement(v, dur = 2.5) {
       if (!this.ready || this.muted) return;

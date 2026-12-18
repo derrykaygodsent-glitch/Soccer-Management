@@ -1,0 +1,107 @@
+{
+  "edition": "2026-11-25-flashscore-04",
+  "checked": "2026-11-25",
+  "clubs": [
+    {
+      "clubId": "JPN-kashima-antlers",
+      "url": "https://www.flashscore.com/team/kashima-antlers/4nNKlKo9/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/",
+        "https://www.flashscore.com/team/kashima-antlers/4nNKlKo9/transfers/"
+      ],
+      "reviewNote": "Used the direct squad table, not the older indexed fixtures and squad snippets. Transfers support Yan, Hirose, Matheus Bueno, Onuki, Omori and Matsumoto. Held back Daigo Hirashima and Eito Takaki (unplayed in the visible table, with no dated evidence captured).",
+      "groups": {
+        "Goalkeepers": "Tomoki Hayakawa|1|27\nYuji Kajikawa|29|35\nTaiki Yamada|21|24",
+        "Defenders": "Kaito Chida|4|32\nRikuto Hirose|37|31\nKim Tae-Hyeon|3|26\nRyuta Koike|25|31\nHaruto Matsumoto|32|20\nAnthony Motosuna|35|17\nRyoya Ogawa|7|30\nYugo Okawa|28|19\nSho Omori|19|27\nIkuma Sekigawa|5|26\nKeisuke Tsukui|23|22\nNaomichi Ueda|55|32",
+        "Midfielders": "Haruki Hayashu|24|23\nYuta Higuchi|14|30\nMatheus Bueno|8|28\nYuta Matsumura|27|25\nKento Misao|6|30\nRui Onuki|42|18\nGaku Shibasaki|10|34",
+        "Forwards": "Aleksandar Cavric|77|32\nElber|17|34\nLeo Ceara|9|31\nYuma Suzuki|40|30\nKyosuke Tagawa|11|27\nHomare Tokuda|34|19\nYan|18|28\nMinato Yoshida|30|18"
+      },
+      "publicValues": [
+        {
+          "player": "Ryoya Ogawa",
+          "eur": 881000,
+          "url": "https://www.flashscore.com/player/ogawa-ryoya/dpxg9jM8/"
+        }
+      ]
+    },
+    {
+      "clubId": "JPN-urawa-red-diamonds",
+      "url": "https://www.flashscore.com/team/urawa-reds/C8IHSxPk/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/",
+        "https://www.flashscore.com/team/urawa-reds/C8IHSxPk/transfers/"
+      ],
+      "reviewNote": "Club transfers support Arai, Hayashi, Yamane, Seko, Sasa, Minamino and Ogawa before the cutoff. Held back Atsushi Inagaki, Atsuro Takahashi and Reon Tanaka because the accessible evidence did not establish their status by the review date. Used the earlier season-view ages where the direct table had advanced; left conflicting Fukui age unresolved.",
+      "groups": {
+        "Goalkeepers": "Yoshiaki Arai|44|30\nKoki Fukui|23|\nShusaku Nishikawa|1|40",
+        "Defenders": "Danilo Boza|3|28\nKotaro Hayashi|18|26\nEiichi Katayama|32|34\nKota Kudo|15|23\nYuta Miyamoto|2|26\nKenta Nemoto|5|23\nMiki Yamane|6|32",
+        "Midfielders": "Samuel Gustafson|11|31\nJunpei Hayakawa|39|20\nRenji Hidano|36|22\nMatheus Savio|10|29\nKota Mizunuma|8|36\nYoichi Naganuma|88|29\nNaoto Ogawa|48|18\nShuta Sasa|33|19\nTatsuki Seko|12|28\nHayate Ueki|37|22\nTakeshi Wada|43|17\nRyoma Watanabe|13|29\nKaito Yasui|25|26",
+        "Forwards": "Takuro Kaneko|7|29\nHiiro Komori|17|26\nHarumi Minamino|42|22\nAdo Onaiwu|45|30"
+      },
+      "publicValues": [
+        {
+          "player": "Danilo Boza",
+          "eur": 1200000,
+          "url": "https://www.flashscore.com/player/danilo-boza/65bpTwwE/"
+        }
+      ]
+    },
+    {
+      "clubId": "JPN-vissel-kobe",
+      "url": "https://www.flashscore.com/team/vissel-kobe/698tGI9q/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/",
+        "https://www.flashscore.com/team/vissel-kobe/698tGI9q/transfers/"
+      ],
+      "reviewNote": "Transfers support the current club assignments of Anderson Lopes, Erik, Issei Takahashi and Kota Watanabe, and Hirose at Kashima. Held back Ryotaro Iuchi and Sota Ito (unplayed with no dated evidence captured); left Shota Arai age unresolved.",
+      "groups": {
+        "Goalkeepers": "Shota Arai|21|\nShuichi Gonda|71|37\nDaiya Maekawa|1|32",
+        "Defenders": "Caetano|16|27\nDiego|15|31\nNanasei Iino|2|30\nRyosuke Irie|57|22\nTakuya Iwanami|31|32\nKatsuya Nagato|41|31\nGotoku Sakai|24|35\nIssei Takahashi|17|28\nMatheus Thuler|3|27\nKaito Yamada|43|20\nTetsushi Yamakawa|4|29",
+        "Midfielders": "Yuta Goke|5|27\nKento Hamasaki|28|19\nMitsuki Hidaka|44|23\nHaruya Ide|18|32\nYosuke Ideguchi|7|30\nYuan Iwamoto|23|20\nYuya Kuwasaki|25|28\nDaiju Sasaki|13|27\nKota Watanabe|20|28",
+        "Forwards": "Anderson Lopes|9|33\nErik|94|32\nHyoei Kawabata|62|18\nRen Komatsu|29|28\nJean Patric|26|29\nYoshinori Muto|11|34\nYuya Osako|10|36"
+      },
+      "publicValues": [
+        {
+          "player": "Anderson Lopes",
+          "eur": 1200000,
+          "url": "https://www.flashscore.com/player/anderson-lopes/YJY75OUm/"
+        }
+      ]
+    },
+    {
+      "clubId": "JPN-sanfrecce-hiroshima",
+      "url": "https://www.flashscore.com/team/sanfrecce-hiroshima/fX7MRdvd/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/",
+        "https://www.flashscore.com/team/sanfrecce-hiroshima/fX7MRdvd/transfers/"
+      ],
+      "reviewNote": "Club transfer history dates Haller, Asano and Kawamura arrivals and the Yengi loan before the cutoff. Held back Minato Hara and Narumi Takahashi (unplayed with no dated evidence captured); left age unresolved where season views differed without a cutoff-age check.",
+      "groups": {
+        "Goalkeepers": "Keisuke Osako|1|27\nIssei Ouchi|99|26\nYudai Tanaka|21|31",
+        "Defenders": "Naoto Arai|5|30\nHayato Araki|4|31\nKim Ju-Sung|37|\nShuto Nakano|15|26\nSho Sasaki|19|37\nTsukasa Shiotani|33|\nTaichi Yamasaki|3|25",
+        "Midfielders": "Shunki Higashi|7|26\nHayao Kawabe|6|31\nTakumu Kawamura|8|27\nShimon Kobayashi|45|18\nSota Koshimichi|32|22\nTaishi Matsumoto|14|28\nYotaro Nakajima|35|20\nRento Noguchi|46|18\nHiroto Ota|48|18\nDaiki Suga|18|28",
+        "Forwards": "Takuma Asano|29|32\nShun Ayukawa|23|25\nSebastien Haller|22|32\nMutsuki Kato|11|29\nNaoki Maeda|41|31\nAkito Suzuki|10|23\nKusini Yengi|9|27"
+      },
+      "publicValues": [
+        {
+          "player": "Sebastien Haller",
+          "eur": 979000,
+          "url": "https://www.flashscore.com/player/haller-sebastien/Ie17FSsK/"
+        },
+        {
+          "player": "Takuma Asano",
+          "eur": 1400000,
+          "url": "https://www.flashscore.com/player/asano-takuma/lrscbe6I/"
+        }
+      ]
+    }
+  ]
+}

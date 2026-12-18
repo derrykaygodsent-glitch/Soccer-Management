@@ -3,6 +3,9 @@
   'use strict';
   const config=/* @CLOUD@ */ {}, backupKey='touchline.manager.cloud.backup.v2', linkKey='touchline.manager.cloud.link.v2';
   const sessionKey='touchline.manager.cloud.tab';
+  /* the public board every career writes to on save; read through the game's cache */
+  const LADDER='/rest/v1/touchline_leaderboard?select=manager,club,day,season,matches,board_trust&order=day.desc&limit=12';
+  let board=null;
   function init(game){
     let token,user,link;function currentLink(){try{return JSON.parse(localStorage.getItem(linkKey)||'{}')[game.current()?.id]||null;}catch{return null;}}
     function bind(id,value){const links=JSON.parse(localStorage.getItem(linkKey)||'{}');links[id]=value;localStorage.setItem(linkKey,JSON.stringify(links));}
@@ -10,6 +13,7 @@
     dialog.innerHTML=`<fieldset><header class="locker-hero"><div><small>TOUCHLINE　 /　 CAREER SERVICES</small><h2>Cloud locker</h2><p>Your career, on either device.</p></div><button type="button" aria-label="Close cloud locker" data-action="close">×</button></header>
     <main class="locker-body"><section data-auth><form data-credentials><h3 data-auth-title>Welcome back</h3><label>Email address<input required type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="you@example.com"></label><label>Password<input required type="password" autocomplete="current-password" enterkeyhint="go"></label><button class="locker-primary" type="submit" data-auth-submit>Sign in</button></form><button data-action="authMode" class="locker-link">New here? Create an account</button></section>
     <section data-slots hidden><small id="cloudUser"></small><article data-device><small>ON THIS DEVICE</small><h3 data-manager></h3><p data-link-state></p><button class="locker-primary" data-action="upload">Upload career</button></article><article><small>IN YOUR CLOUD LOCKER</small><h3 data-cloud-count>Private careers</h3><label data-picker>Choose a career<select aria-label="Cloud career"></select></label><p data-cloud-detail></p><button class="locker-primary" data-action="load">Continue cloud career </button><button class="locker-link" data-action="delete" hidden>Delete selected cloud save</button><button class="locker-link" data-action="list">Refresh</button><small>Up to 10 cloud saves per account.</small></article></section>
+    <section data-ladder hidden><small>WORLD LADDER</small><h3>Managers saving to this world</h3><ol class="locker-ladder" data-ladder-list></ol><p data-ladder-note></p><button class="locker-link" data-action="ladder">Refresh ladder</button></section>
     <p role="status" aria-live="polite"></p><details open class="locker-tools"><summary>Backup &amp; account options</summary><section data-cloud-tools hidden><label>Separate copy name<input maxlength="64" value="Manager career"></label><button data-action="create">Upload a separate copy</button><button data-action="logout">Sign out</button></section><button data-action="export">Export career file</button><label>Import career file<input type="file" accept="application/json,.json" data-import></label><button data-action="recover">Restore previous local backup</button></details></main></fieldset>`;
     document.body.append(dialog);
     const el=q=>dialog.querySelector(q),status=t=>el('[role=status]').textContent=t;
@@ -25,9 +29,36 @@
       const r=await fetch(config.url+path,{method:body?'POST':'GET',headers:{apikey:config.key,...(token?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});
       const text=await r.text(),data=text?JSON.parse(text):{};if(!r.ok){if(r.status===401){token=user=null;rows=[];try{sessionStorage.removeItem(sessionKey);}catch{}account();}throw Error(data.msg||data.message||data.error_description||'Request failed.');}return data;
     }
+    /* The world ladder is public: it is the same table every career writes to when it
+       saves, so the locker can show who else is in this world without any private data.
+       It is cached in the game (`TLWorldLadder`) and read at most once a day, so opening
+       the locker is instant and a device with no signal still shows the last board. */
+    const Ladder=()=>global.TLWorldLadder||null;
+    function paintLadder(cache,footer){
+      const listEl=el('[data-ladder-list]'),note=el('[data-ladder-note]');
+      if(!cache||!cache.rows.length){listEl.replaceChildren();note.textContent=footer||'No career has saved to this world yet.';return;}
+      listEl.replaceChildren(...cache.rows.map(r=>{const li=document.createElement('li'),b=document.createElement('b'),span=document.createElement('span');
+        b.textContent=r.manager;
+        span.textContent=[r.club||'Between clubs',r.day==null?null:'day '+r.day,(r.matches||0)+' matches',r.board==null?null:'board '+r.board].filter(Boolean).join(' · ');
+        li.append(b,span);return li;}));
+      note.textContent=[`${cache.rows.length} career${cache.rows.length===1?'':'s'} saving to this world`,footer].filter(Boolean).join(' · ')+'.';
+    }
+    async function ladder(force){
+      const section=el('[data-ladder]');if(!section)return;section.hidden=false;
+      const L=Ladder();
+      if(!L){paintLadder({rows:[]},'The ladder cache is unavailable in this build. Local saves still work.');return;}
+      /* the board already on this device is shown first, so the panel is never blank while a read is in flight */
+      const shown=L.refresh(()=>api(LADDER),{force:!!force});
+      const cached=L.read();
+      if(cached.rows.length)paintLadder(cached,'read '+L.ago(cached.age));
+      const result=await shown;
+      const footer=result.error?(result.rows.length?`ladder unavailable: ${result.error}, showing the board read ${L.ago(result.age)}`:`ladder unavailable: ${result.error}`):'read '+L.ago(result.age);
+      paintLadder(result,footer);
+      if(result.source==='cloud'){try{global.dispatchEvent(new CustomEvent('touchline:ladder'));}catch{}}
+    }
     async function list(){const previous=el('select').value;rows=await api('/rest/v1/touchline_careers?select=id,name,revision,updated_at&order=updated_at.desc');el('select').replaceChildren(...rows.map(r=>new Option(`${r.name} · rev ${r.revision} · ${new Date(r.updated_at).toLocaleString()}`,r.id)));const preferred=[previous,currentLink()?.id].find(id=>rows.some(r=>r.id===id));if(preferred)el('select').value=preferred;selected();}
     async function act(a){
-      if(a==='close')return dialog.close();if(a==='authMode'){signup=!signup;el('[data-auth-title]').textContent=signup?'Create your locker':'Welcome back';el('[data-auth-submit]').textContent=signup?'Create account':'Sign in';el('[type=password]').autocomplete=signup?'new-password':'current-password';el('[data-action=authMode]').textContent=signup?'Already registered? Sign in':'New here? Create an account';status('');return;}if(a==='upload'){a=currentLink()?.owner===user?.id?'save':'create';el('[maxlength]').value=game.current()?.profile.name||'Manager career';}
+      if(a==='close')return dialog.close();if(a==='ladder'){await ladder(true);return;}if(a==='ladderOpen'){await ladder(false);return;}if(a==='authMode'){signup=!signup;el('[data-auth-title]').textContent=signup?'Create your locker':'Welcome back';el('[data-auth-submit]').textContent=signup?'Create account':'Sign in';el('[type=password]').autocomplete=signup?'new-password':'current-password';el('[data-action=authMode]').textContent=signup?'Already registered? Sign in':'New here? Create an account';status('');return;}if(a==='upload'){a=currentLink()?.owner===user?.id?'save':'create';el('[maxlength]').value=game.current()?.profile.name||'Manager career';}
       if(a==='export'){const snap=capture(),c=check(snap),u=URL.createObjectURL(new Blob([JSON.stringify(snap)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='Touchline-day-'+c.day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);return status('Career file exported. Keep it private.');}
       if(a==='recover'){const b=JSON.parse(localStorage.getItem(backupKey));if(!b)throw Error('No previous local backup.');await restore(b.snapshot,b.link);return;}
       if(!config.url)throw Error('Cloud saves are not configured for this build. Local saves still work.');
@@ -54,11 +85,13 @@
       link={owner:user.id,id:saved.slot_id,revision:saved.saved_revision};bind(snapshot.career.id,link);account();status('Saved to cloud · revision '+link.revision);try{await list();}catch{status('Saved to cloud · revision '+link.revision+'. Refresh the slot list to see it.');}
     }
     async function run(a){const lock=el('fieldset');if(lock.disabled)return;lock.disabled=true;try{await act(a);}catch(err){status(err.message);}finally{lock.disabled=false;}}
-    document.addEventListener('click',async e=>{if(!e.target.closest('[data-cloud]'))return;account();el('[maxlength]').value=game.current()?.profile.name||'Manager career';status(config.url?'':'Cloud is unavailable. Local saves still work.');dialog.showModal();if(token)await run('list');});
+    document.addEventListener('click',async e=>{if(!e.target.closest('[data-cloud]'))return;account();el('[maxlength]').value=game.current()?.profile.name||'Manager career';status(config.url?'':'Cloud is unavailable. Local saves still work.');dialog.showModal();run('ladderOpen');if(token)await run('list');});
+    /* the hub's ladder card reads through the same client, signed in or not */
+    board=()=>api(LADDER);
     el('[data-credentials]').onsubmit=e=>{e.preventDefault();run(signup?'signup':'login');};
     dialog.addEventListener('keydown',e=>e.stopPropagation());
     dialog.addEventListener('cancel',e=>{if(el('fieldset').disabled)e.preventDefault();});
     dialog.addEventListener('click',e=>{const a=e.target.closest('[data-action]')?.dataset.action;if(a)return run(a);});
   }
-  global.TLCloud={init};
+  global.TLCloud={init,world:()=>config.url||'',board:()=>board?board():Promise.reject(Error('The cloud locker has not started in this build.'))};
 })(window);

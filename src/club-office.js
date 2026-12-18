@@ -1,4 +1,4 @@
-/* Riverside's manager's office, the daily handover and the squad depth board. */
+/* Rennes's manager's office, the daily handover and the squad depth board. */
 (function(global){
   'use strict';
   const U=global.TLClubUI, S=global.TLSeasonState, K=global.TLSeasonCalendar;
@@ -9,7 +9,7 @@
   const comp=f=>H.fixtureCompetition(f);
   const home=H.clubs[H.homeId];
   const kinds={training:'cone',fixture:'cup',staff:'team',press:'tv',news:'radar',mail:'mail'};
-  const resultText=f=>f.pen?`${f.score.join('–')} (${f.pen.join('–')}p)`:(f.score||[]).join('–');
+  const resultText=f=>f.pen?`${f.score.join('·')} (${f.pen.join('·')}p)`:(f.score||[]).join('·');
   const resultStatus=f=>{const [a,b]=f.pen||f.score;return a>b?'W':a===b?'D':'L';};
 
   function matchHero(c,next){
@@ -17,7 +17,7 @@
     const teams=next?[H.clubs[next.home],H.clubs[next.away]]:[];
     const date=next?`${longDate(next.date)} · ${stamp(next.date)}`:'All published fixtures played';
     const ground=next?H.clubs[next.home].stadium:home.stadium;
-    return `<section class="tl-match-hero" aria-label="Next Riverside match">${art('quayside')}
+    return `<section class="tl-match-hero" aria-label="Next Rennes match">${art('quayside')}
       <div class="tl-hero-content"><div class="tl-hero-top"><p class="tl-label"><i></i>${next?'Next match':'Season review'}</p>${next?`<span class="tl-countdown">${esc(K.countdown(s.now,next.date))}</span>`:''}</div>
       <p class="tl-hero-comp" id="homeCompetition">${esc(next?comp(next):H.division)}</p>
       <h2 id="homeFixtureTitle">${next?`${esc(teams[0].name)} <em>v</em><br>${esc(teams[1].name)}`:'Season complete'}</h2>
@@ -36,7 +36,7 @@
       available.slice(0,3).map(a=>{
         const f=a.kind==='fixture'?slate.find(f=>f.id===a.id):null;
         const control=f?`<button class="tl-row-action" type="button" data-hc-fixture="${esc(f.id)}" aria-label="Open ${esc(a.label)} fixture details">Open</button>`:'';
-        const detail=f?.result?`${a.desc} · FT ${f.result.goals.join('–')}`:a.desc;
+        const detail=f?.result?`${a.desc} · FT ${f.result.goals.join('·')}`:a.desc;
         return taskRow(c,{label:a.label,detail,glyph:kinds[a.kind]||'calendar',right:stamp(a.time),tone:f?'match':'',control});
       }).join('');
     return `<section class="tl-panel tl-agenda" aria-label="Today’s desk">${panelHead('Today’s desk',new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(s.now),`<button type="button" class="tl-icon" data-hc-open="day" aria-label="Open club calendar">${icon('calendar')}</button>`)}
@@ -92,7 +92,7 @@
   const pauseCopy={
     manual:['Processing stopped','You stopped the club clock. Continue whenever you’re ready.','stop'],
     decision:['Decision needed','Answer the required Inbox items to move the calendar forward.','mail'],
-    fixture:['Riverside matchday','Open the tactical meeting when you’re ready. Kick-off remains manual.','cup'],
+    fixture:['Rennes matchday','Open the tactical meeting when you’re ready. Kick-off remains manual.','cup'],
     target:['Calendar pause reached','The club clock reached the date you selected.','calendar'],
     end:['Season calendar complete','The final published date has been processed.','check'],
     session:['Match in progress','Finish the current matchday before advancing the calendar.','cup'],
@@ -105,34 +105,19 @@
     return `<section class="tl-handover" data-reason="${reason}"><span>${icon(glyph)}</span><div><p class="tl-label">CALENDAR PAUSED · ${days} ${days===1?'DAY':'DAYS'} PROCESSED</p><h2>${esc(title)}</h2><p>${esc(copy)}</p></div>${reason==='decision'&&messages?.[0]?`<button class="cc-btn cc-btn-outline" type="button" data-hc-mail="${esc(messages[0])}">Review decision </button>`:reason==='fixture'?`<button class="cc-btn cc-btn-primary" type="button" data-hc-progress>Tactical Meeting </button>`:''}</section>`;
   }
 
-  const units=[['GK','Keepers',['GK']],['DEF','Defence',['DC','FB']],['MID','Midfield',['DM','CM','AM']],['ATT','Attack',['W','ST']]];
-  U.views.planner={title:'Squad Planner',tabs:U.tabs(['depth','Depth chart']),
-    render(c){
-      const s=c.season.value, p=s.plan, only=c.ui.pool||'all';
-      const blocks=units.map(([id,label,positions],index)=>{
-        const pool=C.roster.filter(x=>positions.includes(x.pos)).map(x=>S.availability(s,x.id));
-        const roles=x=>p.xi.includes(x.p.id)?'Starting XI':p.bench.includes(x.p.id)?'Bench':'Reserve';
-        const order=x=>x.out?3:roles(x)==='Starting XI'?0:roles(x)==='Bench'?1:2;
-        const list=pool.filter(x=>only==='all'||only==='fit'&&!x.out||only==='picked'&&order(x)<2).sort((a,b)=>order(a)-order(b)||b.p.ability-a.p.ability||a.p.name.localeCompare(b.p.name));
-        return `<section class="tl-depth-lane" data-unit="${id}"><header><span>${id}</span><h3>${label}</h3><p>${pool.filter(p=>!p.out).length}/${pool.length} available</p></header><div>${list.length?list.map(x=>`<button class="tl-depth-player" type="button" data-c-do="player" data-c-val="${x.p.id}">${U.avatar(c,x.p.name,x.p.id)}<span><b>${esc(x.p.name)}</b><small>${esc(x.p.position)}</small></span><span>${condition(x.today)}${tag(x.out?'Unavailable':roles(x),x.out?'bad':roles(x)==='Starting XI'?'good':'info')}</span></button>`).join(''):U.empty('No players in this view')}</div></section>`;
-      });
-      return `<div class="tl-depth"><header><div><p class="tl-label">FIRST TEAM / SELECTION</p><h2>Depth chart</h2><p>Natural positions and current availability, cross-checked against your saved ${esc(p.tactics.form)}.</p></div>${link('tactics','Edit club tactics','overview',null,'primary')}</header><div class="tl-depth-tools">${U.select('pool','Show players',[['all','Full squad'],['fit','Available'],['picked','Starting XI & bench']],only)}${link('medical','Medical Centre','overview',null,'text')}</div><div class="tl-depth-grid">${blocks.join('')}</div></div>`;
-    }
-  };
-
   // Compact, room-specific indexes double as shortcuts into each workspace.
   const front=(kicker,title,copy,actions='',metrics=[],image='')=>`<section class="tl-room-intro${image?' tl-room-art':''}">${image?art(image):''}<div><p class="tl-label">${esc(kicker)}</p><h2>${esc(title)}</h2><p>${esc(copy)}</p>${actions?`<div class="tl-room-actions">${actions}</div>`:''}</div>${metrics.length?`<dl>${metrics.map(([name,value])=>`<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`:''}</section>`;
   const intro={
-    squad:c=>{const ready=C.roster.filter(p=>!S.availability(c.season.value,p.id).out).length;return front('FOOTBALL / REGISTER','First-team register','Review the senior squad, filter by position and compare player attributes.',link('planner','Depth chart','depth',null,'outline'),[['Senior players',C.roster.length],['Available',ready]]);},
+    squad:c=>{const ready=C.roster.filter(p=>!S.availability(c.season.value,p.id).out).length;return front('FOOTBALL / REGISTER','First-team register','Review the senior squad, filter by position and compare player attributes.',link('tactics','Open tactics','overview',null,'outline'),[['Senior players',C.roster.length],['Available',ready]]);},
     schedule:c=>{const f=K.next(c.season.value);return front('SEASON / FIXTURES','Fixture runway',f?`Next: ${H.clubs[f.opponent].name} · ${longDate(f.date)} · ${stamp(f.date)}`:'Browse the completed season.',link('day','Open Calendar Desk','today',null,'outline'),[['Played',c.fixtures().filter(x=>x.score).length],['To play',c.fixtures().filter(x=>!x.score).length]]);},
-    club:c=>front('CLUB / IDENTITY','Riverside Football Club',`The Quaysiders · Founded ${C.club.founded} · Quayside Park`,link('club','Explore facilities','facilities',null,'outline'),[['Founded',C.club.founded],['Location',home.city]],'quayside'),
+    club:c=>front('CLUB / IDENTITY','Stade Rennais',`Les Rouge et Noir · Founded ${C.club.founded} · Roazhon Park`,link('club','Explore facilities','facilities',null,'outline'),[['Founded',C.club.founded],['Location',home.city]],'quayside'),
     competitions:c=>{const f=K.next(c.season.value);return front('SEASON / COMPETITIONS','Chasing silverware',f?`Next competition: ${comp(f)}.`:'All published fixtures have been played.',link('day','Today’s fixtures','fixtures',null,'outline'),[['Competitions',C.comps.length]],'silverware');},
     vision:c=>front('CLUB / GOVERNANCE','The boardroom','Review the club plan, supporter expectations and outstanding board requests.',link('vision','Review objectives','performance',null,'outline'),[['Requests logged',c.s.board.length]]),
     dynamics:c=>front('FOOTBALL / PEOPLE','Inside the dressing room','Check the squad hierarchy and talk through team priorities.',link('dynamics','Team meeting','meeting',null,'outline'),[['Captain',C.players[c.season.value.plan.set.captain].name]]),
     staff:c=>front('FOOTBALL / OPERATIONS','The backroom','Coaching, recruitment and medicine. See who is responsible for each area.',link('staff','Responsibilities','responsibilities',null,'outline'),[['Staff members',C.staff.length],['Departments',C.staffGroups.length]]),
     development:c=>front('FOOTBALL / ACADEMY','The pathway','Monitor academy candidates and check how players out on loan are progressing.',link('development','Loan report','loans',null,'outline'),[['Academy prospects',C.youth.length],['Out on loan',C.loans.length]],'training'),
     training:c=>{const work=S.activities(c.season.value,c.now).filter(a=>a.kind==='training');return front('FOOTBALL / PERFORMANCE','Training ground',work.length?`Today: ${work.map(a=>a.label).join(' · ')}`:'No first-team session today.',link('medical','Player readiness','overview',null,'outline'),[['Today’s sessions',work.length]],'training');},
-    medical:c=>{const f=global.TLClubReadiness.fitness(c);return front('FOOTBALL / WELFARE','Player readiness','Monitor injuries, workloads and expected return dates before selecting your team.',link('planner','Squad depth','depth',null,'outline'),[['Unavailable',f.filter(x=>x.out).length],['Under watch',f.filter(x=>!x.out&&x.risk!=='Low').length],['Full work',f.filter(x=>!x.out&&x.risk==='Low').length]]);},
+    medical:c=>{const f=global.TLClubReadiness.fitness(c);return front('FOOTBALL / WELFARE','Player readiness','Monitor injuries, workloads and expected return dates before selecting your team.',link('squad','First team','overview',null,'outline'),[['Unavailable',f.filter(x=>x.out).length],['Under watch',f.filter(x=>!x.out&&x.risk!=='Low').length],['Full work',f.filter(x=>!x.out&&x.risk==='Low').length]]);},
     scouting:c=>front('RECRUITMENT / INTELLIGENCE','Recruitment radar','Track live assignments, examine reports and plan where to scout next.',link('scouting','Open shortlist','shortlist',null,'outline'),[['Active focuses',c.s.focus.length],['Shortlisted',c.s.shortlist.length]]),
     transfers:c=>front('RECRUITMENT / DEALS','The transfer desk','Review club activity, draft enquiries and outstanding clauses.',link('scouting','Find players','players',null,'outline'),[['Draft offers',Object.keys(c.s.offers).length],['Transfer budget',H.millions(c.fiscal.transfer)]]),
     finance:c=>front('CLUB / ACCOUNTS','The books','Review cash flow, commitments and cost controls.',link('finance','Review the wage bill','wages',null,'outline'),[['Cash balance',H.millions(c.fiscal.balance)],['Committed per week',H.millions(c.fiscal.committed)]])

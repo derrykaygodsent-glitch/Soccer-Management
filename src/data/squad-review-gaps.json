@@ -1,0 +1,422 @@
+{
+  "GHA-nsoatreman": {
+    "status": "club-withdrew",
+    "checked": "2026-11-25",
+    "note": "GFA confirms withdrawal in March 2025; no active 2026/27 squad located. Requires a club/league-slot decision, not a generated real roster.",
+    "sources": [
+      "https://www.ghanafa.org/gfa-activates-regulations-on-nsoatreman-fc-withdrawal-from-the-premier-league",
+      "https://ghanafa.org/eighteen-clubs-confirmed-for-2026-27-ghana-premier-league-season"
+    ],
+    "flashscorePass": {
+      "checked": "2026-11-25",
+      "note": "Flashscore still exposes historical team rows; no active 2026/27 squad for this atlas slot was located.",
+      "sources": [
+        "https://www.flashscore.co.uk/team/nsoatreman/KItdgE2A/"
+      ]
+    }
+  },
+  "GHA-legon-cities": {
+    "status": "club-identity-unresolved",
+    "checked": "2026-11-25",
+    "note": "The former Legon Cities slot and the reported Eleven Wonders acquisition/rebranding are not interchangeable. Current competition and registered club identity need reconciliation.",
+    "sources": [
+      "https://www.ghanaweb.com/GhanaHomePage/SportsArchive/Ghana-Football-Association-confirms-new-GPL-team-changes-1998107",
+      "https://ghanafa.org/eighteen-clubs-confirmed-for-2026-27-ghana-premier-league-season"
+    ],
+    "flashscorePass": {
+      "checked": "2026-11-25",
+      "note": "The Flashscore team page shows 2025/26 and no usable current squad under this identity. Do not attach another club's roster.",
+      "sources": [
+        "https://www.flashscore.com/team/legon-cities/lbnSFL5N/"
+      ]
+    }
+  },
+  "GHA-nations-fc": {
+    "status": "incomplete-squad-evidence",
+    "checked": "2026-11-25",
+    "note": "Now in Division One. Available roster labels some outfield players and retired names as goalkeepers, and includes departed players. Need actual league team sheets or a club first-team list.",
+    "sources": [
+      "https://ghanafa.org/eighteen-clubs-confirmed-for-2026-27-ghana-premier-league-season",
+      "https://www.aiscore.com/team-nations-fc/g6763ie0wpsp7ry/squad"
+    ],
+    "flashscorePass": {
+      "checked": "2026-11-25",
+      "note": "Flashscore has current-season cup player rows, but no usable league squad was located. Do not merge with the prior top-flight roster.",
+      "sources": [
+        "https://www.flashscore.com/team/nations-fc/UHkFfoD9/standings/"
+      ]
+    }
+  },
+  "GHA-great-olympics": {
+    "status": "incomplete-squad-evidence",
+    "checked": "2026-11-25",
+    "note": "Division One Zone Three. The current aggregate and the older detailed roster disagree; the dated match report lacks a named team sheet. Do not label either aggregate a complete current squad.",
+    "sources": [
+      "https://www.ghanafa.org/great-olympics-face-kotoku-royals-fc-as-semper-fi-fc-clash-with-attram-de-visser-in-zone-3",
+      "https://www.sofascore.com/football/team/accra-great-olympics/187198",
+      "https://www.fasotalents.com/team/accra-great-olympics-fc/11745/"
+    ],
+    "flashscorePass": {
+      "checked": "2026-11-25",
+      "note": "The available Flashscore listing is 2025/26; no usable current-season squad was located.",
+      "sources": [
+        "https://www.flashscore.com/team/great-olympics/jgPwNr6o/standings/"
+      ]
+    }
+  },
+  "NGA-abia-warriors": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Current summary is visible, but no usable 2026/27 player list was available.",
+    "sources": [
+      "https://www.flashscore.com/team/abia-warriors/OlLhCm2D/"
+    ]
+  },
+  "NGA-nasarawa-united": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Current summary lacks a usable player list; accessible squad view is from 2025/26.",
+    "sources": [
+      "https://www.flashscore.com/team/nasarawa-united/feNMEUXP/"
+    ]
+  },
+  "NGA-katsina-united": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "No usable squad list tied to the 2026/27 season.",
+    "sources": [
+      "https://www.flashscore.com/team/katsina-utd/hQzztph5/squad/"
+    ]
+  },
+  "NGA-remo-stars": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The accessible Flashscore squad table is from 2025/26, not a usable 2026/27 squad.",
+    "sources": [
+      "https://www.flashscore.com/team/remo-stars/zkQvu47B/squad/"
+    ]
+  },
+  "NGA-bayelsa-united": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Accessible player rows were not tied to a usable 2026/27 roster; the old NPFL list was not imported.",
+    "sources": [
+      "https://www.flashscore.com/team/bayelsa-united/fasjBzzf/"
+    ]
+  },
+  "NGA-el-kanemi-warriors": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Flashscore indexed historical player stats and match coverage, but a usable squad tied to 2026/27 was not found.",
+    "sources": [
+      "https://www.flashscore.com.ng/team/el-kanemi-warriors/d2LNmdTt/"
+    ]
+  },
+  "NGA-lobi-stars": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The indexed team page defaults to 2025/26. Current NNL competition coverage does not supply a usable 2026/27 squad for this club.",
+    "sources": [
+      "https://www.flashscore.com/team/lobi/CK3dUv9I/"
+    ]
+  },
+  "NGA-sunshine-stars": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The accessible Flashscore squad belongs to the historical top-flight listing, not a usable 2026/27 squad.",
+    "sources": [
+      "https://www.flashscore.com/team/sunshine-stars/Cpisq6j2/squad/"
+    ]
+  },
+  "NGA-akwa-united": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Accessible squad coverage is from 2025/26; no usable 2026/27 player list was located.",
+    "sources": [
+      "https://www.flashscore.com/team/akwa-united/QPhDqSLk/squad/"
+    ]
+  },
+  "NGA-heartland": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Flashscore has a 2026/27 team summary but no usable current-season player list was located.",
+    "sources": [
+      "https://www.flashscore.com/team/heartland-fc/jDoBB8Ec/"
+    ]
+  },
+  "EGY-al-ahly": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Current Flashscore coverage was accessible, but the visible roster rows omit most of the defence and midfield. No usable full-position capture in this pass.",
+    "sources": [
+      "https://www.flashscore.com/team/al-ahly/EPsYDm4A/"
+    ]
+  },
+  "EGY-zamalek": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Accessible current Flashscore rows were chiefly goalkeepers and forwards, not a usable squad capture across positions.",
+    "sources": [
+      "https://www.flashscore.com/team/zamalek/Qk0VR4IS/results/"
+    ]
+  },
+  "EGY-ismaily": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Flashscore shows 2026/27 Division 2 A coverage but no usable player list in the current team summary.",
+    "sources": [
+      "https://www.flashscore.com/team/el-ismaily/Q79lCRYM/"
+    ]
+  },
+  "EGY-al-masry": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The accessible 2026/27 squad excerpt omitted most midfield and forward rows; do not import the fragment.",
+    "sources": [
+      "https://www.flashscore.com/team/al-masry/4b8hBolT/squad/"
+    ]
+  },
+  "EGY-enppi": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The accessible 2026/27 rows do not show enough defenders and forwards to build a usable squad.",
+    "sources": [
+      "https://www.flashscore.com/team/enppi/2wpo7PBj/"
+    ]
+  },
+  "EGY-ceramica-cleopatra": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Current summary contains some player rows, but accessible midfield and forward sections were too thin. Do not fill from older squad tables.",
+    "sources": [
+      "https://www.flashscore.com/team/ceramica-cleopatra/ATasWtPS/"
+    ]
+  },
+  "EGY-future-fc": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The atlas contains both Future FC and Modern Sport. Flashscore\u2019s coverage of Modern Future maps to Modern Sport; do not duplicate its player roster in the Future FC slot.",
+    "sources": [
+      "https://www.flashscore.com/team/modern-sport/KCzFp0OB/"
+    ]
+  },
+  "EGY-al-ittihad-alexandria": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Current team coverage exists, but accessible roster rows were thin and historical squad rows were not carried forward.",
+    "sources": [
+      "https://www.flashscore.com/team/al-ittihad-alexandria/WpApD7JG/"
+    ]
+  },
+  "EGY-el-gouna": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Accessible current coverage was insufficient across the midfield and forward lines; older squad rows were not carried forward.",
+    "sources": [
+      "https://www.flashscore.com/team/el-gouna/EHDG5a4M/"
+    ]
+  },
+  "EGY-national-bank-of-egypt": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The current Flashscore squad excerpts omit most outfield rows. No usable capture in this pass.",
+    "sources": [
+      "https://www.flashscore.com/team/national-bank-egypt/Gx9ImdAm/"
+    ]
+  },
+  "EGY-pharco": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Only one goalkeeper in the accessible 2026/27 player rows. Previous-season keepers were not carried forward.",
+    "sources": [
+      "https://www.flashscore.com/team/pharco-fc/UP8rEKaA/results/"
+    ]
+  },
+  "EGY-zed-fc": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "2026/27 roster excerpts are mostly keepers and defenders; usable midfield and forward coverage was not available.",
+    "sources": [
+      "https://www.flashscore.com/team/zed-fc/SxS0BA1C/squad/"
+    ]
+  },
+  "EGY-petrojet": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Accessible 2026/27 data was largely keepers and forwards, with insufficient defence and midfield coverage.",
+    "sources": [
+      "https://www.flashscore.com/team/petrojet/0ImETQmG/"
+    ]
+  },
+  "EGY-modern-sport": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Current team coverage appears as Modern Sport. The accessible player rows were too thin outside the attack for a usable squad.",
+    "sources": [
+      "https://www.flashscore.com/team/modern-sport/KCzFp0OB/"
+    ]
+  },
+  "EGY-baladeyet-el-mahalla": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Accessible Flashscore team listing is 2025/26. No usable current player list for this atlas club in this pass.",
+    "sources": [
+      "https://www.flashscore.com/team/baladiyat-el-mahalla/4t3wxbUl/standings/"
+    ]
+  },
+  "EGY-haras-el-hodoud": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Current team page is visible but lacks a usable 2026/27 squad; the accessible results roster is historical.",
+    "sources": [
+      "https://www.flashscore.com/team/haras-el-hodood/EckpUnJ3/"
+    ]
+  },
+  "KEN-gor-mahia": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Current fixtures and transfer entries were available, but no usable 2026/27 squad list was exposed. The regional Flashscore page and available CAF match coverage did not provide a usable roster.",
+    "sources": [
+      "https://www.flashscore.com/team/mahia/GU9jbyMo/",
+      "https://www.flashscore.co.ke/team/mahia/GU9jbyMo/",
+      "https://www.flashscore.com/match/football/mahia-GU9jbyMo/pyramids-zyHMiDZ6/"
+    ]
+  },
+  "KEN-afc-leopards": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The current team summary has results and transfer navigation but no usable 2026/27 player list.",
+    "sources": [
+      "https://www.flashscore.com/team/leopards/GWtFfl5B/"
+    ]
+  },
+  "KEN-tusker": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Current match and transfer coverage does not provide a current-season squad list. Do not substitute outgoing or incoming transfer entries for the squad.",
+    "sources": [
+      "https://www.flashscore.com/team/tusker/b9c0Ziqo/"
+    ]
+  },
+  "KEN-bandari": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The 2026/27 summary does not expose a usable roster. The indexed standings view also returns an older season.",
+    "sources": [
+      "https://www.flashscore.com/team/bandari/AuYxVndl/"
+    ]
+  },
+  "KEN-kariobangi-sharks": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The club has a current Flashscore summary, but no usable current-season squad list was available.",
+    "sources": [
+      "https://www.flashscore.com/team/kariobangi-sharks/EkWjHR8e/"
+    ]
+  },
+  "KEN-ulinzi-stars": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "No usable 2026/27 squad is available on the current summary; the indexed results page can default to 2025/26.",
+    "sources": [
+      "https://www.flashscore.com/team/ulinzi-stars/KzxaGb9r/"
+    ]
+  },
+  "KEN-sofapaka": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The indexed club summary and standings show 2025/26. Current match references do not establish a usable 2026/27 player roster.",
+    "sources": [
+      "https://www.flashscore.com/team/sofapaka/xU9afFkD/"
+    ]
+  },
+  "KEN-kakamega-homeboyz": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The 2026/27 club summary shows match coverage, but no usable squad list was found.",
+    "sources": [
+      "https://www.flashscore.com/team/kakamega-homeboyz/OfdPtDuK/"
+    ]
+  },
+  "KEN-posta-rangers": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Current Flashscore results exist, but the accessible club pages did not provide a usable 2026/27 roster.",
+    "sources": [
+      "https://www.flashscore.com/team/posta-rangers/WfxlGWpg/"
+    ]
+  },
+  "KEN-nairobi-city-stars": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The club listing shows 2025/26. Nairobi United is a separate club and its player rows cannot be used for this slot.",
+    "sources": [
+      "https://www.flashscore.com/team/nairobi-city-stars/OjJ2tnNn/"
+    ]
+  },
+  "KEN-kenya-commercial-bank": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Flashscore lists the club as KCB and shows current fixtures and transfer entries, but no usable 2026/27 squad was available.",
+    "sources": [
+      "https://www.flashscore.com/team/kcb/YJdDMY7P/"
+    ]
+  },
+  "KEN-talanta": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The indexed club summary and results show 2025/26. Current competition references do not supply a usable 2026/27 squad.",
+    "sources": [
+      "https://www.flashscore.com/team/talanta-fc/OKFmZVik/"
+    ]
+  },
+  "KEN-bidco-united": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Accessible team and results pages are indexed for 2025/26; no usable current player list was found.",
+    "sources": [
+      "https://www.flashscore.com/team/bidco-united/0zjHr0CN/"
+    ]
+  },
+  "KEN-muhoroni-youth": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The available Flashscore club page shows 2024/25, not a usable current-season roster.",
+    "sources": [
+      "https://www.flashscore.com/team/muhoroni-youth/jDC2f1z7/"
+    ]
+  },
+  "KEN-nzoia-sugar": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The club summary shows Super League match coverage but no usable current-season squad list.",
+    "sources": [
+      "https://www.flashscore.com/team/nzoia-sugar/4Khsu9rn/"
+    ]
+  },
+  "KEN-shabana": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The 2026/27 summary shows fixture coverage but no usable club roster; individual national-team player entries are insufficient.",
+    "sources": [
+      "https://www.flashscore.com/team/shabana/YXH9gwV9/"
+    ]
+  },
+  "KEN-muranga-seal": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "Flashscore lists the club as Muranga and shows current match coverage, but no usable player roster was found.",
+    "sources": [
+      "https://www.flashscore.com/team/muranga/xxIkEOUS/"
+    ]
+  },
+  "KEN-nairobi-united": {
+    "status": "flashscore-squad-gap",
+    "checked": "2026-11-25",
+    "note": "The 2026/27 team summary has fixtures and transfer entries but no usable squad; available player tables on the results view are labelled 2025/26.",
+    "sources": [
+      "https://www.flashscore.com/team/nairobi-united/6m8PWkft/",
+      "https://www.flashscore.com/team/nairobi-united/6m8PWkft/results/"
+    ]
+  }
+}

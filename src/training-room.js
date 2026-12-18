@@ -1,52 +1,57 @@
-/* Career training ground: the weekly plan, sharpness and who is ready to play. */
-(function (g) {
+/* The ground, the next team session, and the staff work behind it. */
+(function(g){
   'use strict';
-  const U = g.TLClubUI || {};
-  const esc = U.esc || String;
-  const art = U.art || (() => '');
-  const W = () => g.TLManagerLife;
-  const day = d => W().date(Number(d) || 0);
-  function state(s, p) {
-    try { return g.TLDynamics?.state?.(s, p) || null; } catch { return null; }
-  }
-  function render(s, players) {
-    const team = players || [];
-    const club = s.club?.name || 'your club';
-    const staff = s.staff || [];
-    const coaches = staff.filter(name => ['Assistant coach','Head coach','Tactical coach','Goalkeeping coach','Fitness coach','Youth development coach','Academy manager'].includes(name));
-    const leadCoach = staff.includes('Head coach') ? 'Head coach' : staff.includes('Assistant coach') ? 'Assistant coach' : coaches[0];
-    const staffSharpnessBonus = Math.min(4, Math.floor(coaches.length / 2));
-    const workload=s.dressing?.workload||{},trainingSessions=team.reduce((n,p)=>n+(workload[p.id]?.sessions||0),0),coachedContributions=team.reduce((n,p)=>n+(workload[p.id]?.coached||0),0),groundSessions=team.reduce((n,p)=>n+(workload[p.id]?.ground||0),0);
-    const rows = team.map(p => ({ p, v: state(s, p) }));
-    const ready = rows.filter(r => r.v && !r.v.knock && r.v.sharp >= 75 && r.v.fitness >= 70);
-    const loading = rows.filter(r => r.v && !r.v.knock && (r.v.sharp < 75 || r.v.fitness < 70));
-    const out = rows.filter(r => r.v?.knock);
-    const next = (s.plans || []).filter(e => e.kind === 'training').sort((a, b) => a.due - b.due)[0];
-    const pending = (s.plans || []).some(e => e.kind === 'training');
-    const counter = (label, value, note) => `<div><small>${esc(label)}</small><b>${esc(value)}</b><em>${esc(note)}</em></div>`;
-    const status = v => !v ? ['No data', 'info'] : v.knock ? ['In recovery', 'bad'] : v.sharp < 60 ? ['Needs work', 'warn'] : v.sharp < 75 ? ['Building', 'info'] : ['Match ready', 'good'];
-    const week = Array.from({ length: 7 }, (_, i) => {
-      const d = s.day + i;
-      const plan = (s.plans || []).filter(e => e.due === d);
-      return `<div class="tr-day${i === 0 ? ' tr-today' : ''}"><small>${i === 0 ? 'Today' : day(d).slice(5)}</small>${plan.length ? plan.map(e => `<span class="tr-chip">${esc(e.kind === 'training' ? 'Team practice' : e.kind)}</span>`).join('') : '<span class="tr-chip tr-none">Rest</span>'}</div>`;
-    }).join('');
-    return `<section class="org training-room">
-      <header class="org-cover">${art('training')}<div><small>TRAINING GROUND · ${esc(club).toUpperCase()}</small><h2>Training &amp; readiness</h2><p>Plan the week, rebuild sharpness and protect the players who are struggling.</p></div></header>
-      <div class="cp-kpis">${[
-        counter('Match ready', `${ready.length}`, `of ${team.length} players`),
-        counter('Building', `${loading.length}`, 'Below full sharpness'),
-        counter('In recovery', `${out.length}`, 'Carrying a knock'),
-        counter('Next session', next ? day(next.due) : pending ? 'Planned' : 'None booked', leadCoach ? `${esc(leadCoach)} leads · ${coaches.length} coaches appointed` : 'Take the session yourself'),
-      ].join('')}</div>
-      <div class="cp-grid">
-        <article class="org-agenda"><h3>This week</h3><div class="tr-week">${week}</div>${team.length ? `<div class="cp-actions">${pending ? '<button data-life="go" data-v="day">Open the calendar</button>' : '<button data-life="train">Schedule team practice tomorrow</button>'}<button data-life="go" data-v="medical">Medical centre</button></div>` : '<p class="cp-muted">Recruit players before planning sessions.</p>'}</article>
-        <article class="org-agenda"><h3>Squad readiness</h3>${rows.length ? `<table class="cp-table tr-table" data-tl-table="cards"><thead><tr><th scope="col" data-col="name">Player</th><th scope="col" data-col="sharp">Sharp</th><th scope="col" data-col="fit">Fit</th><th scope="col" data-col="status">Status</th></tr></thead><tbody>${(()=>{const rank=v=>!v?2:v.knock?0:v.sharp<60?1:v.sharp<75?2:3,label=r=>r===0?'In recovery':r===1?'Needs work':r===2?'Building':'Match ready';const sorted=rows.slice().sort((a,b)=>{const ra=rank(a.v),rb=rank(b.v);return ra!==rb?ra-rb:(a.v?.sharp??0)-(b.v?.sharp??0);});let last=null,out='';for(const {p,v} of sorted){const r=rank(v);if(r!==last){const n=sorted.filter(x=>rank(x.v)===r).length;out+=`<tr class="tr-group" data-group="${r}"><th colspan="4" scope="colgroup">${label(r)} · ${n}</th></tr>`;last=r;}const [text,tone]=status(v),back=v&&v.injuredUntil>s.day?`back ${day(v.injuredUntil)}`:'';out+=`<tr><td data-col="name">${esc(p.name)}<small>${esc(p.pos)} · ${workload[p.id]?.sessions||0} sessions · ${(workload[p.id]?.minutes||0).toLocaleString('en-GB')} minutes</small></td><td data-col="sharp">${v ? v.sharp + '%' : '–'}</td><td data-col="fit">${v ? v.fitness + '%' : '–'}</td><td data-col="status"><span class="dv-tag ${tone}">${esc(text)}</span>${back?`<small>${esc(back)}</small>`:''}</td></tr>`;}return out;})()}</tbody></table>` : '<p class="cp-muted">No players registered yet.</p>'}</article>
-        <article class="org-agenda"><h3>The sessions</h3><p>Team practice lifts sharpness across the squad by 6 points plus up to 4 from the coaching team, and costs condition. Players in recovery sit it out.</p><p class="cp-muted">${coaches.length ? `Coaching team: ${esc(coaches.join(', '))}. Current team-practice coaching bonus: +${staffSharpnessBonus} sharpness.` : 'No coaching staff appointed. Appoint a coach to improve team practice. Your own team session remains available.'}</p><p class="cp-muted">Delegated assignments run weekly on Continue and are separate from your team-wide session. Their player-specific work and monthly ratings are reported below.</p><div class="cp-actions"><button data-life="go" data-v="staff">Staff</button><button data-life="go" data-v="development">Player development</button></div></article>
-        <article class="org-agenda"><h3>Season training record</h3><p class="cp-muted">Player-level totals from completed sessions and matchdays this season.</p><dl class="tr-record"><div><dt>Team sessions</dt><dd>${trainingSessions}</dd></div><div><dt>Coach contributions</dt><dd>${coachedContributions}</dd></div><div><dt>Ground sessions</dt><dd>${groundSessions}</dd></div></dl></article>
+  const esc=v=>(g.TLClubUI?.esc||String)(v);
+  const date=d=>g.TLManagerLife.date(d);
+  const route=(page,label,style='')=>`<button type="button" class="${style}" data-life="go" data-v="${page}">${label}</button>`;
+  const responsibility='<button type="button" data-staff-tab="overview" data-open-staff>Manage responsibility</button>';
+  const dateLabel=(s,d)=>d===s.day?'Today · '+date(d):d===s.day+1?'Tomorrow · '+date(d):date(d);
+  const short=d=>Number.isInteger(d)?date(d).replace(/ \d{4}$/,''):'Date pending';
+  function render(s,team=[]){
+    const next=(s.plans||[]).filter(e=>e.kind==='training').sort((a,b)=>a.due-b.due)[0];
+    const control=g.TLStaffOffice?.trainingControl?.(s)||{};
+    const assignments=g.TLStaffOffice?.assignments?.(s,'training')||[];
+    const reports=g.TLStaffOffice?.reports?.(s,'training',6)||[];
+    const latest=reports[0], nextWork=assignments[0];
+    const nextDuty=nextWork?.role==='Head coach'&&nextWork.duty==='Plan the first-team week'?'First-team tactical rehearsal':nextWork?.duty;
+    const estimate=g.TLDynamics?.trainingEffect?.(s);
+    const snap=g.TLDynamics?.snapshot?.(s,team)?.players||{};
+    const out=team.filter(p=>snap[p.id]?.knock);
+    const tired=team.filter(p=>snap[p.id]&&!snap[p.id].knock&&snap[p.id].fitness<70);
+    const sessionDay=next?.due??s.day+1;
+    const projectedOut=due=>out.filter(p=>snap[p.id].injuredUntil>due).length;
+    const planner=control.active?control.coach.name:'Manager';
+    const booking=next?.trainingBy?.name||'Manager';
+    const canBook=s.club&&team.length&&!next&&!control.active;
+    const workload=s.dressing?.workload||{};
+    const stat=k=>team.reduce((total,p)=>total+(workload[p.id]?.[k]||0),0);
+    return `<section class="training-room">
+      <header class="tg-heading"><div><small>${s.club?esc(s.club.name):'Football operations'}</small><h1>Training</h1><p>${esc(date(s.day))}</p></div></header>
+      <section class="tg-practice" aria-labelledby="tg-practice-title">
+        <div class="tg-session">
+          <div class="tg-session-title"><small class="tg-status" data-status="${next?'booked':'open'}">${next?'Booked':control.active?'Awaiting coach review':'Not booked'}</small><h2 id="tg-practice-title">Team practice</h2>${next?`<p>${esc(dateLabel(s,sessionDay))}</p>`:!team.length?'<p>No squad yet</p>':canBook?'':'<p>No session on the calendar</p>'}</div>
+          ${s.club?`<div class="tg-planner"><small>${next?'Booked by':'Plans training'}</small><b>${esc(next?booking:planner)}</b>${next&&booking!==planner?`<p>${esc(planner)} plans future sessions</p>`:!next&&control.active?`<p>${esc(control.role)}</p>`:''}</div>`:''}
+          <div class="tg-session-actions">
+            ${next?route('day','View in Calendar','tg-primary'):canBook?`<form data-practice-date><label>Practice date<select name="day" data-practice-day>${Array.from({length:7},(_,i)=>{const due=s.day+i+1;return `<option value="${due}" data-out="${projectedOut(due)}">${esc(dateLabel(s,due))}</option>`;}).join('')}</select></label><button class="tg-primary">Schedule practice</button></form>`:''}
+            ${s.club?responsibility:''}
+          </div>
+        </div>
+        ${control.review&&control.active&&!next?`<p class="tg-note">${esc(control.review.text)}</p>`:''}
+        ${!s.club?'<p class="tg-note">Take charge of a club to plan team practice.</p>':!team.length&&!next?'<p class="tg-note">Recruit players before scheduling.</p>':''}
+        ${team.length&&estimate&&(next||canBook)?`<div class="tg-session-impact"><small>${next?'Session estimate':'Booking preview'}</small><dl class="tg-effect"><div><dt>Sharpness</dt><dd>+${estimate.sharpness} pts</dd></div><div><dt>Fitness</dt><dd>−${estimate.fitness} pts</dd></div><div><dt>Expected out</dt><dd data-practice-out>${projectedOut(sessionDay)}</dd></div></dl></div>`:''}
+      </section>
+      <div class="tg-secondary">
+        ${out.length||tired.length?`<div class="tg-availability"><p><b>Squad availability</b> ${[out.length?`${out.length} injured`:'',tired.length?`${tired.length} low fitness`:''].filter(Boolean).join(' · ')}</p>${route('medical','Medical')}</div>`:''}
+        <section class="tg-staff-work" aria-labelledby="tg-staff-title"><header><h2 id="tg-staff-title">Staff activity</h2>${s.club?route('staff','Staff office'):''}</header>
+          ${nextWork?`<ul class="tg-activity"><li><small>Next assignment · ${esc(short(nextWork.next))}</small><b>${esc(nextDuty)}</b><p>${esc(nextWork.staff)} · ${esc(nextWork.role)}</p></li>${latest?`<li><small>Last report · ${esc(short(latest.day))}</small><b>${esc(latest.text)}</b><p>${esc(latest.role)}${latest.success?'':' · Needs follow-up'}</p></li>`:''}</ul>`:'<p class="tg-note">No training staff assigned.</p>'}
+        </section>
+        <footer class="tg-archive">
+          ${assignments.length?`<details class="tg-history"><summary>Training staff reports</summary><ul>${reports.map(r=>`<li><small>${esc(short(r.day))} · ${esc(r.staff)} · ${esc(r.performance.label)}</small><p>${esc(r.text)}</p></li>`).join('')||'<li>No completed reports yet.</li>'}</ul></details>`:''}
+          ${team.length?`<details class="tg-history"><summary>Season training record</summary><dl><div><dt>Player sessions</dt><dd>${stat('sessions')}</dd></div><div><dt>Coach contributions</dt><dd>${stat('coached')}</dd></div><div><dt>Ground sessions</dt><dd>${stat('ground')}</dd></div></dl>${route('development','Player development')}</details>`:''}
+        </footer>
       </div>
-      ${g.TLStaffOffice?.reportPanel?.(s, 'training') || ''}
     </section>`;
   }
-  g.TLTrainingRoom = { render };
-  if (typeof module !== 'undefined') module.exports = g.TLTrainingRoom;
-})(typeof window === 'undefined' ? globalThis : window);
+  g.TLTrainingRoom={render};
+  if(typeof module!=='undefined')module.exports=g.TLTrainingRoom;
+})(typeof window==='undefined'?globalThis:window);

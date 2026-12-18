@@ -6,18 +6,18 @@
 
 Choose **Start a new game**, pick a starting ambition, then create or reuse a manager profile. Review your personal details and appearance and select **Begin career** to enter the Manager’s Office. The familiar clubhouse screens start without an inherited club, squad or budget. New careers save on this device and appear under **Load game** on the start screen. The old local prototype slots are cleared; this does not remove cloud records.
 
-## Archived Riverside season (v0.9; not available from the new career menu)
+## Archived Rennes season (v0.9; not available from the new career menu)
 
-The original Riverside season begins in the **Manager’s Office on 26 October 2026**. The redesigned clubhouse brings the fixture, daily priorities, player leaders, standings and club finances together on Home. The Terrace is a separate social timeline for club updates, supporters and the fictional football press. Club roles, plans and match reports still draw from the same season ledger. There is no matchday picker or prewritten cup score.
+The original Rennes season begins in the **Manager’s Office on 26 October 2026**. The redesigned clubhouse brings the fixture, daily priorities, player leaders, standings and club finances together on Home. The Terrace is a separate social timeline for club updates, supporters and the fictional football press. Club roles, plans and match reports still draw from the same season ledger. There is no matchday picker or prewritten cup score.
 
-1. **Continue** or **Space** starts automatic day-by-day processing. Press **Stop processing**, **Space** or **Esc** to pause at the last saved date. Processing stops automatically for required decisions, Riverside matchday and the end of the calendar. Click the header date to inspect the calendar or select a future date and choose **Pause on this date** for a one-time stop. The Premier Division table and published results follow the club clock. At the start, Riverside’s completed Eastvale result is historical; the upcoming Harbourport tie is unplayed.
+1. **Continue** or **Space** starts automatic day-by-day processing. Press **Stop processing**, **Space** or **Esc** to pause at the last saved date. Processing stops automatically for required decisions, Rennes matchday and the end of the calendar. Click the header date to inspect the calendar or select a future date and choose **Pause on this date** for a one-time stop. The Premier Division table and published results follow the club clock. At the start, Rennes’s completed Nantes result is historical; the upcoming Lens tie is unplayed.
 2. **Inbox** holds the date only for items marked **Action required**. The opening week includes a training-load decision, a coaches’ meeting and a press decision. Reading or marking mail read is not the same as answering. **Next Unread** follows the Inbox order; optional updates do not hold the calendar.
 3. On **30 October**, after the required decisions, the header opens **Tactical Meeting**. The selection room lets you set the formation, roles, instructions, available XI and six-player bench, captaincy and restart takers. Competitive squad numbers are locked; the pre-season fixture lets you register free numbers. **Submit Team** confirms and freezes the team and brief for that fixture.
 4. Continue through the **Briefing**, official **Team News**, **Dressing Room** and **Match Preview**. Team talks can address the room, a unit or an individual; the reactions influence player composure in the engine. **Go to Pitch** opens the submitted fixture in Classic 2D, paused at **00:00**. Only **Kick off** starts it.
-5. **Tactics & subs** lets you change instructions or use the submitted bench after kickoff. A Riverside knock can pause play and open the squad desk. Live changes are match-only unless you confirm **Save tactics to club**; substitutions never rewrite the saved XI. At the interval you can review the numbers, make changes, give a talk and start the second half.
+5. **Tactics & subs** lets you change instructions or use the submitted bench after kickoff. A Rennes knock can pause play and open the squad desk. Live changes are match-only unless you confirm **Save tactics to club**; substitutions never rewrite the saved XI. At the interval you can review the numbers, make changes, give a talk and start the second half.
 6. **Full Time** shows the actual score, xG, events, shots, player statistics and closing shape. **Press & supporters** covers the actual result and player of the match. Tied League Cup matches are settled by a simulated shootout. After the final talk, the result is available in **Schedule**, the **Calendar Desk** and the **Inbox**, alongside the optional press reply and any medical update. Continue toward the next fixture rather than replaying the cup tie.
 
-Confirmed Riverside fixtures use the Classic engine, at home or away. Other clubs’ results are seeded and appear when the club clock passes their finish time. The league schedule runs to 38 matches per team, and League Cup qualification sets later rounds. Early archives, non-playable editorial snapshots, recruitment drafts and board requests remain part of the fictional starter club. Drafts do not sign players, spend money or create a playable match.
+Confirmed Rennes fixtures use the Classic engine, at home or away. Other clubs’ results are seeded and appear when the club clock passes their finish time. The league schedule runs to 38 matches per team, and League Cup qualification sets later rounds. Early archives, non-playable editorial snapshots, recruitment drafts and board requests remain part of the fictional starter club. Drafts do not sign players, spend money or create a playable match.
 
 **Saving:** The 2026/27 season uses separate local save keys. Previous 2024/25 careers remain untouched and can be played with their original build; they are not automatically converted. The date, decisions, club tactics, submitted team, talks and results are stored locally in the browser. A live reload restores a paused match from its checkpoint and accepted touchline actions. A late restore may take a few seconds. The file also runs with no network or sign-in. In a script-only viewer that blocks storage, progress lasts only in the open session; use the live preview or an ordinary browser window for a continuing save.
 
@@ -46,9 +46,9 @@ In the match centre, choose **Highlights** beneath the pitch, then press **Kick 
 | Mode | Best for | Approx. viewing time at 1× | What you'll see |
 | --- | --- | ---: | --- |
 | **Full Match** | Tactical analysis | 90+ min | Continuous play: routine possession, off-ball movement, buildup and defending, as well as chances. |
-| **Comprehensive** | Important matches | 40–65 min | Everything in Extended, plus goal kicks, routine chances and more defensive recoveries. |
-| **Extended** | Normal league matches | 30–50 min | Everything in Key, plus other free kicks, offsides, throw-ins and selected attacks. |
-| **Key** | Quick season progression | 10–25 min | Goals, major chances, dangerous free kicks, corners, penalties, cards, woodwork and VAR. |
+| **Comprehensive** | Important matches | 40-65 min | Everything in Extended, plus goal kicks, routine chances and more defensive recoveries. |
+| **Extended** | Normal league matches | 30-50 min | Everything in Key, plus other free kicks, offsides, throw-ins and selected attacks. |
+| **Key** | Quick season progression | 10-25 min | Goals, major chances, dangerous free kicks, corners, penalties, cards, woodwork and VAR. |
 
 **1× is real time** and is the default for each new fixture. The **Speed** menu offers **0.75×** to slow down, **1.25× / 1.5× / 1.75×** for smaller steps above normal, and **2× / 4×** for faster viewing. The same rate applies to continuous play, highlight clips and goal replays. The keyboard shortcuts **1**, **2** and **3** still select **1×**, **2×** and **4×**. For a shorter watch at normal speed, use **Key at 1×**. Season goal replays are available with **Replay** when footage exists.
 
@@ -85,8 +85,8 @@ Open `index.html` offline, or run `npm run preview` with Node.js 20+. The previe
 
 ## Pinned checkpoints
 
-- `classic-2d-approved` — local Git tag for the approved Classic 2D foundation. Its standalone HTML SHA-256 is `d19da99cb41ae886a1bef224ec712e67388556c39615f240b45909e3c3aa1aed`.
-- `pre-classic-baseline` — the earlier playable version, kept for rollback or comparison.
+- `classic-2d-approved`, local Git tag for the approved Classic 2D foundation. Its standalone HTML SHA-256 is `d19da99cb41ae886a1bef224ec712e67388556c39615f240b45909e3c3aa1aed`.
+- `pre-classic-baseline`, the earlier playable version, kept for rollback or comparison.
 
 The original uploads are unchanged. The clubhouse art, fonts and icons are bundled offline. Navigation and room transitions respect reduced-motion settings. The match engine, saved-season schema and the approved Classic 2D copy were not changed in v0.9.0.
 

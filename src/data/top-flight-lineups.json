@@ -1,0 +1,852 @@
+{
+  "TUR": [
+    {
+      "from": "2026-11-25-super-lig-04",
+      "season": "2026/27",
+      "source": "https://www.tff.org/Default.aspx?pageID=198&hafta=12",
+      "clubs": [
+        [
+          "Galatasaray",
+          "Istanbul"
+        ],
+        [
+          "Fenerbahçe",
+          "Istanbul"
+        ],
+        [
+          "Beşiktaş",
+          "Istanbul"
+        ],
+        [
+          "Trabzonspor",
+          "Trabzon"
+        ],
+        [
+          "Başakşehir",
+          "Istanbul"
+        ],
+        [
+          "Samsunspor",
+          "Samsun"
+        ],
+        [
+          "Konyaspor",
+          "Konya"
+        ],
+        [
+          "Amed SF",
+          "Diyarbakır"
+        ],
+        [
+          "Erzurumspor FK",
+          "Erzurum"
+        ],
+        [
+          "Alanyaspor",
+          "Alanya"
+        ],
+        [
+          "Gaziantep FK",
+          "Gaziantep"
+        ],
+        [
+          "Göztepe",
+          "İzmir"
+        ],
+        [
+          "Kasımpaşa",
+          "Istanbul"
+        ],
+        [
+          "Rizespor",
+          "Rize"
+        ],
+        [
+          "Kocaelispor",
+          "İzmit"
+        ],
+        [
+          "Eyüpspor",
+          "Istanbul"
+        ],
+        [
+          "Çorum FK",
+          "Çorum"
+        ],
+        [
+          "Gençlerbirliği",
+          "Ankara"
+        ]
+      ]
+    }
+  ],
+  "POR": [
+    {
+      "from": "2026-11-25-liga-portugal-03",
+      "season": "2026/27",
+      "source": "https://www.ligaportugal.pt/team/60/academico",
+      "clubs": [
+        [
+          "Benfica",
+          "Lisbon"
+        ],
+        [
+          "Porto",
+          "Porto"
+        ],
+        [
+          "Sporting CP",
+          "Lisbon"
+        ],
+        [
+          "Braga",
+          "Braga"
+        ],
+        [
+          "Vitória Guimarães",
+          "Guimarães"
+        ],
+        [
+          "Famalicão",
+          "Famalicão"
+        ],
+        [
+          "Moreirense",
+          "Moreira de Cónegos"
+        ],
+        [
+          "Arouca",
+          "Arouca"
+        ],
+        [
+          "Estoril",
+          "Estoril"
+        ],
+        [
+          "Rio Ave",
+          "Vila do Conde"
+        ],
+        [
+          "Gil Vicente",
+          "Barcelos"
+        ],
+        [
+          "Nacional",
+          "Funchal"
+        ],
+        [
+          "Santa Clara",
+          "Ponta Delgada"
+        ],
+        [
+          "Estrela Amadora",
+          "Amadora"
+        ],
+        [
+          "Casa Pia",
+          "Lisbon"
+        ],
+        [
+          "Alverca",
+          "Alverca"
+        ],
+        [
+          "Marítimo",
+          "Funchal"
+        ],
+        [
+          "Académico de Viseu",
+          "Viseu"
+        ]
+      ]
+    }
+  ],
+  "POL": [
+    {
+      "from": "2026-11-25-ekstraklasa-01",
+      "season": "2026/27",
+      "source": "https://ekstraklasa.org/en/news/schedule-of-the-202627-matchweek-18-and-the-dates-of-postponed-matches/",
+      "clubs": [
+        [
+          "Legia Warsaw",
+          "Warsaw"
+        ],
+        [
+          "Lech Poznań",
+          "Poznań"
+        ],
+        [
+          "Raków Częstochowa",
+          "Częstochowa"
+        ],
+        [
+          "Pogoń Szczecin",
+          "Szczecin"
+        ],
+        [
+          "Jagiellonia Białystok",
+          "Białystok"
+        ],
+        [
+          "Górnik Zabrze",
+          "Zabrze"
+        ],
+        [
+          "Wisła Kraków",
+          "Kraków"
+        ],
+        [
+          "Cracovia",
+          "Kraków"
+        ],
+        [
+          "Zagłębie Lubin",
+          "Lubin"
+        ],
+        [
+          "Piast Gliwice",
+          "Gliwice"
+        ],
+        [
+          "Widzew Łódź",
+          "Łódź"
+        ],
+        [
+          "Motor Lublin",
+          "Lublin"
+        ],
+        [
+          "Radomiak Radom",
+          "Radom"
+        ],
+        [
+          "Korona Kielce",
+          "Kielce"
+        ],
+        [
+          "Śląsk Wrocław",
+          "Wrocław"
+        ],
+        [
+          "Wieczysta Kraków",
+          "Kraków"
+        ],
+        [
+          "GKS Katowice",
+          "Katowice"
+        ],
+        [
+          "Wisła Płock",
+          "Płock"
+        ]
+      ]
+    }
+  ],
+  "ENG": [
+    {
+      "from": "2026-11-25-super-lig-04",
+      "season": "2026/27",
+      "source": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-202627-premier-league-season",
+      "clubs": [
+        [
+          "Chelsea",
+          "London"
+        ],
+        [
+          "Tottenham Hotspur",
+          "London"
+        ],
+        [
+          "Manchester United",
+          "Manchester"
+        ],
+        [
+          "Brighton & Hove Albion",
+          "Brighton"
+        ],
+        [
+          "Aston Villa",
+          "Birmingham"
+        ],
+        [
+          "Liverpool",
+          "Liverpool"
+        ],
+        [
+          "Crystal Palace",
+          "London"
+        ],
+        [
+          "Hull City",
+          "Hull"
+        ],
+        [
+          "Coventry City",
+          "Coventry"
+        ],
+        [
+          "Manchester City",
+          "Manchester"
+        ],
+        [
+          "Brentford",
+          "London"
+        ],
+        [
+          "Leeds United",
+          "Leeds"
+        ],
+        [
+          "Bournemouth",
+          "Bournemouth"
+        ],
+        [
+          "Ipswich Town",
+          "Ipswich"
+        ],
+        [
+          "Arsenal",
+          "London"
+        ],
+        [
+          "Sunderland",
+          "Sunderland"
+        ],
+        [
+          "Nottingham Forest",
+          "Nottingham"
+        ],
+        [
+          "Newcastle United",
+          "Newcastle"
+        ],
+        [
+          "Everton",
+          "Liverpool"
+        ],
+        [
+          "Fulham",
+          "London"
+        ]
+      ]
+    }
+  ],
+  "ESP": [
+    {
+      "from": "2026-11-25-super-lig-04",
+      "season": "2026/27",
+      "source": "https://www.laliga.com/calendario-2026-2027/laliga-easports",
+      "clubs": [
+        [
+          "Real Madrid",
+          "Madrid"
+        ],
+        [
+          "Athletic Club",
+          "Bilbao"
+        ],
+        [
+          "Deportivo La Coruña",
+          "A Coruña"
+        ],
+        [
+          "Atlético Madrid",
+          "Madrid"
+        ],
+        [
+          "Getafe",
+          "Getafe"
+        ],
+        [
+          "Barcelona",
+          "Barcelona"
+        ],
+        [
+          "Valencia",
+          "Valencia"
+        ],
+        [
+          "Málaga",
+          "Málaga"
+        ],
+        [
+          "Real Betis",
+          "Seville"
+        ],
+        [
+          "Rayo Vallecano",
+          "Madrid"
+        ],
+        [
+          "Levante",
+          "Valencia"
+        ],
+        [
+          "Alavés",
+          "Vitoria-Gasteiz"
+        ],
+        [
+          "Elche",
+          "Elche"
+        ],
+        [
+          "Sevilla",
+          "Seville"
+        ],
+        [
+          "Celta Vigo",
+          "Vigo"
+        ],
+        [
+          "Espanyol",
+          "Barcelona"
+        ],
+        [
+          "Real Sociedad",
+          "San Sebastián"
+        ],
+        [
+          "Villarreal",
+          "Villarreal"
+        ],
+        [
+          "Osasuna",
+          "Pamplona"
+        ],
+        [
+          "Racing Santander",
+          "Santander"
+        ]
+      ]
+    }
+  ],
+  "ITA": [
+    {
+      "from": "2026-11-25-super-lig-04",
+      "season": "2026/27",
+      "source": "https://en.legaseriea.it/serie-a/news/looking-forward-to-the-2026-27-serie-a-fixture-list",
+      "clubs": [
+        [
+          "Sassuolo",
+          "Sassuolo"
+        ],
+        [
+          "Napoli",
+          "Naples"
+        ],
+        [
+          "Como",
+          "Como"
+        ],
+        [
+          "Venezia",
+          "Venice"
+        ],
+        [
+          "Milan",
+          "Milan"
+        ],
+        [
+          "Frosinone",
+          "Frosinone"
+        ],
+        [
+          "Lazio",
+          "Rome"
+        ],
+        [
+          "Torino",
+          "Turin"
+        ],
+        [
+          "Juventus",
+          "Turin"
+        ],
+        [
+          "Cagliari",
+          "Cagliari"
+        ],
+        [
+          "Inter",
+          "Milan"
+        ],
+        [
+          "Atalanta",
+          "Bergamo"
+        ],
+        [
+          "Fiorentina",
+          "Florence"
+        ],
+        [
+          "Udinese",
+          "Udine"
+        ],
+        [
+          "Genoa",
+          "Genoa"
+        ],
+        [
+          "Roma",
+          "Rome"
+        ],
+        [
+          "Lecce",
+          "Lecce"
+        ],
+        [
+          "Bologna",
+          "Bologna"
+        ],
+        [
+          "Monza",
+          "Monza"
+        ],
+        [
+          "Parma",
+          "Parma"
+        ]
+      ]
+    }
+  ],
+  "GER": [
+    {
+      "from": "2026-11-25-super-lig-04",
+      "season": "2026/27",
+      "source": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/10",
+      "clubs": [
+        [
+          "VfB Stuttgart",
+          "Stuttgart"
+        ],
+        [
+          "Schalke 04",
+          "Gelsenkirchen"
+        ],
+        [
+          "RB Leipzig",
+          "Leipzig"
+        ],
+        [
+          "Paderborn",
+          "Paderborn"
+        ],
+        [
+          "Hoffenheim",
+          "Sinsheim"
+        ],
+        [
+          "Eintracht Frankfurt",
+          "Frankfurt"
+        ],
+        [
+          "Mainz 05",
+          "Mainz"
+        ],
+        [
+          "FC Köln",
+          "Cologne"
+        ],
+        [
+          "Union Berlin",
+          "Berlin"
+        ],
+        [
+          "Bayer Leverkusen",
+          "Leverkusen"
+        ],
+        [
+          "Borussia Mönchengladbach",
+          "Mönchengladbach"
+        ],
+        [
+          "Werder Bremen",
+          "Bremen"
+        ],
+        [
+          "Bayern Munich",
+          "Munich"
+        ],
+        [
+          "Borussia Dortmund",
+          "Dortmund"
+        ],
+        [
+          "SC Freiburg",
+          "Freiburg"
+        ],
+        [
+          "Augsburg",
+          "Augsburg"
+        ],
+        [
+          "Elversberg",
+          "Spiesen-Elversberg"
+        ],
+        [
+          "Hamburger SV",
+          "Hamburg"
+        ]
+      ]
+    }
+  ],
+  "FRA": [
+    {
+      "from": "2026-11-25-super-lig-04",
+      "season": "2026/27",
+      "source": "https://ligue1.com/en/articles/l1_article_5292-the-2026-27-ligue-1-mc-donald-s-calendar-is-released",
+      "clubs": [
+        [
+          "Strasbourg",
+          "Strasbourg"
+        ],
+        [
+          "Lyon",
+          "Lyon"
+        ],
+        [
+          "Auxerre",
+          "Auxerre"
+        ],
+        [
+          "Toulouse",
+          "Toulouse"
+        ],
+        [
+          "Paris Saint-Germain",
+          "Paris"
+        ],
+        [
+          "Nice",
+          "Nice"
+        ],
+        [
+          "Monaco",
+          "Monaco"
+        ],
+        [
+          "Lens",
+          "Lens"
+        ],
+        [
+          "Lille",
+          "Lille"
+        ],
+        [
+          "Le Mans",
+          "Le Mans"
+        ],
+        [
+          "Troyes",
+          "Troyes"
+        ],
+        [
+          "Paris FC",
+          "Paris"
+        ],
+        [
+          "Le Havre",
+          "Le Havre"
+        ],
+        [
+          "Rennes",
+          "Rennes"
+        ],
+        [
+          "Marseille",
+          "Marseille"
+        ],
+        [
+          "Lorient",
+          "Lorient"
+        ],
+        [
+          "Angers",
+          "Angers"
+        ],
+        [
+          "Brest",
+          "Brest"
+        ]
+      ]
+    }
+  ],
+  "BRA": [
+    {
+      "from": "2026-11-25-brasileirao-01",
+      "season": "2026",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/noticias/times/a/cbf-divulga-tabela-detalhada-das-primeiras-rodadas-do-brasileirao-2026",
+      "clubs": [
+        [
+          "Flamengo",
+          "Rio de Janeiro"
+        ],
+        [
+          "Palmeiras",
+          "São Paulo"
+        ],
+        [
+          "Corinthians",
+          "São Paulo"
+        ],
+        [
+          "São Paulo",
+          "São Paulo"
+        ],
+        [
+          "Fluminense",
+          "Rio de Janeiro"
+        ],
+        [
+          "Botafogo",
+          "Rio de Janeiro"
+        ],
+        [
+          "Grêmio",
+          "Porto Alegre"
+        ],
+        [
+          "Internacional",
+          "Porto Alegre"
+        ],
+        [
+          "Cruzeiro",
+          "Belo Horizonte"
+        ],
+        [
+          "Atlético Mineiro",
+          "Belo Horizonte"
+        ],
+        [
+          "Bahia",
+          "Salvador"
+        ],
+        [
+          "Mirassol",
+          "Mirassol"
+        ],
+        [
+          "Vasco da Gama",
+          "Rio de Janeiro"
+        ],
+        [
+          "Santos",
+          "Santos"
+        ],
+        [
+          "Red Bull Bragantino",
+          "Bragança Paulista"
+        ],
+        [
+          "Athletico Paranaense",
+          "Curitiba"
+        ],
+        [
+          "Chapecoense",
+          "Chapecó"
+        ],
+        [
+          "Coritiba",
+          "Curitiba"
+        ],
+        [
+          "Remo",
+          "Belém"
+        ],
+        [
+          "Vitória",
+          "Salvador"
+        ]
+      ]
+    }
+  ],
+  "COL": [
+    {
+      "from": "2026-11-25-liga-betplay-01",
+      "season": "2026",
+      "source": "https://dimayor.com.co/2026/11/14/definidos-los-8-equipos-clasificados-a-los-cuadrangulares-semifinales-de-la-liga-betplay-dimayor-ll-2026/",
+      "clubs": [
+        [
+          "Atlético Nacional",
+          "Medellín"
+        ],
+        [
+          "Millonarios",
+          "Bogotá"
+        ],
+        [
+          "América de Cali",
+          "Cali"
+        ],
+        [
+          "Deportivo Cali",
+          "Cali"
+        ],
+        [
+          "Junior",
+          "Barranquilla"
+        ],
+        [
+          "Independiente Medellín",
+          "Medellín"
+        ],
+        [
+          "Santa Fe",
+          "Bogotá"
+        ],
+        [
+          "Once Caldas",
+          "Manizales"
+        ],
+        [
+          "Deportes Tolima",
+          "Ibagué"
+        ],
+        [
+          "Atlético Bucaramanga",
+          "Bucaramanga"
+        ],
+        [
+          "Águilas Doradas",
+          "Rionegro"
+        ],
+        [
+          "Llaneros",
+          "Villavicencio"
+        ],
+        [
+          "Boyacá Chicó",
+          "Tunja"
+        ],
+        [
+          "Jaguares",
+          "Montería"
+        ],
+        [
+          "Internacional de Bogotá",
+          "Bogotá"
+        ],
+        [
+          "Deportivo Pereira",
+          "Pereira"
+        ],
+        [
+          "Fortaleza CEIF",
+          "Bogotá"
+        ],
+        [
+          "Alianza",
+          "Valledupar"
+        ],
+        [
+          "Cúcuta Deportivo",
+          "Cúcuta"
+        ],
+        [
+          "Deportivo Pasto",
+          "Pasto"
+        ]
+      ]
+    }
+  ]
+}

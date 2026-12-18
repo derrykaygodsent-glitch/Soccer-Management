@@ -1,0 +1,300 @@
+{
+  "edition": "2026-11-25-flashscore-05",
+  "checked": "2026-11-25",
+  "clubs": [
+    {
+      "clubId": "JPN-yokohama-f-marinos",
+      "url": "https://www.flashscore.com/team/yokohama-f-marinos/4h6TMt23/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Distinct from Yokohama FC; use the J1 squad. Kei Chinen appears in its roster and the earlier Kashima outgoing transfers.",
+      "groups": {
+        "Goalkeepers": "Ruben Blanco|36|31\nHiroki Iikura|21|40\nPark Il-gyu|1|36\nYuya Tsuboi|20|27",
+        "Defenders": "Thomas Deng|44|29\nShota Fujii|54|18\nTaisei Inoue|13|24\nJeison Quinones|17|29\nKanta Sekitomi|35|21\nKosei Suwama|33|23\nRyotaro Tsunoda|22|27",
+        "Midfielders": "Jun Amano|40|35\nKei Chinen|14|31\nTakuya Kida|8|32\nTakuto Kimura|34|26\nTomoki Kondo|24|25\nKosuke Matsumura|41|22\nShin Miidera|47|16\nGeorge Onaiwu|18|26\nToichi Suzuki|25|26\nYuta Tanaka|32|24\nRiku Yamane|28|23",
+        "Forwards": "Jordy Croux|11|32\nDean David|26|30\nRyo Miyaichi|23|33\nRio Nitta|43|23\nKaina Tanimura|9|28\nTevis|19|20\nDaiya Tono|7|27\nYuri Araujo|30|30"
+      }
+    },
+    {
+      "clubId": "JPN-kawasaki-frontale",
+      "url": "https://www.flashscore.com/team/kawasaki-frontale/bF5XL0H9/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Used the direct club squad in the 2026/27 division, not historical or transition fixtures.",
+      "groups": {
+        "Goalkeepers": "Svend Brodersen|49|29\nYuki Hayasaka|21|27\nLee Keun-hyeong|33|20\nLouis Thebault-Yamaguchi|1|28",
+        "Defenders": "Noriharu Kan|31|19\nYuichi Maruyama|28|37\nYuto Matsunagane|2|22\nSota Miura|13|26\nPedro Romano|4|26\nAsahi Sasaki|5|26\nTetsuya Takahashi|35|21\nHiroto Taniguchi|3|27\nFilip Uremovic|22|29\nReon Yamahara|29|27",
+        "Midfielders": "So Kawahara|19|28\nYuto Ozeki|16|21\nKento Tachibanada|8|28\nYasuto Wakizaka|14|31\nShuto Yamaichi|25|22\nYuki Yamamoto|6|29\nKota Yui|26|21",
+        "Forwards": "Derik Lacerda|97|27\nRin Homma|36|22\nAkihiro Ienaga|41|40\nTatsuya Ito|17|29\nYu Kobayashi|11|39\nKazuya Konno|18|29\nMarcinho|23|31\nTen Miyagi|24|25\nKyosuke Mochiyama|20|23\nRyuki Osa|34|19\nKayke Queiroz|93|20\nLazar Romanic|9|28"
+      }
+    },
+    {
+      "clubId": "JPN-gamba-osaka",
+      "url": "https://www.flashscore.com/team/gamba-osaka/zLQAGOBK/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Fujiwara\u2019s player profile dates the move from Albirex Niigata to Gamba to 15 September; ignore the older Albirex index. The source repeats shirt 97 so both numbers are left unresolved.",
+      "groups": {
+        "Goalkeepers": "Rui Araki|18|19\nMasaaki Higashiguchi|1|40\nJun Ichimori|22|35\nZhang Aolin|31|21",
+        "Defenders": "Soya Fujiwara|28|31\nShota Fukuoka|2|31\nRyo Hatsuse|21|29\nGinjiro Ikegaya|19|22\nRin Mito|27|24\nGenta Miura|5|31\nShinya Nakano|47|23\nShinnosuke Nakatani|4|30\nShogo Sasaki|67|26",
+        "Midfielders": "Shuto Abe|13|28\nJuanpe|78|30\nShu Kurata|10|37\nArata Okamoto|60|17\nTokuma Suzuki|16|28\nTaiki Tono|35|19\nYuki Yoshihara|32|22",
+        "Forwards": "Eli Adams|20|24\nDeniz Hummet|23|30\nIssam Jebali|11|34\nTakeru Kishimoto|15|29\nRyotaro Meshino|8|28\nNaru Nakatsumi|37|18\nTsuyoshi Ogashiwa|24|27\nKanji Okunuki|44|27\nKoshiro Sumi|39|24\nYusei Toshida|41|27\nAsahi Uenaka|14|25\nTakashi Usami|7|34\nWelton|97|29\nRyoya Yamashita|17|29"
+      },
+      "publicValues": [
+        {
+          "player": "Soya Fujiwara",
+          "eur": 489000,
+          "url": "https://www.flashscore.com/player/fujiwara-soya/4xgYkfJj/transfers/"
+        }
+      ]
+    },
+    {
+      "clubId": "JPN-cerezo-osaka",
+      "url": "https://www.flashscore.com/team/cerezo-osaka/rJJl6Vtt/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Used the direct club squad in the 2026/27 division, not historical or transition fixtures.",
+      "groups": {
+        "Goalkeepers": "Koto Abe|31|29\nKen Isibor|46|19\nKosuke Nakamura|23|31",
+        "Defenders": "Dion Cools|27|30\nShinnosuke Hatanaka|44|31\nJavi Hernandez|15|28\nRikito Inoue|4|29\nTakumi Nakamura|2|25\nKyohei Noborizato|6|35\nAyumu Ohata|66|25\nHayato Okuda|16|25\nTravis Takahashi|97|25",
+        "Midfielders": "Lucas Fernandes|77|32\nJackson Irvine|36|33|Australia\nShinji Kagawa|8|37\nYota Komi|41|24\nKosei Okazawa|28|23\nShunta Tanaka|10|29\nSatoki Uejo|7|29\nYumeki Yokoyama|14|21",
+        "Forwards": "Koki Nagasoe|45|17\nPablo Sabbag|19|29\nReiya Sakata|17|22\nSolomon Sakuragawa|9|25\nTeppei Shiojiri|42|18\nThiago Andrade|11|26"
+      },
+      "publicValues": [
+        {
+          "player": "Jackson Irvine",
+          "eur": 950000,
+          "url": "https://www.flashscore.com/player/irvine-jackson/SvwMecZH/transfers/"
+        }
+      ]
+    },
+    {
+      "clubId": "JPN-nagoya-grampus",
+      "url": "https://www.flashscore.com/team/nagoya-grampus/6BeXoaup/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Used the direct club squad in the 2026/27 division, not historical or transition fixtures.",
+      "groups": {
+        "Goalkeepers": "Alexandre Pisano|35|20\nDaniel Schmidt|1|34\nYohei Takeda|16|39",
+        "Defenders": "Haruya Fujii|13|25\nTeruki Hara|70|28\nHarumu Kubo|37|19\nYuki Nogami|2|35\nYota Sato|3|28\nRekuto Shiraogawa|44|17\nShuhei Tokumoto|55|31",
+        "Midfielders": "Yuya Asano|9|29\nSakuto Fukaya|49|16\nSho Inagaki|15|34\nRyuji Izumi|7|33\nTaichi Kikuchi|33|27\nHidemasa Koda|19|23\nTomoya Koyamatsu|58|31\nTsukasa Morishima|14|29\nKatsuhiro Nakayama|27|30\nMasahito Ono|41|30\nAtsuki Sameshima|68|16\nShungo Sugiura|30|20\nTomoki Takamine|31|28\nTakuya Uchida|17|28",
+        "Forwards": "Yudai Kimura|22|25\nMateus|10|32\nKensuke Nagai|18|37\nYuya Yamagishi|11|33"
+      }
+    },
+    {
+      "clubId": "JPN-fc-tokyo",
+      "url": "https://www.flashscore.com/team/fc-tokyo/8zCQQGg2/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Two different Kento Hashimoto profiles confirm shirts 18 and 42 (1993 and 1999 births); the younger player is 26 at the review cutoff. The Vallys profile confirms the July move; his \u20ac4.0m market value is not the \u20ac1.5m fee. The squad table assigns shirt 7 twice; neither row claims it in-game.",
+      "groups": {
+        "Goalkeepers": "Wataru Goto|58|20\nKim Seung-Gyu|81|36\nHayate Tanaka|1|27",
+        "Defenders": "Kashif Bangnagande|6|25\nKento Hashimoto|18|33||lEesZsYr\nKento Hashimoto|42|26||nmq2McPl\nHayato Inamura|4|24\nHirokazu Ishihara|22|27\nMasato Morishige|3|39\nSei Muroya|2|32\nShuto Nagano|20|20\nYuto Nagatomo|5|40\nRio Omori|15|24\nAlexander Scholz|24|34",
+        "Midfielders": "Soma Anzai|7|24\nShion Homma|19|26\nTakahiro Ko|8|28\nKaede Suzuki|44|19\nKio Tanaka|38|19\nKota Tawaratsumida|33|22\nKyota Tokiwa|27|24",
+        "Forwards": "Dani Gomez|99|28\nTsuna Kominato|25|22\nMarcelo Ryan|9|24\nMotoki Nagakura|26|27\nTeruhito Nakagawa|39|34\nKein Sato|10|25\nNicolai Vallys|7|30|Denmark\nFuki Yamada|71|25"
+      },
+      "playerSources": {
+        "kento-hashimoto-leeszsyr": "https://www.flashscore.com/player/hashimoto-kento/lEesZsYr/",
+        "kento-hashimoto-nmq2mcpl": "https://www.flashscore.com/player/hashimoto-kento/nmq2McPl/"
+      },
+      "publicValues": [
+        {
+          "player": "Nicolai Vallys",
+          "eur": 4000000,
+          "url": "https://www.flashscore.com/player/vallys-nicolai/ddhFSCV7/transfers/"
+        },
+        {
+          "player": "Kento Hashimoto",
+          "eur": 570000,
+          "url": "https://www.flashscore.com/player/hashimoto-kento/lEesZsYr/transfers/",
+          "playerId": "kento-hashimoto-leeszsyr"
+        }
+      ]
+    },
+    {
+      "clubId": "JPN-kashiwa-reysol",
+      "url": "https://www.flashscore.com/team/kashiwa-reysol/hEbtKvnM/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Used the direct club squad in the 2026/27 division, not historical or transition fixtures.",
+      "groups": {
+        "Goalkeepers": "Ryosuke Kojima|25|29\nKengo Nagai|29|32\nHaruki Saruta|1|27\nTomoya Wakahara|77|26",
+        "Defenders": "Shogo Asada|3|28\nSeiya Baba|88|25\nWataru Harada|42|30\nTomoya Inukai|13|33\nTaiyo Koga|4|28\nHiromu Mitsumaru|2|33\nDaiki Sugioka|26|28\nYusei Yamanouchi|32|23",
+        "Midfielders": "Kaiji Chonan|23|17\nRiki Harakawa|40|33\nRyo Igarashi|64|16\nSota Iwanaga|33|21\nYuito Kamo|43|18\nYoshio Koizumi|8|30\nYudai Konishi|21|28\nTojiro Kubo|24|27\nKoki Kumasaka|27|25\nMakoto Mitsuta|51|27\nNobuteru Nakagawa|39|24\nHayato Nakama|19|34\nKohei Tezuka|17|30\nSachiro Toshima|28|31\nMasaki Watai|11|27\nYuto Yamada|6|26\nHinata Yamauchi|87|25\nKenshin Yuba|44|26",
+        "Forwards": "Keita Endo|5|29\nShota Fujio|15|25\nShusuke Furuya|30|21\nMao Hosoya|9|25\nYuki Kakita|18|29\nYusuke Segawa|20|32\nKoya Yuruki|16|31"
+      }
+    },
+    {
+      "clubId": "JPN-shimizu-s-pulse",
+      "url": "https://www.flashscore.com/team/shimizu-s-pulse/vPgupwAd/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Used the direct club squad in the 2026/27 division, not historical or transition fixtures.",
+      "groups": {
+        "Goalkeepers": "Yui Inokoshi|71|25\nYuya Oki|1|27\nTogo Umeda|16|26",
+        "Defenders": "Mateus Brunetti|25|27\nSodai Hasukawa|4|28\nHaruto Hidaka|39|23\nYuki Honda|15|35\nPark Seung-Wook|14|29\nHidehiro Sugai|24|28\nJelani Sumiyoshi|51|29\nSen Takagi|70|24\nYuji Takahashi|3|33\nYutaka Yoshida|28|36",
+        "Midfielders": "Diego|2|31\nTomoya Fujii|50|28\nTaiki Hirato|18|29\nKenta Inoue|8|28\nKei Koizumi|37|31\nKazuki Kozuka|81|32\nKai Matsuzaki|21|29\nRinsei Ohata|97|23\nYudai Shimamoto|47|20\nWon Du-Jae|6|29\nMasaki Yumiba|17|24",
+        "Forwards": "Capixaba|7|29\nRyo Germain|13|31\nKosuke Kinoshita|19|32\nKoya Kitagawa|49|30\nOh Se-Hun|9|27"
+      }
+    },
+    {
+      "clubId": "JPN-avispa-fukuoka",
+      "url": "https://www.flashscore.com/team/avispa-fukuoka/SdMQZTB5/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Used the direct club squad in the 2026/27 division, not historical or transition fixtures.",
+      "groups": {
+        "Goalkeepers": "Kazuki Fujita|41|25\nTakumi Nagaishi|1|30\nYuma Obata|24|25\nPowell Obi|99|28",
+        "Defenders": "Daiki Fukazawa|23|28\nYu Hashimoto|47|24\nTakumi Kamijima|5|29\nYota Maejima|29|29\nKennedy Mikuni|20|26\nDaiki Miya|38|30\nTeppei Oka|16|25\nYuhi Sakai|56|22\nMasaya Tashiro|37|33\nYuma Tsujioka|15|25\nKaoru Yamawaki|33|25\nMasato Yuzawa|2|33",
+        "Midfielders": "Hiroki Akino|17|32\nYuji Kitajima|25|26\nKokoro Maeda|55|22\nTomoya Miki|11|28\nShu Morooka|13|26\nShintaro Nago|14|30\nKohei Okuno|8|26\nOriol Romeu|21|35|Spain\nMasato Shigemi|6|25\nKeiya Shiihashi|34|29\nShohei Takemoto|52|18",
+        "Forwards": "Abdul Brown|32|20\nKazuki Fujimoto|22|28\nHikaru Maeda|53|18\nIchika Maeda|49|20\nSonosuke Sato|18|23\nShosei Usui|7|25\nWerik Popo|9|25"
+      },
+      "publicValues": [
+        {
+          "player": "Oriol Romeu",
+          "eur": 374000,
+          "url": "https://www.flashscore.com/player/romeu-oriol/WCC5IrWg/transfers/"
+        }
+      ]
+    },
+    {
+      "clubId": "JPN-kyoto-sanga",
+      "url": "https://www.flashscore.com/team/kyoto/fZS33RAH/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Kyoto is the Flashscore name for the same atlas club. Hiroshima transfer history supports Takaaki Shichi\u2019s move to Kyoto.",
+      "groups": {
+        "Goalkeepers": "Halls|90|27\nKentaro Kakoi|21|35\nMasaaki Murakami|94|34\nGakuji Ota|1|35",
+        "Defenders": "Henrique Trevisan|34|29\nYusuke Ishida|40|24\nRen Kato|26|26\nKodai Nagata|15|24\nKyo Sato|44|26\nTakaaki Shichi|62|32\nYoshinori Suzuki|50|34\nHisashi Tawiah|5|28\nWeverton|43|23\nSota Yamamoto|33|22\nRyosuke Yamanaka|60|33",
+        "Midfielders": "Haruki Arai|77|28\nShimpei Fukuoka|10|26\nTaiyo Hiraoka|16|24\nFuchi Honda|99|25\nJoao Pedro|6|27\nTemma Matsuda|18|31\nHiroto Morooka|24|29\nRyuma Nakano|48|24\nThiago|14|24\nTakuji Yonemoto|8|35\nYoon Sung-jun|25|19",
+        "Forwards": "Everton Maceio|38|23\nSora Hiraga|31|21\nTakumi Kato|23|27\nMarco Tulio|11|28\nShun Nagasawa|93|38\nMasaya Okugawa|7|30\nRafael Elias|9|27\nAlex Souza|17|25"
+      }
+    },
+    {
+      "clubId": "JPN-machida-zelvia",
+      "url": "https://www.flashscore.com/team/machida-zelvia/CUSC1dab/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Machida is the same atlas club. The older indexed multi-competition table is not an additional squad; Urawa transfer history supports Yusuke Matsuo at Machida.",
+      "groups": {
+        "Goalkeepers": "Nicholas Guimaraes|89|20\nAki Koch|66|22\nTatsuya Morita|13|36\nKosei Tani|1|26",
+        "Defenders": "Takahiro Akimoto|33|28\nIbrahim Dresevic|5|29\nRyuho Kikuchi|4|30\nKim Min-Tae|24|33\nKeithman Egbus Mikuni|79|18\nHenry Mochizuki|6|25\nHotaka Nakamura|88|29\nDaihachi Okamura|50|29\nThomas Ouwejan|2|30\nGen Shoji|3|33",
+        "Midfielders": "Neta Lavi|31|30\nHiroyuki Mae|16|31\nKeiya Sento|8|31\nHokuto Shimoda|18|35\nRyohei Shirasaki|23|33\nShinnosuke Tajima|39|21\nFuta Tokumura|34|19",
+        "Forwards": "Mitchell Duke|15|35\nOta Hara|77|18\nYusuke Matsuo|14|29\nTakuma Nishimura|20|30\nKoki Ogawa|9|29\nYuki Soma|7|29\nTete Yengi|99|25"
+      }
+    },
+    {
+      "clubId": "JPN-tokyo-verdy",
+      "url": "https://www.flashscore.com/team/verdy/ppNYGTQb/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Used the direct club squad in the 2026/27 division, not historical or transition fixtures.",
+      "groups": {
+        "Goalkeepers": "Matheus|1|33\nHiroki Mawatari|31|32\nYuya Nagasawa|21|30\nKeisuke Nakamura|41|21",
+        "Defenders": "Cho Yu-Min|96|30\nNaoki Hayashi|4|28\nRyota Inoue|5|26\nRiku Matsuda|36|27\nKazuya Miyahara|6|30\nShuhei Mizoguchi|18|22\nMaaya Sako|29|24\nKaito Suzuki|15|24\nShuto Tanabe|35|24\nYosuke Uchida|22|24",
+        "Midfielders": "Yuta Arai|40|23\nKanya Fujimoto|19|27\nYuya Fukuda|14|27\nRei Hirakawa|16|26\nKento Imai|42|19\nYuan Matsuhashi|7|25\nSoma Meshino|20|25\nKoki Morita|10|26\nKosuke Saito|8|29\nKai Shibato|2|31\nJoi Yamamoto|28|20",
+        "Forwards": "Hayato Hirao|71|21\nKazunari Ichimi|33|29\nSoma Kanda|38|20\nGakuto Kawamura|30|20\nKim Hyun-woo|17|25\nIssei Kumatoriya|25|23\nShion Nakayama|24|19\nRyosuke Shirai|27|21\nItsuki Someno|9|25\nShimon Teranuma|45|25\nGoki Yamada|13|26\nHiroto Yamami|11|27"
+      }
+    },
+    {
+      "clubId": "JPN-fagiano-okayama",
+      "url": "https://www.flashscore.com/team/okayama/vDpqgnYn/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j1-league/standings/Eucp02cS/standings/overall/"
+      ],
+      "reviewNote": "Okayama is the same atlas club. Do not carry forward Svend Brodersen from an older view; Kawasaki lists him in the current squad.",
+      "groups": {
+        "Goalkeepers": "Taro Hamada|52|26\nGoro Kawanami|77|35\nShun Matsuda|13|19\nLennart Moser|1|27",
+        "Defenders": "Yota Fujii|55|20\nSoichiro Mori|44|19\nHaruka Motoyama|26|27\nShu Ikedo|5|20\nDaichi Tagami|18|33\nYugo Tatsuta|48|28",
+        "Midfielders": "Ataru Esaka|8|34\nIbuki Fujita|24|35\nYuta Kamiya|33|29\nMasaya Matsumoto|28|31\nEiji Miyamoto|41|28\nOberdan|80|31\nHiroshi Omori|6|24\nKosuke Shirai|51|32\nRui Sueyoshi|17|30\nYoshitake Suzuki|43|28\nRyo Tabei|14|27\nRyo Takeuchi|7|35\nTowa Yamane|88|27\nKanon Yukutomo|58|18",
+        "Forwards": "Noah Browne|79|25\nKota Kawano|20|23\nLeo Gaucho|9|25\nLucao|99|31\nNa Sang-Ho|10|30\nJun Nishikawa|66|24\nRyoga Sato|19|27"
+      }
+    },
+    {
+      "clubId": "JPN-shonan-bellmare",
+      "url": "https://www.flashscore.com/team/shonan-bellmare/SIV5o8tI/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j2-league/"
+      ],
+      "reviewNote": "Use the J2 squad rather than the indexed 2026 transition roster. Yuto Suzuki\u2019s profile dates his birthday to December; he is 32 at the review cutoff. No value imported for him because the retrieved views disagree and the direct quote comes from the post-cutoff age display.",
+      "groups": {
+        "Goalkeepers": "Hikaru Iwase|41|23\nNaoto Kamifukumoto|99|37\nTatsunari Nagai|21|31\nKota Sanada|31|27",
+        "Defenders": "Kazuki Dohana|15|28\nYutaro Hakamata|3|30\nSere Matsumura|2|23\nKazunari Ono|8|37\nWakaba Shimoguchi|13|28\nYuto Suzuki|37|32\nKoki Tachi|4|29\nNaoya Takahashi|14|25\nNaru Yasuda|32|22",
+        "Midfielders": "Arthur Feitoza|16|31\nYuta Fukazawa|26|26\nMasaki Ikeda|18|27\nSena Ishibashi|20|20\nNaoki Kase|86|26\nHiroya Matsumoto|5|26\nHideaki Matsumura|36|18\nRyu Nakamura|35|18\nHiroaki Okuno|25|37\nKosuke Onose|7|33\nAoi Oshita|39|18\nShohei Takeda|6|32\nSoki Tamura|17|24\nGota Yamaguchi|30|19",
+        "Forwards": "Fabian Gonzalez|9|34\nHisatsugu Ishii|77|21\nSoichiro Kozuki|38|25\nTaiyo Nishino|19|24\nYutaro Oda|11|25\nShusuke Ota|28|30\nKeigo Watanabe|29|24\nHiroto Yamada|34|26"
+      }
+    },
+    {
+      "clubId": "JPN-albirex-niigata",
+      "url": "https://www.flashscore.com/team/albirex-niigata/CAwa47eB/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j2-league/"
+      ],
+      "reviewNote": "Use the direct J2-season club squad, not the indexed 2026 transition-era squad with Fujiwara, whose profile dates the September move to Gamba Osaka.",
+      "groups": {
+        "Goalkeepers": "Noam Baumann|46|30\nShota Uchiyama|71|20\nDaisuke Yoshimitsu|23|33",
+        "Defenders": "Michael Fitzgerald|5|38\nYudai Fujiwara|34|24\nKakeru Funaki|77|28\nJason Geria|2|33\nFumiya Hayakawa|15|32\nTetsuya Kato|3|30\nKodai Mori|38|27\nRiita Mori|24|25\nMihiro Sato|26|19",
+        "Midfielders": "Taiki Arai|22|29\nYuji Hoshi|19|34\nAozora Ishiyama|40|20\nKeisuke Kasai|6|24\nRyosuke Maeda|70|28\nRiku Ochiai|13|27\nYusuke Onishi|7|25\nTomoya Osawa|16|24\nMasahiro Sekiguchi|30|28\nKazuyoshi Shimabuku|17|27\nEiji Shirai|8|31",
+        "Forwards": "Danilo Gomes|11|27\nIury Castilho|9|31\nChihiro Konagaya|14|25\nRiku Konishi|45|22\nKanji Kuwayama|32|24\nMatheus Moraes|55|26\nYamato Wakatsuki|18|24"
+      }
+    },
+    {
+      "clubId": "JPN-yokohama-fc",
+      "url": "https://www.flashscore.com/team/yokohama-fc/OlLWoSeO/squad/",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "reviewSources": [
+        "https://www.flashscore.com/football/japan/j2-league/"
+      ],
+      "reviewNote": "Use the current J2 squad; the indexed 2025 and 2026 transition-era pages disagree on several shirts and players. Yokohama F. Marinos is a different club.",
+      "groups": {
+        "Goalkeepers": "Manato Harada|31|21\nAkinori Ichikawa|21|27\nRyo Ishii|42|25",
+        "Defenders": "Jui Hata|24|19\nKengo Hayashi|15|21\nKyo Hosoi|5|23\nMakito Ito|16|33\nKatsuya Iwatake|22|30\nKoki Kumakura|28|24\nRyusei Nakamura|29|22\nKaili Shimbo|48|24\nSota Tsukuda|63|19\nHayato Sugita|19|22",
+        "Midfielders": "Yudai Fukuoka|46|18\nRyosuke Iwasaki|78|18\nHinata Ogura|4|25\nTakuya Shimamura|18|27\nLeo Takae|77|28\nHayase Takashio|14|22\nKoshiro Uda|35|22\nKota Yamada|7|27\nAkiyuki Yokoyama|26|29",
+        "Forwards": "Adailton|90|35\nKanta Chiba|30|23\nJoao Paulo|10|30\nNaoya Komazawa|49|24\nRyo Kubota|13|25\nLukian|9|35\nToma Murata|20|26\nKakeru Saito|45|17"
+      }
+    }
+  ]
+}

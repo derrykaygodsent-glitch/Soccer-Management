@@ -23,11 +23,11 @@
     { id: 'full', label: 'Full Match', rank: 0, lead: 0, tail: 0, opening: 0,
       estimate: '90+', bestFor: 'Tactical analysis', detail: 'Continuous play, including possession and movement between chances.' },
     { id: 'comprehensive', label: 'Comprehensive', rank: 3, lead: 32, tail: 17, opening: 17,
-      estimate: '40–65', bestFor: 'Important matches', detail: 'The same key and extended passages, plus goal kicks, lower-probability chances and more defensive play.' },
+      estimate: '40-65', bestFor: 'Important matches', detail: 'The same key and extended passages, plus goal kicks, lower-probability chances and more defensive play.' },
     { id: 'extended', label: 'Extended', rank: 2, lead: 30, tail: 15, opening: 12,
-      estimate: '30–50', bestFor: 'Normal league matches', detail: 'The same key passages, plus other free kicks, offsides, throw-ins and more chances.' },
+      estimate: '30-50', bestFor: 'Normal league matches', detail: 'The same key passages, plus other free kicks, offsides, throw-ins and more chances.' },
     { id: 'key', label: 'Key', rank: 1, lead: CORE_LEAD, tail: 13, opening: 7,
-      estimate: '10–25', bestFor: 'Quick season progression', detail: 'Buildup and outcome of goals, major chances, dangerous free kicks, corners, penalties, cards and VAR.' }
+      estimate: '10-25', bestFor: 'Quick season progression', detail: 'Buildup and outcome of goals, major chances, dangerous free kicks, corners, penalties, cards and VAR.' }
   ].map(mode => [mode.id, Object.freeze(mode)])));
   const modeFor = id => Object.hasOwn(MODES, id) ? MODES[id] : MODES[DEFAULT_MODE];
   const leadFor = (policy, rank) => rank === 1 && policy.rank ? CORE_LEAD : policy.lead;

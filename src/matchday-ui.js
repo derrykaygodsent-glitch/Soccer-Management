@@ -23,7 +23,7 @@
     const motion=({press:'M54 151l-16-24m0 0 2 10m-2-10 11 2m98 14v-30m0 0-8 9m8-9 8 9m99 29 16-24m0 0-2 10m2-10-11 2M92 250l-13-22m0 0 1 10m-1-10 10 2m128 22 13-22m0 0-1 10m1-10-10 2',deep:'M54 152l16 27m77-34v41m106-34-16 27m-145 62v25m127-25v25',run:'M57 148V92m0 0-7 11m7-11 7 11m83 36V70m0 0-7 11m7-11 7 11m98 66V92m0 0-7 11m7-11 7 11',build:'M147 350 99 290 147 225 222 158'})[variant];
     const shift=variant==='deep'?21:variant==='run'?-18:0;
     const markers=[[51,151],[147,136],[251,151],[80,216],[147,232],[220,216],[52,293],[111,302],[191,302],[249,293],[147,364]];
-    return `<div class="md-phase-sketch" aria-hidden="true">${pitchLines(`${motion?`<path d="${motion}" fill="none" stroke="#82fac0" stroke-width="5" stroke-linecap="round" stroke-dasharray="${variant==='build'?'7 5':'none'}" opacity=".88"/>`:''}${markers.map(([x,y],i)=>`<circle cx="${x}" cy="${i<6?y+shift:y}" r="8" fill="${i===10?'#ffd276':'#5777d8'}" stroke="#e8f5fc" stroke-width="2.1"/>`).join('')}`)}</div>`;
+    return `<div class="md-phase-sketch" aria-hidden="true">${pitchLines(`${motion?`<path d="${motion}" fill="none" stroke="#82fac0" stroke-width="5" stroke-linecap="round" stroke-dasharray="${variant==='build'?'7 5':'none'}" opacity=".88"/>`:''}${markers.map(([x,y],i)=>`<circle cx="${x}" cy="${i<6?y+shift:y}" r="8" fill="${i===10?'#91e2d4':'#5777d8'}" stroke="#e8f5fc" stroke-width="2.1"/>`).join('')}`)}</div>`;
   }
   const dayName=date=>new Intl.DateTimeFormat('en-GB',{weekday:'long',timeZone:'UTC'}).format(date);
   const longDate=date=>new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(date);
@@ -31,7 +31,7 @@
   function scoreStrip(c,f,label,score=null,extra=''){
     const h=H.clubs[f.home], a=H.clubs[f.away];
     const team=(x,side)=>`<div class="md-score-club md-score-${side}">${c.crest(x.id)}<b>${esc(x.name)}</b><abbr title="${esc(x.name)}">${x.short}</abbr></div>`;
-    return `<div class="md-score-strip" aria-label="${esc(`${label}, ${h.name} v ${a.name}${score?', '+score.join(' to '):''}`)}"><span class="md-score-stage">${icon('cup')}<b>${esc(label)}</b></span>${team(h,'home')}<strong class="md-score-number">${score?score.join(' – '):'v'}</strong>${team(a,'away')}${extra?`<span class="md-score-extra">${esc(extra)}</span>`:''}</div>`;
+    return `<div class="md-score-strip" aria-label="${esc(`${label}, ${h.name} v ${a.name}${score?', '+score.join(' to '):''}`)}"><span class="md-score-stage">${icon('cup')}<b>${esc(label)}</b></span>${team(h,'home')}<strong class="md-score-number">${score?score.join('-'):'v'}</strong>${team(a,'away')}${extra?`<span class="md-score-extra">${esc(extra)}</span>`:''}</div>`;
   }
   const scene=(kind,inside,extra='')=>`<div class="md-scene ${extra}">${art(kind)}<div class="md-scene-body">${inside}</div></div>`;
   const sessionClass=label=>label==='Rest'?'rest':label==='Recovery'?'recover':label==='Travel'?'rest':/preview|review|briefing/i.test(label)?'media':'work';

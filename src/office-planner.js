@@ -25,7 +25,6 @@
     transfers: "Transfer market",
     medical: "Medical review",
     development: "Player development",
-    planner: "Squad selection",
     dynamics: "Dressing room",
     league: "Competition briefing",
     clubPromises: "Review promises",
@@ -65,6 +64,8 @@
     ];
   }
   function option(id) {
+    // Existing diary bookings remain valid, but the retired page is not offered.
+    if(id==="planner")return {...option("squad"),id,label:"Squad selection"};
     return choices().find((x) => x.id === id);
   }
   // Desks can be used where you are. Carry the last physical location through
@@ -122,7 +123,7 @@
     }
   }
   function hours(s, day, id) {
-    const available=slots(s,day,id),label=p=>(p.trip.hours?"Leave "+time(p.depart)+" · ":"")+time(p.hour)+"–"+time(p.end);
+    const available=slots(s,day,id),label=p=>(p.trip.hours?"Leave "+time(p.depart)+" · ":"")+time(p.hour)+"·"+time(p.end);
     return available.length?available.map((p,i)=>`<option value="${p.hour}">${i?'':'Auto · '}${label(p)}</option>`).join(''):'<option value="" disabled selected>No reachable slot on this date</option>';
   }
   function render(s, day) {
@@ -138,14 +139,14 @@
     return `<section class="org-agenda appointment-book"><small>OFFICE PLANNER</small><h3>${day === s.day ? "Today · " + time(now) : g.TLManagerLife.date(day)} ${load}</h3>${ps
       .map((p) => {
         const o = option(p.id);
-        return `<p><b>${time(p.hour)}–${time(p.hour + o.duration)}</b>　${e(o.label)} ${(()=>{const r=itinerary(s,day,entries(s),day===s.day).find(r=>r.hour===p.hour);return r.trip.hours?`<small>Leave ${time(r.depart)} · ${r.trip.hours}h travel · ${g.TLLuma.format(r.trip.fare)}</small>`:""})()} ${day === s.day && now >= p.hour ? `<button data-attend="${p.hour}">${o.place ? "Take shift" : "Open desk"}</button>` : ""} <button data-unbook="${p.hour}">Remove</button></p>`;
+        return `<p><b>${time(p.hour)}-${time(p.hour + o.duration)}</b>　${e(o.label)} ${(()=>{const r=itinerary(s,day,entries(s),day===s.day).find(r=>r.hour===p.hour);return r.trip.hours?`<small>Leave ${time(r.depart)} · ${r.trip.hours}h travel · ${g.TLLuma.format(r.trip.fare)}</small>`:""})()} ${day === s.day && now >= p.hour ? `<button data-attend="${p.hour}">${o.place ? "Take shift" : "Open desk"}</button>` : ""} <button data-unbook="${p.hour}">Remove</button></p>`;
       })
       .join("")}${
       day >= s.day
         ? `<form data-appointment><label>Activity <select name="id">${choices()
             .map(
               (o) =>
-                `<option value="${o.id}">${e(o.label)} · ${o.duration}h${o.place ? " · " + time(o.start) + "–" + time(o.end) + " start window" : ""}</option>`,
+                `<option value="${o.id}">${e(o.label)} · ${o.duration}h${o.place ? " · " + time(o.start) + "·" + time(o.end) + " start window" : ""}</option>`,
             )
             .join(
               "",

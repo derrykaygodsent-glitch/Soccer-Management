@@ -1,0 +1,512 @@
+{
+ "version": "fc27-2026-09-12",
+ "season": "2026/27",
+ "source": "EA Sports FC 27 league membership",
+ "countries": {
+  "ENG": {
+   "league": "Premier League",
+   "clubs": [
+    {
+     "name": "Chelsea",
+     "city": "London",
+     "promoted": false
+    },
+    {
+     "name": "Tottenham Hotspur",
+     "city": "London",
+     "promoted": false
+    },
+    {
+     "name": "Manchester United",
+     "city": "Manchester",
+     "promoted": false
+    },
+    {
+     "name": "Brighton & Hove Albion",
+     "city": "Brighton",
+     "promoted": false
+    },
+    {
+     "name": "Aston Villa",
+     "city": "Birmingham",
+     "promoted": false
+    },
+    {
+     "name": "Liverpool",
+     "city": "Liverpool",
+     "promoted": false
+    },
+    {
+     "name": "Crystal Palace",
+     "city": "London",
+     "promoted": false
+    },
+    {
+     "name": "Hull City",
+     "city": "Hull",
+     "promoted": false
+    },
+    {
+     "name": "Coventry City",
+     "city": "Coventry",
+     "promoted": false
+    },
+    {
+     "name": "Manchester City",
+     "city": "Manchester",
+     "promoted": false
+    },
+    {
+     "name": "Brentford",
+     "city": "London",
+     "promoted": false
+    },
+    {
+     "name": "Leeds United",
+     "city": "Leeds",
+     "promoted": false
+    },
+    {
+     "name": "Bournemouth",
+     "city": "Bournemouth",
+     "promoted": false
+    },
+    {
+     "name": "Ipswich Town",
+     "city": "Ipswich",
+     "promoted": false
+    },
+    {
+     "name": "Arsenal",
+     "city": "London",
+     "promoted": false
+    },
+    {
+     "name": "Sunderland",
+     "city": "Sunderland",
+     "promoted": false
+    },
+    {
+     "name": "Nottingham Forest",
+     "city": "Nottingham",
+     "promoted": false
+    },
+    {
+     "name": "Newcastle United",
+     "city": "Newcastle",
+     "promoted": false
+    },
+    {
+     "name": "Everton",
+     "city": "Liverpool",
+     "promoted": false
+    },
+    {
+     "name": "Fulham",
+     "city": "London",
+     "promoted": false
+    }
+   ]
+  },
+  "ESP": {
+   "league": "LALIGA EA SPORTS",
+   "clubs": [
+    {
+     "name": "Real Madrid",
+     "city": "Madrid",
+     "promoted": false
+    },
+    {
+     "name": "Athletic Club",
+     "city": "Bilbao",
+     "promoted": false
+    },
+    {
+     "name": "Deportivo La Coruña",
+     "city": "A Coruña",
+     "promoted": false
+    },
+    {
+     "name": "Atlético Madrid",
+     "city": "Madrid",
+     "promoted": false
+    },
+    {
+     "name": "Getafe",
+     "city": "Getafe",
+     "promoted": false
+    },
+    {
+     "name": "Barcelona",
+     "city": "Barcelona",
+     "promoted": false
+    },
+    {
+     "name": "Valencia",
+     "city": "Valencia",
+     "promoted": false
+    },
+    {
+     "name": "Málaga",
+     "city": "Málaga",
+     "promoted": false
+    },
+    {
+     "name": "Real Betis",
+     "city": "Seville",
+     "promoted": false
+    },
+    {
+     "name": "Rayo Vallecano",
+     "city": "Madrid",
+     "promoted": false
+    },
+    {
+     "name": "Levante",
+     "city": "Valencia",
+     "promoted": false
+    },
+    {
+     "name": "Alavés",
+     "city": "Vitoria-Gasteiz",
+     "promoted": false
+    },
+    {
+     "name": "Elche",
+     "city": "Elche",
+     "promoted": false
+    },
+    {
+     "name": "Sevilla",
+     "city": "Seville",
+     "promoted": false
+    },
+    {
+     "name": "Celta Vigo",
+     "city": "Vigo",
+     "promoted": false
+    },
+    {
+     "name": "Espanyol",
+     "city": "Barcelona",
+     "promoted": false
+    },
+    {
+     "name": "Real Sociedad",
+     "city": "San Sebastián",
+     "promoted": false
+    },
+    {
+     "name": "Villarreal",
+     "city": "Villarreal",
+     "promoted": false
+    },
+    {
+     "name": "Osasuna",
+     "city": "Pamplona",
+     "promoted": false
+    },
+    {
+     "name": "Racing Santander",
+     "city": "Santander",
+     "promoted": false
+    }
+   ]
+  },
+  "ITA": {
+   "league": "Serie A Enilive",
+   "clubs": [
+    {
+     "name": "Sassuolo",
+     "city": "Sassuolo",
+     "promoted": false
+    },
+    {
+     "name": "Napoli",
+     "city": "Naples",
+     "promoted": false
+    },
+    {
+     "name": "Como",
+     "city": "Como",
+     "promoted": false
+    },
+    {
+     "name": "Venezia",
+     "city": "Venice",
+     "promoted": false
+    },
+    {
+     "name": "Milan",
+     "city": "Milan",
+     "promoted": false
+    },
+    {
+     "name": "Frosinone",
+     "city": "Frosinone",
+     "promoted": false
+    },
+    {
+     "name": "Lazio",
+     "city": "Rome",
+     "promoted": false
+    },
+    {
+     "name": "Torino",
+     "city": "Turin",
+     "promoted": false
+    },
+    {
+     "name": "Juventus",
+     "city": "Turin",
+     "promoted": false
+    },
+    {
+     "name": "Cagliari",
+     "city": "Cagliari",
+     "promoted": false
+    },
+    {
+     "name": "Inter",
+     "city": "Milan",
+     "promoted": false
+    },
+    {
+     "name": "Atalanta",
+     "city": "Bergamo",
+     "promoted": false
+    },
+    {
+     "name": "Fiorentina",
+     "city": "Florence",
+     "promoted": false
+    },
+    {
+     "name": "Udinese",
+     "city": "Udine",
+     "promoted": false
+    },
+    {
+     "name": "Genoa",
+     "city": "Genoa",
+     "promoted": false
+    },
+    {
+     "name": "Roma",
+     "city": "Rome",
+     "promoted": false
+    },
+    {
+     "name": "Lecce",
+     "city": "Lecce",
+     "promoted": false
+    },
+    {
+     "name": "Bologna",
+     "city": "Bologna",
+     "promoted": false
+    },
+    {
+     "name": "Monza",
+     "city": "Monza",
+     "promoted": false
+    },
+    {
+     "name": "Parma",
+     "city": "Parma",
+     "promoted": false
+    }
+   ]
+  },
+  "GER": {
+   "league": "Bundesliga",
+   "clubs": [
+    {
+     "name": "VfB Stuttgart",
+     "city": "Stuttgart",
+     "promoted": false
+    },
+    {
+     "name": "Schalke 04",
+     "city": "Gelsenkirchen",
+     "promoted": false
+    },
+    {
+     "name": "RB Leipzig",
+     "city": "Leipzig",
+     "promoted": false
+    },
+    {
+     "name": "Paderborn",
+     "city": "Paderborn",
+     "promoted": false
+    },
+    {
+     "name": "Hoffenheim",
+     "city": "Sinsheim",
+     "promoted": false
+    },
+    {
+     "name": "Eintracht Frankfurt",
+     "city": "Frankfurt",
+     "promoted": false
+    },
+    {
+     "name": "Mainz 05",
+     "city": "Mainz",
+     "promoted": false
+    },
+    {
+     "name": "FC Köln",
+     "city": "Cologne",
+     "promoted": false
+    },
+    {
+     "name": "Union Berlin",
+     "city": "Berlin",
+     "promoted": false
+    },
+    {
+     "name": "Bayer Leverkusen",
+     "city": "Leverkusen",
+     "promoted": false
+    },
+    {
+     "name": "Borussia Mönchengladbach",
+     "city": "Mönchengladbach",
+     "promoted": false
+    },
+    {
+     "name": "Werder Bremen",
+     "city": "Bremen",
+     "promoted": false
+    },
+    {
+     "name": "Bayern Munich",
+     "city": "Munich",
+     "promoted": false
+    },
+    {
+     "name": "Borussia Dortmund",
+     "city": "Dortmund",
+     "promoted": false
+    },
+    {
+     "name": "SC Freiburg",
+     "city": "Freiburg",
+     "promoted": false
+    },
+    {
+     "name": "Augsburg",
+     "city": "Augsburg",
+     "promoted": false
+    },
+    {
+     "name": "Elversberg",
+     "city": "Spiesen-Elversberg",
+     "promoted": false
+    },
+    {
+     "name": "Hamburger SV",
+     "city": "Hamburg",
+     "promoted": false
+    }
+   ]
+  },
+  "FRA": {
+   "league": "Ligue 1 McDonald's",
+   "clubs": [
+    {
+     "name": "Strasbourg",
+     "city": "Strasbourg",
+     "promoted": false
+    },
+    {
+     "name": "Lyon",
+     "city": "Lyon",
+     "promoted": false
+    },
+    {
+     "name": "Auxerre",
+     "city": "Auxerre",
+     "promoted": false
+    },
+    {
+     "name": "Toulouse",
+     "city": "Toulouse",
+     "promoted": false
+    },
+    {
+     "name": "Paris Saint-Germain",
+     "city": "Paris",
+     "promoted": false
+    },
+    {
+     "name": "Nice",
+     "city": "Nice",
+     "promoted": false
+    },
+    {
+     "name": "Monaco",
+     "city": "Monaco",
+     "promoted": false
+    },
+    {
+     "name": "Lens",
+     "city": "Lens",
+     "promoted": false
+    },
+    {
+     "name": "Lille",
+     "city": "Lille",
+     "promoted": false
+    },
+    {
+     "name": "Le Mans",
+     "city": "Le Mans",
+     "promoted": false
+    },
+    {
+     "name": "Troyes",
+     "city": "Troyes",
+     "promoted": false
+    },
+    {
+     "name": "Paris FC",
+     "city": "Paris",
+     "promoted": false
+    },
+    {
+     "name": "Le Havre",
+     "city": "Le Havre",
+     "promoted": false
+    },
+    {
+     "name": "Rennes",
+     "city": "Rennes",
+     "promoted": false
+    },
+    {
+     "name": "Marseille",
+     "city": "Marseille",
+     "promoted": false
+    },
+    {
+     "name": "Lorient",
+     "city": "Lorient",
+     "promoted": false
+    },
+    {
+     "name": "Angers",
+     "city": "Angers",
+     "promoted": false
+    },
+    {
+     "name": "Brest",
+     "city": "Brest",
+     "promoted": false
+    }
+   ]
+  }
+ }
+}

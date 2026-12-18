@@ -127,9 +127,12 @@ test('a clean reception can produce a first-time finish, a supporting pass or an
   assert.equal(closed.m.ball.owner?.id, undefined);
   assert.equal(closed.m.ball.lastTouch?.id, closed.opponents[0].id);
   assert.equal(closed.m.shotMap.length, 0);
+  /* Fourteen yards out, first time, a strike and a ball to the supporting runner are both sound;
+     the bar a chance must clear to be worth hitting is low enough now (§38) that either can be the
+     pick. What must not happen is the ball being taken down and the chance dying. */
   const runnerUp = reception({ depth: 91, y: 30, heading: 1.10 });
   release(runnerUp, 0);
-  assert.equal(runnerUp.m.ball.flight?.kind, 'pass');
+  assert.ok(['pass', 'shot'].includes(runnerUp.m.ball.flight?.kind), 'a first-time ball either way');
   assert.equal(runnerUp.m.ball.flight.firstTime, true);
   for (const poor of [{ speed: 15 }, { height: .92 }]) {
     const { m, carrier } = reception(poor);

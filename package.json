@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node build.cjs",
     "preview": "node build.cjs && node preview.cjs",
+  "crest-preview": "node scripts/crest-preview.cjs",
     "test": "node --test test/*.test.cjs",
     "test:sim": "node test/sim-test.cjs"
   },

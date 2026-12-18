@@ -1,0 +1,248 @@
+{
+  "method": "bundesliga",
+  "edition": "2026-12-17-bundesliga-02",
+  "checked": "2026-12-17",
+  "notes": [
+    "Official Bundesliga squad cards supply names, shirt numbers, listed nationalities and broad positions. The November 20–22 matches corroborate selected players and the competition, not the entire depth chart.",
+    "The live pages include later-season fixtures and are not frozen registration lists. Age metadata comes from unambiguous FC27 birthdate matches or separate public player profiles; age data is not evidence of membership.",
+    "The dated Transfermarkt references are published estimates, not fees. Later market updates are outside this edition cutoff."
+  ],
+  "clubs": [
+    {
+      "clubId": "GER-hoffenheim",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/tsg-hoffenheim/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/eintracht-frankfurt-hoffenheim-match-report-highlights-matchday-10-burkardt-atubolu-40079",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Oliver Baumann|1|36|Germany\nLúkas Petersson|36|22|Germany\nLuca Philipp|37|25|Germany",
+        "Defenders": "Robin Hranáč|2|26|Czech Republic\nSean Dulic|4|21|Germany\nOzan Kabak|5|26|Turkey\nBernardo|13|31|Brazil\nValentin Gendrey|15|26|France\nAlbian Hajdari|21|23|Kosovo\nKoki Machida|28|29|Japan\nNatnael Abraha|29|18|Germany\nVladimír Coufal|34|34|Czech Republic\nMats Rots|39|20|Netherlands\nTristan Spranger|40|19|Germany",
+        "Midfielders": "Leon Avdullahu|7|22|Kosovo\nPatrick Wimmer|8|25|Austria\nLuis Engelns|16|19|Germany\nNathan De Cat|17|18|Belgium\nWouter Burger|18|25|Netherlands\nBambasé Conté|20|23|Germany\nAlexander Prass|22|25|Austria\nAndrej Kramarić|27|35|Croatia\nCajetan Lenz|32|20|Germany\nOskar Hencke|41|19|Germany\nTiago Poller|45|19|Germany\nValentin Lässig|47|23|Germany\nKlaus Gjasula|52|36|Albania\nYasin Zor|55|21|Germany",
+        "Forwards": "Max Moerstedt|9|20|Germany\nAdam Hložek|10|24|Czech Republic\nFisnik Asllani|11|24|Kosovo\nAdam Daghim|14|21|Denmark\nTim Lemperle|19|24|Germany\nJykese Fields|46|19|Germany\nLion Wagenbach|49|19|Germany"
+      },
+      "positions": {
+        "valentin-gendrey": "FB",
+        "natnael-abraha": "WB",
+        "vladimir-coufal": "WB",
+        "mats-rots": "FB",
+        "leon-avdullahu": "DM",
+        "patrick-wimmer": "W",
+        "nathan-de-cat": "DM",
+        "bambase-conte": "AM",
+        "andrej-kramaric": "AM",
+        "klaus-gjasula": "DM",
+        "adam-daghim": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Fisnik Asllani",
+          "eur": 25000000,
+          "url": "https://www.transfermarkt.com/fisnik-asllani/profil/spieler/524290",
+          "asOf": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "clubId": "GER-eintracht-frankfurt",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/eintracht-frankfurt/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/eintracht-frankfurt-hoffenheim-match-report-highlights-matchday-10-burkardt-atubolu-40079",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Noah Atubolu|1|24|Germany\nJens Grahl|33|38|Germany\nAmil Siljevic|39|19|Germany\nKauã Santos|40|23|Brazil",
+        "Defenders": "Elias Baum|2|21|Germany\nLilian Brassier|3|27|Togo\nRobin Koch|4|30|Germany\nOtávio|5|21|Brazil\nKeita Kosugi|26|20|Japan\nNnamdi Collins|34|22|Germany\nJulian Etse|53|20|Germany",
+        "Midfielders": "Oscar Højlund|6|21|Denmark\nFarès Chaïbi|8|23|Algeria\nNoëll Aséko|15|21|Germany\nRitsu Dōan|20|28|Japan\nTimothy Chandler|22|36|United States\nNiko Iličević|23|16|Germany\nRaphael Onyedika|25|25|Nigeria\nMario Götze|27|34|Germany\nLove Arrhov|31|18|Sweden\nJeremiaha Maluze|37|22|Germany\nCan Uzun|42|21|Turkey",
+        "Forwards": "Ansgar Knauff|7|24|Germany\nJonathan Burkardt|9|26|Germany\nYounes Ebnoutalib|11|23|Germany\nAyoube Amaimouni-Echghouyab|29|22|Morocco\nMalik Pimpong|35|18|Denmark\nJessic Ngankam|44|26|Germany"
+      },
+      "positions": {
+        "elias-baum": "FB",
+        "keita-kosugi": "FB",
+        "fares-chaibi": "AM",
+        "noell-aseko": "DM",
+        "ritsu-doan": "W",
+        "timothy-chandler": "W",
+        "raphael-onyedika": "DM",
+        "mario-gotze": "AM",
+        "love-arrhov": "AM",
+        "can-uzun": "AM",
+        "ansgar-knauff": "W",
+        "ayoube-amaimouni-echghouyab": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Can Uzun",
+          "eur": 45000000,
+          "url": "https://www.transfermarkt.com/can-uzun/profil/spieler/816585",
+          "asOf": "2026-05-27"
+        }
+      ]
+    },
+    {
+      "clubId": "GER-mainz-05",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/1-fsv-mainz-05/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/augsburg-mainz-match-report-highlights-matchday-10-40100",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Alexander Schwolow|1|34|Germany\nRobin Zentner|27|32|Germany\nMaximilian Kinzig|40|22|Germany",
+        "Defenders": "Phillipp Mwene|2|32|Austria\nFabio Gruber|3|24|Peru\nStefan Posch|4|29|Austria\nEric Martel|5|24|Germany\nStefan Bell|16|35|Germany\nAnthony Caci|19|29|France\nDanny da Costa|21|33|Germany\nSilvan Widmer|30|33|Switzerland\nDominik Kohr|31|32|Germany\nRael Nakuzola|47|19|Germany\nKacper Potulski|48|19|Poland",
+        "Midfielders": "Kaishu Sano|6|25|Japan\nJae-Sung Lee|7|34|South Korea\nPaul Nebel|8|24|Germany\nNadiem Amiri|10|30|Germany\nLennard Maloney|15|27|United States\nOtto Ruoppi|20|20|Finland\nSota Kawasaki|24|25|Japan",
+        "Forwards": "Phillip Tietz|9|29|Germany\nRansford-Yeboah Königsdörffer|11|25|Ghana\nBenedict Hollerbach|17|25|Germany\nSheraldo Becker|23|31|Suriname\nSilas Katompa Mvumpa|26|28|DR Congo\nAlynho Haidara|39|18|Ivory Coast"
+      },
+      "positions": {
+        "phillipp-mwene": "WB",
+        "anthony-caci": "WB",
+        "danny-da-costa": "WB",
+        "silvan-widmer": "WB",
+        "kaishu-sano": "DM",
+        "jae-sung-lee": "AM",
+        "paul-nebel": "AM",
+        "nadiem-amiri": "AM",
+        "lennard-maloney": "DM",
+        "otto-ruoppi": "AM",
+        "sota-kawasaki": "DM",
+        "benedict-hollerbach": "W",
+        "sheraldo-becker": "W",
+        "silas-katompa-mvumpa": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Kaishu Sano",
+          "eur": 40000000,
+          "url": "https://www.transfermarkt.com/kaishu-sano/marktwertverlauf/spieler/643574",
+          "asOf": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "clubId": "GER-fc-kln",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/1-fc-koeln/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/bayern-munich-cologne-match-report-highlights-matchday-10-40058",
+      "matchDate": "2026-11-20",
+      "groups": {
+        "Goalkeepers": "Marvin Schwäbe|1|31|Germany\nRon-Robert Zieler|20|37|Germany\nMartin James|21|18|France\nMatthias Köbbing|44|29|Germany",
+        "Defenders": "Joël Schmied|2|28|Switzerland\nBorna Sosa|3|28|Croatia\nTimo Hübers|4|30|Germany\nGideon Mensah|14|28|Ghana\nJahmai Simpson-Pusey|22|21|England\nLuka Lochoshvili|24|28|Georgia\nSebastian Sebulonsen|28|26|Norway\nRav van den Berg|33|22|Netherlands\nLuis Stapelmann|38|19|Germany\nJonathan Friemel|39|19|Germany\nAssad Kotya Fofana|46|18|Germany",
+        "Midfielders": "Tom Krauß|5|25|Germany\nEllyes Skhiri|6|31|Tunisia\nÍsak Jóhannesson|8|23|Iceland\nSaïd El Mala|10|20|Germany\nReigan Heskey|11|18|England\nAlessio Castro-Montes|17|29|Belgium\nPaul Okon-Engstler|23|21|Australia\nJan Thielmann|29|24|Germany\nGil Neves|31|18|Portugal\nFayssal Harchaoui|34|20|Germany\nLinton Maina|37|27|Germany",
+        "Forwards": "Luca Waldschmidt|7|30|Germany\nRagnar Ache|9|28|Germany\nImad Rondić|15|27|Bosnia and Herzegovina\nMalek El Mala|19|21|Germany\nThijs Dallinga|27|26|Netherlands\nMarius Bülter|30|33|Germany\nMikey Moore|47|19|England"
+      },
+      "positions": {
+        "borna-sosa": "WB",
+        "gideon-mensah": "FB",
+        "sebastian-sebulonsen": "WB",
+        "tom-krau": "DM",
+        "ellyes-skhiri": "DM",
+        "said-el-mala": "W",
+        "reigan-heskey": "W",
+        "alessio-castro-montes": "W",
+        "paul-okon-engstler": "DM",
+        "jan-thielmann": "W",
+        "fayssal-harchaoui": "DM",
+        "linton-maina": "W",
+        "marius-bulter": "W",
+        "mikey-moore": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Saïd El Mala",
+          "eur": 55000000,
+          "url": "https://www.transfermarkt.com/said-el-mala/marktwertverlauf/spieler/1168219",
+          "asOf": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "clubId": "GER-bayern-munich",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/fc-bayern-muenchen/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/bayern-munich-cologne-match-report-highlights-matchday-10-40058",
+      "matchDate": "2026-11-20",
+      "groups": {
+        "Goalkeepers": "Manuel Neuer|1|40|Germany\nSven Ulreich|26|38|Germany\nJannis Bärtl|35|20|Germany\nDavid Podar-Stiube|38|16|Germany\nJonas Urbig|40|23|Germany",
+        "Defenders": "Dayot Upamecano|2|28|France\nMinjae Kim|3|30|South Korea\nJonathan Tah|4|30|Germany\nNathaniel Brown|11|23|Germany\nAlphonso Davies|19|26|Canada\nHiroki Ito|21|27|Japan\nSacha Boey|23|26|France\nCassiano Kiala|30|17|Germany\nJosip Stanišić|44|26|Croatia",
+        "Midfielders": "Joshua Kimmich|6|31|Germany\nTom Bischof|8|21|Germany\nJamal Musiala|10|23|Germany\nKonrad Laimer|27|29|Austria\nIsmael Saibari|34|25|Morocco\nErblin Osmani|37|17|Germany\nBara Sapoko Ndiaye|39|18|Senegal\nLennart Karl|42|18|Germany\nAleksandar Pavlović|45|22|Germany\nDavid Santos Daiber|47|19|Germany\nMaycon Cardozo|49|18|Brazil",
+        "Forwards": "Serge Gnabry|7|31|Germany\nHarry Kane|9|33|England\nLuis Díaz|14|29|Colombia\nMichael Olise|17|24|France\nBastian Assomo|33|16|Germany\nNoah Codjo-Evora|36|19|France\nTim Binder|46|19|Germany"
+      },
+      "positions": {
+        "nathaniel-brown": "FB",
+        "alphonso-davies": "FB",
+        "sacha-boey": "FB",
+        "josip-stanisic": "FB",
+        "joshua-kimmich": "DM",
+        "jamal-musiala": "AM",
+        "ismael-saibari": "AM",
+        "bara-sapoko-ndiaye": "AM",
+        "lennart-karl": "AM",
+        "aleksandar-pavlovic": "DM",
+        "maycon-cardozo": "W",
+        "serge-gnabry": "W",
+        "luis-diaz": "W",
+        "michael-olise": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Michael Olise",
+          "eur": 200000000,
+          "url": "https://www.transfermarkt.com/michael-olise/profil/spieler/566723",
+          "asOf": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "clubId": "GER-augsburg",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/fc-augsburg/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/augsburg-mainz-match-report-highlights-matchday-10-40100",
+      "matchDate": "2026-11-22",
+      "groups": {
+        "Goalkeepers": "Finn Dahmen|1|28|Germany\nNediljko Labrović|22|27|Croatia\nTom Wisbereit|48|19|Germany",
+        "Defenders": "Calvin Brackelmann|2|27|Germany\nChrislain Matsima|5|24|France\nJeffrey Gouweleeuw|6|35|Netherlands\nYoungwoo Seol|7|28|South Korea\nHennes Behrens|16|21|Germany\nMarius Wolf|27|31|Germany\nJuma Bah|35|20|Sierra Leone\nNoahkai Banks|40|19|Germany",
+        "Midfielders": "Han-Noah Massengo|4|25|France\nSima Suso|8|21|Germany\nMert Kömür|10|21|Germany\nYannik Keitel|14|26|Germany\nTim Breithaupt|18|24|Germany\nRobin Fellhauer|19|28|Germany\nAlexis Claude-Maurice|20|28|France\nArijon Ibrahimović|21|20|Germany\nFaik Sakar|23|18|Germany\nAnton Kade|30|22|Germany\nFabian Rieder|32|24|Switzerland\nTim Schnitzer|37|18|Germany\nLoris Husic|38|18|Austria\nMahmut Küçükşahin|42|22|Germany",
+        "Forwards": "Rodrigo Ribeiro|9|21|Portugal\nMichael Gregoritsch|11|32|Austria\nSteve Mounié|15|32|Benin\nUchenna Ogundu|39|20|Nigeria"
+      },
+      "positions": {
+        "youngwoo-seol": "FB",
+        "hennes-behrens": "FB",
+        "marius-wolf": "WB",
+        "han-noah-massengo": "DM",
+        "mert-komur": "AM",
+        "yannik-keitel": "DM",
+        "tim-breithaupt": "DM",
+        "alexis-claude-maurice": "AM",
+        "arijon-ibrahimovic": "AM",
+        "anton-kade": "W",
+        "fabian-rieder": "AM"
+      },
+      "publicValues": [
+        {
+          "player": "Mert Kömür",
+          "eur": 12000000,
+          "url": "https://www.transfermarkt.com/mert-komur/profil/spieler/777005",
+          "asOf": "2026-05-27"
+        }
+      ]
+    }
+  ],
+  "loanMoves": [
+    {
+      "player": "Mikey Moore",
+      "fromClubId": "ENG-tottenham-hotspur",
+      "toClubId": "GER-fc-kln",
+      "url": "https://www.tottenhamhotspur.com/news/1087833/mikey-joins-koln-on-loan",
+      "asOf": "2026-08-31"
+    }
+  ],
+  "baselineMove": {
+    "player": "Noah Atubolu",
+    "fromId": "m1:GER-sc-freiburg:1",
+    "toClubId": "GER-eintracht-frankfurt",
+    "url": "https://en.eintracht.de/news/eintracht-frankfurt-verpflichtet-noah-atubolu-178912/",
+    "asOf": "2026-08-28"
+  }
+}

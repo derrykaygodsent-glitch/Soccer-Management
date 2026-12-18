@@ -1,5 +1,5 @@
 /* ============================================================================
-   Touchline 26 — canonical design tokens (Phase 0)
+   Touchline 26: canonical design tokens (Phase 0)
    Loaded before every other stylesheet. Nothing here paints a screen on its own;
    it only names the values the rest of the product is allowed to use.
 
@@ -14,31 +14,43 @@
 
 :root {
   /* ---- surfaces: four tiers, darkest to lightest ------------------------- */
-  --ui-surface-0: #0a111b;   /* app backdrop, behind everything */
-  --ui-surface-1: #0d141e;   /* page */
-  --ui-surface-2: #111925;   /* rail, header, sticky bars */
-  --ui-surface-3: #172230;   /* cards, panels */
-  --ui-surface-4: #202e3d;   /* raised: hover, selected, inputs */
-  --ui-surface-inset: #0b121a; /* wells, code, table stripes */
-  --ui-scrim: #050a12d9;      /* drawer and dialog backdrop */
+  --ui-surface-0: #080506;   /* app backdrop, behind everything */
+  --ui-surface-1: #0e0a0b;   /* page */
+  --ui-surface-2: #160f12;   /* rail, header, sticky bars */
+  --ui-surface-3: #1d1518;   /* cards, panels */
+  --ui-surface-4: #281c1f;   /* raised: hover, selected, inputs */
+  --ui-surface-inset: #120c0e; /* wells, code, table stripes */
+  --ui-scrim: #080506e6;      /* drawer and dialog backdrop */
 
   /* ---- edges ------------------------------------------------------------ */
-  --ui-edge-soft: #22303f;
-  --ui-edge: #2b3a4c;
-  --ui-edge-strong: #3a4c61;
-  --ui-edge-action: #55724a;
+  --ui-edge-soft: #2b2023;
+  --ui-edge: #3a2a2e;
+  --ui-edge-strong: #4d3a3e;
+  --ui-edge-action: #7d2a31;   /* the edge of an action: crimson, was olive */
 
   /* ---- ink -------------------------------------------------------------- */
-  --ui-ink: #f1f5fb;         /* headings, primary text */
-  --ui-ink-2: #d3deea;       /* strong body */
-  --ui-muted: #a6b3c5;       /* body, secondary (7.0:1 on surface-3) */
-  --ui-dim: #8193ab;         /* metadata, captions (4.6:1 on surface-3) */
-  --ui-ghost: #6b7d94;       /* disabled only — never body text */
+  --ui-ink: #f9f0e8;         /* headings, primary text */
+  --ui-ink-2: #ecdccd;       /* strong body */
+  --ui-muted: #c3b3a6;       /* body, secondary (7.0:1 on surface-3) */
+  --ui-dim: #9c8b7e;         /* metadata, captions (4.6:1 on surface-3) */
+  --ui-ghost: #7d6d62;       /* disabled only, never body text */
 
   /* ---- action and identity ---------------------------------------------- */
-  --ui-lime: #d7f889;        /* the only "you can act" colour */
-  --ui-lime-ink: #101a08;    /* text on lime */
-  --ui-lime-soft: #2a3a1c;
+  /* Two colours, two jobs. Crimson is the manager speaking: actions, links,
+     emphasis, the thing you can press. Lime is the world answering back:
+     good news, form, condition, the step that comes next. */
+  --ui-accent: #ff4d57;          /* accent ink on dark surfaces */
+  --ui-accent-strong: #c81d29;   /* accent fills, rules, active bars */
+  --ui-accent-deep: #7d1119;     /* pressed, shaded, behind glass */
+  --ui-accent-ink: #fff4f1;      /* text on an accent fill */
+  --ui-accent-soft: #3a1216;     /* accent behind glass */
+  --ui-positive: #c8e87a;        /* lime kept for good news only */
+  --ui-positive-ink: #16200c;
+  --ui-positive-soft: #26331a;
+  /* legacy names follow the accent so old sheets inherit the new colour */
+  --ui-lime: var(--ui-accent);
+  --ui-lime-ink: var(--ui-accent-ink);
+  --ui-lime-soft: var(--ui-accent-soft);
   --ui-ice: #9ad2ff;
   --ui-teal: #91e2d4;
   --ui-attention: #a8bdf5;   /* cool periwinkle: replaced the old gold at the user's request */
@@ -63,9 +75,10 @@
   --ui-font-ui: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --ui-font-display: 'Barlow Condensed', Inter, 'Arial Narrow', sans-serif;
   --ui-font-numeric: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
+  --ui-font-serif: 'Source Serif 4', Georgia, 'Iowan Old Style', 'Times New Roman', serif;
 
   --ui-text-micro: 9px;    /* glyphs, badge counts, star ratings only */
-  --ui-text-meta: 10.5px;  /* metadata: dates, captions, chips — mark with [data-tl-meta] */
+  --ui-text-meta: 10.5px;  /* metadata: dates, captions, chips, mark with [data-tl-meta] */
   --ui-text-s: 11.5px;     /* dense UI: table heads, tab labels */
   --ui-text-m: 12.5px;     /* table cells, list rows, body in dense workspaces */
   --ui-text-l: 14px;       /* default body */
@@ -100,7 +113,7 @@
   --ui-radius-pill: 999px;
 
   /* ---- focus, motion ---------------------------------------------------- */
-  --ui-focus: 2px solid var(--ui-lime);
+  --ui-focus: 2px solid var(--ui-accent);
   --ui-focus-offset: -2px;
   --ui-motion-fast: 120ms;
   --ui-motion: 165ms;
@@ -167,3 +180,13 @@ small { font-size: max(9px, .84em); }
 @media (prefers-reduced-motion: reduce) {
   :root { --ui-motion-fast: 0ms; --ui-motion: 0ms; --ui-motion-slow: 0ms; }
 }
+
+/* ---- club crests (src/club-crest.js) ----
+   One generated coat of arms per club, the same on every screen. The wrapper decides the
+   size; the art fills it, so a 17px world-guide badge and a 62px office shield are the
+   same drawing. */
+.tl-crest { display: block; width: 100%; height: auto; }
+.chb-crest { background: none !important; box-shadow: none; }
+.chb-crest svg, .crh-crest svg, .whb-crest svg { width: 100%; height: auto; display: block; }
+.chb-crest, .crh-crest, .whb-crest { background: none; }
+.crh-crest { color: inherit; }

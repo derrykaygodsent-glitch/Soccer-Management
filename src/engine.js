@@ -23,6 +23,14 @@
   // The 2D model uses player centres. Keep a small level tolerance for a
   // video verdict, and a wider on-field margin for a close, unflagged run.
   const OFFSIDE_LEVEL = .035, OFFSIDE_FLAG = .33, ATTACK_CHECK_WINDOW = 21;
+  /* The bar a chance has to clear to be worth striking. Real sides take twelve to fourteen shots a
+     match and most of them are poor: from range, from a bad angle, with a defender closing. The bar
+     that stood here before (.27 against the same option scoring as a pass) made almost every shot a
+     good one - six a match, one goal in four of them - and left the weaker side of a mismatch with
+     two or three attempts in ninety minutes, which is not football and is why it could never steal
+     a result. Calibrated in scripts/engine-audit.cjs; see docs/integration-plan.md §38. */
+  const SHOT_RANGE = 28, SHOT_FLOOR = .068, SHOT_THRESHOLD = .20, SHOT_WEIGHT = .26;
+  const SIEGE_DEPTH = 70, SIEGE_CAP = 45, SIEGE_PULL = .006, SIEGE_CAP_PULL = .16;
 
   const TXT = {
     goal: [
@@ -73,6 +81,11 @@
       this.season = !!opts.lineups;
       this.injuryRnd = this.season ? D.mulberry32(this.seed ^ 0x2e95160b) : null;
       this.possessionTurn = -Infinity;
+      /* Seconds each side has spent holding the ball in the opponent's third, without a breather.
+         A team camped in the last third keeps trying things - the blocked shot, the second ball,
+         the effort from twenty yards - and that is where a title side's fifteen attempts against a
+         low block come from. See SIEGE_* below and docs/integration-plan.md §39. */
+      this.siege = [0, 0];
       this.onSnapshot = opts.onSnapshot || null;
       this.snapEvery = 2; this.snapCount = 0;
       this.events = [];
@@ -780,6 +793,7 @@
         this.t = this.elapsed = this.practiceSeconds; this.phase = 'fulltime';
         this.say('ft', { h:this.shortName(0), a:this.shortName(1), hs:this.teams[0].score, as:this.teams[1].score }, {key:true}); return;
       }
+      this.trackSiege(h);
       const period = this.half - 1;
       if (!this.addedAnnounced[period] && this.t >= 2700) {
         this.addedAnnounced[period] = true;
@@ -1595,7 +1609,7 @@
       const opts = [];
       let shot = -Infinity;
       const xg = dd < 28 ? this.estimateXG(b.x, b.y, gx, pressure) : 0;
-      if (dd < 26 && xg > .068) {
+      if (dd < SHOT_RANGE && xg > SHOT_FLOOR) {
         const lane = this.laneRisk(b.x, b.y, gx, CY, p.team, 1.5);
         shot = .038 + xg * (1.70 + p.attrs.shooting * .027) + (p.role === 'ST' ? .064 : 0)
           - lane * .43 - clamp((2.05 - pressure) * .10, 0, .14) + intent + p.reading.finish * .47;
@@ -1606,7 +1620,14 @@
         shot -= rush * (first ? .057 : .141) * (1.17 - set * .42);
         if (pressure < 1.12 && dd > 14) shot -= .19;
         if (first && face > .37 && xg > .17 && lane < .39) shot += .142 + rush * .048;
-        if (shot > .27) opts.push({ kind: 'shot', score: shot, first });
+        /* A shot is worth striking more often than this engine used to think, so it carries a
+           standing weight against the pass that was always preferred. Every penalty above still
+           applies on top, so a closing defender still turns a shot into a touch-and-go. */
+        shot += SHOT_WEIGHT;
+        /* Under sustained pressure a side keeps having a go: the volume comes from the siege, the
+           quality still comes from the chance itself, so this buys attempts, not goals. */
+        shot += Math.min(SIEGE_CAP_PULL, this.siege[p.team] * SIEGE_PULL);
+        if (shot > SHOT_THRESHOLD) opts.push({ kind: 'shot', score: shot, first });
       }
       let safeOutlet = 0;
       for (const pass of this.passOptions(p, {}, read)) {
@@ -1699,6 +1720,19 @@
         // A sprint touch stays in the dribbler's lane, not a recorded pass.
         const s = this.speed(p), aimX = clamp(p.x + Math.cos(p.dir) * 3.3, 1, L - 1), aimY = clamp(p.y + Math.sin(p.dir) * 3.3, 1, W - 1);
         this.kick(p, aimX, aimY, { kind: 'carry', technique: 'touch', intended: p }, { arrival: s * .75 });
+      }
+    }
+
+    /* Territory, held. Not possession - pressure: the ball being in the last third, for the same
+       side, for longer than a single move lasts. */
+    trackSiege(h) {
+      const b = this.ball;
+      if (!b) return;
+      const o = b.owner;
+      for (const team of this.teams) {
+        const i = team.idx, depth = team.attackDir > 0 ? b.x : L - b.x;
+        if (o && o.team === i && depth > SIEGE_DEPTH) this.siege[i] = Math.min(SIEGE_CAP, this.siege[i] + h);
+        else this.siege[i] = Math.max(0, this.siege[i] - h * (o && o.team === i ? .35 : .8));
       }
     }
 

@@ -31,7 +31,7 @@
     ['passing', 'Passing', p => p.attrs?.passing], ['dribbling', 'Dribbling', p => p.attrs?.dribbling],
     ['tackling', 'Tackling', p => p.attrs?.tackling], ['stamina', 'Stamina', p => p.attrs?.stamina],
     ['fitness', 'Fitness', p => Math.round((p.fitness ?? 1) * 100) + '%', p => Math.round((p.fitness ?? 1) * 100)],
-    ['rating', 'Match rating', p => p.rating?.toFixed(1) ?? '–', p => p.rating ?? -1],
+    ['rating', 'Match rating', p => p.rating?.toFixed(1) ?? '·', p => p.rating ?? -1],
     ['goals', 'Goals', p => p.stats?.goals ?? 0], ['assists', 'Assists', p => p.stats?.assists ?? 0],
     ['passes', 'Passes', p => p.stats?.passes ?? 0], ['age', 'Age', p => p.age ?? ''],
   ].map(([key, label, value, sort = value]) => ({ key, label, value, sort }));

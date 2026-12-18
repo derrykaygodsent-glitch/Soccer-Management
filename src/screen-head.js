@@ -5,22 +5,29 @@
   /* 5 hubs · 35 destinations · every id in the old three-group rail is here exactly once. */
   const HUBS = [
     { id: 'today', label: 'Today', items: [
-      ['home', 'Overview'], ['inbox', 'Inbox'], ['day', 'Calendar'], ['jobs', 'Job market']] },
+      ['home', 'Overview'], ['inbox', 'Inbox'], ['day', 'Calendar']] },
     { id: 'squad', label: 'Squad', items: [
-      ['squad', 'First team'], ['tactics', 'Tactics'], ['training', 'Training'], ['planner', 'Squad planner'],
+      ['squad', 'First team'], ['tactics', 'Tactics'], ['training', 'Training'],
       ['dynamics', 'Squad dynamics'], ['medical', 'Medical'], ['development', 'Player development'],
       ['kitOffice', 'Registration & numbers'], ['contracts', 'Contracts'], ['staff', 'Staff']] },
     { id: 'club', label: 'Club', items: [
-      ['fixtures', 'Matches'], ['league', 'Competitions'], ['vision', 'Boardroom'], ['finance', 'Club account'],
+      ['fixtures', 'Matches'], ['league', 'Competitions'], ['vision', 'Boardroom'],
       ['club', 'Club profile'], ['transfers', 'Transfers'], ['bids', 'Transfer talks'], ['scouting', 'Scouting'],
       ['intelligence', 'Football intelligence'], ['clubPromises', 'Club promises'],
-      ['faOffice', 'Licensing & discipline'], ['create', 'Club founding'], ['succession', 'Career history']] },
+      ['faOffice', 'Licensing & discipline'], ['create', 'Club founding']] },
     { id: 'world', label: 'World', items: [
-      ['district', 'Explore district'], ['neighbourhood', 'Community'], ['people', 'People'],
-      ['social', 'News & social'], ['atlas', 'Atlas']] },
+      ['world', 'Overview'], ['district', 'Explore district'], ['neighbourhood', 'Community'],
+      ['social', 'News & social'], ['pressroom', 'Press room'], ['atlas', 'Atlas']] },
     { id: 'life', label: 'Life', items: [
-      ['household', 'Household'], ['personal', 'Personal accounts'], ['profile', 'Manager profile'],
-      ['legacy', 'Health & legacy']] }
+      ['life', 'Overview'], ['household', 'Household'], ['personal', 'Personal accounts'], ['profile', 'Manager profile'],
+      ['legacy', 'Health & legacy']] },
+    { id: 'career', label: 'Career', items: [
+      ['career', 'Overview'], ['jobs', 'Job market'], ['succession', 'Career history']] },
+    { id: 'relationships', label: 'Relationships', items: [
+      ['relationships', 'Overview'], ['people', 'People & promises'], ['connections', 'Notebook']] },
+    { id: 'finance', label: 'Finance', items: [['finance', 'Overview']] },
+    { id: 'assets', label: 'Assets', items: [['assets', 'Overview']] },
+    { id: 'settings', label: 'Settings', items: [['settings', 'Overview']] }
   ];
 
   /* The one dominant next decision on each screen.
@@ -34,8 +41,7 @@
 
     squad: { go: 'tactics', label: 'Set the line-up' },
     tactics: { go: 'fixtures', label: 'Open the next match' },
-    training: { go: 'planner', label: 'Plan the week' },
-    planner: { go: 'tactics', label: 'Open tactics' },
+    training: { go: 'day', label: 'Open the calendar' },
     dynamics: { go: 'squad', label: 'Open the squad' },
     medical: { go: 'squad', label: 'Check the squad' },
     development: { go: 'training', label: 'Open training' },
@@ -47,7 +53,9 @@
     fixtures: { go: 'tactics', label: 'Pick the team' },
     league: { go: 'fixtures', label: 'Open matches' },
     vision: { go: 'club', label: 'Open the club profile' },
-    finance: { go: 'transfers', label: 'Open transfers' },
+    finance: { go: 'personal', label: 'Personal accounts' },
+    assets: { go: 'personal', label: 'Personal accounts' },
+    settings: { go: 'profile', label: 'Manager profile' },
     club: { go: 'finance', label: 'Open the account' },
     transfers: { go: 'bids', label: 'Open transfer talks' },
     bids: { go: 'transfers', label: 'Open transfers' },
@@ -62,6 +70,7 @@
     neighbourhood: { go: 'people', label: 'Open people' },
     people: { go: 'social', label: 'Open news & social' },
     social: { go: 'neighbourhood', label: 'Open the community' },
+    pressroom: { go: 'inbox', label: 'Back to the inbox' },
     atlas: { go: 'scouting', label: 'Open scouting' },
 
     household: { go: 'personal', label: 'Open personal accounts' },
@@ -148,7 +157,8 @@
     const hub = hubOf(page) || (alias && HUBS.find(h => h.id === alias.hub));
     const title = RAIL_LABEL[page] || (alias && alias.label) || TITLES.get(page) || String(page || '');
     const next = NEXT[page];
-    const crumbs = hub
+    const walkable = hub && (hub.items.length > 1 || (alias && alias.go));
+    const crumbs = walkable
       ? `<button type="button" class="tl-crumb-link" data-hc-open="${esc((alias && alias.go) || hub.items[0][0])}">${esc(hub.label)}</button><span class="tl-crumb-sep" aria-hidden="true"></span><span class="tl-crumb-here" aria-current="page">${esc(title)}</span>`
       : `<span class="tl-crumb-here" aria-current="page">${esc(title)}</span>`;
     const action = next
@@ -160,7 +170,7 @@
 </section>`;
   }
 
-  /* A trail inside a screen names the world it sits in — World / Nation / Competition — where the
+  /* A trail inside a screen names the world it sits in: World / Nation / Competition, where the
      head crumb names the hub. Each step that is not the current one carries the attributes of the
      control that opens it, so a trail is navigation, not decoration. */
   function trail(items) {

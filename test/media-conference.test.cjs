@@ -6,12 +6,12 @@ global.TLClubUI = {
   esc: value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]),
   art: () => '',
 };
-global.TLManagerLife = { date: day => `Day ${day}`, pool: [] };
+global.TLManagerLife = { date: day => `Day ${day}`, iso: day => `Day ${day}`, pool: [] };
 const Press = require('../src/football-press.js');
 
 test('conference questions are grounded in fixtures and settled score context, with distinct reporters', () => {
   const pre = Media.create('pre:fixture-1', 'pre-match', {
-    day: 42, club: 'Harbour FC', nation: 'Zandora', opponent: 'Cedar Town',
+    day: 42, club: 'Harbour FC', nation: 'Ghana', opponent: 'Cedar Town',
     opponentStyle: 'a narrow defensive block', competition: 'District Premier',
   });
   assert.equal(pre.questions.length, 3);
@@ -24,7 +24,7 @@ test('conference questions are grounded in fixtures and settled score context, w
     performer: { id: 'player-7', name: 'A. Mensah' }, performerGoals: 3,
     hatTrick: true, upcoming: 'Ridge United',
   });
-  assert.ok(post.questions[0].prompt.includes('3–1'));
+  assert.ok(post.questions[0].prompt.includes('3-1'));
   assert.ok(post.questions[1].prompt.includes('A. Mensah'));
   assert.ok(post.questions[1].prompt.includes('hat-trick'));
   assert.ok(post.questions[2].prompt.includes('Ridge United'));
@@ -64,11 +64,11 @@ test('repeated topics are phrased differently when recent conference history is 
 test('press desk renders an active conference and its answer controls without completing it', () => {
   const state = {
     id: 'desk-render', day: 17,
-    profile: { name: 'Jordan Boateng', nation: 'Valdoria' },
+    profile: { name: 'Jordan Boateng', nation: 'England' },
     club: { name: 'Harbour FC' }, mail: [],
   };
   const conference = Press.open(state, 'pre-match', {
-    club: 'Harbour FC', nation: 'Valdoria', opponent: 'Cedar Town',
+    club: 'Harbour FC', nation: 'England', opponent: 'Cedar Town',
     opponentStyle: 'a narrow defensive block',
   }, 'pre:render-test');
   const html = Press.conferencePanel(state, conference);

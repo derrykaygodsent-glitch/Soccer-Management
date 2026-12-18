@@ -70,16 +70,17 @@ test('the manager dossier renders both tabs, including a trophy line', () => {
     TLFamilyPaths: { read: () => ({ partner: null, kids: [], home: 'flat' }), titles: { flat: 'A flat' }, age: () => 6 },
     TLHousehold: { read: () => ({ partner: null, stage: 'Single' }) },
     TLLegacy: { read: () => ({ exit: false, status: 'Healthy' }), age: () => 35 },
-    TLLuma: { personalWealth: () => ({ total: 48000, rows: [['Wallet', 3000]] }), format: n => '₥' + n },
+    TLLuma: { personalWealth: () => ({ total: 48000, rows: [['Wallet', 3000]] }), format: n => 'L' + n },
     TLCareerEntry: { portrait: () => '<svg></svg>' },
-    TLManagerLife: { money: n => '₥' + n, date: d => '2026-11-' + String(d).padStart(2, '0'), table: () => [{ rank: 1, name: 'Kay FC', p: 6, w: 4, d: 1, l: 1, gs: 12, gc: 6, pts: 13 }], nations: { Zandora: ['Kay FC'] }, pool: [] },
+    TLManagerLife: { money: n => 'L' + n, date: d => '2026-11-' + String(d).padStart(2, '0'),
+    iso: d => '2026-11-' + String(d).padStart(2, '0'), table: () => [{ rank: 1, name: 'Kay FC', p: 6, w: 4, d: 1, l: 1, gs: 12, gc: 6, pts: 13 }], nations: { Ghana: ['Kay FC'] }, pool: [] },
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('../src/manager-profile'), 'utf8'), { window: g });
   const s = {
     day: 14, cash: 3119, fund: 31376, roster: ['a', 'b'], staff: ['Assistant coach'],
-    profile: { name: 'Derry Kay Godsent', nation: 'Zandora', job: 'Community coach', path: 'found', marital: 'Single', age: 35, children: [], gender: 'Male', face: 'Round', skin: 'Tan' },
+    profile: { name: 'Derry Kay Godsent', nation: 'Ghana', job: 'Community coach', path: 'found', marital: 'Single', age: 35, children: [], gender: 'Male', face: 'Round', skin: 'Tan' },
     club: { name: 'Kay FC', owner: true, appointed: 3, nick: 'The Destroyers', emblem: '★', board: 'Founding members' },
-    seasonBook: [{ year: 2026, nations: {}, cupAwards: [{ title: 'District Cup', club: 'Kay FC', level: 'Zandora' }] }],
+    seasonBook: [{ year: 2026, nations: {}, cupAwards: [{ title: 'District Cup', club: 'Kay FC', level: 'Ghana' }] }],
     careerSpells: [],
   };
   for (const tab of [undefined, 'history']) {

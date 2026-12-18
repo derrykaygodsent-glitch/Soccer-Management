@@ -12,28 +12,38 @@
     };
   }
 
-  const FIRST = ['Kofi', 'Mateo', 'Lukas', 'Dario', 'Yusuf', 'Emeka', 'Jonas', 'Rafael', 'Tomas', 'Idris',
-    'Marco', 'Nils', 'Pavel', 'Andres', 'Kwame', 'Soren', 'Luca', 'Dmitri', 'Arda', 'Felipe',
-    'Owen', 'Thiago', 'Mikkel', 'Sami', 'Bruno', 'Elias', 'Noah', 'Ivan', 'Diego', 'Karim',
-    'Finn', 'Aleks', 'Joel', 'Ravi', 'Sergio', 'Tariq', 'Viktor', 'Wes', 'Yannick', 'Zane',
-    'Adam', 'Bilal', 'Cesar', 'Dani', 'Erik', 'Fabio', 'Gavin', 'Hugo', 'Iker', 'Jamal'];
-  const LAST = ['Mensah', 'Vidic', 'Larsson', 'Moreau', 'Okafor', 'Silva', 'Kovacs', 'Diallo', 'Petrov', 'Haaland',
-    'Ferreira', 'Nakamura', 'Olsen', 'Castillo', 'Boateng', 'Lindgren', 'Rossi', 'Volkov', 'Yilmaz', 'Torres',
-    'Brennan', 'Costa', 'Andersen', 'Haddad', 'Almeida', 'Berg', 'Clarke', 'Markovic', 'Herrera', 'Ndiaye',
-    'Ozdemir', 'Novak', 'Meyer', 'Kaur', 'Ramos', 'Farouk', 'Sokolov', 'Hughes', 'Dubois', 'Adeyemi',
-    'Keller', 'Santos', 'Weiss', 'Iqbal', 'Duran', 'Conti', 'Walsh', 'Vargas', 'Zidane', 'Keita',
-    'Stojan', 'Baptiste', 'Eriksen', 'Foden', 'Guerrero', 'Hansen', 'Ito', 'Jensen', 'Kone', 'Lombardi'];
+  /* Names are not a table of footballers. They are the naming traditions of the invented world,
+     flattened: every given name and surname here belongs to a tribe in `world-atlas.js`, and
+     `world-people.js` keeps a person's name and nationality consistent. */
+  const people = global.TLWorldPeople || require('./world-people');
+  const FIRST = people.GIVEN;
+  const LAST = people.FAMILY;
+  /* Fifty given names and sixty surnames: the size of the draw that shaped every squad before,
+     kept so attribute generation stays reproducible. */
+  const PHANTOM_GIVEN = FIRST.slice(0, 50);
+  const PHANTOM_FAMILY = LAST.slice(0, 60);
 
+  /* The starter season is Ligue 1: eight of its real clubs, at their real grounds. The ids are
+     the old invented ones because every fixture, table row and archive entry keys on them. */
   const CLUBS = [
-    { id: 'nbu', name: 'Northbridge United', short: 'NBU', city: 'Northbridge', rep: 88, primary: '#d62839', secondary: '#ffffff', gk: '#f4a300', stadium: 'The Ironworks', style: 'attack' },
-    { id: 'rvr', name: 'Riverside FC', short: 'RVR', city: 'Riverside', rep: 85, primary: '#1f6fd6', secondary: '#cfe3ff', gk: '#3ddc84', stadium: 'Quayside Park', style: 'possession' },
-    { id: 'kgd', name: 'Kingsdown Athletic', short: 'KGD', city: 'Kingsdown', rep: 82, primary: '#6d28d9', secondary: '#f2e9ff', gk: '#ff7ab6', stadium: 'Crown Meadow', style: 'press' },
-    { id: 'efc', name: 'Eastvale City', short: 'EVC', city: 'Eastvale', rep: 78, primary: '#0ea5a4', secondary: '#063f3e', gk: '#ffd166', stadium: 'Vale Arena', style: 'counter' },
-    { id: 'hpt', name: 'Harbourport Town', short: 'HPT', city: 'Harbourport', rep: 74, primary: '#f59e0b', secondary: '#232323', gk: '#7dd3fc', stadium: 'Dockside Road', style: 'direct' },
-    { id: 'swl', name: 'Silverlake Wanderers', short: 'SLW', city: 'Silverlake', rep: 71, primary: '#e2e8f0', secondary: '#111827', gk: '#fb7185', stadium: 'Lakeview Ground', style: 'balanced' },
-    { id: 'oak', name: 'Oakfield Rovers', short: 'OAK', city: 'Oakfield', rep: 68, primary: '#15803d', secondary: '#fde68a', gk: '#c084fc', stadium: 'The Acorn', style: 'defend' },
-    { id: 'crl', name: 'Cinderlane FC', short: 'CRL', city: 'Cinderlane', rep: 64, primary: '#334155', secondary: '#f97316', gk: '#a3e635', stadium: 'Ember Lane', style: 'counter' }
+    { id: 'nbu', name: 'Paris Saint-Germain', short: 'PSG', city: 'Paris', rep: 88, primary: '#004170', secondary: '#da291c', gk: '#7c8cff', stadium: 'Parc des Princes', style: 'attack' },
+    { id: 'rvr', name: 'Rennes', short: 'SRFC', city: 'Rennes', rep: 85, primary: '#e23027', secondary: '#000000', gk: '#3ddc84', stadium: 'Roazhon Park', style: 'possession' },
+    { id: 'kgd', name: 'Lyon', short: 'OL', city: 'Lyon', rep: 82, primary: '#ffffff', secondary: '#1b3d7c', gk: '#ff7ab6', stadium: 'Groupama Stadium', style: 'press' },
+    { id: 'efc', name: 'Nantes', short: 'FCN', city: 'Nantes', rep: 78, primary: '#f7d417', secondary: '#0a7d3b', gk: '#8fe3d9', stadium: 'Stade de la Beaujoire', style: 'counter' },
+    { id: 'hpt', name: 'Lens', short: 'RCL', city: 'Lens', rep: 74, primary: '#f5c518', secondary: '#c8102e', gk: '#7dd3fc', stadium: 'Stade Bollaert-Delelis', style: 'direct' },
+    { id: 'swl', name: 'Strasbourg', short: 'RCSA', city: 'Strasbourg', rep: 71, primary: '#009fe3', secondary: '#ffffff', gk: '#fb7185', stadium: 'Stade de la Meinau', style: 'balanced' },
+    { id: 'oak', name: 'Toulouse', short: 'TFC', city: 'Toulouse', rep: 68, primary: '#6d28d9', secondary: '#ffffff', gk: '#c084fc', stadium: 'Stadium de Toulouse', style: 'defend' },
+    { id: 'crl', name: 'Monaco', short: 'ASM', city: 'Monaco', rep: 64, primary: '#e63329', secondary: '#ffffff', gk: '#a3e635', stadium: 'Stade Louis II', style: 'counter' }
   ];
+  /* The starter league is one France division: its clubs are local institutions, so their
+     squads are mostly France-born with a diaspora from the rest of the world. */
+  for (const club of CLUBS) club.nation = club.nation || 'France';
+  /* The club's colours are its own: read them from the crest book rather than the demo palette. */
+  const BOOK = (typeof window === 'undefined' ? require('./world-crests.js') : global.TLWorldCrests);
+  if (BOOK && BOOK.CRESTS) for (const club of CLUBS) {
+    const row = BOOK.CRESTS[club.name];
+    if (row) { club.primary = row[0]; club.secondary = row[1]; }
+  }
 
   // role archetypes: key attributes weighted
   const ARCH = {
@@ -55,9 +65,17 @@
     const numCount = {};
     const players = [];
     SQUAD_PLAN.forEach((pos, i) => {
-      let name;
-      do { name = FIRST[(rnd() * FIRST.length) | 0] + ' ' + LAST[(rnd() * LAST.length) | 0]; } while (usedNames.has(name));
-      usedNames.add(name);
+      /* A club's squad is a mix: mostly local, a share from the same continent, the rest from
+         anywhere. The name belongs to the person's heritage, not to the club's country.
+
+         The draw below is a placeholder: it consumes the same two random numbers per attempt the
+         attribute stream has always expected, so a squad's ratings are exactly what they were
+         before the world was renamed. The printed name comes from `people`. */
+      let drawn;
+      do { drawn = PHANTOM_GIVEN[(rnd() * PHANTOM_GIVEN.length) | 0] + ' ' + PHANTOM_FAMILY[(rnd() * PHANTOM_FAMILY.length) | 0]; } while (usedNames.has(drawn));
+      usedNames.add(drawn);
+      const who = people.person(club.id + ':person:' + i, { club: club.name || club.id, home: club.nation, gender: 'Male' });
+      const name = who.name;
       const base = 6 + club.rep * 0.085; // ~11.4 .. 13.5
       const attrs = {};
       const keys = ['pace', 'passing', 'shooting', 'tackling', 'dribbling', 'positioning', 'composure', 'aggression', 'workRate', 'stamina', 'handling', 'reflexes'];
@@ -86,6 +104,7 @@
       if (numCount[pos] > pool.length) num = 22 + i;
       players.push({
         id: club.id + '_' + i, name, pos, num, attrs,
+        nation: who.nation, home: who.clubNation || who.nation, tribe: who.tribe, foreignBorn: who.foreignBorn,
         age: 19 + ((rnd() * 14) | 0),
         fitness: 1, rating: 6.7, yellow: 0, red: false,
         stats: { goals: 0, assists: 0, shots: 0, onTarget: 0, passes: 0, passWon: 0, tackles: 0, interceptions: 0, saves: 0, fouls: 0, keyPasses: 0 }

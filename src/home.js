@@ -6,18 +6,18 @@
   const portraitImages=/* @HOME_PORTRAITS@ */ {};
   const $=id=>document.getElementById(id);
   const text=(id,value)=>{$(id).textContent=value;};
-  const state={drawer:false,note:'',target:null,last:null,homeSnapshot:null};
+  const state={note:'',target:null,last:null,homeSnapshot:null};
   let desk,season,match,processor;
   const NOTE_KEY='touchline26.2026.clubhouse.notebook', PAUSE_KEY='touchline26.2026.calendar-pause.v1';
   const nav=[
     ['Clubhouse',[['Home','home','home'],['Inbox','mail','inbox'],['Social Feed','social','social']]],
-    ['First Team',[['Squad','i-shirt','squad'],['Squad Planner','plan','planner'],['Tactics','tactics','tactics'],['Dynamics','team','dynamics'],['Training','cone','training'],['Medical Centre','medical','medical']]],
+    ['First Team',[['Squad','i-shirt','squad'],['Tactics','tactics','tactics'],['Dynamics','team','dynamics'],['Training','cone','training'],['Medical Centre','medical','medical']]],
     ['Season',[['Schedule','calendar','fixtures'],['Competitions','cup','league']]],
     ['Club Operations',[['Scouting','radar','scouting'],['Transfers','swap','transfers'],['Staff','team','staff'],['Development Centre','trend','development']]],
     ['Front Office',[['Club Info','shield','club'],['Club Vision','case','vision'],['Finances','money','finance']]]
   ];
   const routes={
-    home:['Home','home'], inbox:['Inbox','inbox','messages'], social:['Social Feed','inbox','social'], news:['News','inbox','news'], squad:['Squad','squad'], planner:['Squad Planner','planner'],
+    home:['Home','home'], inbox:['Inbox','inbox','messages'], social:['Social Feed','inbox','social'], pressroom:['Press room','pressroom'], news:['News','inbox','news'], squad:['Squad','squad'],
     dynamics:['Dynamics','dynamics'], tactics:['Tactics','tactics'], staff:['Staff','staff'], medical:['Medical Centre','medical'], training:['Training','training'],
     fixtures:['Schedule & fixtures','schedule'], league:['Competitions & league table','competitions','competitions','PD'], day:['Calendar Desk','day','today'],
     scouting:['Scouting','scouting'], transfers:['Transfers','transfers'], club:['Club information','club'], vision:['Club Vision','vision'],
@@ -41,7 +41,7 @@
       <path d="M50 24l2 5h-4z" fill="#cd943e"/><circle cx="13" cy="49" r="3.2" fill="#f6c267"/><circle cx="87" cy="49" r="3.2" fill="#f6c267"/>
     </svg>`;
     if (id === 'hpt') return `${box}
-      <path d="M8 3h84v45c0 24-13 41-42 50C21 89 8 72 8 48Z" fill="#e8c539" stroke="#fff060" stroke-width="2"/>
+      <path d="M8 3h84v45c0 24-13 41-42 50C21 89 8 72 8 48Z" fill="#2f6f6a" stroke="#e9f2e5" stroke-width="2"/>
       <path d="M13 8h74v40c0 22-11 36-37 44C24 84 13 70 13 48Z" fill="#b8e4f5" stroke="#1d3a5c" stroke-width="3"/>
       <path d="M24 22h52v28c0 14-8 25-26 33-18-8-26-19-26-33Z" fill="#f4cc49" stroke="#283a51" stroke-width="2"/>
       <path d="M24 22h52v10H24zm0 42c9 0 13-5 21-5s13 5 21 5h9c-5 8-12 14-25 19-12-5-20-11-26-19Z" fill="#253c5b"/>
@@ -70,16 +70,18 @@
     homeTabs();
   }
   function homeTabs(){
+    const host=$('homeTabs').querySelector('#hcChrome');
     $('homeTabs').innerHTML=tabs.map(([label,id])=>`<button class="hc-tab" type="button" data-hc-open="${id}"${id==='home'?' aria-current="page"':''}>${label}</button>`).join('');
+    if(host)mountChrome();
   }
   const datum=(label,value)=>`<p class="hc-datum"><strong>${esc(value)}</strong><span>${esc(label)}</span></p>`;
   function search(){
     const input=$('homeSearchInput'), q=input.value.trim().toLowerCase(), entries=[...Object.entries(routes).map(([id,[label]])=>[id,label]),['profile',modalTitles.profile],['notebook',modalTitles.notebook]];
-    const results=entries.filter(([id,label])=>!q||`${id} ${label} ${id==='club'?'Riverside FC':''}`.toLowerCase().includes(q));
+    const results=entries.filter(([id,label])=>!q||`${id} ${label} ${id==='club'?'Rennes':''}`.toLowerCase().includes(q));
     $('homeSearchResults').innerHTML=results.length?results.map(([id,label])=>`<button class="hc-dialog-link" type="button" data-hc-open="${id}">${esc(label)}</button>`).join(''):'<p class="cc-empty">No matching sections.</p>';
   }
   function showPanel(title,body){
-    toggleDrawer(false);
+    closeMore();
     text('homeDialogTitle',title);$('homeDialogBody').innerHTML=body;
     const dlg=$('homeDialog');if(!dlg.open)dlg.showModal();
     $('homeDialogBody').scrollTop=0;
@@ -87,7 +89,7 @@
   function openPanel(id){
     if(Object.hasOwn(routes,id)){
       const [,page,tab,key]=routes[id];
-      toggleDrawer(false,state.drawer&&desk.route().page===page);
+      closeMore();
       return desk.go(page,tab,key);
     }
     if(!Object.hasOwn(modalTitles,id))return;
@@ -95,7 +97,7 @@
       profile:datum('Manager',M.manager)+datum('Current club',M.clubs[M.homeId].name)+datum('Role','First-team manager')+datum('Club date',M.calendar(season.value.now).date),
       search:'<label for="homeSearchInput">Find a page in the clubhouse</label><input class="hc-search-field" type="search" id="homeSearchInput" autocomplete="off" placeholder="Try fixtures, scouting or finances"><div id="homeSearchResults"></div>',
       notebook:'<p>Keep notes about the club. They stay on this device when local storage is available.</p><label class="hc-sr" for="homeNotes">Club notes</label><textarea class="hc-notebook" id="homeNotes" maxlength="16000" placeholder="Write a note…"></textarea>',
-      help:`<p>Manage Riverside through the fictional 2026/27 season.</p><ul class="hc-details-list"><li><b>Continue</b> or <kbd>Space</kbd> starts automatic calendar processing. <b>Stop processing</b>, <kbd>Space</kbd> or <kbd>Esc</kbd> stops at the saved date.</li><li>The clock pauses for mandatory Inbox decisions and Riverside matchday. Select a future date in Calendar Desk to add an optional one-time stop.</li><li>Opening a message does not answer it. While reading the Inbox, <b>Next Unread</b> opens the next message without advancing the calendar.</li><li>On matchday open the tactical meeting, submit the team, and brief your players. Kick off manually from the pitch.</li><li>Live changes are match-only unless saved. The final whistle records the real result. Saves stay in this browser where local storage is allowed.</li></ul>`
+      help:`<p>Manage Rennes through the fictional 2026/27 season.</p><ul class="hc-details-list"><li><b>Continue</b> or <kbd>Space</kbd> starts automatic calendar processing. <b>Stop processing</b>, <kbd>Space</kbd> or <kbd>Esc</kbd> stops at the saved date.</li><li>The clock pauses for mandatory Inbox decisions and Rennes matchday. Select a future date in Calendar Desk to add an optional one-time stop.</li><li>Opening a message does not answer it. While reading the Inbox, <b>Next Unread</b> opens the next message without advancing the calendar.</li><li>On matchday open the tactical meeting, submit the team, and brief your players. Kick off manually from the pitch.</li><li>Live changes are match-only unless saved. The final whistle records the real result. Saves stay in this browser where local storage is allowed.</li></ul>`
     };
     showPanel(modalTitles[id],body[id]);
     if(id==='search'){search();$('homeSearchInput').focus();}
@@ -142,13 +144,19 @@
       state.homeSnapshot={s,club:c.s};$('homeMain').innerHTML=Office.clubhouse(c);
     }
   }
-  function toggleDrawer(open,focus=false){
-    if(open&&processor?.running)return;
-    const wasOpen=state.drawer;state.drawer=open;
-    $('homeSidebar').classList.toggle('hc-open',open);$('homeScrim').hidden=!open;$('homeFrame').inert=open;
-    $('homeMenu').setAttribute('aria-expanded',String(open));
-    if(open&&focus)($('homeNav').querySelector('[aria-current=page]')||$('homeNav').querySelector('button')).focus();
-    else if(wasOpen&&focus)$('homeMenu').focus();
+  function closeMore(focus=false){
+    const panel=$('homeMorePanel'), button=$('homeMore');
+    if(!panel||panel.hidden)return false;
+    panel.hidden=true;button.setAttribute('aria-expanded','false');
+    if(focus)button.focus({preventScroll:true});
+    return true;
+  }
+  function toggleMore(){
+    const panel=$('homeMorePanel'), button=$('homeMore');
+    if(!panel)return;
+    const open=panel.hidden;
+    panel.hidden=!open;button.setAttribute('aria-expanded',String(open));
+    if(open)(panel.querySelector('button')||panel).focus({preventScroll:true});
   }
   function dayDesk(focus=true){
     const s=season.value, tab=K.onDate(s,s.now).length?'fixtures':'today', r=desk.route();
@@ -166,8 +174,25 @@
   function processingUI(on){
     const root=$('homeScreen'), pane=$('homeProcessing');
     root.dataset.processing=String(on);pane.hidden=!on;
-    for(const id of ['homeSidebar','homeTabs','homeMain','clubPage','homeCalendarLink','homeMenu','homeBack','homeForward'])$(id).inert=on;
-    for(const control of root.querySelectorAll('.hc-bar [data-hc-open]'))control.inert=on;
+    for(const id of ['homeTabs','homeMain','clubPage','homeCalendarLink','homeBack','homeForward'])$(id).inert=on;
+    for(const control of root.querySelectorAll('.hc-bar [data-hc-open],#hcChrome [data-hc-open]'))control.inert=on;
+    if(on)closeMore();
+  }
+  /* The rail is gone: the mark, the club, the manager and the club menu live in the header. */
+  function mountChrome(){
+    const shell=$('homeScreen'),bar=shell.querySelector('.hc-bar'),chrome=$('hcChrome'),rail=shell.querySelector('.tl-topnav');
+    if(!bar||!chrome)return;
+    const narrow=global.matchMedia('(max-width:980px)').matches;
+    const home=narrow&&rail?rail:bar;
+    if(chrome.parentElement!==home)(narrow&&rail?rail.appendChild(chrome):bar.insertBefore(chrome,bar.firstChild));
+    if(narrow&&rail)rail.classList.add('hc-rail-chrome');else rail?.classList.remove('hc-rail-chrome');
+    shell.classList.toggle('hc-tactics-live',!!shell.querySelector('.fm-tactics-workspace'));
+  }
+  function watchChrome(){
+    mountChrome();
+    const page=$('clubPage');if(!page)return;
+    let queued=false;
+    new MutationObserver(()=>{if(queued)return;queued=true;setTimeout(()=>{queued=false;mountChrome();},0);}).observe(page,{childList:true,subtree:true});
   }
   function drawProgress(frame){
     if(!frame.days){state.last=null;processingUI(true);syncClub();$('homeProcessing').scrollTop=0;$('homeContinue').focus({preventScroll:true});}
@@ -183,7 +208,7 @@
     processingUI(false);dayDesk();
   }
   function progress(){
-    if($('homeScreen').hidden||$('homeDialog').open||state.drawer)return;
+    if($('homeScreen').hidden||$('homeDialog').open||!$('homeMorePanel')?.hidden)return;
     const [,cmd]=action();
     if(cmd==='stop')return processor.stop();
     if(cmd==='next-unread')return desk.act('next-unread');
@@ -192,7 +217,12 @@
     if(cmd==='day')return processor.start();
   }
   function init(){
-    global.TLManagerDesk.install({navigation,toggleDrawer});
+    global.TLManagerDesk.install({navigation,closeMore});
+    watchChrome();
+    $('homeMore')?.addEventListener('click',toggleMore);
+    document.addEventListener('click',e=>{if(!e.target.closest('#hcChrome'))closeMore();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&closeMore())e.stopPropagation();});
+    global.matchMedia('(max-width:980px)').addEventListener('change',()=>mountChrome());
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })(window);

@@ -1,0 +1,34 @@
+# A second heartbeat for the Touchline world database.
+# Vercel Cron calls /api/keepalive daily; this workflow talks to the database directly, so a
+# paused-project warning cannot come from a single point of failure. It uses the publishable
+# key the game already ships with (build.cjs): the heartbeat table only accepts rows from the
+# app, the cron and manual maintenance, and it holds no career data.
+name: Keep the world database awake
+
+on:
+  schedule:
+    - cron: '43 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write a heartbeat and read the world back
+        run: |
+          set -euo pipefail
+          url="https://dainetwhnjeucsyezlgf.supabase.co"
+          key="sb_publishable_l2Fud7Sebm1H8hTqgVs9qg_2iEMLtVy"
+          beat=$(curl -fsS -X POST "$url/rest/v1/touchline_heartbeat" \
+            -H "apikey: $key" -H "Authorization: Bearer $key" \
+            -H "Content-Type: application/json" -H "Prefer: return=representation" \
+            -d "{\"source\":\"cron\",\"note\":\"github actions $(date -u +%F)\"}")
+          echo "beat: $beat"
+          players=$(curl -fsS -D - -o /dev/null "$url/rest/v1/meridian_players_v1?select=id&limit=1" \
+            -H "apikey: $key" -H "Authorization: Bearer $key" -H "Prefer: count=exact" -H "Range: 0-0" \
+            | grep -i '^content-range' | tr -d '\r' | awk -F/ '{print $2}')
+          echo "world players: ${players:-unknown}"
+          test -n "$beat"

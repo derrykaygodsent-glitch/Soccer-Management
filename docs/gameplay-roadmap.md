@@ -4,12 +4,12 @@ Work proceeds in the order below. Each phase is reviewed in the sandbox before a
 
 ## Current follow-on priorities
 
-1. Cloud-save quotas/deletion and persistent red-card suspensions — implemented and tested locally.
-2. Consortium takeovers, worldwide special-player discovery, entity navigation, and reputation-based contacts — implemented and tested locally.
-3. Inbox destinations and stable message selection — implemented and tested; clickable controls route to their intended desks.
-4. Entity mentions across manager-workspace pages — known clubs, players, managers, countries and settlements are promoted to actual dossier/navigation buttons, while existing controls are left intact.
-5. Football Manager-style table customisation — resize columns by dragging, right-click headings to hide/restore columns or add available player-stat columns, and reset layouts; rows remain intact and vertical cell borders stay hidden.
-6. Pass-volume diagnostic — clarified as total released deliveries, including crosses, throws and clearances. A ten-match sample averaged 646.6 and 692.5 attempts per team, with 73.8–74.8% completion. The observed completed-pass volume is therefore roughly 477–516 per team. Gameplay was left unchanged; the diagnostic reference was corrected to approximately 600–750 total attempts.
+1. Cloud-save quotas/deletion and persistent red-card suspensions, implemented and tested locally.
+2. Consortium takeovers, worldwide special-player discovery, entity navigation, and reputation-based contacts, implemented and tested locally.
+3. Inbox destinations and stable message selection, implemented and tested; clickable controls route to their intended desks.
+4. Entity mentions across manager-workspace pages, known clubs, players, managers, countries and settlements are promoted to actual dossier/navigation buttons, while existing controls are left intact.
+5. Football Manager-style table customisation, resize columns by dragging, right-click headings to hide/restore columns or add available player-stat columns, and reset layouts; rows remain intact and vertical cell borders stay hidden.
+6. Pass-volume diagnostic, clarified as total released deliveries, including crosses, throws and clearances. A ten-match sample averaged 646.6 and 692.5 attempts per team, with 73.8-74.8% completion. The observed completed-pass volume is therefore roughly 477-516 per team. Gameplay was left unchanged; the diagnostic reference was corrected to approximately 600-750 total attempts.
 7. Cloud-save migration applied to the connected `touchline-26` Supabase project; no game deployment was performed.
 
 ## Phase 1 · Staff office and accountability

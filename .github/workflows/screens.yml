@@ -1,0 +1,50 @@
+name: Screens
+
+# Fallback screenshot run. The workspace normally shoots locally in about fifteen seconds;
+# this exists for machines where that fails, and returns its frames over git because
+# artifact blobs live on a host the workspace cannot reach.
+
+on:
+  # The workspace runs its own browser now (scripts/browser.cjs), so this is the fallback
+  # for a machine where that is not possible. Fire it by hand.
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Flow ids to shoot, space separated. Empty shoots all.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build
+        run: |
+          npm ci --no-audit --no-fund
+          node build.cjs
+      - name: Browser
+        run: |
+          npm install --no-save --no-package-lock playwright@latest
+          npx playwright install --with-deps chromium
+      - name: Shoot
+        run: node scripts/shots.cjs ${{ inputs.only }}
+      - name: Return the screenshots
+        if: always()
+        run: |
+          if [ ! -d screens ]; then echo "nothing to return"; exit 0; fi
+          git config user.name "Touchline screens"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f screens
+          if git diff --cached --quiet; then echo "no change to return"; exit 0; fi
+          git commit -q -m "screens: latest from the runner [skip ci]"
+          git push origin "HEAD:$GITHUB_REF_NAME"

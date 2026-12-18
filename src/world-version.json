@@ -1,0 +1,25 @@
+{
+  "dataVersion": "fc27-2026-09-12",
+  "season": "2026/27",
+  "snapshot": "2026-09-12",
+  "fetchedAt": "2026-12-15",
+  "sources": [
+    {
+      "id": "EA Sports FC 27 player database",
+      "via": "github.com/mattabelhom/fc-27-players-dataset, github.com/LakshmiKanth11/EA_FC_ANALYSIS",
+      "licence": "public data, read-only mirror of the published game database",
+      "url": "https://raw.githubusercontent.com/mattabelhom/fc-27-players-dataset/main/fc27-players-2026-10-11.csv"
+    }
+  ],
+  "counts": {
+    "clubs": 267,
+    "players": 7537,
+    "leagues": 15
+  },
+  "files": {
+    "ea-players.json": "b1198aff3e1e0051",
+    "world-players.json": "53401738b6343957",
+    "club-strength.json": "4650251d421363f0"
+  },
+  "note": "A career pins the dataVersion it was created with and never adopts a newer one; only a new career reads this file."
+}

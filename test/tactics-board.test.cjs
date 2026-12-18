@@ -5,11 +5,11 @@ const src = n => require(path.join('..', 'src', n));
 for (const f of ['data.js', 'player-intelligence.js', 'team-dynamics.js', 'tactical-zones.js', 'squad-registration.js', 'match-board.js']) src(f);
 const esc = v => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 global.TLClubUI = { esc, art: () => '' };
-global.TLManagerLife = { money: n => '₥' + n, date: d => '2026-11-' + d };
+global.TLManagerLife = { money: n => 'L' + n, date: d => '2026-11-' + d, iso: d => '2026-11-' + d };
 src('board-room.js');
 
 const attrs = { pace: 12, passing: 13, shooting: 11, tackling: 10, positioning: 12, composure: 11, stamina: 12, vision: 11, handling: 12, reflexes: 13, aerial: 11, strength: 11, dribbling: 12, crossing: 11, workrate: 12, decisions: 11, aggression: 10, jumping: 11, heading: 10, longpass: 11 };
-const mk = (id, name, pos, age) => ({ id, name, pos, age, nation: 'Zandora', club: 'Kay FC', attrs, value: 42000, num: 9 });
+const mk = (id, name, pos, age) => ({ id, name, pos, age, nation: 'Ghana', club: 'Kay FC', attrs, value: 42000, num: 9 });
 const pool = [
   mk('p1', 'Amar Neri', 'ST', 24), mk('p2', 'Haru Vale', 'ST', 20), mk('p3', 'Luca Novak', 'CB', 19),
   mk('p4', 'Kofi Vico', 'CM', 27), mk('p5', 'Ben Ash', 'GK', 30), mk('p6', 'Oli Reed', 'W', 22),
@@ -19,7 +19,7 @@ const pool = [
 ];
 const career = () => ({
   id: 'c1', day: 14, cash: 3000,
-  profile: { name: 'Derry Kay Godsent', nation: 'Zandora' },
+  profile: { name: 'Derry Kay Godsent', nation: 'Ghana' },
   club: { name: 'Kay FC', owner: true, governance: { lease: { capacity: 900, until: 200 } } },
   roster: pool.map(p => p.id), tactic: '4-2-3-1', style: 'Balanced shape', mentality: 'Positive',
   boards: { 0: {} }, boardIndex: 0, armband: [],
@@ -74,9 +74,10 @@ test('tactics workspace gives shape, squad and instructions dedicated space', ()
   a.match(zoneRule, /transform:none/);
   const instructionScreen = overlayScreen;
   a.match(instructionScreen, /fm-tactical-overview/);
-  a.match(instructionScreen, /Match plan/);
   a.match(instructionScreen, /Central area/);
-  a.match(instructionScreen, /Tactical risks/);
+  a.match(instructionScreen, /fm-overview-risks/, 'the overview keeps only flagged risks');
+  a.doesNotMatch(instructionScreen, /TACTICAL VISUALISER|CONTEXTUAL TEAM INSTRUCTIONS|Nine-zone responsibilities/,
+    'the instruction desk carries no restated chrome');
   a.ok(!instructionScreen.includes('Active team orders'), 'overview prioritizes concise, actionable data');
 
   const zoneButton = { dataset: { board: 'zone|0|attack-left' }, hasAttribute: name => name === 'data-board' };
@@ -102,29 +103,49 @@ test('tactics workspace gives shape, squad and instructions dedicated space', ()
   for (const code of ['GK','RB','LB','CB','DM','CM','RM','LM','AM','RW','LW','ST']) a.match(html,new RegExp(`<span>${code}<\\/span>`),`missing ${code} destination`);
   const roleCss=fs.readFileSync(path.join(__dirname,'../src/reading.css'),'utf8');
   a.match(roleCss,/\.fm-primary-pitch \.shape-field \.fm-role-target[\s\S]*?border:0!important/,'destination markers are plain letters without a border');
-  a.match(roleCss,/color:#cbd0d4[^}]*opacity:\.48/,'the always-visible role letters use subdued light grey');
+  a.match(roleCss,/color:#ecdccd[^}]*opacity:\.48/,'the always-visible role letters use subdued light ink');
   a.match(selected, /fm-player-editor/);
   a.match(selected,/data-role-picker-open="3" data-role-picker-phase="attack"/);
   a.match(selected, /data-player-instruction="defense\|p/);
-  a.match(selected,/class="fm-pitch-marker[^\"]*is-selected/,'the selected jersey opens its opaque editor card');
+  a.match(selected,/class="fm-pitch-marker[^\"]*is-selected/,'the selected jersey is flagged on the pitch');
   a.match(selected,/data-marker-substitute="3"/);
-  a.match(selected,/data-role-picker-open="3" data-role-picker-phase="defense"/);
-  a.match(selected,/Substitution[\s\S]*Player role · Out of possession/);
+  a.match(selected,/class="fm-marker-card" data-group="def"/,'the plate is tinted for the line the player holds');
+  a.equal((selected.match(/class="fm-marker-card"/g)||[]).length,(selected.match(/class="shirt-marker/g)||[]).length,'every jersey carries its own plate');
+  a.match(selected,/data-role-picker-open="3" data-role-picker-phase="attack"/,'the plate opens the role picker for the shown phase');
+  a.ok(!/Substitution<|Player role · /.test(selected),'the plate carries no labelled rows');
   a.ok(!/ROLE \/ DUTY|Defensive duty|data-phase-duty|Role duty/.test(selected),'player tactics no longer presents legacy role duties');
-  const starterSheet=TLMatchBoard.sheet(s.tactic,plan,pool),starter=starterSheet.slots[3],subSelect=selected.match(/<select data-marker-substitute="3"[^>]*>([\s\S]*?)<\/select>/)?.[1]||'',listed=[...subSelect.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]).filter(Boolean),suitability=p=>TLZones.fit(p,starter.position,starter.job[0],s.boardReps),stars=TLDynamics.squadStars(pool),expectedSubs=starterSheet.bench.filter(p=>(p.pos==='GK')===false&&!p.red&&!TLDynamics.snapshot(s,pool).players[p.id]?.knock).sort((x,y)=>suitability(y)-suitability(x)||(stars[y.id]||0)-(stars[x.id]||0)||x.name.localeCompare(y.name)).map(p=>p.id);
+  const subTrigger={dataset:{markerSubstitute:'3'},hasAttribute:name=>name==='data-marker-substitute',classList:{contains:name=>name==='fm-marker-player-trigger'}};
+  handlers.click({target:{closest:selector=>selector==='button'?subTrigger:selector==='.fm-marker-player'?{}:null}});
+  const menuOpen=TLBoardRoom.render(s,pool);
+  a.match(menuOpen,/class="fm-marker-player is-open"/,'tapping the name row opens the in-game substitute list');
+  a.match(menuOpen,/role="dialog" aria-labelledby="fm-swap-title-marker-3"/,'the swap sheet is announced as a labelled panel, not a system dropdown');
+  a.match(menuOpen,/fm-swap-cols/,'the swap sheet carries column headings');
+  for (const column of ['Player','Role','Pos','Abil','Con','Shp','Mor']) a.match(menuOpen,new RegExp(`>${column}<`),`the swap sheet lists ${column.toLowerCase()} for every substitute`);
+  a.match(menuOpen,/class="fm-swap-row/,'each substitute is a rich swap row');
+  a.match(menuOpen,/data-marker-remove="3"[^>]*>Remove [A-Za-z' -]+ from position</,'the filled slot can be vacated from the sheet');
+  a.ok(!/data-marker-substitute="\d+"[^>]*>\s*<option/.test(menuOpen)&&!/<select data-marker-substitute/.test(menuOpen),'the row no longer renders a native select');
+  const starterSheet=TLMatchBoard.sheet(s.tactic,plan,pool),starter=starterSheet.slots[3],listed=[...menuOpen.matchAll(/data-marker-pick="([^"]+)" data-marker-slot="3"/g)].map(m=>m[1]),suitability=p=>TLZones.fit(p,starter.position,starter.job[0],s.boardReps),stars=TLDynamics.squadStars(pool),expectedSubs=pool.filter(p=>!p.red&&!TLDynamics.snapshot(s,pool).players[p.id]?.knock&&(p.pos==='GK')===false&&p.id!==starter.player.id).map(p=>({p,fit:suitability(p)})).filter(x=>x.fit>=30).sort((x,y)=>y.fit-x.fit||(stars[y.p.id]||0)-(stars[x.p.id]||0)||x.p.name.localeCompare(y.p.name)).slice(0,14).map(x=>x.p.id);
   a.ok(!listed.includes(starter.player.id),'the player being replaced is never offered as their own substitute');
-  a.deepEqual(listed,expectedSubs,'available substitutes are ordered by fit for the selected role, then squad ability');
+  a.deepEqual(listed,expectedSubs,'only players who can cover the role are offered, ordered by fit then squad ability');
   const playerId = TLMatchBoard.sheet(s.tactic, plan, pool).slots[3].player.id;
   const instruction = { value: TLZones.individualInstructions.pressing[0], dataset: { playerInstruction: `defense|${playerId}|pressing` }, hasAttribute: name => name === 'data-player-instruction' };
   handlers.change({ target: instruction });
   a.equal(plan.playerInstructions[playerId].defense.pressing, instruction.value, 'phase-specific instruction updates the engine plan');
   const starterPosition=TLMatchBoard.sheet(s.tactic,plan,pool).slots[3].position,roleChoice=TLZones.choices(starterPosition).find(name=>name!==TLMatchBoard.sheet(s.tactic,plan,pool).slots[3].job[0]),openRole={dataset:{rolePickerOpen:'3',rolePickerPhase:'defense'},hasAttribute:name=>name==='data-role-picker-open'};
   handlers.click({target:{closest:selector=>selector==='button'?openRole:null}});
-  const guide=TLBoardRoom.render(s,pool);a.match(guide,/role="dialog" aria-modal="true"/);a.match(guide,/Key attributes/);a.match(guide,/Tactical behaviour/);a.match(guide,/Good fit|Excellent fit|Useful fit|Limited fit/);
+  const guide=TLBoardRoom.render(s,pool);
+  a.match(guide,/class="fm-role-menu" role="dialog"/,'the role cell opens an in-game sheet, not a modal or a native select');
+  a.match(guide,/class="fm-role-menu-row[^"]*" data-role-choice="/,'each role is a row in that sheet');
+  a.match(guide,/Key attributes: [^"]+ Behaviour: /,'the row tooltip still carries the attributes and behaviour');
+  a.match(guide,/<strong>\d\.\d\/5<i>Good fit|Excellent fit|Useful fit|Limited fit<\/i><\/strong>/,'every row shows the five-point suitability');
+  a.match(guide,/fm-role-menu-row is-current/,'the role in place is marked as current');
   const roleCard={dataset:{roleChoice:roleChoice,roleChoiceSlot:'3',roleChoicePhase:'defense'},hasAttribute:name=>name==='data-role-choice'};
   handlers.click({target:{closest:selector=>selector==='button'?roleCard:null}});a.equal(plan.phaseRoles[3].defense.job,roleChoice,'the role guide assigns the selected role to the tactical position');
-  const replacement=TLMatchBoard.sheet(s.tactic,plan,pool).bench.find(p=>p.pos!=='GK'),subControl={value:replacement.id,dataset:{markerSubstitute:'3'},hasAttribute:name=>name==='data-marker-substitute'};
-  handlers.change({target:subControl});const swapped=TLMatchBoard.sheet(s.tactic,plan,pool).slots[3];a.equal(swapped.player.id,replacement.id,'the substitution dropdown replaces the selected player');a.equal(swapped.job[0],roleChoice,'the incoming player inherits the position role');
+  const replacement=TLMatchBoard.sheet(s.tactic,plan,pool).bench.find(p=>p.pos!=='GK'),subControl={dataset:{markerPick:replacement.id,markerSlot:'3'},hasAttribute:name=>name==='data-marker-pick'};
+  handlers.click({target:{closest:selector=>selector==='button'?subControl:selector==='.fm-marker-player'?{}:null}});const swapped=TLMatchBoard.sheet(s.tactic,plan,pool).slots[3];a.equal(swapped.player.id,replacement.id,'picking from the in-game list replaces the selected player');a.equal(swapped.job[0],roleChoice,'the incoming player inherits the position role');
+  const removeButton={dataset:{markerRemove:'3'},hasAttribute:name=>name==='data-marker-remove'};
+  handlers.click({target:{closest:selector=>selector==='button'?removeButton:selector==='.fm-marker-player'?{}:null}});
+  a.ok(!TLMatchBoard.sheet(s.tactic,plan,pool).slots[3].player,'the swap sheet can vacate the position');
 });
 
 test('clicking a selected position or empty pitch space never moves a player; dragging is required', () => {
@@ -179,18 +200,18 @@ test('Both view supports an ordinary click to select either phase without captur
   a.deepEqual(captures, [], 'pointer capture starts only after movement crosses the drag threshold');
   const selectedHtml = TLBoardRoom.render(s, pool);
   a.equal((selectedHtml.match(/class="shirt-marker[^\"]* selected"/g)||[]).length, 2, 'the same player is selected on both phase pitches');
-  a.match(selectedHtml, /Player role · In possession[\s\S]*Player role · Out of possession/, 'the selected player card in Both exposes both phase-specific role controls');
+  for (const phase of ['defense','attack']) a.match(selectedHtml, new RegExp(`data-role-picker-phase="${phase}"`), `the Both view exposes the ${phase} role on its own pitch`);
 });
 
-test('Combined opens the quick-controls card only on an intentional marker click and shows both roles', () => {
+test('Combined selects a marker on an intentional click and its plate edits the in-possession role', () => {
   const s = career(); s.id = 'combined-card-click'; s.boardPhase = 'combined';
   const handlers = {}, root = { addEventListener: (kind, fn) => { handlers[kind] = fn; }, querySelector: () => null };
   TLBoardRoom.bind(root, () => {}, () => {}); TLBoardRoom.render(s, pool);
   const marker = { dataset: { slot: '5', playerId: 'p6' }, hasAttribute: name => name === 'data-slot', closest: selector => selector === 'button' || selector === '.shape-field [data-slot]' ? marker : null };
   handlers.click({ target: marker });
   const html = TLBoardRoom.render(s, pool);
-  a.match(html, /Player role · In possession/);
-  a.match(html, /Player role · Out of possession/);
+  a.match(html, /class="fm-pitch-marker[^\"]*is-selected/,'the click selects the player');
+  a.match(html, /data-role-picker-open="5" data-role-picker-phase="attack"/,'the plate edits the in-possession role');
   a.match(html, /data-marker-substitute="5"/);
 });
 
@@ -210,7 +231,7 @@ test('dragging in Combined repositions both phases without auto-opening the mark
     const after = TLMatchBoard.sheet(s.tactic, plan, pool).slots[5];
     a.notDeepEqual({x:after.x,y:after.y},{x:before.x,y:before.y},'defensive position moved');
     a.notDeepEqual(after.attack,{x:before.x,y:before.y},'attacking position moved with it');
-    a.doesNotMatch(TLBoardRoom.render(s,pool),/fm-marker-controls/,'the drag does not auto-open a selector card');
+    a.doesNotMatch(TLBoardRoom.render(s,pool),/class="fm-pitch-marker[^\"]*is-selected/,'the drag does not select the marker');
   } finally { global.document = oldDocument; }
 });
 
@@ -367,32 +388,44 @@ test('player names and phase-specific role-fit warnings remain available in the 
   a.match(css, /fm-shape-intel>div:last-child span\{display:block;[^}]*overflow:visible/);
 });
 
-test('the sidebar stays a dismissible drawer on Tactics, exactly as on every other screen', () => {
-  // Ported from the tactics branch, whose shell pins a 215px rail. This branch's shell has no
-  // rail at any width: the drawer IS the navigation, so Tactics must not resurrect a pinned one.
-  const css = fs.readFileSync(path.join(__dirname, '../src/reading.css'), 'utf8'), homeCss = fs.readFileSync(path.join(__dirname, '../src/home.css'), 'utf8'), home = fs.readFileSync(path.join(__dirname, '../src/home.js'), 'utf8'), desk = fs.readFileSync(path.join(__dirname, '../src/manager-desk.js'), 'utf8');
-  a.doesNotMatch(css, /#homeScreen\.hc-shell:has\(\.fm-tactics-workspace\)\{display:grid!important;grid-template-columns:215px/, 'Tactics does not pin a rail the rest of the app does not have');
-  a.doesNotMatch(css, /\.hc-shell\.hc-rail-collapsed\{grid-template-columns:0 minmax\(0,1fr\)\}/, 'no rail means no rail-collapse rule');
-  a.match(css, /@media\(max-width:980px\)\{[\s\S]*?\.hc-sidebar\.hc-open\{visibility:visible!important;transform:translateX\(0\)!important\}/);
-  a.doesNotMatch(css, /\.hc-sidebar\{display:flex!important;position:relative!important/);
-  a.match(homeCss, /\.hc-sidebar\{position:fixed;inset:0 auto 0 0;[\s\S]{0,200}visibility:hidden;transform:translateX\(-100%\)/);
-  a.match(homeCss, /\.hc-sidebar\.hc-open\{visibility:visible;transform:translateX\(0\)/);
-  a.match(desk, /if\(b\.id==='homeMenu'\|\|b\.id==='homeScrim'\)\{toggleDrawer\(b\.id==='homeMenu',true\);return;\}/, 'the hamburger opens the drawer and the scrim closes it');
-  a.match(home, /function toggleDrawer\(open,focus=false\)\{[\s\S]{0,300}\$\('homeSidebar'\)\.classList\.toggle\('hc-open',open\)/);
-
-  const makeClassList=()=>{const set=new Set();return{toggle:(name,on)=>on?set.add(name):set.delete(name),contains:name=>set.has(name),remove:name=>set.delete(name)};};
-  const els={homeScreen:{classList:makeClassList()},homeSidebar:{classList:makeClassList()},homeScrim:{hidden:true},homeFrame:{inert:false},homeMenu:{attrs:{},setAttribute(k,v){this.attrs[k]=v;},focus(){this.focused=true;}},homeNav:{querySelector:()=>({focus(){}})}};
-  let toggleDrawer,keydown;
-  const browser={TLHomeData:{},TLSeasonCalendar:{},TLSeasonState:{},TLCalendarProgress:{},TLClubUI:{esc:String,icon:()=>''},TLClubOffice:{},TLManagerDesk:{install:api=>{toggleDrawer=api.toggleDrawer;}},document:{readyState:'complete',getElementById:id=>els[id]},matchMedia:()=>({matches:true,addEventListener(){}}),addEventListener:(type,fn)=>{if(type==='keydown')keydown=fn;}};
-  vm.runInNewContext(home,{window:browser,document:browser.document,matchMedia:browser.matchMedia});
-  toggleDrawer(true,true);
-  a.ok(els.homeSidebar.classList.contains('hc-open')&&!els.homeScrim.hidden&&els.homeFrame.inert,'opening the drawer shows it and blocks the tactics page beneath');
-  toggleDrawer(false,true);
-  a.ok(!els.homeSidebar.classList.contains('hc-open')&&els.homeScrim.hidden&&!els.homeFrame.inert,'closing the drawer restores access to the page');
-  toggleDrawer(true,true);toggleDrawer(false,true);
-  a.ok(!els.homeSidebar.classList.contains('hc-open')&&els.homeScrim.hidden,'repeated toggles always land on the drawer state that was asked for');
+test('the rail is gone, and the mark, club, manager and club menu live in the header bar', () => {
+  const read = name => fs.readFileSync(path.join(__dirname, '../src', name), 'utf8');
+  const html = read('home.html'), homeCss = read('home.css'), css = read('reading.css'), desk = read('manager-desk.js'), home = read('home.js');
+  a.doesNotMatch(html, /hc-sidebar|homeSidebar|homeScrim|hc-scrim|hc-mobile-menu|id="homeMenu"/, 'no drawer markup survives anywhere in the shell');
+  a.doesNotMatch(homeCss + css, /\.hc-sidebar|\.hc-scrim\b|hc-mobile-menu|hc-rail-collapsed|hc-open/, 'no drawer styling survives either');
+  a.doesNotMatch(home, /toggleDrawer|homeSidebar|homeScrim|state\.drawer/, 'the drawer controller is deleted, not merely hidden');
+  a.doesNotMatch(desk, /toggleDrawer/, 'nothing still calls the drawer');
+  a.match(html, /<div class="hc-chrome" id="hcChrome">/, 'the header bar owns a chrome cluster');
+  for (const [sel, label] of [['tl-brand', 'the mark'], ['tl-club-card', 'the club card'], ['tl-manager', 'the manager chip']])
+    a.match(html, new RegExp(`<button class="${sel} hc-chrome-item"[^>]*>`), `${label} moved into the bar`);
+  const moreButton = html.slice(html.indexOf('id="homeMore"') - 60, html.indexOf('id="homeMore"') + 220);
+  a.ok(moreButton.includes('aria-controls="homeMorePanel"') && moreButton.includes('aria-expanded="false"'), 'the club menu is a real disclosure button');
+  const panel = html.slice(html.indexOf('id="homeMorePanel"'), html.indexOf('</div>', html.indexOf('id="homeMorePanel"')));
+  for (const item of ['Manager profile', 'Main menu', 'Cloud saves', 'Full screen', 'Open in new tab'])
+    a.ok(panel.includes(item), `the club menu offers ${item}`);
+  a.match(home, /function mountChrome\(\)\{[\s\S]{0,520}matchMedia\('\(max-width:980px\)'\)[\s\S]{0,260}rail\.appendChild\(chrome\):bar\.insertBefore\(chrome,bar\.firstChild\)/, 'narrow screens park the chrome in the nav row, wide screens in the bar');
+  a.match(home, /function toggleMore\(\)\{[\s\S]{0,320}panel\.hidden=!open/, 'the club menu opens and closes');
+  a.match(homeCss, /\.hc-more-panel\{[^}]*position:absolute[^}]*\}/, 'the club menu is a panel under its button');
+  a.match(homeCss, /\.hc-chrome\{[^}]*display:flex[^}]*\}/, 'the chrome cluster is a flex row');
+  a.match(css, /#homeScreen:has\(\.fm-tactics-workspace\) \.hc-tabs\{display:none!important\}/, 'Tactics still drops the section tab strip');
+  a.doesNotMatch(css, /#homeScreen:has\(\.fm-tactics-workspace\) \.hc-bar\{display:none!important\}/, 'and never hides the header bar again');
+  const tactics = read('tactics-desk.css');
+  a.match(tactics, /#homeScreen\.hc-shell:has\(\.fm-tactics-workspace\) \.hc-header\s*\{[^}]*position:\s*relative[^}]*z-index:\s*90/, 'the header sits above the tactics page');
 });
 
+test('the in-possession and out-of-possession role cells open the same in-game role sheet', () => {
+  const board = fs.readFileSync(path.join(__dirname, '../src/board-room.js'), 'utf8'), css = fs.readFileSync(path.join(__dirname, '../src/tactics-desk.css'), 'utf8');
+  a.doesNotMatch(board, /fm-role-dialog|<select[^>]*data-role-choice/, 'role choices are not a modal and not an operating-system select');
+  a.match(board, /const roleMenu=rolePicker\?\(\(\)=>\{[\s\S]{0,900}class="fm-role-menu" role="dialog"/, 'the role picker renders as an anchored sheet');
+  a.match(board, /class="fm-role-menu-row\$\{current===name\?' is-current':''\}"/, 'the current role is marked in the list');
+  a.match(board, /data-role-choice="\$\{e\(name\)\}" data-role-choice-slot="\$\{index\}" data-role-choice-phase="\$\{phaseName\}"/, 'each row carries the slot, phase and role it sets');
+  a.match(board, /data-role-picker-open="\$\{index\}" data-role-picker-phase="\$\{phaseName\}"[^>]*aria-expanded="\$\{rolePicker\?\.slot===index/, 'the sheet cell reports whether its list is open');
+  a.match(board, /function placeRoleMenu\(\)\{[\s\S]{0,900}const sel=rolePicker\.kind==='marker'[\s\S]{0,700}const cr=anchorEl\?\.getBoundingClientRect\(\)\|\|rolePicker\.anchor/, 'the sheet pins itself to the control that was clicked, marker or team-sheet cell');
+  a.match(board, /if\(b\?\.hasAttribute\('data-role-picker-open'\)\)\{[\s\S]{0,700}afterPaint\(placeRoleMenu\)/, 'opening places the sheet after paint');
+  a.match(board, /if\(rolePicker&&!ev\.target\.closest\?\.\('\.fm-role-menu'\)&&!ev\.target\.closest\?\.\('\[data-role-picker-open\]'\)/, 'a click outside closes the role sheet');
+  a.match(css, /\.fm-role-menu\s*\{[^}]*position:\s*fixed[^}]*background:\s*#120c0e/, 'the role sheet wears the same dark surface as the swap sheet');
+  a.match(css, /\.fm-role-menu-row\.is-current\s*\{\s*box-shadow:\s*inset 2px 0 0 (?:#a8bdf5|var\(--ui-attention\))/, 'the current role carries the attention edge');
+});
 test('status and squad metrics are legible text, with team-instruction responsibilities wrapping cleanly', () => {
   const s = career(); s.id = 'tactics-status-layout';
   const html = TLBoardRoom.render(s, pool);
@@ -401,9 +434,27 @@ test('status and squad metrics are legible text, with team-instruction responsib
   a.match(html, /data-board="bench\|[^\"]+"/);
   const css = fs.readFileSync(path.join(__dirname, '../src/reading.css'), 'utf8');
   a.match(css, /fm-zone-analysis>div\{display:grid;grid-template-columns:repeat\(auto-fit/);
-  a.match(css, /fm-squad-panel \.fm-row\.on \.fm-suitability[^}]*color:#bce5e0!important/);
-  a.match(css, /fm-status-chip\.has-risks[^}]*#f2cd8e!important/);
+  a.match(css, /fm-squad-panel \.fm-row\.on \.fm-suitability[^}]*color:#ecdccd!important/);
+  a.match(css, /fm-status-chip\.has-risks[^}]*#ff4d57!important/);
   a.doesNotMatch(css, /fm-drag-ghost/, 'dragging uses the source item, not a cloned lifted ghost');
+});
+
+test('the team-sheet player cell opens the same in-game swap sheet', () => {
+  const s = career(); s.id = 'sheet-picker-swap';
+  const handlers = {}, actions = [], root = { addEventListener: (kind, fn) => { handlers[kind] = fn; }, querySelector: () => null };
+  TLBoardRoom.bind(root, (action, value) => { actions.push(value); if (action === 'matchBoard') TLMatchBoard.update(s, value, pool); }, () => {});
+  const html = TLBoardRoom.render(s, pool);
+  a.doesNotMatch(html, /<select class="fm-player-picker/, 'the team sheet no longer renders a native select');
+  a.match(html, /<button type="button" class="fm-player-picker" data-player-pick="3"/, 'the player cell carries an in-game picker trigger');
+  const trigger = { dataset: { playerPick: '3' }, hasAttribute: name => name === 'data-player-pick' };
+  handlers.click({ target: { closest: selector => selector === '[data-player-pick]' ? trigger : null } });
+  const open = TLBoardRoom.render(s, pool);
+  a.match(open, /class="fm-marker-menu is-sheet-menu"/, 'the team sheet opens the shared swap sheet');
+  a.match(open, /aria-labelledby="fm-swap-title-sheet-3"/, 'the sheet panel is labelled for its slot');
+  const slot = TLMatchBoard.sheet(s.tactic, TLMatchBoard.active(s), pool).slots[3];
+  const target = open.match(/data-marker-pick="([^"]+)" data-marker-slot="3"/)[1];
+  a.notEqual(target, slot.player.id, 'the player already in the slot is never listed against himself');
+  a.ok(TLZones.fit(pool.find(p => p.id === target), slot.position, slot.job[0], s.boardReps) >= 30, 'only players who can cover the role are listed');
 });
 
 test('opening a player picker does not accidentally press its containing squad row', () => {
@@ -532,6 +583,19 @@ test('dragged defensive coordinates recognize 4-2-1-3 and update the formation c
   const html = TLBoardRoom.render(s, pool);
   a.match(html, /4-2-1-3 OOP/);
   a.match(html, /<option value="4-2-1-3" selected>4-2-1-3<\/option>/, 'the out-of-possession picker follows the recognized shape');
+});
+
+test('the in-possession formation applies to unfilled slots, so it never mirrors the out-of-possession shape', () => {
+  const s = career(); s.tactic = '4-1-4-1'; s.roster = []; s.boards = { 0: {} };
+  TLMatchBoard.update(s, 'attackFormation|0|4-3-3', []);
+  const plan = TLMatchBoard.active(s), slots = TLMatchBoard.sheet(s.tactic, plan, []).slots;
+  a.equal(s.tactic, '4-1-4-1', 'the attacking choice leaves the out-of-possession formation alone');
+  a.equal(plan.defenseFormation, undefined, 'no defensive shape was written by the attacking choice');
+  a.equal(plan.attackFormation, '4-3-3');
+  a.equal(slots.filter(v => v.attack).length, 10, 'every outfield slot carries an in-possession position before anyone is picked');
+  const drift = Math.max(...slots.slice(1).map(v => Math.hypot(v.attack.x - v.x, v.attack.y - v.y)));
+  a.ok(drift > .08, 'the attacking shape is a different shape, not a copy of the defensive one');
+  a.equal(new Set(slots.slice(1).map(v => Math.round(v.attack.x * 100))).size >= 3, true, 'the attacking slots are staggered into lines');
 });
 
 test('dragging In Possession updates its own formation picker and label, like Out of Possession', () => {
@@ -682,7 +746,7 @@ test('player instructions expose only settings that have an effect in the select
 test('Team Instructions has a distinct transition and distribution panel without rewriting either phase shape',()=>{
  const s=career();s.id='team-transition-instructions';const before={tactic:s.tactic,plan:JSON.parse(JSON.stringify(TLMatchBoard.active(s)))},handlers={};const root={addEventListener:(kind,fn)=>handlers[kind]=fn,querySelector:()=>null};TLBoardRoom.bind(root,(action,value)=>{if(action==='matchBoard')TLMatchBoard.update(s,value,pool);},()=>{});TLBoardRoom.render(s,pool);
  handlers.click({target:{closest:selector=>selector==='button'?{dataset:{workspaceTab:'instructions'},hasAttribute:()=>false}:null}});TLBoardRoom.render(s,pool);TLMatchBoard.update(s,'phase|0|transition',pool);let html=TLBoardRoom.render(s,pool);
- for(const group of ['lost','won','gk','target','delivery'])a.match(html,new RegExp(`data-order="${group}"`));for(const label of ['When possession is lost','When possession is won','Goalkeeper distribution · when the goalkeeper has the ball','Transitions & goalkeeper distribution'])a.ok(html.includes(label),`missing ${label}`);
+ for(const group of ['lost','won','gk','target','delivery'])a.match(html,new RegExp(`data-order="${group}"`));for(const label of ['When possession is lost','When possession is won','Goalkeeper distribution','Transitions & goalkeeper distribution'])a.ok(html.includes(label),`missing ${label}`);
  for(const [group,value] of [['lost','Counter-press'],['won','Play forward immediately'],['gk','Distribute quickly'],['target','Flanks'],['delivery','Take long kicks']])handlers.change({target:{value,dataset:{order:group},hasAttribute:name=>name==='data-order'}});
  const saved=JSON.parse(JSON.stringify(s)),plan=TLMatchBoard.active(saved);a.deepEqual(plan.orders,{lost:'Counter-press',won:'Play forward immediately',gk:'Distribute quickly',target:'Flanks',delivery:'Take long kicks'});a.equal(saved.boardPhase,'transition');a.equal(saved.tactic,before.tactic);for(const key of ['defenseFormation','attackFormation','phaseCoordinates','playerInstructions','instructions'])a.deepEqual(plan[key],before.plan[key],`transition settings preserve ${key}`);
  TLMatchBoard.update(saved,'phase|0|attack',pool);a.equal(TLMatchBoard.active(saved).orders.lost,'Counter-press');a.equal(TLMatchBoard.active(saved).orders.won,'Play forward immediately');

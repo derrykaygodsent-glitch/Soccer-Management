@@ -1,0 +1,35 @@
+/* Founding a senior men's team. Source notes describe the real pathway; game fields tune the
+   playable application. Never use simulated costs or windows as legal requirements. */
+(function(g){'use strict';
+const entries = {
+ England:['County FA and local league','County or local grassroots league',['Club constitution and named officials','Home ground and team insurance'],['https://www.thefa.com/-/media/cfa/surreyfa/files/clubs/setting-up-a-club.ashx?la=en','https://grassrootsdiscipline.thefa.com/support/solutions/articles/48001239626-affiliation'],500,8000,7,11],
+ Ghana:['District FA, Regional FA and Ghana FA','Regional Division Three',['Company limited by shares or guarantee','District application and confirmation of a regional vacancy'],['https://www.ghanafa.org/directives-on-grassroots-football','https://cdn.ghanafa.org/2019/12/GFA-PREMIER-LEAGUE-REGULATIONS-Final-Approved-on-July-1-2025.pdf'],null,5000,12,18],
+ France:['District, regional league and FFF','District amateur league',['Declared association with statutes and founding minutes','Registered office and district affiliation request'],['https://www.fff.fr/3-les-clubs/88-creer-un-club.html'],400,6500,14,11],
+ Germany:['Football district and DFB state association','District amateur league',['Club statutes, board and register extract','Permission to use a ground'],['https://www.fvm.de/fileadmin/FVM/XX_Downloads/Service/service_recht_leitfaden_vereinsaufnahme.pdf'],600,8500,14,11],
+ Spain:['Autonomous federation and RFEF','Territorial amateur league',['Sports association registration certificate','Club officers and territorial affiliation request'],['https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23811'],550,7500,14,11],
+ Italy:['Regional FIGC committee and LND','Provincial or regional amateur league',['Founding deed, statutes and directors list','Availability of a suitable ground'],['https://www.figc.it/media/267912/tit2_noif_art_da14a23__-05-05-2025.pdf'],700,8000,12,11],
+ Netherlands:['KNVB amateur section','KNVB amateur competition',['Notarised association statutes and trade register entry','Pitch, changing rooms and a multi-team membership plan'],['https://www.knvb.nl/downloads/sites/bestand/knvb/21921/stappenplan-oprichting-en-toelating-veldvoetbalvereniging','https://www.knvb.nl/downloads/sites/bestand/knvb/21933/toelatingsvoorwaarden-nieuwe-vereniging-knvb'],650,9500,21,11],
+ Portugal:['District or regional association and FPF','Lowest district or regional division',['Constitution, officers and membership list','Registered office and evidence of ground access'],['https://www.fpf.pt/DownloadDocument.ashx?id=27217'],500,6500,14,11],
+ Poland:['Regional association (WZPN) and PZPN','Regional amateur league',['Club legal registration and statutes','Team entry and regional licence request'],['https://www.pzpn.pl/public/system/files/site_content/635/5370-STATUTES%20OF%20PZPN.pdf'],350,5500,10,11],
+ Turkey:['TFF amateur football office','Local amateur league',['Sports club registration file','Local competition application and player licences'],['https://www.tff.org/Resources/TFF/Auto/48cb55c374414748a79b879cb242ad44.pdf'],400,5500,14,11],
+ Brazil:['State federation and CBF registry','State federation competition',['Club legal file and operational plan','State federation affiliation and competition request'],['https://www.csmv.com.br/boletins/o-novo-regulamento-geral-de-registros-da-cbf/'],700,7500,18,11],
+ Argentina:['Local affiliated league (AFA Consejo Federal route)','Local affiliated league',['Nonprofit civil association and legal address','Local league affiliation and club statutes'],['https://assets1.afa.com.ar/Banners/Boletin-6586-Complementario-01-x-Reglamento-General-Consejo-Federal-1.pdf'],350,5000,14,11],
+ Colombia:['Municipal sports office and departmental league','Departmental amateur league',['Municipal sporting recognition','Statutes and departmental affiliation file'],['https://www.mindeporte.gov.co/atencion-y-servicio-a-la-ciudadania/pqrsd-ingrese-y-consulte-sus-peticiones/ingrese-y-consulte-sus-peticiones/preguntas-frecuentes/inspeccion-vigilancia-y-control/deporte-aficionado/reconocimiento-deportivo'],400,5500,18,11],
+ Mexico:['FMF state amateur association','State amateur competition',['State association entry request','Club identity and home venue file'],['https://fmf.mx/docs/reglamentos/63.pdf'],550,6500,14,11],
+ 'United States':['Local adult league and USASA state affiliate','Local adult amateur league',['Local league admission and field booking','Team roster and insurance arrangements'],['https://www.ussoccer.com/federation-services/resource-center/membership','https://www.aplofficial.com/affiliations'],650,10000,7,11],
+ Japan:['Prefectural FA and JFA','Prefectural senior amateur league',['Category 1 senior team file through KICKOFF','Registered manager, players and qualified referee'],['https://www.jfa.jp/registration/player_team/'],350,7000,10,11],
+ 'Saudi Arabia':['Ministry of Sport and SAFF','Regional Fourth Division',['Private club sports licence file','SAFF undertaking and MY SAFF registration'],['https://www.saff.com.sa/uploadcenter/saffFiles1566500398.pdf'],900,12000,21,11],
+ Nigeria:['State FA or FCT FA','State amateur league',['Corporate Affairs Commission registration','Club rules and management structure'],['https://barristerng.com/setting-up-and-registering-a-club-in-the-nigerian-professional-football-league-system/'],400,5500,14,11],
+ Egypt:['EFA regional branch','Regional Fourth Division',['Club identity and regional competition file','Player registration plan'],['https://english.ahram.org.eg/NewsContent/6/51/559590/Sports/Egyptian-Football/Egypt-football-association-announce-dates-of-playe.aspx','https://en.wikipedia.org/wiki/Egyptian_football_league_system'],350,5000,12,11],
+ Kenya:['FKF county branch','County league',['Club registration certificate and constitution','FKF membership and county fixture application'],['https://www.fkfleagues.co.ke/assets/resources/RULES-AND-REGULATIONS-GOVERNING-KENYAN-FOOTBALL-2019.pdf'],300,4500,10,11],
+};
+const rules=Object.fromEntries(Object.entries(entries).map(([nation,[office,league,papers,sources,fee,reserve,days,minPlayers]])=>[nation,{office,league,papers,sources,fee,reserve,days,minPlayers}]));
+const get=n=>Object.hasOwn(rules,n)?rules[n]:null;
+const currency=()=>g.TLCurrency||require('./currency');
+function terms(n){const r=get(n);return r?{...r,fee:r.fee??Math.round(10000/currency().rate(n))}:null;}
+function active(s){return s.worldVersion?terms(s.profile.nation):null;}
+function minPlayers(s){return s.club?.foundingRoute?terms(s.club.foundingRoute)?.minPlayers??11:11;}
+function ready(s,squad){return squad.length>=minPlayers(s)&&squad.some(p=>p.pos==='GK')&&squad.filter(p=>p.pos!=='GK').length>=10;}
+function requirement(s){return `Register at least ${minPlayers(s)} players, including a goalkeeper and ten outfield players.`;}
+const api={rules,get,terms,active,minPlayers,ready,requirement};g.TLFoundingRules=api;if(typeof module!=='undefined')module.exports=api;
+})(typeof window==='undefined'?globalThis:window);

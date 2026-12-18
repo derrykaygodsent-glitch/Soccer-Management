@@ -1,0 +1,154 @@
+{
+  "method": "bundesliga",
+  "edition": "2026-11-25-bundesliga-01",
+  "checked": "2026-11-25",
+  "notes": [
+    "Official Bundesliga squad cards supply names, shirt numbers, listed nationalities and broad positions. The November 21 reports corroborate selected players and the competition, not the entire depth chart.",
+    "The live pages include later-season fixtures and are not frozen registration lists. Age metadata comes from unambiguous FC27 birthdate matches or separate public player profiles; it is not evidence of membership.",
+    "The dated Transfermarkt references are published estimates, not fees. Later market updates are outside this edition cutoff."
+  ],
+  "clubs": [
+    {
+      "clubId": "GER-vfb-stuttgart",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/vfb-stuttgart/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/schalke-vfb-stuttgart-match-report-highlights-matchday-10-40089",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Fabian Bredlow|1|31|Germany\nMarius Funk|33|30|Germany\nDennis Seimen|41|20|Germany\nStefan Drljača|46|27|Germany",
+        "Defenders": "Ameen Al-Dakhil|2|24|Belgium\nRamon Hendriks|3|25|Netherlands\nJosha Vagnoman|4|25|Germany\nMaximilian Mittelstädt|7|29|Germany\nLuca Jaquez|14|23|Switzerland\nLeonidas Stergiou|20|24|Switzerland\nLorenz Assignon|22|26|France\nDan-Axel Zagadou|23|27|France\nJeff Chabot|24|28|Germany\nFinn Jeltsch|29|20|Germany\nMaximilian Herwerth|37|20|Germany\nAlexander Groiß|58|28|Germany\nDominik Nothnagel|59|31|Germany",
+        "Midfielders": "Angelo Stiller|6|25|Germany\nChris Führich|10|28|Germany\nBilal El Khannouss|11|22|Morocco\nAtakan Karazor|16|30|Turkey\nGrischa Prömel|21|31|Germany\nNikolas Nartey|28|26|Denmark\nErtugrul Yigit|39|17|Germany\nJarzinho Malanga|43|20|Germany\nYanik Spalt|47|19|Austria",
+        "Forwards": "Tiago Tomás|8|24|Portugal\nErmedin Demirović|9|28|Bosnia and Herzegovina\nDženan Pejčinović|17|21|Germany\nJamie Leweling|18|25|Germany\nDeniz Undav|26|30|Germany\nJustin Diehl|31|21|Germany\nLeo Sauer|44|20|Slovakia"
+      },
+      "positions": {
+        "josha-vagnoman": "FB",
+        "maximilian-mittelstadt": "FB",
+        "lorenz-assignon": "FB",
+        "angelo-stiller": "DM",
+        "chris-fuhrich": "W",
+        "bilal-el-khannouss": "AM",
+        "atakan-karazor": "DM",
+        "jarzinho-malanga": "W",
+        "tiago-tomas": "W",
+        "jamie-leweling": "W",
+        "justin-diehl": "W",
+        "leo-sauer": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Angelo Stiller",
+          "eur": 45000000,
+          "url": "https://www.transfermarkt.com/angelo-stiller/marktwertverlauf/spieler/443710",
+          "asOf": "2026-05-27"
+        }
+      ]
+    },
+    {
+      "clubId": "GER-schalke-04",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/fc-schalke-04/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/schalke-vfb-stuttgart-match-report-highlights-matchday-10-40089",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Loris Karius|1|33|Germany\nKevin Müller|22|35|Germany\nJohannes Siebeking|36|20|Germany",
+        "Defenders": "Hasan Kuruçay|4|29|Turkey\nTimo Becker|5|29|Germany\nRobin Gosens|8|32|Germany\nAdrian Gantenbein|17|25|Switzerland\nNikola Katić|25|30|Bosnia and Herzegovina\nTomáš Kalas|26|33|Czech Republic\nAnton Donkor|30|29|Germany\nVitalie Becker|33|21|Germany\nMaximilian Wöber|39|28|Austria\nMertcan Ayhan|43|20|Germany\nMika Khadr|45|20|Germany",
+        "Midfielders": "Ron Schallenberg|6|28|Germany\nSatoshi Tanaka|13|24|Japan\nJanik Bachmann|14|30|Germany\nDejan Ljubičić|21|29|Austria\nSoufiane El-Faouzi|23|24|Morocco\nAdil Aouchiche|24|24|Algeria\nFinn Porath|27|29|Germany\nJunior Dina Ebimbe|29|26|Cameroon\nMax Grüger|37|21|Germany\nLuca Vozar|38|19|Germany\nEdion Gashi|40|20|Germany",
+        "Forwards": "Hee Chan Hwang|7|30|South Korea\nMoussa Sylla|9|27|Mali\nEdin Džeko|10|40|Bosnia and Herzegovina\nBryan Lasme|11|28|France\nEmil Højlund|15|21|Denmark\nKenan Karaman|19|32|Turkey\nJunior Adamu|20|25|Austria\nJean Paul Ndiaye|35|20|Germany\nZaid Tchibara|47|20|Germany"
+      },
+      "positions": {
+        "robin-gosens": "WB",
+        "adrian-gantenbein": "FB",
+        "anton-donkor": "FB",
+        "vitalie-becker": "FB",
+        "ron-schallenberg": "DM",
+        "satoshi-tanaka": "DM",
+        "adil-aouchiche": "AM",
+        "max-gruger": "DM",
+        "hee-chan-hwang": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Edin Džeko",
+          "eur": 1000000,
+          "url": "https://www.transfermarkt.com/edin-dzeko/profil/spieler/28396",
+          "asOf": "2026-06-01"
+        }
+      ]
+    },
+    {
+      "clubId": "GER-rb-leipzig",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/rb-leipzig/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/union-berlin-rb-leipzig-match-report-highlights-matchday-10-gruda-nusa-40080",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Ørjan Nyland|1|36|Norway\nLeopold Zingerle|25|32|Germany\nMaarten Vandevoordt|26|24|Belgium",
+        "Defenders": "Abdoul Koné|2|21|France\nMaxime Estève|3|24|France\nWilli Orbán|4|34|Hungary\nLukas Klostermann|16|30|Germany\nDavid Raum|22|28|Germany\nCastello Lukeba|23|23|France\nMax Finkgräfe|35|22|Germany\nBenjamin Henrichs|39|29|Germany",
+        "Midfielders": "Ezechiel Banzuzi|6|21|DR Congo\nAssan Ouédraogo|8|20|Germany\nBrajan Gruda|10|22|Germany\nNicolas Seiwald|13|25|Austria\nChristoph Baumgartner|14|27|Austria\nRidle Baku|17|28|Germany\nRocco Reitz|20|24|Germany\nNeil El Aynaoui|21|25|Morocco\nAndrija Maksimović|30|19|Serbia\nToni Langsteiner|31|18|Germany\nBenno Kaltefleiter|37|18|Germany\nViggo Gebel|47|19|Germany",
+        "Forwards": "Antonio Nusa|7|21|Norway\nMarc Guiu|9|20|Spain\nJohan Bakayoko|11|23|Belgium\nTidiam Gomis|27|20|France\nChristopher Nkunku|28|29|France\nRômulo|40|24|Brazil\nSamba Konaté|45|17|France"
+      },
+      "positions": {
+        "david-raum": "WB",
+        "max-finkgrafe": "FB",
+        "benjamin-henrichs": "FB",
+        "assan-ouedraogo": "AM",
+        "brajan-gruda": "W",
+        "nicolas-seiwald": "DM",
+        "christoph-baumgartner": "AM",
+        "ridle-baku": "W",
+        "andrija-maksimovic": "AM",
+        "viggo-gebel": "AM",
+        "antonio-nusa": "W",
+        "johan-bakayoko": "W",
+        "tidiam-gomis": "W"
+      },
+      "publicValues": [
+        {
+          "player": "Antonio Nusa",
+          "eur": 45000000,
+          "url": "https://www.transfermarkt.com/antonio-nusa/marktwertverlauf/spieler/894914",
+          "asOf": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "clubId": "GER-paderborn",
+      "season": "2026/27",
+      "sourceSeason": "2026/27",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/sc-paderborn-07/squad",
+      "matchSheet": "https://www.bundesliga.com/en/bundesliga/news/bayer-leverkusen-paderborn-match-report-highlights-matchday-10-40072",
+      "matchDate": "2026-11-21",
+      "groups": {
+        "Goalkeepers": "Markus Schubert|1|28|Germany\nNahuel Noll|15|23|Germany\nFlorian Pruhs|31|20|Germany",
+        "Defenders": "Ruben Müller|2|21|Germany\nJonah Sticker|3|22|Germany\nNyamekye Awortwie-Grant|4|26|Germany\nLaurin Curda|17|25|Germany\nFelix Götze|20|28|Germany\nJano ter Horst|21|24|Germany\nNiklas Mohr|24|22|Germany\nTjark Scheller|25|24|Germany\nClemens Lippmann|29|20|Germany\nMarcel Hoffmeier|33|27|Germany\nTristan Zobel|46|23|Germany",
+        "Midfielders": "Santiago Castañeda|5|22|United States\nTom Baack|6|27|Germany\nOliver Batista Meier|7|25|Germany\nLuka Durić|8|23|Germany\nMattes Hansen|22|22|Germany\nRaphael Obermair|23|30|Philippines\nSebastian Klaas|26|28|Germany\nLaurin Ulrich|28|21|Germany\nGabriel Vidović|40|22|Germany\nTimur Gayret|44|28|Germany\nVigo Wernet|49|17|Germany",
+        "Forwards": "Rayan Philippe|9|26|France\nSven Michel|11|36|Germany\nMarvin Pieringer|18|27|Germany\nAlbert Millgramm|19|22|Germany\nSteffen Tigges|27|28|Germany\nStefano Marino|30|22|Germany\nLasse Eickel|32|18|Germany\nDeniz Zeitler|38|19|Germany"
+      },
+      "positions": {
+        "ruben-muller": "FB",
+        "jonah-sticker": "FB",
+        "laurin-curda": "WB",
+        "jano-ter-horst": "WB",
+        "santiago-castaneda": "DM",
+        "tom-baack": "DM",
+        "oliver-batista-meier": "AM",
+        "luka-duric": "AM",
+        "raphael-obermair": "W",
+        "laurin-ulrich": "AM",
+        "gabriel-vidovic": "AM",
+        "timur-gayret": "AM"
+      },
+      "publicValues": [
+        {
+          "player": "Santiago Castañeda",
+          "eur": 6000000,
+          "url": "https://www.transfermarkt.com/santiago-castaneda/profil/spieler/1005509",
+          "asOf": "2026-10-02"
+        }
+      ]
+    }
+  ]
+}

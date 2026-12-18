@@ -22,7 +22,7 @@
     return BUCKETS.length - 1;
   }
   function money(n) { return W.money(n || 0); }
-  function fmtDate(day) { const iso = W.date(Number(day)); const d = new Date(iso + 'T12:00:00Z'); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
+  function fmtDate(day) { const iso = W.iso(Number(day)); const d = new Date(iso + 'T12:00:00Z'); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
 
   function summary(s, rows) {
     const held = rows.filter(r => r.c);
@@ -45,8 +45,8 @@
     return `<tr><td data-col="name"><button type="button" data-squad-player="${e(p.id)}">${e(p.name)}</button></td>` +
       `<td data-col="pos">${e(p.pos)}</td>` +
       `<td data-col="ends" data-label="Ends">${c ? e(fmtDate(c.end)) : 'No terms'}</td>` +
-      `<td data-col="days" data-key="${days == null ? 9999 : days}">${days == null ? '–' : days}</td>` +
-      `<td data-col="wage" data-label="Wage" data-key="${c?.wage || 0}">${c ? money(c.wage) : '–'}</td>` +
+      `<td data-col="days" data-key="${days == null ? 9999 : days}">${days == null ? '·' : days}</td>` +
+      `<td data-col="wage" data-label="Wage" data-key="${c?.wage || 0}">${c ? money(c.wage) : '·'}</td>` +
       `<td data-col="state"><span class="dv-tag${tone ? ' ' + tone : ''}">${e(state)}</span></td></tr>`;
   }
 
