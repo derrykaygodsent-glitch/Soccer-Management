@@ -70,6 +70,7 @@ const js = files.map(name => `/* ===== ${name} ===== */\n${read(name)}`).join('\
   .replace('/* @WORLD_PLAYERS@ */ null', () => read('world-players.json'))
   .replace('/* @VERIFIED_SQUADS@ */ null', () => read('data/verified-squads.json'))
   .replace('/* @WORLD_VERSION@ */ null', () => read('world-version.json'))
+  .replace('/* @TOP_FLIGHT_LINEUPS@ */ null', () => read('data/top-flight-lineups.json'))
   .replace('/* @CLOUD@ */ {}', () => JSON.stringify({url,key,engine}))
   .replace('/* @HOME_PORTRAITS@ */ {}', () => JSON.stringify(portraits))
   .replace('/* @CLUB_MEDIA@ */ {}', () => JSON.stringify(clubMedia))

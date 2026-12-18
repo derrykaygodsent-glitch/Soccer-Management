@@ -147,6 +147,16 @@
     return `Squads: ${String(data).replace(/^fc27-/, 'FC27 ')}`;
   }
 
-  g.TLWorldVersion = { version, info, pin, apply, label, manifest, rosterEdition, squadReview, editionClubs, reviewedClubs, verifiedRows, valuation };
+  // Append-only chain: an edition inherits every league pin in its own ancestry, never a later one.
+  function inheritsEdition(edition, ancestor) {
+    const seen = new Set();
+    for (let key = edition; key && !seen.has(key); key = reviewed.parents?.[key]) {
+      if (key === ancestor) return true;
+      seen.add(key);
+    }
+    return false;
+  }
+
+  g.TLWorldVersion = { version, info, pin, apply, label, manifest, inheritsEdition, rosterEdition, squadReview, editionClubs, reviewedClubs, verifiedRows, valuation };
   if (typeof module !== 'undefined' && module.exports) module.exports = g.TLWorldVersion;
 })(typeof window === 'undefined' ? global : window);

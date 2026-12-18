@@ -802,7 +802,7 @@ test('Portugal closeout applies loans and exact legacy corrections only to new c
   assert.ok(saved.roster.includes(priorId));
   const fresh=W.create(profile,'after-portugal-closeout');
   const current=W.takeover(fresh,'AVS');
-  assert.equal(current.rosterEdition,portugalCloseout.edition);
+  assert.equal(current.rosterEdition,catalogue.latest);
   const named=n=>W.pool.filter(p=>p.name===n);
   assert.ok(!W.pool.some(p=>p.id===priorId||p.id==='m1:TUR-samsunspor:5'||p.id==='m1:BRA-vit-ria:1'));
   assert.deepEqual(named('Matheus França').map(p=>p.club),['Alverca']);

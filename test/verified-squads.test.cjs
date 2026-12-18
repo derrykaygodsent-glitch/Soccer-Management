@@ -2,6 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const W=require('../src/manager-life'), V=require('../src/world-version'), data=require('../src/data'), snapshot=require('../src/world-players.json');
 const roster=require('../src/data/verified-squads.json');
+const overlayCountries=require('../src/world-atlas').allCountries;
 const {isFlashscore,isLaLigaSquad,isSerieASquad,isBundesligaSquad}=require('../scripts/import-flashscore-squads.cjs');
 const profile={name:'Ama Mensah',age:30,gender:'Female',nation:'Ghana',job:'Community coach',marital:'Single',children:[],face:'Oval',skin:'Brown',path:'apply'};
 
@@ -11,8 +12,8 @@ test('reviewed editions match the atlas and preserve sources, identity and uniqu
     const rows=V.verifiedRows(edition,snapshot,data);
     assert.equal(new Set(rows.map(r=>r[0])).size,rows.length);
     for(const [name,club] of Object.entries(clubs)){
-      const country=W.atlas.countries.find(n=>n.name===club.nation);
-      assert.ok(country.members.some(c=>c.name===name&&c.id===club.clubId));
+      const country=overlayCountries.filter(n=>n.name===club.nation);
+      assert.ok(country.some(c=>c.members.some(m=>m.name===name&&m.id===club.clubId)));
       assert.match(club.checked,/^\d{4}-\d{2}-\d{2}$/);
       assert.ok(edition.startsWith(club.checked));
       if(club.method==='flashscore'){

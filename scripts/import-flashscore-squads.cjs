@@ -5,7 +5,8 @@
 const fs=require('node:fs'),path=require('node:path');
 const atlas=require('../src/world-atlas');
 const catalogue=path.join(__dirname,'../src/data/verified-squads.json');
-const members=new Map(atlas.countries.flatMap(c=>c.members.map(m=>[m.id,{name:m.name,nation:c.name}])));
+// allCountries so membership-overlay clubs (top-flight lineups) resolve alongside the base atlas.
+const members=new Map(atlas.allCountries.flatMap(c=>c.members.map(m=>[m.id,{name:m.name,nation:c.name}])));
 const roles={Goalkeepers:'GK',Defenders:'DC',Midfielders:'CM',Forwards:'ST'};
 const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 const slug=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -201,6 +202,92 @@ const isPortugalSquad=c=>{
   return c.season==='2026/27'&&pin&&c.url===pin[0]&&c.matchSheet===pin[1]&&c.matchDate===pin[2]&&
     c.leagueMatch===pin[3]&&c.competition===pin[4]&&(c.officialSquad??null)===pin[5];
 };
+// Süper Lig season squad pages are pinned to each atlas club and its TFF round 12 match sheet (Nov 21-23, 2026).
+const superLigLeagueMatch='https://www.tff.org/Default.aspx?pageID=198&hafta=12';
+const superLigSheet=id=>`https://www.tff.org/Default.aspx?pageId=29&macId=${id}`;
+const superLigSquads={
+  'TUR-galatasaray':['https://www.worldfootball.net/teams/te853/galatasaray/vs2026-2027/squad/',superLigSheet(317889),'2026-11-21'],
+  'TUR-trabzonspor':['https://www.worldfootball.net/teams/te1928/trabzonspor/vs2026-2027/squad/',superLigSheet(317883),'2026-11-22'],
+  'TUR-beikta':['https://www.worldfootball.net/teams/te221/besiktas/vs2026-2027/squad/',superLigSheet(317888),'2026-11-22'],
+  'TUR-amed-sf':['https://www.worldfootball.net/teams/te58903/amed-sfk/vs2026-2027/squad/',superLigSheet(317886),'2026-11-21'],
+  'TUR-fenerbahe':['https://www.worldfootball.net/teams/te735/fenerbahce/vs2026-2027/squad/',superLigSheet(317890),'2026-11-21'],
+  'TUR-kasmpaa':['https://www.worldfootball.net/teams/te1116/kasimpasa-sk/vs2026-2027/squad/',superLigSheet(317884),'2026-11-22'],
+  'TUR-kocaelispor':['https://www.worldfootball.net/teams/te1139/kocaelispor/vs2026-2027/squad/',superLigSheet(317890),'2026-11-21'],
+  'TUR-baakehir':['https://www.worldfootball.net/teams/te295/stanbul-basaksehir/vs2026-2027/squad/',superLigSheet(317885),'2026-11-23'],
+  'TUR-rizespor':['https://www.worldfootball.net/teams/te326/caykur-rizespor/vs2026-2027/squad/',superLigSheet(317886),'2026-11-21'],
+  'TUR-gztepe':['https://www.worldfootball.net/teams/te17630/goeztepe/vs2026-2027/squad/',superLigSheet(317891),'2026-11-22'],
+  'TUR-konyaspor':['https://www.worldfootball.net/teams/te1146/konyaspor/vs2026-2027/squad/',superLigSheet(317888),'2026-11-22'],
+  'TUR-eypspor':['https://www.worldfootball.net/teams/te18713/eyuepspor/vs2026-2027/squad/',superLigSheet(317883),'2026-11-22'],
+  'TUR-alanyaspor':['https://www.worldfootball.net/teams/te80/alanyaspor/vs2026-2027/squad/',superLigSheet(317884),'2026-11-22'],
+  'TUR-samsunspor':['https://www.worldfootball.net/teams/te1610/samsunspor/vs2026-2027/squad/',superLigSheet(317889),'2026-11-21'],
+  'TUR-gaziantep-fk':['https://www.worldfootball.net/teams/te858/gaziantep-fk/vs2026-2027/squad/',superLigSheet(317887),'2026-11-21'],
+  'TUR-genlerbirlii':['https://www.worldfootball.net/teams/te871/genclerbirligi/vs2026-2027/squad/',superLigSheet(317887),'2026-11-21'],
+  'TUR-orum-fk':['https://www.worldfootball.net/teams/te70406/corum-fk/vs2026-2027/squad/',superLigSheet(317885),'2026-11-23'],
+  'TUR-erzurumspor-fk':['https://www.worldfootball.net/teams/te57749/erzurumspor-fk/vs2026-2027/squad/',superLigSheet(317891),'2026-11-22'],
+};
+const isSuperLigSquad=c=>{
+  const pin=superLigSquads[c.clubId];
+  return c.season==='2026/27'&&pin&&c.url===pin[0]&&c.matchSheet===pin[1]&&c.matchDate===pin[2]&&
+    c.leagueMatch===superLigLeagueMatch;
+};
+// Ekstraklasa season squad pages are pinned to each atlas club and its matchweek 15 match report (Nov 20-23, 2026).
+const ekstraklasaLeagueMatch='https://www.worldfootball.net/competition/co35/poland-ekstraklasa/se123430/2026-2027/ro324304/matchday/md15/results-and-standings/';
+const ekstraklasaSheet=(ma,pair)=>`https://www.worldfootball.net/match-report/co35/poland-ekstraklasa/${ma}/${pair}/`;
+const ekstraklasaSquads={
+  'POL-lech-pozna':['https://www.worldfootball.net/teams/te1194/lech-poznan/vs2026-2027/squad/',ekstraklasaSheet('ma12137515','gks-katowice-lech-poznan'),'2026-11-22'],
+  'POL-legia-warsaw':['https://www.worldfootball.net/teams/te1198/legia-warszawa/vs2026-2027/squad/',ekstraklasaSheet('ma12137536','wisla-plock-legia-warszawa'),'2026-11-22'],
+  'POL-rakw-czstochowa':['https://www.worldfootball.net/teams/te19860/rakow-czestochowa/vs2026-2027/squad/',ekstraklasaSheet('ma12137530','rakow-czestochowa-widzew-lodz'),'2026-11-22'],
+  'POL-pogo-szczecin':['https://www.worldfootball.net/teams/te1477/pogon-szczecin/vs2026-2027/squad/',ekstraklasaSheet('ma12137524','pogon-szczecin-slask-wroclaw'),'2026-11-20'],
+  'POL-jagiellonia-biaystok':['https://www.worldfootball.net/teams/te1068/jagiellonia-bialystok/vs2026-2027/squad/',ekstraklasaSheet('ma12137518','ks-cracovia-jagiellonia-bialystok'),'2026-11-21'],
+  'POL-grnik-zabrze':['https://www.worldfootball.net/teams/te904/gornik-zabrze/vs2026-2027/squad/',ekstraklasaSheet('ma12137539','zaglebie-lubin-gornik-zabrze'),'2026-11-21'],
+  'POL-wisa-krakw':['https://www.worldfootball.net/teams/te2147/wisla-krakow/vs2026-2027/squad/',ekstraklasaSheet('ma12137527','radomiak-radom-wisla-krakow'),'2026-11-21'],
+  'POL-cracovia':['https://www.worldfootball.net/teams/te421/ks-cracovia/vs2026-2027/squad/',ekstraklasaSheet('ma12137518','ks-cracovia-jagiellonia-bialystok'),'2026-11-21'],
+  'POL-zagbie-lubin':['https://www.worldfootball.net/teams/te2170/zaglebie-lubin/vs2026-2027/squad/',ekstraklasaSheet('ma12137539','zaglebie-lubin-gornik-zabrze'),'2026-11-21'],
+  'POL-piast-gliwice':['https://www.worldfootball.net/teams/te1470/piast-gliwice/vs2026-2027/squad/',ekstraklasaSheet('ma12137521','piast-gliwice-korona-kielce'),'2026-11-20'],
+  'POL-widzew-d':['https://www.worldfootball.net/teams/te2143/widzew-lodz/vs2026-2027/squad/',ekstraklasaSheet('ma12137530','rakow-czestochowa-widzew-lodz'),'2026-11-22'],
+  'POL-motor-lublin':['https://www.worldfootball.net/teams/te13822/motor-lublin/vs2026-2027/squad/',ekstraklasaSheet('ma12137533','wieczysta-krakow-motor-lublin'),'2026-11-23'],
+  'POL-radomiak-radom':['https://www.worldfootball.net/teams/te18909/radomiak-radom/vs2026-2027/squad/',ekstraklasaSheet('ma12137527','radomiak-radom-wisla-krakow'),'2026-11-21'],
+  'POL-korona-kielce':['https://www.worldfootball.net/teams/te1148/korona-kielce/vs2026-2027/squad/',ekstraklasaSheet('ma12137521','piast-gliwice-korona-kielce'),'2026-11-20'],
+  'POL-lsk-wrocaw':['https://www.worldfootball.net/teams/te1734/slask-wroclaw/vs2026-2027/squad/',ekstraklasaSheet('ma12137524','pogon-szczecin-slask-wroclaw'),'2026-11-20'],
+  'POL-wieczysta-krakw':['https://www.worldfootball.net/teams/te19993/wieczysta-krakow/vs2026-2027/squad/',ekstraklasaSheet('ma12137533','wieczysta-krakow-motor-lublin'),'2026-11-23'],
+  'POL-gks-katowice':['https://www.worldfootball.net/teams/te13821/gks-katowice/vs2026-2027/squad/',ekstraklasaSheet('ma12137515','gks-katowice-lech-poznan'),'2026-11-22'],
+  'POL-wisa-pock':['https://www.worldfootball.net/teams/te2148/wisla-plock/vs2026-2027/squad/',ekstraklasaSheet('ma12137536','wisla-plock-legia-warszawa'),'2026-11-22'],
+};
+const isEkstraklasaSquad=c=>{
+  const pin=ekstraklasaSquads[c.clubId];
+  return c.season==='2026/27'&&pin&&c.url===pin[0]&&c.matchSheet===pin[1]&&c.matchDate===pin[2]&&
+    c.leagueMatch===ekstraklasaLeagueMatch;
+};
+// Brasileirão season squad pages are pinned to each atlas club and its round 36 CBF match sheet (Nov 21-25, 2026).
+const brasileiraoLeagueMatch='https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/flamengo-pode-ser-campeao-brasileiro-de-2026-neste-sabado';
+const brasileiraoSheet=id=>`https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/x/${id}`;
+const brasileiraoSquads={
+  'BRA-flamengo':['https://www.fotmob.com/teams/9770/squad/flamengo',832244,'2026-11-21'],
+  'BRA-palmeiras':['https://www.fotmob.com/teams/10283/squad/palmeiras',832244,'2026-11-21'],
+  'BRA-corinthians':['https://www.fotmob.com/teams/9808/squad/sc-corinthians-paulista',832246,'2026-11-25'],
+  'BRA-so-paulo':['https://www.fotmob.com/teams/10277/squad/sao-paulo',832242,'2026-11-23'],
+  'BRA-fluminense':['https://www.fotmob.com/teams/9863/squad/fluminense',832241,'2026-11-22'],
+  'BRA-botafogo':['https://www.fotmob.com/teams/8517/squad/botafogo',832242,'2026-11-23'],
+  'BRA-grmio':['https://www.fotmob.com/teams/9769/squad/gremio',832243,'2026-11-23'],
+  'BRA-internacional':['https://www.fotmob.com/teams/8702/squad/internacional',832247,'2026-11-23'],
+  'BRA-cruzeiro':['https://www.fotmob.com/teams/9781/squad/cruzeiro',832250,'2026-11-21'],
+  'BRA-atltico-mineiro':['https://www.fotmob.com/teams/10272/squad/atletico-mg',832246,'2026-11-25'],
+  'BRA-bahia':['https://www.fotmob.com/teams/7877/squad/bahia',832249,'2026-11-21'],
+  'BRA-mirassol':['https://www.fotmob.com/teams/163782/squad/mirassol',832241,'2026-11-22'],
+  'BRA-vasco-da-gama':['https://www.fotmob.com/teams/10276/squad/vasco-da-gama',832245,'2026-11-22'],
+  'BRA-santos':['https://www.fotmob.com/teams/8514/squad/santos',832243,'2026-11-23'],
+  'BRA-red-bull-bragantino':['https://www.fotmob.com/teams/109705/squad/red-bull-bragantino',832245,'2026-11-22'],
+  'BRA-athletico-paranaense':['https://www.fotmob.com/teams/10273/squad/athletico-paranaense',832248,'2026-11-22'],
+  'BRA-chapecoense':['https://www.fotmob.com/teams/197693/squad/chapecoense',832250,'2026-11-21'],
+  'BRA-coritiba':['https://www.fotmob.com/teams/9767/squad/coritiba',832249,'2026-11-21'],
+  'BRA-remo':['https://www.fotmob.com/teams/1626/squad/remo',832248,'2026-11-22'],
+  'BRA-vitria':['https://www.fotmob.com/teams/7733/squad/vitoria',832247,'2026-11-23'],
+};
+const isBrasileiraoSquad=c=>{
+  const pin=brasileiraoSquads[c.clubId];
+  return c.season==='2026'&&pin&&c.url===pin[0]&&c.matchSheet===brasileiraoSheet(pin[1])&&
+    c.matchDate===pin[2]&&c.leagueMatch===brasileiraoLeagueMatch;
+};
 const portugalSupplements={
   "POR-vitria-guimares": {"Lucas Furtado": "https://www.zerozero.pt/jogo/2026-11-21-vitoria-sc-sc-braga/12799244", "Alioune Ndoye": "https://www.zerozero.pt/jogo/2026-11-21-vitoria-sc-sc-braga/12799244", "Lohann Doucet": "https://vitoriasc.pt/2026/07/14/lohann-doucet-e-conquistador-ate-2029/", "Arnel Jakupović": "https://vitoriasc.pt/2026/09/02/arnel-jakupovic-e-reforco-dos-conquistadores/"},
   "POR-estoril": {"Longin Bimai": "https://www.fotmob.com/teams/7842/squad/estoril"},
@@ -219,7 +306,7 @@ const marketHistory=s=>sourcePath(s,'www.transfermarkt.com',/^\/[a-z0-9-]+\/mark
 const marketArticle=s=>sourcePath(s,'www.transfermarkt.com',/^\/[a-z0-9-]+\/view\/news\/\d+\/?$/);
 const marketProfile=s=>sourcePath(s,'www.transfermarkt.com',/^\/[a-z0-9-]+\/profil\/spieler\/\d+(?:\/1000|\/sort\/matches)?\/?$/);
 const rolesByGroup={Goalkeepers:['GK'],Defenders:['DC','FB','WB'],Midfielders:['DM','CM','AM','W'],Forwards:['ST','W']};
-const methods={flashscore:'Flashscore','premier-league':'Premier League',laliga:'LaLiga','serie-a':'Serie A',bundesliga:'Bundesliga','ligue-1':'Ligue 1',netherlands:'Dutch','liga-portugal':'Liga Portugal'};
+const methods={flashscore:'Flashscore','premier-league':'Premier League',laliga:'LaLiga','serie-a':'Serie A',bundesliga:'Bundesliga','ligue-1':'Ligue 1',netherlands:'Dutch','liga-portugal':'Liga Portugal','super-lig':'Süper Lig',ekstraklasa:'Ekstraklasa',brasileirao:'Brasileirão'};
 const reviewedLoans=[
   ["Matheus França", "ENG-crystal-palace", "POR-alverca", "https://www.cpfc.co.uk/news/announcement/matheus-franca-heads-to-alverca-on-loan/", "2026-09-04", "Matheus Franca"],
   ["Leo Shahar", "ENG-newcastle-united", "POR-arouca", "https://www.newcastleunited.com/en/news/leo-shahar-joins-fc-arouca-on-loan", "2026-09-04"],
@@ -311,8 +398,8 @@ function number(v,min,max,label){if(!v||v==='?')return null;if(!/^\d+$/.test(v)|
 function append(capture,current){
   const {edition,checked,clubs,method='flashscore'}=capture;
   if(!Object.hasOwn(methods,method)||!date(checked)||typeof edition!=='string'||!edition.startsWith(`${checked}-${method}-`)||Object.hasOwn(current.editions,edition))fail(`A new, dated ${Object.hasOwn(methods,method)?methods[method]:'squad'} edition is required`);
-  const premier=method==='premier-league',laliga=method==='laliga',serieA=method==='serie-a',bundesliga=method==='bundesliga',ligue1=method==='ligue-1',dutch=method==='netherlands',portugal=method==='liga-portugal';
-  const matched=serieA||bundesliga||ligue1||dutch||portugal,flashscore=!premier&&!laliga&&!matched;
+  const premier=method==='premier-league',laliga=method==='laliga',serieA=method==='serie-a',bundesliga=method==='bundesliga',ligue1=method==='ligue-1',dutch=method==='netherlands',portugal=method==='liga-portugal',superLig=method==='super-lig',ekstraklasa=method==='ekstraklasa',brasileirao=method==='brasileirao';
+  const matched=serieA||bundesliga||ligue1||dutch||portugal||superLig||ekstraklasa||brasileirao,flashscore=!premier&&!laliga&&!matched;
   if(premier&&(!date(capture.published)||capture.published>checked||!leagueNews(capture.url)||!leagueNews(capture.registration)||capture.url===capture.registration))fail('Expected dated, distinct Premier League squad and registration articles');
   if(!Array.isArray(clubs)||!clubs.length)fail('No squad captures');
   const next=structuredClone(current),batch={};
@@ -323,7 +410,7 @@ function append(capture,current){
     if(flashscore&&(!isFlashscore(c.url)||!/^\/team\/[^/]+\/[A-Za-z0-9]{8}\/(?:squad\/|results\/|standings\/)?$/.test(new URL(c.url).pathname)))fail(`${club.name}: expected a Flashscore team page`);
     if(premier&&(!c.clubId.startsWith('ENG-')||c.playerSources||c.url))fail(`${club.name}: not a supported Premier League capture`);
     if(laliga&&(!isLaLigaSquad(c.url,c.clubId)||c.playerSources))fail(`${club.name}: expected its official LaLiga squad page`);
-    if(matched&&(!(portugal?isPortugalSquad(c):dutch?isDutchSquad(c):ligue1?isLigue1Squad(c):(serieA?isSerieASquad:isBundesligaSquad)(c.url,c.matchSheet,c.matchDate,c.clubId))||c.playerSources||!date(c.matchDate)||c.matchDate>checked))fail(`${club.name}: expected its ${methods[method]} squad and dated match evidence`);
+    if(matched&&(!(portugal?isPortugalSquad(c):superLig?isSuperLigSquad(c):ekstraklasa?isEkstraklasaSquad(c):brasileirao?isBrasileiraoSquad(c):dutch?isDutchSquad(c):ligue1?isLigue1Squad(c):(serieA?isSerieASquad:isBundesligaSquad)(c.url,c.matchSheet,c.matchDate,c.clubId))||c.playerSources||!date(c.matchDate)||c.matchDate>checked))fail(`${club.name}: expected its ${methods[method]} squad and dated match evidence`);
     const source=premier?{squad:capture.url,registration:capture.registration}:matched?{squad:c.url,matchSheet:c.matchSheet}:{squad:c.url}, players=[],ids=new Set(),profileIds=new Set(),names=new Map(),shirts=new Map();
     for(const [group,role] of Object.entries(roles)){
       const body=c.groups?.[group];
@@ -361,7 +448,7 @@ function append(capture,current){
       const key=`player:${row[0]}`;
       source[key]=url;row[6].push(key);
     }
-    if(ligue1||dutch||portugal){
+    if(ligue1||dutch||portugal||superLig||ekstraklasa||brasileirao){
       source.leagueMatch=c.leagueMatch;
       if((ligue1||portugal)&&c.officialSquad)source.officialSquad=c.officialSquad;
       if(dutch&&c.details)source.details=c.details;

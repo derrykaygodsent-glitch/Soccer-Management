@@ -7,7 +7,9 @@ const quotes=require('../src/data/verified-squads.json').marketValues?.players||
 function coverage(edition=V.rosterEdition(), country=null){
   const reviews=V.editionClubs(edition);
   if(!reviews)throw Error(`Unknown roster edition: ${edition}`);
-  const scope=country?A.countries.filter(({code})=>code===country.toUpperCase()):A.countries;
+  // League membership for this save's edition, not today's baseline field.
+  const atlas=A.forEdition(edition);
+  const scope=country?atlas.countries.filter(({code})=>code===country.toUpperCase()):atlas.countries;
   if(!scope.length)throw Error(`Unknown country code: ${country}`);
   const countries=scope.map(({code,name,members})=>{
     const reviewed=[],flashscoreOnly=[],datedBaseline=[],needsSource=[],blockers=[],queue=[];

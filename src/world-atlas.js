@@ -141,6 +141,47 @@
     clubNation: Object.fromEntries(countries.flatMap(c => c.members.map(m => [m.name, c.name]))),
   };
 
+  // League membership is pinned to the same append-only edition as starting squads.
+  // Do not mutate the baseline atlas: fixture IDs depend on the old club order.
+  const lineups = /* @TOP_FLIGHT_LINEUPS@ */ null || require('./data/top-flight-lineups.json');
+  const revised = Object.entries(lineups).flatMap(([code, editions]) => editions.map(lineup => {
+    const old = universe.byCode[code], places = new Map();
+    const members = lineup.clubs.map(([name, city]) => {
+      const id = `${code}-${slug(city)}`;
+      const member = {id: `${code}-${slug(name)}`, name, home: id};
+      if (!places.has(id)) places.set(id, {id, name: city, capital: city === old.capital, club: member});
+      return member;
+    });
+    const towns = [...new Map(old.settlements.filter(p => !places.has(p.id)).map(p => [p.id, {...p, club: null}])).values()];
+    return {from: lineup.from, country: {...old, members, places: [...places.values()], towns, settlements: [...places.values(), ...towns]}};
+  }));
+  const versions = new Map(), editionAtlases = new Map();
+  function forEdition(edition) {
+    if (!edition) return universe;
+    if (editionAtlases.has(edition)) return editionAtlases.get(edition);
+    const version = g.TLWorldVersion || require('./world-version');
+    const chosen = new Map();
+    // Revisions for one country are listed oldest first. Only ancestors of the save can apply.
+    for (const revision of revised) {
+      if (version.inheritsEdition(edition, revision.from)) chosen.set(revision.country.code, revision);
+    }
+    if (!chosen.size) return universe;
+    const key = JSON.stringify([...chosen].map(([code, r]) => [code, r.from]));
+    if (!versions.has(key)) {
+      const current = countries.map(c => chosen.get(c.code)?.country || c);
+      versions.set(key, {...universe, countries: current,
+        byName: Object.fromEntries(current.map(c => [c.name, c])),
+        byCode: Object.fromEntries(current.map(c => [c.code, c])),
+        divisionSizeOf: Object.fromEntries(current.map(c => [c.name, c.members.length])),
+        clubNation: Object.fromEntries(current.flatMap(c => c.members.map(m => [m.name, c.name]))),
+      });
+    }
+    const selected = versions.get(key);
+    editionAtlases.set(edition, selected);
+    return selected;
+  }
+  universe.forEdition = forEdition;
+  universe.allCountries = [...countries, ...revised.map(r => r.country)];
   g.TLWorldAtlas = universe;
   if (typeof module !== 'undefined') module.exports = universe;
 })(typeof window === 'undefined' ? globalThis : window);
