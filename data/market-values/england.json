@@ -4,5 +4,231 @@
  "code": "GB1",
  "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1",
  "fetchedAt": "2026-12-18",
- "players": []
+ "players": [
+  {
+   "name": "Erling Haaland",
+   "club": "Manchester City",
+   "clubId": "281",
+   "playerId": "418560",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/418560",
+   "value": 220000000,
+   "raw": "€220.00M"
+  },
+  {
+   "name": "Elliot Anderson",
+   "club": "Manchester City",
+   "clubId": "281",
+   "playerId": "567576",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/567576",
+   "value": 120000000,
+   "raw": "€120.00M"
+  },
+  {
+   "name": "Morgan Rogers",
+   "club": "Chelsea FC",
+   "clubId": "631",
+   "playerId": "503743",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/503743",
+   "value": 120000000,
+   "raw": "€120.00M"
+  },
+  {
+   "name": "Enzo Fernández",
+   "club": "Manchester City",
+   "clubId": "281",
+   "playerId": "648195",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/648195",
+   "value": 120000000,
+   "raw": "€120.00M"
+  },
+  {
+   "name": "Declan Rice",
+   "club": "Arsenal FC",
+   "clubId": "11",
+   "playerId": "357662",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/357662",
+   "value": 120000000,
+   "raw": "€120.00M"
+  },
+  {
+   "name": "Rayan Cherki",
+   "club": "Manchester City",
+   "clubId": "281",
+   "playerId": "607223",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/607223",
+   "value": 110000000,
+   "raw": "€110.00M"
+  },
+  {
+   "name": "Ayyoub Bouaddi",
+   "club": "Manchester City",
+   "clubId": "281",
+   "playerId": "1097139",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1097139",
+   "value": 100000000,
+   "raw": "€100.00M"
+  },
+  {
+   "name": "Florian Wirtz",
+   "club": "Liverpool FC",
+   "clubId": "31",
+   "playerId": "598577",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/598577",
+   "value": 100000000,
+   "raw": "€100.00M"
+  },
+  {
+   "name": "Bradley Barcola",
+   "club": "Liverpool FC",
+   "clubId": "31",
+   "playerId": "708265",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/708265",
+   "value": 100000000,
+   "raw": "€100.00M"
+  },
+  {
+   "name": "Cole Palmer",
+   "club": "Chelsea FC",
+   "clubId": "631",
+   "playerId": "568177",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/568177",
+   "value": 100000000,
+   "raw": "€100.00M"
+  },
+  {
+   "name": "Moisés Caicedo",
+   "club": "Chelsea FC",
+   "clubId": "631",
+   "playerId": "687626",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/687626",
+   "value": 100000000,
+   "raw": "€100.00M"
+  },
+  {
+   "name": "João Pedro",
+   "club": "Chelsea FC",
+   "clubId": "631",
+   "playerId": "626724",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/626724",
+   "value": 100000000,
+   "raw": "€100.00M"
+  },
+  {
+   "name": "Bukayo Saka",
+   "club": "Arsenal FC",
+   "clubId": "11",
+   "playerId": "433177",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/433177",
+   "value": 100000000,
+   "raw": "€100.00M"
+  },
+  {
+   "name": "William Saliba",
+   "club": "Arsenal FC",
+   "clubId": "11",
+   "playerId": "495666",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/495666",
+   "value": 100000000,
+   "raw": "€100.00M"
+  },
+  {
+   "name": "Dominik Szoboszlai",
+   "club": "Liverpool FC",
+   "clubId": "31",
+   "playerId": "451276",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/451276",
+   "value": 100000000,
+   "raw": "€100.00M"
+  },
+  {
+   "name": "Alexander Isak",
+   "club": "Liverpool FC",
+   "clubId": "31",
+   "playerId": "349066",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/349066",
+   "value": 100000000,
+   "raw": "€100.00M"
+  },
+  {
+   "name": "Sandro Tonali",
+   "club": "Tottenham Hotspur",
+   "clubId": "148",
+   "playerId": "397033",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/397033",
+   "value": 90000000,
+   "raw": "€90.00M"
+  },
+  {
+   "name": "Junior Kroupi",
+   "club": "AFC Bournemouth",
+   "clubId": "989",
+   "playerId": "955357",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955357",
+   "value": 80000000,
+   "raw": "€80.00M"
+  },
+  {
+   "name": "Alex Scott",
+   "club": "AFC Bournemouth",
+   "clubId": "989",
+   "playerId": "855256",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/855256",
+   "value": 80000000,
+   "raw": "€80.00M"
+  },
+  {
+   "name": "Morgan Gibbs-White",
+   "club": "Nottingham Forest",
+   "clubId": "703",
+   "playerId": "429014",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/429014",
+   "value": 80000000,
+   "raw": "€80.00M"
+  },
+  {
+   "name": "Antoine Semenyo",
+   "club": "Manchester City",
+   "clubId": "281",
+   "playerId": "583255",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/583255",
+   "value": 80000000,
+   "raw": "€80.00M"
+  },
+  {
+   "name": "Martin Ødegaard",
+   "club": "Arsenal FC",
+   "clubId": "11",
+   "playerId": "316264",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/316264",
+   "value": 80000000,
+   "raw": "€80.00M"
+  },
+  {
+   "name": "Rio Ngumoha",
+   "club": "Liverpool FC",
+   "clubId": "31",
+   "playerId": "1108466",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1108466",
+   "value": 75000000,
+   "raw": "€75.00M"
+  },
+  {
+   "name": "Estêvão",
+   "club": "Chelsea FC",
+   "clubId": "631",
+   "playerId": "1056993",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1056993",
+   "value": 75000000,
+   "raw": "€75.00M"
+  },
+  {
+   "name": "Luka Vušković",
+   "club": "Brighton &amp; Hove Albion",
+   "clubId": "1237",
+   "playerId": "892160",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/892160",
+   "value": 75000000,
+   "raw": "€75.00M"
+  }
+ ]
 }
