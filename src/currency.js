@@ -67,8 +67,12 @@
   const code = (nation) => row(nation).code;
   const name = (nation) => row(nation).name;
   const rate = (nation) => row(nation).rate;
+  /* A player's value is shown as its source records it: the figure itself, in euros, with no
+     conversion into any other currency. */
+  const euro = n => `€${Math.round(Number(n) || 0).toLocaleString('en-GB')}`;
+
   const api = {
-    format, local, number, convert, symbol, code, name, rate, set, get, nationOf,
+    format, euro, local, number, convert, symbol, code, name, rate, set, get, nationOf,
     table: MONEY, nations: Object.keys(MONEY), fallback: FALLBACK, read: '25 November 2026',
   };
   g.TLCurrency = api;

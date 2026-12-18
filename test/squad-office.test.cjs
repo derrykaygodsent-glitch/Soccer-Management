@@ -143,10 +143,12 @@ test('every room the roster reaches is one click away', () => {
   }
 });
 
-test('money is written in luma and nothing is an emoji', () => {
+test('values are written as their source records them and wages stay in luma', () => {
   const html = render();
-  assert.match(html, /L228,800/);
-  assert.doesNotMatch(html, /[\u20a5\u00a5\u20ac\u00a3$]/);
+  assert.match(html, /€228,800/);
+  assert.match(html, /€1,866,600/);
+  assert.match(html, /L3,200/);
+  assert.doesNotMatch(html, /[\u20a5\u00a5\u00a3$]/);
   assert.doesNotMatch(html, /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u);
 });
 

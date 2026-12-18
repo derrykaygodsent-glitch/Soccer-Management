@@ -26,7 +26,7 @@ test('every club in the world has a full squad of people', () => {
       assert.equal(ratings.length, 16, `${club} ${r[3]}: sixteen ratings`);
       assert.ok(ratings.every(v => v >= 1 && v <= 20), `${club} ${r[3]}: ratings on the 1-20 scale`);
       const ovr = r[7 + RATINGS];
-      assert.ok(ovr === null || (ovr >= 40 && ovr <= 99), `${club} ${r[3]}: published overall ${ovr}`);
+      assert.ok(ovr === null || (ovr >= 1 && ovr <= 99), `${club} ${r[3]}: overall from attributes ${ovr}`);
     }
   }
   assert.equal(new Set(W.rows.map(r => r[0])).size, W.rows.length, 'every player id is unique');
@@ -47,8 +47,9 @@ test('the real clubs are staffed with the men the current season has at them', (
     assert.ok(club.ovr >= 40 && club.ovr <= 95, `${name}: club rating ${club.ovr}`);
   }
   const published = W.rows.filter(r => r[2] && Number.isFinite(r[7 + RATINGS]));
-  assert.ok(published.length > 3000, `the published ratings reach the squads (${published.length})`);
-  assert.ok(W.rows.filter(r => r[2] && !Number.isFinite(r[7 + RATINGS])).length > 0, 'clubs the database does not cover still exist');
+  assert.ok(published.length > 3000, `every squad carries an overall from its attributes (${published.length})`);
+  const eaClubs = new Set(Object.keys(EA.clubs).map(k => k.slice(k.indexOf(':') + 1)));
+  assert.ok(W.rows.filter(r => r[2] && !eaClubs.has(r[2])).length > 0, 'clubs the database does not cover still exist');
 });
 
 test('the old invented squads are gone from every real club', () => {

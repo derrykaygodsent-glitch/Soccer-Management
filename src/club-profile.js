@@ -11,6 +11,7 @@
   const D = () => g.TLData;
   const maximum = new Proxy({}, { get: () => 20 });
   function ability(p) {
+    if (D().overall) return D().overall(p.pos, p.attrs);
     const w = D().ROLE_WEIGHTS?.[p.pos === 'CB' ? 'DC' : p.pos];
     if (!w) return 0;
     return Math.max(0, Math.min(100, Math.round(100 * w(p.attrs || {}) / w(maximum))));

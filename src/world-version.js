@@ -42,20 +42,19 @@
   const reviewedClubs = edition => Object.keys(editionClubs(edition)||{});
   const squadReview = (s, club) => {const clubs=editionClubs(s?.rosterEdition);return clubs&&Object.hasOwn(clubs,club)?clubs[club]:null;};
 
-  // A published market value is a dated estimate, not a completed fee. Convert EUR into
-  // the game's accounting unit (GBP) once: all budgets and negotiations already use GBP.
+  // A published market value is a dated estimate, not a completed fee. The figure is kept
+  // exactly as its source records it — the same number, never converted into another currency.
   const market = reviewed.marketValues || {};
-  const poundsFromEuro = eur => Math.round(eur / (g.TLCurrency || require('./currency')).rate('France'));
   function valuation(player, data, previous, roster) {
     const ability = data.ROLE_WEIGHTS[player.pos](player.attrs);
     const id = /^m1:([^:]+):verified:([^:]+)$/.exec(player.id);
     const inlineQuotes = ['flashscore','premier-league','laliga','serie-a','bundesliga','ligue-1','netherlands','liga-portugal'].includes(roster?.method);
     const quote = inlineQuotes && id && Object.hasOwn(roster.values || {},id[2]) ? roster.values[id[2]] : null;
-    if (quote && !previous) return {value:poundsFromEuro(quote.eur), marketReference:{...quote}};
+    if (quote && !previous) return {value:quote.eur, marketReference:{...quote}};
     const price = !inlineQuotes && id && market.players?.[`${id[1]}:${id[2]}`];
     if (price && !previous) {
       const [eur, source, asOf] = price;
-      return {value:poundsFromEuro(eur), marketReference:{eur, url:market.sources[source], asOf, checked:market.checked}};
+      return {value:eur, marketReference:{eur, url:market.sources[source], asOf, checked:market.checked}};
     }
     const profile = player.club && market.profiles?.[player.home || player.nation];
     if (!profile) return {value:Math.round((ability/50)**5*100000/100)*100, marketReference:null};
@@ -67,7 +66,7 @@
     const ageFactor = player.age < 19 ? .7 : player.age > 30 ? Math.max(.45, 1 - (player.age - 30) * .1) : 1;
     const roleFactor = player.pos === 'GK' ? .85 : 1;
     const euros = Math.round(((profile.baselineEur + (ability-65)*1600)*ageFactor*roleFactor)/5000)*5000;
-    return {value:poundsFromEuro(Math.max(profile.minEur,Math.min(profile.maxEur,euros))), marketReference:null};
+    return {value:Math.max(profile.minEur,Math.min(profile.maxEur,euros)), marketReference:null};
   }
 
   /* A reviewed club is a whole roster replacement, never a merge with national-pool names.

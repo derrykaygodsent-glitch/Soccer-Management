@@ -36,6 +36,7 @@ const ATLAS = require(path.join(ROOT, 'src', 'world-atlas.js'));
 const D = require(path.join(ROOT, 'src', 'data.js'));
 
 const KEYS = ['aggression', 'composure', 'dribbling', 'freeKicks', 'handling', 'pace', 'passing', 'penalties', 'positioning', 'reflexes', 'shooting', 'stamina', 'tackling', 'throwPower', 'throwing', 'workRate'];
+const TLData = require('../src/data.js');
 const LEAGUE_COUNTRY = { eng: 'ENG', esp: 'ESP', ita: 'ITA', ger: 'GER', fra: 'FRA' };
 
 /* A league we have no results for is still a real league. Its level is an estimate, written down
@@ -341,7 +342,7 @@ for (const country of ATLAS.countries) {
     const slug = String(club.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     squad.forEach((p, i) => {
       const id = `m1:${code}-${slug}:${i + 1}`;
-      rows.push([id, country.name, club.name, p.name, p.role, p.age, p.num, ...KEYS.map(k => p.attrs[k]), p.ovr ?? null]);
+      rows.push([id, country.name, club.name, p.name, p.role, p.age, p.num, ...KEYS.map(k => p.attrs[k]), TLData.overall(p.role, p.attrs)]);
       if (p.ovr) realPlayers++; if (!real) poolPlayers++;
     });
     clubCount++;

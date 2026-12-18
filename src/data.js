@@ -279,6 +279,18 @@
     return (h >>> 0) % 1000000;
   }
 
-  global.TLData = { mulberry32, CLUBS, genSquad, seedFor, FORMATIONS, LEGACY_FORMATIONS, bestXI, roleFit, ROLE_WEIGHTS, MENTALITIES, PASSING, TEMPO, PRESS, WIDTH, LINE, defaultTactics };
+  /* A player's overall is defined by his own attributes: the role's weights against a perfect
+     20s score, on the 1-99 scale every room shows. Nothing external is copied in. */
+  function overall(pos, attrs) {
+    const w = ROLE_WEIGHTS[pos === 'CB' ? 'DC' : pos];
+    if (!w) {
+      const v = Object.values(attrs || {});
+      return Math.max(1, Math.min(99, Math.round(v.reduce((a, b) => a + b, 0) / Math.max(1, v.length) * 5)));
+    }
+    const max = new Proxy({}, { get: () => 20 });
+    return Math.max(1, Math.min(99, Math.round(100 * w(attrs || {}) / w(max))));
+  }
+
+  global.TLData = { mulberry32, CLUBS, genSquad, seedFor, FORMATIONS, LEGACY_FORMATIONS, bestXI, roleFit, ROLE_WEIGHTS, overall, MENTALITIES, PASSING, TEMPO, PRESS, WIDTH, LINE, defaultTactics };
   if (typeof module !== 'undefined' && module.exports) module.exports = global.TLData;
 })(typeof window !== 'undefined' ? window : globalThis);

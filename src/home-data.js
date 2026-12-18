@@ -110,8 +110,10 @@
   /* Money is read in the career's own country at display time; nothing stored changes. */
   const money = amount => (global.TLCurrency || require('./currency')).format(Math.round(Number(amount) || 0));
   const millions = money;
+  /* A player's value is written as its source records it — the figure itself, no conversion. */
+  const euro = amount => (global.TLCurrency || require('./currency')).euro(amount);
   const api = { start, homeId, manager, division, clubs, fixtures, homeFixtures, form, next, competition, fixtureCompetition, matchConfig, standings, positionHistory, opponentManager,
-    squad, portraitFor, leaders, finance, shortDate, calendar, leadTime, ordinal, money, millions };
+    squad, portraitFor, leaders, finance, shortDate, calendar, leadTime, ordinal, money, millions, euro };
   global.TLHomeData = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

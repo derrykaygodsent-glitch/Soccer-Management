@@ -16645,7 +16645,7 @@
         "source": "league",
         "baselineEur": 40000,
         "minEur": 10000,
-        "maxEur": 100000
+        "maxEur": 75000
       },
       "Nigeria": {
         "source": "npfl",

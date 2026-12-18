@@ -44,7 +44,9 @@
   function dyn(s, p) { try { return (g.TLDynamics || g.TLTeamDynamics).state(s, p) || {}; } catch { return {}; } }
   function mind(p) { try { return g.TLPlayerMind.read(p); } catch { return { ratings: {}, hidden: {}, traits: [] }; } }
   function ovr(p) {
-    const D = g.TLData, k = p.pos === 'CB' ? 'DC' : p.pos, w = D?.ROLE_WEIGHTS?.[k];
+    const D = g.TLData;
+    if (D?.overall) return D.overall(p.pos, p.attrs);
+    const k = p.pos === 'CB' ? 'DC' : p.pos, w = D?.ROLE_WEIGHTS?.[k];
     if (!w) return Math.round(Object.values(p.attrs || {}).reduce((a, b) => a + b, 0) / Math.max(1, Object.keys(p.attrs || {}).length) * 5);
     const max = new Proxy({}, { get: () => 20 });
     return Math.max(1, Math.min(99, Math.round((100 * w(p.attrs || {})) / w(max))));
@@ -77,8 +79,10 @@
   const fit = (v) => Math.max(0, Math.min(5, Math.round((Number(v?.fitness) || 0) / 20)));
   const posName = (pos) => g.TLScoutCentre?.names?.[pos] || pos;
   const money = (n) => (Number(n) ? W().money(n) : W().money(0));
+  /* Player values are written exactly as their source records them — no conversion. */
+  const euro = (n) => (g.TLCurrency || require('./currency')).euro(n);
   const refDate = day => day && new Date(day+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-  const refAmount = r => `€${r.eur.toLocaleString('en-GB')}`;
+  const refAmount = r => euro(r.eur);
   const valueNote = p => p.marketReference ? `${refAmount(p.marketReference)} public estimate · ${p.marketReference.asOf ? 'valued '+refDate(p.marketReference.asOf) : 'checked '+refDate(p.marketReference.checked)} · not a transfer fee` : 'In-game estimate · no published value used';
   const slug = (v) => String(v || '').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 
@@ -103,7 +107,7 @@
         ${FILTERS.map(([id, label]) => `<button type="button" data-sqd-filter="${id}" aria-pressed="${view.filter === id}">${esc(label)}</button>`).join('')}
       </nav>
       <div class="sqd-vitals">
-        <div><small title="Total of public and in-game estimates, not guaranteed transfer fees">Squad Value</small><b>${esc(money(value))}</b></div>
+        <div><small title="Total of public and in-game estimates, not guaranteed transfer fees">Squad Value</small><b>${esc(euro(value))}</b></div>
         <div><small>Wage Bill</small><b>${bill ? esc(money(bill)) : 'No wages'}</b></div>
       </div>
     </header>`;
@@ -129,7 +133,7 @@
         <td><span class="sqd-fit" data-bars="${bars}" title="Fitness ${Math.round(Number(v.fitness) || 0)}%">${'<i></i>'.repeat(5)}</span></td>
         <td><span class="sqd-mood" data-tone="${mo.tone}" title="Morale ${Number.isFinite(Number(v.mood)) ? Math.round(v.mood) + '%' : 'not recorded'}"><i data-m="${mo.mark}"></i>${esc(mo.label)}</span></td>
         <td class="sqd-term">${esc(termOf(s, p))}</td>
-        <td class="sqd-value" title="${esc(valueNote(p))}">${esc(money(p.value))}<small class="sqd-value-basis">${p.marketReference ? 'Public est.' : 'Game est.'}</small></td>
+        <td class="sqd-value" title="${esc(valueNote(p))}">${esc(euro(p.value))}<small class="sqd-value-basis">${p.marketReference ? 'Public est.' : 'Game est.'}</small></td>
       </tr>`;
     }).join('');
   }
@@ -225,7 +229,7 @@
       <div class="sqd-card-actions"><button type="button" class="sqd-btn" data-hc-open="development">Open development</button><button type="button" class="sqd-btn" data-hc-open="squadPlayer">Full player file</button></div>`;
     }
     return `<dl class="sqd-facts">
-      ${[['Personality', attitude(hidden)], ['Age', String(p.age)], ['Value', money(p.value)],
+      ${[['Personality', attitude(hidden)], ['Age', String(p.age)], ['Value', euro(p.value)],
         ['Wage', c ? money(c.wage) : 'No agreed terms'], ['Contract expires', termOf(s, p)]]
         .map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('')}
     </dl>

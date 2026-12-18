@@ -8,6 +8,8 @@
   const W = () => g.TLManagerLife || {};
   const esc = (v) => (U().esc ? U().esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const money = (n) => (W().money ? W().money(Number(n) || 0) : (g.TLCurrency||require('./currency')).format(Math.round(Number(n) || 0)));
+  /* A player's value is shown as its source records it — the figure itself, no conversion. */
+  const euro = (n) => (g.TLCurrency||require('./currency')).euro(n);
   const dayText = (d) => { try { return W().date(Number(d)); } catch { return String(d); } };
   const safe = (fn, fallback) => { try { const v = fn(); return v == null ? fallback : v; } catch { return fallback; } };
   const ordinal = (n) => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
@@ -170,7 +172,7 @@
     const p = available[0];
     if (!p) return null;
     const ovr = safe(() => g.TLClubProfile.ability(p), null);
-    return { name: p.name, pos: p.pos, club: p.club, ovr, age: p.age, fee: p.value, status: 'Available', to: 'transfers' };
+    return { name: p.name, pos: p.pos, club: p.club, ovr, age: p.age, fee: p.value, recorded: true, status: 'Available', to: 'transfers' };
   }
   function formDots(form) {
     return `<span class="whb-form">${(form || []).slice(-5).map((f) => `<i data-tone="${String(f).toLowerCase()}">${esc(f)}</i>`).join('') || '<i data-tone="n">–</i>'}</span>`;
@@ -245,7 +247,7 @@
             ${f.status ? `<span><small>Status</small><b>${esc(f.status)}</b></span>` : ''}
           </div>
           ${interested.length ? `<p class="whb-interest"><small>Interest</small><span>${interested.map((r) => crest(r.name, 'sm')).join('')}</span></p>` : ''}
-          <p class="whb-value"><small>Estimated value</small><b>${f.fee != null ? money(f.fee) : 'Unpriced'}</b></p>
+          <p class="whb-value"><small>Estimated value</small><b>${f.fee == null ? 'Unpriced' : (f.recorded ? euro(f.fee) : money(f.fee))}</b></p>
         </div>
       </div>
     </section>`;
@@ -384,7 +386,7 @@
       </section>
       <section class="whb-card whb-wide">
         ${cardHead('On the market', 'users', 'scouting')}
-        ${available.length ? `<table class="whb-table"><thead><tr><th scope="col">Player</th><th scope="col">Club</th><th scope="col">Pos</th><th scope="col">Age</th><th scope="col">Value</th></tr></thead><tbody>${available.map((p) => `<tr><th scope="row">${esc(p.name)}</th><td>${esc(p.club || 'Unattached')}</td><td>${esc(p.pos)}</td><td>${p.age}</td><td><b>${money(p.value || 0)}</b></td></tr>`).join('')}</tbody></table>` : empty('The pool is empty in this career.', 'scouting', 'Open scouting')}
+        ${available.length ? `<table class="whb-table"><thead><tr><th scope="col">Player</th><th scope="col">Club</th><th scope="col">Pos</th><th scope="col">Age</th><th scope="col">Value</th></tr></thead><tbody>${available.map((p) => `<tr><th scope="row">${esc(p.name)}</th><td>${esc(p.club || 'Unattached')}</td><td>${esc(p.pos)}</td><td>${p.age}</td><td><b>${euro(p.value || 0)}</b></td></tr>`).join('')}</tbody></table>` : empty('The pool is empty in this career.', 'scouting', 'Open scouting')}
       </section>
     </div>`;
   }

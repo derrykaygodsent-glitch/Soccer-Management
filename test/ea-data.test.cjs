@@ -103,7 +103,7 @@ test('a career is created with its own copy of the squads', () => {
   }, 'data-keeper-1');
   assert.equal(s.worldDataVersion, V.dataVersion);
   assert.ok(s.worldData && s.worldData.players.length >= 300, `frozen players ${s.worldData?.players.length}`);
-  assert.ok(s.worldData.players.every(r => r[5] === null || (r[5] >= 40 && r[5] <= 99)), 'with published ratings');
+  assert.ok(s.worldData.players.every(r => r[5] === null || (r[5] >= 1 && r[5] <= 99)), 'with overall ratings derived from attributes');
   assert.match(Version.label(s), /FC27/);
   const frozen = new Map(s.worldData.players.map(r => [r[0], r]));
   Life.activate(s);

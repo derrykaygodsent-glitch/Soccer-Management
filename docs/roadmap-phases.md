@@ -332,6 +332,39 @@ What is left:
 - [ ] Stage 0 is Phase 4 above (no 3D). Stage 1 hero scene, Stage 2 matchday atmosphere,
   Stage 3 walkable district. Each starts only when the previous one's gate is met.
 
+## Phase E — real players: overalls and values (in progress)
+
+The rule for this phase, as the player gave it: values are the figures their sources record,
+never converted into another currency ("Ghc5,000,000 is exactly same as 50000"); no local
+Ghanaian player is worth GH¢1,000,000; and a player's overall comes from his own attributes.
+The in-game generated players — their values, overalls and names — are the phase after this one.
+
+Done in this pass:
+
+- [x] `valuation()` keeps the source figure verbatim (`src/world-version.js`): a €25,000 quote
+  is stored as `25000` with its provenance in `marketReference`. The EUR→GBP step is gone;
+  fees and budgets read the same number without a currency change.
+- [x] Every value display writes the figure as recorded — squad room, world hub, transfer
+  centre, club squad and player file show `€25,000` (`currency.euro`); wages and transfer fees
+  stay money in the accounting unit.
+- [x] `TLData.overall(pos, attrs)` (`src/data.js`) is the one definition of a rating: the
+  role's weights against a perfect 20s score, on the 1–99 scale. The squad room, club profile
+  and the world pool all read it; `world-players.json` was re-rated from attributes (7,294 of
+  7,304 rows changed) and `scripts/build-world.cjs` writes it from now on — the stored
+  "published rating" is no longer consulted.
+- [x] Ghana's estimate profile stops at €75,000, under the GH¢1,000,000 ceiling (at the game's
+  rates, GH¢15.35 and €1.19 per luma, that ceiling is €77,524) — held by
+  `test/market-values.test.cjs`. A source-recorded figure above it is still kept as recorded:
+  the source wins over the estimate.
+- [x] Suite green at **849/855** (the six known failures unchanged).
+
+Left in this phase:
+
+- [ ] Real values for every reviewed league: 19 nations and ~10,000 players, of which 142
+  Transfermarkt figures and 251 inline public references exist today. Sourced league by
+  league into `marketValues.players` with source URLs and a checked date, matched to the
+  roster keys (`clubId:player-slug`), never converted.
+
 ## World rebuild · before Phase 4 (done)
 
 The crests were rejected twice before they were right, and the content they sat on was rejected
