@@ -36,8 +36,9 @@ jobs:
         run: node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues || 'england' }}"
 
       - name: Upload the captures
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: market-values
           path: .staging/market-values/
-          if-no-files-found: error
+          if-no-files-found: warn

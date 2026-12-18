@@ -132,12 +132,23 @@ async function main() {
     } catch (err) {
       failures.push(`${t.id}: ${err.message}`);
       console.error(`FAILED ${t.id}: ${err.message}`);
+      if (process.env.GITHUB_ACTIONS) console.log(`::error::market-values ${t.id}: ${String(err && err.message || err)}`);
     }
   }
   if (failures.length) {
+    fs.mkdirSync(OUT, { recursive: true });
+    fs.writeFileSync(path.join(OUT, '_failures.txt'), failures.join('\n'));
     console.error(`failures (${failures.length}):\n  ${failures.join('\n  ')}`);
     if (failures.length === targets.length) process.exitCode = 1;
   }
 }
 
-main().catch(err => { console.error(err); process.exitCode = 1; });
+main().catch(err => {
+  console.error(err);
+  try {
+    fs.mkdirSync(OUT, { recursive: true });
+    fs.writeFileSync(path.join(OUT, '_error.txt'), String(err && err.stack || err));
+  } catch {}
+  if (process.env.GITHUB_ACTIONS) console.log(`::error::market-values: ${String(err && err.message || err)}`);
+  process.exitCode = 1;
+});
