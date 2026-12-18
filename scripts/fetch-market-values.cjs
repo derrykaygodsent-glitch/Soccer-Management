@@ -49,10 +49,12 @@ function note(markdown) {
 let browserPromise = null;
 function browser() {
   if (!browserPromise) {
-    browserPromise = import('puppeteer').then(m => m.default.launch({
-      headless: true,
-      args: ['--no-sandbox', '--disable-dev-shm-usage'],
-    })).catch(() => null);
+    const race = (promise, ms) => Promise.race([promise, new Promise(resolve => setTimeout(() => resolve(null), ms))]);
+    browserPromise = import('puppeteer').then(async m => {
+      const opts = { headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'], timeout: 60000 };
+      try { return await race(m.default.launch({ ...opts, channel: 'chrome' }), 70000); }
+      catch { return await race(m.default.launch(opts), 70000); }
+    }).catch(() => null);
   }
   return browserPromise;
 }

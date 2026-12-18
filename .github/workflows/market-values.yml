@@ -36,7 +36,7 @@ jobs:
       - name: Fetch the market value lists
         run: |
           set -o pipefail
-          { npm install --no-save --no-audit --no-fund puppeteer got-scraping && node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues || 'england' }}"; } 2>&1 | tee data/market-values/_fetch-log.txt
+          { PUPPETEER_SKIP_DOWNLOAD=1 npm install --no-save --no-audit --no-fund puppeteer got-scraping && node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues || 'england' }}"; } 2>&1 | tee data/market-values/_fetch-log.txt
           echo 0 > .mv-retry
 
       - name: Diagnostics
