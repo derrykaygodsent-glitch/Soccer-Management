@@ -1,44 +1,44 @@
-node: v22.24.0  head: 9e6562454668144497ce38073b404be641addd50
+node: v22.24.0  head: d11bf7d1cb28e5346a5af33a8e8fff26cdaa27fa
 total 172
-drwxr-xr-x 2 runner runner   4096 Dec 18 19:49 .
-drwxr-xr-x 5 runner runner   4096 Dec 18 19:49 ..
--rw-r--r-- 1 runner runner     63 Dec 18 19:49 _diag.txt
--rw-r--r-- 1 runner runner    374 Dec 18 19:49 _error.txt
--rw-r--r-- 1 runner runner     46 Dec 18 19:49 _failures.txt
--rw-r--r-- 1 runner runner      0 Dec 18 19:49 _nav-probe.html
--rw-r--r-- 1 runner runner      0 Dec 18 19:49 _nav.html
--rw-r--r-- 1 runner runner 151396 Dec 18 19:49 _sample.html
--rw-r--r-- 1 runner runner    238 Dec 18 19:49 england.json
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:52 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:52 ..
+-rw-r--r-- 1 runner runner     63 Dec 18 19:53 _diag.txt
+-rw-r--r-- 1 runner runner    374 Dec 18 19:52 _error.txt
+-rw-r--r-- 1 runner runner     89 Dec 18 19:53 _failures.txt
+-rw-r--r-- 1 runner runner      0 Dec 18 19:52 _nav-probe.html
+-rw-r--r-- 1 runner runner      0 Dec 18 19:52 _nav.html
+-rw-r--r-- 1 runner runner 151396 Dec 18 19:52 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 19:52 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: 9e6562454668144497ce38073b404be641addd50
+node: v22.24.0  head: d11bf7d1cb28e5346a5af33a8e8fff26cdaa27fa
 total 172
-drwxr-xr-x 2 runner runner   4096 Dec 18 19:49 .
-drwxr-xr-x 5 runner runner   4096 Dec 18 19:49 ..
--rw-r--r-- 1 runner runner     63 Dec 18 19:49 _diag.txt
--rw-r--r-- 1 runner runner    374 Dec 18 19:49 _error.txt
--rw-r--r-- 1 runner runner     46 Dec 18 19:49 _failures.txt
--rw-r--r-- 1 runner runner      0 Dec 18 19:49 _nav-probe.html
--rw-r--r-- 1 runner runner      0 Dec 18 19:49 _nav.html
--rw-r--r-- 1 runner runner 151396 Dec 18 19:49 _sample.html
--rw-r--r-- 1 runner runner    238 Dec 18 19:49 england.json
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:52 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:52 ..
+-rw-r--r-- 1 runner runner     63 Dec 18 19:53 _diag.txt
+-rw-r--r-- 1 runner runner    374 Dec 18 19:52 _error.txt
+-rw-r--r-- 1 runner runner     89 Dec 18 19:53 _failures.txt
+-rw-r--r-- 1 runner runner      0 Dec 18 19:52 _nav-probe.html
+-rw-r--r-- 1 runner runner      0 Dec 18 19:52 _nav.html
+-rw-r--r-- 1 runner runner 151396 Dec 18 19:52 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 19:52 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: 9e6562454668144497ce38073b404be641addd50
+node: v22.24.0  head: d11bf7d1cb28e5346a5af33a8e8fff26cdaa27fa
 total 172
-drwxr-xr-x 2 runner runner   4096 Dec 18 19:49 .
-drwxr-xr-x 5 runner runner   4096 Dec 18 19:49 ..
--rw-r--r-- 1 runner runner     63 Dec 18 19:49 _diag.txt
--rw-r--r-- 1 runner runner    374 Dec 18 19:49 _error.txt
--rw-r--r-- 1 runner runner     46 Dec 18 19:49 _failures.txt
--rw-r--r-- 1 runner runner      0 Dec 18 19:49 _nav-probe.html
--rw-r--r-- 1 runner runner      0 Dec 18 19:49 _nav.html
--rw-r--r-- 1 runner runner 151396 Dec 18 19:49 _sample.html
--rw-r--r-- 1 runner runner    238 Dec 18 19:49 england.json
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:52 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:52 ..
+-rw-r--r-- 1 runner runner     63 Dec 18 19:53 _diag.txt
+-rw-r--r-- 1 runner runner    374 Dec 18 19:52 _error.txt
+-rw-r--r-- 1 runner runner     89 Dec 18 19:53 _failures.txt
+-rw-r--r-- 1 runner runner      0 Dec 18 19:52 _nav-probe.html
+-rw-r--r-- 1 runner runner      0 Dec 18 19:52 _nav.html
+-rw-r--r-- 1 runner runner 151396 Dec 18 19:52 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 19:52 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: 9e6562454668144497ce38073b404be641addd50
+node: v22.24.0  head: d11bf7d1cb28e5346a5af33a8e8fff26cdaa27fa
 total 172
-drwxr-xr-x 2 runner runner   4096 Dec 18 19:49 .
-drwxr-xr-x 5 runner runner   4096 Dec 18 19:49 ..
--rw-r--r-- 1 runner runner     63 Dec 18 19:49 _diag.txt
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:52 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:52 ..
+-rw-r--r-- 1 runner runner     63 Dec 18 19:53 _diag.txt
 -rw-r--r-- 1 runner runner    3
 == data/market-values/_error.txt
 Error: 202 challenge https://www.transfermarkt.com/navigation/wettbewerbe
@@ -47,7 +47,7 @@ Error: 202 challenge https://www.transfermarkt.com/navigation/wettbewerbe
     at async main (/home/runner/work/Soccer-Management/Soccer-Management/scripts/fetch-market-values.cjs:128:15)
 
 == data/market-values/_failures.txt
-england: slug premier-league not in navigation
+england: startseite 202 challenge https://www.transfermarkt.com/premier-league/startseite
 module loads: parseRows,euros,strip
 euros: 220000000
 nav probe: 202 0 bytes; GB1 link: false
