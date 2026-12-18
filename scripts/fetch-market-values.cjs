@@ -44,13 +44,18 @@ function note(markdown) {
   if (f) { try { fs.appendFileSync(f, markdown + '\n'); } catch {} }
 }
 
-/* got-scraping impersonates a real Chrome handshake, which transfermarkt's bot rules accept;
-   plain fetch is kept as a fallback where the package is not installed. */
-let gotScraping = null;
-try { ({ gotScraping } = require('got-scraping')); } catch {}
+/* got-scraping impersonates a real Chrome handshake, which transfermarkt's bot rules accept.
+   The package is ESM-only, so it is imported lazily; plain fetch is the fallback. */
+let gotScrapingPromise = null;
+function loadGotScraping() {
+  if (!gotScrapingPromise) gotScrapingPromise = import('got-scraping').then(m => m.gotScraping).catch(() => null);
+  return gotScrapingPromise;
+}
 
 async function httpGet(url) {
-  if (gotScraping) {
+  const imp = await loadGotScraping();
+  if (imp) {
+    const gotScraping = imp;
     const res = await gotScraping({ url, timeout: { request: 30000 } });
     return { status: res.statusCode, text: res.body };
   }
@@ -140,20 +145,25 @@ async function main() {
   if (!targets.length) throw Error('no targets matched: ' + want.join(','));
   fs.mkdirSync(OUT, { recursive: true });
 
-  /* Each league's own startseite states its competition code; the navigation path is
-     challenge-prone, so it is not used. */
+  /* Codes come from the navigation index; a league's own startseite is the fallback. */
   const failures = [];
+  let nav = '';
+  try { nav = await get('https://www.transfermarkt.com/navigation/wettbewerbe'); } catch {}
+  const codes = new Map();
+  for (const m of nav.matchAll(new RegExp('/([a-z0-9-]+)/startseite/wettbewerb/([A-Z0-9]+)', 'g'))) if (!codes.has(m[1])) codes.set(m[1], m[2]);
   for (const t of targets) {
-    let code = null;
-    try {
-      const page = await get('https://www.transfermarkt.com/' + t.slug + '/startseite');
-      const m = new RegExp('/startseite/wettbewerb/([A-Z0-9]+)').exec(page);
-      if (m) code = m[1];
-    } catch (err) {
-      failures.push(t.id + ': startseite ' + (err && err.message || err));
-      continue;
+    let code = codes.get(t.slug) || null;
+    if (!code) {
+      try {
+        const page = await get('https://www.transfermarkt.com/' + t.slug + '/startseite');
+        const m = new RegExp('/startseite/wettbewerb/([A-Z0-9]+)').exec(page);
+        if (m) code = m[1];
+      } catch (err) {
+        failures.push(t.id + ': startseite ' + (err && err.message || err));
+        continue;
+      }
     }
-    if (!code) { failures.push(t.id + ': slug ' + t.slug + ' has no competition code on its startseite'); continue; }
+    if (!code) { failures.push(t.id + ': slug ' + t.slug + ' not in navigation'); continue; }
     const source = 'https://www.transfermarkt.com/' + t.slug + '/marktwerte/wettbewerb/' + code + '/pos//detailpos/0/altersklasse/alle/plus/1';
     try {
       const players = [];
