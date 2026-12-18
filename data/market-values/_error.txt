@@ -1,0 +1,4 @@
+Error: 202 challenge https://www.transfermarkt.com/navigation/wettbewerbe
+    at get (/home/runner/work/Soccer-Management/Soccer-Management/scripts/fetch-market-values.cjs:75:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async main (/home/runner/work/Soccer-Management/Soccer-Management/scripts/fetch-market-values.cjs:128:15)
