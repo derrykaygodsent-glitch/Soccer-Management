@@ -16,7 +16,7 @@ on:
         default: 'all'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: market-values
@@ -35,10 +35,15 @@ jobs:
       - name: Fetch the market value lists
         run: node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues || 'england' }}"
 
-      - name: Upload the captures
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: market-values
-          path: .staging/market-values/
-          if-no-files-found: warn
+      - name: Commit the captures
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/market-values; then
+            echo "no new captures"
+            exit 0
+          fi
+          git config user.name "touchline-data"
+          git config user.email "data@touchline.invalid"
+          git add data/market-values
+          git commit -m "Market values: capture from transfermarkt"
+          git push

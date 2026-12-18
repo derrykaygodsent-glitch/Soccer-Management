@@ -10,7 +10,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
-const OUT = path.join(__dirname, '..', '.staging', 'market-values');
+const OUT = path.join(__dirname, '..', 'data', 'market-values');
+
+/* The run page is the only channel back from a runner: write progress where it can be read. */
+function note(markdown) {
+  console.log(markdown);
+  const f = process.env.GITHUB_STEP_SUMMARY;
+  if (f) { try { fs.appendFileSync(f, markdown + '\n'); } catch {} }
+}
 const DELAY_MS = 900;
 
 /* The reviewed leagues, keyed by the slug every transfermarkt URL carries. */
@@ -100,6 +107,7 @@ async function main() {
   fs.mkdirSync(OUT, { recursive: true });
 
   /* Resolve each slug to its competition code from transfermarkt's own navigation. */
+  note(`## market-values: ${targets.map(t => t.id).join(', ')}`);
   const nav = await get('https://www.transfermarkt.com/navigation/wettbewerbe');
   const codes = new Map();
   for (const m of nav.matchAll(/href="\/([^"/]+)\/startseite\/wettbewerb\/([A-Z0-9]+)"/g)) codes.set(m[1], m[2]);
@@ -128,7 +136,7 @@ async function main() {
       }
       const out = { league: t.id, slug: t.slug, code, source, fetchedAt: new Date().toISOString().slice(0, 10), players };
       fs.writeFileSync(path.join(OUT, `${t.id}.json`), JSON.stringify(out, null, 1));
-      console.log(`${t.id}: ${players.length} players · sample values ${rawSamples.join(' | ')} · first ${players.slice(0, 3).map(p => `${p.club} ${p.name} €${p.value}`).join(' ; ')}`);
+      note(`- **${t.id}**: ${players.length} players · values ${rawSamples.join(', ')} · first: ${players.slice(0, 3).map(p => `${p.club} — ${p.name} — €${p.value}`).join(' | ')}`);
     } catch (err) {
       failures.push(`${t.id}: ${err.message}`);
       console.error(`FAILED ${t.id}: ${err.message}`);
@@ -145,10 +153,11 @@ async function main() {
 
 main().catch(err => {
   console.error(err);
+  const dump = [String(err && err.stack || err), err && err.cause ? 'cause: ' + String(err.cause.stack || err.cause) : ''].join('\n');
   try {
     fs.mkdirSync(OUT, { recursive: true });
-    fs.writeFileSync(path.join(OUT, '_error.txt'), String(err && err.stack || err));
+    fs.writeFileSync(path.join(OUT, '_error.txt'), dump);
   } catch {}
-  if (process.env.GITHUB_ACTIONS) console.log(`::error::market-values: ${String(err && err.message || err)}`);
+  note(`## market-values failed\n\n\u0060\u0060\u0060\n${dump}\n\u0060\u0060\u0060`);
   process.exitCode = 1;
 });
