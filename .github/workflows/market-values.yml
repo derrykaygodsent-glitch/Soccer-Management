@@ -33,7 +33,9 @@ jobs:
           node-version: '22'
 
       - name: Fetch the market value lists
-        run: node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues || 'england' }}"
+        run: |
+          npm install --no-save --no-audit --no-fund got-scraping
+          node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues || 'england' }}"
 
       - name: Diagnostics
         if: always()

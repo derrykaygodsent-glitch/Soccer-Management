@@ -44,32 +44,47 @@ function note(markdown) {
   if (f) { try { fs.appendFileSync(f, markdown + '\n'); } catch {} }
 }
 
-async function get(url, tries = 5) {
-  const headers = {
-    'user-agent': UA,
-    'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-    'accept-language': 'en-GB,en;q=0.9',
-  };
+/* got-scraping impersonates a real Chrome handshake, which transfermarkt's bot rules accept;
+   plain fetch is kept as a fallback where the package is not installed. */
+let gotScraping = null;
+try { ({ gotScraping } = require('got-scraping')); } catch {}
+
+async function httpGet(url) {
+  if (gotScraping) {
+    const res = await gotScraping({ url, timeout: { request: 30000 } });
+    return { status: res.statusCode, text: res.body };
+  }
+  const res = await fetch(url, {
+    headers: {
+      'user-agent': UA,
+      'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      'accept-language': 'en-GB,en;q=0.9',
+    },
+    redirect: 'follow',
+  });
+  return { status: res.status, text: await res.text() };
+}
+
+async function get(url, tries = 6) {
   const challenge = (status, text) => status === 202 || (status === 200 && text.length < 500);
   let lastStatus = 0;
   let wasChallenge = false;
   for (let attempt = 1; attempt <= tries; attempt++) {
-    const res = await fetch(url, { headers, redirect: 'follow' });
-    const text = await res.text();
-    lastStatus = res.status;
-    wasChallenge = challenge(res.status, text);
-    if (res.ok && !wasChallenge) return text;
-    const retryable = wasChallenge || res.status === 429 || res.status >= 500;
-    if (retryable && attempt < tries) { await sleep(3000 * attempt); continue; }
+    let status = 0, text = '';
+    try { ({ status, text } = await httpGet(url)); } catch (err) { lastStatus = 0; wasChallenge = true; }
+    lastStatus = status || lastStatus;
+    wasChallenge = status ? challenge(status, text) : true;
+    if (status >= 200 && status < 300 && !wasChallenge) return text;
+    const retryable = wasChallenge || status === 429 || status >= 500;
+    if (retryable && attempt < tries) { await sleep(4000 * attempt); continue; }
     break;
   }
   /* Last resort: the .co.uk mirror carries the same pages under different bot rules. */
   const alt = url.replace('www.transfermarkt.com', 'www.transfermarkt.co.uk');
   if (wasChallenge && alt !== url) {
     try {
-      const res = await fetch(alt, { headers, redirect: 'follow' });
-      const text = await res.text();
-      if (res.ok && !challenge(res.status, text)) return text;
+      const res = await httpGet(alt);
+      if (res.status >= 200 && res.status < 300 && !challenge(res.status, res.text)) return res.text;
     } catch {}
   }
   throw Error(lastStatus + (wasChallenge ? ' challenge' : '') + ' ' + url);
