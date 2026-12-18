@@ -113,6 +113,7 @@ async function main() {
   for (const t of targets) {
     let code = codes.get(t.slug);
     if (!code) {
+      try { fs.writeFileSync(path.join(OUT, '_nav.html'), nav); } catch {}
       /* The navigation can lag a rename: the league's own page states its code. */
       try {
         const page = await get('https://www.transfermarkt.com/' + t.slug + '/startseite');
