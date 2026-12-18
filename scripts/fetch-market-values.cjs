@@ -153,11 +153,11 @@ async function main() {
 
 main().catch(err => {
   console.error(err);
-  const dump = [String(err && err.stack || err), err && err.cause ? 'cause: ' + String(err.cause.stack || err.cause) : ''].join('\n');
+  const dump = [String(err && err.stack || err), err && err.cause ? 'cause: ' + String(err.cause.stack || err.cause) : ''].join(String.fromCharCode(10));
   try {
     fs.mkdirSync(OUT, { recursive: true });
     fs.writeFileSync(path.join(OUT, '_error.txt'), dump);
   } catch {}
-  note(`## market-values failed\n\n\u0060\u0060\u0060\n${dump}\n\u0060\u0060\u0060`);
+  note('## market-values failed' + String.fromCharCode(10) + String.fromCharCode(10) + dump);
   process.exitCode = 1;
 });

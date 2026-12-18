@@ -36,6 +36,7 @@ jobs:
         run: node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues || 'england' }}"
 
       - name: Commit the captures
+        if: always()
         run: |
           set -euo pipefail
           if git diff --quiet -- data/market-values; then
