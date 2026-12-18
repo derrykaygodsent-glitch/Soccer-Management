@@ -35,6 +35,16 @@ jobs:
       - name: Fetch the market value lists
         run: node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues || 'england' }}"
 
+      - name: Diagnostics
+        if: always()
+        run: |
+          {
+            echo "node: $(node -v)  head: $(git rev-parse HEAD)"
+            ls -la data/market-values/ || true
+            for f in data/market-values/_*.txt; do [ -e "$f" ] || continue; echo "== $f"; head -c 1500 "$f"; echo; done
+            node -e "const m=require('./scripts/fetch-market-values.cjs'); console.log('module loads:', Object.keys(m).join(',')); console.log('euros:', m.euros('€220.00m'));"
+          } > data/market-values/_diag.txt 2>&1 || true
+
       - name: Commit the captures
         if: always()
         run: |
