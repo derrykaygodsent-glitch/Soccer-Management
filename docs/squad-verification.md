@@ -156,3 +156,29 @@ The 435-player closeout adds four dated Transfermarkt estimates (Lazar Carević,
 The September 4 club announcements confirm Leo Shahar's loan from Newcastle to Arouca and Matheus França's loan from Crystal Palace to Alverca. The latter uses an exact prior spelling (`Matheus Franca`) from the earlier catalogue. Exact baseline ID corrections include Toni Borevković's return to Vitória and players wrongly duplicated under the Brazilian Vitória. Namesakes such as the two Pedro Santos players at Famalicão and Arouca and the two Mohamed Kaba players at Lecce and Gil Vicente are not merged. None of these changes rewrite earlier editions or saved careers.
 
 Run `node --test test/squad-coverage.test.cjs` to replay the append and verify career pins, or `node scripts/squad-coverage.cjs --country=POR --queue` to check the queue. Global coverage is **196/378 updated, 48 documented blockers, and 134 unchecked** after this release.
+
+### Turkey — closeout (25 November 2026)
+
+`2026-11-25-super-lig-01` through `-04` append all 18 Süper Lig clubs: Galatasaray, Trabzonspor, Beşiktaş, Amed SF, Fenerbahçe, Kasımpaşa, Kocaelispor, Başakşehir, Rizespor, Göztepe, Konyaspor, Eyüpspor, Alanyaspor, Samsunspor, Gaziantep FK, Gençlerbirliği, Çorum FK and Erzurumspor FK — 598 listed players for season 2026/27.
+
+Each club is pinned to its WorldFootball 2026/27 squad list, a dated WorldFootball match report (21–22 November 2026) and the TFF week 12 fixture page as the league check. These are listed-player snapshots, not registration exports; unresolved shirts stay blank. Replay with `node scripts/import-flashscore-squads.cjs data/league-squads/2026-11-25-super-lig-01.json` (through `-04`). Global coverage after this release: **214/378 updated, 48 documented blockers, and 116 unchecked**.
+
+### Poland — closeout (25 November 2026)
+
+`2026-11-25-ekstraklasa-01` appends all 18 Ekstraklasa clubs: Lech Poznań, Legia Warsaw, Raków Częstochowa, Pogoń Szczecin, Jagiellonia Białystok, Górnik Zabrze, Wisła Kraków, Cracovia, Zagłębie Lubin, Piast Gliwice, Widzew Łódź, Motor Lublin, Radomiak Radom, Korona Kielce, Śląsk Wrocław, Wieczysta Kraków, GKS Katowice and Wisła Płock — 565 listed players for season 2026/27.
+
+Clubs are pinned to their WorldFootball 2026/27 squad lists, dated match reports of 22 November 2026, and the WorldFootball matchday 15 standings page. Listed players, not registrations. Replay with `node scripts/import-flashscore-squads.cjs data/league-squads/2026-11-25-ekstraklasa-01.json`. Global coverage after this release: **232/378 updated, 48 documented blockers, and 98 unchecked**.
+
+### Brazil — closeout (25 November 2026)
+
+`2026-11-25-brasileirao-01` through `-03` append all 20 Série A clubs: Flamengo, Palmeiras, Corinthians, São Paulo, Fluminense, Botafogo, Grêmio, Internacional, Cruzeiro, Atlético Mineiro, Bahia, Mirassol, Vasco da Gama, Santos, Red Bull Bragantino, Athletico Paranaense, Chapecoense, Coritiba, Remo and Vitória — 808 listed players for season 2026 across the three editions (5/8/7 clubs).
+
+Squads come from the FotMob 2026 season squad pages, each club pinned to its round 36 CBF match sheet (21–25 November 2026) and the round 36 CBF fixture article. Ages are FotMob ages at capture; duplicated shirt numbers are blank on every affected player. Club display names follow the top-flight lineup overlay, and no public value references accompany the batch — all figures are in-game estimates. Replay with `node scripts/import-flashscore-squads.cjs data/league-squads/2026-11-25-brasileirao-01.json` (through `-03`). Global coverage after this release: **252/378 updated, 48 documented blockers, and 78 unchecked**.
+
+### Argentina — closeout (25 November 2026)
+
+`2026-11-25-liga-profesional-01` through `-03` complete the Argentine atlas: River Plate (38), Boca Juniors (40), Racing Club (38), Independiente (35), San Lorenzo (41), Vélez Sarsfield (32), Estudiantes (50), Gimnasia La Plata (40), Huracán (29), Lanús (45), Banfield (35), Talleres (35), Belgrano (32), Newell's Old Boys (40), Rosario Central (37), Colón (29), Unión (35), Argentinos Juniors (33), Defensa y Justicia (36) and Godoy Cruz (38) — 738 listed players for season 2026, split 7/7/6 clubs across the three editions.
+
+Nineteen squads come from their FotMob 2026 season squad pages. Colón comes from its [ESPN squad page](https://www.espn.com/soccer/team/squad/_/id/7) instead: FotMob's Colón squad route redirects to the team overview, so one documented source fallback was used rather than a second provider pass. Every club is pinned to a dated FotMob match (23 July – 23 November 2026) as match evidence plus the Liga Profesional [octavos fixture article](https://www.ligaprofesional.ar/notas/primera/2026/11/25/agenda-de-los-octavos-de-final-2/) (25 November 2026) as the league check. Ages are ages at capture — Rosario Central's Lautaro Osorio has no FotMob age, so his 18 comes from his 1 September 2008 date of birth. Duplicate shirt numbers are blank on every affected player (eight clubs). Three Colón rows without age or nationality (Máximo Ingravidi, Jerónimo Buosi, Valentino Albornoz) stay out of the 29-player capture. All values are in-game estimates.
+
+No Argentine top-flight lineup overlay was added: 18 of the 20 atlas clubs are in the real 2026 top flight, Colón and Godoy Cruz play in the Nacional, and 12 real top-flight clubs have no atlas slot — overlays only swap existing slots one-for-one. Club display names therefore follow the baseline atlas. These are listed-player snapshots, not registration exports. Replay with `node scripts/import-flashscore-squads.cjs data/league-squads/2026-11-25-liga-profesional-01.json` (through `-03`), and check the queue with `node scripts/squad-coverage.cjs --country=ARG`. Global coverage after this release: **272/378 updated, 48 documented blockers, and 58 unchecked**; Colombia is next in the country queue.
