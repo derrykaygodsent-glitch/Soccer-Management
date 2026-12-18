@@ -1,46 +1,46 @@
-node: v22.24.0  head: 77a3c4bc8c25dcb6a70bc83f800db675db381df2
-total 176
-drwxr-xr-x 2 runner runner   4096 Dec 18 20:14 .
-drwxr-xr-x 5 runner runner   4096 Dec 18 20:14 ..
--rw-r--r-- 1 runner runner     63 Dec 18 20:19 _diag.txt
--rw-r--r-- 1 runner runner    374 Dec 18 20:14 _error.txt
--rw-r--r-- 1 runner runner     46 Dec 18 20:19 _failures.txt
--rw-r--r-- 1 runner runner   2042 Dec 18 20:19 _fetch-log.txt
--rw-r--r-- 1 runner runner      0 Dec 18 20:14 _nav-probe.html
--rw-r--r-- 1 runner runner      0 Dec 18 20:14 _nav.html
--rw-r--r-- 1 runner runner 151396 Dec 18 20:14 _sample.html
--rw-r--r-- 1 runner runner    238 Dec 18 20:14 england.json
+node: v22.24.0  head: 6cb4ef4cef8d8725d69b84b99f74c125c5f0515f
+total 180
+drwxr-xr-x 2 runner runner   4096 Dec 18 20:24 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 20:24 ..
+-rw-r--r-- 1 runner runner   2411 Dec 18 20:26 _challenge.html
+-rw-r--r-- 1 runner runner     63 Dec 18 20:29 _diag.txt
+-rw-r--r-- 1 runner runner    374 Dec 18 20:24 _error.txt
+-rw-r--r-- 1 runner runner     89 Dec 18 20:29 _failures.txt
+-rw-r--r-- 1 runner runner   2292 Dec 18 20:29 _fetch-log.txt
+-rw-r--r-- 1 runner runner      0 Dec 18 20:24 _nav-probe.html
+-rw-r--r-- 1 runner runner      0 Dec 18 20:24 _nav.html
+-rw-r--r-- 1 runner runner 151396 Dec 18 20:24 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 20:24 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: 77a3c4bc8c25dcb6a70bc83f800db675db381df2
-total 176
-drwxr-xr-x 2 runner runner   4096 Dec 18 20:14 .
-drwxr-xr-x 5 runner runner   4096 Dec 18 20:14 ..
--rw-r--r-- 1 runner runner     63 Dec 18 20:19 _diag.txt
--rw-r--r-- 1 runner runner    374 Dec 18 20:14 _error.txt
--rw-r--r-- 1 runner runner     46 Dec 18 20:19 _failures.txt
--rw-r--r-- 1 runner runner   2042 Dec 18 20:19 _fetch-log.txt
--rw-r--r-- 1 runner runner      0 Dec 18 20:14 _nav-probe.html
--rw-r--r-- 1 runner runner      0 Dec 18 20:14 _nav.html
--rw-r--r-- 1 runner runner 151396 Dec 18 20:14 _sample.html
--rw-r--r-- 1 runner runner    238 Dec 18 20:14 england.json
+node: v22.24.0  head: 6cb4ef4cef8d8725d69b84b99f74c125c5f0515f
+total 180
+drwxr-xr-x 2 runner runner   4096 Dec 18 20:24 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 20:24 ..
+-rw-r--r-- 1 runner runner   2411 Dec 18 20:26 _challenge.html
+-rw-r--r-- 1 runner runner     63 Dec 18 20:29 _diag.txt
+-rw-r--r-- 1 runner runner    374 Dec 18 20:24 _error.txt
+-rw-r--r-- 1 runner runner     89 Dec 18 20:29 _failures.txt
+-rw-r--r-- 1 runner runner   2292 Dec 18 20:29 _fetch-log.txt
+-rw-r--r-- 1 runner runner      0 Dec 18 20:24 _nav-probe.html
+-rw-r--r-- 1 runner runner      0 Dec 18 20:24 _nav.html
+-rw-r--r-- 1 runner runner 151396 Dec 18 20:24 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 20:24 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: 77a3c4bc8c25dcb6a70bc83f800db675db381df2
-total 176
-drwxr-xr-x 2 runner runner   4096 Dec 18 20:14 .
-drwxr-xr-x 5 runner runner   4096 Dec 18 20:14 ..
--rw-r--r-- 1 runner runner     63 Dec 18 20:19 _diag.txt
--rw-r--r-- 1 runner runner    374 Dec 18 20:14 _error.txt
--rw-r--r-- 1 runner runner     46 Dec 18 20:19 _failures.txt
--rw-r--r-- 1 runner runner   2042 Dec 18 20:19 _fetch-log.txt
--rw-r--r-- 1 runner runner      0 Dec 18 20:14 _nav-probe.html
--rw-r--r-- 1 runner runner      0 Dec 18 20:14 _nav.html
--rw-r--r-- 1 runner runner 151396 Dec 18 20:14 _sample.html
--rw-r--r-- 1 runner runner    238 Dec 18 20:14 england.json
+node: v22.24.0  head: 6cb4ef4cef8d8725d69b84b99f74c125c5f0515f
+total 180
+drwxr-xr-x 2 runner runner   4096 Dec 18 20:24 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 20:24 ..
+-rw-r--r-- 1 runner runner   2411 Dec 18 20:26 _challenge.html
+-rw-r--r-- 1 runner runner     63 Dec 18 20:29 _diag.txt
+-rw-r--r-- 1 runner runner    374 Dec 18 20:24 _error.txt
+-rw-r--r-- 1 runner runner     89 Dec 18 20:29 _failures.txt
+-rw-r--r-- 1 runner runner   2292 Dec 18 20:29 _fetch-log.txt
+-rw-r--r-- 1 runner runner      0 Dec 18 20:24 _nav-probe.html
+-rw-r--r-- 1 runner runner      0 Dec 18 20:24 _nav.html
+-rw-r--r-- 1 runner runner 151396 Dec 18 20:24 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 20:24 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: 77a3c4bc8c25dcb6a70bc83f800db675db381df2
-total 176
-drwxr-xr-x 2 runner runner   4096 Dec 18 20:14 .
-drwxr-xr-x 5 r
+node: v22.
 == data/market-values/_error.txt
 Error: 202 challenge https://www.transfermarkt.com/navigation/wettbewerbe
     at get (/home/runner/work/Soccer-Management/Soccer-Management/scripts/fetch-market-values.cjs:75:9)
@@ -48,7 +48,7 @@ Error: 202 challenge https://www.transfermarkt.com/navigation/wettbewerbe
     at async main (/home/runner/work/Soccer-Management/Soccer-Management/scripts/fetch-market-values.cjs:128:15)
 
 == data/market-values/_failures.txt
-england: slug premier-league not in navigation
+england: startseite 202 challenge https://www.transfermarkt.com/premier-league/startseite
 == data/market-values/_fetch-log.txt
 npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
 
@@ -62,16 +62,16 @@ added 50 packages in 2s
 [get] direct 7 202 2411 https://www.transfermarkt.com/navigation/wettbewerbe
 [get] direct 8 202 2411 https://www.transfermarkt.com/navigation/wettbewerbe
 [get] fallback 202 2411 https://www.transfermarkt.co.uk/navigation/wettbewerbe
-[get] fallback 522 7263 https://api.allorigins.win/raw?url=https%3A%2F%2Fwww.transfermarkt.com%2Fnavigat
-[get] fallback 521 7000 https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fwww.transfermarkt.com%2Fna
+[get] fallback 500 579 https://api.allorigins.win/raw?url=https%3A%2F%2Fwww.transfermarkt.com%2Fnavigat
+[get] fallback 521 6992 https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fwww.transfermarkt.com%2Fna
 [get] fallback 401 81 https://corsproxy.io/?url=https%3A%2F%2Fwww.transfermarkt.com%2Fnavigation%2Fwet
 [get] direct 1 202 2411 https://www.transfermarkt.com/premier-league/startseite
 [get] direct 2 202 2411 https://www.transfermarkt.com/premier-league/startseite
 [get] direct 3 202 2411 https://www.transfermarkt.com/premier-league/startseite
 [get] direct 4 202 2411 https://www.transfermarkt.com/premier-league/startseite
-[get] direct 5 202 2411 h
+[get] direct 5 202 2411 ht
 module loads: parseRows,euros,strip
 euros: 220000000
 got-scraping: installed
 nav probe: 202 0 bytes; GB1 link: false
-nav headers: {"access-control-allow-methods":"OPTIONS,GET,POST","access-control-allow-origin":"*","access-control-expose-headers":"x-amzn-waf-action","access-control-max-age":"86400","cache-control":"no-store, max-age=0","connection":"keep-alive","content-length":"0","content-type":"text/html; charset=UTF-8","date":"Fri, 18 Dec 2026 20:19:33 GMT","server":"CloudFront","via":"1.1 13357dc985ff27b48a6482ec19082362.cloudfront.net (CloudFront)","x-amz-cf-id":"WL6TrTVjyy0u0ytYv-5Axe_2oDvvaZ4WsNNZoZTsb1kV9GYLP2albQ==","x-amz-cf-pop":"ORD56-P5","x-amzn-waf-action":"challenge","x-cache":"Error from cloudfront"}
+nav headers: {"access-control-allow-methods":"OPTIONS,GET,POST","access-control-allow-origin":"*","access-control-expose-headers":"x-amzn-waf-action","access-control-max-age":"86400","cache-control":"no-store, max-age=0","connection":"keep-alive","content-length":"0","content-type":"text/html; charset=UTF-8","date":"Fri, 18 Dec 2026 20:29:18 GMT","server":"CloudFront","via":"1.1 4e65e40699a5e85cdc5b08cf225325c4.cloudfront.net (CloudFront)","x-amz-cf-id":"VDB8Uni5ffdRqNje-6vwHDZDeYR3wvS_WFeLZ2KP-ieP7DRKnyepyQ==","x-amz-cf-pop":"IAD61-P13","x-amzn-waf-action":"challenge","x-cache":"Error from cloudfront"}
