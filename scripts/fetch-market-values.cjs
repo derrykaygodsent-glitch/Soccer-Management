@@ -71,7 +71,8 @@ async function httpGet(url) {
 }
 
 async function get(url, tries = 8) {
-  const challenge = (status, text) => status === 202 || (status === 200 && text.length < 500);
+  const challenge = (status, text) => status === 202 || (status === 200 && text.length < 10000);
+  let challengeSaved = false;
   const log = (...a) => { if (process.env.MV_VERBOSE || process.env.GITHUB_ACTIONS) console.log('[get]', ...a); };
   let lastStatus = 0;
   let wasChallenge = false;
@@ -82,6 +83,10 @@ async function get(url, tries = 8) {
     wasChallenge = status ? challenge(status, text) : true;
     if (status >= 200 && status < 300 && !wasChallenge) { log('direct ok', status, text.length, url); return text; }
     log('direct', attempt, status, text.length, url);
+    if (wasChallenge && !challengeSaved) {
+      challengeSaved = true;
+      try { fs.writeFileSync(path.join(OUT, '_challenge.html'), text); } catch {}
+    }
     const retryable = wasChallenge || status === 429 || status >= 500;
     if (retryable && attempt < tries) { await sleep(5000 * attempt); continue; }
     break;

@@ -8,6 +8,7 @@ on:
     paths:
       - 'scripts/fetch-market-values.cjs'
       - '.github/workflows/market-values.yml'
+      - '.mv-retry'
   workflow_dispatch:
     inputs:
       leagues:
@@ -36,6 +37,7 @@ jobs:
         run: |
           set -o pipefail
           { npm install --no-save --no-audit --no-fund got-scraping && node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues || 'england' }}"; } 2>&1 | tee data/market-values/_fetch-log.txt
+          echo 0 > .mv-retry
 
       - name: Diagnostics
         if: always()
@@ -48,6 +50,18 @@ jobs:
             node -e "import('got-scraping').then(()=>console.log('got-scraping: installed')).catch(e=>console.log('got-scraping: MISSING',e.message))"
             node -e "fetch('https://www.transfermarkt.com/navigation/wettbewerbe',{headers:{'user-agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'}}).then(async r=>{const t=await r.text();console.log('nav probe:',r.status,t.length,'bytes; GB1 link:',t.includes('wettbewerb/GB1'));console.log('nav headers:',JSON.stringify(Object.fromEntries(r.headers)));require('fs').writeFileSync('data/market-values/_nav-probe.html',t)}).catch(e=>console.log('nav probe failed:',e.message))"
           } > data/market-values/_diag.txt 2>&1 || true
+
+      - name: Retry on a fresh runner IP
+        if: failure()
+        run: |
+          n=$(cat .mv-retry 2>/dev/null || echo 0)
+          if [ "$n" -ge 6 ]; then echo "retries exhausted ($n)"; exit 0; fi
+          echo $((n+1)) > .mv-retry
+          git config user.name "touchline-data"
+          git config user.email "data@touchline.invalid"
+          git add .mv-retry
+          git commit -m "market-values: retry $((n+1)) on a new runner IP"
+          git push || { git pull --rebase origin "$GITHUB_REF_NAME" && git push; }
 
       - name: Commit the captures
         if: always()
