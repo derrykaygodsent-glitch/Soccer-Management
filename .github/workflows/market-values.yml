@@ -36,7 +36,7 @@ jobs:
       - name: Fetch the market value lists
         run: |
           set -o pipefail
-          { npm install --no-save --no-audit --no-fund got-scraping && node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues || 'england' }}"; } 2>&1 | tee data/market-values/_fetch-log.txt
+          { npm install --no-save --no-audit --no-fund puppeteer got-scraping && node scripts/fetch-market-values.cjs "${{ github.event.inputs.leagues || 'england' }}"; } 2>&1 | tee data/market-values/_fetch-log.txt
           echo 0 > .mv-retry
 
       - name: Diagnostics
@@ -47,7 +47,7 @@ jobs:
             ls -la data/market-values/ || true
             for f in data/market-values/_*.txt; do [ -e "$f" ] || continue; echo "== $f"; head -c 1500 "$f"; echo; done
             node -e "const m=require('./scripts/fetch-market-values.cjs'); console.log('module loads:', Object.keys(m).join(',')); console.log('euros:', m.euros('€220.00m'));"
-            node -e "import('got-scraping').then(()=>console.log('got-scraping: installed')).catch(e=>console.log('got-scraping: MISSING',e.message))"
+            node -e "Promise.all([import('puppeteer').then(()=>'puppeteer: ok').catch(e=>'puppeteer: MISSING'), import('got-scraping').then(()=>'got-scraping: ok').catch(e=>'got-scraping: MISSING')]).then(a=>console.log(a.join('; ')))"
             node -e "fetch('https://www.transfermarkt.com/navigation/wettbewerbe',{headers:{'user-agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'}}).then(async r=>{const t=await r.text();console.log('nav probe:',r.status,t.length,'bytes; GB1 link:',t.includes('wettbewerb/GB1'));console.log('nav headers:',JSON.stringify(Object.fromEntries(r.headers)));require('fs').writeFileSync('data/market-values/_nav-probe.html',t)}).catch(e=>console.log('nav probe failed:',e.message))"
           } > data/market-values/_diag.txt 2>&1 || true
 

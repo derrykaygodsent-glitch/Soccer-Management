@@ -44,6 +44,39 @@ function note(markdown) {
   if (f) { try { fs.appendFileSync(f, markdown + '\n'); } catch {} }
 }
 
+/* The WAF serves a JavaScript challenge: a real browser solves it and keeps the clearance
+   cookie, so puppeteer is the primary fetcher. got-scraping and plain fetch are fallbacks. */
+let browserPromise = null;
+function browser() {
+  if (!browserPromise) {
+    browserPromise = import('puppeteer').then(m => m.default.launch({
+      headless: true,
+      args: ['--no-sandbox', '--disable-dev-shm-usage'],
+    })).catch(() => null);
+  }
+  return browserPromise;
+}
+
+async function browserGet(url) {
+  const b = await browser();
+  if (!b) throw Error('puppeteer unavailable');
+  const page = await b.newPage();
+  try {
+    const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    for (let i = 0; i < 30; i++) {
+      const html = await page.content();
+      if (!html.includes('awsWafCookieDomainList') && html.length > 10000) break;
+      await sleep(1000);
+    }
+    const html = await page.content();
+    let status = resp ? resp.status() : 200;
+    if (html.includes('awsWafCookieDomainList')) status = 202;
+    return { status, text: html };
+  } finally {
+    await page.close().catch(() => {});
+  }
+}
+
 /* got-scraping impersonates a real Chrome handshake, which transfermarkt's bot rules accept.
    The package is ESM-only, so it is imported lazily; plain fetch is the fallback. */
 let gotScrapingPromise = null;
@@ -53,6 +86,7 @@ function loadGotScraping() {
 }
 
 async function httpGet(url) {
+  try { return await browserGet(url); } catch {}
   const imp = await loadGotScraping();
   if (imp) {
     const gotScraping = imp;
