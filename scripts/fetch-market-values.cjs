@@ -217,7 +217,8 @@ async function main() {
       const seen = new Set();
       const rawSamples = [];
       for (let page = 1; page <= 80; page++) {
-        const html = await get('https://www.transfermarkt.com/' + t.slug + '/marktwerte/wettbewerb/' + code + '/pos//detailpos/0/altersklasse/alle/plus/' + page);
+        const pagePath = page === 1 ? 'plus/1' : 'plus/1/page/' + page;
+        const html = await get('https://www.transfermarkt.com/' + t.slug + '/marktwerte/wettbewerb/' + code + '/pos//detailpos/0/altersklasse/alle/' + pagePath);
         if (t === targets[0] && page <= 3) { try { fs.writeFileSync(path.join(OUT, '_sample-p' + page + '.html'), html); } catch {} }
         const rows = parseRows(html);
         if (process.env.GITHUB_ACTIONS) console.log('[page]', t.id, page, 'rows', rows.length, 'bytes', html.length);
