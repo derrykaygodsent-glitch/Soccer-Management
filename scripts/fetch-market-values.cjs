@@ -51,7 +51,7 @@ function browser() {
   if (!browserPromise) {
     const race = (promise, ms) => Promise.race([promise, new Promise(resolve => setTimeout(() => resolve(null), ms))]);
     browserPromise = import('puppeteer').then(async m => {
-      const opts = { headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'], timeout: 60000 };
+      const opts = { headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-blink-features=AutomationControlled'], timeout: 60000 };
       try { return await race(m.default.launch({ ...opts, channel: 'chrome' }), 70000); }
       catch { return await race(m.default.launch(opts), 70000); }
     }).catch(() => null);
@@ -64,6 +64,10 @@ async function browserGet(url) {
   if (!b) throw Error('puppeteer unavailable');
   const page = await b.newPage();
   try {
+    await page.setUserAgent('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36');
+    await page.evaluateOnNewDocument(() => {
+      Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
+    });
     const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
     for (let i = 0; i < 30; i++) {
       const html = await page.content();
