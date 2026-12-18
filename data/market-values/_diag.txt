@@ -1,0 +1,45 @@
+node: v22.24.0  head: 39d03dce89fe80da5b368308aa3e2f8a9aa490a3
+total 168
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:39 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:38 ..
+-rw-r--r-- 1 runner runner     63 Dec 18 19:39 _diag.txt
+-rw-r--r-- 1 runner runner     46 Dec 18 19:38 _failures.txt
+-rw-r--r-- 1 runner runner 151396 Dec 18 19:39 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 19:39 england.json
+== data/market-values/_diag.txt
+node: v22.24.0  head: 39d03dce89fe80da5b368308aa3e2f8a9aa490a3
+total 168
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:39 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:38 ..
+-rw-r--r-- 1 runner runner     63 Dec 18 19:39 _diag.txt
+-rw-r--r-- 1 runner runner     46 Dec 18 19:38 _failures.txt
+-rw-r--r-- 1 runner runner 151396 Dec 18 19:39 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 19:39 england.json
+== data/market-values/_diag.txt
+node: v22.24.0  head: 39d03dce89fe80da5b368308aa3e2f8a9aa490a3
+total 168
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:39 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:38 ..
+-rw-r--r-- 1 runner runner     63 Dec 18 19:39 _diag.txt
+-rw-r--r-- 1 runner runner     46 Dec 18 19:38 _failures.txt
+-rw-r--r-- 1 runner runner 151396 Dec 18 19:39 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 19:39 england.json
+== data/market-values/_diag.txt
+node: v22.24.0  head: 39d03dce89fe80da5b368308aa3e2f8a9aa490a3
+total 168
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:39 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:38 ..
+-rw-r--r-- 1 runner runner     63 Dec 18 19:39 _diag.txt
+-rw-r--r-- 1 runner runner     46 Dec 18 19:38 _failures.txt
+-rw-r--r-- 1 runner runner 151396 Dec 18 19:39 _sample.html
+-rw-r--r-- 1 runner runner    238 Dec 18 19:39 england.json
+== data/market-values/_diag.txt
+node: v22.24.0  head: 39d03dce89fe80da5b368308aa3e2f8a9aa490a3
+total 168
+drwxr-xr-x 2 runner runner   4096 Dec 18 19:39 .
+drwxr-xr-x 5 runner runner   4096 Dec 18 19:38 ..
+-r
+== data/market-values/_failures.txt
+england: slug premier-league not in navigation
+module loads: parseRows,euros,strip
+euros: 220000000
