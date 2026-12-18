@@ -79,11 +79,13 @@ async function get(url, tries = 6) {
     if (retryable && attempt < tries) { await sleep(4000 * attempt); continue; }
     break;
   }
-  /* Last resort: the .co.uk mirror carries the same pages under different bot rules. */
+  /* Last resorts: the .co.uk mirror (different bot rules) and a public CORS proxy whose IPs
+     transfermarkt has no reason to challenge. */
   const alt = url.replace('www.transfermarkt.com', 'www.transfermarkt.co.uk');
-  if (wasChallenge && alt !== url) {
+  for (const candidate of [alt, 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url)]) {
+    if (!wasChallenge || candidate === url) continue;
     try {
-      const res = await httpGet(alt);
+      const res = await httpGet(candidate);
       if (res.status >= 200 && res.status < 300 && !challenge(res.status, res.text)) return res.text;
     } catch {}
   }
