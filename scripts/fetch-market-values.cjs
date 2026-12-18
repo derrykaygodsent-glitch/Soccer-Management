@@ -122,6 +122,7 @@ async function main() {
       const rawSamples = [];
       for (let page = 1; page <= 80; page++) {
         const html = await get(`https://www.transfermarkt.com/${t.slug}/marktwerte/wettbewerb/${code}/pos//detailpos/0/altersklasse/alle/plus/${page}`);
+        if (page === 1 && t === targets[0]) { try { fs.writeFileSync(path.join(OUT, '_sample.html'), html); } catch {} }
         const rows = parseRows(html);
         if (!rows.length) break;
         let added = 0;

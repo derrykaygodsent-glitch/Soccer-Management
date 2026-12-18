@@ -39,7 +39,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          if git diff --quiet -- data/market-values; then
+          if [ -z "$(git status --porcelain -- data/market-values)" ]; then
             echo "no new captures"
             exit 0
           fi
