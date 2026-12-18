@@ -346,6 +346,7 @@ const isLigaBetplaySquad=c=>{
     c.leagueMatch===ligaBetplayLeagueMatch;
 };
 const mlsLeagueMatch='https://www.mlssoccer.com/news/audi-2026-mls-cup-playoffs-field-set-and-wild-card-match-schedule-announced';
+const ligaMxLeagueMatch='https://www.ligamx.net/cancha/detallenoticia/47591/calendario-oficial-del-torneo-apertura-2026';
 const mlsSquads={
   'USA-la-galaxy':['https://www.fotmob.com/teams/6637/squad/la-galaxy','https://www.fotmob.com/matches/real-salt-lake-vs-la-galaxy/1g7r4n','2026-11-08'],
   'USA-lafc':['https://www.fotmob.com/teams/867280/squad/los-angeles-fc','https://www.fotmob.com/matches/los-angeles-fc-vs-st-louis-city/xm2qlfzm#6580840','2026-11-24'],
@@ -373,6 +374,29 @@ const isMlsSquad=c=>{
   return c.season==='2026'&&pin&&c.url===pin[0]&&c.matchSheet===pin[1]&&c.matchDate===pin[2]&&
     c.leagueMatch===mlsLeagueMatch;
 };
+const ligaMxSquads={
+  'MEX-amrica':['https://www.fotmob.com/teams/6576/squad/cf-america','https://www.fotmob.com/matches/cf-america-vs-tigres/1w7uw2#1000014649','2026-11-22'],
+  'MEX-guadalajara':['https://www.fotmob.com/teams/7807/squad/chivas','https://www.fotmob.com/matches/cruz-azul-vs-chivas/1plwzs#1000014650','2026-11-22'],
+  'MEX-cruz-azul':['https://www.fotmob.com/teams/6578/squad/cruz-azul','https://www.fotmob.com/matches/cruz-azul-vs-chivas/1plwzs#1000014650','2026-11-22'],
+  'MEX-pumas-unam':['https://www.fotmob.com/teams/1946/squad/pumas','https://www.fotmob.com/matches/pumas-vs-monterrey/skgi7#1000014648','2026-11-22'],
+  'MEX-tigres-uanl':['https://www.fotmob.com/teams/8561/squad/tigres','https://www.fotmob.com/matches/cf-america-vs-tigres/1w7uw2#1000014649','2026-11-22'],
+  'MEX-monterrey':['https://www.fotmob.com/teams/7849/squad/monterrey','https://www.fotmob.com/matches/pumas-vs-monterrey/skgi7#1000014648','2026-11-22'],
+  'MEX-toluca':['https://www.fotmob.com/teams/6618/squad/toluca','https://www.fotmob.com/matches/toluca-vs-pachuca/1qaynf#1000014647','2026-11-21'],
+  'MEX-santos-laguna':['https://www.fotmob.com/teams/7857/squad/santos-laguna','https://www.fotmob.com/matches/leon-vs-santos-laguna/s06zo#1000014646','2026-11-21'],
+  'MEX-pachuca':['https://www.fotmob.com/teams/7848/squad/pachuca','https://www.fotmob.com/matches/toluca-vs-pachuca/1qaynf#1000014647','2026-11-21'],
+  'MEX-atlas':['https://www.fotmob.com/teams/6577/squad/atlas','https://www.fotmob.com/matches/atlas-vs-fc-juarez/2qui27oy#1000014644','2026-11-21'],
+  'MEX-necaxa':['https://www.fotmob.com/teams/1842/squad/necaxa','https://www.fotmob.com/matches/necaxa-vs-queretaro-fc/49m1w#1000014651','2026-11-23'],
+  'MEX-puebla':['https://www.fotmob.com/teams/7847/squad/puebla','https://www.fotmob.com/matches/atletico-de-san-luis-vs-puebla/1o2rje#1000014643','2026-11-21'],
+  'MEX-quertaro':['https://www.fotmob.com/teams/1943/squad/queretaro-fc','https://www.fotmob.com/matches/necaxa-vs-queretaro-fc/49m1w#1000014651','2026-11-23'],
+  'MEX-mazatln':['https://www.fotmob.com/teams/1170234/squad/mazatlan-fc','https://www.fotmob.com/matches/tigres-vs-mazatlan-fc/8v6dqajn#5101861','2026-04-25'],
+  'MEX-jurez':['https://www.fotmob.com/teams/649424/squad/fc-juarez','https://www.fotmob.com/matches/atlas-vs-fc-juarez/2qui27oy#1000014644','2026-11-21'],
+  'MEX-atltico-san-luis':['https://www.fotmob.com/teams/6358/squad/atletico-de-san-luis','https://www.fotmob.com/matches/atletico-de-san-luis-vs-puebla/1o2rje#1000014643','2026-11-21'],
+};
+const isLigaMxSquad=c=>{
+  const pin=ligaMxSquads[c.clubId];
+  return c.season==='2026'&&pin&&c.url===pin[0]&&c.matchSheet===pin[1]&&c.matchDate===pin[2]&&
+    c.leagueMatch===ligaMxLeagueMatch;
+};
 const portugalSupplements={
   "POR-vitria-guimares": {"Lucas Furtado": "https://www.zerozero.pt/jogo/2026-11-21-vitoria-sc-sc-braga/12799244", "Alioune Ndoye": "https://www.zerozero.pt/jogo/2026-11-21-vitoria-sc-sc-braga/12799244", "Lohann Doucet": "https://vitoriasc.pt/2026/07/14/lohann-doucet-e-conquistador-ate-2029/", "Arnel Jakupović": "https://vitoriasc.pt/2026/09/02/arnel-jakupovic-e-reforco-dos-conquistadores/"},
   "POR-estoril": {"Longin Bimai": "https://www.fotmob.com/teams/7842/squad/estoril"},
@@ -391,7 +415,7 @@ const marketHistory=s=>sourcePath(s,'www.transfermarkt.com',/^\/[a-z0-9-]+\/mark
 const marketArticle=s=>sourcePath(s,'www.transfermarkt.com',/^\/[a-z0-9-]+\/view\/news\/\d+\/?$/);
 const marketProfile=s=>sourcePath(s,'www.transfermarkt.com',/^\/[a-z0-9-]+\/profil\/spieler\/\d+(?:\/1000|\/sort\/matches)?\/?$/);
 const rolesByGroup={Goalkeepers:['GK'],Defenders:['DC','FB','WB'],Midfielders:['DM','CM','AM','W'],Forwards:['ST','W']};
-const methods={flashscore:'Flashscore','premier-league':'Premier League',laliga:'LaLiga','serie-a':'Serie A',bundesliga:'Bundesliga','ligue-1':'Ligue 1',netherlands:'Dutch','liga-portugal':'Liga Portugal','super-lig':'Süper Lig',ekstraklasa:'Ekstraklasa',brasileirao:'Brasileirão','liga-profesional':'Liga Profesional','liga-betplay':'Liga BetPlay',mls:'MLS'};
+const methods={flashscore:'Flashscore','premier-league':'Premier League',laliga:'LaLiga','serie-a':'Serie A',bundesliga:'Bundesliga','ligue-1':'Ligue 1',netherlands:'Dutch','liga-portugal':'Liga Portugal','super-lig':'Süper Lig',ekstraklasa:'Ekstraklasa',brasileirao:'Brasileirão','liga-profesional':'Liga Profesional','liga-betplay':'Liga BetPlay',mls:'MLS','liga-mx':'Liga MX'};
 const reviewedLoans=[
   ["Matheus França", "ENG-crystal-palace", "POR-alverca", "https://www.cpfc.co.uk/news/announcement/matheus-franca-heads-to-alverca-on-loan/", "2026-09-04", "Matheus Franca"],
   ["Leo Shahar", "ENG-newcastle-united", "POR-arouca", "https://www.newcastleunited.com/en/news/leo-shahar-joins-fc-arouca-on-loan", "2026-09-04"],
@@ -483,8 +507,8 @@ function number(v,min,max,label){if(!v||v==='?')return null;if(!/^\d+$/.test(v)|
 function append(capture,current){
   const {edition,checked,clubs,method='flashscore'}=capture;
   if(!Object.hasOwn(methods,method)||!date(checked)||typeof edition!=='string'||!edition.startsWith(`${checked}-${method}-`)||Object.hasOwn(current.editions,edition))fail(`A new, dated ${Object.hasOwn(methods,method)?methods[method]:'squad'} edition is required`);
-  const premier=method==='premier-league',laliga=method==='laliga',serieA=method==='serie-a',bundesliga=method==='bundesliga',ligue1=method==='ligue-1',dutch=method==='netherlands',portugal=method==='liga-portugal',superLig=method==='super-lig',ekstraklasa=method==='ekstraklasa',brasileirao=method==='brasileirao',ligaProfesional=method==='liga-profesional',ligaBetplay=method==='liga-betplay',mls=method==='mls';
-  const matched=serieA||bundesliga||ligue1||dutch||portugal||superLig||ekstraklasa||brasileirao||ligaProfesional||ligaBetplay||mls,flashscore=!premier&&!laliga&&!matched;
+  const premier=method==='premier-league',laliga=method==='laliga',serieA=method==='serie-a',bundesliga=method==='bundesliga',ligue1=method==='ligue-1',dutch=method==='netherlands',portugal=method==='liga-portugal',superLig=method==='super-lig',ekstraklasa=method==='ekstraklasa',brasileirao=method==='brasileirao',ligaProfesional=method==='liga-profesional',ligaBetplay=method==='liga-betplay',mls=method==='mls',ligaMx=method==='liga-mx';
+  const matched=serieA||bundesliga||ligue1||dutch||portugal||superLig||ekstraklasa||brasileirao||ligaProfesional||ligaBetplay||mls||ligaMx,flashscore=!premier&&!laliga&&!matched;
   if(premier&&(!date(capture.published)||capture.published>checked||!leagueNews(capture.url)||!leagueNews(capture.registration)||capture.url===capture.registration))fail('Expected dated, distinct Premier League squad and registration articles');
   if(!Array.isArray(clubs)||!clubs.length)fail('No squad captures');
   const next=structuredClone(current),batch={};
@@ -495,7 +519,7 @@ function append(capture,current){
     if(flashscore&&(!isFlashscore(c.url)||!/^\/team\/[^/]+\/[A-Za-z0-9]{8}\/(?:squad\/|results\/|standings\/)?$/.test(new URL(c.url).pathname)))fail(`${club.name}: expected a Flashscore team page`);
     if(premier&&(!c.clubId.startsWith('ENG-')||c.playerSources||c.url))fail(`${club.name}: not a supported Premier League capture`);
     if(laliga&&(!isLaLigaSquad(c.url,c.clubId)||c.playerSources))fail(`${club.name}: expected its official LaLiga squad page`);
-    if(matched&&(!(portugal?isPortugalSquad(c):superLig?isSuperLigSquad(c):ekstraklasa?isEkstraklasaSquad(c):ligaProfesional?isLigaProfesionalSquad(c):ligaBetplay?isLigaBetplaySquad(c):mls?isMlsSquad(c):brasileirao?isBrasileiraoSquad(c):dutch?isDutchSquad(c):ligue1?isLigue1Squad(c):(serieA?isSerieASquad:isBundesligaSquad)(c.url,c.matchSheet,c.matchDate,c.clubId))||c.playerSources||!date(c.matchDate)||c.matchDate>checked))fail(`${club.name}: expected its ${methods[method]} squad and dated match evidence`);
+    if(matched&&(!(portugal?isPortugalSquad(c):superLig?isSuperLigSquad(c):ekstraklasa?isEkstraklasaSquad(c):ligaProfesional?isLigaProfesionalSquad(c):ligaBetplay?isLigaBetplaySquad(c):mls?isMlsSquad(c):ligaMx?isLigaMxSquad(c):brasileirao?isBrasileiraoSquad(c):dutch?isDutchSquad(c):ligue1?isLigue1Squad(c):(serieA?isSerieASquad:isBundesligaSquad)(c.url,c.matchSheet,c.matchDate,c.clubId))||c.playerSources||!date(c.matchDate)||c.matchDate>checked))fail(`${club.name}: expected its ${methods[method]} squad and dated match evidence`);
     const source=premier?{squad:capture.url,registration:capture.registration}:matched?{squad:c.url,matchSheet:c.matchSheet}:{squad:c.url}, players=[],ids=new Set(),profileIds=new Set(),names=new Map(),shirts=new Map();
     for(const [group,role] of Object.entries(roles)){
       const body=c.groups?.[group];
@@ -533,7 +557,7 @@ function append(capture,current){
       const key=`player:${row[0]}`;
       source[key]=url;row[6].push(key);
     }
-    if(ligue1||dutch||portugal||superLig||ekstraklasa||brasileirao||ligaProfesional||ligaBetplay||mls){
+    if(ligue1||dutch||portugal||superLig||ekstraklasa||brasileirao||ligaProfesional||ligaBetplay||mls||ligaMx){
       source.leagueMatch=c.leagueMatch;
       if((ligue1||portugal)&&c.officialSquad)source.officialSquad=c.officialSquad;
       if(dutch&&c.details)source.details=c.details;

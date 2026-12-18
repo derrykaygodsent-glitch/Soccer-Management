@@ -195,7 +195,7 @@
   "EGY-future-fc": {
     "status": "flashscore-squad-gap",
     "checked": "2026-11-25",
-    "note": "The atlas contains both Future FC and Modern Sport. Flashscore\u2019s coverage of Modern Future maps to Modern Sport; do not duplicate its player roster in the Future FC slot.",
+    "note": "The atlas contains both Future FC and Modern Sport. Flashscore’s coverage of Modern Future maps to Modern Sport; do not duplicate its player roster in the Future FC slot.",
     "sources": [
       "https://www.flashscore.com/team/modern-sport/KCzFp0OB/"
     ]
@@ -417,6 +417,24 @@
     "sources": [
       "https://www.flashscore.com/team/nairobi-united/6m8PWkft/",
       "https://www.flashscore.com/team/nairobi-united/6m8PWkft/results/"
+    ]
+  },
+  "MEX-len": {
+    "status": "thin-squad",
+    "checked": "2026-11-25",
+    "note": "FotMob lists 26 players for León but only one goalkeeper (Óscar García), below the two-goalkeeper squad-import gate; the club stays out of the reviewed catalogue and is documented here instead of a partial merge.",
+    "sources": [
+      "https://www.fotmob.com/teams/1841/squad/leon",
+      "https://www.fotmob.com/teams/1841/overview/leon"
+    ]
+  },
+  "MEX-tijuana": {
+    "status": "thin-squad",
+    "checked": "2026-11-25",
+    "note": "FotMob lists 22 players for Tijuana but only one goalkeeper (José Antonio Rodríguez), below the two-goalkeeper squad-import gate; the club stays out of the reviewed catalogue and is documented here instead of a partial merge.",
+    "sources": [
+      "https://www.fotmob.com/teams/162418/squad/tijuana",
+      "https://www.fotmob.com/teams/162418/overview/tijuana"
     ]
   }
 }
