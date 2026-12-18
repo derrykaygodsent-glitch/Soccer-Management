@@ -59,6 +59,11 @@ function browser() {
   return browserPromise;
 }
 
+const bounded = (promise, ms, dflt) => Promise.race([
+  promise,
+  new Promise(resolve => setTimeout(() => resolve(dflt), ms)),
+]);
+
 async function browserGet(url) {
   const b = await browser();
   if (!b) throw Error('puppeteer unavailable');
@@ -68,18 +73,18 @@ async function browserGet(url) {
     await page.evaluateOnNewDocument(() => {
       Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
     });
-    const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    const resp = await bounded(page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 }), 35000, null);
+    let html = '';
     for (let i = 0; i < 15; i++) {
-      const html = await page.content();
-      if (!html.includes('awsWafCookieDomainList') && html.length > 10000) break;
+      html = await bounded(page.content(), 5000, '');
+      if (html && !html.includes('awsWafCookieDomainList') && html.length > 10000) break;
       await sleep(1000);
     }
-    const html = await page.content();
     let status = resp ? resp.status() : 200;
-    if (html.includes('awsWafCookieDomainList')) status = 202;
+    if (!html || html.includes('awsWafCookieDomainList')) status = 202;
     return { status, text: html };
   } finally {
-    await page.close().catch(() => {});
+    await bounded(page.close(), 5000, null);
   }
 }
 
@@ -123,6 +128,7 @@ async function get(url, tries = 3) {
     wasChallenge = status ? challenge(status, text) : true;
     if (status >= 200 && status < 300 && !wasChallenge) { log('direct ok', status, text.length, url); return text; }
     log('direct', attempt, status, text.length, url);
+    if (process.env.GITHUB_ACTIONS) console.log('::notice::direct attempt ' + attempt + ' ' + status + ' ' + text.length + 'B ' + url.slice(0, 90));
     if (wasChallenge && !challengeSaved) {
       challengeSaved = true;
       try { fs.writeFileSync(path.join(OUT, '_challenge.html'), text); } catch {}
@@ -221,7 +227,7 @@ async function main() {
         const html = await get('https://www.transfermarkt.com/' + t.slug + '/marktwerte/wettbewerb/' + code + '/pos//detailpos/0/altersklasse/alle/' + pagePath);
         if (t === targets[0] && page <= 3) { try { fs.writeFileSync(path.join(OUT, '_sample-p' + page + '.html'), html); } catch {} }
         const rows = parseRows(html);
-        if (process.env.GITHUB_ACTIONS) console.log('[page]', t.id, page, 'rows', rows.length, 'bytes', html.length);
+        if (process.env.GITHUB_ACTIONS) console.log('::notice::' + t.id + ' page ' + page + ' rows ' + rows.length);
         if (!rows.length) break;
         let added = 0;
         for (const r of rows) {
