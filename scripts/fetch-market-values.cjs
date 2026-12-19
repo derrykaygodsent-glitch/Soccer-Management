@@ -279,7 +279,9 @@ async function main() {
         if (t === targets[0] && !fs.existsSync(path.join(OUT, '_kader-sample.html'))) {
           try { fs.writeFileSync(path.join(OUT, '_kader-sample.html'), html); } catch {}
         }
-        const rows = parseRows(html, { club: club.slug.replace(/-/g, ' '), clubId: club.id });
+        const titleMatch = /<title>\s*([^<]+?)\s+-\s+/.exec(html);
+        const clubName = titleMatch ? titleMatch[1].trim() : club.name;
+        const rows = parseRows(html, { club: clubName, clubId: club.id });
         let added = 0;
         for (const r of rows) {
           const key = r.clubId + ':' + r.name;
