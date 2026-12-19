@@ -194,7 +194,7 @@ const strip = html => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').repl
 /* transfermarkt's market-value rows nest a position table inside the player cell, so rows are
  * anchored on the per-player value link (/marktwertverlauf/spieler/ID) and the club and name are
  * the nearest preceding links of that player's own row. */
-function parseRows(html) {
+function parseRows(html, ctx) {
   const rows = [];
   const valueRe = /\/marktwertverlauf\/spieler\/(\d+)[^"]*"[^>]*>([^<]*€[^<]*)<\/a>/g;
   for (const m of html.matchAll(valueRe)) {
@@ -206,11 +206,12 @@ function parseRows(html) {
     const clubs = [...before.matchAll(/<a title="([^"]+)" href="[^"]*?\/(?:startseite|kader)\/verein\/(\d+)/g)];
     const players = [...before.matchAll(/<a title="([^"]+)" href="[^"]*?\/profil\/spieler\/(\d+)/g)];
     const same = players.filter(p => p[2] === playerId);
-    if (!same.length || !clubs.length) continue;
+    const hasCtx = ctx && ctx.club;
+    if (!same.length || (!hasCtx && !clubs.length)) continue;
     rows.push({
       name: same[same.length - 1][1],
-      club: clubs[clubs.length - 1][1],
-      clubId: clubs[clubs.length - 1][2],
+      club: hasCtx ? ctx.club : clubs[clubs.length - 1][1],
+      clubId: hasCtx ? String(ctx.clubId) : clubs[clubs.length - 1][2],
       playerId,
       url: 'https://www.transfermarkt.com/x/profil/spieler/' + playerId,
       value,
@@ -245,56 +246,47 @@ async function main() {
       }
     }
     if (!code) { failures.push(t.id + ': slug ' + t.slug + ' not in navigation'); continue; }
-    const source = 'https://www.transfermarkt.com/' + t.slug + '/marktwerte/wettbewerb/' + code + '/pos//detailpos/0/altersklasse/alle/plus/1';
+    const source = 'https://www.transfermarkt.com/' + t.slug + '/tabelle/wettbewerb/' + code;
     try {
+      /* The value list's own pagination replays pages past four; the per-club squad pages
+         carry the same recorded values with no pagination, so clubs are walked instead. */
       const players = [];
       const seen = new Set();
       const rawSamples = [];
-      let dupPages = 0;
-      for (let page = 1; page <= 80; page++) {
-        const pagePath = page === 1 ? 'plus/1' : 'plus/1/page/' + page;
-        const pageUrl = 'https://www.transfermarkt.com/' + t.slug + '/marktwerte/wettbewerb/' + code + '/pos//detailpos/0/altersklasse/alle/' + pagePath;
-        const html = await get(pageUrl + (page === 1 ? '' : '?cb=' + Date.now()));
-        if (t === targets[0] && page <= 3) { try { fs.writeFileSync(path.join(OUT, '_sample-p' + page + '.html'), html); } catch {} }
-        const rows = parseRows(html);
-        if (process.env.GITHUB_ACTIONS) console.log('::notice::' + t.id + ' page ' + page + ' rows ' + rows.length);
-        if (!rows.length) break;
+      const tableHtml = await get(source);
+      if (t === targets[0]) { try { fs.writeFileSync(path.join(OUT, '_tabelle.html'), tableHtml); } catch {} }
+      const clubs = [];
+      const clubSeen = new Set();
+      for (const m of tableHtml.matchAll(new RegExp('<a[^>]+/([^"/]+)/startseite/verein/(\\d+)[^>]*>', 'g'))) {
+        if (clubSeen.has(m[2])) continue;
+        clubSeen.add(m[2]);
+        const tag = m[0];
+        const titled = /title="([^"]+)"/.exec(tag);
+        const around = tableHtml.slice(m.index, m.index + 500);
+        const alt = /alt="([^"]+)"/.exec(around);
+        clubs.push({ slug: m[1], id: m[2], name: (titled && titled[1]) || (alt && alt[1]) || m[1].replace(/-/g, ' ') });
+      }
+      if (clubs.length < 4) throw Error('tabelle yielded only ' + clubs.length + ' clubs');
+      for (const club of clubs) {
+        const kaderUrl = 'https://www.transfermarkt.com/' + club.slug + '/kader/verein/' + club.id;
+        const html = await get(kaderUrl);
+        if (t === targets[0] && !fs.existsSync(path.join(OUT, '_kader-sample.html'))) {
+          try { fs.writeFileSync(path.join(OUT, '_kader-sample.html'), html); } catch {}
+        }
+        const rows = parseRows(html, { club: club.slug.replace(/-/g, ' '), clubId: club.id });
         let added = 0;
         for (const r of rows) {
-          const key = (r.clubId || r.club) + ':' + r.name;
+          const key = r.clubId + ':' + r.name;
           if (seen.has(key)) continue;
           seen.add(key); players.push(r); added++;
           if (rawSamples.length < 5 && !rawSamples.includes(r.raw)) rawSamples.push(r.raw);
         }
-        if (!added) {
-          /* A stuck edge can replay an earlier page: bust it once with a referer, then move on. */
-          if (dupPages === 0 && page > 1) {
-            try {
-              const again = await get(pageUrl + '?cb=' + Date.now() + '&again=1');
-              const retryRows = parseRows(again);
-              for (const r of retryRows) {
-                const key = (r.clubId || r.club) + ':' + r.name;
-                if (seen.has(key)) continue;
-                seen.add(key); players.push(r); added++;
-                if (rawSamples.length < 5 && !rawSamples.includes(r.raw)) rawSamples.push(r.raw);
-              }
-              if (added) {
-                if (process.env.GITHUB_ACTIONS) console.log('::notice::' + t.id + ' page ' + page + ' recovered on refetch, added ' + added);
-              }
-            } catch (err) {
-              if (process.env.GITHUB_ACTIONS) console.log('::warning::refetch failed: ' + err.message);
-            }
-          }
-          dupPages++;
-          if (dupPages >= 3) break;
-          if (process.env.GITHUB_ACTIONS) console.log('::warning::' + t.id + ' page ' + page + ' duplicated earlier rows');
-          try { if (t === targets[0]) fs.writeFileSync(path.join(OUT, '_dup-p' + page + '.html'), html); } catch {}
-        }
+        if (process.env.GITHUB_ACTIONS) console.log('::notice::' + t.id + ' ' + club.slug + ' rows ' + rows.length + ' added ' + added);
         await sleep(DELAY_MS);
       }
       const out = { league: t.id, slug: t.slug, code, source, fetchedAt: new Date().toISOString().slice(0, 10), players };
       fs.writeFileSync(path.join(OUT, t.id + '.json'), JSON.stringify(out, null, 1));
-      note('- **' + t.id + '**: ' + players.length + ' players · values ' + rawSamples.join(', ') + ' · first: ' + players.slice(0, 3).map(p => p.club + ' — ' + p.name + ' — €' + p.value).join(' | '));
+      note('- **' + t.id + '**: ' + players.length + ' players from ' + clubs.length + ' clubs · values ' + rawSamples.join(', ') + ' · first: ' + players.slice(0, 3).map(p => p.club + ' — ' + p.name + ' — €' + p.value).join(' | '));
       await sleep(3000);
     } catch (err) {
       failures.push(t.id + ': ' + (err && err.message || err));
