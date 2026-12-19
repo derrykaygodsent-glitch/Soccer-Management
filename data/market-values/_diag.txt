@@ -1,67 +1,70 @@
-node: v22.24.0  head: b360958ec49f4b4e8a274515be22c1d1c1019810
-total 2316
-drwxr-xr-x 2 runner runner   4096 Dec 19 03:26 .
-drwxr-xr-x 5 runner runner   4096 Dec 19 03:12 ..
--rw-r--r-- 1 runner runner   2411 Dec 19 03:12 _challenge.html
--rw-r--r-- 1 runner runner     63 Dec 19 03:26 _diag.txt
--rw-r--r-- 1 runner runner 147027 Dec 19 03:12 _dup-p5.html
--rw-r--r-- 1 runner runner 147292 Dec 19 03:12 _dup-p6.html
--rw-r--r-- 1 runner runner    374 Dec 19 03:12 _error.txt
--rw-r--r-- 1 runner runner     93 Dec 19 03:26 _failures.txt
--rw-r--r-- 1 runner runner  55571 Dec 19 03:26 _fetch-log.txt
--rw-r--r-- 1 runner runner 168122 Dec 19 03:12 _kader-sample.html
--rw-r--r-- 1 runner runner      0 Dec 19 03:12 _nav-probe.html
--rw-r--r-- 1 runner runner      0 Dec 19 03:12 _nav.html
--rw-r--r-- 1 runner runner 146004 Dec 19 03:12 _sample-p1.html
--rw-r--r-- 1 runner runner 146877 Dec 19 03:12 _sample-p2.html
--rw-r--r-- 1 runner runner 147307 Dec 19 03:12 _sample-p3.html
--rw-r--r-- 1 runner runner 146018 Dec 19 03:12 _sample.html
--rw-r--r-- 1 runner runner 121373 Dec 19 03:12 _tabelle.html
--rw-r--r-- 1 runner runner  93097 Dec 19 03:19 brazil.json
--rw-r--r-- 1 runner runner  10458 Dec 19 03:20 colombia.json
--rw-r--r-- 1 runner runner   7804 Dec 19 03:24 egypt.json
--rw-r--r-- 1 runner runner 114983 Dec 19 03:13 england.json
--rw-r--r-- 1 runner runner  87138 Dec 19 03:16 france.json
--rw-r--r-- 1 runner runner  95744 Dec 19 03:15 germany.json
--rw-r--r-- 1 runner runner    193 Dec 19 03:23 ghana.json
--rw-r--r-- 1 runner runner 110810 Dec 19 03:14 italy.json
--rw-r--r-- 1 runner runner  17656 Dec 19 03:25 japan.json
--rw-r--r-- 1 runner runner  71360 Dec 19 03:22 mexico.json
--rw-r--r-- 1 runner runner  58715 Dec 19 03:16 netherlands.json
--rw-r--r-- 1 runner runner    239 Dec 19 03:23 nigeria.json
--rw-r--r-- 1 runner runner  27522 Dec 19 03:19 poland.json
--rw-r--r-- 1 runner runner  59471 Dec 19 03:17 portugal.json
--rw-r--r-- 1 runner runner  35655 Dec 19 03:26 saudi.json
--rw-r--r-- 1 runner runner 103239 Dec 19 03:14 spain.json
--rw-r--r-- 1 runner runner  64894 Dec 19 03:18 turkey.json
--rw-r--r-- 1 runner runner 104876 Dec 19 03:21 usa.json
+node: v22.24.0  head: 7de1e87b9b99247a02be1dcf5d8fc50f5b6ffd70
+total 2744
+drwxr-xr-x 2 runner runner   4096 Dec 19 03:41 .
+drwxr-xr-x 5 runner runner   4096 Dec 19 03:27 ..
+-rw-r--r-- 1 runner runner   2411 Dec 19 03:27 _challenge.html
+-rw-r--r-- 1 runner runner     63 Dec 19 03:42 _diag.txt
+-rw-r--r-- 1 runner runner 147027 Dec 19 03:27 _dup-p5.html
+-rw-r--r-- 1 runner runner 147292 Dec 19 03:27 _dup-p6.html
+-rw-r--r-- 1 runner runner 142653 Dec 19 03:35 _empty-colombia.html
+-rw-r--r-- 1 runner runner 145602 Dec 19 03:39 _empty-ghana.html
+-rw-r--r-- 1 runner runner 150680 Dec 19 03:41 _empty-nigeria.html
+-rw-r--r-- 1 runner runner    374 Dec 19 03:27 _error.txt
+-rw-r--r-- 1 runner runner     93 Dec 19 03:27 _failures.txt
+-rw-r--r-- 1 runner runner  50385 Dec 19 03:42 _fetch-log.txt
+-rw-r--r-- 1 runner runner 168122 Dec 19 03:27 _kader-sample.html
+-rw-r--r-- 1 runner runner      0 Dec 19 03:27 _nav-probe.html
+-rw-r--r-- 1 runner runner      0 Dec 19 03:27 _nav.html
+-rw-r--r-- 1 runner runner 146004 Dec 19 03:27 _sample-p1.html
+-rw-r--r-- 1 runner runner 146877 Dec 19 03:27 _sample-p2.html
+-rw-r--r-- 1 runner runner 147307 Dec 19 03:27 _sample-p3.html
+-rw-r--r-- 1 runner runner 146018 Dec 19 03:27 _sample.html
+-rw-r--r-- 1 runner runner 121359 Dec 19 03:28 _tabelle.html
+-rw-r--r-- 1 runner runner  93097 Dec 19 03:35 brazil.json
+-rw-r--r-- 1 runner runner  10458 Dec 19 03:37 colombia.json
+-rw-r--r-- 1 runner runner   7804 Dec 19 03:27 egypt.json
+-rw-r--r-- 1 runner runner 114983 Dec 19 03:28 england.json
+-rw-r--r-- 1 runner runner  87138 Dec 19 03:31 france.json
+-rw-r--r-- 1 runner runner  95744 Dec 19 03:31 germany.json
+-rw-r--r-- 1 runner runner    193 Dec 19 03:41 ghana.json
+-rw-r--r-- 1 runner runner 110810 Dec 19 03:30 italy.json
+-rw-r--r-- 1 runner runner  17656 Dec 19 03:27 japan.json
+-rw-r--r-- 1 runner runner  71360 Dec 19 03:38 mexico.json
+-rw-r--r-- 1 runner runner  58715 Dec 19 03:32 netherlands.json
+-rw-r--r-- 1 runner runner    239 Dec 19 03:27 nigeria.json
+-rw-r--r-- 1 runner runner  27522 Dec 19 03:34 poland.json
+-rw-r--r-- 1 runner runner  59471 Dec 19 03:33 portugal.json
+-rw-r--r-- 1 runner runner  35655 Dec 19 03:27 saudi.json
+-rw-r--r-- 1 runner runner 103239 Dec 19 03:29 spain.json
+-rw-r--r-- 1 runner runner  64894 Dec 19 03:33 turkey.json
+-rw-r--r-- 1 runner runner 104876 Dec 19 03:38 usa.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: b360958ec49f4b4e8a274515be22c1d1c1019810
-total 2316
-drwxr-xr-x 2 runner runner   4096 Dec 19 03:26 .
-drwxr-xr-x 5 runner runner   4096 Dec 19 03:12 ..
--rw-r--r-- 1 runner runner   2411 Dec 19 03:12 _challenge.html
--rw-r--r-- 1 runner runner     63 Dec 19 03:26 _diag.txt
--rw-r--r-- 1 runner runner 147027 Dec 19 03:12 _dup-p5.html
--rw-r--r-- 1 runner runner 147292 Dec 19 03:12 _dup-p6.html
--rw-r--r-- 1 runner runner    374 Dec 19 03:12 _error.txt
--rw-r--r-- 1 runner runner     93 Dec 19 03:26 _failures.txt
--rw-r--r-- 1 runner runner  55571 Dec 19 03:26 _fetch-log.txt
--rw-r--r-- 1 runner runner 168122 Dec 19 03:12 _kader-sample.html
--rw-r--r-- 1 runner runner      0 Dec 19 03:12 _nav-probe.html
--rw-r--r-- 1 runner runner      0 Dec 19 03:12 _nav.html
--rw-r--r-- 1 runner runner 146004 Dec 19 03:12 _sample-p1.html
--rw-r--r-- 1 runner runner 146877 Dec 19 03:12 _sample-p2.html
--rw-r--r-- 1 runner runner 147307 Dec 19 03:12 _sample-p3.html
--rw-r--r-- 1 runner runner 146018 Dec 19 03:12 _sample.html
--rw-r--r-- 1 runner runner 121373 Dec 19 03:12 _tabelle.html
--rw-r--r-- 1 runner runner  93097 Dec 19 03:19 brazil.json
--rw-r--r-- 1 runner runner  10458 Dec 19 03:20 colombia.json
--rw-r--r-- 1 runner runner   7804 Dec 19 03:24 egypt.json
--rw-r--r-- 1 runner runner 114983 Dec 19 03:13 england.json
--rw-r--r-- 1 runner runner  87138 Dec 19 03:16 france.json
--rw-r--r-- 1 runner runner  95744 Dec 19 03:15 germany.json
--rw-r--r-- 1 runner runner    193 Dec 19 03:23 ghana.
+node: v22.24.0  head: 7de1e87b9b99247a02be1dcf5d8fc50f5b6ffd70
+total 2744
+drwxr-xr-x 2 runner runner   4096 Dec 19 03:41 .
+drwxr-xr-x 5 runner runner   4096 Dec 19 03:27 ..
+-rw-r--r-- 1 runner runner   2411 Dec 19 03:27 _challenge.html
+-rw-r--r-- 1 runner runner     63 Dec 19 03:42 _diag.txt
+-rw-r--r-- 1 runner runner 147027 Dec 19 03:27 _dup-p5.html
+-rw-r--r-- 1 runner runner 147292 Dec 19 03:27 _dup-p6.html
+-rw-r--r-- 1 runner runner 142653 Dec 19 03:35 _empty-colombia.html
+-rw-r--r-- 1 runner runner 145602 Dec 19 03:39 _empty-ghana.html
+-rw-r--r-- 1 runner runner 150680 Dec 19 03:41 _empty-nigeria.html
+-rw-r--r-- 1 runner runner    374 Dec 19 03:27 _error.txt
+-rw-r--r-- 1 runner runner     93 Dec 19 03:27 _failures.txt
+-rw-r--r-- 1 runner runner  50385 Dec 19 03:42 _fetch-log.txt
+-rw-r--r-- 1 runner runner 168122 Dec 19 03:27 _kader-sample.html
+-rw-r--r-- 1 runner runner      0 Dec 19 03:27 _nav-probe.html
+-rw-r--r-- 1 runner runner      0 Dec 19 03:27 _nav.html
+-rw-r--r-- 1 runner runner 146004 Dec 19 03:27 _sample-p1.html
+-rw-r--r-- 1 runner runner 146877 Dec 19 03:27 _sample-p2.html
+-rw-r--r-- 1 runner runner 147307 Dec 19 03:27 _sample-p3.html
+-rw-r--r-- 1 runner runner 146018 Dec 19 03:27 _sample.html
+-rw-r--r-- 1 runner runner 121359 Dec 19 03:28 _tabelle.html
+-rw-r--r-- 1 runner runner  93097 Dec 19 03:35 brazil.json
+-rw-r--r-- 1 runner runner  10458 Dec 19 03:37 colombia.json
+-rw-r--r-- 1 runner runner   7804 Dec 19 03:27 egypt.json
+-rw-r--r-- 1 runner runner 11498
 == data/market-values/_error.txt
 Error: 202 challenge https://www.transfermarkt.com/navigation/wettbewerbe
     at get (/home/runner/work/Soccer-Management/Soccer-Management/scripts/fetch-market-values.cjs:75:9)
@@ -78,22 +81,22 @@ added 76 packages in 7s
 [get] direct 1 202 2411 https://www.transfermarkt.com/navigation/wettbewerbe
 ::notice::direct attempt 1 202 2411B https://www.transfermarkt.com/navigation/wettbewerbe
 [get] direct ok 200 166145 https://www.transfermarkt.com/navigation/wettbewerbe
-[get] direct ok 200 121357 https://www.transfermarkt.com/premier-league/tabelle/wettbewerb/GB1
-[get] direct ok 200 167977 https://www.transfermarkt.com/arsenal-fc/kader/verein/11
+[get] direct ok 200 121343 https://www.transfermarkt.com/premier-league/tabelle/wettbewerb/GB1
+[get] direct ok 200 167971 https://www.transfermarkt.com/arsenal-fc/kader/verein/11
 ::notice::england arsenal-fc rows 24 added 24
-[get] direct ok 200 181839 https://www.transfermarkt.com/liverpool-fc/kader/verein/31
+[get] direct ok 200 182004 https://www.transfermarkt.com/liverpool-fc/kader/verein/31
 ::notice::england liverpool-fc rows 29 added 29
-[get] direct ok 200 174925 https://www.transfermarkt.com/manchester-city/kader/verein/281
+[get] direct ok 200 174913 https://www.transfermarkt.com/manchester-city/kader/verein/281
 ::notice::england manchester-city rows 25 added 25
-[get] direct ok 200 167536 https://www.transfermarkt.com/brighton-amp-hove-albion/kader/verein/1237
+[get] direct ok 200 167550 https://www.transfermarkt.com/brighton-amp-hove-albion/kader/verein/1237
 ::notice::england brighton-amp-hove-albion rows 28 added 28
-[get] direct ok 200 165143 https://www.transfermarkt.com/fc-brentford/kader/verein/1148
+[get] direct ok 200 165146 https://www.transfermarkt.com/fc-brentford/kader/verein/1148
 ::notice::england fc-brentford rows 28 added 28
-[get] direct ok 200 179148 https://www.transfermarkt.com/hull-city/kader/verein/3008
+[get] direct ok 200 180419 https://www.transfermarkt.com/hull-city/kader/verein/3008
 ::notice::england hull-city rows 31 added 31
-[get] direct ok 200 162522 https://www.transfermarkt.com/leeds-united/kader/ver
+[get] direct ok 200 162545 https://www.transfermarkt.com/leeds-united/kader/ver
 module loads: parseRows,euros,strip
 euros: 220000000
 puppeteer: ok; got-scraping: ok
 nav probe: 202 0 bytes; GB1 link: false
-nav headers: {"access-control-allow-methods":"OPTIONS,GET,POST","access-control-allow-origin":"*","access-control-expose-headers":"x-amzn-waf-action","access-control-max-age":"86400","cache-control":"no-store, max-age=0","connection":"keep-alive","content-length":"0","content-type":"text/html; charset=UTF-8","date":"Sat, 19 Dec 2026 03:26:20 GMT","server":"CloudFront","via":"1.1 0f44a07f05d21dc75e935a703360349c.cloudfront.net (CloudFront)","x-amz-cf-id":"ECzi6LIM0Kkiri5OS5CDGh718Yeu9zqmPqoCpd1m0iJod95HQ5xOqA==","x-amz-cf-pop":"DFW56-P2","x-amzn-waf-action":"challenge","x-cache":"Error from cloudfront"}
+nav headers: {"access-control-allow-methods":"OPTIONS,GET,POST","access-control-allow-origin":"*","access-control-expose-headers":"x-amzn-waf-action","access-control-max-age":"86400","cache-control":"no-store, max-age=0","connection":"keep-alive","content-length":"0","content-type":"text/html; charset=UTF-8","date":"Sat, 19 Dec 2026 03:42:44 GMT","server":"CloudFront","via":"1.1 bafc250db6f7cbd43d1e23b2a31d8002.cloudfront.net (CloudFront)","x-amz-cf-id":"874zCJYJK-32zbLcF1Sw0v7ijg3WsDEc8CS1H-cjixjjCXaMmUtlMg==","x-amz-cf-pop":"HIO52-P2","x-amzn-waf-action":"challenge","x-cache":"Error from cloudfront"}
