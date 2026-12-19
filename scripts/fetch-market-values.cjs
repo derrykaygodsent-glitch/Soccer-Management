@@ -223,6 +223,7 @@ async function main() {
       const players = [];
       const seen = new Set();
       const rawSamples = [];
+      let dupPages = 0;
       for (let page = 1; page <= 80; page++) {
         const pagePath = page === 1 ? 'plus/1' : 'plus/1/page/' + page;
         const html = await get('https://www.transfermarkt.com/' + t.slug + '/marktwerte/wettbewerb/' + code + '/pos//detailpos/0/altersklasse/alle/' + pagePath);
@@ -237,7 +238,13 @@ async function main() {
           seen.add(key); players.push(r); added++;
           if (rawSamples.length < 5 && !rawSamples.includes(r.raw)) rawSamples.push(r.raw);
         }
-        if (!added) break;
+        if (!added) {
+          /* A repeated page must not end the league: skip ahead and keep paginating. */
+          dupPages++;
+          if (dupPages >= 3) break;
+          if (process.env.GITHUB_ACTIONS) console.log('::warning::' + t.id + ' page ' + page + ' duplicated earlier rows');
+          try { if (t === targets[0]) fs.writeFileSync(path.join(OUT, '_dup-p' + page + '.html'), html); } catch {}
+        }
         await sleep(DELAY_MS);
       }
       const out = { league: t.id, slug: t.slug, code, source, fetchedAt: new Date().toISOString().slice(0, 10), players };
