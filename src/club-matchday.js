@@ -2,19 +2,25 @@
 (function(global){
   'use strict';
   const X=global.TLMatchdayUI, {M,U}=X, {H,C}=U, P=global.TLMatchPrep, R=global.TLMatchReview, K=global.TLSeasonCalendar, Q=global.TLSeasonMatch;
+  /* Five preparation steps, the words the audit fixed: Plan, Select XI, Review, Team News,
+     Kick off. The half-time and full-time stages get their own match rail once the game
+     is under way, so a manager in the tactical meeting never reads about full time. */
   const stages={
-    meeting:['TACTICAL MEETING','Team Selection','selection','PREPARATION'],
-    selection:['TEAM SELECTION','Submit Team',null,'SELECTION'],
-    briefing:['BRIEFING','Go to Match','news','BRIEFING'],
-    news:['TEAM NEWS','Dressing Room','preTalk','OFFICIAL LINEUPS'],
-    preTalk:['DRESSING ROOM','Match Preview','preview','TEAM TALK'],
-    preview:['MATCH PREVIEW','Go to Pitch','live','BROADCAST'],
-    half:['HALF TIME','Dressing Room','halfTalk','INTERVAL / ANALYSIS'],
-    halfTalk:['HALF-TIME TEAM TALK','Start Second Half',null,'INTERVAL / DRESSING ROOM'],
-    full:['FULL TIME','Dressing Room','fullTalk','FULL TIME / ANALYSIS'],
-    fullTalk:['FINAL TEAM TALK','Return to Clubhouse',null,'FULL TIME / DRESSING ROOM']
+    meeting:['TACTICAL MEETING','Select the XI','selection','PLAN'],
+    selection:['TEAM SELECTION','Submit team sheet',null,'SELECT XI'],
+    briefing:['TEAM REVIEW','Read team news','news','REVIEW'],
+    news:['TEAM NEWS','Start the team talk','preTalk','TEAM NEWS'],
+    preTalk:['DRESSING ROOM','Watch the broadcast','preview','KICK OFF'],
+    preview:['MATCH PREVIEW','Go to the pitch','live','KICK OFF'],
+    half:['HALF TIME','Hold the half-time talk','halfTalk','HALF TIME'],
+    halfTalk:['HALF-TIME TEAM TALK','Start the second half',null,'HALF TIME'],
+    full:['FULL TIME','Read the final team talk','fullTalk','FULL TIME'],
+    fullTalk:['FINAL TEAM TALK','Return to clubhouse',null,'FULL TIME']
   };
-  const tunnel=[['meeting','Tactical meeting','Meet'],['selection','Team selection','XI'],['briefing','Briefing','Brief'],['news','Team news','News'],['preTalk','Dressing room','Talk'],['preview','Broadcast','Pitch'],['half','Half time','HT'],['full','Full time','FT']];
+  const prepRail=[['Plan','Meet'],['Select XI','XI'],['Review','Brief'],['Team News','News'],['Kick off','Pitch']];
+  const prepStep={meeting:0,selection:1,briefing:2,news:3,preTalk:4,preview:4};
+  const matchRail=[['Half time','HT'],['Team talk','Talk'],['Full time','FT'],['Final talk','Talk']];
+  const matchStep={half:0,halfTalk:1,full:2,fullTalk:3};
   function create({store,crest,portrait,onReturn}){
     const $=id=>document.getElementById(id), shell=$('seasonMatch'), body=$('seasonMatchBody'), live=$('matchScreen'), club=$('homeScreen'), view=()=>global.TLMatchView;
     const ui={};let timer;
@@ -49,8 +55,9 @@
       const moved=shell.dataset.stage!==stage;
       shell.dataset.stage=stage;
       if(moved){
-        const active=tunnel.findIndex(([key])=>key===({halfTalk:'half',fullTalk:'full'})[stage]||key===stage);
-        $('seasonMatchRoute').innerHTML=tunnel.map(([,name,short],i)=>`<li${i===active?' aria-current="step"':i<active?' data-complete="true"':''}><span>${i+1}</span><b>${name}</b><small>${short}</small></li>`).join('');
+        const inMatch=Object.hasOwn(matchStep,stage);
+        const rail=inMatch?matchRail:prepRail, active=inMatch?matchStep[stage]:prepStep[stage];
+        $('seasonMatchRoute').innerHTML=rail.map(([name,short],i)=>`<li${i===active?' aria-current="step"':i<active?' data-complete="true"':''}><span>${i+1}</span><b>${name}</b><small>${short}</small></li>`).join('');
       }
       $('seasonMatchTitle').textContent=title;
       $('seasonMatchKicker').textContent=kicker;

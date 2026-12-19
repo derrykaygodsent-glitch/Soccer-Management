@@ -2140,3 +2140,70 @@ in `.fm-squad-group small`; the sheet headers now sit at 7.3:1.
   commit and compared shot-for-shot at 1440 and 390: **18 of 20 captures byte-identical** (Home, Inbox,
   Day, Squad, Training, Fixtures, Transfers, Finance, Intelligence, Job market). The two that differ, Day and Finance at 1440, differ between two captures of the *same* build as well, so they are the
   page's own live element, not a leak.
+
+## 36. Matchday · the prep rail, the touchline tray, and the Season Book index
+
+The matchday half of Phase 6, measured before and after with a headless walk of the same save on
+both bundles (`.staging/ui-phase6.cjs`, raw reports `.audit/phase6-before.json` and
+`.audit/phase6-after.json`, screenshots `.audit/shots/{before,after}-*`). The "before" side is the
+committed bundle at `2ff1701`, served from `git show HEAD:index.html`, so nothing about the baseline
+is remembered rather than measured.
+
+### Five-step prep rail, one CTA per step
+
+| | before (`2ff1701`) | after |
+|---|---|---|
+| Route shown during preparation | 8 mixed steps: Tactical meeting, Team selection, Briefing, Team news, Dressing room, Broadcast, Half time, Full time | **5: Plan, Select XI, Review, Team News, Kick off** (half-time and full-time get their own rail once the game is under way) |
+| Primary buttons visible on the meeting stage | **4** (advance plus three lime advice chips) | **1** (the advance only; the chips are outline choices) |
+| Primary buttons on every stage walked | 4, 1, 1, 1, 1, 1 | **1, 1, 1, 1, 1, 1** |
+| Advance labels | Team Selection, Submit Team, Go to Match, Dressing Room, Match Preview, Go to Pitch | Select the XI, Submit team sheet, Read team news, Start the team talk, Watch the broadcast, Go to the pitch |
+| Kick-off naming | the last prep step was "Broadcast" and the live button said Kick off | the rail step is **Kick off** and the pitch still opens on the `Kick off` control (one naming system end to end) |
+| Advice chip behaviour | `Use deeper line` → lime, applies | `Use deeper line` → outline, still applies (`Applied`), verified by click in the same walk |
+| Page errors during the full walk (meeting to pitch) | 0 | 0 |
+
+The walk clicks through all six stages, submits the team sheet through the confirm dialog, and
+asserts exactly one visible `.cc-btn-primary` at every step; the before side only records (the
+assertion is the gate).
+
+### Live touchline tray
+
+| | before | after |
+|---|---|---|
+| Tray (`#deckTray`) | did not exist, the lineup and its three buttons sat open on every live screen | present and **closed by default** (`hidden`, `aria-expanded="false"`) |
+| One Tactical desk action | no named action; `Quick tactics`, `Squad`, `Stats` exposed in the header plus an `Open match events` icon in the feed | **one `Tactical desk` button** in the team header; pressing it opens the tray (`deckTray` visible, `aria-expanded="true"`, all three controls inside) |
+| Events icon in the feed | present | folded into the desk (tabs unchanged), element gone from the bundle |
+| Desk naming | dialog titled `Touchline desk`, break button `Touchline desk` | `Tactical desk` in both places |
+| Page errors | 0 | 0 |
+
+### Season Book with an index
+
+Same career (two sealed seasons, Ghana), Book tab of the competition room:
+
+| | before | after |
+|---|---|---|
+| Season index | **0** index controls; every season was one big open `<details>` inside another | **2 chips** (`2025/26 · 2024/25`, `aria-pressed`), range line `Showing season 2025 of 2 sealed seasons` |
+| Open disclosures on the page | **6** (both seasons expanded at once) | **4**: the standing disclosure contract keeps every disclosure open, but only the picked season is in the document as visible content, so it is two of them instead of four |
+| Season blocks visible | all seasons at once | **1 visible, 1 hidden but still in the document**; clicking the other chip swaps and rewrites the range (`Showing season 2024 of 2 sealed seasons`, verified) |
+| Page height at 1440 | 1,930 px (2.14 folds) | **1,529 px (1.70 folds)** |
+| Page height at 390 | 2,541 px (3.85 folds) | **1,899 px (2.88 folds)** |
+| Page errors | 0 | 0 |
+
+### Verification around the numbers
+
+- `node --test` suite: **859 tests, 852 pass, 7 fail** on the first run after this change,
+  which exposed one real violation (`disclosure-defaults`: the Season Book had collapsed
+  disclosures); with the disclosures reopened under the standing contract the suite is back to
+  the known six failures (158, 206, 311, and 654, 792, 856 after the three new Season Book tests
+  shifted the numbering).
+- `scripts/matches-browser.cjs` (four widths plus the Enter matchday probe): **passes again**. It
+  was failing at HEAD before this session for two environmental reasons, neither caused by these
+  edits: the seeded demo career never called `W.activate`, so its roster ids were the regen format
+  while the page's pool was the verified format (`Condition · 0 available`, four open jobs instead
+  of two), and the bundled fontconfig only looks in `/tmp/fonts`, which was empty in this sandbox,
+  so every text node measured 0 px wide and Playwright saw the first heading as hidden. Fixed by
+  activating the demo before reading the roster, and by copying the packaged Open Sans into
+  `/tmp/fonts`.
+- `scripts/ui-contract.cjs --career=.audit/career.json`: 86 screens at 1440 and 390, **2 runtime
+  errors (`require is not defined`, one per width) that reproduce identically on the `2ff1701`
+  bundle**, so they are a pre-existing baseline item for the Phase 8 contract pass, not a
+  regression from this session.

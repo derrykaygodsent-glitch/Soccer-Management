@@ -108,7 +108,7 @@
     } else if (tab === 'Honours') {
       panel = g.TLHonours.render(s, n);
     } else if (tab === 'Book') {
-      panel = g.TLSeasonBook.render(s, n);
+      panel = g.TLSeasonBook.render(s, n, ui);
     } else if (cups) {
       panel = g.TLCups.render(s, n);
     } else if (stats) {

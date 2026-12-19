@@ -938,7 +938,7 @@
 
   function wire() {
     const preferences=$('matchOptions');document.addEventListener('pointerdown',event=>{if(preferences.open&&!preferences.contains(event.target))preferences.open=false;},true);document.addEventListener('keydown',event=>{if(event.key==='Escape'&&preferences.open){preferences.open=false;preferences.querySelector('summary').focus();}});
-    const head=$('matchScreen').querySelector('.broadcast-head');head.append($('matchHome'),$('matchOptions'),$('btnPlay'));$('matchOptions').querySelector('.controls').append($('btnSetup'),$('btnStats'));$('btnSquad').onclick=()=>openDesk('squad');$('focusTactics').onclick=()=>openDesk('tactics');$('focusSub').onclick=()=>{state.replaceId=state.selected;openDesk('squad');};$('focusRole').onchange=e=>{const p=state.selected?state.meta[state.selected]:null;if(p)focusRoleChange(p,e.target.value);};
+    const head=$('matchScreen').querySelector('.broadcast-head');head.append($('matchHome'),$('matchOptions'),$('btnPlay'));$('matchOptions').querySelector('.controls').append($('btnSetup'));$('btnDeck').onclick=()=>{const tray=$('deckTray'),open=tray.hidden;tray.hidden=!open;$('btnDeck').setAttribute('aria-expanded',String(open));};$('btnSquad').onclick=()=>openDesk('squad');$('focusTactics').onclick=()=>openDesk('tactics');$('focusSub').onclick=()=>{state.replaceId=state.selected;openDesk('squad');};$('focusRole').onchange=e=>{const p=state.selected?state.meta[state.selected]:null;if(p)focusRoleChange(p,e.target.value);};
     $('btnPlay').addEventListener('click', togglePlay);
     $('btnSkip').addEventListener('click', toggleSkip);
     const modeOptions = Object.values(V.MODES).map(mode => `<option value="${mode.id}">${mode.label}</option>`).join('');
@@ -985,7 +985,7 @@
       $('setupDialog').close(); prepare(config);
     });
     for (const b of document.querySelectorAll('[data-close]')) b.addEventListener('click', () => $(b.dataset.close).close());
-    for (const [button, panel] of [['btnTactics', 'tactics'], ['btnStats', 'stats'], ['btnEvents', 'events']]) $(button).addEventListener('click', () => openDesk(panel));
+    for (const [button, panel] of [['btnTactics', 'tactics'], ['btnStats', 'stats']]) $(button).addEventListener('click', () => openDesk(panel));
     $('deskTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setDesk(b.dataset.tab); });
     $('deskTabs').addEventListener('keydown', e => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;

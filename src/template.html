@@ -91,7 +91,6 @@
         <span class="feed-label"><span class="feed-pip"></span><span id="feedLabel">Match feed</span></span>
         <p id="feedText" aria-live="polite">The players are in position. Kick off when you’re ready.</p>
         <time id="feedTime" aria-hidden="true">00′</time>
-        <button class="icon-button feed-button" id="btnEvents" type="button" aria-label="Open match events" title="Match events"><svg class="icon" aria-hidden="true"><use href="#i-events"/></svg></button>
       </div>
 
       <details open class="match-options" id="matchOptions"><summary aria-label="Match preferences">⚙ <span>Preferences</span></summary><div class="controls" aria-label="Match controls">
@@ -116,11 +115,16 @@
           <div><div class="team-kicker"><span id="clubLineupLabel">Starting XI</span><span class="team-shape" id="formationLabel">4-3-3</span></div><h2 id="teamTitle">Rennes</h2></div>
         </div>
         <div class="team-actions">
+          <button class="button team-button" id="btnDeck" type="button" aria-expanded="false" aria-controls="deckTray"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Tactical desk</span></button>
+        </div>
+      </div>
+      <div id="deckTray" class="team-tray" hidden>
+        <div class="team-actions">
           <button class="button team-button" id="btnTactics" type="button"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Quick tactics</span></button>
           <button class="button team-button" id="btnSquad" type="button">Squad</button><button class="button team-button" id="btnStats" type="button"><svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg><span>Stats</span></button>
         </div>
+        <div id="lineup" class="lineup" aria-label="Your club’s players"></div>
       </div>
-      <div id="lineup" class="lineup" aria-label="Your club’s players"></div>
     </section>
 
     <footer class="footer"><div><span>TOUCHLINE 26</span><span class="footer-sep"></span><span>CLASSIC MATCH VIEW</span><span class="referee-key" title="The dark R marker on the pitch"><b aria-hidden="true">R</b> Referee</span></div><div class="shortcut"><kbd>Space</kbd> Play / pause <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Speed</div></footer>
@@ -151,8 +155,8 @@
 
   <dialog id="deskDialog" class="dialog desk" aria-labelledby="deskTitle">
     <div class="dialog-head">
-      <div><div class="eyebrow"><i></i> Match centre</div><h2 id="deskTitle">Touchline desk</h2></div>
-      <button class="icon-button" data-close="deskDialog" type="button" aria-label="Close touchline desk"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div><div class="eyebrow"><i></i> Match centre</div><h2 id="deskTitle">Tactical desk</h2></div>
+      <button class="icon-button" data-close="deskDialog" type="button" aria-label="Close tactical desk"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
     <div class="desk-tabs" id="deskTabs" role="tablist" aria-label="Match information">
       <button type="button" id="navTactics" data-tab="tactics" role="tab" aria-controls="tab-tactics" aria-selected="true">Tactics</button>
@@ -168,7 +172,7 @@
 
   <dialog id="breakDialog" class="dialog break-dialog" aria-labelledby="breakTitle">
     <div class="dialog-head"><div><div class="eyebrow"><i></i> Match summary</div><h2 id="breakTitle">Half time</h2></div></div>
-    <div class="dialog-body"><div id="breakScore" class="break-score"></div><div id="breakStats"></div><div class="dialog-actions"><button class="button break-home" type="button" data-return-home>Home</button><button class="button" id="btnBreakDesk" type="button"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Touchline desk</button><button class="button primary" id="btnBreakContinue" type="button">Second half</button></div></div>
+    <div class="dialog-body"><div id="breakScore" class="break-score"></div><div id="breakStats"></div><div class="dialog-actions"><button class="button break-home" type="button" data-return-home>Home</button><button class="button" id="btnBreakDesk" type="button"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Tactical desk</button><button class="button primary" id="btnBreakContinue" type="button">Second half</button></div></div>
   </dialog>
   <div id="toast" class="toast" role="status" hidden></div>
   </div>

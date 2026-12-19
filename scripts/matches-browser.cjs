@@ -10,11 +10,14 @@ const F = require('../src/fa-season');
 const demo = W.create({name:'Ama Mensah',age:30,gender:'Female',nation:'Ghana',job:'Community coach',marital:'Single',children:[],face:'Oval',skin:'Brown',path:'found'},'match-centre-demo');
 const club = 'Asante Kotoko';
 demo.club = {name:club,owner:false,appointed:0,stadium:'Baba Yara Sports Stadium'};
-demo.roster = W.pool.filter(p=>p.club===club).map(p=>p.id);
 const fixtures = F.fixtures(demo,'Ghana',2026).filter(f=>[f.team,f.host].includes(club));
 const next = fixtures[5];
 const results = [[2,1],[1,2],[1,1],[2,0],[3,0]];
 demo.day=next.day-4;
+/* Activate before reading the roster: the verified squad catalogues only load on
+   activate, and the seeded page re-activates this same save on boot. */
+W.activate(demo);
+demo.roster = W.pool.filter(p=>p.club===club).map(p=>p.id);
 demo.leagueScores=Object.fromEntries(fixtures.slice(0,5).map((f,i)=>[f.key,{score:f.team===club?results[i]:[...results[i]].reverse()}]));
 demo.boards=[{ids:demo.roster.slice(0,9),defenseFormation:'4-3-3'}];
 demo.disciplineBans=[{club,player:demo.roster[0],fixtureKeys:[{key:next.key}]}];

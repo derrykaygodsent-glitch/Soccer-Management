@@ -282,6 +282,16 @@ test('the offline bundle has an isolated match shell, not a stage picker or a re
   assert.match(page,/id="clubWaiting" hidden/);
   assert.match(page,/In-possession formation/);assert.match(page,/Player roles & instructions/);assert.match(page,/data-tactical-role/);assert.match(page,/TACTICAL REVIEW/);assert.match(page,/Opposition · observed match evidence/);
   assert.doesNotMatch(page,/Scripted example|Play Classic 2D|Review-only Rennes|Sample data · Changes do not affect/);
+  /* Live touchline tray: closed by default behind one Tactical desk action. */
+  assert.match(page,/id="btnDeck"[^>]*aria-expanded="false"[^>]*aria-controls="deckTray"/);
+  assert.match(page,/<div id="deckTray" class="team-tray" hidden/);
+  assert.doesNotMatch(page,/id="btnEvents"/,'the events shortcut folded into the desk');
+  /* Five-step prep rail, one advance action per step. */
+  assert.match(page,/\['Plan','Meet'\],\['Select XI','XI'\],\['Review','Brief'\],\['Team News','News'\],\['Kick off','Pitch'\]/);
+  assert.match(page,/meeting:\['TACTICAL MEETING','Select the XI'/);
+  assert.match(page,/selection:\['TEAM SELECTION','Submit team sheet'/);
+  assert.match(page,/briefing:\['TEAM REVIEW','Read team news'/);
+  assert.match(page,/preview:\['MATCH PREVIEW','Go to the pitch'/);
 });
 
 test('Club Season preparation renders the separate phases and stable-ID role/duty instructions',()=>{
