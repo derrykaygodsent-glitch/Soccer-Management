@@ -409,7 +409,7 @@
     const body = [...bodyOf(m.text, title), ...(report.body || [])];
     const club = clubName(s), outside = /^National FA/.test(m.from);
     const org = outside ? 'National Football Association' : (club || 'Club office');
-    const office = outside ? 'Licensing & discipline office' : 'Office of the board';
+    const office = outside ? 'Governance office' : 'Office of the board';
     return `<article class="nws-doc"><div class="nws-paper">
       <header class="nws-paper-head">${outside ? '' : `<div class="nws-paper-crest">${club ? H.shield(club) : ''}</div>`}<div><strong>${esc(org)}</strong><small>${esc(office)}</small></div><span class="nws-paper-mark">OFFICIAL</span></header>
       <p class="nws-paper-ref">${esc(dayText(m, H))}${m.reference ? ` · Reference ${esc(m.reference)}` : ''}</p>

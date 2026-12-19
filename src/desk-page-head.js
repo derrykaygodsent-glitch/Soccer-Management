@@ -11,9 +11,9 @@
       sub: 'The next fixture, the season ahead and what the squad still needs.'
     },
     faOffice: {
-      kicker: 'CLUB / COMPLIANCE',
-      title: 'Licensing & discipline',
-      sub: 'The national FA licence, misconduct charges and the independent appeals panel.'
+      kicker: 'CLUB / GOVERNANCE',
+      title: 'Governance',
+      sub: 'Founding, licence and league entry on one rail, with every deadline the file can hold.'
     },
     create: {
       kicker: 'CLUB / FOUNDING',

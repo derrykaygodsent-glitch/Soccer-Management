@@ -188,9 +188,9 @@
     } else if (app && app.status === 'pending') {
       rows.push({ mark: 'clock', tone: 'open', title: 'National FA club licence', note: `${esc(app.club)} · decision on ${dayText(app.decisionDay)}`, state: 'In review' });
     } else if (app && app.status === 'refused') {
-      rows.push({ mark: 'lock', tone: 'stop', title: 'National FA club licence', note: app.appealUntil && s.day <= app.appealUntil ? `Refused · appeal open until ${dayText(app.appealUntil)}` : 'Refused · reapply from Licensing & discipline', state: 'Refused' });
+      rows.push({ mark: 'lock', tone: 'stop', title: 'National FA club licence', note: app.appealUntil && s.day <= app.appealUntil ? `Refused · appeal open until ${dayText(app.appealUntil)}` : 'Refused · reapply from Governance', state: 'Refused' });
     } else {
-      rows.push({ mark: 'dot', tone: 'idle', title: 'National FA club licence', note: 'Apply from Licensing & discipline', state: 'Not started' });
+      rows.push({ mark: 'dot', tone: 'idle', title: 'National FA club licence', note: 'Apply from Governance', state: 'Not started' });
     }
     const owner = !!(s.club && s.club.owner);
     const founded = safe(() => (s.faRecords || []).some((r) => (r.approved || []).includes(s.club && s.club.name)), false);
@@ -562,7 +562,7 @@
         <p class="crh-copy">The club licence runs for a year and is assessed on ground access, governance and club funds. The assistant’s notebook points to the licensing office when a renewal is due.</p>
         <div class="crh-actions">
           ${s.club ? '<button type="button" class="crh-btn" data-fa-action="licence">Apply for the club licence</button>' : ''}
-          <button type="button" class="crh-btn is-quiet" data-life="go" data-v="faOffice">Licensing & discipline</button>
+          <button type="button" class="crh-btn is-quiet" data-life="go" data-v="faOffice">Governance</button>
         </div>
       </article>
     </div>`;

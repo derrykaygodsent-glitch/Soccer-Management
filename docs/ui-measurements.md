@@ -2351,3 +2351,109 @@ against the 13,930.1 KiB baseline.
 the invitation in the career so both builds face the same letter); shots
 `.audit/shots/board-{before,after}-continue.png`, `board-{390,1440}-{list,reader}-{before,after}.png`,
 `board-390-{meeting,answered-half,held,skipped,after-held}.png`, `board-1440-meeting.png`.
+
+## 39. The governance hub: founding, licence and league entry on one rail
+
+**The plan's last Phase 7 item** (`ui-rebuild-plan.md`): "Association/Governance hub:
+founding → licence → league entry dependency rail, current licence, applications/appeals,
+discipline as separate views." Gate: "every governance deadline visible on one screen",
+and the standing rule that danger actions use preflight.
+
+**Measured before.** The association file is spread over four screens. `create` holds the
+founder studio, the founding window and, for an owner, the league entry article; `faOffice`
+holds two long articles (licence, then discipline) with no relation to each other; the
+boardroom holds ground leases and board reviews; the calendar holds every deadline but
+only as diary entries. On a career seeded with the real states (licence refused with four
+days of appeal left, fine due in six, case appeal in nine, ground lease ends in twelve,
+board progress review in twenty) the `faOffice` screen at 390 shows only the appeal
+deadline and the fine, is 1,572 px tall (1,026 px at 1440), and has no rail, no tabs and
+no deadline list: rail 0, steps 0, deadline list 0, tabs 0, lease absent, mandate absent.
+Contract states cover `faOffice` and `create` with the same two pre-existing `require`
+errors; sweep `faOffice` default fold 1.41 at 390, 1.00 at 768 and 1440.
+
+**The design, on paper before the build.**
+
+1. **One screen, same door.** The hub is the `faOffice` destination rebuilt in place, so
+   routing, contract states, sweep pages and every link into "Licensing & discipline"
+   keep working. The nav label becomes `Governance`, the page head becomes
+   `CLUB / GOVERNANCE · Governance`, and the card under it reads `Founding, licence and
+   league entry`. The founder forms stay on `create`: the hub shows their status and
+   links there, it does not absorb the studio.
+2. **The dependency rail** (always on screen): three steps, `Founding registration →
+   Club licence → League entry`, each with a state word, the date that state turns on,
+   and where the step is not the manager's to take it says so honestly (`Existing club,
+   the charter is on file`). States: founding from owner/draft/papers/window; licence from
+   current/pending/refused/appeal/not held; league entry from admitted/filed/window for
+   owners and `Your club holds its place` for a hired manager. Done steps read teal,
+   the step that needs a decision reads periwinkle, waiting steps read plain.
+3. **Every deadline in one list, always on screen.** A `deadlines(s)` helper collects the
+   association's dates from the records themselves (draft hearing, licence decision day,
+   licence appeal window, licence renewal, fine due, case appeal window, founding window
+   open and close, league entry open and lock) plus the governance plans (founding,
+   founding papers, licence decisions, founders meeting, board progress review, ground
+   lease, ground works), drops anything already resolved, sorts by day and prints date,
+   days left in the game's words (`Today`, `In 6 days`, `4 days overdue`) and a button
+   that opens the screen where that deadline is answered. This list is the gate: if a
+   date can stop the manager, it is on this screen.
+4. **Three views, per the plan.** Tabs under the rail: `Licence` (the current licence or
+   the evidence checklist with the blockers in the association's words and the submit
+   button), `Applications & appeals` (founding receipt or window status with a link to the
+   founding desk, the league entry article for owners, licence appeal forms and decisions
+   in review), `Discipline` (suspensions, cases, appeal forms, pay). The rail and the
+   deadline list never switch: the views only change what is under them.
+5. **Danger actions use preflight.** Submitting the licence application and paying a fine
+   leave club funds, so both buttons carry `data-tl-action="danger"` and
+   `data-tl-preflight` (the contract counts them) and their handlers open the same
+   `TLCareerFiles.confirm` consequence dialog the rest of the desk uses, naming the amount
+   and the account. Filing an appeal is a formal act and gets the same confirmation.
+   Exactly one `data-tl-action="primary"` on the screen, the licence submit when it is
+   the next move.
+6. **Where it lives in code.** `src/fa-office.js` keeps every existing export (apply,
+   decide, appeal, review, pay, recordMatch, suspended, current, blockers, licenceEvidence)
+   and grows `rail(s)`, `deadlines(s)`, `set(tab)` and a `render(s)` that composes rail +
+   deadlines + tabs + the active view. `manager-desk` changes: the card title, a
+   `data-fa-tab` click branch, preflight on `data-fa-action` and `data-fa-pay`, and the
+   appeal submit gains the confirm. `screen-head` and `desk-page-head` rename the label;
+   `career-hub` copy follows. No simulation, no save format, no new files: the hub is
+   rendered CSS and strings only, plus `.gov-*` styles in `office.css`.
+
+**Build boundaries.** Reads only: `s.licence*`, `s.faCases`, `s.disciplineBans`,
+`s.draft`, `s.foundingPapers`, `s.entries`, `s.plans`, `s.club.governance`, and the
+existing fa-hearing window helpers. Writes stay inside the existing commands
+(`faLicence`, `faAppeal`, `faPay`, `fileEntry`, `foundingPapers`, `register`). The only
+behaviour change is the two preflight dialogs, which delay a command until the manager
+confirms it.
+
+### Verification (governance hub)
+
+Measured with `.staging/governance-probe.cjs` against the same seeded career
+(`gov-demo-<tag>`: hired manager at Asante Kotoko, refused licence with appeal
+window open, unpaid fine, draft lease and mandate plans, unread FA letter), then
+`scripts/ui-contract.cjs` and `scripts/ui-sweep.cjs` against `.audit/career.json`,
+then `node --test`.
+
+- Before, 390: h1 "Licensing & discipline"; rail 0, steps 0, deadline list 0, tabs 0;
+  appeal window and fine visible only inside prose, ground lease and board mandate
+  nowhere on the screen; page height 1572 px; 0 page errors. Before, 1440: height
+  1026 px, same zeros.
+- After, 390: h1 "Governance"; rail 1 with 3 steps (Founding registration Complete
+  in teal, Club licence Refused with the appeal date in periwinkle, League entry
+  Held for the hired manager), deadline list 1 carrying every date, view tabs 3;
+  appeal by, fine due, ground lease and board mandate all present; heights 1480 /
+  1401 / 1618 px for Licence / Applications and appeals / Discipline; docOverflow
+  false; 0 page errors. After, 1440: same counts, heights 1027 / 1071 / 1223 px,
+  0 page errors.
+- Contract: 86 states, 2 pre-existing `require is not defined` errors (Phase 8
+  baseline, unchanged); `dangerNoPreflight` 0; the faOffice row reports danger 1
+  with its preflight mark at both widths; noH1 unchanged.
+- Sweep: 768 rows, 0 docOverflow; faOffice 390 default fold 1.41 to 1.33, contrast
+  failures 0 on the default view at every width.
+- Suite: 870 tests, 864 pass, 6 fail; the six failures are byte-identical to the
+  pre-change baseline (diffed from `.staging/suite-board-full.log`). The new
+  `test/governance-hub.test.cjs` contributes 6 passing tests.
+- Build: 13,939.9 to 13,954.1 KiB. Danger marks: licence submit, fine pay and both
+  appeal submits carry `data-tl-action="danger"` with `data-tl-preflight` and each
+  handler awaits `g.TLCareerFiles.confirm` before `change(...)`.
+- Shots: `.audit/shots/governance-{390,1440}-before.png`,
+  `governance-{390,1440}-after.png` and
+  `governance-{390,1440}-after-{licence,applications,discipline}.png`.

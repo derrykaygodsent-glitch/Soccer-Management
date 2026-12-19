@@ -199,6 +199,9 @@
     staffAssignment: ['case', 'Staff assignment', 'A piece of work is due on your desk', 'scheduled'],
     licence: ['club', 'FA founding review', 'The association reviews your club', 'scheduled'],
     founding: ['club', 'FA founding review', 'The association reviews your club', 'scheduled'],
+    licenceDecision: ['club', 'Licence decision', 'The association answers the year-round application', 'scheduled'],
+    licenceAppealDecision: ['club', 'Licence appeal decision', 'The independent panel answers the licence appeal', 'scheduled'],
+    faAppealDecision: ['club', 'Appeal decision', 'The independent panel answers the disciplinary appeal', 'scheduled'],
     pressConference: ['career', 'Press conference', 'The media room expects you', 'scheduled'],
     founderClearance: ['career', 'Travel paperwork decision', 'Check your founding relocation file', 'scheduled'],
     founderDepart: ['career', 'Departure for new home', 'Airport check-in and passport control', 'booked'],
@@ -692,7 +695,10 @@
     'Shares mature': ['finance', 'Accounts'],
     'Rent renewal': ['household', 'Household'],
     'Household essentials': ['household', 'Household'],
-    'Promise deadline': ['clubPromises', 'Promises']
+    'Promise deadline': ['clubPromises', 'Promises'],
+    'Licence decision': ['faOffice', 'Governance'],
+    'Licence appeal decision': ['faOffice', 'Governance'],
+    'Appeal decision': ['faOffice', 'Governance']
   };
   const cap = w => String(w || '').replace(/^./, c => c.toUpperCase());
 

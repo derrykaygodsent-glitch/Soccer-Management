@@ -14,7 +14,7 @@
       ['fixtures', 'Matches'], ['league', 'Competitions'], ['vision', 'Boardroom'],
       ['club', 'Club profile'], ['transfers', 'Transfers'], ['bids', 'Transfer talks'], ['scouting', 'Scouting'],
       ['intelligence', 'Football intelligence'], ['clubPromises', 'Club promises'],
-      ['faOffice', 'Licensing & discipline'], ['create', 'Club founding']] },
+      ['faOffice', 'Governance'], ['create', 'Club founding']] },
     { id: 'world', label: 'World', items: [
       ['world', 'Overview'], ['district', 'Explore district'], ['neighbourhood', 'Community'],
       ['social', 'News & social'], ['pressroom', 'Press room'], ['atlas', 'Atlas']] },
@@ -62,7 +62,7 @@
     scouting: { go: 'intelligence', label: 'Open scouting reports' },
     intelligence: { go: 'scouting', label: 'Open scouting' },
     clubPromises: { go: 'vision', label: 'Open the boardroom' },
-    faOffice: { go: 'club', label: 'Open the club profile' },
+    faOffice: { go: 'vision', label: 'Open the boardroom' },
     create: { go: 'club', label: 'Open the club profile' },
     succession: { go: 'legacy', label: 'Open legacy' },
 

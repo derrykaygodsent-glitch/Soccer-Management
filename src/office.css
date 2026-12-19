@@ -2156,3 +2156,35 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .bm-options{display:grid;gap:8px;margin-top:10px}
 .bm-options button{min-height:44px;padding:11px 14px;text-align:left;line-height:1.4}
 .bm-note{padding:12px 2px;color:#c9b7a9;line-height:1.5}
+
+/* ---- Governance hub (faOffice): rail, deadline list, view tabs ---- */
+.gov-rail{display:flex;gap:10px;overflow-x:auto;margin:0 0 16px;padding:2px 2px 8px;list-style:none}
+.gov-step{flex:1 1 0;min-width:150px;border:1px solid #44393d;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:#191215}
+.gov-step small{letter-spacing:.12em;color:#a7959a;font-size:11px;text-transform:uppercase}
+.gov-step b{font-family:var(--tl-head);font-size:16px;color:#efe6da}
+.gov-state{font-family:var(--tl-head);font-size:13px}
+.gov-step[data-tone="done"] .gov-state{color:#7fd6a8}
+.gov-step[data-tone="now"] .gov-state,.gov-step[data-tone="stop"] .gov-state{color:#a8bdf5}
+.gov-step[data-tone="idle"] .gov-state{color:#a7959a}
+.gov-step p{font-size:12px;color:#cdbfc4;margin:0;flex:1}
+.gov-step button{align-self:flex-start;font-size:12px;font-family:var(--tl-head);background:transparent;border:1px solid #55474b;color:#efe6da;border-radius:6px;padding:6px 10px;cursor:pointer;min-height:32px}
+.gov-step button:hover{border-color:#8a7a7f}
+.gov-deadlines{border-top:1px solid #44393d;padding-top:10px;margin-bottom:14px}
+.gov-deadlines header{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
+.gov-deadlines header small{letter-spacing:.14em;color:#a7959a;font-size:11px}
+.gov-deadlines header b{font-family:var(--tl-head);font-size:14px;color:#efe6da}
+.gov-deadlines ol{list-style:none;display:flex;flex-direction:column;gap:2px}
+.gov-deadlines li{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:6px;border:1px solid transparent}
+.gov-deadlines li:hover{border-color:#44393d;background:#1d1518}
+.gov-deadlines li.is-late{border-color:var(--ui-attention)}
+.gov-deadlines time{font-family:var(--tl-head);font-size:13px;color:#efe6da;min-width:96px}
+.gov-deadlines li span{flex:1;display:flex;flex-direction:column;gap:1px}
+.gov-deadlines li span b{font-size:13px;color:#efe6da;font-weight:600}
+.gov-deadlines li span small{font-size:11px;color:#cdbfc4}
+.gov-deadlines li button{font-size:12px;font-family:var(--tl-head);background:transparent;border:1px solid #55474b;color:#efe6da;border-radius:6px;padding:6px 10px;cursor:pointer;min-height:32px}
+.gov-deadlines li button:hover{border-color:#8a7a7f}
+.gov-deadlines .gov-quiet{font-size:13px;color:#cdbfc4}
+.gov-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.gov-tabs button{font-family:var(--tl-head);font-size:13px;padding:8px 14px;min-height:36px;border:1px solid #44393d;border-radius:6px;background:transparent;color:#a7959a;cursor:pointer}
+.gov-tabs button[aria-pressed="true"]{color:#efe6da;border-color:#8a7a7f;background:#241a1e;box-shadow:inset 0 -2px 0 var(--ui-attention)}
+.gov-tabs button:hover{color:#efe6da}
