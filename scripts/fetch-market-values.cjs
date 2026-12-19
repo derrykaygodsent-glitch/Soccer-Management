@@ -22,17 +22,17 @@ const TARGETS = [
   { id: 'netherlands', slug: 'eredivisie' },
   { id: 'portugal', slug: 'liga-portugal' },
   { id: 'turkey', slug: 'super-lig' },
-  { id: 'poland', slug: 'ekstraklasa' },
-  { id: 'brazil', slug: 'brasileirao' },
-  { id: 'argentina', slug: 'liga-profesional' },
-  { id: 'colombia', slug: 'liga-betplay' },
-  { id: 'usa', slug: 'mls' },
-  { id: 'mexico', slug: 'liga-mx' },
-  { id: 'ghana', slug: 'ghana-premier-league' },
-  { id: 'nigeria', slug: 'nigeria-professional-football-league' },
+  { id: 'poland', slug: 'pko-ekstraklasa', code: 'PL1' },
+  { id: 'brazil', slug: 'campeonato-brasileiro-serie-a', code: 'BRA1' },
+  { id: 'argentina', slug: 'liga-profesional-de-futbol' },
+  { id: 'colombia', slug: 'liga-betplay-dimayor', code: 'COLP' },
+  { id: 'usa', slug: 'major-league-soccer', code: 'MLS1' },
+  { id: 'mexico', slug: 'liga-mx-apertura', code: 'MEXA' },
+  { id: 'ghana', slug: 'premier-league', code: 'GHPL' },
+  { id: 'nigeria', slug: 'nigeria-professional-football-league', code: 'NPFL' },
   { id: 'egypt', slug: 'egyptian-premier-league' },
   { id: 'japan', slug: 'j1-league' },
-  { id: 'saudi', slug: 'saudi-professional-league' },
+  { id: 'saudi', slug: 'saudi-professional-league', code: 'SA1' },
 ];
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -240,7 +240,7 @@ async function main() {
   const codes = new Map();
   for (const m of nav.matchAll(new RegExp('/([a-z0-9-]+)/startseite/wettbewerb/([A-Z0-9]+)', 'g'))) if (!codes.has(m[1])) codes.set(m[1], m[2]);
   for (const t of targets) {
-    let code = codes.get(t.slug) || null;
+    let code = t.code || codes.get(t.slug) || null;
     if (!code) {
       try {
         const page = await get('https://www.transfermarkt.com/' + t.slug + '/startseite');
