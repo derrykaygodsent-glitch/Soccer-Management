@@ -3,7 +3,7 @@
  "slug": "premier-league",
  "code": "GB1",
  "source": "https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1",
- "fetchedAt": "2026-12-18",
+ "fetchedAt": "2026-12-19",
  "players": [
   {
    "name": "Erling Haaland",
@@ -267,7 +267,7 @@
    "raw": "€75.00M"
   },
   {
-   "name": "Josko Gvardiol",
+   "name": "Joško Gvardiol",
    "club": "Manchester City",
    "clubId": "281",
    "playerId": "475959",
