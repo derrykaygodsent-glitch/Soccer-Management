@@ -1,51 +1,52 @@
-node: v22.24.0  head: 7856cae223dc6725d56bbdff69fe952809b77598
-total 1196
-drwxr-xr-x 2 runner runner   4096 Dec 19 02:48 .
-drwxr-xr-x 5 runner runner   4096 Dec 19 02:47 ..
--rw-r--r-- 1 runner runner 166166 Dec 19 02:48 _challenge.html
--rw-r--r-- 1 runner runner     63 Dec 19 02:48 _diag.txt
--rw-r--r-- 1 runner runner 147027 Dec 19 02:47 _dup-p5.html
--rw-r--r-- 1 runner runner 147292 Dec 19 02:47 _dup-p6.html
--rw-r--r-- 1 runner runner    374 Dec 19 02:47 _error.txt
--rw-r--r-- 1 runner runner     37 Dec 19 02:48 _failures.txt
--rw-r--r-- 1 runner runner    595 Dec 19 02:48 _fetch-log.txt
--rw-r--r-- 1 runner runner      0 Dec 19 02:47 _nav-probe.html
--rw-r--r-- 1 runner runner      0 Dec 19 02:47 _nav.html
--rw-r--r-- 1 runner runner 146004 Dec 19 02:47 _sample-p1.html
--rw-r--r-- 1 runner runner 146877 Dec 19 02:47 _sample-p2.html
--rw-r--r-- 1 runner runner 147307 Dec 19 02:47 _sample-p3.html
--rw-r--r-- 1 runner runner 146018 Dec 19 02:47 _sample.html
--rw-r--r-- 1 runner runner 121375 Dec 19 02:48 _tabelle.html
--rw-r--r-- 1 runner runner  22473 Dec 19 02:47 england.json
+node: v22.24.0  head: 84a0f68ed01f591bfc73d083eb13215b4ec895be
+total 1344
+drwxr-xr-x 2 runner runner   4096 Dec 19 02:50 .
+drwxr-xr-x 5 runner runner   4096 Dec 19 02:50 ..
+-rw-r--r-- 1 runner runner 166144 Dec 19 02:50 _challenge.html
+-rw-r--r-- 1 runner runner     63 Dec 19 02:51 _diag.txt
+-rw-r--r-- 1 runner runner 147027 Dec 19 02:50 _dup-p5.html
+-rw-r--r-- 1 runner runner 147292 Dec 19 02:50 _dup-p6.html
+-rw-r--r-- 1 runner runner    374 Dec 19 02:50 _error.txt
+-rw-r--r-- 1 runner runner     37 Dec 19 02:50 _failures.txt
+-rw-r--r-- 1 runner runner   3286 Dec 19 02:51 _fetch-log.txt
+-rw-r--r-- 1 runner runner 168122 Dec 19 02:50 _kader-sample.html
+-rw-r--r-- 1 runner runner      0 Dec 19 02:50 _nav-probe.html
+-rw-r--r-- 1 runner runner      0 Dec 19 02:50 _nav.html
+-rw-r--r-- 1 runner runner 146004 Dec 19 02:50 _sample-p1.html
+-rw-r--r-- 1 runner runner 146877 Dec 19 02:50 _sample-p2.html
+-rw-r--r-- 1 runner runner 147307 Dec 19 02:50 _sample-p3.html
+-rw-r--r-- 1 runner runner 146018 Dec 19 02:50 _sample.html
+-rw-r--r-- 1 runner runner 121359 Dec 19 02:50 _tabelle.html
+-rw-r--r-- 1 runner runner    193 Dec 19 02:51 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: 7856cae223dc6725d56bbdff69fe952809b77598
-total 1196
-drwxr-xr-x 2 runner runner   4096 Dec 19 02:48 .
-drwxr-xr-x 5 runner runner   4096 Dec 19 02:47 ..
--rw-r--r-- 1 runner runner 166166 Dec 19 02:48 _challenge.html
--rw-r--r-- 1 runner runner     63 Dec 19 02:48 _diag.txt
--rw-r--r-- 1 runner runner 147027 Dec 19 02:47 _dup-p5.html
--rw-r--r-- 1 runner runner 147292 Dec 19 02:47 _dup-p6.html
--rw-r--r-- 1 runner runner    374 Dec 19 02:47 _error.txt
--rw-r--r-- 1 runner runner     37 Dec 19 02:48 _failures.txt
--rw-r--r-- 1 runner runner    595 Dec 19 02:48 _fetch-log.txt
--rw-r--r-- 1 runner runner      0 Dec 19 02:47 _nav-probe.html
--rw-r--r-- 1 runner runner      0 Dec 19 02:47 _nav.html
--rw-r--r-- 1 runner runner 146004 Dec 19 02:47 _sample-p1.html
--rw-r--r-- 1 runner runner 146877 Dec 19 02:47 _sample-p2.html
--rw-r--r-- 1 runner runner 147307 Dec 19 02:47 _sample-p3.html
--rw-r--r-- 1 runner runner 146018 Dec 19 02:47 _sample.html
--rw-r--r-- 1 runner runner 121375 Dec 19 02:48 _tabelle.html
--rw-r--r-- 1 runner runner  22473 Dec 19 02:47 england.json
+node: v22.24.0  head: 84a0f68ed01f591bfc73d083eb13215b4ec895be
+total 1344
+drwxr-xr-x 2 runner runner   4096 Dec 19 02:50 .
+drwxr-xr-x 5 runner runner   4096 Dec 19 02:50 ..
+-rw-r--r-- 1 runner runner 166144 Dec 19 02:50 _challenge.html
+-rw-r--r-- 1 runner runner     63 Dec 19 02:51 _diag.txt
+-rw-r--r-- 1 runner runner 147027 Dec 19 02:50 _dup-p5.html
+-rw-r--r-- 1 runner runner 147292 Dec 19 02:50 _dup-p6.html
+-rw-r--r-- 1 runner runner    374 Dec 19 02:50 _error.txt
+-rw-r--r-- 1 runner runner     37 Dec 19 02:50 _failures.txt
+-rw-r--r-- 1 runner runner   3286 Dec 19 02:51 _fetch-log.txt
+-rw-r--r-- 1 runner runner 168122 Dec 19 02:50 _kader-sample.html
+-rw-r--r-- 1 runner runner      0 Dec 19 02:50 _nav-probe.html
+-rw-r--r-- 1 runner runner      0 Dec 19 02:50 _nav.html
+-rw-r--r-- 1 runner runner 146004 Dec 19 02:50 _sample-p1.html
+-rw-r--r-- 1 runner runner 146877 Dec 19 02:50 _sample-p2.html
+-rw-r--r-- 1 runner runner 147307 Dec 19 02:50 _sample-p3.html
+-rw-r--r-- 1 runner runner 146018 Dec 19 02:50 _sample.html
+-rw-r--r-- 1 runner runner 121359 Dec 19 02:50 _tabelle.html
+-rw-r--r-- 1 runner runner    193 Dec 19 02:51 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: 7856cae223dc6725d56bbdff69fe952809b77598
-total 1196
-drwxr-xr-x 2 runner runner   4096 Dec 19 02:48 .
-drwxr-xr-x 5 runner runner   4096 Dec 19 02:47 ..
--rw-r--r-- 1 runner runner 166166 Dec 19 02:48 _challenge.html
--rw-r--r-- 1 runner runner     63 Dec 19 02:48 _diag.txt
--rw-r--r-- 1 runner runner 147027 Dec 19 02:47 _dup-p5.html
--rw-r--r-- 1 runner runner 1472
+node: v22.24.0  head: 84a0f68ed01f591bfc73d083eb13215b4ec895be
+total 1344
+drwxr-xr-x 2 runner runner   4096 Dec 19 02:50 .
+drwxr-xr-x 5 runner runner   4096 Dec 19 02:50 ..
+-rw-r--r-- 1 runner runner 166144 Dec 19 02:50 _challenge.html
+-rw-r--r-- 1 runner runner     63 Dec 19 02:51 _diag.txt
+-rw-r--r-- 1 runner runne
 == data/market-values/_error.txt
 Error: 202 challenge https://www.transfermarkt.com/navigation/wettbewerbe
     at get (/home/runner/work/Soccer-Management/Soccer-Management/scripts/fetch-market-values.cjs:75:9)
@@ -58,16 +59,27 @@ england: tabelle yielded only 2 clubs
 npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
 
 added 76 packages in 9s
-[get] direct 1 202 166145 https://www.transfermarkt.com/navigation/wettbewerbe
-::notice::direct attempt 1 202 166145B https://www.transfermarkt.com/navigation/wettbewerbe
-[get] direct ok 200 166144 https://www.transfermarkt.com/navigation/wettbewerbe
-[get] direct ok 200 121359 https://www.transfermarkt.com/premier-league/tabelle/wettbewerb/GB1
-- **england** FAILED: tabelle yielded only 2 clubs
-### failures
-england: tabelle yielded only 2 clubs
-
+[get] direct 1 202 166123 https://www.transfermarkt.com/navigation/wettbewerbe
+::notice::direct attempt 1 202 166123B https://www.transfermarkt.com/navigation/wettbewerbe
+[get] direct ok 200 166002 https://www.transfermarkt.com/navigation/wettbewerbe
+[get] direct ok 200 121343 https://www.transfermarkt.com/premier-league/tabelle/wettbewerb/GB1
+[get] direct ok 200 167959 https://www.transfermarkt.com/arsenal-fc/kader/verein/11
+::notice::england arsenal-fc rows 0 added 0
+[get] direct ok 200 183189 https://www.transfermarkt.com/liverpool-fc/kader/verein/31
+::notice::england liverpool-fc rows 0 added 0
+[get] direct ok 200 175094 https://www.transfermarkt.com/manchester-city/kader/verein/281
+::notice::england manchester-city rows 0 added 0
+[get] direct ok 200 168714 https://www.transfermarkt.com/brighton-amp-hove-albion/kader/verein/1237
+::notice::england brighton-amp-hove-albion rows 0 added 0
+[get] direct ok 200 165116 https://www.transfermarkt.com/fc-brentford/kader/verein/1148
+::notice::england fc-brentford rows 0 added 0
+[get] direct ok 200 179203 https://www.transfermarkt.com/hull-city/kader/verein/3008
+::notice::england hull-city rows 0 added 0
+[get] direct ok 200 162528 https://www.transfermarkt.com/leeds-united/kader/verein/399
+::notice::england leeds-united rows 0 added 0
+[get] direct ok 200 174464 https://www.transfermarkt.co
 module loads: parseRows,euros,strip
 euros: 220000000
 puppeteer: ok; got-scraping: ok
 nav probe: 202 0 bytes; GB1 link: false
-nav headers: {"access-control-allow-methods":"OPTIONS,GET,POST","access-control-allow-origin":"*","access-control-expose-headers":"x-amzn-waf-action","access-control-max-age":"86400","cache-control":"no-store, max-age=0","connection":"keep-alive","content-length":"0","content-type":"text/html; charset=UTF-8","date":"Sat, 19 Dec 2026 02:48:16 GMT","server":"CloudFront","via":"1.1 6daec11ce051cffaa3e440291c9bdce2.cloudfront.net (CloudFront)","x-amz-cf-id":"HOXEoOW7hq28PV7XalQ8dmZsop-HE4PZaohMwF6rHDNjeAwAKU3Jaw==","x-amz-cf-pop":"HIO52-P5","x-amzn-waf-action":"challenge","x-cache":"Error from cloudfront"}
+nav headers: {"access-control-allow-methods":"OPTIONS,GET,POST","access-control-allow-origin":"*","access-control-expose-headers":"x-amzn-waf-action","access-control-max-age":"86400","cache-control":"no-store, max-age=0","connection":"keep-alive","content-length":"0","content-type":"text/html; charset=UTF-8","date":"Sat, 19 Dec 2026 02:51:35 GMT","server":"CloudFront","via":"1.1 5a49f9a7c8daffa15b73109404f7c9f8.cloudfront.net (CloudFront)","x-amz-cf-id":"kx9vE-A_w6TZVCghkIxaNxQlITb-U_kKfF0jThOzur043gDLqxco1w==","x-amz-cf-pop":"SFO53-P3","x-amzn-waf-action":"challenge","x-cache":"Error from cloudfront"}
