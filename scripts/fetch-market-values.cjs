@@ -24,7 +24,7 @@ const TARGETS = [
   { id: 'turkey', slug: 'super-lig' },
   { id: 'poland', slug: 'pko-ekstraklasa', code: 'PL1' },
   { id: 'brazil', slug: 'campeonato-brasileiro-serie-a', code: 'BRA1' },
-  { id: 'argentina', slug: 'liga-profesional-de-futbol' },
+  { id: 'argentina', slug: 'liga-profesional-de-futbol', code: 'AR1' },
   { id: 'colombia', slug: 'liga-betplay-dimayor', code: 'COLP' },
   { id: 'usa', slug: 'major-league-soccer', code: 'MLS1' },
   { id: 'mexico', slug: 'liga-mx-apertura', code: 'MEXA' },
@@ -281,7 +281,19 @@ async function main() {
         }
         const titleMatch = /<title>\s*([^<]+?)\s+-\s+/.exec(html);
         const clubName = titleMatch ? strip(titleMatch[1]).trim() : club.name;
-        const rows = parseRows(html, { club: clubName, clubId: club.id });
+        let rows = parseRows(html, { club: clubName, clubId: club.id });
+        if (!rows.length) {
+          /* A silent challenge mid-sweep yields an empty squad page; try it once more. */
+          await sleep(5000);
+          try {
+            const retryHtml = await get(kaderUrl);
+            rows = parseRows(retryHtml, { club: clubName, clubId: club.id });
+          } catch (err) { /* keep the empty result */ }
+          if (process.env.GITHUB_ACTIONS) console.log('::warning::' + t.id + ' ' + club.slug + ' empty, retried rows ' + rows.length);
+          if (!rows.length && !fs.existsSync(path.join(OUT, '_empty-' + t.id + '.html'))) {
+            try { fs.writeFileSync(path.join(OUT, '_empty-' + t.id + '.html'), html); } catch {}
+          }
+        }
         let added = 0;
         for (const r of rows) {
           const key = r.clubId + ':' + r.name;
