@@ -1,0 +1,2385 @@
+{
+ "league": "netherlands",
+ "slug": "eredivisie",
+ "code": "NL1",
+ "source": "https://www.transfermarkt.com/eredivisie/tabelle/wettbewerb/NL1",
+ "fetchedAt": "2026-12-19",
+ "players": [
+  {
+   "name": "Matěj Kovář",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "550829",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/550829",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Nick Olij",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "215094",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/215094",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Lutsharel Geertruida",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "420210",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/420210",
+   "value": 20000000,
+   "raw": "€20.00M"
+  },
+  {
+   "name": "Yarek Gasiorowski",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "895334",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/895334",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Ryan Flamingo",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "586429",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/586429",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Armando Obispo",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "339337",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/339337",
+   "value": 7500000,
+   "raw": "€7.50M"
+  },
+  {
+   "name": "Adamo Nagalo",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "800976",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/800976",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Fabian Merién",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "1135623",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1135623",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Mauro Júnior",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "323910",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/323910",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Filip Kostic",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "161011",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/161011",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Sergiño Dest",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "361104",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/361104",
+   "value": 22000000,
+   "raw": "€22.00M"
+  },
+  {
+   "name": "Kiliann Sildillia",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "548348",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/548348",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Kodai Sano",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "957544",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/957544",
+   "value": 22000000,
+   "raw": "€22.00M"
+  },
+  {
+   "name": "Jerdy Schouten",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "347900",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/347900",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Paul Wanner",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "900909",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/900909",
+   "value": 22000000,
+   "raw": "€22.00M"
+  },
+  {
+   "name": "Noah Fernandez",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "1095107",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1095107",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Sven Mijnans",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "578804",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/578804",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Guus Til",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "372267",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/372267",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Shuryjano Cornecion",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "1239626",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1239626",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Ruben van Bommel",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "735701",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/735701",
+   "value": 25000000,
+   "raw": "€25.00M"
+  },
+  {
+   "name": "Ayoni Santos",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "1064184",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1064184",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Amir Bouhamdi",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "1146474",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1146474",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Esmir Bajraktarevic",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "925862",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/925862",
+   "value": 13000000,
+   "raw": "€13.00M"
+  },
+  {
+   "name": "Dennis Man",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "397486",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/397486",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "Sami Ouaissa",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "747016",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/747016",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Ivan Perisic",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "42460",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/42460",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Ricardo Pepi",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "627207",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/627207",
+   "value": 27000000,
+   "raw": "€27.00M"
+  },
+  {
+   "name": "Mikkel Bro Hansen",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "1189915",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1189915",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Sam Lammers",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "386914",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/386914",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Alassane Pléa",
+   "club": "PSV Eindhoven",
+   "clubId": "383",
+   "playerId": "167329",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/167329",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Marc-André ter Stegen",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "74857",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/74857",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Maarten Paes",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "396077",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/396077",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Youri Baas",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "559327",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/559327",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Aaron Bouwman",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "987366",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/987366",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Dies Janse",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "765743",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/765743",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Thilo Kehrer",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "228948",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/228948",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Caio Henrique",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "420064",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/420064",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Owen Wijndal",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "339328",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/339328",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Jofre Torrents",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "1009765",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1009765",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Lucas Rosa",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "468309",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/468309",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Anton Gaaei",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "701055",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/701055",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Jorthy Mokio",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "1105532",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1105532",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Sofyan Amrabat",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "287579",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/287579",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Yves Bissouma",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "410425",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/410425",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Mohamed Abdalla",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "1242209",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1242209",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Davy Klaassen",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "182932",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/182932",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Oscar Gloukh",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "930571",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/930571",
+   "value": 13000000,
+   "raw": "€13.00M"
+  },
+  {
+   "name": "Julian Brandt",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "187492",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/187492",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Rayane Bounida",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "598491",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/598491",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Abdellah Ouazane",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "1194905",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1194905",
+   "value": 20000000,
+   "raw": "€20.00M"
+  },
+  {
+   "name": "Simon Adingra",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "658536",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/658536",
+   "value": 17000000,
+   "raw": "€17.00M"
+  },
+  {
+   "name": "Oliver Edvardsen",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "374326",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/374326",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Viktor Tsygankov",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "264372",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/264372",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Steven Berghuis",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "129554",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/129554",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Tolu Arokodare",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "683571",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683571",
+   "value": 25000000,
+   "raw": "€25.00M"
+  },
+  {
+   "name": "Marcos Leonardo",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "668267",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/668267",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Kasper Dolberg",
+   "club": "Ajax Amsterdam",
+   "clubId": "610",
+   "playerId": "283196",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/283196",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Bernt Klaverboer",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "725816",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/725816",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Maas Willemsen",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "805451",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/805451",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Sam Kersten",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "430797",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/430797",
+   "value": 2300000,
+   "raw": "€2.30M"
+  },
+  {
+   "name": "Mees Hilgers",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "562702",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/562702",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Vasilios Zagaritis",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "613781",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/613781",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Oliver Braude",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "869067",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/869067",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Dirk Proper",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "485587",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/485587",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Marcus Linday",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "899163",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/899163",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Nolhan Courtens",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "952414",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/952414",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Ringo Meerveld",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "577455",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/577455",
+   "value": 5500000,
+   "raw": "€5.50M"
+  },
+  {
+   "name": "Levi Smans",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "918365",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/918365",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Maxence Rivera",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "735700",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/735700",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Marko Farji",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "663153",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/663153",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Luca Oyen",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "551085",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/551085",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Jacob Trenskow",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "542684",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/542684",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Dylan Vente",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "369319",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/369319",
+   "value": 2300000,
+   "raw": "€2.30M"
+  },
+  {
+   "name": "Lanroy Machine",
+   "club": "SC Heerenveen",
+   "clubId": "306",
+   "playerId": "1096744",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1096744",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Joël Drommel",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "333640",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/333640",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Ruud Nijstad",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "1189172",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1189172",
+   "value": 20000000,
+   "raw": "€20.00M"
+  },
+  {
+   "name": "Stav Lemkin",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "761326",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/761326",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Max Bruns",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "618086",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/618086",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Robin Pröpper",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "202788",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/202788",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Aske Adelgaard",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "656132",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/656132",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Bart van Rooij",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "547499",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/547499",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Michal Rosiak",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "742943",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/742943",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Ramiz Zerrouki",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "416660",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/416660",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Jordy Bawuah",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "1024739",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1024739",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Daouda Weidmann",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "808578",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/808578",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Thomas van den Belt",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "412941",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/412941",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Younes Taha",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "866328",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/866328",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Kristian Hlynsson",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "694186",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/694186",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Sondre Ørjasæter",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "1002305",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1002305",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Marko Pjaca",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "205940",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/205940",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Filip Thorvaldsen",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "1045990",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1045990",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Daan Rots",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "591363",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/591363",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Wout Weghorst",
+   "club": "FC Twente Enschede",
+   "clubId": "317",
+   "playerId": "228645",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/228645",
+   "value": 1700000,
+   "raw": "€1.70M"
+  },
+  {
+   "name": "Jari De Busser",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "426849",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/426849",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Rome-Jayden Owusu-Oduro",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "704772",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/704772",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Wouter Goes",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "646707",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/646707",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Lewis Schouten",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "801031",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/801031",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Andrea Natali",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "1058353",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1058353",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Wesley Hoedt",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "253765",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/253765",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Rion Ichihara",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "936294",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/936294",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Mateo Chávez",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "1066953",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1066953",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Mees de Wit",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "315254",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/315254",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Elijah Dijkstra",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "957241",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/957241",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Denso Kasius",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "577394",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/577394",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Seiya Maikuma",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "733438",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/733438",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Peer Koopmeiners",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "361074",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/361074",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Stije Resink",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "793099",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/793099",
+   "value": 5500000,
+   "raw": "€5.50M"
+  },
+  {
+   "name": "Dave Kwakman",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "747017",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/747017",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Kees Smit",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "859035",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/859035",
+   "value": 22000000,
+   "raw": "€22.00M"
+  },
+  {
+   "name": "Valdemar Byskov",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "747487",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/747487",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Ro-Zangelo Daal",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "800995",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/800995",
+   "value": 13000000,
+   "raw": "€13.00M"
+  },
+  {
+   "name": "Ayoub Oufkir",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "1078350",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1078350",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Weslley Patati",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "959106",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/959106",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Calvin Stengs",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "409344",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/409344",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Mexx Meerdink",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "678546",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/678546",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Bendegúz Kovács",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "1129402",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1129402",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Jizz Hornkamp",
+   "club": "AZ Alkmaar",
+   "clubId": "1090",
+   "playerId": "185817",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/185817",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Tjark Ernst",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "553282",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/553282",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Florian Kastenmeier",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "255294",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/255294",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Mika Mármol",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "617060",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/617060",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Thijs Kraaijeveld",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "987370",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/987370",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Tsuyoshi Watanabe",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "598791",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/598791",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Jeremiah St. Juste",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "288253",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/288253",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Thomas Beelen",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "593862",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/593862",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Jordan Bos",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "855731",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/855731",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Javi López",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "568158",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/568158",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Gijs Smal",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "374212",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/374212",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Givairo Read",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "997903",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/997903",
+   "value": 30000000,
+   "raw": "€30.00M"
+  },
+  {
+   "name": "Bart Nieuwkoop",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "257987",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/257987",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Mats Deijl",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "369554",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/369554",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Oussama Targhalline",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "667965",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/667965",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Charles Vanhoutte",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "569845",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/569845",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Gjivai Zechiël",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "571149",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/571149",
+   "value": 22000000,
+   "raw": "€22.00M"
+  },
+  {
+   "name": "Jakub Moder",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "384461",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/384461",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Luciano Valente",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "601495",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/601495",
+   "value": 24000000,
+   "raw": "€24.00M"
+  },
+  {
+   "name": "Sem Steijn",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "593519",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/593519",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Tobias van den Elshout",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "1087982",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1087982",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Reiss Nelson",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "340325",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/340325",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Gaoussou Diarra",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "1233996",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1233996",
+   "value": 2300000,
+   "raw": "€2.30M"
+  },
+  {
+   "name": "Jivayno Zinhagel",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "1242183",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1242183",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Anis Hadj Moussa",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "917911",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/917911",
+   "value": 32000000,
+   "raw": "€32.00M"
+  },
+  {
+   "name": "Jerayno Schaken",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "1353447",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1353447",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Gonçalo Borges",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "479649",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/479649",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Nacho Ferri",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "867357",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/867357",
+   "value": 13000000,
+   "raw": "€13.00M"
+  },
+  {
+   "name": "Shaqueel van Persie",
+   "club": "Feyenoord Rotterdam",
+   "clubId": "234",
+   "playerId": "517811",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/517811",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Justin Hubner",
+   "club": "Fortuna Sittard",
+   "clubId": "385",
+   "playerId": "678641",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/678641",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Rodrigo Guth",
+   "club": "Fortuna Sittard",
+   "clubId": "385",
+   "playerId": "492313",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/492313",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Syb van Ottele",
+   "club": "Fortuna Sittard",
+   "clubId": "385",
+   "playerId": "485586",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/485586",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Philip Brittijn",
+   "club": "Fortuna Sittard",
+   "clubId": "385",
+   "playerId": "900072",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/900072",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Edouard Michut",
+   "club": "Fortuna Sittard",
+   "clubId": "385",
+   "playerId": "659521",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/659521",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Jasper Dahlhaus",
+   "club": "Fortuna Sittard",
+   "clubId": "385",
+   "playerId": "576682",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/576682",
+   "value": 1400000,
+   "raw": "€1.40M"
+  },
+  {
+   "name": "Mohamed Ihattaren",
+   "club": "Fortuna Sittard",
+   "clubId": "385",
+   "playerId": "503638",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/503638",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Shiloh 't Zand",
+   "club": "Fortuna Sittard",
+   "clubId": "385",
+   "playerId": "595247",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/595247",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Lequincio Zeefuik",
+   "club": "Fortuna Sittard",
+   "clubId": "385",
+   "playerId": "728864",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/728864",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Anthony Descotte",
+   "club": "Fortuna Sittard",
+   "clubId": "385",
+   "playerId": "565434",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/565434",
+   "value": 1400000,
+   "raw": "€1.40M"
+  },
+  {
+   "name": "Etienne Vaessen",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "387197",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/387197",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Thijmen Blokzijl",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "719209",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/719209",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Márk Csinger",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "705121",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/705121",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Malcolm Jeng",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "1126894",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1126894",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Marco Rente",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "237244",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/237244",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Jorg Schreuders",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "671735",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/671735",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Hans Hateboer",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "275303",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/275303",
+   "value": 1400000,
+   "raw": "€1.40M"
+  },
+  {
+   "name": "Tika de Jonge",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "653725",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/653725",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Tygo Land",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "816974",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/816974",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Thom van Bergen",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "671738",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/671738",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "Jacob Ondrejka",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "663237",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/663237",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "David van der Werff",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "671737",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/671737",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Brynjólfur Willumsson",
+   "club": "FC Groningen",
+   "clubId": "202",
+   "playerId": "464444",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/464444",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Gonzalo Crettaz",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "631049",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/631049",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Nikolas Polster",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "488063",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/488063",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Ahmetcan Kaplan",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "662131",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/662131",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Deveron Fonville",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "708989",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/708989",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Tobias Storm",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "715836",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/715836",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Gabriel Brás",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "670715",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/670715",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Almugera Kabar",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "884820",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/884820",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Philippe Sandler",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "340460",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/340460",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Perr Schuurs",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "418543",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/418543",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Darko Nejašmić",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "526566",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/526566",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Noé Lebreton",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "926389",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/926389",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Dennis Geiger",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "251309",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/251309",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Mitchel Bakker",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "361065",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/361065",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Willum Thór Willumsson",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "455127",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/455127",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Dušan Tadić",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "36139",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/36139",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Clement Bischoff",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "953893",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/953893",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Dele Thomas",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "763948",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/763948",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Kevin Kers",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "930985",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/930985",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Adam Tahaui",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "827260",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/827260",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Kaj Sierhuis",
+   "club": "NEC Nijmegen",
+   "clubId": "467",
+   "playerId": "315283",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/315283",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Jan Plug",
+   "club": "Excelsior Rotterdam",
+   "clubId": "798",
+   "playerId": "745625",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/745625",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Casper Widell",
+   "club": "Excelsior Rotterdam",
+   "clubId": "798",
+   "playerId": "605395",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/605395",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Rick Meissen",
+   "club": "Excelsior Rotterdam",
+   "clubId": "798",
+   "playerId": "596178",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/596178",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Lennard Hartjes",
+   "club": "Excelsior Rotterdam",
+   "clubId": "798",
+   "playerId": "595238",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/595238",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Irakli Yegoian",
+   "club": "Excelsior Rotterdam",
+   "clubId": "798",
+   "playerId": "806245",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/806245",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Noah Naujoks",
+   "club": "Excelsior Rotterdam",
+   "clubId": "798",
+   "playerId": "578544",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/578544",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Aymen Sliti",
+   "club": "Excelsior Rotterdam",
+   "clubId": "798",
+   "playerId": "775257",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/775257",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Julius Dirksen",
+   "club": "Go Ahead Eagles",
+   "clubId": "1435",
+   "playerId": "566930",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/566930",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Joris Kramer",
+   "club": "Go Ahead Eagles",
+   "clubId": "1435",
+   "playerId": "326329",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/326329",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Dean James",
+   "club": "Go Ahead Eagles",
+   "clubId": "1435",
+   "playerId": "529223",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/529223",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Alfons Sampsted",
+   "club": "Go Ahead Eagles",
+   "clubId": "1435",
+   "playerId": "332530",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/332530",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Evert Linthorst",
+   "club": "Go Ahead Eagles",
+   "clubId": "1435",
+   "playerId": "361112",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/361112",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Melle Meulensteen",
+   "club": "Go Ahead Eagles",
+   "clubId": "1435",
+   "playerId": "426280",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/426280",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Mathis Suray",
+   "club": "Go Ahead Eagles",
+   "clubId": "1435",
+   "playerId": "422760",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/422760",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Søren Tengstedt",
+   "club": "Go Ahead Eagles",
+   "clubId": "1435",
+   "playerId": "541601",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/541601",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Stefán Ingi Sigurdarson",
+   "club": "Go Ahead Eagles",
+   "clubId": "1435",
+   "playerId": "464454",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/464454",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Thijs Jansen",
+   "club": "SC Cambuur Leeuwarden",
+   "clubId": "133",
+   "playerId": "514287",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/514287",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Ismaël Baouf",
+   "club": "SC Cambuur Leeuwarden",
+   "clubId": "133",
+   "playerId": "961050",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/961050",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Billy van Duijl",
+   "club": "SC Cambuur Leeuwarden",
+   "clubId": "133",
+   "playerId": "1008564",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1008564",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Morgan Costarelli",
+   "club": "SC Cambuur Leeuwarden",
+   "clubId": "133",
+   "playerId": "1119911",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1119911",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Rafik El Arguioui",
+   "club": "SC Cambuur Leeuwarden",
+   "clubId": "133",
+   "playerId": "738479",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/738479",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Ilyes Hamache",
+   "club": "SC Cambuur Leeuwarden",
+   "clubId": "133",
+   "playerId": "911990",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/911990",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Jason Çeka",
+   "club": "SC Cambuur Leeuwarden",
+   "clubId": "133",
+   "playerId": "390661",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/390661",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Nicolas Binder",
+   "club": "SC Cambuur Leeuwarden",
+   "clubId": "133",
+   "playerId": "500584",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/500584",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Vasilios Barkas",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "248658",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/248658",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Matisse Didden",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "570597",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/570597",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Nikolas Panagiotou",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "562665",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/562665",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Jakov Medić",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "488755",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/488755",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Arthur Zagré",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "536477",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/536477",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Siebe Horemans",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "314915",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/314915",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Niklas Vesterlund",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "422932",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/422932",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Alonzo Engwanda",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "565436",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/565436",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Davy van den Berg",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "361066",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/361066",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Kevin Paredes",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "711517",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/711517",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Dani de Wit",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "340459",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/340459",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Victor Jensen",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "400548",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/400548",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Yoann Cathline",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "782476",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/782476",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Adrian Blake",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "875581",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/875581",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Ángel Alarcón",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "646739",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/646739",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Marius Broholm",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "903359",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/903359",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Artem Stepanov",
+   "club": "FC Utrecht",
+   "clubId": "200",
+   "playerId": "1045344",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1045344",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Jasper Schendelaar",
+   "club": "PEC Zwolle",
+   "clubId": "1269",
+   "playerId": "361082",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/361082",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Simon Graves",
+   "club": "PEC Zwolle",
+   "clubId": "1269",
+   "playerId": "542858",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/542858",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Jan Bürger",
+   "club": "PEC Zwolle",
+   "clubId": "1269",
+   "playerId": "1009440",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1009440",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Jadiel Pereira da Gama",
+   "club": "PEC Zwolle",
+   "clubId": "1269",
+   "playerId": "1347762",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1347762",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Tobias Sommer",
+   "club": "PEC Zwolle",
+   "clubId": "1269",
+   "playerId": "572051",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/572051",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Filip Krastev",
+   "club": "PEC Zwolle",
+   "clubId": "1269",
+   "playerId": "486814",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/486814",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Dylan Mbayo",
+   "club": "PEC Zwolle",
+   "clubId": "1269",
+   "playerId": "502289",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/502289",
+   "value": 1700000,
+   "raw": "€1.70M"
+  },
+  {
+   "name": "Sydney van Hooijdonk",
+   "club": "PEC Zwolle",
+   "clubId": "1269",
+   "playerId": "439292",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/439292",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Koen Kostons",
+   "club": "PEC Zwolle",
+   "clubId": "1269",
+   "playerId": "453121",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/453121",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Abdelnour Soualhia",
+   "club": "SC Telstar",
+   "clubId": "1434",
+   "playerId": "944694",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/944694",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Tyrone Owusu",
+   "club": "SC Telstar",
+   "clubId": "1434",
+   "playerId": "461644",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/461644",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Marvin Young",
+   "club": "Sparta Rotterdam",
+   "clubId": "468",
+   "playerId": "928592",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/928592",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Teo Quintero",
+   "club": "Sparta Rotterdam",
+   "clubId": "468",
+   "playerId": "627069",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/627069",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Nick Verschuren",
+   "club": "Sparta Rotterdam",
+   "clubId": "468",
+   "playerId": "891835",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/891835",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Lushendry Martes",
+   "club": "Sparta Rotterdam",
+   "clubId": "468",
+   "playerId": "1255744",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1255744",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Cedric Hatenboer",
+   "club": "Sparta Rotterdam",
+   "clubId": "468",
+   "playerId": "682568",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/682568",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Isaac Babadi",
+   "club": "Sparta Rotterdam",
+   "clubId": "468",
+   "playerId": "813437",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/813437",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Shunsuke Mito",
+   "club": "Sparta Rotterdam",
+   "clubId": "468",
+   "playerId": "566013",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/566013",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Robin van Cruijsen",
+   "club": "Sparta Rotterdam",
+   "clubId": "468",
+   "playerId": "1175048",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1175048",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Mitchell van Bergen",
+   "club": "Sparta Rotterdam",
+   "clubId": "468",
+   "playerId": "393239",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/393239",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Andrej Kostić",
+   "club": "Sparta Rotterdam",
+   "clubId": "468",
+   "playerId": "987672",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/987672",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Milan Zonneveld",
+   "club": "Sparta Rotterdam",
+   "clubId": "468",
+   "playerId": "818445",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/818445",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Kilian Nikièma",
+   "club": "ADO Den Haag",
+   "clubId": "1268",
+   "playerId": "559319",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/559319",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Milan Hokke",
+   "club": "ADO Den Haag",
+   "clubId": "1268",
+   "playerId": "595240",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/595240",
+   "value": 1400000,
+   "raw": "€1.40M"
+  },
+  {
+   "name": "Juho Kilo",
+   "club": "ADO Den Haag",
+   "clubId": "1268",
+   "playerId": "538642",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/538642",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Matěj Šín",
+   "club": "ADO Den Haag",
+   "clubId": "1268",
+   "playerId": "724025",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/724025",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Evan Rottier",
+   "club": "ADO Den Haag",
+   "clubId": "1268",
+   "playerId": "548937",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/548937",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Álex Pozo",
+   "club": "ADO Den Haag",
+   "clubId": "1268",
+   "playerId": "341272",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/341272",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Yannick Eduardo",
+   "club": "ADO Den Haag",
+   "clubId": "1268",
+   "playerId": "930998",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/930998",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Maxime Delanghe",
+   "club": "Willem II Tilburg",
+   "clubId": "403",
+   "playerId": "409490",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/409490",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Kasper Boogaard",
+   "club": "Willem II Tilburg",
+   "clubId": "403",
+   "playerId": "988406",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/988406",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Calvin Twigt",
+   "club": "Willem II Tilburg",
+   "clubId": "403",
+   "playerId": "612758",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/612758",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Uriël van Aalst",
+   "club": "Willem II Tilburg",
+   "clubId": "403",
+   "playerId": "1052795",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1052795",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Chido Obi",
+   "club": "Willem II Tilburg",
+   "clubId": "403",
+   "playerId": "1042886",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1042886",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Devin Haen",
+   "club": "Willem II Tilburg",
+   "clubId": "403",
+   "playerId": "704771",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/704771",
+   "value": 2500000,
+   "raw": "€2.50M"
+  }
+ ]
+}

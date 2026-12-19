@@ -1,0 +1,324 @@
+{
+ "league": "egypt",
+ "slug": "egyptian-premier-league",
+ "code": "EGY1",
+ "source": "https://www.transfermarkt.com/egyptian-premier-league/tabelle/wettbewerb/EGY1",
+ "fetchedAt": "2026-12-19",
+ "players": [
+  {
+   "name": "Mohamed Ismail",
+   "club": "Zamalek SC",
+   "clubId": "664",
+   "playerId": "712192",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/712192",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Mahmoud Bentayg",
+   "club": "Zamalek SC",
+   "clubId": "664",
+   "playerId": "840920",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/840920",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Ahmed Fatouh",
+   "club": "Zamalek SC",
+   "clubId": "664",
+   "playerId": "465966",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/465966",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Mohamed Shehata",
+   "club": "Zamalek SC",
+   "clubId": "664",
+   "playerId": "731666",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/731666",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Oday Dabbagh",
+   "club": "Zamalek SC",
+   "clubId": "664",
+   "playerId": "561217",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/561217",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Nasser Mansy",
+   "club": "Zamalek SC",
+   "clubId": "664",
+   "playerId": "537192",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/537192",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Oufa Shobeir",
+   "club": "Al Ahly FC",
+   "clubId": "7",
+   "playerId": "661455",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/661455",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Achraf Dari",
+   "club": "Al Ahly FC",
+   "clubId": "7",
+   "playerId": "566823",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/566823",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Youssef Belammari",
+   "club": "Al Ahly FC",
+   "clubId": "7",
+   "playerId": "518804",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/518804",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Mohamed Hany",
+   "club": "Al Ahly FC",
+   "clubId": "7",
+   "playerId": "343974",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/343974",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Marwan Ateya",
+   "club": "Al Ahly FC",
+   "clubId": "7",
+   "playerId": "734542",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/734542",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Ahmed Kouka",
+   "club": "Al Ahly FC",
+   "clubId": "7",
+   "playerId": "789005",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/789005",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Emam Ashour",
+   "club": "Al Ahly FC",
+   "clubId": "7",
+   "playerId": "604008",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/604008",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Achraf Bencharki",
+   "club": "Al Ahly FC",
+   "clubId": "7",
+   "playerId": "361925",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/361925",
+   "value": 2200000,
+   "raw": "€2.20M"
+  },
+  {
+   "name": "Zizo",
+   "club": "Al Ahly FC",
+   "clubId": "7",
+   "playerId": "320722",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/320722",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Mounsef Bakrar",
+   "club": "Al Ahly FC",
+   "clubId": "7",
+   "playerId": "854382",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/854382",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Soufiane Benjdida",
+   "club": "Al Ahly FC",
+   "clubId": "7",
+   "playerId": "913361",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/913361",
+   "value": 2200000,
+   "raw": "€2.20M"
+  },
+  {
+   "name": "Mahmoud Marei",
+   "club": "Pyramids FC",
+   "clubId": "44664",
+   "playerId": "476625",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/476625",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Mohamed Hamdi",
+   "club": "Pyramids FC",
+   "clubId": "44664",
+   "playerId": "369901",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/369901",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Mohamed Chibi",
+   "club": "Pyramids FC",
+   "clubId": "44664",
+   "playerId": "197714",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/197714",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Mohanad Lasheen",
+   "club": "Pyramids FC",
+   "clubId": "44664",
+   "playerId": "479682",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/479682",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Hamed Hamdan",
+   "club": "Pyramids FC",
+   "clubId": "44664",
+   "playerId": "815004",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/815004",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Otta",
+   "club": "Pyramids FC",
+   "clubId": "44664",
+   "playerId": "1071774",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1071774",
+   "value": 2200000,
+   "raw": "€2.20M"
+  },
+  {
+   "name": "Mahmoud Saber",
+   "club": "Pyramids FC",
+   "clubId": "44664",
+   "playerId": "729390",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/729390",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Nasser Maher",
+   "club": "Pyramids FC",
+   "clubId": "44664",
+   "playerId": "355593",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/355593",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Mostafa Ziko",
+   "club": "Pyramids FC",
+   "clubId": "44664",
+   "playerId": "896616",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/896616",
+   "value": 2200000,
+   "raw": "€2.20M"
+  },
+  {
+   "name": "Ewerton",
+   "club": "Pyramids FC",
+   "clubId": "44664",
+   "playerId": "456893",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/456893",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Zalaka",
+   "club": "Pyramids FC",
+   "clubId": "44664",
+   "playerId": "1058852",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1058852",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Nadhir Benbouali",
+   "club": "Pyramids FC",
+   "clubId": "44664",
+   "playerId": "840254",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/840254",
+   "value": 2200000,
+   "raw": "€2.20M"
+  },
+  {
+   "name": "Mohamed Alaa",
+   "club": "Cleopatra FC",
+   "clubId": "57439",
+   "playerId": "1307898",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1307898",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Ahmed Belhadji",
+   "club": "Cleopatra FC",
+   "clubId": "57439",
+   "playerId": "437711",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/437711",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Sodiq Awujoola",
+   "club": "Cleopatra FC",
+   "clubId": "57439",
+   "playerId": "949741",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/949741",
+   "value": 2200000,
+   "raw": "€2.20M"
+  },
+  {
+   "name": "Nejc Gradišar",
+   "club": "Cleopatra FC",
+   "clubId": "57439",
+   "playerId": "793476",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/793476",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Abderrahim Deghmoum",
+   "club": "El Masry SC",
+   "clubId": "9094",
+   "playerId": "568203",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/568203",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Ahmed Kalosha",
+   "club": "El Sharkia Enppi FC",
+   "clubId": "9218",
+   "playerId": "568173",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/568173",
+   "value": 1500000,
+   "raw": "€1.50M"
+  }
+ ]
+}
