@@ -1,15 +1,22 @@
 npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
 
-added 76 packages in 3s
-[get] direct 1 202 12105 https://www.transfermarkt.com/navigation/wettbewerbe
-::notice::direct attempt 1 202 12105B https://www.transfermarkt.com/navigation/wettbewerbe
-[get] direct 2 202 12105 https://www.transfermarkt.com/navigation/wettbewerbe
-::notice::direct attempt 2 202 12105B https://www.transfermarkt.com/navigation/wettbewerbe
-[get] fallback 202 12105 https://www.transfermarkt.co.uk/navigation/wettbewerbe
-[get] direct 1 202 12105 https://www.transfermarkt.com/premier-league/startseite
-::notice::direct attempt 1 202 12105B https://www.transfermarkt.com/premier-league/startseite
-[get] direct 2 202 12105 https://www.transfermarkt.com/premier-league/startseite
-::notice::direct attempt 2 202 12105B https://www.transfermarkt.com/premier-league/startseite
-[get] fallback 202 12105 https://www.transfermarkt.co.uk/premier-league/startseite
-### failures
-england: startseite 202 challenge https://www.transfermarkt.com/premier-league/startseite
+added 76 packages in 8s
+[get] direct ok 200 165420 https://www.transfermarkt.com/navigation/wettbewerbe
+[get] direct ok 200 145820 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1
+::notice::england page 1 rows 25
+[get] direct ok 200 146668 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/2
+::notice::england page 2 rows 25
+[get] direct ok 200 146160 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/3
+::notice::england page 3 rows 25
+[get] direct ok 200 146093 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/4
+::notice::england page 4 rows 25
+[get] direct ok 200 145907 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/5
+::notice::england page 5 rows 25
+::warning::england page 5 duplicated earlier rows
+[get] direct ok 200 146078 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/6
+::notice::england page 6 rows 25
+::warning::england page 6 duplicated earlier rows
+[get] direct ok 200 146094 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/7
+::notice::england page 7 rows 25
+- **england**: 100 players · values €220.00M, €120.00M, €110.00M, €100.00M, €90.00M · first: Manchester City — Erling Haaland — €220000000 | Manchester City — Elliot Anderson — €120000000 | Chelsea FC — Morgan Rogers — €120000000
+fetch exit: 0
