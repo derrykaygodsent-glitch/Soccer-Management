@@ -1047,6 +1047,16 @@
 .nws-room .mail-layout .nws-feed .nws-row--ed .nws-row-meta b { letter-spacing: .1em; }
 .nws-room .mail-layout .nws-feed .nws-row.is-due { border-left-color: var(--nws-rule-2); }
 
+/* Arriving from Continue: every compulsory message on the screen is why it is open. */
+.nws-room.inbox.need-focus .nws-row.is-due {
+  background: rgb(168 189 245 / 12%);
+  box-shadow: inset 3px 0 0 var(--ui-attention);
+}
+.nws-room.inbox.need-focus .nws-row.is-due .st-badge {
+  background: var(--ui-attention);
+  color: #16131c;
+}
+
 /* ---- the story the engine filed ------------------------------------------- */
 /* One coding rule for colour in this stretch of the reader: accent marks the
    manager's own voice (a quote from his dressing room), red marks a sending

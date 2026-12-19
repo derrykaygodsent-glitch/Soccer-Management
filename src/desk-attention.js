@@ -16,6 +16,7 @@ const showMoney=n=>(g.TLLuma||require('./luma')).format(n);
     return r.title||r.text||r.name||r.club||r.opponent||r.label||`Record dated ${g.TLManagerLife.date(r.day??s.day)}`;
   }
   function updates(s,details,page) {
+    try { g.TLOfficeOrganiser?.ensureBoardMeeting?.(s); } catch (err) {}
     g.TLOfficeOrganiser.ensureMailIds?.(s);
     const groups = {},
       add = (desk, id, item) => {

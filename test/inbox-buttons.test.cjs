@@ -66,6 +66,7 @@ const letters = [
   { from: 'Club accountant', text: 'Payroll cleared this week.' },
   { from: 'Personal account', text: 'Your personal balance was updated.' },
   { from: 'Board secretary', text: 'The board meets next week to review the mandate.' },
+  { from: 'Board secretary', topic: 'boardMeeting', text: 'The board has called you in. The board expects 4th or better of 20.' },
   { from: 'Club directors', text: 'First-month review: the club is solvent.' },
   { from: 'Founding members', text: 'The founding committee met and approved the accounts.' },
   { from: 'Club accounts', text: 'The weekly ledger is closed.' },

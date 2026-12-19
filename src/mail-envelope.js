@@ -36,7 +36,7 @@
     if (m.pressConferenceId) return 'press';
     if (/^Interview invitation/.test(String(m.text || ''))) return 'interview';
     if (m.topic === 'transferBid') return 'bid';
-    if (m.from === 'Board secretary' || m.topic === 'board') return 'board';
+    if (m.from === 'Board secretary' || m.topic === 'board' || m.topic === 'boardMeeting') return 'board';
     if (m.topic === 'staff' || m.topic === 'path' || /held you on as|taken on as|adopted by the|filed and not used/.test(String(m.text || ''))) return 'staff';
     if (m.playerId || m.topic === 'expiry' || m.topic === 'departure') return 'contract';
     return 'notice';
@@ -109,7 +109,9 @@
        job market, a press request whose session is over opens the news desk. */
     if (k === 'offer' && m.offerHandled) add('go', 'jobs', 'Open the job market');
     if (k === 'press' && !ctx.reply) add('go', 'social', 'Open news and social');
-    if (ctx.page && k !== 'offer' && k !== 'press') add('go', ctx.page, ctx.label || 'Open');
+    /* The board's demand is a room you walk into: Attend while it waits, the record after. */
+    if (k === 'board' && m.topic === 'boardMeeting') add('go', 'boardMeeting', ctx.reply ? 'Attend meeting' : 'Read the meeting record');
+    else if (ctx.page && k !== 'offer' && k !== 'press') add('go', ctx.page, ctx.label || 'Open');
     return out;
   }
 

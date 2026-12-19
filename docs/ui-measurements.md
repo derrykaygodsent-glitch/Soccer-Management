@@ -2266,3 +2266,88 @@ pre-existing `require is not defined` errors (one per width). Sweep: 768 rows,
 **859 tests, 853 pass, 6 known failures** (158, 206, 311, 654, 792, 856). Build
 13930.1 KiB. Before/after shots: `.audit/shots/inbox-{390,1440}-{list,reading}-{before,after}.png`,
 plus `inbox-390-longlist.png`, `inbox-768-list.png`, `inbox-390-longletter.png`.
+
+## 38. The board's demand becomes a meeting you attend
+
+**The report:** "something like the board's demand should rather show in inbox as a board
+meeting ... since it requires action taken before the game can continue, pressing continue
+should take you to inbox with highlight on all compulsory messages ... board meetings require
+attend meeting or skip buttons ... when accepted, a dedicated page opens to show the meeting
+where questions are asked and answers taken."
+
+**Measured before.** `career-path.boardDemand(s)` existed only as a line in the Manager's
+Office path card (`The Board's Demand`); the inbox knew nothing about it. `career-guide
+.decision()` (the list Continue consults every day) had branches for interview, press,
+practice, match, transfer offer and founder invitation, and **no branch for inbox decisions
+at all**, so a compulsory letter never stopped the clock and Continue never routed to the
+inbox. The reader's action row came from `mail-envelope.buttons()`, which offers no meeting
+vocabulary, and there was no meeting page in `views()`.
+
+**The design, on paper before the build.**
+
+1. **One letter, written by the game.** `office-organiser.ensureBoardMeeting(s)` pushes a
+   `topic:'boardMeeting'` letter from the Board secretary the moment a non-owner has a club
+   and a live demand (and again when the demand's state or target changes after the last one
+   was answered). It carries a snapshot of the demand (`want, rank, of, trust, state, text`)
+   so the minutes read what the board said on the day. Idempotent: one open letter per club,
+   ever. Hooked where the desk already normalises (`desk-attention.badges` beside
+   `ensureMailIds`, `office-organiser.inbox`, and the top of `career-guide.decision` so the
+   clock sees it before it decides).
+2. **Compulsory means the clock waits.** `pending()` recognises the letter while it is
+   unresolved, the manager still holds that club, and the board still sits above him.
+   `decision()` grows an inbox branch **after** every existing branch (so interview, press,
+   practice, match, bid and founder prompts keep their exact shape) returning
+   `['inbox','Inbox decisions', n messages need your attention before time moves.','inbox']`.
+3. **Continue goes to the inbox, not a dialog.** In `continueCareer`'s finally, an inbox
+   decision sets `page='inbox'`, clears the reader, sets the filter to `Needs response`,
+   prints the notice, and stamps `.need-focus` on the room (one shot, gone on the next
+   redraw); every other task keeps the `promptTask` dialog. All compulsory messages are the
+   ones on screen, each already carrying `is-due` and `Needs a reply`; `.need-focus` adds the
+   periwinkle emphasis so the screen says why it is open.
+4. **Attend or Skip.** The envelope's board branch renders `Attend meeting` (the existing
+   `go` command to the new `boardMeeting` page) while the letter waits, and
+   `Read the meeting record` after. Skip is an attribute button beside it (like the player,
+   kit and Terrace buttons) that marks `m.meeting={status:'skipped'}` in the desk's own
+   handler: no `manager-life` command, no simulation change.
+5. **The meeting page** (`src/board-meeting.js`, `views()` case): the call, the demand as
+   stated, then the questions with their options; each answer is written into
+   `m.meeting.answers` and the question turns into the record (`question, your answer`).
+   When every question is answered the meeting is `held` and the board has the answers; a
+   skipped meeting says so. Answers are on the record only: no trust, no expectation, no
+   rule reads them.
+
+**Build boundaries.** Additive save fields only (`topic`, `demand`, `meeting` on one letter,
+exactly how every other desk writes its private fields); no simulation, no game rules, no
+new dependencies. The retention rule already protects pending letters, so the invitation
+cannot be swept out of the bag.
+
+**Built.** `ensureBoardMeeting` plus its classify and pending branches and the Skip action
+in `office-organiser.js`; the inbox decision and the `finally` routing in `career-guide.js`
+and `manager-desk.js`; the Attend / record branch in `mail-envelope.js`; the ensure hook in
+`desk-attention.js`; the new `src/board-meeting.js` (registered in `build.cjs`); `.need-focus`
+in `inbox-newsroom.css` and the `.bm-*` page styles in `office.css`.
+
+**Verified after, against the stashed pre-fix build (same probe, `TAG=before|after`).**
+Before: Continue ran the whole catch-up (23 Sept to 21 Oct, "Calendar catch-up complete.")
+and stayed on the desk, the board letter sat in the list under `All mail` with no meeting
+affordance in the reader. After: Continue stops the same day, the desk opens on the inbox
+with the room focused (`need-focus` on), filter `Needs response`, notice `1 message needs
+your attention before time moves.`, the board row carrying `is-due` and `Needs a reply`.
+Reader offers `Attend meeting` and `Skip` (after a skip: `Read the meeting record`, skip
+gone, zero due badges, notice "Meeting skipped. The board will note your absence."). The
+meeting page states the demand from the snapshot (probe: 9th of 18, board trust 47, outside
+the target), asks 2 questions with 3 options each, first answer leaves 1 record and 3
+options, both answers give "The meeting is over. Your answers are on the record." with no
+options left; back lands on the inbox with zero due badges. Zero page errors in either run.
+
+**Gates.** Contract 86 states, only the two pre-existing `require is not defined` errors.
+Sweep 768 rows, 0 docOverflow at 390/768/1440, inbox (default) fold 1.0 at every width,
+worst fold scouting 5.76 at 390 (unchanged), the same three pre-existing sweep errors.
+Suite 864 tests, 858 pass, 6 fail: the same six names as the baseline log (indices shift
+by the +5 new passing tests, board-meeting 4 and one inbox letter shape). Build 13,939.9 KiB
+against the 13,930.1 KiB baseline.
+
+**Shots and probe.** `.staging/board-probe.cjs` (`TAG=before|after`, feature-detects, seeds
+the invitation in the career so both builds face the same letter); shots
+`.audit/shots/board-{before,after}-continue.png`, `board-{390,1440}-{list,reader}-{before,after}.png`,
+`board-390-{meeting,answered-half,held,skipped,after-held}.png`, `board-1440-meeting.png`.

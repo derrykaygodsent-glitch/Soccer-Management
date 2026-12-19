@@ -2143,3 +2143,16 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 /* on an invitation, declining is the quieter of the two answers and walking in is the point */
 .press-response-actions button:first-child{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.42);color:#ffe9ec}
 .press-response-actions button:last-child{background:#c81d29;border-color:#ef7a84;box-shadow:0 8px 18px rgba(0,0,0,.28)}
+
+
+/* ---- the board meeting (src/board-meeting.js) ---- */
+.board-meeting .org-cover h2{margin:4px 0}
+.bm-demand p{margin:6px 0 0;color:#d8c8ba;line-height:1.5}
+.bm-question{border:1px solid #352629;border-radius:12px;background:#1e1518;padding:14px 16px;margin-top:10px}
+.bm-question small{display:block;font-size:11px;letter-spacing:.08em;color:#c9b7a9}
+.bm-question p{margin:6px 0;line-height:1.55}
+.bm-question b{display:block;margin-top:10px;font-size:12px;letter-spacing:.04em;color:#efe6da}
+.bm-question.is-done b+p{color:#d8c8ba}
+.bm-options{display:grid;gap:8px;margin-top:10px}
+.bm-options button{min-height:44px;padding:11px 14px;text-align:left;line-height:1.4}
+.bm-note{padding:12px 2px;color:#c9b7a9;line-height:1.5}
