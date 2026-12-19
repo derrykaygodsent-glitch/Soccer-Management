@@ -280,7 +280,7 @@ async function main() {
           try { fs.writeFileSync(path.join(OUT, '_kader-sample.html'), html); } catch {}
         }
         const titleMatch = /<title>\s*([^<]+?)\s+-\s+/.exec(html);
-        const clubName = titleMatch ? titleMatch[1].trim() : club.name;
+        const clubName = titleMatch ? strip(titleMatch[1]).trim() : club.name;
         const rows = parseRows(html, { club: clubName, clubId: club.id });
         let added = 0;
         for (const r of rows) {
