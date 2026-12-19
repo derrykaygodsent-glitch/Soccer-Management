@@ -257,7 +257,7 @@ async function main() {
       if (t === targets[0]) { try { fs.writeFileSync(path.join(OUT, '_tabelle.html'), tableHtml); } catch {} }
       const clubs = [];
       const clubSeen = new Set();
-      for (const m of tableHtml.matchAll(new RegExp('<a[^>]+/([^"/]+)/startseite/verein/(\\d+)[^>]*>', 'g'))) {
+      for (const m of tableHtml.matchAll(new RegExp('<a[^>]+/([^"/]+)/(?:startseite|spielplan|kader)/verein/(\\d+)[^>]*>', 'g'))) {
         if (clubSeen.has(m[2])) continue;
         clubSeen.add(m[2]);
         const tag = m[0];
