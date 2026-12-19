@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="75143535f743526e9bd8">
+  <meta name="tl-build" content="0c5c2247b4f9e024599e">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -18291,12 +18291,19 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 }
 @media (max-width: 980px) {
   .nws-room[data-skin="stitch"] .mail-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  /* The mail room is the card, and on a phone it ends with its mail: hug the
+     content (a single dispatch is a card, not a screen-height box with a hole
+     under it) and cap at the desk, so a long list still scrolls inside the
+     fixed-height shell instead of being clipped. */
+  .ds-legacy .nws-room.inbox { min-height: 0; align-self: start; max-height: 100%; }
+  .ds-legacy .inbox .mail-layout { max-height: 100%; }
   .nws-room[data-skin="stitch"] .st-right { display: none; padding: 0; }
   .nws-room[data-skin="stitch"].reading .st-index { display: none; }
-  .nws-room[data-skin="stitch"].reading .st-right { display: flex; height: 100%; }
+  .nws-room[data-skin="stitch"].reading .st-right { display: flex; }
   .nws-room[data-skin="stitch"].reading .st-grid { display: block; padding: 0; }
-  .nws-room[data-skin="stitch"].reading .st-page { display: flex; padding-top: 0 !important; }
-  .nws-room[data-skin="stitch"].reading .st-right { padding-top: 54px; }
+  /* The pane is capped, so the letter sheet takes the pane's height and scrolls
+     its own overflow instead of running past the card and being clipped. */
+  .nws-room[data-skin="stitch"].reading .st-page { display: flex; height: 100%; padding-top: 0 !important; }
   .nws-room[data-skin="stitch"] .st-back {
     display: inline-flex;
     flex: none;

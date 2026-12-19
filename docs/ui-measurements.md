@@ -2207,3 +2207,62 @@ Same career (two sealed seasons, Ghana), Book tab of the competition room:
   errors (`require is not defined`, one per width) that reproduce identically on the `2ff1701`
   bundle**, so they are a pre-existing baseline item for the Phase 8 contract pass, not a
   regression from this session.
+
+## 37. Inbox on a phone: the card ends with its mail
+
+**The report:** "inbox doesn't show properly on mobile." Measured at 390x844 with one
+dispatch in the queue (probe `.staging/inbox-probe.cjs`, screenshots in `.audit/shots/`).
+
+**What was wrong.** The shell never page-scrolls (`#clubPage` is a fixed-height flex box with
+`overflow: hidden`), and desk-skin paints the inbox room as the visible card
+(`.ds-legacy .inbox`, border, 18 px radius, `min-height: calc(100dvh - 178px)`) with
+`.mail-layout { height: 100% }`. The room sat in the desk's stretched 574 px row, so the
+card always filled the screen even when it held one message:
+
+- **list mode:** the card was 574 px tall and the message list box flex-grew to 403 px to
+  fill it, leaving a ~300 px hole under the single 115 px dispatch;
+- **reading mode:** the pane was pinned `height: 100%` and carried `padding-top: 54px`, so
+  the letter opened with an empty band above `Back to the list` and dead space under the
+  last line;
+- **a long dispatch body** (2,004 px in the probe) rendered as a 2,004 px sheet inside a
+  572 px pane with `overflow: hidden` around it: clipped, with no way to scroll.
+
+**The design, on paper before the build.** On a phone the card is the content: it hugs
+whatever it holds, and it caps at the desk so long content scrolls inside the fixed shell
+instead of being clipped. All of it lives inside `@media (max-width: 980px)` in
+`src/inbox-newsroom.css`, so the desk layout (three columns, full-height panes) is untouched:
+
+1. `.ds-legacy .nws-room.inbox { min-height: 0; align-self: start; max-height: 100% }`
+   kills the dvh fill and lets the card shrink to its content, capped at the desk area;
+2. `.ds-legacy .inbox .mail-layout { max-height: 100% }` keeps the inner chain inside that
+   cap, so a long queue lands in the list's own `overflow: auto` (3,565 px of rows in a
+   460 px window) rather than growing the card past the screen;
+3. the reading pane keeps `display: flex` but loses `height: 100%` and the 54 px
+   `padding-top`: the bar starts at the top of the card and the card ends with the CTA;
+4. `.reading .st-page { height: 100% }` gives the letter sheet the pane's height, so its
+   `overflow-y: auto` engages (525 px window over a 2,004 px body) instead of being clipped.
+
+**Numbers, before to after at 390x844 (one dispatch):**
+
+| Measure | Before | After |
+|---|---|---|
+| List mode: card (room) height | 574 px | **286 px** |
+| List mode: message list box | 403 px (115 px of content, ~300 px void) | **115 px**, void gone |
+| Reading mode: card height | 574 px | **455 px** |
+| Reading mode: empty band above the bar | 54 px | **0 px**, bar at the card top |
+| Dead space under the letter | ~110 px | **0 px** |
+| Back to list: card height | 574 px | **229 px** |
+| Long queue (31 dispatches) | card 574 px, scroll verified in list | card caps at 574 px, list scrolls 3,565 px in 460 px |
+| Long letter (2,004 px body) | 2,004 px sheet clipped, `canScroll: false` | 525 px window, **`canScroll: true`** |
+| Tablet 768x1024, list | (same stretch chain) | card **267 px**, 0 overflow |
+
+Desktop 1440 is byte-identical in reading mode before and after; the list shot differs only
+by animation frame (two shots of the same build also differ). The sweep agrees: the inbox
+page is `foldRatio 1.0` at 390, 768 and 1440 with `docOverflow 0`.
+
+**Verification.** `ui-contract.cjs --career=.audit/career.json`: 86 screens, the same 2
+pre-existing `require is not defined` errors (one per width). Sweep: 768 rows,
+**0 docOverflow at 390/768/1440**, the same three baseline `require` pageerrors. Suite:
+**859 tests, 853 pass, 6 known failures** (158, 206, 311, 654, 792, 856). Build
+13930.1 KiB. Before/after shots: `.audit/shots/inbox-{390,1440}-{list,reading}-{before,after}.png`,
+plus `inbox-390-longlist.png`, `inbox-768-list.png`, `inbox-390-longletter.png`.
