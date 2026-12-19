@@ -122,7 +122,9 @@ function loadGotScraping() {
 }
 
 async function httpGet(url) {
-  try { return await browserGet(url); } catch {}
+  try { return await browserGet(url); } catch (err) {
+    if (process.env.GITHUB_ACTIONS) console.log('::notice::browser path failed: ' + err.message);
+  }
   const imp = await loadGotScraping();
   if (imp) {
     const gotScraping = imp;
@@ -300,6 +302,9 @@ if (require.main === module) {
     } catch {}
     note('## market-values failed' + '\n' + dump);
     process.exitCode = 1;
+  }).finally(() => {
+    /* Chrome handles can keep the event loop alive: leave explicitly once work is done. */
+    setTimeout(() => process.exit(process.exitCode || 0), 300);
   });
 }
 
