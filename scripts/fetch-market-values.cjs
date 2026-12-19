@@ -24,7 +24,7 @@ const TARGETS = [
   { id: 'turkey', slug: 'super-lig' },
   { id: 'poland', slug: 'pko-ekstraklasa', code: 'PL1' },
   { id: 'brazil', slug: 'campeonato-brasileiro-serie-a', code: 'BRA1' },
-  { id: 'argentina', slug: 'liga-profesional-de-futbol', code: 'AR1' },
+  { id: 'argentina', slug: 'torneo-apertura', code: 'ARG1' },
   { id: 'colombia', slug: 'liga-betplay-dimayor', code: 'COLP' },
   { id: 'usa', slug: 'major-league-soccer', code: 'MLS1' },
   { id: 'mexico', slug: 'liga-mx-apertura', code: 'MEXA' },
@@ -180,12 +180,12 @@ async function get(url, tries = 2) {
 
 /* "€220.00M", "€175Th.", "€1.50m", "€25" — the number transfermarkt writes, in euros. */
 function euros(text) {
-  const m = /^€\s*([\d.,]+)\s*(bn|th\.?|m|t)?\s*$/i.exec(String(text).replace(/\s+/g, ' ').trim());
+  const m = /^€\s*([\d.,]+)\s*(bn|th\.?|m|k|t)?\s*$/i.exec(String(text).replace(/\s+/g, ' ').trim());
   if (!m) return null;
   const n = Number(m[1].replace(/.(?=\d{3}(?:\D|$))/g, '').replace(',', '.'));
   if (!Number.isFinite(n)) return null;
   const unit = (m[2] || '').toLowerCase();
-  const scale = unit.startsWith('bn') ? 1e9 : unit.startsWith('th') || unit.startsWith('t') ? 1e3 : unit.startsWith('m') ? 1e6 : 1;
+  const scale = unit.startsWith('bn') ? 1e9 : unit.startsWith('th') || unit.startsWith('t') || unit.startsWith('k') ? 1e3 : unit.startsWith('m') ? 1e6 : 1;
   return Math.round(n * scale);
 }
 
