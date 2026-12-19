@@ -47,6 +47,7 @@ function note(markdown) {
 /* The WAF serves a JavaScript challenge: a real browser solves it and keeps the clearance
    cookie, so puppeteer is the primary fetcher. got-scraping and plain fetch are fallbacks. */
 let browserPromise = null;
+let sharedPage = null;
 function browser() {
   if (!browserPromise) {
     const race = (promise, ms) => Promise.race([promise, new Promise(resolve => setTimeout(() => resolve(null), ms))]);
@@ -67,12 +68,15 @@ const bounded = (promise, ms, dflt) => Promise.race([
 async function browserGet(url) {
   const b = await browser();
   if (!b) throw Error('puppeteer unavailable');
-  const page = await b.newPage();
-  try {
-    await page.setUserAgent('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36');
-    await page.evaluateOnNewDocument(() => {
-      Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
-    });
+  const run = (async () => {
+    if (!sharedPage || sharedPage.isClosed()) {
+      sharedPage = await b.newPage();
+      await sharedPage.setUserAgent('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36');
+      await sharedPage.evaluateOnNewDocument(() => {
+        Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
+      });
+    }
+    const page = sharedPage;
     const resp = await bounded(page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 }), 25000, null);
     let html = '';
     for (let i = 0; i < 15; i++) {
@@ -84,8 +88,21 @@ async function browserGet(url) {
     let status = resp ? resp.status() : 200;
     if (!html || html.includes('awsWafCookieDomainList')) status = 202;
     return { status, text: html };
+  })();
+  let timer;
+  const watchdog = new Promise((_, rej) => { timer = setTimeout(() => rej(Error('browserGet timeout')), 65000); });
+  try {
+    return await Promise.race([run, watchdog]);
+  } catch (err) {
+    if (err.message === 'browserGet timeout') {
+      const dead = b;
+      browserPromise = null;
+      sharedPage = null;
+      try { await bounded(dead.close(), 5000, null); } catch {}
+    }
+    throw err;
   } finally {
-    await bounded(page.close(), 5000, null);
+    clearTimeout(timer);
   }
 }
 
