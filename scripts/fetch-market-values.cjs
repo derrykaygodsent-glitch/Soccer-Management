@@ -48,6 +48,7 @@ function note(markdown) {
    cookie, so puppeteer is the primary fetcher. got-scraping and plain fetch are fallbacks. */
 let browserPromise = null;
 let sharedPage = null;
+let browserFailures = 0;
 function browser() {
   if (!browserPromise) {
     const race = (promise, ms) => Promise.race([promise, new Promise(resolve => setTimeout(() => resolve(null), ms))]);
@@ -95,10 +96,16 @@ async function browserGet(url) {
     return await Promise.race([run, watchdog]);
   } catch (err) {
     if (err.message === 'browserGet timeout') {
-      const dead = b;
-      browserPromise = null;
+      const stale = sharedPage;
       sharedPage = null;
-      try { await bounded(dead.close(), 5000, null); } catch {}
+      try { await bounded(stale && stale.close(), 5000, null); } catch {}
+      browserFailures++;
+      if (browserFailures >= 3) {
+        const dead = b;
+        browserPromise = null;
+        browserFailures = 0;
+        try { await bounded(dead.close(), 5000, null); } catch {}
+      }
     }
     throw err;
   } finally {
@@ -133,7 +140,7 @@ async function httpGet(url) {
   return { status: res.status, text: await res.text() };
 }
 
-async function get(url, tries = 4) {
+async function get(url, tries = 2) {
   const challenge = (status, text) => status === 202 || (status === 200 && text.length < 10000);
   let challengeSaved = false;
   const log = (...a) => { if (process.env.MV_VERBOSE || process.env.GITHUB_ACTIONS) console.log('[get]', ...a); };
@@ -152,7 +159,7 @@ async function get(url, tries = 4) {
       try { fs.writeFileSync(path.join(OUT, '_challenge.html'), text); } catch {}
     }
     const retryable = wasChallenge || status === 429 || status >= 500;
-    if (retryable && attempt < tries) { await sleep(wasChallenge ? 15000 * attempt : 4000 * attempt); continue; }
+    if (retryable && attempt < tries) { await sleep(wasChallenge ? 10000 * attempt : 4000 * attempt); continue; }
     break;
   }
   /* Last resorts: the .co.uk mirror and public proxies, whose IPs transfermarkt does not
