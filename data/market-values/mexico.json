@@ -6,6 +6,33 @@
  "fetchedAt": "2026-12-19",
  "players": [
   {
+   "name": "Hugo González",
+   "club": "Deportivo Toluca",
+   "clubId": "1804",
+   "playerId": "129031",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/129031",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Luis García",
+   "club": "Deportivo Toluca",
+   "clubId": "1804",
+   "playerId": "236710",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/236710",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Ronaldo Beltrán",
+   "club": "Deportivo Toluca",
+   "clubId": "1804",
+   "playerId": "993723",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/993723",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Federico Pereira",
    "club": "Deportivo Toluca",
    "clubId": "1804",
@@ -40,6 +67,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/178984",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Antonio Briseño",
+   "club": "Deportivo Toluca",
+   "clubId": "1804",
+   "playerId": "107444",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/107444",
+   "value": 700000,
+   "raw": "€700.0K"
   },
   {
    "name": "Brian García",
@@ -222,6 +258,24 @@
    "raw": "€8.00M"
   },
   {
+   "name": "Óscar Whalley",
+   "club": "Deportivo Guadalajara",
+   "clubId": "6711",
+   "playerId": "260662",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/260662",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Sebastián Liceaga",
+   "club": "Deportivo Guadalajara",
+   "clubId": "6711",
+   "playerId": "1127591",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1127591",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
    "name": "Diego Campillo",
    "club": "Deportivo Guadalajara",
    "clubId": "6711",
@@ -321,6 +375,15 @@
    "raw": "€2.80M"
   },
   {
+   "name": "Leonel Calderón",
+   "club": "Deportivo Guadalajara",
+   "clubId": "6711",
+   "playerId": "1364421",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1364421",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Santiago Sandoval",
    "club": "Deportivo Guadalajara",
    "clubId": "6711",
@@ -366,6 +429,15 @@
    "raw": "€4.50M"
   },
   {
+   "name": "Jonathan Pérez",
+   "club": "Deportivo Guadalajara",
+   "clubId": "6711",
+   "playerId": "694158",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/694158",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Roberto Alvarado",
    "club": "Deportivo Guadalajara",
    "clubId": "6711",
@@ -402,6 +474,24 @@
    "raw": "€3.50M"
   },
   {
+   "name": "Ángel Sepúlveda",
+   "club": "Deportivo Guadalajara",
+   "clubId": "6711",
+   "playerId": "160700",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/160700",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Jesús Hernández",
+   "club": "Deportivo Guadalajara",
+   "clubId": "6711",
+   "playerId": "787256",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/787256",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
    "name": "Kevin Mier",
    "club": "CD Cruz Azul",
    "clubId": "3711",
@@ -418,6 +508,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/421920",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Emmanuel Ochoa",
+   "club": "CD Cruz Azul",
+   "clubId": "3711",
+   "playerId": "723386",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/723386",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Ricardo Rodríguez",
+   "club": "CD Cruz Azul",
+   "clubId": "3711",
+   "playerId": "820227",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/820227",
+   "value": 850000,
+   "raw": "€850.0K"
   },
   {
    "name": "Willer Ditta",
@@ -465,6 +573,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Raymundo Rubio",
+   "club": "CD Cruz Azul",
+   "clubId": "3711",
+   "playerId": "905089",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/905089",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
    "name": "Omar Campos",
    "club": "CD Cruz Azul",
    "clubId": "3711",
@@ -508,6 +625,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/690469",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Cristian Jiménez",
+   "club": "CD Cruz Azul",
+   "clubId": "3711",
+   "playerId": "881350",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/881350",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Jeremy Márquez",
@@ -564,6 +690,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Fernando Sámano",
+   "club": "CD Cruz Azul",
+   "clubId": "3711",
+   "playerId": "1051694",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1051694",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Carlos Rotondi",
    "club": "CD Cruz Azul",
    "clubId": "3711",
@@ -580,6 +715,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1118326",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Rogelio González",
+   "club": "CD Cruz Azul",
+   "clubId": "3711",
+   "playerId": "1233182",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1233182",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Nicolás Ibáñez",
@@ -618,6 +762,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Bryan Gamboa",
+   "club": "CD Cruz Azul",
+   "clubId": "3711",
+   "playerId": "1150510",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1150510",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Luis Malagón",
    "club": "CF América",
    "clubId": "3631",
@@ -634,6 +787,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/819874",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Rodolfo Cota",
+   "club": "CF América",
+   "clubId": "3631",
+   "playerId": "71401",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/71401",
+   "value": 180000,
+   "raw": "€180.0K"
   },
   {
    "name": "Santiago Ramos Mingo",
@@ -762,6 +924,15 @@
    "raw": "€6.00M"
   },
   {
+   "name": "Derek Jiménez",
+   "club": "CF América",
+   "clubId": "3631",
+   "playerId": "1011027",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1011027",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
    "name": "Carlos Álvarez",
    "club": "CF América",
    "clubId": "3631",
@@ -825,6 +996,15 @@
    "raw": "€6.00M"
   },
   {
+   "name": "Diego Arriaga",
+   "club": "CF América",
+   "clubId": "3631",
+   "playerId": "1095597",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1095597",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Víctor Dávila",
    "club": "CF América",
    "clubId": "3631",
@@ -861,6 +1041,33 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Alejandro Cárdenas",
+   "club": "CF América",
+   "clubId": "3631",
+   "playerId": "1232584",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1232584",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Camilo Vargas",
+   "club": "Atlas Guadalajara",
+   "clubId": "8590",
+   "playerId": "74113",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/74113",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Antonio Sánchez",
+   "club": "Atlas Guadalajara",
+   "clubId": "8590",
+   "playerId": "833271",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/833271",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Juan José Purata",
    "club": "Atlas Guadalajara",
    "clubId": "8590",
@@ -879,6 +1086,33 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Gaddi Aguirre",
+   "club": "Atlas Guadalajara",
+   "clubId": "8590",
+   "playerId": "419457",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/419457",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Manuel Capasso",
+   "club": "Atlas Guadalajara",
+   "clubId": "8590",
+   "playerId": "653152",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/653152",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Adrián Mora",
+   "club": "Atlas Guadalajara",
+   "clubId": "8590",
+   "playerId": "614303",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/614303",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
    "name": "Rivaldo Lozano",
    "club": "Atlas Guadalajara",
    "clubId": "8590",
@@ -886,6 +1120,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/687559",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Jorge Rodríguez",
+   "club": "Atlas Guadalajara",
+   "clubId": "8590",
+   "playerId": "854360",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/854360",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Milton Valenzuela",
+   "club": "Atlas Guadalajara",
+   "clubId": "8590",
+   "playerId": "422401",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/422401",
+   "value": 550000,
+   "raw": "€550.0K"
   },
   {
    "name": "Jorge Sánchez",
@@ -915,6 +1167,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Aldo Rocha",
+   "club": "Atlas Guadalajara",
+   "clubId": "8590",
+   "playerId": "242303",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/242303",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Elías Montiel",
    "club": "Atlas Guadalajara",
    "clubId": "8590",
@@ -940,6 +1201,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/185012",
    "value": 1800000,
    "raw": "€1.80M"
+  },
+  {
+   "name": "Jesús Serrato",
+   "club": "Atlas Guadalajara",
+   "clubId": "8590",
+   "playerId": "1205244",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1205244",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Kevin Zenón",
@@ -969,6 +1239,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Luis Gamboa",
+   "club": "Atlas Guadalajara",
+   "clubId": "8590",
+   "playerId": "1155719",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1155719",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Florián Monzón",
    "club": "Atlas Guadalajara",
    "clubId": "8590",
@@ -987,6 +1266,42 @@
    "raw": "€2.20M"
   },
   {
+   "name": "José Martín",
+   "club": "Atlas Guadalajara",
+   "clubId": "8590",
+   "playerId": "1233678",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1233678",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Luis Cárdenas",
+   "club": "CF Monterrey",
+   "clubId": "2407",
+   "playerId": "280379",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/280379",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Esteban Andrada",
+   "club": "CF Monterrey",
+   "clubId": "2407",
+   "playerId": "105888",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/105888",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "César Ramos",
+   "club": "CF Monterrey",
+   "clubId": "2407",
+   "playerId": "540306",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/540306",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Víctor Guzmán",
    "club": "CF Monterrey",
    "clubId": "2407",
@@ -994,6 +1309,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/686444",
    "value": 5500000,
    "raw": "€5.50M"
+  },
+  {
+   "name": "Carlos Salcedo",
+   "club": "CF Monterrey",
+   "clubId": "2407",
+   "playerId": "256866",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/256866",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "César Bustos",
+   "club": "CF Monterrey",
+   "clubId": "2407",
+   "playerId": "944086",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/944086",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Gerardo Arteaga",
@@ -1014,6 +1347,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Luis Reyes",
+   "club": "CF Monterrey",
+   "clubId": "2407",
+   "playerId": "264133",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/264133",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Ricardo Chávez",
    "club": "CF Monterrey",
    "clubId": "2407",
@@ -1030,6 +1372,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/295373",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Stefan Medina",
+   "club": "CF Monterrey",
+   "clubId": "2407",
+   "playerId": "131093",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/131093",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Javier Casillas",
+   "club": "CF Monterrey",
+   "clubId": "2407",
+   "playerId": "923204",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/923204",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Fidel Ambríz",
@@ -1084,6 +1444,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/214775",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Sebastián Rodríguez",
+   "club": "CF Monterrey",
+   "clubId": "2407",
+   "playerId": "1015089",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1015089",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Paxon Ruffin",
+   "club": "CF Monterrey",
+   "clubId": "2407",
+   "playerId": "1427169",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1427169",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Lucas Ocampos",
@@ -1149,6 +1527,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Aldo de Nigris",
+   "club": "CF Monterrey",
+   "clubId": "2407",
+   "playerId": "1155749",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1155749",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Óscar García",
    "club": "Club León FC",
    "clubId": "4941",
@@ -1156,6 +1543,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1087243",
    "value": 4500000,
    "raw": "€4.50M"
+  },
+  {
+   "name": "Julio González",
+   "club": "Club León FC",
+   "clubId": "4941",
+   "playerId": "158327",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/158327",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Jhohan Romaña",
@@ -1212,6 +1608,24 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Abraham Villegas",
+   "club": "Club León FC",
+   "clubId": "4941",
+   "playerId": "988440",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/988440",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Christopher Mora",
+   "club": "Club León FC",
+   "clubId": "4941",
+   "playerId": "1279952",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1279952",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
    "name": "Iván Moreno",
    "club": "Club León FC",
    "clubId": "4941",
@@ -1230,6 +1644,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "David Ramírez",
+   "club": "Club León FC",
+   "clubId": "4941",
+   "playerId": "322174",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/322174",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Rodrigo Echeverría",
    "club": "Club León FC",
    "clubId": "4941",
@@ -1239,6 +1662,24 @@
    "raw": "€2.00M"
   },
   {
+   "name": "José Rodríguez",
+   "club": "Club León FC",
+   "clubId": "4941",
+   "playerId": "549361",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/549361",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Sebastián Fierro",
+   "club": "Club León FC",
+   "clubId": "4941",
+   "playerId": "1086870",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1086870",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
    "name": "Fernando Beltrán",
    "club": "Club León FC",
    "clubId": "4941",
@@ -1246,6 +1687,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/549294",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Ángel Estrada",
+   "club": "Club León FC",
+   "clubId": "4941",
+   "playerId": "829063",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/829063",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Luis Valadez",
+   "club": "Club León FC",
+   "clubId": "4941",
+   "playerId": "1094395",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1094395",
+   "value": 25000,
+   "raw": "€25.0K"
   },
   {
    "name": "Ismael Díaz",
@@ -1311,6 +1770,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Santiago Londoño",
+   "club": "Club León FC",
+   "clubId": "4941",
+   "playerId": "1124128",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1124128",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Carlos Moreno",
    "club": "CF Pachuca",
    "clubId": "4035",
@@ -1318,6 +1786,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/661481",
    "value": 3500000,
    "raw": "€3.50M"
+  },
+  {
+   "name": "José Eulogio",
+   "club": "CF Pachuca",
+   "clubId": "4035",
+   "playerId": "858660",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/858660",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Sergio Barreto",
@@ -1345,6 +1822,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/294804",
    "value": 1300000,
    "raw": "€1.30M"
+  },
+  {
+   "name": "Pedro Budib",
+   "club": "CF Pachuca",
+   "clubId": "4035",
+   "playerId": "1059499",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1059499",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Francisco Venegas",
@@ -1392,6 +1878,15 @@
    "raw": "€1.30M"
   },
   {
+   "name": "Lenin Rodríguez",
+   "club": "CF Pachuca",
+   "clubId": "4035",
+   "playerId": "1096706",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1096706",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Alán Bautista",
    "club": "CF Pachuca",
    "clubId": "4035",
@@ -1410,6 +1905,33 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Rodolfo Pizarro",
+   "club": "CF Pachuca",
+   "clubId": "4035",
+   "playerId": "234918",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/234918",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
+   "name": "Cristóbal Hernández",
+   "club": "CF Pachuca",
+   "clubId": "4035",
+   "playerId": "1364524",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1364524",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Gael Álvarez",
+   "club": "CF Pachuca",
+   "clubId": "4035",
+   "playerId": "955233",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955233",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Oussama Idrissi",
    "club": "CF Pachuca",
    "clubId": "4035",
@@ -1417,6 +1939,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/241391",
    "value": 5500000,
    "raw": "€5.50M"
+  },
+  {
+   "name": "Kenedy",
+   "club": "CF Pachuca",
+   "clubId": "4035",
+   "playerId": "281404",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/281404",
+   "value": 650000,
+   "raw": "€650.0K"
   },
   {
    "name": "Alexéi Domínguez",
@@ -1444,6 +1975,42 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/975188",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Illian Hernández",
+   "club": "CF Pachuca",
+   "clubId": "4035",
+   "playerId": "704867",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/704867",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Salomón Rondón",
+   "club": "CF Pachuca",
+   "clubId": "4035",
+   "playerId": "80197",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/80197",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Antonio Rodríguez",
+   "club": "Club Tijuana",
+   "clubId": "13353",
+   "playerId": "131074",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/131074",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Salim Hernández",
+   "club": "Club Tijuana",
+   "clubId": "13353",
+   "playerId": "654326",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/654326",
+   "value": 450000,
+   "raw": "€450.0K"
   },
   {
    "name": "Alejandro Gómez",
@@ -1516,6 +2083,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/646297",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Ángel Zapata",
+   "club": "Club Tijuana",
+   "clubId": "13353",
+   "playerId": "798507",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/798507",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Frank Boya",
+   "club": "Club Tijuana",
+   "clubId": "13353",
+   "playerId": "473201",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/473201",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Joban González",
+   "club": "Club Tijuana",
+   "clubId": "13353",
+   "playerId": "1241242",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1241242",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Ignacio Rivero",
@@ -1626,6 +2220,15 @@
    "raw": "€2.80M"
   },
   {
+   "name": "Héctor Holguín",
+   "club": "Santos Laguna",
+   "clubId": "1403",
+   "playerId": "432222",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432222",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
    "name": "Bruno Amione",
    "club": "Santos Laguna",
    "clubId": "1403",
@@ -1653,6 +2256,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Felipe Sánchez",
+   "club": "Santos Laguna",
+   "clubId": "1403",
+   "playerId": "1103940",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1103940",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Geovanni Pérez",
+   "club": "Santos Laguna",
+   "clubId": "1403",
+   "playerId": "1064246",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1064246",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Emmanuel Echeverría",
    "club": "Santos Laguna",
    "clubId": "1403",
@@ -1671,6 +2292,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Mauricio Cuevas",
+   "club": "Santos Laguna",
+   "clubId": "1403",
+   "playerId": "670800",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/670800",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "José Abella",
+   "club": "Santos Laguna",
+   "clubId": "1403",
+   "playerId": "243580",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/243580",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
    "name": "Aldo López",
    "club": "Santos Laguna",
    "clubId": "1403",
@@ -1687,6 +2326,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/886304",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Javier Güemez",
+   "club": "Santos Laguna",
+   "clubId": "1403",
+   "playerId": "164749",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/164749",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Pedro Aquino",
+   "club": "Santos Laguna",
+   "clubId": "1403",
+   "playerId": "273638",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/273638",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Nelson Cedillo",
+   "club": "Santos Laguna",
+   "clubId": "1403",
+   "playerId": "1243357",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1243357",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Facundo Cáseres",
@@ -1716,6 +2382,33 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Luis Gómez",
+   "club": "Santos Laguna",
+   "clubId": "1403",
+   "playerId": "1127597",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1127597",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Joshua Mancha",
+   "club": "Santos Laguna",
+   "clubId": "1403",
+   "playerId": "959194",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/959194",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Kevin Palacios",
+   "club": "Santos Laguna",
+   "clubId": "1403",
+   "playerId": "906775",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/906775",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Diego González",
    "club": "Santos Laguna",
    "clubId": "1403",
@@ -1732,6 +2425,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/830112",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Diego Medina",
+   "club": "Santos Laguna",
+   "clubId": "1403",
+   "playerId": "432225",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432225",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Lucas Di Yorio",
@@ -1770,6 +2472,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Keylor Navas",
+   "club": "UNAM Pumas",
+   "clubId": "7633",
+   "playerId": "79422",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/79422",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Pablo Lara",
+   "club": "UNAM Pumas",
+   "clubId": "7633",
+   "playerId": "955776",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955776",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
    "name": "Nathan Silva",
    "club": "UNAM Pumas",
    "clubId": "7633",
@@ -1786,6 +2506,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/177046",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Ángel Azuaje",
+   "club": "UNAM Pumas",
+   "clubId": "7633",
+   "playerId": "1097847",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1097847",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Tony Leone",
+   "club": "UNAM Pumas",
+   "clubId": "7633",
+   "playerId": "745454",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/745454",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Álvaro Angulo",
@@ -1887,6 +2625,24 @@
    "raw": "€2.80M"
   },
   {
+   "name": "Israel Luna",
+   "club": "UNAM Pumas",
+   "clubId": "7633",
+   "playerId": "704555",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/704555",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
+   "name": "Ángel Rico",
+   "club": "UNAM Pumas",
+   "clubId": "7633",
+   "playerId": "955283",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955283",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
    "name": "César Huerta",
    "club": "UNAM Pumas",
    "clubId": "7633",
@@ -1941,6 +2697,42 @@
    "raw": "€4.00M"
   },
   {
+   "name": "José Juan Macías",
+   "club": "UNAM Pumas",
+   "clubId": "7633",
+   "playerId": "546047",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/546047",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Santiago López",
+   "club": "UNAM Pumas",
+   "clubId": "7633",
+   "playerId": "1095864",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1095864",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "José Hernández",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "401349",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/401349",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Guillermo Allison",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "73523",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/73523",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Lucas Abascia",
    "club": "Querétaro FC",
    "clubId": "4961",
@@ -1948,6 +2740,51 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/689230",
    "value": 1300000,
    "raw": "€1.30M"
+  },
+  {
+   "name": "Diego Reyes",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "131090",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/131090",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Carlos Villanueva",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "234242",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/234242",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Paulo Victor",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "875511",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/875511",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Daniel Parra",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "370869",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/370869",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Bayron Duarte",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "1186946",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1186946",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Santiago Homenchenko",
@@ -1977,6 +2814,51 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Érik Dueñas",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "792335",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/792335",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Álex Alcalá",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "838925",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/838925",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Mono Martínez",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "1244463",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1244463",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Juan Robles",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "668487",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/668487",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Denilson Muñoz",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "1097734",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1097734",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
    "name": "Enzo Giménez",
    "club": "Querétaro FC",
    "clubId": "4961",
@@ -1993,6 +2875,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/710679",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Waldo Madrid",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "1055320",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1055320",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Alí Ávila",
@@ -2013,6 +2904,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Eduardo Pérez",
+   "club": "Querétaro FC",
+   "clubId": "4961",
+   "playerId": "291262",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/291262",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Daniel Gutiérrez",
    "club": "Puebla FC",
    "clubId": "5662",
@@ -2020,6 +2920,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/597727",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Jesús Rodríguez",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "222010",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/222010",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Facundo Almada",
@@ -2049,6 +2958,33 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Juan Pablo Vargas",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "271907",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/271907",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Carlos Robles",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "503164",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/503164",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Ángel Leyva",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "1174453",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1174453",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Fernando Monárrez",
    "club": "Puebla FC",
    "clubId": "5662",
@@ -2056,6 +2992,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/644271",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Jair Díaz",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "495116",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/495116",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Óscar Villa",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "784509",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/784509",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
    "name": "Íker Moreno",
@@ -2067,6 +3021,33 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Alberto Herrera",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "945134",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/945134",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Alonso Ramírez",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "997056",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/997056",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Lucas Camilo",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "1004726",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1004726",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Jordan Sierra",
    "club": "Puebla FC",
    "clubId": "5662",
@@ -2074,6 +3055,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/332829",
    "value": 1800000,
    "raw": "€1.80M"
+  },
+  {
+   "name": "Eduardo Armenta",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "654144",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/654144",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Sergio Sanabria",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "1353890",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1353890",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
    "name": "Mathías Tomás",
@@ -2112,6 +3111,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Raúl Castillo",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "663290",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/663290",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Heriberto Jurado",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "950874",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/950874",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Kevin Velasco",
    "club": "Puebla FC",
    "clubId": "5662",
@@ -2139,6 +3156,33 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Ignacio Maestro Puch",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "853278",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/853278",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Luifer Hernández",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "634023",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/634023",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Teun Wilke",
+   "club": "Puebla FC",
+   "clubId": "5662",
+   "playerId": "631331",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/631331",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Andrés Sánchez",
    "club": "Atlético de San Luis",
    "clubId": "40188",
@@ -2146,6 +3190,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/599331",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "César López",
+   "club": "Atlético de San Luis",
+   "clubId": "40188",
+   "playerId": "540305",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/540305",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Gibrán Lajud",
+   "club": "Atlético de San Luis",
+   "clubId": "40188",
+   "playerId": "242580",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/242580",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Eduardo Águila",
@@ -2173,6 +3235,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1027076",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Benjamín Galindo",
+   "club": "Atlético de San Luis",
+   "clubId": "40188",
+   "playerId": "552948",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/552948",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Juanpe",
+   "club": "Atlético de San Luis",
+   "clubId": "40188",
+   "playerId": "115333",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/115333",
+   "value": 350000,
+   "raw": "€350.0K"
   },
   {
    "name": "Lucas Esteves",
@@ -2247,6 +3327,24 @@
    "raw": "€1.80M"
   },
   {
+   "name": "David Rodríguez",
+   "club": "Atlético de San Luis",
+   "clubId": "40188",
+   "playerId": "627211",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/627211",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Rafa Llorente",
+   "club": "Atlético de San Luis",
+   "clubId": "40188",
+   "playerId": "853299",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/853299",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Benjamín Galdames",
    "club": "Atlético de San Luis",
    "clubId": "40188",
@@ -2308,6 +3406,42 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/176927",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Ronaldo Nájera",
+   "club": "Atlético de San Luis",
+   "clubId": "40188",
+   "playerId": "920968",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/920968",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Nahuel Guzmán",
+   "club": "Tigres UANL",
+   "clubId": "7055",
+   "playerId": "87859",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/87859",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
+   "name": "Felipe Rodríguez",
+   "club": "Tigres UANL",
+   "clubId": "7055",
+   "playerId": "102699",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/102699",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Antonio Carrera",
+   "club": "Tigres UANL",
+   "clubId": "7055",
+   "playerId": "826462",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/826462",
+   "value": 25000,
+   "raw": "€25.0K"
   },
   {
    "name": "Joaquim",
@@ -2373,6 +3507,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Fernando Ordóñez",
+   "club": "Tigres UANL",
+   "clubId": "7055",
+   "playerId": "1086862",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1086862",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Jesús Garza",
    "club": "Tigres UANL",
    "clubId": "7055",
@@ -2409,6 +3552,24 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Henrique Simeone",
+   "club": "Tigres UANL",
+   "clubId": "7055",
+   "playerId": "1263461",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1263461",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Isac Galván",
+   "club": "Tigres UANL",
+   "clubId": "7055",
+   "playerId": "1086857",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1086857",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
    "name": "Fernando Gorriarán",
    "club": "Tigres UANL",
    "clubId": "7055",
@@ -2416,6 +3577,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/310744",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Juan Pablo Vigón",
+   "club": "Tigres UANL",
+   "clubId": "7055",
+   "playerId": "234227",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/234227",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Juan Brunetta",
@@ -2452,6 +3622,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1094408",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Mauro Laínez",
+   "club": "Tigres UANL",
+   "clubId": "7055",
+   "playerId": "325600",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/325600",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Jaidyn Contreras",
+   "club": "Tigres UANL",
+   "clubId": "7055",
+   "playerId": "1288364",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1288364",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Diego Lainez",
@@ -2499,6 +3687,33 @@
    "raw": "€1.30M"
   },
   {
+   "name": "Javier Orantes",
+   "club": "Club Necaxa",
+   "clubId": "1146",
+   "playerId": "955312",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955312",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Christopher Andrade",
+   "club": "Club Necaxa",
+   "clubId": "1146",
+   "playerId": "1026933",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1026933",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Luis Jiménez",
+   "club": "Club Necaxa",
+   "clubId": "1146",
+   "playerId": "1091807",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1091807",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
    "name": "Naves",
    "club": "Club Necaxa",
    "clubId": "1146",
@@ -2535,6 +3750,33 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Francisco Méndez",
+   "club": "Club Necaxa",
+   "clubId": "1146",
+   "playerId": "1064285",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1064285",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Diego Ochoa",
+   "club": "Club Necaxa",
+   "clubId": "1146",
+   "playerId": "955298",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955298",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Carlos Vargas",
+   "club": "Club Necaxa",
+   "clubId": "1146",
+   "playerId": "508257",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/508257",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Emilio Martínez",
    "club": "Club Necaxa",
    "clubId": "1146",
@@ -2560,6 +3802,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/623444",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Édgar Zaldívar",
+   "club": "Club Necaxa",
+   "clubId": "1146",
+   "playerId": "427203",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/427203",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Joshua Palacios",
+   "club": "Club Necaxa",
+   "clubId": "1146",
+   "playerId": "1364504",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1364504",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Lorenzo Faravelli",
@@ -2625,6 +3885,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Rogelio Cortéz",
+   "club": "Club Necaxa",
+   "clubId": "1146",
+   "playerId": "1053536",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1053536",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
    "name": "Emilio Rodríguez",
    "club": "Club Necaxa",
    "clubId": "1146",
@@ -2661,6 +3930,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Misael Pedroza",
+   "club": "Club Necaxa",
+   "clubId": "1146",
+   "playerId": "971399",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/971399",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Jordan García",
    "club": "CF Atlante",
    "clubId": "6709",
@@ -2668,6 +3946,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/983609",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Óscar Jiménez",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "125275",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/125275",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Roberto Barragán",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "1095302",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1095302",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Aarón Quirós",
@@ -2688,6 +3984,114 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Luis Sánchez",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "670185",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/670185",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Nico Carrera",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "674500",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/674500",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Eduardo Tercero",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "480892",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/480892",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Cristóbal Alfaro",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "1011032",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1011032",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Walter Clar",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "415843",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/415843",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Armando Escobar",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "448641",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/448641",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Ari Contreras",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "955313",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955313",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Walter Portales",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "804341",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/804341",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Hardy Meza",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "803587",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/803587",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Eugenio Pizzuto",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "704553",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/704553",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Martín Fernández",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "670341",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/670341",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Leonardo Mejía",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "1100057",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1100057",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
    "name": "Jhojan Julio",
    "club": "CF Atlante",
    "clubId": "6709",
@@ -2695,6 +4099,42 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/390926",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Maximiliano García",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "915017",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/915017",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Javier Ibarra",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "400188",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/400188",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Octavio Vázquez",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "955306",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955306",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Christian Bermúdez",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "55303",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/55303",
+   "value": 25000,
+   "raw": "€25.0K"
   },
   {
    "name": "Martín Sarrafiore",
@@ -2715,6 +4155,33 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Edgar Jiménez",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "1026942",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1026942",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Daniel González",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "1064679",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1064679",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Gilberto Adame",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "1086884",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1086884",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Luis Puente",
    "club": "CF Atlante",
    "clubId": "6709",
@@ -2724,6 +4191,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Jairón Charcopa",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "941419",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/941419",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Joaquín Moxica",
+   "club": "CF Atlante",
+   "clubId": "6709",
+   "playerId": "1105435",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1105435",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Sebastián Jurado",
    "club": "FC Juárez",
    "clubId": "49283",
@@ -2731,6 +4216,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/450406",
    "value": 1800000,
    "raw": "€1.80M"
+  },
+  {
+   "name": "Benny Díaz",
+   "club": "FC Juárez",
+   "clubId": "49283",
+   "playerId": "433962",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/433962",
+   "value": 600000,
+   "raw": "€600.0K"
   },
   {
    "name": "Gilberto Sepúlveda",
@@ -2760,6 +4254,24 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Daniel Piña",
+   "club": "FC Juárez",
+   "clubId": "49283",
+   "playerId": "982627",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/982627",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Bryan Romero",
+   "club": "FC Juárez",
+   "clubId": "49283",
+   "playerId": "994004",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/994004",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Alejandro Mayorga",
    "club": "FC Juárez",
    "clubId": "49283",
@@ -2787,6 +4299,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Javier Aquino",
+   "club": "FC Juárez",
+   "clubId": "49283",
+   "playerId": "111082",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/111082",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Denzell García",
    "club": "FC Juárez",
    "clubId": "49283",
@@ -2805,6 +4326,33 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Lucas Romero",
+   "club": "FC Juárez",
+   "clubId": "49283",
+   "playerId": "1127335",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1127335",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Said Godínez",
+   "club": "FC Juárez",
+   "clubId": "49283",
+   "playerId": "1101843",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1101843",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Leonardo Rodríguez",
+   "club": "FC Juárez",
+   "clubId": "49283",
+   "playerId": "1086935",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1086935",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Monchu",
    "club": "FC Juárez",
    "clubId": "49283",
@@ -2821,6 +4369,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/726005",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Juan Sigala",
+   "club": "FC Juárez",
+   "clubId": "49283",
+   "playerId": "1011024",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1011024",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "José Luis Rodríguez",

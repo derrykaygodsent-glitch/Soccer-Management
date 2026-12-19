@@ -15,6 +15,24 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Mateusz Pruchniewski",
+   "club": "Lech Poznań",
+   "clubId": "238",
+   "playerId": "1018353",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1018353",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Karl-Johan Johnsson",
+   "club": "Lech Poznań",
+   "clubId": "238",
+   "playerId": "112822",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/112822",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Wojciech Mońka",
    "club": "Lech Poznań",
    "clubId": "238",
@@ -33,6 +51,33 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Mateusz Skrzypczak",
+   "club": "Lech Poznań",
+   "clubId": "238",
+   "playerId": "345454",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/345454",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Alex Douglas",
+   "club": "Lech Poznań",
+   "clubId": "238",
+   "playerId": "539008",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/539008",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Hubert Janyszka",
+   "club": "Lech Poznań",
+   "clubId": "238",
+   "playerId": "1295659",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1295659",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Michał Gurgul",
    "club": "Lech Poznań",
    "clubId": "238",
@@ -42,6 +87,15 @@
    "raw": "€8.00M"
   },
   {
+   "name": "João Moutinho",
+   "club": "Lech Poznań",
+   "clubId": "238",
+   "playerId": "461906",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/461906",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
    "name": "Joel Pereira",
    "club": "Lech Poznań",
    "clubId": "238",
@@ -49,6 +103,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/225165",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Robert Gumny",
+   "club": "Lech Poznań",
+   "clubId": "238",
+   "playerId": "353826",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/353826",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Antoni Kozubal",
@@ -67,6 +130,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/258007",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Radosław Murawski",
+   "club": "Lech Poznań",
+   "clubId": "238",
+   "playerId": "220969",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/220969",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Filip Jagiełło",
+   "club": "Lech Poznań",
+   "clubId": "238",
+   "playerId": "242813",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/242813",
+   "value": 600000,
+   "raw": "€600.0K"
   },
   {
    "name": "Pablo Rodríguez",
@@ -114,6 +195,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Eryk Śledziński",
+   "club": "Lech Poznań",
+   "clubId": "238",
+   "playerId": "1212058",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1212058",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Patrik Wålemark",
    "club": "Lech Poznań",
    "clubId": "238",
@@ -150,6 +240,24 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Mikael Ishak",
+   "club": "Lech Poznań",
+   "clubId": "238",
+   "playerId": "153637",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/153637",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Kamil Jakóbczyk",
+   "club": "Lech Poznań",
+   "clubId": "238",
+   "playerId": "1073752",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1073752",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
    "name": "Otto Hindrich",
    "club": "Legia Warszawa",
    "clubId": "255",
@@ -157,6 +265,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/744075",
    "value": 5000000,
    "raw": "€5.00M"
+  },
+  {
+   "name": "Ivan Brkic",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "274047",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/274047",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
    "name": "Robert Deziel Jr.",
@@ -177,6 +294,69 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Rafał Augustyniak",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "264796",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/264796",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Zoran Arsenic",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "280312",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/280312",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Damian Szymański",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "259881",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/259881",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Henrique Arreiol",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "905345",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/905345",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Shinnosuke Fukuda",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "576454",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/576454",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Kacper Chodyna",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "320733",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/320733",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Paweł Wszołek",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "164759",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/164759",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Rúben Vinagre",
    "club": "Legia Warszawa",
    "clubId": "255",
@@ -184,6 +364,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/357158",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Arkadiusz Reca",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "268178",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/268178",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Erik Mikanovich",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "1268897",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1268897",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Wojciech Urbański",
@@ -222,6 +420,60 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Michal Sevcik",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "651731",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/651731",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Samuel Kovacik",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "1138091",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1138091",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Bartosz Kapustka",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "246579",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/246579",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Vahan Bichakhchyan",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "399348",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/399348",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Bogdan Viunnyk",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "623331",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/623331",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Franciszek Stępniewski",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "1405659",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1405659",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Jan Kuchta",
    "club": "Legia Warszawa",
    "clubId": "255",
@@ -229,6 +481,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/334802",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Łukasz Zjawiński",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "401608",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/401608",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Antonio Colak",
+   "club": "Legia Warszawa",
+   "clubId": "255",
+   "playerId": "160668",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/160668",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Philipp Schulze",
@@ -240,6 +510,42 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Tomasz Loska",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "260706",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/260706",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Josema",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "255892",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/255892",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Paweł Bochniewicz",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "248395",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/248395",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Rafał Janicki",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "153638",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/153638",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
    "name": "Ondrej Zmrzly",
    "club": "Górnik Zabrze",
    "clubId": "428",
@@ -249,6 +555,33 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Erik Janža",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "174522",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/174522",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Michal Sacek",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "430054",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/430054",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Patryk Warczak",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "577596",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/577596",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
    "name": "Malthe Højholt",
    "club": "Górnik Zabrze",
    "clubId": "428",
@@ -256,6 +589,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/543822",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Maximilian Dietz",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "515964",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/515964",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Jarosław Kubicki",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "327756",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/327756",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Bastien Donio",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "1168260",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1168260",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Kacper Urbański",
@@ -274,6 +634,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/504090",
    "value": 3500000,
    "raw": "€3.50M"
+  },
+  {
+   "name": "Lukas Sadilek",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "242084",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/242084",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Marcel Kalemba",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "906970",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/906970",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Ksawery Semik",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "1377833",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1377833",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Maksym Khlan",
@@ -312,6 +699,42 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Yvan Ikia Dimi",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "1001785",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1001785",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Janis Antiste",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "538974",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/538974",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Erik Prekop",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "446573",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/446573",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Sondre Liseth",
+   "club": "Górnik Zabrze",
+   "clubId": "428",
+   "playerId": "442474",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/442474",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
    "name": "Domen Gril",
    "club": "Piast Gliwice",
    "clubId": "6112",
@@ -319,6 +742,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/487603",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Frantisek Plach",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "404345",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/404345",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Marcel Mendes-Dudziński",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "717910",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/717910",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Juande Rivas",
@@ -339,6 +780,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Levis Pitan",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "967336",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/967336",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Jakub Czerwiński",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "143282",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/143282",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Jakub Lewicki",
    "club": "Piast Gliwice",
    "clubId": "6112",
@@ -346,6 +805,78 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/929423",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Elton Fikaj",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "937168",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/937168",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Ema Twumasi",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "562391",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/562391",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Filip Borowski",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "672287",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672287",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Jakub Łabojko",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "387529",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/387529",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Quentin Boisgard",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "412671",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/412671",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Oskar Leśniak",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "1032923",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1032923",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Szczepan Mucha",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "726397",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/726397",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Oliwier Maziarz",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "1257586",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1257586",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
    "name": "Hugo Vallejo",
@@ -366,6 +897,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Jorge Félix",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "251930",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/251930",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Leandro Sanca",
    "club": "Piast Gliwice",
    "clubId": "6112",
@@ -375,6 +915,42 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Jason Lokilo",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "325200",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/325200",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Samuel Ntamack",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "796892",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/796892",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Andreas Katsantonis",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "470248",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/470248",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Maciej Kucharski",
+   "club": "Piast Gliwice",
+   "clubId": "6112",
+   "playerId": "1209576",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1209576",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Sławomir Abramowicz",
    "club": "Jagiellonia Bialystok",
    "clubId": "2300",
@@ -382,6 +958,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/805834",
    "value": 7000000,
    "raw": "€7.00M"
+  },
+  {
+   "name": "Michał Perchel",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "1161772",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1161772",
+   "value": 350000,
+   "raw": "€350.0K"
   },
   {
    "name": "Bernardo Vital",
@@ -402,6 +987,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Yuki Kobayashi",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "405386",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/405386",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Dusan Stojinovic",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "469688",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/469688",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Guilherme Montóia",
    "club": "Jagiellonia Bialystok",
    "clubId": "2300",
@@ -418,6 +1021,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/589013",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Cezary Polak",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "705826",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/705826",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
    "name": "Norbert Wojtuszek",
@@ -456,6 +1068,24 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Hampus Finndell",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "405313",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/405313",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Taras Romanczuk",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "280939",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/280939",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Sergio Lozano",
    "club": "Jagiellonia Bialystok",
    "clubId": "2300",
@@ -463,6 +1093,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/341277",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Jakub Kucharski",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "1212049",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1212049",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Dawid Drachal",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "895298",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/895298",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Jesús Imaz",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "176423",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/176423",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Aleksandar Ćirković",
@@ -483,6 +1140,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Kamil Jóźwiak",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "289167",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/289167",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
    "name": "Jeremy Agbonifo",
    "club": "Jagiellonia Bialystok",
    "clubId": "2300",
@@ -501,6 +1167,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Zachary Zalewski",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "1325371",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1325371",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Nik Prelec",
    "club": "Jagiellonia Bialystok",
    "clubId": "2300",
@@ -508,6 +1183,60 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/469690",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Dimitris Rallis",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "747953",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/747953",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Youssuf Sylla",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "667903",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/667903",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Maksim Kononov",
+   "club": "Jagiellonia Bialystok",
+   "clubId": "2300",
+   "playerId": "1105398",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1105398",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Zlatan Alomerovic",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "47594",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/47594",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Dominik Hladun",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "278676",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/278676",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Jasmin Buric",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "28308",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/28308",
+   "value": 25000,
+   "raw": "€25.0K"
   },
   {
    "name": "Roman Yakuba",
@@ -519,6 +1248,33 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Aleks Ławniczak",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "425739",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/425739",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Damian Michalski",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "385518",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/385518",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Michal Nalepa",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "175947",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/175947",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Filip Kocaba",
    "club": "Zaglebie Lubin",
    "clubId": "168",
@@ -526,6 +1282,87 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/820540",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Mateusz Dziewiatowski",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "1064464",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1064464",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Jakub Kolan",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "631447",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/631447",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Damian Dąbrowski",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "143118",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/143118",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Igor Orlikowski",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "991454",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/991454",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Szymon Łyczko",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "1108661",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1108661",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Josip Corluka",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "215644",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/215644",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Mateusz Grzybek",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "244782",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/244782",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Arkadiusz Woźniak",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "144721",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/144721",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "David Colina",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "371000",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/371000",
+   "value": 650000,
+   "raw": "€650.0K"
   },
   {
    "name": "Marcel Reguła",
@@ -537,6 +1374,114 @@
    "raw": "€8.00M"
   },
   {
+   "name": "Jakub Sypek",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "504601",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/504601",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Sebastian Kerk",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "124517",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/124517",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Kamil Nowogoński",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "1146116",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1146116",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Cyprian Popielec",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "1046884",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1046884",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Jakub Ligocki",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "1212045",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1212045",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Levente Szabó",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "342989",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/342989",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Filip Szymczak",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "554972",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/554972",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Michalis Kosidis",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "618531",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/618531",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Mihael Mlinaric",
+   "club": "Zaglebie Lubin",
+   "clubId": "168",
+   "playerId": "697080",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/697080",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Gabriel Kobylak",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "559998",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/559998",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Rafał Strączek",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "447343",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/447343",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Maciej Kikolski",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "807782",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/807782",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Pau Resta",
    "club": "GKS Katowice",
    "clubId": "6456",
@@ -544,6 +1489,51 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/627717",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Marius Olsen",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "792523",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/792523",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Lukas Klemenz",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "237334",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/237334",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Aleksander Paluszek",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "605746",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/605746",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Alan Czerwiński",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "240756",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/240756",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Arkadiusz Jędrych",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "208441",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/208441",
+   "value": 125000,
+   "raw": "€125.0K"
   },
   {
    "name": "Mateusz Kowalczyk",
@@ -555,6 +1545,123 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Kacper Łukasiak",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "694428",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/694428",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Jesse Bosch",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "524043",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/524043",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Sebastian Milewski",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "374562",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/374562",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Damian Rasak",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "255910",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/255910",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Erik Jirka",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "339693",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/339693",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Marcin Wasielewski",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "391374",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/391374",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Mateusz Wdowiak",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "295495",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/295495",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Borja Galán",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "221295",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/221295",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Eman Marković",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "374321",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/374321",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Bartosz Nowak",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "261085",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/261085",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Bartosz Wolski",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "272537",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/272537",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Marcel Wędrychowski",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "554975",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/554975",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Szymon Bartlewicz",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "1042499",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1042499",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Ilya Shkurin",
    "club": "GKS Katowice",
    "clubId": "6456",
@@ -562,6 +1669,51 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/523315",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Adam Zrelak",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "261155",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/261155",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Jakub Kokosiński",
+   "club": "GKS Katowice",
+   "clubId": "6456",
+   "playerId": "1474819",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1474819",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Valentin Cojocaru",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "200616",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/200616",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Nikolaos Botis",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "735364",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/735364",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Kevin Dąbrowski",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "366212",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/366212",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
    "name": "Dimitrios Keramitsis",
@@ -582,6 +1734,96 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Lukas Willen",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "574501",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/574501",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Benjamin Mendy",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "157495",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/157495",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Linus Wahlqvist",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "249125",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/249125",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Alessandro Riccio",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "487835",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/487835",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Hussein Ali",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "585325",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/585325",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Isaiah Eichie",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "1136967",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1136967",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Patryk Dziczek",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "289165",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/289165",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Jan Biegański",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "566355",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/566355",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Kellyn Acosta",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "189895",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/189895",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Mor Ndiaye",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "658737",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/658737",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Natan Ława",
    "club": "Pogon Szczecin",
    "clubId": "324",
@@ -600,6 +1842,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "José Pozo",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "195605",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/195605",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
    "name": "Paul Mukairu",
    "club": "Pogon Szczecin",
    "clubId": "324",
@@ -607,6 +1858,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/667914",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Kamil Grosicki",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "37920",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/37920",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Jacek Czapliński",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "1038684",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1038684",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Darko Churlinov",
@@ -618,6 +1887,60 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Musa Juwara",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "562030",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/562030",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Rajmund Molnár",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "662609",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/662609",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Filip Cuic",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "921552",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/921552",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Jordi Sánchez",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "291693",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/291693",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Jean-Pierre Nsame",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "225055",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/225055",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Patryk Paryzek",
+   "club": "Pogon Szczecin",
+   "clubId": "324",
+   "playerId": "1149461",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1149461",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Marcel Łubik",
    "club": "Wisla Kraków",
    "clubId": "422",
@@ -625,6 +1948,60 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/656250",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Patryk Letkiewicz",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "911502",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/911502",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Darijo Grujcic",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "307769",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/307769",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Maxence Maisonneuve",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "589273",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/589273",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Alan Uryga",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "187945",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/187945",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Mariusz Kutwa",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "717594",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/717594",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Wiktor Biedrzycki",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "448671",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/448671",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Jakub Krzyzanowski",
@@ -636,6 +2013,42 @@
    "raw": "€6.00M"
   },
   {
+   "name": "Rafał Mikulec",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "446898",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/446898",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Raoul Giger",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "361567",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/361567",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Julian Lelieveld",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "337673",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/337673",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Bartosz Jaroch",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "261874",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/261874",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Kacper Duda",
    "club": "Wisla Kraków",
    "clubId": "422",
@@ -643,6 +2056,87 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/555067",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "James Igbekeme",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "375849",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/375849",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Marc Carbó",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "487116",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/487116",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
+   "name": "Víctor Meseguer",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "658269",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/658269",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Julius Ertlthaler",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "286622",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/286622",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Élie Youan",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "465715",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/465715",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Marko Bozic",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "307427",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/307427",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Frederico Duarte",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "461936",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/461936",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Maciej Kuziemka",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "901070",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/901070",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Oliwier Pławiński",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "1195427",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1195427",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Ángel Rodado",
@@ -654,6 +2148,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Jérémy Guillemenot",
+   "club": "Wisla Kraków",
+   "clubId": "422",
+   "playerId": "290016",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/290016",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Xavier Dziekoński",
    "club": "Korona Kielce",
    "clubId": "6110",
@@ -663,6 +2166,78 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Rafał Mamla",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "727318",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/727318",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Ariel Mosór",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "554288",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/554288",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Slobodan Rubežić",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "617460",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/617460",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Konstantinos Sotiriou",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "246607",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/246607",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Bartłomiej Smolarczyk",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "685445",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/685445",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Marcel Pięczek",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "585080",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/585080",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Konrad Ciszek",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "1291336",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1291336",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Konrad Matuszewski",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "401599",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/401599",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
    "name": "Wiktor Długosz",
    "club": "Korona Kielce",
    "clubId": "6110",
@@ -670,6 +2245,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/453156",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Norbert Barczak",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "991322",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/991322",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Hubert Zwoźny",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "825588",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/825588",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
    "name": "Patrik Hellebrand",
@@ -690,6 +2283,42 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Nono",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "152776",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/152776",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Martin Remacle",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "309847",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/309847",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Simon Gustafson",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "255474",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/255474",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Kacper Minuczyc",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "1211585",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1211585",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Michael Ameyaw",
    "club": "Korona Kielce",
    "clubId": "6110",
@@ -697,6 +2326,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/528414",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Morgan Faßbender",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "346309",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/346309",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Camilo Mena",
@@ -717,6 +2355,42 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Stjepan Davidovic",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "1157482",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1157482",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Dawid Błanik",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "370555",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/370555",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Mariusz Stępiński",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "210363",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/210363",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Daniel Bąk",
+   "club": "Korona Kielce",
+   "clubId": "6110",
+   "playerId": "1046816",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1046816",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
    "name": "Kacper Trelowski",
    "club": "Raków Częstochowa",
    "clubId": "9644",
@@ -724,6 +2398,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/720120",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Tarik Karic",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "695495",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/695495",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Wiktor Żołneczko",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "1284269",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1284269",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Nils Zätterström",
@@ -753,6 +2445,33 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Arvid Brorsson",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "381706",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/381706",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Dieudonné Gaucho Debohi",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "868793",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/868793",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Jerzy Napieraj",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "1048759",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1048759",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Marko Bulat",
    "club": "Raków Częstochowa",
    "clubId": "9644",
@@ -769,6 +2488,87 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/384823",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Vladyslav Kochergin",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "248932",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/248932",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Karol Struski",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "553562",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/553562",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Abraham Ojo",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "1366314",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1366314",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Fran Tudor",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "343158",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/343158",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Jakub Jendryka",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "1167711",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1167711",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Jean Carlos Silva",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "282434",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/282434",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Marko Perovic",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "944583",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/944583",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Adriano",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "1046580",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1046580",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Erick Otieno",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "442118",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/442118",
+   "value": 450000,
+   "raw": "€450.0K"
   },
   {
    "name": "Lamine Diaby-Fadiga",
@@ -798,6 +2598,42 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Bogdan Mirčetić",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "940548",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/940548",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Ádin Molnár",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "864189",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/864189",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Ibrahima Seck",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "1111775",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1111775",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Oliwier Kwiatkowski",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "1279298",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1279298",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Adam Basse",
    "club": "Raków Częstochowa",
    "clubId": "9644",
@@ -805,6 +2641,78 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1249778",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Mahir Emreli",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "255957",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/255957",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Isak Brusberg",
+   "club": "Raków Częstochowa",
+   "clubId": "9644",
+   "playerId": "1150520",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1150520",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Mihai Popa",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "623412",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/623412",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Gasper Tratnik",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "689207",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/689207",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Tin Plavotić",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "307658",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/307658",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Marek Bartos",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "564120",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/564120",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Paskal Meyer",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "918931",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/918931",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Bartosz Bereszyński",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "144143",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/144143",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
    "name": "Filip Luberecki",
@@ -816,6 +2724,24 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Kamil Lukoszek",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "566342",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/566342",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Thomas Santos",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "523476",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/523476",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
    "name": "Mateusz Łęgowski",
    "club": "Motor Lublin",
    "clubId": "3527",
@@ -823,6 +2749,42 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/570466",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Yacine Bourhane",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "525131",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/525131",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Alioune Oumar Tall",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "1497345",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1497345",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Christopher Simon",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "1060859",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1060859",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Ivo Rodrigues",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "215122",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/215122",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Fábio Ronaldo",
@@ -834,6 +2796,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Makan Aïko",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "813152",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/813152",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Mbaye Ndiaye",
    "club": "Motor Lublin",
    "clubId": "3527",
@@ -841,6 +2812,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/852858",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Rony Lopes",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "174694",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/174694",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Florian Haxha",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "587660",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/587660",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
    "name": "Karol Czubak",
@@ -852,6 +2841,42 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Mateusz Posmyk",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "1302613",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1302613",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Dominik Gregorski",
+   "club": "Motor Lublin",
+   "clubId": "3527",
+   "playerId": "1156333",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1156333",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Sebastian Madejski",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "325448",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/325448",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Aleksander Bobek",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "795231",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/795231",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Brahim Traoré",
    "club": "Cracovia",
    "clubId": "5689",
@@ -859,6 +2884,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/743517",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Gustav Henriksson",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "368565",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/368565",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Dominik Baumgartner",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "206906",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/206906",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Kamil Glik",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "46552",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/46552",
+   "value": 25000,
+   "raw": "€25.0K"
   },
   {
    "name": "Mauro Perkovic",
@@ -879,6 +2931,69 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Otar Kakabadze",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "214250",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/214250",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Dominik Piła",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "687671",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/687671",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Amir Al-Ammari",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "303766",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/303766",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Beno Selan",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "940220",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/940220",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Karol Knap",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "800664",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/800664",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Mateusz Klich",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "92738",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/92738",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Wiktor Dej",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "1297028",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1297028",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
    "name": "Filip Marchwiński",
    "club": "Cracovia",
    "clubId": "5689",
@@ -886,6 +3001,60 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/555106",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Dijon Kameri",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "629005",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/629005",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Mateusz Praszelik",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "374418",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/374418",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Mateusz Tabisz",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "1241426",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1241426",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Mateusz Skoczylas",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "991458",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/991458",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Sayfallah Ltaief",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "388220",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/388220",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Martin Minchev",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "481128",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/481128",
+   "value": 550000,
+   "raw": "€550.0K"
   },
   {
    "name": "Ajdin Hasic",
@@ -915,6 +3084,33 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Mohamed Berte",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "895402",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/895402",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Kahveh Zahiroleslam",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "1163778",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1163778",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Kacper Śmiglewski",
+   "club": "Cracovia",
+   "clubId": "5689",
+   "playerId": "925777",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/925777",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Bartłomiej Drągowski",
    "club": "Widzew Lodz",
    "clubId": "88",
@@ -922,6 +3118,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/208166",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Veljko Ilić",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "797570",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/797570",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Steve Kapuadi",
@@ -942,6 +3147,24 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Mateusz Żyro",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "297234",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/297234",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Ricardo Visus",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "630989",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/630989",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Mario García",
    "club": "Widzew Lodz",
    "clubId": "88",
@@ -951,6 +3174,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Christopher Cheng",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "578547",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/578547",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Jusuf Gazibegović",
    "club": "Widzew Lodz",
    "clubId": "88",
@@ -958,6 +3190,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/393745",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Marcel Krajewski",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "661368",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/661368",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Carlos Isaac",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "396324",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/396324",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Juljan Shehu",
@@ -976,6 +3226,42 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/372445",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Giannis Papanikolaou",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "448058",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/448058",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Lindon Selahi",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "340172",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/340172",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Lukas Lerager",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "167105",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/167105",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Szymon Czyż",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "407094",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/407094",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Emil Kornvig",
@@ -1005,6 +3291,24 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Mariusz Fornalczyk",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "697468",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/697468",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Paulinho Bóia",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "544895",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/544895",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Darian Males",
    "club": "Widzew Lodz",
    "clubId": "88",
@@ -1012,6 +3316,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/507479",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Antoni Klukowski",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "1085939",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1085939",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
    "name": "Karol Świderski",
@@ -1023,6 +3336,42 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Sebastian Bergier",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "384337",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/384337",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Ioan Vermeșan",
+   "club": "Widzew Lodz",
+   "clubId": "88",
+   "playerId": "928037",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/928037",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Rafał Leszczyński",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "120970",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/120970",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Jakub Burek",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "697880",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/697880",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Afonso Silva",
    "club": "Wisla Plock",
    "clubId": "2118",
@@ -1030,6 +3379,51 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/941937",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Marcus Haglind-Sangré",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "221074",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/221074",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Marcin Kamiński",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "129358",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/129358",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Marcin Flis",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "187973",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/187973",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Matvey Bokhno",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "1171955",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1171955",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Przemysław Misiak",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "900848",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/900848",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Sidnei Tavares",
@@ -1041,6 +3435,69 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Jurica Prsir",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "425780",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/425780",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Kyriakos Savvidis",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "274858",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/274858",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Krystian Pomorski",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "273219",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/273219",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Dani Pacheco",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "28285",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/28285",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Žan Rogelj",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "371861",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/371861",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Michał Król",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "461569",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/461569",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Fabian Hiszpański",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "194139",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/194139",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
    "name": "Dion Gallapeni",
    "club": "Wisla Plock",
    "clubId": "2118",
@@ -1048,6 +3505,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1136224",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Gleb Kuchko",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "981937",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/981937",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Patryk Kun",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "252608",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/252608",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Nikodem Rogowski",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "1434459",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1434459",
+   "value": 25000,
+   "raw": "€25.0K"
   },
   {
    "name": "Samuel Akere",
@@ -1059,6 +3543,285 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Olaf Kobacki",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "407734",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/407734",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Jorge Jiménez",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "784429",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/784429",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Adam Radwański",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "321564",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/321564",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Said Hamulic",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "652996",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/652996",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Deni Jurić",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "407697",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/407697",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Łukasz Sekulski",
+   "club": "Wisla Plock",
+   "clubId": "2118",
+   "playerId": "80769",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/80769",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Filip Majchrowicz",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "528402",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/528402",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Bartłomiej Gradecki",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "520503",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/520503",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Wiktor Koptas",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "790524",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/790524",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Filip Koperski",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "825583",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/825583",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Steve Kingue",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "604293",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/604293",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Kryspin Szcześniak",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "549312",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/549312",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Adrián Diéguez",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "355335",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/355335",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Mateusz Cichocki",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "236235",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/236235",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Conrado",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "514674",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/514674",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Oskar Markiewicz",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "1520380",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1520380",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Zié Ouattara",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "613437",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/613437",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Jan Grzesik",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "264278",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/264278",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Christos Donis",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "212432",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/212432",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Romário Baró",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "375383",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/375383",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Ibrahima Camará",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "595012",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/595012",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Adam Żabicki",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "1508263",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1508263",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Luquinhas",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "402825",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/402825",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Roberto Alves",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "249983",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/249983",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Rafał Wolski",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "176514",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/176514",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Kacper Karasek",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "623745",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/623745",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Anastasios Donis",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "243606",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/243606",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Ronaldo Lumungo",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "836182",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/836182",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Ché Nunnely",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "326030",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/326030",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Elves Baldé",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "374987",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/374987",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Manu",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "1152644",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1152644",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Guilherme Luiz",
    "club": "Radomiak Radom",
    "clubId": "7154",
@@ -1066,6 +3829,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1116387",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Abdoul Tapsoba",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "640735",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/640735",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Fernand Goure",
+   "club": "Radomiak Radom",
+   "clubId": "7154",
+   "playerId": "858772",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/858772",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
    "name": "Mateusz Kochalski",
@@ -1077,6 +3858,123 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Nikola Cavlina",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "587505",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/587505",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Antoni Mikułko",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "826506",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/826506",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Aleksandar Djermanovic",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "831597",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/831597",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Duje Dujmovic",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "895531",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/895531",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Mateusz Wieteska",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "208172",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/208172",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Antonio Milic",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "179896",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/179896",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Matus Vojtko",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "489865",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489865",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Kamil Pestka",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "384482",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/384482",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Karol Fila",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "385817",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/385817",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Kamil Dankowski",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "255085",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/255085",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Mikkel Maigaard",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "265545",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/265545",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Ben Lederman",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "366929",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/366929",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Nikola Knezevic",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "706511",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/706511",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Tobias Christensen",
    "club": "Wieczysta Krakow",
    "clubId": "30974",
@@ -1086,6 +3984,69 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Lucas Piazón",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "176485",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/176485",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Petar Pusic",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "390169",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/390169",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Christopher Lungoyi",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "346903",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/346903",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Tobiasz Mras",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "1143675",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1143675",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "José Antonio de la Rosa",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "1027993",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1027993",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Lisandro Semedo",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "225431",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/225431",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Miki Villar",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "382970",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/382970",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
    "name": "Efthymios Koulouris",
    "club": "Wieczysta Krakow",
    "clubId": "30974",
@@ -1093,6 +4054,186 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/242638",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Stefan Feiertag",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "404949",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/404949",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Bartosz Bialek",
+   "club": "Wieczysta Krakow",
+   "clubId": "30974",
+   "playerId": "535551",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/535551",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Karol Niemczycki",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "521634",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/521634",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Michał Szromnik",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "181135",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/181135",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Yegor Matsenko",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "699118",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/699118",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Dominik Szala",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "1048756",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1048756",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Irodotos Christodoulou",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "636760",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/636760",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Lamine Ba",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "353374",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/353374",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Marko Dijakovic",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "502981",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/502981",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Mariusz Malec",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "331871",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/331871",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Adrian Żulewski",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "1297238",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1297238",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Karol Linetty",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "225873",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/225873",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Eniss Shabani",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "663189",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/663189",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Jorge Yriarte",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "486834",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/486834",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Michał Mokrzycki",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "386230",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/386230",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Dorian Markowski",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "1146124",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1146124",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Patryk Sokołowski",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "284871",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/284871",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Jan Jurčec",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "672616",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672616",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Alex Timossi Andersson",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "454628",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/454628",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Marc Llinares",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "740952",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/740952",
+   "value": 350000,
+   "raw": "€350.0K"
   },
   {
    "name": "Piotr Samiec-Talar",
@@ -1111,6 +4252,60 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1212046",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Karol Borys",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "890272",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/890272",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Grzegorz Tomasiewicz",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "240458",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/240458",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Ieltsin Camões",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "744903",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/744903",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Malaly Dembélé",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "508940",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/508940",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Luka Marjanac",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "583024",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/583024",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Przemysław Banaszak",
+   "club": "Slask Wroclaw",
+   "clubId": "759",
+   "playerId": "447367",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/447367",
+   "value": 300000,
+   "raw": "€300.0K"
   }
  ]
 }

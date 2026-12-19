@@ -24,6 +24,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Günay Güvenç",
+   "club": "Galatasaray",
+   "clubId": "141",
+   "playerId": "114422",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/114422",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "El Chadaille Bitshiabu",
    "club": "Galatasaray",
    "clubId": "141",
@@ -141,6 +150,15 @@
    "raw": "€3.50M"
   },
   {
+   "name": "Eyüp Aydın",
+   "club": "Galatasaray",
+   "clubId": "141",
+   "playerId": "605110",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/605110",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Gabriel Sara",
    "club": "Galatasaray",
    "clubId": "141",
@@ -222,6 +240,15 @@
    "raw": "€15.00M"
   },
   {
+   "name": "Armando Güner",
+   "club": "Galatasaray",
+   "clubId": "141",
+   "playerId": "1070983",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1070983",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Victor Osimhen",
    "club": "Galatasaray",
    "clubId": "141",
@@ -240,6 +267,15 @@
    "raw": "€10.00M"
   },
   {
+   "name": "Ada Yüzgeç",
+   "club": "Galatasaray",
+   "clubId": "141",
+   "playerId": "1223334",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1223334",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "André Onana",
    "club": "Trabzonspor",
    "clubId": "449",
@@ -247,6 +283,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/234509",
    "value": 8000000,
    "raw": "€8.00M"
+  },
+  {
+   "name": "Onuralp Çevikkan",
+   "club": "Trabzonspor",
+   "clubId": "449",
+   "playerId": "1054214",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1054214",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Ahmet Yıldırım",
+   "club": "Trabzonspor",
+   "clubId": "449",
+   "playerId": "1174140",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1174140",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Chibuike Nwaiwu",
@@ -283,6 +337,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/295024",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Stefan Savić",
+   "club": "Trabzonspor",
+   "clubId": "449",
+   "playerId": "107010",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/107010",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Sidny Lopes Cabral",
@@ -337,6 +400,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/275683",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Okay Yokuşlu",
+   "club": "Trabzonspor",
+   "clubId": "449",
+   "playerId": "137616",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/137616",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Tim Jabol-Folcarelli",
@@ -402,6 +474,15 @@
    "raw": "€12.00M"
   },
   {
+   "name": "Metehan Mimaroğlu",
+   "club": "Trabzonspor",
+   "clubId": "449",
+   "playerId": "294100",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/294100",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Mohamed Salah",
    "club": "Trabzonspor",
    "clubId": "449",
@@ -447,6 +528,15 @@
    "raw": "€2.20M"
   },
   {
+   "name": "Umut Nayir",
+   "club": "Trabzonspor",
+   "clubId": "449",
+   "playerId": "248271",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/248271",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Alban Lafont",
    "club": "Amed SK",
    "clubId": "12382",
@@ -454,6 +544,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/357117",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Burak Bozan",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "587726",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/587726",
+   "value": 600000,
+   "raw": "€600.0K"
   },
   {
    "name": "Lumbardh Dellova",
@@ -474,6 +573,51 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Mehmet Yeşil",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "381689",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/381689",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Amadou Cissé",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "1189317",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1189317",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Miraç Acer",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "354197",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/354197",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Kahraman Demirtaş",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "403834",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/403834",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Umut Meraş",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "341549",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/341549",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Ermal Krasniqi",
    "club": "Amed SK",
    "clubId": "12382",
@@ -481,6 +625,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/606893",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Ali Turap Bülbül",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "942940",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/942940",
+   "value": 600000,
+   "raw": "€600.0K"
   },
   {
    "name": "Gökhan Gül",
@@ -501,6 +654,42 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Cem Üstündag",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "445623",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/445623",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Furkan Soyalp",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "221285",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/221285",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Rayan Lutin",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "954090",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/954090",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Dia Saba",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "193928",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/193928",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Yira Sor",
    "club": "Amed SK",
    "clubId": "12382",
@@ -510,6 +699,15 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Mohamed Khalil",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "453987",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/453987",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
    "name": "Samuel Ballet",
    "club": "Amed SK",
    "clubId": "12382",
@@ -517,6 +715,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/309977",
    "value": 3500000,
    "raw": "€3.50M"
+  },
+  {
+   "name": "Dilhan Demir",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "714612",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/714612",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Berk Kızıldemir",
+   "club": "Amed SK",
+   "clubId": "12382",
+   "playerId": "1065428",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1065428",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Gift Orban",
@@ -544,6 +760,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/576033",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Emir Yaşar",
+   "club": "Beşiktaş JK",
+   "clubId": "114",
+   "playerId": "935552",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/935552",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Emmanuel Agbadou",
@@ -726,6 +951,15 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Can Keles",
+   "club": "Beşiktaş JK",
+   "clubId": "114",
+   "playerId": "451642",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/451642",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Dušan Vlahović",
    "club": "Beşiktaş JK",
    "clubId": "114",
@@ -762,6 +996,15 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Ahmet Sami Bircan",
+   "club": "Beşiktaş JK",
+   "clubId": "114",
+   "playerId": "1076666",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1076666",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Ederson",
    "club": "Fenerbahce",
    "clubId": "36",
@@ -769,6 +1012,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/238223",
    "value": 8000000,
    "raw": "€8.00M"
+  },
+  {
+   "name": "Tarık Çetin",
+   "club": "Fenerbahce",
+   "clubId": "36",
+   "playerId": "286170",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/286170",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Mert Günok",
+   "club": "Fenerbahce",
+   "clubId": "36",
+   "playerId": "51894",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/51894",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Jayden Oosterwolde",
@@ -915,6 +1176,15 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Mert Hakan Yandaş",
+   "club": "Fenerbahce",
+   "clubId": "36",
+   "playerId": "306462",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/306462",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Kerem Aktürkoğlu",
    "club": "Fenerbahce",
    "clubId": "36",
@@ -931,6 +1201,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/563749",
    "value": 9000000,
    "raw": "€9.00M"
+  },
+  {
+   "name": "Amara Diouf",
+   "club": "Fenerbahce",
+   "clubId": "36",
+   "playerId": "1133736",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1133736",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Alaettin Ekici",
+   "club": "Fenerbahce",
+   "clubId": "36",
+   "playerId": "1311982",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1311982",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Mason Greenwood",
@@ -969,6 +1257,24 @@
    "raw": "€6.00M"
   },
   {
+   "name": "Andreas Gianniotis",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "226802",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/226802",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Ali Emre Yanar",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "435135",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/435135",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Adem Arous",
    "club": "Kasimpasa",
    "clubId": "10484",
@@ -996,6 +1302,15 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Ahmet Taha Dağbaşı",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "1314014",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1314014",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Godfried Frimpong",
    "club": "Kasimpasa",
    "clubId": "10484",
@@ -1014,6 +1329,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Ömer Bayram",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "117586",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/117586",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Ayberk Karapo",
    "club": "Kasimpasa",
    "clubId": "10484",
@@ -1021,6 +1345,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1045547",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Cláudio Winck",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "181783",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/181783",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Kamil Ahmet Çörekçi",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "110686",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/110686",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Andri Fannar Baldursson",
@@ -1039,6 +1381,42 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1173606",
    "value": 1800000,
    "raw": "€1.80M"
+  },
+  {
+   "name": "Emirhan Boz",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "1313802",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1313802",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Atakan Müjde",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "815014",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/815014",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Kerem Demirbay",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "125858",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/125858",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Haris Hajradinović",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "215592",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/215592",
+   "value": 700000,
+   "raw": "€700.0K"
   },
   {
    "name": "Thiemoko Diarra",
@@ -1068,6 +1446,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Ali Yavuz Kol",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "477938",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/477938",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Sercan Deniz",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "1223585",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1223585",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Jesurun Rak-Sakyi",
    "club": "Kasimpasa",
    "clubId": "10484",
@@ -1075,6 +1471,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/586834",
    "value": 5000000,
    "raw": "€5.00M"
+  },
+  {
+   "name": "Fousseni Diabaté",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "364861",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/364861",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Emirhan Yiğit",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "1020670",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1020670",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Adrian Benedyczak",
@@ -1095,6 +1509,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Muhammed Emin Bektaş",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "1315482",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1315482",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Sinan Alkaş",
+   "club": "Kasimpasa",
+   "clubId": "10484",
+   "playerId": "1018802",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1018802",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Serhat Öztaşdelen",
    "club": "Kocaelispor",
    "clubId": "120",
@@ -1102,6 +1534,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/722650",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Onurcan Piri",
+   "club": "Kocaelispor",
+   "clubId": "120",
+   "playerId": "199470",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/199470",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Tanguy Zoukrou",
@@ -1122,6 +1563,42 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Emir Ortakaya",
+   "club": "Kocaelispor",
+   "clubId": "120",
+   "playerId": "727081",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/727081",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Onur Öztonga",
+   "club": "Kocaelispor",
+   "clubId": "120",
+   "playerId": "553839",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/553839",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Massadio Haïdara",
+   "club": "Kocaelispor",
+   "clubId": "120",
+   "playerId": "170929",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/170929",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Muharrem Cinan",
+   "club": "Kocaelispor",
+   "clubId": "120",
+   "playerId": "539822",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/539822",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Anfernee Dijksteel",
    "club": "Kocaelispor",
    "clubId": "120",
@@ -1129,6 +1606,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/428302",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Uğur Kaan Yıldız",
+   "club": "Kocaelispor",
+   "clubId": "120",
+   "playerId": "700034",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/700034",
+   "value": 600000,
+   "raw": "€600.0K"
   },
   {
    "name": "Show",
@@ -1158,6 +1644,24 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Tayfur Bingöl",
+   "club": "Kocaelispor",
+   "clubId": "120",
+   "playerId": "184440",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/184440",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Ege Bilim",
+   "club": "Kocaelispor",
+   "clubId": "120",
+   "playerId": "1321749",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1321749",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Tobias Gulliksen",
    "club": "Kocaelispor",
    "clubId": "120",
@@ -1176,6 +1680,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Makana Baku",
+   "club": "Kocaelispor",
+   "clubId": "120",
+   "playerId": "336974",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/336974",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Haydar Karataş",
+   "club": "Kocaelispor",
+   "clubId": "120",
+   "playerId": "1243050",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1243050",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Gonçalo Sousa",
    "club": "Kocaelispor",
    "clubId": "120",
@@ -1192,6 +1714,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/367195",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Bedirhan Yıldız",
+   "club": "Kocaelispor",
+   "clubId": "120",
+   "playerId": "1052006",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1052006",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Metehan Altunbaş",
@@ -1221,6 +1752,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Arda Özyar",
+   "club": "Kocaelispor",
+   "clubId": "120",
+   "playerId": "1303365",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1303365",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Muhammed Şengezer",
    "club": "Basaksehir FK",
    "clubId": "6890",
@@ -1237,6 +1777,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/842465",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Volkan Babacan",
+   "club": "Basaksehir FK",
+   "clubId": "6890",
+   "playerId": "52261",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/52261",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Jerome Opoku",
@@ -1275,6 +1824,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Efe Arda Koyuncu",
+   "club": "Basaksehir FK",
+   "clubId": "6890",
+   "playerId": "889264",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/889264",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Christopher Operi",
    "club": "Basaksehir FK",
    "clubId": "6890",
@@ -1302,6 +1860,24 @@
    "raw": "€1.80M"
   },
   {
+   "name": "Onur Bulut",
+   "club": "Basaksehir FK",
+   "clubId": "6890",
+   "playerId": "152733",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/152733",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Ömer Ali Şahiner",
+   "club": "Basaksehir FK",
+   "clubId": "6890",
+   "playerId": "110695",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/110695",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Jakub Kałuziński",
    "club": "Basaksehir FK",
    "clubId": "6890",
@@ -1309,6 +1885,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/699418",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Onur Ergün",
+   "club": "Basaksehir FK",
+   "clubId": "6890",
+   "playerId": "293998",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/293998",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
    "name": "Umut Güneş",
@@ -1374,6 +1959,15 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Edin Višća",
+   "club": "Basaksehir FK",
+   "clubId": "6890",
+   "playerId": "109217",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/109217",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Bertuğ Yıldırım",
    "club": "Basaksehir FK",
    "clubId": "6890",
@@ -1410,6 +2004,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Batuhan Çelik",
+   "club": "Basaksehir FK",
+   "clubId": "6890",
+   "playerId": "875249",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/875249",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
    "name": "Yahia Fofana",
    "club": "Caykur Rizespor",
    "clubId": "126",
@@ -1417,6 +2020,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/418651",
    "value": 6000000,
    "raw": "€6.00M"
+  },
+  {
+   "name": "Zafer Görgen",
+   "club": "Caykur Rizespor",
+   "clubId": "126",
+   "playerId": "576566",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/576566",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Efe Doğan",
+   "club": "Caykur Rizespor",
+   "clubId": "126",
+   "playerId": "966488",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/966488",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
    "name": "Siaka Bakayoko",
@@ -1473,6 +2094,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Umut Erdem",
+   "club": "Caykur Rizespor",
+   "clubId": "126",
+   "playerId": "875116",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/875116",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
    "name": "Mithat Pala",
    "club": "Caykur Rizespor",
    "clubId": "126",
@@ -1489,6 +2119,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/616885",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Taylan Antalyalı",
+   "club": "Caykur Rizespor",
+   "clubId": "126",
+   "playerId": "204176",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/204176",
+   "value": 700000,
+   "raw": "€700.0K"
   },
   {
    "name": "Qazim Laçi",
@@ -1525,6 +2164,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/979235",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Emirhan Yılmaz",
+   "club": "Caykur Rizespor",
+   "clubId": "126",
+   "playerId": "951697",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/951697",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Dal Varešanović",
@@ -1599,6 +2247,42 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Mustafa Coşkun Tosun",
+   "club": "Caykur Rizespor",
+   "clubId": "126",
+   "playerId": "1474364",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1474364",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Arda Özçimen",
+   "club": "Göztepe",
+   "clubId": "1467",
+   "playerId": "615430",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/615430",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Luka Gugeshashvili",
+   "club": "Göztepe",
+   "clubId": "1467",
+   "playerId": "407491",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/407491",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Şamil Öztürk",
+   "club": "Göztepe",
+   "clubId": "1467",
+   "playerId": "1014342",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1014342",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Malcom Bokele",
    "club": "Göztepe",
    "clubId": "1467",
@@ -1624,6 +2308,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1076671",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Noah Sonko Sundberg",
+   "club": "Göztepe",
+   "clubId": "1467",
+   "playerId": "249121",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/249121",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Furkan Bayır",
+   "club": "Göztepe",
+   "clubId": "1467",
+   "playerId": "548270",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/548270",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Allan Godói",
+   "club": "Göztepe",
+   "clubId": "1467",
+   "playerId": "681814",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/681814",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Novatus Miroshi",
@@ -1671,6 +2382,15 @@
    "raw": "€8.00M"
   },
   {
+   "name": "Ogün Bayrak",
+   "club": "Göztepe",
+   "clubId": "1467",
+   "playerId": "545550",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/545550",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Richard Akonnor",
    "club": "Göztepe",
    "clubId": "1467",
@@ -1687,6 +2407,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/346898",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Efkan Bekiroğlu",
+   "club": "Göztepe",
+   "clubId": "1467",
+   "playerId": "327402",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/327402",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Juan",
@@ -1734,6 +2463,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Gökdeniz Bayrakdar",
+   "club": "Göztepe",
+   "clubId": "1467",
+   "playerId": "345105",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/345105",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Ibrahim Sabra",
+   "club": "Göztepe",
+   "clubId": "1467",
+   "playerId": "1142382",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1142382",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Marcos Felipe",
    "club": "Corum FK",
    "clubId": "37951",
@@ -1741,6 +2488,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/283166",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Arif Şimşir",
+   "club": "Corum FK",
+   "clubId": "37951",
+   "playerId": "920118",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/920118",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Erhan Erentürk",
+   "club": "Corum FK",
+   "clubId": "37951",
+   "playerId": "342065",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/342065",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Alexandre Penetra",
@@ -1779,6 +2544,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Arda Şengül",
+   "club": "Corum FK",
+   "clubId": "37951",
+   "playerId": "353863",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/353863",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Andrei Borza",
    "club": "Corum FK",
    "clubId": "37951",
@@ -1786,6 +2560,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/723826",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Cemali Sertel",
+   "club": "Corum FK",
+   "clubId": "37951",
+   "playerId": "573981",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/573981",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Gökhan Sazdağı",
+   "club": "Corum FK",
+   "clubId": "37951",
+   "playerId": "257785",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/257785",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Hüseyin Bulut",
+   "club": "Corum FK",
+   "clubId": "37951",
+   "playerId": "342971",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/342971",
+   "value": 450000,
+   "raw": "€450.0K"
   },
   {
    "name": "Berat Özdemir",
@@ -1822,6 +2623,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/519882",
    "value": 1800000,
    "raw": "€1.80M"
+  },
+  {
+   "name": "Atakan Akkaynak",
+   "club": "Corum FK",
+   "clubId": "37951",
+   "playerId": "327542",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/327542",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Ahmed Ildız",
+   "club": "Corum FK",
+   "clubId": "37951",
+   "playerId": "226169",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/226169",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Fredy",
+   "club": "Corum FK",
+   "clubId": "37951",
+   "playerId": "87854",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/87854",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
    "name": "Ermin Mahmić",
@@ -1887,6 +2715,24 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Mame Thiam",
+   "club": "Corum FK",
+   "clubId": "37951",
+   "playerId": "163053",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/163053",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Hasanege Akdoğan",
+   "club": "Corum FK",
+   "clubId": "37951",
+   "playerId": "1197994",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1197994",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "İrfan Can Eğribayat",
    "club": "Genclerbirligi Ankara",
    "clubId": "820",
@@ -1894,6 +2740,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/322873",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Gökhan Akkan",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "223025",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/223025",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Metehan Baltacı",
@@ -1905,6 +2760,69 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Thalisson",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "323876",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/323876",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Dimitrios Goutas",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "191829",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/191829",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Ensar Çavuşoğlu",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "674369",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/674369",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Arda Çağan Çelik",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "1078111",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1078111",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Kévin Rodrigues",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "206947",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/206947",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Abdurrahim Dursun",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "366194",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/366194",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Hamza Aydar",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "1417530",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1417530",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Pedro Pereira",
    "club": "Genclerbirligi Ankara",
    "clubId": "820",
@@ -1912,6 +2830,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/314965",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Fıratcan Üzüm",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "508994",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/508994",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Rafael Luís",
@@ -1941,6 +2868,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Peter Etebo",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "409106",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/409106",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Franco Tongya",
    "club": "Genclerbirligi Ankara",
    "clubId": "820",
@@ -1957,6 +2893,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/440653",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Salih Uçan",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "170838",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/170838",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Göktuğ Erdem",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "875256",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/875256",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Victor Orakpo",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "1231401",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1231401",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Tiago Gouveia",
@@ -1977,6 +2940,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Prince Martor Jr.",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "1442800",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1442800",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Sékou Koïta",
    "club": "Genclerbirligi Ankara",
    "clubId": "820",
@@ -1995,6 +2967,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Ayaz Özcan",
+   "club": "Genclerbirligi Ankara",
+   "clubId": "820",
+   "playerId": "1437503",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1437503",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Matija Orbanić",
    "club": "Erzurumspor FK",
    "clubId": "39722",
@@ -2002,6 +2983,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/547307",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Ertuğrul Taşkıran",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "91945",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/91945",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Erkan Anapa",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "587903",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/587903",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Yakup Kırtay",
@@ -2020,6 +3019,51 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/380919",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Amar Gerxhaliu",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "866177",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/866177",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Ömer Arda Kara",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "1296109",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1296109",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Emre Erdem",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "862859",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/862859",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Mustafa Yumlu",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "76176",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/76176",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Taha Rençber",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "1341829",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1341829",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Elisha Owusu",
@@ -2058,6 +3102,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Emirhan Acar",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "808651",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/808651",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Festy Ebosele",
    "club": "Erzurumspor FK",
    "clubId": "39722",
@@ -2065,6 +3118,51 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/586756",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Orhan Ovacıklı",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "170239",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/170239",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Guram Giorbelidze",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "330277",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/330277",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Cengizhan Bayrak",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "620111",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/620111",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Miguel Cardoso",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "348425",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/348425",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Martín Rodríguez",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "187309",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/187309",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Gyrano Kerk",
@@ -2103,6 +3201,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Eren Tozlu",
+   "club": "Erzurumspor FK",
+   "clubId": "39722",
+   "playerId": "136212",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/136212",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Deniz Ertaş",
    "club": "Konyaspor",
    "clubId": "2293",
@@ -2110,6 +3217,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/882568",
    "value": 3500000,
    "raw": "€3.50M"
+  },
+  {
+   "name": "Bahadır Güngördü",
+   "club": "Konyaspor",
+   "clubId": "2293",
+   "playerId": "388359",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/388359",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Egemen Aydın",
+   "club": "Konyaspor",
+   "clubId": "2293",
+   "playerId": "1071220",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1071220",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Adil Demirbağ",
@@ -2148,6 +3273,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Ata Yanık",
+   "club": "Konyaspor",
+   "clubId": "2293",
+   "playerId": "1223318",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1223318",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Arthur Masuaku",
    "club": "Konyaspor",
    "clubId": "2293",
@@ -2157,6 +3291,33 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Arif Boşluk",
+   "club": "Konyaspor",
+   "clubId": "2293",
+   "playerId": "801693",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/801693",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Yhoan Andzouana",
+   "club": "Konyaspor",
+   "clubId": "2293",
+   "playerId": "342218",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/342218",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Ahmet Oğuz",
+   "club": "Konyaspor",
+   "clubId": "2293",
+   "playerId": "291758",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/291758",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Rajmund Tóth",
    "club": "Konyaspor",
    "clubId": "2293",
@@ -2164,6 +3325,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1138547",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Marko Jevtović",
+   "club": "Konyaspor",
+   "clubId": "2293",
+   "playerId": "256000",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/256000",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Mücahit Ibrahimoglu",
+   "club": "Konyaspor",
+   "clubId": "2293",
+   "playerId": "724050",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/724050",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
    "name": "Melih İbrahimoğlu",
@@ -2211,6 +3390,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Emir Bars",
+   "club": "Konyaspor",
+   "clubId": "2293",
+   "playerId": "775978",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/775978",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Deniz Türüç",
+   "club": "Konyaspor",
+   "clubId": "2293",
+   "playerId": "216662",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/216662",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Jackson Muleka",
    "club": "Konyaspor",
    "clubId": "2293",
@@ -2238,6 +3435,24 @@
    "raw": "€1.80M"
   },
   {
+   "name": "Mert Bayram",
+   "club": "Alanyaspor",
+   "clubId": "11282",
+   "playerId": "920138",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/920138",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Paulo Victor",
+   "club": "Alanyaspor",
+   "clubId": "11282",
+   "playerId": "67886",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/67886",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Nuno Lima",
    "club": "Alanyaspor",
    "clubId": "11282",
@@ -2256,6 +3471,33 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Fidan Aliti",
+   "club": "Alanyaspor",
+   "clubId": "11282",
+   "playerId": "182870",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/182870",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Bilal Demirağ",
+   "club": "Alanyaspor",
+   "clubId": "11282",
+   "playerId": "1223297",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1223297",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Bedirhan Özyurt",
+   "club": "Alanyaspor",
+   "clubId": "11282",
+   "playerId": "710051",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/710051",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Yusuf Özdemir",
    "club": "Alanyaspor",
    "clubId": "11282",
@@ -2263,6 +3505,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/652426",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Şahin Dik",
+   "club": "Alanyaspor",
+   "clubId": "11282",
+   "playerId": "956094",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/956094",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Florent Hadergjonaj",
@@ -2301,6 +3552,24 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Enes Keskin",
+   "club": "Alanyaspor",
+   "clubId": "11282",
+   "playerId": "742611",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/742611",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "İzzet Çelik",
+   "club": "Alanyaspor",
+   "clubId": "11282",
+   "playerId": "811841",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/811841",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
    "name": "Ianis Hagi",
    "club": "Alanyaspor",
    "clubId": "11282",
@@ -2308,6 +3577,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/282076",
    "value": 1800000,
    "raw": "€1.80M"
+  },
+  {
+   "name": "Emre Demir",
+   "club": "Alanyaspor",
+   "clubId": "11282",
+   "playerId": "637669",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/637669",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Ruan",
@@ -2373,6 +3651,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Ui-jo Hwang",
+   "club": "Alanyaspor",
+   "clubId": "11282",
+   "playerId": "260166",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/260166",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Okan Kocuk",
    "club": "Samsunspor",
    "clubId": "152",
@@ -2418,6 +3705,24 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Yunus Emre Çift",
+   "club": "Samsunspor",
+   "clubId": "152",
+   "playerId": "821622",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/821622",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Bedirhan Çetin",
+   "club": "Samsunspor",
+   "clubId": "152",
+   "playerId": "1017551",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1017551",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Logi Tómasson",
    "club": "Samsunspor",
    "clubId": "152",
@@ -2427,6 +3732,15 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Enes Albak",
+   "club": "Samsunspor",
+   "clubId": "152",
+   "playerId": "1072260",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1072260",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Joe Mendes",
    "club": "Samsunspor",
    "clubId": "152",
@@ -2434,6 +3748,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/579284",
    "value": 4000000,
    "raw": "€4.00M"
+  },
+  {
+   "name": "Mustafa Tan",
+   "club": "Samsunspor",
+   "clubId": "152",
+   "playerId": "1161013",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1161013",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Elliot Watt",
@@ -2508,6 +3831,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Emre Kılınç",
+   "club": "Samsunspor",
+   "clubId": "152",
+   "playerId": "208848",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/208848",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Elayis Tavşan",
    "club": "Samsunspor",
    "clubId": "152",
@@ -2544,6 +3876,15 @@
    "raw": "€4.50M"
   },
   {
+   "name": "Fatih Kaya",
+   "club": "Samsunspor",
+   "clubId": "152",
+   "playerId": "368825",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/368825",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Kacper Tobiasz",
    "club": "Gaziantep FK",
    "clubId": "2832",
@@ -2551,6 +3892,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/658111",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Ataberk Dadakdeniz",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "330824",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/330824",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
    "name": "Abakar Sylla",
@@ -2562,6 +3912,69 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Arda Kızıldağ",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "532905",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/532905",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Myenty Abena",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "254003",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/254003",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Efe Sarıkaya",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "975729",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/975729",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Nazım Sangaré",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "157113",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/157113",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Kerim Calhanoglu",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "553905",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/553905",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Luis Pérez",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "358115",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/358115",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Sabahattin Destici",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "614288",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/614288",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
    "name": "Ulrich Meleke",
    "club": "Gaziantep FK",
    "clubId": "2832",
@@ -2569,6 +3982,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/581447",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Ogün Özçiçek",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "701845",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/701845",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Drissa Camara",
@@ -2589,6 +4011,24 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Victor Gidado",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "1209519",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1209519",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Karamba Gassama",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "1111215",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1111215",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Kacper Kozłowski",
    "club": "Gaziantep FK",
    "clubId": "2832",
@@ -2596,6 +4036,42 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/554284",
    "value": 7000000,
    "raw": "€7.00M"
+  },
+  {
+   "name": "Alexandru Maxim",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "129513",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/129513",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Burak Enes Yıkıcı",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "952093",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/952093",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Mirza Cihan",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "583970",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/583970",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Ali Osman Kalın",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "1261143",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1261143",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Sontje Hansen",
@@ -2625,6 +4101,33 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Halil Dervişoğlu",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "465606",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/465606",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Serdar Dursun",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "80059",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/80059",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Fuat Bavuk",
+   "club": "Gaziantep FK",
+   "clubId": "2832",
+   "playerId": "607171",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/607171",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Horațiu Moldovan",
    "club": "Eyüpspor",
    "clubId": "7160",
@@ -2632,6 +4135,114 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/525438",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Emre Bilgin",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "727147",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/727147",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Umut Keseci",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "1045821",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1045821",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Anıl Yaşar",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "685329",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/685329",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Zak Jules",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "309041",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/309041",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Yiğit Demir",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "873533",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/873533",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Kutlay Şatlı",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "1178853",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1178853",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Simone Giordano",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "480046",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/480046",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Arda Yavuz",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "1175508",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1175508",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Talha Ülvan",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "708111",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/708111",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Ahmet Ceyhan",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "1374186",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1374186",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Chandrel Massanga",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "752455",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/752455",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Taşkın İlter",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "200082",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/200082",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Charles-André Raux-Yao",
@@ -2643,6 +4254,60 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Hamza Akman",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "727152",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/727152",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "David Costa",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "1160599",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1160599",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Abdelhamid Sabiri",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "340394",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/340394",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Halil İbrahim Balta",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "1438891",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1438891",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Konrad Michalak",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "387160",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/387160",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Lenny Pintor",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "418660",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/418660",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Bilal Boutobba",
    "club": "Eyüpspor",
    "clubId": "7160",
@@ -2652,6 +4317,33 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Mete Demir",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "282615",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/282615",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Christ Sadia",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "1458907",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1458907",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Musa Eren Karakaş",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "880414",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/880414",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Ahmed Abdullahi",
    "club": "Eyüpspor",
    "clubId": "7160",
@@ -2659,6 +4351,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1015619",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Yusuf Barası",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "566271",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/566271",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Abdou Khadre Sy",
+   "club": "Eyüpspor",
+   "clubId": "7160",
+   "playerId": "1414677",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1414677",
+   "value": 100000,
+   "raw": "€100.0K"
   }
  ]
 }

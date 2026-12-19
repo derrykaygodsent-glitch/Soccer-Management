@@ -24,6 +24,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Raffaele Di Gennaro",
+   "club": "Inter Milan",
+   "clubId": "46",
+   "playerId": "70580",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/70580",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Alessandro Bastoni",
    "club": "Inter Milan",
    "clubId": "46",
@@ -229,6 +238,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/286047",
    "value": 12000000,
    "raw": "€12.00M"
+  },
+  {
+   "name": "Neto",
+   "club": "Juventus FC",
+   "clubId": "506",
+   "playerId": "111819",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/111819",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Carlo Pinsoglio",
+   "club": "Juventus FC",
+   "clubId": "506",
+   "playerId": "75411",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/75411",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Bremer",
@@ -474,6 +501,24 @@
    "raw": "€8.00M"
   },
   {
+   "name": "Alessio Furlanetto",
+   "club": "SS Lazio",
+   "clubId": "398",
+   "playerId": "538079",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/538079",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Davide Renzetti",
+   "club": "SS Lazio",
+   "clubId": "398",
+   "playerId": "918957",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/918957",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Oliver Provstgaard",
    "club": "SS Lazio",
    "clubId": "398",
@@ -510,6 +555,24 @@
    "raw": "€12.00M"
   },
   {
+   "name": "Filipe Bordon",
+   "club": "SS Lazio",
+   "clubId": "398",
+   "playerId": "1110645",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1110645",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
+   "name": "Ricardo Bordon",
+   "club": "SS Lazio",
+   "clubId": "398",
+   "playerId": "1253815",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1253815",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Nuno Tavares",
    "club": "SS Lazio",
    "clubId": "398",
@@ -535,6 +598,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/356197",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Mohamed Fares",
+   "club": "SS Lazio",
+   "clubId": "398",
+   "playerId": "287700",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/287700",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Romano Floriani Mussolini",
@@ -591,6 +663,15 @@
    "raw": "€3.50M"
   },
   {
+   "name": "Bruno Galassi",
+   "club": "SS Lazio",
+   "clubId": "398",
+   "playerId": "1455976",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1455976",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Kenneth Taylor",
    "club": "SS Lazio",
    "clubId": "398",
@@ -616,6 +697,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/530742",
    "value": 6000000,
    "raw": "€6.00M"
+  },
+  {
+   "name": "Valerio Farcomeni",
+   "club": "SS Lazio",
+   "clubId": "398",
+   "playerId": "866255",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/866255",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Adrian Przyborek",
@@ -681,6 +771,15 @@
    "raw": "€8.00M"
   },
   {
+   "name": "Federico Serra",
+   "club": "SS Lazio",
+   "clubId": "398",
+   "playerId": "976207",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/976207",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Mike Maignan",
    "club": "AC Milan",
    "clubId": "5",
@@ -697,6 +796,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/939745",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Pietro Terracciano",
+   "club": "AC Milan",
+   "clubId": "5",
+   "playerId": "96254",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/96254",
+   "value": 900000,
+   "raw": "€900.0K"
   },
   {
    "name": "Strahinja Pavlović",
@@ -760,6 +868,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1179195",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Valeri Vladimirov",
+   "club": "AC Milan",
+   "clubId": "5",
+   "playerId": "1136279",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1136279",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Davide Bartesaghi",
@@ -922,6 +1039,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/338670",
    "value": 35000000,
    "raw": "€35.00M"
+  },
+  {
+   "name": "Devis Vásquez",
+   "club": "AS Roma",
+   "clubId": "12",
+   "playerId": "495722",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/495722",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Pierluigi Gollini",
+   "club": "AS Roma",
+   "clubId": "12",
+   "playerId": "244192",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/244192",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Giorgio De Marzi",
+   "club": "AS Roma",
+   "clubId": "12",
+   "playerId": "942004",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/942004",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Evan Ndicka",
@@ -1129,6 +1273,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/290537",
    "value": 8000000,
    "raw": "€8.00M"
+  },
+  {
+   "name": "Mauro Vigorito",
+   "club": "Como 1907",
+   "clubId": "1047",
+   "playerId": "88595",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/88595",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
    "name": "Jacobo Ramón",
@@ -1365,6 +1518,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Matteo Pisseri",
+   "club": "Frosinone Calcio",
+   "clubId": "8970",
+   "playerId": "168444",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/168444",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Gabriele Calvani",
    "club": "Frosinone Calcio",
    "clubId": "8970",
@@ -1399,6 +1561,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/160241",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Wisdom Amey",
+   "club": "Frosinone Calcio",
+   "clubId": "8970",
+   "playerId": "818878",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/818878",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Omar Fayed",
+   "club": "Frosinone Calcio",
+   "clubId": "8970",
+   "playerId": "1036405",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1036405",
+   "value": 600000,
+   "raw": "€600.0K"
   },
   {
    "name": "Gabriele Bracaglia",
@@ -1491,6 +1671,24 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Ben Lhassine Kone",
+   "club": "Frosinone Calcio",
+   "clubId": "8970",
+   "playerId": "522681",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/522681",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Francesco Gelli",
+   "club": "Frosinone Calcio",
+   "clubId": "8970",
+   "playerId": "337811",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/337811",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Romano Schmid",
    "club": "Frosinone Calcio",
    "clubId": "8970",
@@ -1581,6 +1779,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Ukko Happonen",
+   "club": "Bologna FC 1909",
+   "clubId": "1025",
+   "playerId": "1018026",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1018026",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Arthur Theate",
    "club": "Bologna FC 1909",
    "clubId": "1025",
@@ -1669,6 +1876,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/54906",
    "value": 1400000,
    "raw": "€1.40M"
+  },
+  {
+   "name": "Lorenzo De Silvestri",
+   "club": "Bologna FC 1909",
+   "clubId": "1025",
+   "playerId": "33571",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/33571",
+   "value": 600000,
+   "raw": "€600.0K"
   },
   {
    "name": "Nikola Moro",
@@ -1804,6 +2020,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/459763",
    "value": 30000000,
    "raw": "€30.00M"
+  },
+  {
+   "name": "Marco Sportiello",
+   "club": "Atalanta BC",
+   "clubId": "800",
+   "playerId": "199976",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/199976",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Thomas Pompei",
+   "club": "Atalanta BC",
+   "clubId": "800",
+   "playerId": "962246",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/962246",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
    "name": "Giorgio Scalvini",
@@ -2022,6 +2256,24 @@
    "raw": "€8.00M"
   },
   {
+   "name": "Nikita Contini",
+   "club": "SSC Napoli",
+   "clubId": "6195",
+   "playerId": "250683",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/250683",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Claudio Pugliese",
+   "club": "SSC Napoli",
+   "clubId": "6195",
+   "playerId": "1270926",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1270926",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Alessandro Buongiorno",
    "club": "SSC Napoli",
    "clubId": "6195",
@@ -2238,6 +2490,33 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Franz Stolz",
+   "club": "Genoa CFC",
+   "clubId": "252",
+   "playerId": "462699",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/462699",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Daniele Sommariva",
+   "club": "Genoa CFC",
+   "clubId": "252",
+   "playerId": "312773",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/312773",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Rendijs Mihelsons",
+   "club": "Genoa CFC",
+   "clubId": "252",
+   "playerId": "1289670",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1289670",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Johan Vásquez",
    "club": "Genoa CFC",
    "clubId": "252",
@@ -2274,6 +2553,24 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Mamedi Doucouré",
+   "club": "Genoa CFC",
+   "clubId": "252",
+   "playerId": "1105948",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1105948",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Lukas Klišys",
+   "club": "Genoa CFC",
+   "clubId": "252",
+   "playerId": "874974",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/874974",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Mario Mitaj",
    "club": "Genoa CFC",
    "clubId": "252",
@@ -2290,6 +2587,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/715894",
    "value": 3500000,
    "raw": "€3.50M"
+  },
+  {
+   "name": "Marcelo Vaz",
+   "club": "Genoa CFC",
+   "clubId": "252",
+   "playerId": "1438038",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1438038",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Cody Drameh",
@@ -2481,6 +2787,24 @@
    "raw": "€12.00M"
   },
   {
+   "name": "Alen Sherri",
+   "club": "Cagliari Calcio",
+   "clubId": "1390",
+   "playerId": "304144",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/304144",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Boris Radunović",
+   "club": "Cagliari Calcio",
+   "clubId": "1390",
+   "playerId": "258482",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/258482",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Juan Rodríguez",
    "club": "Cagliari Calcio",
    "clubId": "1390",
@@ -2533,6 +2857,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/885226",
    "value": 4000000,
    "raw": "€4.00M"
+  },
+  {
+   "name": "Giuseppe Aurelio",
+   "club": "Cagliari Calcio",
+   "clubId": "1390",
+   "playerId": "457444",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/457444",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Nicola Grandu",
+   "club": "Cagliari Calcio",
+   "clubId": "1390",
+   "playerId": "1048013",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1048013",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Yukinari Sugawara",
@@ -2605,6 +2947,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/197471",
    "value": 1300000,
    "raw": "€1.30M"
+  },
+  {
+   "name": "Demi Akarakiri",
+   "club": "Cagliari Calcio",
+   "clubId": "1390",
+   "playerId": "1078164",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1078164",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Ivan Sulev",
+   "club": "Cagliari Calcio",
+   "clubId": "1390",
+   "playerId": "926839",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/926839",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Daniel Maldini",
@@ -2715,6 +3075,15 @@
    "raw": "€1.30M"
   },
   {
+   "name": "Lapo Siviero",
+   "club": "Torino FC",
+   "clubId": "416",
+   "playerId": "942103",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/942103",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Pietro Comuzzo",
    "club": "Torino FC",
    "clubId": "416",
@@ -2767,6 +3136,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/86784",
    "value": 1400000,
    "raw": "€1.40M"
+  },
+  {
+   "name": "Cristiano Biraghi",
+   "club": "Torino FC",
+   "clubId": "416",
+   "playerId": "124555",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/124555",
+   "value": 900000,
+   "raw": "€900.0K"
   },
   {
    "name": "Rafik Belghali",
@@ -2922,6 +3300,15 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Pietro Pellegri",
+   "club": "Torino FC",
+   "clubId": "416",
+   "playerId": "364133",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/364133",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Noel Törnqvist",
    "club": "AC Monza",
    "clubId": "2919",
@@ -2938,6 +3325,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/435406",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Aljaž Strajnar",
+   "club": "AC Monza",
+   "clubId": "2919",
+   "playerId": "1009618",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1009618",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Jan Ziółkowski",
@@ -3120,6 +3516,15 @@
    "raw": "€8.00M"
   },
   {
+   "name": "Keita Baldé",
+   "club": "AC Monza",
+   "clubId": "2919",
+   "playerId": "238752",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/238752",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Cyril Ngonge",
    "club": "AC Monza",
    "clubId": "2919",
@@ -3145,6 +3550,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/670845",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Kevin Martins",
+   "club": "AC Monza",
+   "clubId": "2919",
+   "playerId": "724069",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/724069",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Gustavo Varela",
@@ -3183,6 +3597,33 @@
    "raw": "€3.50M"
   },
   {
+   "name": "Marco Bleve",
+   "club": "US Lecce",
+   "clubId": "1005",
+   "playerId": "215167",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/215167",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Alexandru Borbei",
+   "club": "US Lecce",
+   "clubId": "1005",
+   "playerId": "667640",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/667640",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Plamen Penev",
+   "club": "US Lecce",
+   "clubId": "1005",
+   "playerId": "1084756",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1084756",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Tiago Gabriel",
    "club": "US Lecce",
    "clubId": "1005",
@@ -3219,6 +3660,24 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Sebastian Esposito",
+   "club": "US Lecce",
+   "clubId": "1005",
+   "playerId": "1118086",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1118086",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Elijah Scott",
+   "club": "US Lecce",
+   "clubId": "1005",
+   "playerId": "1105124",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1105124",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Antonino Gallo",
    "club": "US Lecce",
    "clubId": "1005",
@@ -3226,6 +3685,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/392516",
    "value": 3500000,
    "raw": "€3.50M"
+  },
+  {
+   "name": "Corrie Ndaba",
+   "club": "US Lecce",
+   "clubId": "1005",
+   "playerId": "433329",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/433329",
+   "value": 900000,
+   "raw": "€900.0K"
   },
   {
    "name": "Danilo Veiga",
@@ -3246,6 +3714,15 @@
    "raw": "€1.30M"
   },
   {
+   "name": "Marlon Ubani",
+   "club": "US Lecce",
+   "clubId": "1005",
+   "playerId": "745595",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/745595",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
    "name": "Oumar Ngom",
    "club": "US Lecce",
    "clubId": "1005",
@@ -3253,6 +3730,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/980575",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Sadik Fofana",
+   "club": "US Lecce",
+   "clubId": "1005",
+   "playerId": "644613",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/644613",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Olaf Gorter",
+   "club": "US Lecce",
+   "clubId": "1005",
+   "playerId": "748679",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/748679",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Niko Kovač",
+   "club": "US Lecce",
+   "clubId": "1005",
+   "playerId": "866607",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/866607",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Ivan Ilić",
@@ -3318,6 +3822,15 @@
    "raw": "€3.50M"
   },
   {
+   "name": "Amar Fatah",
+   "club": "US Lecce",
+   "clubId": "1005",
+   "playerId": "931841",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/931841",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Santiago Pierotti",
    "club": "US Lecce",
    "clubId": "1005",
@@ -3354,6 +3867,15 @@
    "raw": "€3.50M"
   },
   {
+   "name": "Paco Esteban",
+   "club": "US Lecce",
+   "clubId": "1005",
+   "playerId": "937954",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/937954",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "David de Gea",
    "club": "ACF Fiorentina",
    "clubId": "430",
@@ -3370,6 +3892,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/471936",
    "value": 1400000,
    "raw": "€1.40M"
+  },
+  {
+   "name": "Luca Lezzerini",
+   "club": "ACF Fiorentina",
+   "clubId": "430",
+   "playerId": "135747",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/135747",
+   "value": 350000,
+   "raw": "€350.0K"
   },
   {
    "name": "Radu Drăgușin",
@@ -3588,6 +4119,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Giacomo Satalino",
+   "club": "US Sassuolo",
+   "clubId": "6574",
+   "playerId": "323255",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/323255",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Jay Idzes",
    "club": "US Sassuolo",
    "clubId": "6574",
@@ -3687,6 +4227,15 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Yeferson Paz",
+   "club": "US Sassuolo",
+   "clubId": "6574",
+   "playerId": "655525",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/655525",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Luca Lipani",
    "club": "US Sassuolo",
    "clubId": "6574",
@@ -3721,6 +4270,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/74683",
    "value": 1600000,
    "raw": "€1.60M"
+  },
+  {
+   "name": "Andrea Ghion",
+   "club": "US Sassuolo",
+   "clubId": "6574",
+   "playerId": "390163",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/390163",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Ismaël Koné",
@@ -3847,6 +4405,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/528181",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Simone Ghidotti",
+   "club": "Parma Calcio 1913",
+   "clubId": "130",
+   "playerId": "357983",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/357983",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Mariano Troilo",
@@ -4065,6 +4632,15 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Thomás De Martis",
+   "club": "Parma Calcio 1913",
+   "clubId": "130",
+   "playerId": "1231230",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1231230",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
    "name": "Filip Stanković",
    "club": "Venezia FC",
    "clubId": "607",
@@ -4081,6 +4657,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/241923",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Alessio Pozzi",
+   "club": "Venezia FC",
+   "clubId": "607",
+   "playerId": "494805",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/494805",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Matteo Grandi",
+   "club": "Venezia FC",
+   "clubId": "607",
+   "playerId": "155038",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/155038",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Armel Bella-Kotchap",
@@ -4155,6 +4749,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Rufai Mohammed",
+   "club": "Venezia FC",
+   "clubId": "607",
+   "playerId": "1321938",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1321938",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
    "name": "Pasquale Mazzocchi",
    "club": "Venezia FC",
    "clubId": "607",
@@ -4171,6 +4774,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/504209",
    "value": 8000000,
    "raw": "€8.00M"
+  },
+  {
+   "name": "Simone Panada",
+   "club": "Venezia FC",
+   "clubId": "607",
+   "playerId": "487836",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/487836",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Simon Sohm",
@@ -4227,6 +4839,15 @@
    "raw": "€1.60M"
   },
   {
+   "name": "Alfred Duncan",
+   "club": "Venezia FC",
+   "clubId": "607",
+   "playerId": "184894",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/184894",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
    "name": "Antoine Hainaut",
    "club": "Venezia FC",
    "clubId": "607",
@@ -4252,6 +4873,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/655009",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Lorenzo Berardi",
+   "club": "Venezia FC",
+   "clubId": "607",
+   "playerId": "1130743",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1130743",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Ridgeciano Haps",
+   "club": "Venezia FC",
+   "clubId": "607",
+   "playerId": "228444",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/228444",
+   "value": 700000,
+   "raw": "€700.0K"
   },
   {
    "name": "Toni Fernández",
@@ -4335,6 +4974,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Daniele Padelli",
+   "club": "Udinese Calcio",
+   "clubId": "410",
+   "playerId": "27807",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/27807",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Oumar Solet",
    "club": "Udinese Calcio",
    "clubId": "410",
@@ -4387,6 +5035,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/342877",
    "value": 2800000,
    "raw": "€2.80M"
+  },
+  {
+   "name": "Christian Kabasele",
+   "club": "Udinese Calcio",
+   "clubId": "410",
+   "playerId": "81512",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/81512",
+   "value": 750000,
+   "raw": "€750.0K"
   },
   {
    "name": "Hassane Kamara",
@@ -4540,6 +5197,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/375877",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Giulio Vinciati",
+   "club": "Udinese Calcio",
+   "clubId": "410",
+   "playerId": "1078784",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1078784",
+   "value": 100000,
+   "raw": "€100.0K"
   }
  ]
 }

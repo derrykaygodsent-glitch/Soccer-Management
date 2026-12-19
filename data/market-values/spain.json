@@ -24,6 +24,15 @@
    "raw": "€3.50M"
   },
   {
+   "name": "Wojciech Szczęsny",
+   "club": "FC Barcelona",
+   "clubId": "131",
+   "playerId": "44058",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/44058",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Pau Cubarsí",
    "club": "FC Barcelona",
    "clubId": "131",
@@ -744,6 +753,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Marc Bartra",
+   "club": "Real Betis Balompié",
+   "clubId": "150",
+   "playerId": "99922",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/99922",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
    "name": "Fran García",
    "club": "Real Betis Balompié",
    "clubId": "150",
@@ -1257,6 +1275,15 @@
    "raw": "€15.00M"
   },
   {
+   "name": "Álvaro Odriozola",
+   "club": "Real Sociedad",
+   "clubId": "681",
+   "playerId": "280730",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/280730",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Jon Gorrotxategi",
    "club": "Real Sociedad",
    "clubId": "681",
@@ -1428,6 +1455,24 @@
    "raw": "€8.00M"
   },
   {
+   "name": "Yeray Álvarez",
+   "club": "Athletic Bilbao",
+   "clubId": "621",
+   "playerId": "255488",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/255488",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Unai Egiluz",
+   "club": "Athletic Bilbao",
+   "clubId": "621",
+   "playerId": "834485",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/834485",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Johaneko Louis-Jean",
    "club": "Athletic Bilbao",
    "clubId": "621",
@@ -1435,6 +1480,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/926766",
    "value": 4000000,
    "raw": "€4.00M"
+  },
+  {
+   "name": "Yuri Berchiche",
+   "club": "Athletic Bilbao",
+   "clubId": "621",
+   "playerId": "61812",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/61812",
+   "value": 900000,
+   "raw": "€900.0K"
   },
   {
    "name": "Hugo Rincón",
@@ -1599,6 +1653,24 @@
    "raw": "€7.50M"
   },
   {
+   "name": "Péter Gulácsi",
+   "club": "Villarreal CF",
+   "clubId": "1050",
+   "playerId": "57071",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/57071",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Rubén Gómez",
+   "club": "Villarreal CF",
+   "clubId": "1050",
+   "playerId": "709336",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/709336",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Renato Veiga",
    "club": "Villarreal CF",
    "clubId": "1050",
@@ -1725,6 +1797,15 @@
    "raw": "€50.00M"
   },
   {
+   "name": "Nízar El Jmili",
+   "club": "Villarreal CF",
+   "clubId": "1050",
+   "playerId": "1354880",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1354880",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Tajon Buchanan",
    "club": "Villarreal CF",
    "clubId": "1050",
@@ -1797,6 +1878,15 @@
    "raw": "€6.00M"
   },
   {
+   "name": "Adrián Rodríguez",
+   "club": "Deportivo Alavés",
+   "clubId": "1108",
+   "playerId": "608382",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/608382",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Ville Koski",
    "club": "Deportivo Alavés",
    "clubId": "1108",
@@ -1813,6 +1903,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/860992",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Xanet Oláiz",
+   "club": "Deportivo Alavés",
+   "clubId": "1108",
+   "playerId": "941155",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/941155",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Youssef Enríquez",
@@ -1840,6 +1939,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/175446",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Hugo Novoa",
+   "club": "Deportivo Alavés",
+   "clubId": "1108",
+   "playerId": "668276",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/668276",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Antonio Blanco",
@@ -1885,6 +1993,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/284854",
    "value": 2200000,
    "raw": "€2.20M"
+  },
+  {
+   "name": "Selu Diallo",
+   "club": "Deportivo Alavés",
+   "clubId": "1108",
+   "playerId": "1054931",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1054931",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Mikel Rodriguez",
+   "club": "Deportivo Alavés",
+   "clubId": "1108",
+   "playerId": "721660",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/721660",
+   "value": 700000,
+   "raw": "€700.0K"
   },
   {
    "name": "Denis Suárez",
@@ -2076,6 +2202,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Íñigo Sainz-Maza",
+   "club": "Racing Santander",
+   "clubId": "630",
+   "playerId": "522730",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/522730",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
    "name": "André Almeida",
    "club": "Racing Santander",
    "clubId": "630",
@@ -2157,6 +2292,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Juan Carlos Arana",
+   "club": "Racing Santander",
+   "clubId": "630",
+   "playerId": "461631",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/461631",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
    "name": "Leo Román",
    "club": "Deportivo A Coruña",
    "clubId": "897",
@@ -2173,6 +2317,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/453704",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Germán Parreño",
+   "club": "Deportivo A Coruña",
+   "clubId": "897",
+   "playerId": "126746",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/126746",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Bright Ede",
@@ -2211,6 +2364,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Arnau Comas",
+   "club": "Deportivo A Coruña",
+   "clubId": "897",
+   "playerId": "388542",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/388542",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Giacomo Quagliata",
    "club": "Deportivo A Coruña",
    "clubId": "897",
@@ -2245,6 +2407,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/400104",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Ximo Navarro",
+   "club": "Deportivo A Coruña",
+   "clubId": "897",
+   "playerId": "184767",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/184767",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Lorenzo Amatucci",
@@ -2382,6 +2553,15 @@
    "raw": "€2.60M"
   },
   {
+   "name": "Aitor Fernández",
+   "club": "CA Osasuna",
+   "clubId": "331",
+   "playerId": "118997",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/118997",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Enzo Boyomo",
    "club": "CA Osasuna",
    "clubId": "331",
@@ -2418,6 +2598,15 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Unai Santos",
+   "club": "CA Osasuna",
+   "clubId": "331",
+   "playerId": "1065454",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1065454",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Abel Bretones",
    "club": "CA Osasuna",
    "clubId": "331",
@@ -2425,6 +2614,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/658115",
    "value": 3500000,
    "raw": "€3.50M"
+  },
+  {
+   "name": "Diego Rico",
+   "club": "CA Osasuna",
+   "clubId": "331",
+   "playerId": "249513",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/249513",
+   "value": 700000,
+   "raw": "€700.0K"
   },
   {
    "name": "Valentin Rosier",
@@ -2479,6 +2677,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1038512",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Mauro Echegoyen",
+   "club": "CA Osasuna",
+   "clubId": "331",
+   "playerId": "1065440",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1065440",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Aimar Oroz",
@@ -2571,6 +2778,15 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Marko Dmitrović",
+   "club": "RCD Espanyol Barcelona",
+   "clubId": "714",
+   "playerId": "94308",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/94308",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
    "name": "Clemens Riedel",
    "club": "RCD Espanyol Barcelona",
    "clubId": "714",
@@ -2596,6 +2812,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/338285",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Leandro Cabrera",
+   "club": "RCD Espanyol Barcelona",
+   "clubId": "714",
+   "playerId": "102423",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/102423",
+   "value": 900000,
+   "raw": "€900.0K"
   },
   {
    "name": "Quilindschy Hartman",
@@ -2715,6 +2940,15 @@
    "raw": "€6.00M"
   },
   {
+   "name": "Pere Milla",
+   "club": "RCD Espanyol Barcelona",
+   "clubId": "714",
+   "playerId": "225593",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/225593",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
    "name": "Tyrhys Dolan",
    "club": "RCD Espanyol Barcelona",
    "clubId": "714",
@@ -2758,6 +2992,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/961948",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Kike García",
+   "club": "RCD Espanyol Barcelona",
+   "clubId": "714",
+   "playerId": "93936",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/93936",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Augusto Batalla",
@@ -2832,6 +3075,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Pelayo Fernández",
+   "club": "Rayo Vallecano",
+   "clubId": "367",
+   "playerId": "692208",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/692208",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Adrià Pedrosa",
    "club": "Rayo Vallecano",
    "clubId": "367",
@@ -2848,6 +3100,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/527966",
    "value": 25000000,
    "raw": "€25.00M"
+  },
+  {
+   "name": "Iván Balliu",
+   "club": "Rayo Vallecano",
+   "clubId": "367",
+   "playerId": "85295",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/85295",
+   "value": 900000,
+   "raw": "€900.0K"
   },
   {
    "name": "Pedro Díaz",
@@ -2913,6 +3174,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Rayane Belaid",
+   "club": "Rayo Vallecano",
+   "clubId": "367",
+   "playerId": "945500",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/945500",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Álvaro García",
    "club": "Rayo Vallecano",
    "clubId": "367",
@@ -2967,6 +3237,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Raúl de Tomás",
+   "club": "Rayo Vallecano",
+   "clubId": "367",
+   "playerId": "162038",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/162038",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Kayne van Oevelen",
    "club": "Valencia CF",
    "clubId": "1049",
@@ -2983,6 +3262,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/165467",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Cristian Rivero",
+   "club": "Valencia CF",
+   "clubId": "1049",
+   "playerId": "398131",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/398131",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "César Tárrega",
@@ -3066,6 +3354,15 @@
    "raw": "€2.40M"
   },
   {
+   "name": "Dimitri Foulquier",
+   "club": "Valencia CF",
+   "clubId": "1049",
+   "playerId": "170472",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/170472",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Pepelu",
    "club": "Valencia CF",
    "clubId": "1049",
@@ -3147,6 +3444,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Sergi Canós",
+   "club": "Valencia CF",
+   "clubId": "1049",
+   "playerId": "251845",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/251845",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "David Otorbi",
    "club": "Valencia CF",
    "clubId": "1049",
@@ -3201,6 +3507,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Aimar Blázquez",
+   "club": "Valencia CF",
+   "clubId": "1049",
+   "playerId": "1254646",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1254646",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Ionuț Radu",
    "club": "Celta de Vigo",
    "clubId": "940",
@@ -3217,6 +3532,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/336077",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Iván Villar",
+   "club": "Celta de Vigo",
+   "clubId": "940",
+   "playerId": "297194",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/297194",
+   "value": 900000,
+   "raw": "€900.0K"
   },
   {
    "name": "Javi Rodríguez",
@@ -3480,6 +3804,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Jorge Cabello",
+   "club": "Levante UD",
+   "clubId": "3368",
+   "playerId": "1063333",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1063333",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
    "name": "Marc Santos",
    "club": "Levante UD",
    "clubId": "3368",
@@ -3696,6 +4029,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Saba Sazonov",
+   "club": "Getafe CF",
+   "clubId": "3709",
+   "playerId": "655456",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/655456",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Davinchi",
    "club": "Getafe CF",
    "clubId": "3709",
@@ -3730,6 +4072,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/138927",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Kiko Femenía",
+   "club": "Getafe CF",
+   "clubId": "3709",
+   "playerId": "76467",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/76467",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Mario Martín",
@@ -3775,6 +4126,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/632930",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Alberto Risco",
+   "club": "Getafe CF",
+   "clubId": "3709",
+   "playerId": "1255616",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1255616",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Juanmi",
+   "club": "Getafe CF",
+   "clubId": "3709",
+   "playerId": "126737",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/126737",
+   "value": 900000,
+   "raw": "€900.0K"
   },
   {
    "name": "Martín Satriano",
@@ -3831,6 +4200,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Matías Dituro",
+   "club": "Elche CF",
+   "clubId": "1531",
+   "playerId": "144128",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/144128",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Kevin Lomónaco",
    "club": "Elche CF",
    "clubId": "1531",
@@ -3856,6 +4234,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1060456",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Bambo Diaby",
+   "club": "Elche CF",
+   "clubId": "1531",
+   "playerId": "435493",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/435493",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Pedro Bigas",
+   "club": "Elche CF",
+   "clubId": "1531",
+   "playerId": "203043",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/203043",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Roy Revivo",
@@ -3975,6 +4371,15 @@
    "raw": "€1.60M"
   },
   {
+   "name": "Yago Santiago",
+   "club": "Elche CF",
+   "clubId": "1531",
+   "playerId": "706947",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/706947",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
    "name": "Grady Diangana",
    "club": "Elche CF",
    "clubId": "1531",
@@ -3982,6 +4387,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/342048",
    "value": 1800000,
    "raw": "€1.80M"
+  },
+  {
+   "name": "Josan",
+   "club": "Elche CF",
+   "clubId": "1531",
+   "playerId": "277533",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/277533",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Ali Houary",
+   "club": "Elche CF",
+   "clubId": "1531",
+   "playerId": "1064538",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1064538",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Adam Boayar",
+   "club": "Elche CF",
+   "clubId": "1531",
+   "playerId": "1064506",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1064506",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Fer Niño",
@@ -4009,6 +4441,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/991773",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Alfonso Herrero",
+   "club": "Málaga CF",
+   "clubId": "1084",
+   "playerId": "129478",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/129478",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Carlos López",
+   "club": "Málaga CF",
+   "clubId": "1084",
+   "playerId": "1004298",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1004298",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Ángel Recio",
@@ -4045,6 +4495,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/461843",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Einar Galilea",
+   "club": "Málaga CF",
+   "clubId": "1084",
+   "playerId": "251046",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/251046",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Álex Pastor",
+   "club": "Málaga CF",
+   "clubId": "1084",
+   "playerId": "398056",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/398056",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Adam Aznou",
@@ -4146,6 +4614,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Aarón Ochoa",
+   "club": "Málaga CF",
+   "clubId": "1084",
+   "playerId": "1109577",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1109577",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Joaquín Muñoz",
    "club": "Málaga CF",
    "clubId": "1084",
@@ -4182,6 +4659,15 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Haitam Abaida",
+   "club": "Málaga CF",
+   "clubId": "1084",
+   "playerId": "667996",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/667996",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Adrián Niño",
    "club": "Málaga CF",
    "clubId": "1084",
@@ -4198,6 +4684,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/780817",
    "value": 6000000,
    "raw": "€6.00M"
+  },
+  {
+   "name": "Eneko Jauregi",
+   "club": "Málaga CF",
+   "clubId": "1084",
+   "playerId": "376589",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/376589",
+   "value": 600000,
+   "raw": "€600.0K"
   }
  ]
 }

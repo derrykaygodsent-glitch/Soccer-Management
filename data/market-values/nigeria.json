@@ -4,5 +4,4083 @@
  "code": "NPFL",
  "source": "https://www.transfermarkt.com/nigeria-professional-football-league/tabelle/wettbewerb/NPFL",
  "fetchedAt": "2026-12-19",
- "players": []
+ "players": [
+  {
+   "name": "Lucky Jimoh",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1190273",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190273",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Abuchi Okeke",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1312045",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1312045",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "George Abine",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1103638",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1103638",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Chidozie Iwundu",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1190403",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190403",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Daniel Monday",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1300209",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1300209",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Ifeanyi Onyebuchi",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "621402",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/621402",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Austin Opara",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "769577",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/769577",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Wale Akintola",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1459792",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1459792",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Kenneth Igboke",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1104250",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1104250",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Daniel Itodo",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "568793",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/568793",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Philip Clement",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "868472",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/868472",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Chibueze Oputa",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1466543",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1466543",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
+   "name": "Joel Odoh",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1190354",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190354",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Uwana Asuquo",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "741707",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/741707",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ikechukwu Mgbemene",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1217596",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1217596",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Folarin Temitope",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "999237",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/999237",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Ifeanyi Okechukwu",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1315555",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1315555",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Precious Ezechukwuma",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1466545",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1466545",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Emmanuel Okoko",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "617528",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/617528",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Azeez Falolu",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1123795",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1123795",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Pius Chinemerem Igwe",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1466544",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1466544",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ifeanyi Assurance",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1102005",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1102005",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Wisdom Ebirim",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1448404",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448404",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Chimobi Igwilo",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1345576",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1345576",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Anthony Chinemerem",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1504466",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1504466",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Chidiebere Nwobodo",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "851503",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/851503",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Izuchukwu Chimezie",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "672224",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672224",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Waheed Adebayo",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "679278",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/679278",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Godwin Obaje",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "404232",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/404232",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "James Emo",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "955250",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955250",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Precious Agwu",
+   "club": "Rangers International FC",
+   "clubId": "2930",
+   "playerId": "1345601",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1345601",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Kelvin Ogunga",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1123243",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1123243",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Godswill Utum",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1448365",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448365",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Dare Godwin Dede",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "680869",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/680869",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Chibueze Ezeifule",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1450621",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1450621",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Okoh Afamefuna",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1136825",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1136825",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Emeka Onyema",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "679395",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/679395",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Wisdom Obichere",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1248480",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1248480",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Sylvester Bell",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "748776",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/748776",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Adamu Yazid",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "853930",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/853930",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Gift David Isioma",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1486150",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1486150",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Joel Ezra",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1448716",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448716",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Christopher Ezinwa",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "776747",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/776747",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Bonni Abubakar",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1464502",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1464502",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Tobi Ige Iyanda",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1238061",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1238061",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Purpose Ahubaraezema",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1455387",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1455387",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Sama'ila Bello",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "985820",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/985820",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Stanley Dimgba",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "353667",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/353667",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Wonah Williams",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1310798",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1310798",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Samuel Anakwe",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "969186",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/969186",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Samuel Okechukwu",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1516033",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1516033",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Daniel Okere",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1506665",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1506665",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Promise Anyanwu",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1192851",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1192851",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Chidera Michael",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1448717",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448717",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "James Johna",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1376614",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1376614",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "James Ekebuike",
+   "club": "Enyimba Aba",
+   "clubId": "645",
+   "playerId": "1502505",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1502505",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ezekiel Andy",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1236048",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1236048",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Ani Ozoemena Henry",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "770851",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/770851",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ifeanyi Emmanuel",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1115774",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1115774",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Zalli Abdullahi",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1104864",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1104864",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "John Noble",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "730025",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/730025",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Stephen Manyo",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "677855",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/677855",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Gabriel Innocent",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "674815",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/674815",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Ogbu Ogechukwu",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1098920",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1098920",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Mohammed Mukhtar",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1300210",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1300210",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Emmanuel Utaka",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1369154",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1369154",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ochobi Elias",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1270540",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1270540",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Ubong Williams",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "709286",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/709286",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Imo Obot",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "741708",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/741708",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Ebuka Akobundu",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "680872",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/680872",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Chikamso Amaefula",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1447671",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447671",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Salaman Mohammed",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1448352",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448352",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Blessed Iyamu",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1502507",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1502507",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Wasiu Falolu",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1446084",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1446084",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Chinemerem Ugwueze",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "551154",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/551154",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Alex Oyowah",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1100740",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1100740",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Douglas Iyowuna",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1452394",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1452394",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Chigozie Ani",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1312403",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1312403",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Timothy Zachariah",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1314153",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1314153",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Maclyn Biokpo Jenewari",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1446083",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1446083",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ekene Awazie",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "680901",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/680901",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Abdulrasheed Shehu Dabai",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1315553",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1315553",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Junior Aimufua",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1315223",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1315223",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Mbaoma Chijioke",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "897082",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/897082",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Handsome Surveyor",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "1346122",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1346122",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Samson Olasupo",
+   "club": "Rivers United FC",
+   "clubId": "53321",
+   "playerId": "747490",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/747490",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Joke Efeverha",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "1448430",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448430",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Fabian Nworie Maduabuchi",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "738156",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/738156",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Samuel Agu",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "1311329",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1311329",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Abdullahi Musa",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "680716",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/680716",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Fahad Usman",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "678627",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/678627",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Felix Oloye",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "1345650",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1345650",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ismaila Nasir",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "996638",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/996638",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ali Abdullahi",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "869553",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/869553",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Mubarak Lawan",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "1194659",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1194659",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Mustapha Jawad",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "1190305",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190305",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Zayyad Musa",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "681079",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/681079",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Aminu Sani",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "1191948",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1191948",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Aminu Mohammed",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "989507",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/989507",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Justus Ohanu",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "1456494",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1456494",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Yusuf Maigoro",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "678578",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/678578",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Rabiu Ali",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "178364",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/178364",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Rivio Ayemwenre",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "867369",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/867369",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Abdulraheem Shola",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "852896",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/852896",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ahmed Musa",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "168337",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/168337",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Ibrahim Yahaya",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "985819",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/985819",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
+   "name": "Friday Ubong",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "502942",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/502942",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Auwalu Ali Malam",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "678181",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/678181",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Shuaibu Garba",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "1447833",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447833",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Alimi Sikiru",
+   "club": "Kano Pillars",
+   "clubId": "6799",
+   "playerId": "427042",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/427042",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Chinemerem Olughu",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1311466",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1311466",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ameh Godwin",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "686276",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/686276",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Joshua Oladeji",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1509497",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1509497",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "John Victor Ekioke",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1235591",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1235591",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Alfred Odinaka",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1448001",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448001",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ahmed Family",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1004388",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1004388",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Hussaini Mubarak",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1315557",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1315557",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Harrison Ebah",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1180616",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1180616",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Abubakar Abdullahi",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "672514",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672514",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Benjamin Oloche",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1533668",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1533668",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Pam Samuel",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "786706",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/786706",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Suleiman Dauda",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1512647",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1512647",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Moyi Hassan",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "986217",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/986217",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Chidera Nduka",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "985822",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/985822",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Seth Mayi",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "672294",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672294",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Shammasu Mohammed",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "689591",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/689591",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Mohammed Umar",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1105809",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1105809",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Usman Abba Ibrahim",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1345541",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1345541",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Kelechi Emmanuel Ogbodo",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1232156",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1232156",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "David Onovo",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "996685",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/996685",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Jofrank Istifanus",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1450624",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1450624",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Austin Onyemaechi",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1101738",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1101738",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "King Osanga",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "127772",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/127772",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Habibu Alakija",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1315562",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1315562",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Umar Ada",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "1317822",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1317822",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Leonard Ugochukwu",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "427173",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/427173",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Alao Dabani",
+   "club": "Nasarawa United",
+   "clubId": "15723",
+   "playerId": "740011",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/740011",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Amas Obasogie",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "682609",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/682609",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Joshua Baba",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1235590",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1235590",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Adeleke Adekunle",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "680878",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/680878",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Denis Chigozie",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1124332",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1124332",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Promise Itoro",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1199579",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1199579",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Gabriel Lekan",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1439603",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1439603",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Chizoba Amaefule",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "262680",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/262680",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Anthony Nwadioha",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1369416",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1369416",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Gabriel Ugochukwu",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "986197",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/986197",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Julius Emiloju Junior",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "519227",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/519227",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Emmanuel Nwokeji",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "752330",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/752330",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Stanley Okorom",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "517898",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/517898",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Henry Onyia",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1190353",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190353",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Fatai Abdullahi",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "683904",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683904",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ibrahim Sabiu",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1315554",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1315554",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Jonathan Mairiga",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "494811",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/494811",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Emmanuel Akpan",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1481560",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1481560",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Wisdom Udom",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1448409",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448409",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Joseph Godstime",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1215460",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1215460",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Mohammed Samsudeen",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1512594",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1512594",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Chinedu Nwosu",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1196587",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1196587",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Emmanuel Dung",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1466122",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1466122",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Efe Ubiomo",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1387818",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1387818",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Isaac Omijie",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1448366",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448366",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Alex Oweilayefa",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1451976",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1451976",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Suraju Lawal",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1314129",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1314129",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Kayode Oke Solomon",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1190241",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190241",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Terdoo Shimagande",
+   "club": "Bendel Insurance",
+   "clubId": "2979",
+   "playerId": "1104754",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1104754",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Chisom Chiaha",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "401936",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/401936",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Emeka Nwabulu",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "869561",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/869561",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Orji Kalu Okagbue",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "162660",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/162660",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Segun Adekunle",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1190238",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190238",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ibrahim Nura",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1355160",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1355160",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Moses Tsehuan",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "681084",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/681084",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Bismark Duah",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1448374",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448374",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Idris Saidu",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1100152",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1100152",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Aliyu Sugau",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1448371",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448371",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Usman Maidubuji",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1194815",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1194815",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ebuka Nwokorie",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1447665",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447665",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Daddy Abdulrahman",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1125139",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1125139",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Hillary Ekawu",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1100621",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1100621",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Stephen Wisdom",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1101937",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1101937",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Saad Tijjani",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1492987",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1492987",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Anthony Omaka",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "637771",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/637771",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Sunday Anthony",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "674816",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/674816",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ahmad Liman",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "679391",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/679391",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Nasiru Jibrin",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "680722",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/680722",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Joseph Atule",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "733612",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/733612",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Uche Moses",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1124336",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1124336",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Adamu Husseini",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1479965",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1479965",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Elvis Obukowho",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1509985",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1509985",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Azubuike Casmir",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1448441",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448441",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Energy Etunuya",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1506663",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1506663",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Stanley Oganbor",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "565044",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/565044",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Henry Ezeonye",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1447664",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447664",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Christian Egbutudike",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1028501",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1028501",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ibrahim Yunusa Sulaiman",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1510014",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1510014",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ibrahim Ayoola",
+   "club": "Barau Football Club",
+   "clubId": "132451",
+   "playerId": "1108483",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1108483",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Saidu Hamisu",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "852873",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/852873",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Kolawole Oladipo",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1102008",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1102008",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Sani Sanusi Chana",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1481939",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1481939",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Mansur Barhama",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1459824",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1459824",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Ahmed Kabeer Yallilo",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1260535",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1260535",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Abba Musa",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1448349",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448349",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Yusuf Mannase",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1448401",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448401",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Emmanuel Bakare",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1448450",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448450",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Innocent Arigu",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1402289",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1402289",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Bilal Yakubu",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "743038",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/743038",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Eric Ekpere Oguocha",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "747098",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/747098",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Suleiman Idris",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1209554",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1209554",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Usman Barau",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "687004",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/687004",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Abubakar Isyaku",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1200402",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1200402",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Sani Mubarak",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1191947",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1191947",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Ismail Muktar",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1125141",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1125141",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Michael Ibe",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "435725",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/435725",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Elijah Akanni",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "672215",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672215",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Abdulrahman Garba",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1370490",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1370490",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Abba Dali",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1347535",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1347535",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Joshua Akpan",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1099642",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1099642",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Massally Boubacar",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "851791",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/851791",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Lius Dadong",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1315225",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1315225",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Samson Obi",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "672595",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672595",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Abdulmajid Aminu",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "1272962",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1272962",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Shuaibu Lalle Ibrahim",
+   "club": "Katsina United FC",
+   "clubId": "62574",
+   "playerId": "419686",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/419686",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Michael Atata",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1448010",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448010",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Itodo Christian Ocheme",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1448006",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448006",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Marvelous Freedom",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1311468",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1311468",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "King Light",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1506660",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1506660",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Daniel Idoko",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1459818",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1459818",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Afeez Bankole",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "986202",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/986202",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Elijah Onyeuche Ujunwa",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1396322",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1396322",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Kelechi Onwe",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1287402",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1287402",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Rasheed Owolabi",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1447995",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447995",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Aderemi Adeoye",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1502158",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1502158",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Moses Ali",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1502159",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1502159",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Dennis Mse",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1102009",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1102009",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "David Bethel Fred",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1129674",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1129674",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Abayomi Ayodeji",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1502160",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1502160",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Tomisin Adebayo",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1447997",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447997",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "James Namapele",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1512569",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1512569",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Maliq Musa",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1370225",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1370225",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Tomiwa Awojobi",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1502336",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1502336",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ayomide Cole",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1287409",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1287409",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Moses Bada",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1504086",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1504086",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Farouk Salami",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1434388",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1434388",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Samuel Ezekiel",
+   "club": "Ikorodu City FC",
+   "clubId": "105792",
+   "playerId": "1321736",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1321736",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Ibrahim Pius",
+   "club": "Doma United",
+   "clubId": "102773",
+   "playerId": "680705",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/680705",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "David Idaiye",
+   "club": "Doma United",
+   "clubId": "102773",
+   "playerId": "1466113",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1466113",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Ayiba Edwin",
+   "club": "Doma United",
+   "clubId": "102773",
+   "playerId": "955244",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955244",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Daniel Simon",
+   "club": "Doma United",
+   "clubId": "102773",
+   "playerId": "1381754",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1381754",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Issah Mohammed",
+   "club": "Doma United",
+   "clubId": "102773",
+   "playerId": "1370489",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1370489",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Salomon Chigoziem Ulunwa",
+   "club": "Doma United",
+   "clubId": "102773",
+   "playerId": "996147",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/996147",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Uche Onwuansanya",
+   "club": "Doma United",
+   "clubId": "102773",
+   "playerId": "680744",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/680744",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Michael Adegbite",
+   "club": "Doma United",
+   "clubId": "102773",
+   "playerId": "1506664",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1506664",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Adejunle Mojeed",
+   "club": "Doma United",
+   "clubId": "102773",
+   "playerId": "1504174",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1504174",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Mustapha Lawal",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "985839",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/985839",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Elkanah Godgift",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "683897",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683897",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "David Sholumade",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "985846",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/985846",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Gbolagade Adelowo",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1190240",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190240",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Desmond Ojietefian",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "868432",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/868432",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Mansoor Sale Aliyu",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "769114",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/769114",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Jamiu Amusat",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1448095",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448095",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Issa Yusuf",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1324776",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1324776",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ismail Ghali Falke",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "985854",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/985854",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Justice Apaingolo",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1448094",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448094",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Tunde Azeez",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "768635",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/768635",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Olakunle Akala",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1022810",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1022810",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Stephen Amos",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "853916",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/853916",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Taofeek Otaniyi",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1314152",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1314152",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
+   "name": "Kalu Nweke",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "852904",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/852904",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Olaoke Olajobi",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1448084",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448084",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Abdulaz Dalhatu",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1450622",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1450622",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Johnmark Atule",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1253556",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1253556",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Joshua John",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1104750",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1104750",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Promise Awosanmi",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "986578",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/986578",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Abubakar Taheer",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1300214",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1300214",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Abubakar MK Haruna",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1456347",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1456347",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Lucky Emmanuel",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "739247",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/739247",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Adam Mustapha",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1187393",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1187393",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Sodiq Ibrahim",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1235586",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1235586",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Qamar Adegoke",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "1346135",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1346135",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Alade Muyiwa Balogun",
+   "club": "Shooting Stars Sports Club",
+   "clubId": "5739",
+   "playerId": "855718",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/855718",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Nsikak Samuel Abong",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1447667",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447667",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Joseph Ameh",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1447669",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447669",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ebunobi Onyedika",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1441932",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1441932",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Sunday Adehi",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1447663",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447663",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Peter Ikechukwu",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1447670",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447670",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Michael Akano",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1447668",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447668",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ebuka Okoro",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "992523",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/992523",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ebetomame Oghenetega",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "709284",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/709284",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Onyedika Onuorah",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1447666",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447666",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Jude Ebhohon",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1173075",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1173075",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Chinonso Romanus",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1439605",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1439605",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Uchechukwu Onuoha",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1504479",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1504479",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Deruo China Wisdom",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1238060",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1238060",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Umoh Hogan Ukpa",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1504172",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1504172",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Mmesoma Nnorom",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1483902",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1483902",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Victor Ikechukwu",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1456329",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1456329",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Christogonus Ibe",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1528983",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1528983",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Adamu Mohammad",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1502506",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1502506",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Alex Sunday Amaefula",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1445417",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1445417",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Christian Chidera Oparaocha",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1242955",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1242955",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Benjamin Onyedikachi",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1468509",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1468509",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Stanley Nnanna Otu",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "693648",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/693648",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Chijioke Ahiaeke",
+   "club": "Kun Khalifat Football Club",
+   "clubId": "132454",
+   "playerId": "1470539",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1470539",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Jerry Isaac",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "679457",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/679457",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Alladum Kolimba",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "855671",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/855671",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Derrick Julu",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "958386",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/958386",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Sunday Akinmoladun",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "673102",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/673102",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Abdulazeez Yusuf",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "1322939",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1322939",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Lawrence Edward",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "1011192",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1011192",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Mohammed Aliyu",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "184930",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/184930",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "David Bukar Damboama",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "1327912",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1327912",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ibrahim Abubakar",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "647959",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/647959",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Musa Afeez",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "852909",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/852909",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Usman Audu",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "1474874",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1474874",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Sadeeq Abubakar",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "1502221",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1502221",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Babatunde Akaje Hannafi",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "1509977",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1509977",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ifeanyi Okoye",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "992294",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/992294",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Godfrey Joseph",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "1480119",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1480119",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "John Zakka",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "1459811",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1459811",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Rickson Theophilus Mendos",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "1321698",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1321698",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Sadiq Auwal",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "1319132",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1319132",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ismail Sarki",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "679401",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/679401",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Idris Ajiya",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "1369155",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1369155",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Musa Bashar",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "1503990",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1503990",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Bashiru Usman",
+   "club": "Niger Tornadoes",
+   "clubId": "17025",
+   "playerId": "867917",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/867917",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Okiemute Odah",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "503352",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/503352",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "John Amah",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1101329",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1101329",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Michael George",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "674819",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/674819",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Domnan Panse",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1274027",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1274027",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Otakho Alex Aghahowa",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "638974",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/638974",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Iwueke Obiuto",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1209348",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1209348",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Godspower Akekoromowei",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1448596",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448596",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ikouwem Utin",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "647947",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/647947",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Mustapha Abdullahi",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "364291",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/364291",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Jonathan Davou",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1448444",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448444",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Paul Odeh",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "986218",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/986218",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Andrew Majalisa",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1100619",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1100619",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Yahaya Ibrahim",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1315221",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1315221",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Umar Ahmed",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1111007",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1111007",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Sabbath Mancha",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1200408",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1200408",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Thankgod Ikeagwu",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "564389",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/564389",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Jimmy Ambrose",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "568794",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/568794",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Gift Osadebe",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1345740",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1345740",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Jonathan Okechukwu",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1441939",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1441939",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Mafeng Pam",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1099225",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1099225",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Victor Dawa",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "576966",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/576966",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Chukwuma Akabueze",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "62038",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/62038",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Kehinde Lawal",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1190306",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190306",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Magbisa Wisdom",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "955273",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955273",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Silas Nenrot",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "743027",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/743027",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Gideon Monday",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1018284",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1018284",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Paul Samson Alo",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "748322",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/748322",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
+   "name": "Yusuf Abdullahi",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1200345",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1200345",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Isaiah Daniel",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1506434",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1506434",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Eyong Nneyi Ofem",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1190308",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190308",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Samuel Ayanrinde",
+   "club": "Plateau United FC",
+   "clubId": "5069",
+   "playerId": "1105803",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1105803",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Suleiman Hussain",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "1503878",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1503878",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Daniel Godwin",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "1463114",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1463114",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Habibu Yakubu",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "733611",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/733611",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ibrahim Inuwa",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "1202843",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1202843",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Abdulrahman Olanrewaju Ayinla",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "743046",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/743046",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Muhammed Kabiru",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "420510",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/420510",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Sani Faisal",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "312759",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/312759",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Saifullahi Yusuf",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "1100618",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1100618",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Kabiru Tijjani",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "857218",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/857218",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Isah Aliyu Ndala",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "672500",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672500",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Zilkifilu Rabiu",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "672295",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672295",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Auwalu Naziru",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "865412",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/865412",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Salisu Ibrahim",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "1031556",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1031556",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Mustapha Jibrin",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "851509",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/851509",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Mustapha Salisu",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "678579",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/678579",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Jamilu Yusuf",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "1474873",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1474873",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Chiedozie Okorie",
+   "club": "Rancher's Bees FC",
+   "clubId": "18352",
+   "playerId": "1196699",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1196699",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ebenezar Harcourt",
+   "club": "Sporting Lagos FC",
+   "clubId": "105908",
+   "playerId": "1403831",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1403831",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Odinaka Okoro",
+   "club": "Sporting Lagos FC",
+   "clubId": "105908",
+   "playerId": "1200095",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1200095",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Isaac Annor",
+   "club": "Sporting Lagos FC",
+   "clubId": "105908",
+   "playerId": "1190764",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190764",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Tamuno Kalio",
+   "club": "Sporting Lagos FC",
+   "clubId": "105908",
+   "playerId": "1512570",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1512570",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Hadi Haruna",
+   "club": "Sporting Lagos FC",
+   "clubId": "105908",
+   "playerId": "987451",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/987451",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
+   "name": "Valentine Ugwu",
+   "club": "Sporting Lagos FC",
+   "clubId": "105908",
+   "playerId": "1512597",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1512597",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Taiwo Alao",
+   "club": "Sporting Lagos FC",
+   "clubId": "105908",
+   "playerId": "1447996",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447996",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Chinedu Sunday",
+   "club": "Sporting Lagos FC",
+   "clubId": "105908",
+   "playerId": "1446085",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1446085",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Daniel Aboh",
+   "club": "Sporting Lagos FC",
+   "clubId": "105908",
+   "playerId": "1469405",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1469405",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Badmus Nurudeen",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1103241",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1103241",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Suraj Ayeleso",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "678176",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/678176",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Jamiu Suleiman",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1369658",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1369658",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Olaniyi Saheed",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1315218",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1315218",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Abubakar Aliyu",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1457252",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1457252",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Jaguar Uche Ogbonnaya",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1448007",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448007",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Prince Dewan",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1235578",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1235578",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Nnamdi Anthony",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1103242",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1103242",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Gabriel Jeremiah Abutu",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1515827",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1515827",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Obed Ponkap",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1448369",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448369",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Akeem Akanni",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1151603",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1151603",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Philip Ozor",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "686213",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/686213",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Mohammed Alao",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1127928",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1127928",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Alege Mahee Mohammed",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1447195",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1447195",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Toyeeb Gidado",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1287406",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1287406",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Adeshina Gata",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "647946",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/647946",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Benjamin Jack",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1369152",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1369152",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Emmanuel Okon",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1235610",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1235610",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Abdulsalam Abdulsalam",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "740008",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/740008",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Jerry Alex",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1013468",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1013468",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Tosin Olawale",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1198488",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1198488",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Moses Nyebe",
+   "club": "Kwara United FC",
+   "clubId": "17004",
+   "playerId": "1448406",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448406",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Bamidele Adeniyi",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "851808",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/851808",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Miracle Ukadike",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1373599",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1373599",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Chison Ogbun",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1448426",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448426",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Christian Molokwu",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "767544",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/767544",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Ejike Uzoechi",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "903860",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/903860",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Samuel Okon",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "295348",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/295348",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Olayemi Ayinla",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1509984",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1509984",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "David Joseph",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1448424",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448424",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Amatesiro Shemayi",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1448431",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448431",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Innocent Orukpe",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1104879",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1104879",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Sani Ibrahim",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1448347",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448347",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Juwon Olufemi",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1528982",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1528982",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Yusuf Omotayo",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "769364",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/769364",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Oraro Apini",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1509987",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1509987",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Jesukobiru Okotie",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "800574",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/800574",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Othuke Egbo",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1065521",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1065521",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Abdulateef Yusuff",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1459887",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1459887",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Igbunu Evwierhurhoma",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1448429",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448429",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Chisom Orji",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "947640",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/947640",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Godstime Edewor",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1456493",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1456493",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Peter Ita",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1508582",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1508582",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Israel Oladeji",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1448432",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448432",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Emmanuel Aribogha",
+   "club": "Warri Wolves FC",
+   "clubId": "23106",
+   "playerId": "1509986",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1509986",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Ali Ishaku",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "746651",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/746651",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Johnson Nmecha",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1190287",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190287",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Somiari Alalibo",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "741714",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/741714",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Emmanuel Ogbuagu",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "772405",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/772405",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Kelvin Ihunwo",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1379528",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1379528",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Israel Joseph",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1459794",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1459794",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Faiz Jibrin",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1200430",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1200430",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Chimezie Njoku",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "867425",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/867425",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Effimi Nsi Edim",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "751850",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/751850",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Osimaga Duke",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "741709",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/741709",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Innocent Godwin",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1317825",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1317825",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Emmanuel Nnaji",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1314155",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1314155",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Shedrack Asiegbu",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "672587",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672587",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Seyi Oguntayo",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1190239",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1190239",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Michael Nelson",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1370333",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1370333",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Austin Osayande",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "867421",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/867421",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Daniel Eni",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1427227",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1427227",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Idris Alonge",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1512596",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1512596",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Ibrahim Abdullahi",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1137424",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1137424",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Yinka Odunlami",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1512595",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1512595",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Jonah James",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "985827",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/985827",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Chidiebere Nnachi",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1192260",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1192260",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Omoge Ebenezer Sogo",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1515794",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1515794",
+   "value": 10000,
+   "raw": "€10.0K"
+  },
+  {
+   "name": "Chukwuemeka Obioma",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "741645",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/741645",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Ettah Ikoi",
+   "club": "Abia Warriors FC",
+   "clubId": "43417",
+   "playerId": "1506662",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1506662",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Favour Bala",
+   "club": "Inter Lagos Football Club",
+   "clubId": "114695",
+   "playerId": "1456303",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1456303",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Tejiri Emonena",
+   "club": "Inter Lagos Football Club",
+   "clubId": "114695",
+   "playerId": "1448425",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1448425",
+   "value": 75000,
+   "raw": "€75.0K"
+  }
+ ]
 }

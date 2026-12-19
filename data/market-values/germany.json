@@ -24,6 +24,15 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Sven Ulreich",
+   "club": "FC Bayern Munich",
+   "clubId": "27",
+   "playerId": "40680",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/40680",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Dayot Upamecano",
    "club": "FC Bayern Munich",
    "clubId": "27",
@@ -240,6 +249,33 @@
    "raw": "€40.00M"
   },
   {
+   "name": "Alexander Meyer",
+   "club": "Borussia Dortmund",
+   "clubId": "16",
+   "playerId": "76158",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/76158",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Patrick Drewes",
+   "club": "Borussia Dortmund",
+   "clubId": "16",
+   "playerId": "94192",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/94192",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Silas Ostrzinski",
+   "club": "Borussia Dortmund",
+   "clubId": "16",
+   "playerId": "684116",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/684116",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Nico Schlotterbeck",
    "club": "Borussia Dortmund",
    "clubId": "16",
@@ -328,6 +364,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/370789",
    "value": 22000000,
    "raw": "€22.00M"
+  },
+  {
+   "name": "Mussa Kaba",
+   "club": "Borussia Dortmund",
+   "clubId": "16",
+   "playerId": "1141179",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1141179",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Felix Nmecha",
@@ -472,6 +517,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/125714",
    "value": 4000000,
    "raw": "€4.00M"
+  },
+  {
+   "name": "Janis Blaswich",
+   "club": "Bayer 04 Leverkusen",
+   "clubId": "15",
+   "playerId": "81173",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/81173",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Niklas Lomb",
+   "club": "Bayer 04 Leverkusen",
+   "clubId": "15",
+   "playerId": "85543",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/85543",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
    "name": "Jarell Quansah",
@@ -717,6 +780,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Jannik Huth",
+   "club": "SC Freiburg",
+   "clubId": "60",
+   "playerId": "160954",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/160954",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Philipp Lienhart",
    "club": "SC Freiburg",
    "clubId": "60",
@@ -751,6 +823,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/124502",
    "value": 4000000,
    "raw": "€4.00M"
+  },
+  {
+   "name": "Anthony Jung",
+   "club": "SC Freiburg",
+   "clubId": "60",
+   "playerId": "58995",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/58995",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Jordy Makengo",
@@ -834,6 +915,15 @@
    "raw": "€9.00M"
   },
   {
+   "name": "Rouven Tarnutzer",
+   "club": "SC Freiburg",
+   "clubId": "60",
+   "playerId": "1159439",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1159439",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Derry Scherhant",
    "club": "SC Freiburg",
    "clubId": "60",
@@ -850,6 +940,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/185077",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Florent Muslija",
+   "club": "SC Freiburg",
+   "clubId": "60",
+   "playerId": "337036",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/337036",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Niklas Beste",
@@ -913,6 +1012,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/486046",
    "value": 15000000,
    "raw": "€15.00M"
+  },
+  {
+   "name": "Ørjan Nyland",
+   "club": "RB Leipzig",
+   "clubId": "23826",
+   "playerId": "73517",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/73517",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Leopold Zingerle",
+   "club": "RB Leipzig",
+   "clubId": "23826",
+   "playerId": "160971",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/160971",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Castello Lukeba",
@@ -1059,6 +1176,15 @@
    "raw": "€9.00M"
   },
   {
+   "name": "Viggo Gebel",
+   "club": "RB Leipzig",
+   "clubId": "23826",
+   "playerId": "1074526",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1074526",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
    "name": "Antonio Nusa",
    "club": "RB Leipzig",
    "clubId": "23826",
@@ -1149,6 +1275,24 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Amil Šiljević",
+   "club": "Eintracht Frankfurt",
+   "clubId": "24",
+   "playerId": "1079622",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1079622",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Jens Grahl",
+   "club": "Eintracht Frankfurt",
+   "clubId": "24",
+   "playerId": "40034",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/40034",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Nnamdi Collins",
    "club": "Eintracht Frankfurt",
    "clubId": "24",
@@ -1210,6 +1354,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/744857",
    "value": 10000000,
    "raw": "€10.00M"
+  },
+  {
+   "name": "Timothy Chandler",
+   "club": "Eintracht Frankfurt",
+   "clubId": "24",
+   "playerId": "49723",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/49723",
+   "value": 350000,
+   "raw": "€350.0K"
   },
   {
    "name": "Raphael Onyedika",
@@ -1338,6 +1491,15 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Jessic Ngankam",
+   "club": "Eintracht Frankfurt",
+   "clubId": "24",
+   "playerId": "448177",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/448177",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Karl Hein",
    "club": "SV Werder Bremen",
    "clubId": "86",
@@ -1354,6 +1516,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/186374",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Markus Kolke",
+   "club": "SV Werder Bremen",
+   "clubId": "86",
+   "playerId": "99451",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/99451",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Stefan Smarkalev",
+   "club": "SV Werder Bremen",
+   "clubId": "86",
+   "playerId": "1025989",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1025989",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
    "name": "Marco Friedl",
@@ -1608,6 +1788,24 @@
    "raw": "€3.50M"
   },
   {
+   "name": "Tim Boss",
+   "club": "SV 07 Elversberg",
+   "clubId": "64",
+   "playerId": "85534",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/85534",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Frank Lehmann",
+   "club": "SV 07 Elversberg",
+   "clubId": "64",
+   "playerId": "44536",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/44536",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Lukas Pinckert",
    "club": "SV 07 Elversberg",
    "clubId": "64",
@@ -1624,6 +1822,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/440386",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Florian Le Joncour",
+   "club": "SV 07 Elversberg",
+   "clubId": "64",
+   "playerId": "352332",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/352332",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Luis Seifert",
+   "club": "SV 07 Elversberg",
+   "clubId": "64",
+   "playerId": "806007",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/806007",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Lasse Günther",
@@ -1653,6 +1869,15 @@
    "raw": "€2.20M"
   },
   {
+   "name": "Jan Gyamerah",
+   "club": "SV 07 Elversberg",
+   "clubId": "64",
+   "playerId": "192840",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/192840",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
    "name": "Felix Keidel",
    "club": "SV 07 Elversberg",
    "clubId": "64",
@@ -1669,6 +1894,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/532169",
    "value": 5000000,
    "raw": "€5.00M"
+  },
+  {
+   "name": "Amara Condé",
+   "club": "SV 07 Elversberg",
+   "clubId": "64",
+   "playerId": "207580",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/207580",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Frederik Schmahl",
+   "club": "SV 07 Elversberg",
+   "clubId": "64",
+   "playerId": "604756",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/604756",
+   "value": 900000,
+   "raw": "€900.0K"
   },
   {
    "name": "Francis Onyeka",
@@ -1725,6 +1968,15 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Raif Adam",
+   "club": "SV 07 Elversberg",
+   "clubId": "64",
+   "playerId": "910538",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/910538",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "David Mokwa",
    "club": "SV 07 Elversberg",
    "clubId": "64",
@@ -1743,6 +1995,24 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Luca Pfeiffer",
+   "club": "SV 07 Elversberg",
+   "clubId": "64",
+   "playerId": "232463",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/232463",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Luca Schnellbacher",
+   "club": "SV 07 Elversberg",
+   "clubId": "64",
+   "playerId": "229991",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/229991",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Finn Dahmen",
    "club": "FC Augsburg",
    "clubId": "167",
@@ -1759,6 +2029,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/610190",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Tom Wisbereit",
+   "club": "FC Augsburg",
+   "clubId": "167",
+   "playerId": "954082",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/954082",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Chrislain Matsima",
@@ -1851,6 +2130,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Tim Breithaupt",
+   "club": "FC Augsburg",
+   "clubId": "167",
+   "playerId": "569457",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/569457",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
    "name": "Fabian Rieder",
    "club": "FC Augsburg",
    "clubId": "167",
@@ -1932,6 +2220,15 @@
    "raw": "€8.00M"
   },
   {
+   "name": "Faik Sakar",
+   "club": "FC Augsburg",
+   "clubId": "167",
+   "playerId": "1132292",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1132292",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Rodrigo Ribeiro",
    "club": "FC Augsburg",
    "clubId": "167",
@@ -1959,6 +2256,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Steve Mounié",
+   "club": "FC Augsburg",
+   "clubId": "167",
+   "playerId": "238639",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/238639",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Dennis Seimen",
    "club": "VfB Stuttgart",
    "clubId": "79",
@@ -1975,6 +2281,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/187624",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Marius Funk",
+   "club": "VfB Stuttgart",
+   "clubId": "79",
+   "playerId": "170517",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/170517",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Stefan Drljaca",
+   "club": "VfB Stuttgart",
+   "clubId": "79",
+   "playerId": "388067",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/388067",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
    "name": "Finn Jeltsch",
@@ -2112,6 +2436,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Ertugrul Yigit",
+   "club": "VfB Stuttgart",
+   "clubId": "79",
+   "playerId": "1297520",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1297520",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
    "name": "Bilal El Khannouss",
    "club": "VfB Stuttgart",
    "clubId": "79",
@@ -2211,6 +2544,33 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Ron-Robert Zieler",
+   "club": "1.FC Köln",
+   "clubId": "3",
+   "playerId": "21327",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/21327",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Martin James",
+   "club": "1.FC Köln",
+   "clubId": "3",
+   "playerId": "1077676",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1077676",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Matthias Köbbing",
+   "club": "1.FC Köln",
+   "clubId": "3",
+   "playerId": "227089",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/227089",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Jahmai Simpson-Pusey",
    "club": "1.FC Köln",
    "clubId": "3",
@@ -2245,6 +2605,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/322517",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Timo Hübers",
+   "club": "1.FC Köln",
+   "clubId": "3",
+   "playerId": "236981",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/236981",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Borna Sosa",
@@ -2317,6 +2686,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/579565",
    "value": 8000000,
    "raw": "€8.00M"
+  },
+  {
+   "name": "Gil Neves",
+   "club": "1.FC Köln",
+   "clubId": "3",
+   "playerId": "1073474",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1073474",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Said El Mala",
@@ -2409,6 +2787,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Imad Rondić",
+   "club": "1.FC Köln",
+   "clubId": "3",
+   "playerId": "464154",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/464154",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
    "name": "Robin Zentner",
    "club": "1.FSV Mainz 05",
    "clubId": "39",
@@ -2416,6 +2803,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/160963",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Alexander Schwolow",
+   "club": "1.FSV Mainz 05",
+   "clubId": "39",
+   "playerId": "93763",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/93763",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Maximilian Kinzig",
+   "club": "1.FSV Mainz 05",
+   "clubId": "39",
+   "playerId": "817521",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/817521",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
    "name": "Kacper Potulski",
@@ -2463,6 +2868,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Stefan Bell",
+   "club": "1.FSV Mainz 05",
+   "clubId": "39",
+   "playerId": "82350",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/82350",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Phillipp Mwene",
    "club": "1.FSV Mainz 05",
    "clubId": "39",
@@ -2488,6 +2902,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/453016",
    "value": 7000000,
    "raw": "€7.00M"
+  },
+  {
+   "name": "Silvan Widmer",
+   "club": "1.FSV Mainz 05",
+   "clubId": "39",
+   "playerId": "168989",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/168989",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Kaishu Sano",
@@ -2607,6 +3030,15 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Alynho Haidara",
+   "club": "1.FSV Mainz 05",
+   "clubId": "39",
+   "playerId": "1392952",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1392952",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Oliver Baumann",
    "club": "TSG 1899 Hoffenheim",
    "clubId": "533",
@@ -2614,6 +3046,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/55089",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Luca Philipp",
+   "club": "TSG 1899 Hoffenheim",
+   "clubId": "533",
+   "playerId": "432671",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432671",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
+   "name": "Lúkas Petersson",
+   "club": "TSG 1899 Hoffenheim",
+   "clubId": "533",
+   "playerId": "718460",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/718460",
+   "value": 600000,
+   "raw": "€600.0K"
   },
   {
    "name": "Albian Hajdari",
@@ -2850,6 +3300,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Fernando Dickes",
+   "club": "Hamburger SV",
+   "clubId": "41",
+   "playerId": "1048715",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1048715",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Nicolás Capaldo",
    "club": "Hamburger SV",
    "clubId": "41",
@@ -2902,6 +3361,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1281391",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Mario Vušković",
+   "club": "Hamburger SV",
+   "clubId": "41",
+   "playerId": "432757",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432757",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "David Møller Wolfe",
@@ -3075,6 +3543,24 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Markus Schubert",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "296741",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/296741",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Florian Pruhs",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "930013",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/930013",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Mattes Hansen",
    "club": "SC Paderborn 07",
    "clubId": "127",
@@ -3111,6 +3597,42 @@
    "raw": "€1.80M"
   },
   {
+   "name": "Jonah Sticker",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "698843",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/698843",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
+   "name": "Marcel Hoffmeier",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "570152",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/570152",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Nyamekye Awortwie-Grant",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "521331",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/521331",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Tristan Zobel",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "798091",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/798091",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
    "name": "Santiago Castañeda",
    "club": "SC Paderborn 07",
    "clubId": "127",
@@ -3136,6 +3658,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/717465",
    "value": 4000000,
    "raw": "€4.00M"
+  },
+  {
+   "name": "Luka Đurić",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "685484",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/685484",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Sebastian Klaas",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "378424",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/378424",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Timur Gayret",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "421323",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/421323",
+   "value": 450000,
+   "raw": "€450.0K"
   },
   {
    "name": "Laurin Curda",
@@ -3174,6 +3723,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Niklas Mohr",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "949389",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/949389",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Deniz Zeitler",
    "club": "SC Paderborn 07",
    "clubId": "127",
@@ -3201,6 +3759,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Albert Millgramm",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "814986",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/814986",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Rayan Philippe",
    "club": "SC Paderborn 07",
    "clubId": "127",
@@ -3208,6 +3775,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/694507",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Sven Michel",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "186988",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/186988",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Stefano Marino",
@@ -3237,6 +3813,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Lasse Eickel",
+   "club": "SC Paderborn 07",
+   "clubId": "127",
+   "playerId": "1299403",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1299403",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Loris Karius",
    "club": "FC Schalke 04",
    "clubId": "33",
@@ -3244,6 +3829,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/85864",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Kevin Müller",
+   "club": "FC Schalke 04",
+   "clubId": "33",
+   "playerId": "43824",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/43824",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Johannes Siebeking",
+   "club": "FC Schalke 04",
+   "clubId": "33",
+   "playerId": "1047294",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1047294",
+   "value": 125000,
+   "raw": "€125.0K"
   },
   {
    "name": "Mertcan Ayhan",
@@ -3309,6 +3912,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Adrian Gantenbein",
+   "club": "FC Schalke 04",
+   "clubId": "33",
+   "playerId": "410870",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/410870",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
    "name": "Satoshi Tanaka",
    "club": "FC Schalke 04",
    "clubId": "33",
@@ -3336,6 +3948,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Luca Vozar",
+   "club": "FC Schalke 04",
+   "clubId": "33",
+   "playerId": "1162413",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1162413",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Soufiane El-Faouzi",
    "club": "FC Schalke 04",
    "clubId": "33",
@@ -3343,6 +3964,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/697740",
    "value": 12000000,
    "raw": "€12.00M"
+  },
+  {
+   "name": "Janik Bachmann",
+   "club": "FC Schalke 04",
+   "clubId": "33",
+   "playerId": "327862",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/327862",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Junior Dina Ebimbe",
@@ -3370,6 +4000,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/119557",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Finn Porath",
+   "club": "FC Schalke 04",
+   "clubId": "33",
+   "playerId": "241307",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/241307",
+   "value": 600000,
+   "raw": "€600.0K"
   },
   {
    "name": "Moussa Sylla",
@@ -3408,6 +4047,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Bryan Lasme",
+   "club": "FC Schalke 04",
+   "clubId": "33",
+   "playerId": "477109",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/477109",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Emil Højlund",
+   "club": "FC Schalke 04",
+   "clubId": "33",
+   "playerId": "802560",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/802560",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Frederik Rønnow",
    "club": "1.FC Union Berlin",
    "clubId": "89",
@@ -3415,6 +4072,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/107775",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Matheo Raab",
+   "club": "1.FC Union Berlin",
+   "clubId": "89",
+   "playerId": "386685",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/386685",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Carl Klaus",
+   "club": "1.FC Union Berlin",
+   "clubId": "89",
+   "playerId": "161057",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/161057",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Leopold Querfeld",
@@ -3480,6 +4155,15 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Andrik Markgraf",
+   "club": "1.FC Union Berlin",
+   "clubId": "89",
+   "playerId": "1027870",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1027870",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Josip Juranović",
    "club": "1.FC Union Berlin",
    "clubId": "89",
@@ -3487,6 +4171,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/362977",
    "value": 1800000,
    "raw": "€1.80M"
+  },
+  {
+   "name": "Christopher Trimmel",
+   "club": "1.FC Union Berlin",
+   "clubId": "89",
+   "playerId": "75921",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/75921",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Aljoscha Kemlein",
@@ -3579,6 +4272,15 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Julien Friedrich",
+   "club": "1.FC Union Berlin",
+   "clubId": "89",
+   "playerId": "1033581",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1033581",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
    "name": "Andrej Ilić",
    "club": "1.FC Union Berlin",
    "clubId": "89",
@@ -3640,6 +4342,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/284270",
    "value": 6000000,
    "raw": "€6.00M"
+  },
+  {
+   "name": "Jan Olschowsky",
+   "club": "Borussia Mönchengladbach",
+   "clubId": "18",
+   "playerId": "455922",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/455922",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Daniel Batz",
+   "club": "Borussia Mönchengladbach",
+   "clubId": "18",
+   "playerId": "90317",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/90317",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Tobias Sippel",
+   "club": "Borussia Mönchengladbach",
+   "clubId": "18",
+   "playerId": "31653",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/31653",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Fabio Chiarodia",

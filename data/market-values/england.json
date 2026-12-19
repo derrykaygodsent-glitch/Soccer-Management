@@ -258,6 +258,15 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Harvey Davies",
+   "club": "Liverpool FC",
+   "clubId": "31",
+   "playerId": "706815",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/706815",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Jérémy Jacquet",
    "club": "Liverpool FC",
    "clubId": "31",
@@ -483,6 +492,15 @@
    "raw": "€15.00M"
   },
   {
+   "name": "Jayden Danns",
+   "club": "Liverpool FC",
+   "clubId": "31",
+   "playerId": "939290",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/939290",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Gianluigi Donnarumma",
    "club": "Manchester City",
    "clubId": "281",
@@ -499,6 +517,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/229604",
    "value": 3500000,
    "raw": "€3.50M"
+  },
+  {
+   "name": "Marcus Bettinelli",
+   "club": "Manchester City",
+   "clubId": "281",
+   "playerId": "116648",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/116648",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Marc Guéhi",
@@ -715,6 +742,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/565093",
    "value": 45000000,
    "raw": "€45.00M"
+  },
+  {
+   "name": "Tom McGill",
+   "club": "Brighton & Hove Albion",
+   "clubId": "1237",
+   "playerId": "406556",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/406556",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Jason Steele",
+   "club": "Brighton & Hove Albion",
+   "clubId": "1237",
+   "playerId": "73564",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/73564",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Luka Vušković",
@@ -978,6 +1023,15 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Ellery Balcombe",
+   "club": "Brentford FC",
+   "clubId": "1148",
+   "playerId": "456292",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/456292",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Sepp van den Berg",
    "club": "Brentford FC",
    "clubId": "1148",
@@ -1230,6 +1284,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Dillon Phillips",
+   "club": "Hull City",
+   "clubId": "3008",
+   "playerId": "308431",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/308431",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Nobel Mendy",
    "club": "Hull City",
    "clubId": "3008",
@@ -1410,6 +1473,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Kieran Dowell",
+   "club": "Hull City",
+   "clubId": "3008",
+   "playerId": "258916",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/258916",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Sorba Thomas",
    "club": "Hull City",
    "clubId": "3008",
@@ -1507,6 +1579,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/196813",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Alex Cairns",
+   "club": "Leeds United",
+   "clubId": "399",
+   "playerId": "194386",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/194386",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Tarik Muharemović",
@@ -1723,6 +1804,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/656316",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Teddy Sharman-Lowe",
+   "club": "Chelsea FC",
+   "clubId": "631",
+   "playerId": "731466",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/731466",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Maxence Lacroix",
@@ -1957,6 +2047,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/124884",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "James Wright",
+   "club": "Aston Villa",
+   "clubId": "405",
+   "playerId": "712181",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/712181",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Taylor Harwood-Bellis",
@@ -2211,6 +2310,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Mark Gillespie",
+   "club": "Newcastle United",
+   "clubId": "762",
+   "playerId": "142389",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/142389",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Malick Thiaw",
    "club": "Newcastle United",
    "clubId": "762",
@@ -2418,6 +2526,15 @@
    "raw": "€7.00M"
   },
   {
+   "name": "Fraser Forster",
+   "club": "AFC Bournemouth",
+   "clubId": "989",
+   "playerId": "52570",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/52570",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "James Hill",
    "club": "AFC Bournemouth",
    "clubId": "989",
@@ -2497,6 +2614,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/471690",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Adam Smith",
+   "club": "AFC Bournemouth",
+   "clubId": "989",
+   "playerId": "61841",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/61841",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Tyler Adams",
@@ -2641,6 +2767,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/725912",
    "value": 27000000,
    "raw": "€27.00M"
+  },
+  {
+   "name": "Brandon Austin",
+   "club": "Tottenham Hotspur",
+   "clubId": "148",
+   "playerId": "428016",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/428016",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Martin Dúbravka",
+   "club": "Tottenham Hotspur",
+   "clubId": "148",
+   "playerId": "74960",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/74960",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Jan Paul van Hecke",
@@ -2895,6 +3039,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Tom King",
+   "club": "Everton FC",
+   "clubId": "29",
+   "playerId": "215810",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/215810",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Jarrad Branthwaite",
    "club": "Everton FC",
    "clubId": "29",
@@ -3082,6 +3235,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/432914",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Steven Benda",
+   "club": "Nottingham Forest",
+   "clubId": "703",
+   "playerId": "381469",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/381469",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Murillo",
@@ -3282,6 +3444,24 @@
    "raw": "€24.00M"
   },
   {
+   "name": "Dan Bentley",
+   "club": "Coventry City",
+   "clubId": "990",
+   "playerId": "136401",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/136401",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Ben Wilson",
+   "club": "Coventry City",
+   "clubId": "990",
+   "playerId": "121352",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/121352",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Bobby Thomas",
    "club": "Coventry City",
    "clubId": "990",
@@ -3343,6 +3523,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/258915",
    "value": 12000000,
    "raw": "€12.00M"
+  },
+  {
+   "name": "Jake Bidwell",
+   "club": "Coventry City",
+   "clubId": "990",
+   "playerId": "121250",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/121250",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Milan van Ewijk",
@@ -3516,6 +3705,15 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Benjamin Lecomte",
+   "club": "Fulham FC",
+   "clubId": "931",
+   "playerId": "127181",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/127181",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Calvin Bassey",
    "club": "Fulham FC",
    "clubId": "931",
@@ -3642,6 +3840,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Tom Cairney",
+   "club": "Fulham FC",
+   "clubId": "931",
+   "playerId": "123275",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/123275",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Josh King",
    "club": "Fulham FC",
    "clubId": "931",
@@ -3732,6 +3939,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Simon Moore",
+   "club": "Sunderland AFC",
+   "clubId": "289",
+   "playerId": "123536",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/123536",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
    "name": "Dan Ballard",
    "club": "Sunderland AFC",
    "clubId": "289",
@@ -3766,6 +3982,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/282939",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Aji Alese",
+   "club": "Sunderland AFC",
+   "clubId": "289",
+   "playerId": "502065",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/502065",
+   "value": 700000,
+   "raw": "€700.0K"
   },
   {
    "name": "Dayann Méthalie",
@@ -3973,6 +4198,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/208379",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Alex Palmer",
+   "club": "Ipswich Town",
+   "clubId": "677",
+   "playerId": "245625",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/245625",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "David Button",
+   "club": "Ipswich Town",
+   "clubId": "677",
+   "playerId": "61814",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/61814",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Dara O'Shea",
@@ -4198,6 +4441,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/503883",
    "value": 30000000,
    "raw": "€30.00M"
+  },
+  {
+   "name": "Karl Darlow",
+   "club": "Manchester United",
+   "clubId": "985",
+   "playerId": "99397",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/99397",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Tom Heaton",
+   "club": "Manchester United",
+   "clubId": "985",
+   "playerId": "34130",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/34130",
+   "value": 75000,
+   "raw": "€75.0K"
   },
   {
    "name": "Leny Yoro",
@@ -4441,6 +4702,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/296802",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Remi Matthews",
+   "club": "Crystal Palace",
+   "clubId": "873",
+   "playerId": "196722",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/196722",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Honest Ahanor",

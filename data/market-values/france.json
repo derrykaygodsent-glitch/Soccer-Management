@@ -24,6 +24,15 @@
    "raw": "€18.00M"
   },
   {
+   "name": "Alessandro Longoni",
+   "club": "Paris Saint-Germain",
+   "clubId": "583",
+   "playerId": "1074986",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1074986",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Willian Pacho",
    "club": "Paris Saint-Germain",
    "clubId": "583",
@@ -231,6 +240,24 @@
    "raw": "€4.00M"
   },
   {
+   "name": "Théo Vermot",
+   "club": "Olympique Marseille",
+   "clubId": "244",
+   "playerId": "620912",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/620912",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Ibrahim Gomis",
+   "club": "Olympique Marseille",
+   "clubId": "244",
+   "playerId": "1133430",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1133430",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Nayef Aguerd",
    "club": "Olympique Marseille",
    "clubId": "244",
@@ -283,6 +310,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/192616",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Alexi Koum",
+   "club": "Olympique Marseille",
+   "clubId": "244",
+   "playerId": "955449",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955449",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Timothy Weah",
@@ -474,6 +510,15 @@
    "raw": "€7.00M"
   },
   {
+   "name": "Yoan Koré",
+   "club": "Paris FC",
+   "clubId": "10004",
+   "playerId": "914539",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/914539",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Nhoa Sangui",
    "club": "Paris FC",
    "clubId": "10004",
@@ -654,6 +699,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Justin Bengui",
+   "club": "Olympique Lyon",
+   "clubId": "1041",
+   "playerId": "802986",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/802986",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Moussa Niakhaté",
    "club": "Olympique Lyon",
    "clubId": "1041",
@@ -760,6 +814,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/670096",
    "value": 12000000,
    "raw": "€12.00M"
+  },
+  {
+   "name": "Paul Akouokou",
+   "club": "Olympique Lyon",
+   "clubId": "1041",
+   "playerId": "429901",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/429901",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Mads Bidstrup",
@@ -888,6 +951,15 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Jules Stawiecki",
+   "club": "AS Monaco",
+   "clubId": "162",
+   "playerId": "1075582",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1075582",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Sadibou Sané",
    "club": "AS Monaco",
    "clubId": "162",
@@ -922,6 +994,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/175722",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Samuel Nibombe",
+   "club": "AS Monaco",
+   "clubId": "162",
+   "playerId": "981700",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/981700",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Nazinho",
@@ -1104,6 +1185,15 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Nicolas Lemaître",
+   "club": "Stade Rennais FC",
+   "clubId": "273",
+   "playerId": "373939",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/373939",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Charlie Cresswell",
    "club": "Stade Rennais FC",
    "clubId": "273",
@@ -1230,6 +1320,24 @@
    "raw": "€15.00M"
   },
   {
+   "name": "Henrick Do Marcolino",
+   "club": "Stade Rennais FC",
+   "clubId": "273",
+   "playerId": "1170001",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1170001",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Ayanda Sishuba",
+   "club": "Stade Rennais FC",
+   "clubId": "273",
+   "playerId": "977877",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/977877",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Issa Soumaré",
    "club": "Stade Rennais FC",
    "clubId": "273",
@@ -1255,6 +1363,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/324811",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Elías Legendre Quiñónez",
+   "club": "Stade Rennais FC",
+   "clubId": "273",
+   "playerId": "1227106",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1227106",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Estéban Lepaul",
@@ -1455,6 +1572,15 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Tiago Morais",
+   "club": "LOSC Lille",
+   "clubId": "1082",
+   "playerId": "815652",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/815652",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
    "name": "Dilane Bakwa",
    "club": "LOSC Lille",
    "clubId": "1082",
@@ -1500,6 +1626,15 @@
    "raw": "€15.00M"
   },
   {
+   "name": "Olivier Giroud",
+   "club": "LOSC Lille",
+   "clubId": "1082",
+   "playerId": "82442",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/82442",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Yvon Mvogo",
    "club": "FC Lorient",
    "clubId": "1158",
@@ -1507,6 +1642,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/147051",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Bingourou Kamara",
+   "club": "FC Lorient",
+   "clubId": "1158",
+   "playerId": "333175",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/333175",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Benjamin Leroy",
+   "club": "FC Lorient",
+   "clubId": "1158",
+   "playerId": "124901",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/124901",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Montassar Talbi",
@@ -1653,6 +1806,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Bandiougou Fadiga",
+   "club": "FC Lorient",
+   "clubId": "1158",
+   "playerId": "590914",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/590914",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Isak Jensen",
    "club": "FC Lorient",
    "clubId": "1158",
@@ -1716,6 +1878,24 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Mathieu Patouillet",
+   "club": "Stade Brestois 29",
+   "clubId": "3911",
+   "playerId": "744934",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/744934",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Romain Cagnon",
+   "club": "Stade Brestois 29",
+   "clubId": "3911",
+   "playerId": "272619",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/272619",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Raphaël Le Guen",
    "club": "Stade Brestois 29",
    "clubId": "3911",
@@ -1750,6 +1930,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/805908",
    "value": 8000000,
    "raw": "€8.00M"
+  },
+  {
+   "name": "Justin Bourgault",
+   "club": "Stade Brestois 29",
+   "clubId": "3911",
+   "playerId": "1030153",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1030153",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Luck Zogbé",
@@ -1851,6 +2040,15 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Ibrahim Yayiya Kanté",
+   "club": "Stade Brestois 29",
+   "clubId": "3911",
+   "playerId": "1131159",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1131159",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Djylian N'Guessan",
    "club": "Stade Brestois 29",
    "clubId": "3911",
@@ -1885,6 +2083,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/743515",
    "value": 30000000,
    "raw": "€30.00M"
+  },
+  {
+   "name": "Mathieu Gorgelin",
+   "club": "RC Lens",
+   "clubId": "826",
+   "playerId": "60543",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/60543",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Régis Gurtner",
+   "club": "RC Lens",
+   "clubId": "826",
+   "playerId": "39918",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/39918",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Ismaëlo Ganiou",
@@ -2121,6 +2337,15 @@
    "raw": "€8.00M"
   },
   {
+   "name": "Teddy Boulhendi",
+   "club": "OGC Nice",
+   "clubId": "417",
+   "playerId": "789419",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/789419",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Xavier Mandza",
    "club": "OGC Nice",
    "clubId": "417",
@@ -2202,6 +2427,15 @@
    "raw": "€3.50M"
   },
   {
+   "name": "Hamza Koutoune",
+   "club": "OGC Nice",
+   "clubId": "417",
+   "playerId": "1134250",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1134250",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
    "name": "Djibril Coulibaly",
    "club": "OGC Nice",
    "clubId": "417",
@@ -2265,6 +2499,15 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Issiaga Camara",
+   "club": "OGC Nice",
+   "clubId": "417",
+   "playerId": "1180835",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1180835",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Mohamed Amoura",
    "club": "OGC Nice",
    "clubId": "417",
@@ -2317,6 +2560,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/659542",
    "value": 25000000,
    "raw": "€25.00M"
+  },
+  {
+   "name": "Zoumana Diallo",
+   "club": "OGC Nice",
+   "clubId": "417",
+   "playerId": "1004479",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1004479",
+   "value": 700000,
+   "raw": "€700.0K"
   },
   {
    "name": "Guillaume Restes",
@@ -2544,6 +2796,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Ewan Hatfout",
+   "club": "Le Mans FC",
+   "clubId": "1164",
+   "playerId": "725963",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/725963",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Noa Boissé",
    "club": "Le Mans FC",
    "clubId": "1164",
@@ -2569,6 +2830,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/344382",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Théo Eyoum",
+   "club": "Le Mans FC",
+   "clubId": "1164",
+   "playerId": "801762",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/801762",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Samuel Yohou",
+   "club": "Le Mans FC",
+   "clubId": "1164",
+   "playerId": "386048",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/386048",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Lucas Calodat",
@@ -2607,6 +2886,15 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Djibril Sidibé",
+   "club": "Le Mans FC",
+   "clubId": "1164",
+   "playerId": "161869",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/161869",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
    "name": "Lucas Bretelle",
    "club": "Le Mans FC",
    "clubId": "1164",
@@ -2614,6 +2902,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/941561",
    "value": 3000000,
    "raw": "€3.00M"
+  },
+  {
+   "name": "Alexandre Lauray",
+   "club": "Le Mans FC",
+   "clubId": "1164",
+   "playerId": "666744",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/666744",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Adil Bourabaa",
@@ -2643,6 +2940,42 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Edwin Quarshie",
+   "club": "Le Mans FC",
+   "clubId": "1164",
+   "playerId": "590048",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/590048",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Martin Rossignol",
+   "club": "Le Mans FC",
+   "clubId": "1164",
+   "playerId": "1010671",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1010671",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Erwan Colas",
+   "club": "Le Mans FC",
+   "clubId": "1164",
+   "playerId": "804386",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/804386",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Billal Brahimi",
+   "club": "Le Mans FC",
+   "clubId": "1164",
+   "playerId": "543051",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/543051",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
    "name": "Habib Diallo",
    "club": "Le Mans FC",
    "clubId": "1164",
@@ -2661,6 +2994,33 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Dame Gueye",
+   "club": "Le Mans FC",
+   "clubId": "1164",
+   "playerId": "422711",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/422711",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Antoine Rabillard",
+   "club": "Le Mans FC",
+   "clubId": "1164",
+   "playerId": "146373",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/146373",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "William Harhouz",
+   "club": "Le Mans FC",
+   "clubId": "1164",
+   "playerId": "1029482",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1029482",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Patrick Beach",
    "club": "ESTAC Troyes",
    "clubId": "1095",
@@ -2668,6 +3028,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/983578",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Hillel Konaté",
+   "club": "ESTAC Troyes",
+   "clubId": "1095",
+   "playerId": "170549",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/170549",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Zacharie Boucher",
+   "club": "ESTAC Troyes",
+   "clubId": "1095",
+   "playerId": "111041",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/111041",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Junior Diaz",
@@ -2686,6 +3064,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/487333",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Adrien Monfray",
+   "club": "ESTAC Troyes",
+   "clubId": "1095",
+   "playerId": "281611",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/281611",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Anis Ouzenadji",
@@ -2722,6 +3109,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/536473",
    "value": 1800000,
    "raw": "€1.80M"
+  },
+  {
+   "name": "Noah Donkor",
+   "club": "ESTAC Troyes",
+   "clubId": "1095",
+   "playerId": "1119840",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1119840",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Alexandre Phliponeau",
+   "club": "ESTAC Troyes",
+   "clubId": "1095",
+   "playerId": "585951",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/585951",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Roman Murcy",
+   "club": "ESTAC Troyes",
+   "clubId": "1095",
+   "playerId": "1174523",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1174523",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Mouhamed Diop",
@@ -2769,6 +3183,15 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Idrissa Soukouna",
+   "club": "ESTAC Troyes",
+   "clubId": "1095",
+   "playerId": "1364925",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1364925",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Kandet Diawara",
    "club": "ESTAC Troyes",
    "clubId": "1095",
@@ -2785,6 +3208,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/976861",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Amadou Diakité",
+   "club": "ESTAC Troyes",
+   "clubId": "1095",
+   "playerId": "1179193",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1179193",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Jérémy Le Douaron",
@@ -2814,6 +3246,33 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Renaud Ripart",
+   "club": "ESTAC Troyes",
+   "clubId": "1095",
+   "playerId": "234802",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/234802",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Yacouba Koné",
+   "club": "ESTAC Troyes",
+   "clubId": "1095",
+   "playerId": "1523861",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1523861",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Ibrahim Traoré",
+   "club": "ESTAC Troyes",
+   "clubId": "1095",
+   "playerId": "1146422",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1146422",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Filip Jørgensen",
    "club": "RC Strasbourg Alsace",
    "clubId": "667",
@@ -2821,6 +3280,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/585323",
    "value": 15000000,
    "raw": "€15.00M"
+  },
+  {
+   "name": "Miłosz Piekutowski",
+   "club": "RC Strasbourg Alsace",
+   "clubId": "667",
+   "playerId": "965043",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/965043",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Karim Coulibaly",
@@ -3138,6 +3606,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Telli Siwe",
+   "club": "AJ Auxerre",
+   "clubId": "290",
+   "playerId": "1091353",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1091353",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Fredrik Oppegård",
    "club": "AJ Auxerre",
    "clubId": "290",
@@ -3154,6 +3631,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/668941",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Rayan Mandengue",
+   "club": "AJ Auxerre",
+   "clubId": "290",
+   "playerId": "1119338",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1119338",
+   "value": 600000,
+   "raw": "€600.0K"
   },
   {
    "name": "Lamine Sy",
@@ -3192,6 +3678,24 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Lamfia Dioubaté",
+   "club": "AJ Auxerre",
+   "clubId": "290",
+   "playerId": "1291922",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1291922",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Assane Dioussé",
+   "club": "AJ Auxerre",
+   "clubId": "290",
+   "playerId": "287635",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/287635",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Kévin Danois",
    "club": "AJ Auxerre",
    "clubId": "290",
@@ -3208,6 +3712,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/538971",
    "value": 4000000,
    "raw": "€4.00M"
+  },
+  {
+   "name": "Tidiane Devernois",
+   "club": "AJ Auxerre",
+   "clubId": "290",
+   "playerId": "1174032",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1174032",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Romain Faivre",
@@ -3237,6 +3750,15 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Mamoudou Cissokho",
+   "club": "AJ Auxerre",
+   "clubId": "290",
+   "playerId": "1367596",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1367596",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Cameron Archer",
    "club": "AJ Auxerre",
    "clubId": "290",
@@ -3253,6 +3775,51 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/917778",
    "value": 4000000,
    "raw": "€4.00M"
+  },
+  {
+   "name": "Ryan Rodin",
+   "club": "AJ Auxerre",
+   "clubId": "290",
+   "playerId": "1010856",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1010856",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Xiangxin Wei",
+   "club": "AJ Auxerre",
+   "clubId": "290",
+   "playerId": "1265965",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1265965",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Anthony Lopes",
+   "club": "Angers SCO",
+   "clubId": "1420",
+   "playerId": "60561",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/60561",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Melvin Zinga",
+   "club": "Angers SCO",
+   "clubId": "1420",
+   "playerId": "548347",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/548347",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Oumar Pona",
+   "club": "Angers SCO",
+   "clubId": "1420",
+   "playerId": "1073176",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1073176",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Ousmane Camara",
@@ -3280,6 +3847,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1297628",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Jordan Lefort",
+   "club": "Angers SCO",
+   "clubId": "1420",
+   "playerId": "192492",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/192492",
+   "value": 900000,
+   "raw": "€900.0K"
   },
   {
    "name": "Joseph Kalulu",
@@ -3354,6 +3930,15 @@
    "raw": "€3.00M"
   },
   {
+   "name": "Bané Diatta",
+   "club": "Angers SCO",
+   "clubId": "1420",
+   "playerId": "1382453",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1382453",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Amine Sbaï",
    "club": "Angers SCO",
    "clubId": "1420",
@@ -3408,6 +3993,15 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Usman Simbakoli",
+   "club": "Angers SCO",
+   "clubId": "1420",
+   "playerId": "766839",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/766839",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
    "name": "Arnaud Bodart",
    "club": "Le Havre AC",
    "clubId": "738",
@@ -3415,6 +4009,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/417278",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Lionel Mpasi-Nzau",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "164915",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/164915",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Gauthier Gallon",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "193256",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/193256",
+   "value": 500000,
+   "raw": "€500.0K"
   },
   {
    "name": "Ayumu Seko",
@@ -3442,6 +4054,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/325924",
    "value": 2500000,
    "raw": "€2.50M"
+  },
+  {
+   "name": "Lamine N'Diaye",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "1207432",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1207432",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Vincent Sasso",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "122115",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/122115",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
    "name": "Enzo Koffi",
@@ -3489,6 +4119,24 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Daren Mosengo",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "1119880",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1119880",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Mathéo Bodmer",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "770438",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/770438",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Rassoul Ndiaye",
    "club": "Le Havre AC",
    "clubId": "738",
@@ -3516,6 +4164,15 @@
    "raw": "€5.00M"
   },
   {
+   "name": "Guy-Noël Zohouri",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "1119877",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1119877",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
    "name": "Sota Nakamura",
    "club": "Le Havre AC",
    "clubId": "738",
@@ -3523,6 +4180,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1268075",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Kaito Mizuta",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "677794",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/677794",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Ismaïl Bouneb",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "986286",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/986286",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Felix Mambimbi",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "507496",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/507496",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Hakim Dongopandji",
@@ -3550,6 +4234,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/453824",
    "value": 6000000,
    "raw": "€6.00M"
+  },
+  {
+   "name": "Mbwana Samatta",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "182201",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/182201",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Elysée Logbo",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "770407",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/770407",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Joan Tincrès",
+   "club": "Le Havre AC",
+   "clubId": "738",
+   "playerId": "975348",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/975348",
+   "value": 100000,
+   "raw": "€100.0K"
   }
  ]
 }
