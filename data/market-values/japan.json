@@ -15,6 +15,24 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Taiki Yamada",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "501742",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/501742",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Yuji Kajikawa",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "308651",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/308651",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
    "name": "Tae-hyeon Kim",
    "club": "Kashima Antlers",
    "clubId": "2241",
@@ -33,6 +51,87 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Ikuma Sekigawa",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "656565",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/656565",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Kaito Chida",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "480168",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/480168",
+   "value": 325000,
+   "raw": "€325.0K"
+  },
+  {
+   "name": "Ryoya Ogawa",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "353785",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/353785",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Koki Anzai",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "310822",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/310822",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Sho Omori",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "946093",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/946093",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Ryuta Koike",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "315666",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/315666",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Rikuto Hirose",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "309473",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/309473",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Keisuke Tsukui",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "1063620",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1063620",
+   "value": 325000,
+   "raw": "€325.0K"
+  },
+  {
+   "name": "Kento Misao",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "295059",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/295059",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
    "name": "Matheus Bueno",
    "club": "Kashima Antlers",
    "clubId": "2241",
@@ -40,6 +139,51 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/631112",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Yuta Higuchi",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "633517",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/633517",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Gaku Shibasaki",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "129693",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/129693",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Yuta Matsumura",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "679113",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/679113",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
+   "name": "Haruki Hayashi",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "1416379",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1416379",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Élber",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "201792",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/201792",
+   "value": 550000,
+   "raw": "€550.0K"
   },
   {
    "name": "Yan Matheus",
@@ -78,6 +222,42 @@
    "raw": "€2.50M"
   },
   {
+   "name": "Kyosuke Tagawa",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "469952",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/469952",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Homare Tokuda",
+   "club": "Kashima Antlers",
+   "clubId": "2241",
+   "playerId": "909998",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/909998",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
+   "name": "Hayate Tanaka",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "957480",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/957480",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Seung-gyu Kim",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "92076",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/92076",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Alexander Scholz",
    "club": "FC Tokyo",
    "clubId": "6631",
@@ -85,6 +265,87 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/153582",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Hayato Inamura",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "1143410",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1143410",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Rio Omori",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "661677",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/661677",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Shuto Nagano",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "1024946",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1024946",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Masato Morishige",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "81786",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/81786",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Kento Hashimoto",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "785208",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/785208",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Kashif Bangnagande",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "571694",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/571694",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Yuto Nagatomo",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "79522",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/79522",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Hirokazu Ishihara",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "444314",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/444314",
+   "value": 850000,
+   "raw": "€850.0K"
+  },
+  {
+   "name": "Sei Muroya",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "188910",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/188910",
+   "value": 350000,
+   "raw": "€350.0K"
   },
   {
    "name": "Takahiro Ko",
@@ -96,6 +357,33 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Kyota Tokiwa",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "678076",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/678076",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Soma Anzai",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "1129488",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1129488",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Shion Homma",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "509802",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/509802",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Nicolai Vallys",
    "club": "FC Tokyo",
    "clubId": "6631",
@@ -103,6 +391,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/524081",
    "value": 4000000,
    "raw": "€4.00M"
+  },
+  {
+   "name": "Kota Tawaratsumida",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "925357",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/925357",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Kein Sato",
@@ -114,6 +411,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Fuki Yamada",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "432400",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432400",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Teruhito Nakagawa",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "345326",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/345326",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
    "name": "Marcelo Ryan",
    "club": "FC Tokyo",
    "clubId": "6631",
@@ -121,6 +436,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/724702",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Dani Gómez",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "422460",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/422460",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Motoki Nagakura",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "492728",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/492728",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Divine Chinedu Otani",
+   "club": "FC Tokyo",
+   "clubId": "6631",
+   "playerId": "1125493",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1125493",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Ryosuke Kojima",
@@ -132,6 +474,42 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Kenta Matsumoto",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "732990",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/732990",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Tomoya Wakahara",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "415524",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/415524",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Kengo Nagai",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "257176",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/257176",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Haruki Saruta",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "486639",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/486639",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Taiyo Koga",
    "club": "Kashiwa Reysol",
    "clubId": "6632",
@@ -139,6 +517,159 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/489072",
    "value": 1300000,
    "raw": "€1.30M"
+  },
+  {
+   "name": "Seiya Baba",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "532053",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/532053",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Shogo Asada",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "505639",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/505639",
+   "value": 325000,
+   "raw": "€325.0K"
+  },
+  {
+   "name": "Tomoya Inukai",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "203908",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/203908",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Daiki Sugioka",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "489408",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489408",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Hiromu Mitsumaru",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "421561",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/421561",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Yusei Yamanouchi",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "1277229",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1277229",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Wataru Harada",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "641929",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/641929",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Koki Kumasaka",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "1156272",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1156272",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Kohei Tezuka",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "359238",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/359238",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Nobuteru Nakagawa",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "1277230",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1277230",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Yudai Konishi",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "433922",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/433922",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Sachiro Toshima",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "515925",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/515925",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Riki Harakawa",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "212115",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/212115",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Tojiro Kubo",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "589813",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/589813",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Kenshin Yuba",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "1104695",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1104695",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Hinata Yamauchi",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "1022398",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1022398",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Hayato Nakama",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "177131",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/177131",
+   "value": 225000,
+   "raw": "€225.0K"
   },
   {
    "name": "Yoshio Koizumi",
@@ -150,6 +681,69 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Makoto Mitsuta",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "683327",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683327",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Yuto Yamada",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "605017",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/605017",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Masaki Watai",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "550631",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/550631",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Keita Endo",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "421726",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/421726",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Koya Yuruki",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "296471",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/296471",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Yusuke Segawa",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "422518",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/422518",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Tomoaki Okubo",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "684880",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/684880",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
    "name": "Mao Hosoya",
    "club": "Kashiwa Reysol",
    "clubId": "6632",
@@ -157,6 +751,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/663514",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Shota Fujio",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "501741",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/501741",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Yuki Kakita",
+   "club": "Kashiwa Reysol",
+   "clubId": "6632",
+   "playerId": "415033",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/415033",
+   "value": 600000,
+   "raw": "€600.0K"
   },
   {
    "name": "Kosei Tani",
@@ -168,6 +780,24 @@
    "raw": "€1.70M"
   },
   {
+   "name": "Aki Koch",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "829243",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/829243",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Tatsuya Morita",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "115765",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/115765",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
    "name": "Ibrahim Dresevic",
    "club": "Machida Zelvia",
    "clubId": "23568",
@@ -175,6 +805,51 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/321135",
    "value": 1400000,
    "raw": "€1.40M"
+  },
+  {
+   "name": "Daihachi Okamura",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "639722",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/639722",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Thomas Ouwejan",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "241477",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/241477",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Min-tae Kim",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "353565",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/353565",
+   "value": 325000,
+   "raw": "€325.0K"
+  },
+  {
+   "name": "Gen Shoji",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "164277",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/164277",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Ryuho Kikuchi",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "639533",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/639533",
+   "value": 200000,
+   "raw": "€200.0K"
   },
   {
    "name": "Takahiro Akimoto",
@@ -186,6 +861,87 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Henry Heroki Mochizuki",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "1137518",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1137518",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
+   "name": "Hotaka Nakamura",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "683270",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683270",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Hiroyuki Mae",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "308781",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/308781",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Neta Lavi",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "470811",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/470811",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Hokuto Shimoda",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "308262",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/308262",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
+   "name": "Keiya Sento",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "489415",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489415",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Yusuke Matsuo",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "675754",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/675754",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
+   "name": "Futa Tokumura",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "1193233",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1193233",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Ryohei Shirasaki",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "213488",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/213488",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
    "name": "Yuki Soma",
    "club": "Machida Zelvia",
    "clubId": "23568",
@@ -193,6 +949,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/594069",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Takuma Nishimura",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "353567",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/353567",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Koki Ogawa",
@@ -204,6 +969,24 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Tete Yengi",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "849429",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/849429",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Mitchell Duke",
+   "club": "Machida Zelvia",
+   "clubId": "23568",
+   "playerId": "177775",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/177775",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
    "name": "Keisuke Osako",
    "club": "Sanfrecce Hiroshima",
    "clubId": "2697",
@@ -211,6 +994,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/415521",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Issei Ouchi",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "405381",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/405381",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
+   "name": "Yudai Tanaka",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "561078",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/561078",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Hayato Araki",
@@ -222,6 +1023,42 @@
    "raw": "€1.50M"
   },
   {
+   "name": "Ju-sung Kim",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "568633",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/568633",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Taichi Yamasaki",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "432397",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432397",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Sho Sasaki",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "213249",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/213249",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Tsukasa Shiotani",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "177521",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/177521",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
    "name": "Shuto Nakano",
    "club": "Sanfrecce Hiroshima",
    "clubId": "2697",
@@ -229,6 +1066,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/754608",
    "value": 1400000,
    "raw": "€1.40M"
+  },
+  {
+   "name": "Naoto Arai",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "651218",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/651218",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Taishi Matsumoto",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "489078",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489078",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Hayao Kawabe",
@@ -249,6 +1104,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Yotaro Nakajima",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "1024077",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1024077",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Sota Koshimichi",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "908521",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/908521",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
    "name": "Shunki Higashi",
    "club": "Sanfrecce Hiroshima",
    "clubId": "2697",
@@ -258,6 +1131,24 @@
    "raw": "€1.60M"
   },
   {
+   "name": "Daiki Suga",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "353876",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/353876",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Shimon Kobayashi",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "1126223",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1126223",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Takuma Asano",
    "club": "Sanfrecce Hiroshima",
    "clubId": "2697",
@@ -265,6 +1156,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/245744",
    "value": 1500000,
    "raw": "€1.50M"
+  },
+  {
+   "name": "Naoki Maeda",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "246197",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/246197",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Shun Ayukawa",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "694949",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/694949",
+   "value": 175000,
+   "raw": "€175.0K"
   },
   {
    "name": "Akito Suzuki",
@@ -283,6 +1192,60 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/181375",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Mutsuki Kato",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "407833",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/407833",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Kusini Yengi",
+   "club": "Sanfrecce Hiroshima",
+   "clubId": "2697",
+   "playerId": "708099",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/708099",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Daiya Maekawa",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "489081",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489081",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Shuichi Gonda",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "79517",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/79517",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Shota Arai",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "181690",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/181690",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Shioki Takayama",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "432297",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432297",
+   "value": 25000,
+   "raw": "€25.0K"
   },
   {
    "name": "Matheus Thuler",
@@ -312,6 +1275,150 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Kaito Yamada",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "1057613",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1057613",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Takuya Iwanami",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "165784",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/165784",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Katsuya Nagato",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "489364",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489364",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Diego",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "376155",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/376155",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Issei Takahashi",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "489404",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489404",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Nanasei Iino",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "641208",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/641208",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Gotoku Sakai",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "103310",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/103310",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Justin Homma",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "925762",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/925762",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Yuya Kuwasaki",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "843877",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/843877",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Takahiro Ogihara",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "140311",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/140311",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Yosuke Ideguchi",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "318219",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/318219",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Kota Watanabe",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "353969",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/353969",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Kento Hamasaki",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "1126316",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1126316",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Mitsuki Hidaka",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "1000777",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1000777",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Juzo Ura",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "910181",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/910181",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Rikuto Hashimoto",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "867174",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/867174",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
    "name": "Daiju Sasaki",
    "club": "Vissel Kobe",
    "clubId": "3958",
@@ -319,6 +1426,33 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/515653",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Yuta Goke",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "486185",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/486185",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Haruya Ide",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "209808",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/209808",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Jean Patric",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "537296",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/537296",
+   "value": 350000,
+   "raw": "€350.0K"
   },
   {
    "name": "Erik",
@@ -339,6 +1473,78 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Yoshinori Muto",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "230541",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/230541",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Ren Komatsu",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "431003",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/431003",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Yuya Osako",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "108650",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/108650",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Niina Tominaga",
+   "club": "Vissel Kobe",
+   "clubId": "3958",
+   "playerId": "915265",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/915265",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Rubén Blanco",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "199321",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/199321",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Il-gyu Park",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "224587",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/224587",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Yuya Tsuboi",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "936238",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/936238",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Hiroki Iikura",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "79404",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/79404",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Jeison Quiñónes",
    "club": "Yokohama F. Marinos",
    "clubId": "3828",
@@ -348,6 +1554,96 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Taisei Inoue",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "1229830",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1229830",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Ryotaro Tsunoda",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "662493",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/662493",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Thomas Deng",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "366543",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/366543",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Kosei Suwama",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "629853",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/629853",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Taiki Watanabe",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "521122",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/521122",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Kanta Sekitomi",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "1024926",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1024926",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
+   "name": "Ken Matsubara",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "129686",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/129686",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Takuto Kimura",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "1035880",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1035880",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Kei Chinen",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "354106",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/354106",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Takuya Kida",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "188907",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/188907",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
    "name": "Riku Yamane",
    "club": "Yokohama F. Marinos",
    "clubId": "3828",
@@ -355,6 +1651,78 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/836775",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Tomoki Kondo",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "903166",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/903166",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "George Onaiwu",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "829343",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/829343",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Toichi Suzuki",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "405388",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/405388",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Jun Amano",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "308214",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/308214",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Tevis",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "1220061",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1220061",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Ryo Miyaichi",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "129688",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/129688",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
+   "name": "Jordy Croux",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "129581",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/129581",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Yuri Araújo",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "391887",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/391887",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Kaina Tanimura",
@@ -375,6 +1743,51 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Daiya Tono",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "500138",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/500138",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Rio Nitta",
+   "club": "Yokohama F. Marinos",
+   "clubId": "3828",
+   "playerId": "903366",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/903366",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Svend Brodersen",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "183292",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/183292",
+   "value": 850000,
+   "raw": "€850.0K"
+  },
+  {
+   "name": "Louis Thébault-Yamaguchi",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "496655",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/496655",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Yuki Hayasaka",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "683554",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683554",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Filip Uremovic",
    "club": "Kawasaki Frontale",
    "clubId": "9598",
@@ -382,6 +1795,42 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/325887",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Hiroto Taniguchi",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "590655",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/590655",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Pedro Romano",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "1063246",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1063246",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Yuichi Maruyama",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "212275",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/212275",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Shunsuke Hayashi",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "1125506",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1125506",
+   "value": 100000,
+   "raw": "€100.0K"
   },
   {
    "name": "Sota Miura",
@@ -393,6 +1842,42 @@
    "raw": "€1.30M"
   },
   {
+   "name": "Asahi Sasaki",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "683324",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683324",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Reon Yamahara",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "814178",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/814178",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Yuto Matsunagane",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "908662",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/908662",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Hiroto Noda",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "1126458",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1126458",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
    "name": "Kento Tachibanada",
    "club": "Kawasaki Frontale",
    "clubId": "9598",
@@ -400,6 +1885,24 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/681947",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "So Kawahara",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "733101",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/733101",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Kota Yui",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "909991",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/909991",
+   "value": 50000,
+   "raw": "€50.0K"
   },
   {
    "name": "Yasuto Wakizaka",
@@ -420,6 +1923,78 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Yuto Ozeki",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "908661",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/908661",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Ryota Oshima",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "164264",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/164264",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Tatsuya Ito",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "381248",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/381248",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Marcinho",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "520081",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/520081",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Ten Miyagi",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "501748",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/501748",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Ryuki Osa",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "1125381",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1125381",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Kazuya Konno",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "654348",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/654348",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Akihiro Ienaga",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "86167",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/86167",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
    "name": "Derik Lacerda",
    "club": "Kawasaki Frontale",
    "clubId": "9598",
@@ -438,6 +2013,132 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Lazar Romanić",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "478601",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/478601",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Kyosuke Mochiyama",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "1426239",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1426239",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Yu Kobayashi",
+   "club": "Kawasaki Frontale",
+   "clubId": "9598",
+   "playerId": "138260",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/138260",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Kewin Silva",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "669219",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/669219",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Lennart Moser",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "392717",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/392717",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Taro Hamada",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "972552",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/972552",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Goro Kawanami",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "121801",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/121801",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Yugo Tatsuta",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "486197",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/486197",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
+   "name": "Yoshitake Suzuki",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "426662",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/426662",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Hiroshi Omori",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "829681",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/829681",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Daichi Tagami",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "422593",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/422593",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Yota Fujii",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "1121269",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1121269",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Kosuke Shirai",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "260918",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/260918",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Soichiro Mori",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "1131911",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1131911",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Oberdan",
    "club": "Fagiano Okayama",
    "clubId": "22171",
@@ -447,6 +2148,204 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Eiji Miyamoto",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "848267",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/848267",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Ryo Tabei",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "695671",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/695671",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Kosei Ogura",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "909977",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/909977",
+   "value": 325000,
+   "raw": "€325.0K"
+  },
+  {
+   "name": "Haruka Motoyama",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "895615",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/895615",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Ibuki Fujita",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "247907",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/247907",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
+   "name": "Ryo Takeuchi",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "110912",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/110912",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Masaya Matsumoto",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "188908",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/188908",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Takaya Kimura",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "843876",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/843876",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Towa Yamane",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "489047",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489047",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Rui Sueyoshi",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "617407",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/617407",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Ataru Esaka",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "356145",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/356145",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Yuta Kamiya",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "275479",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/275479",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Sang-ho Na",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "508381",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/508381",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Jun Nishikawa",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "432407",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432407",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Kota Kawano",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "723084",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/723084",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Ryoga Sato",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "679908",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/679908",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Léo Gaúcho",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "745349",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/745349",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Lucão",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "490840",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/490840",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Noah Kenshin Browne",
+   "club": "Fagiano Okayama",
+   "clubId": "22171",
+   "playerId": "432404",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432404",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Koki Fukui",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "505640",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/505640",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Shusaku Nishikawa",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "81787",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/81787",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Yoshiaki Arai",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "519056",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/519056",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Danilo Boza",
    "club": "Urawa Red Diamonds",
    "clubId": "828",
@@ -454,6 +2353,60 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/606136",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Yuta Miyamoto",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "683328",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683328",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Kota Kudo",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "869280",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/869280",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Kenta Nemoto",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "899093",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/899093",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Kotaro Hayashi",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "1035012",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1035012",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Miki Yamane",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "395589",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/395589",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Eiichi Katayama",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "310201",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/310201",
+   "value": 75000,
+   "raw": "€75.0K"
   },
   {
    "name": "Samuel Gustafson",
@@ -474,6 +2427,51 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Kaito Yasui",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "615296",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/615296",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Shuta Sasa",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "1328401",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1328401",
+   "value": 325000,
+   "raw": "€325.0K"
+  },
+  {
+   "name": "Hayate Ueki",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "1426251",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1426251",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Yota Horiuchi",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "909946",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/909946",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Yoichi Naganuma",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "351563",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/351563",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
    "name": "Matheus Savio",
    "club": "Urawa Red Diamonds",
    "clubId": "828",
@@ -492,6 +2490,15 @@
    "raw": "€1.30M"
   },
   {
+   "name": "Jumpei Hayakawa",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "909961",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/909961",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Takuro Kaneko",
    "club": "Urawa Red Diamonds",
    "clubId": "828",
@@ -501,31 +2508,310 @@
    "raw": "€1.20M"
   },
   {
-   "name": "Haruya Fujii",
-   "club": "Nagoya Grampus",
-   "clubId": "1066",
-   "playerId": "570385",
-   "url": "https://www.transfermarkt.com/x/profil/spieler/570385",
-   "value": 1700000,
-   "raw": "€1.70M"
+   "name": "Kota Mizunuma",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "79419",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/79419",
+   "value": 250000,
+   "raw": "€250.0K"
   },
   {
-   "name": "Tomoki Takamine",
-   "club": "Nagoya Grampus",
-   "clubId": "1066",
-   "playerId": "504852",
-   "url": "https://www.transfermarkt.com/x/profil/spieler/504852",
-   "value": 1000000,
-   "raw": "€1.00M"
+   "name": "Hiiro Komori",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "829174",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/829174",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
-   "name": "Mateus Castro",
-   "club": "Nagoya Grampus",
-   "clubId": "1066",
-   "playerId": "334828",
-   "url": "https://www.transfermarkt.com/x/profil/spieler/334828",
-   "value": 1000000,
-   "raw": "€1.00M"
+   "name": "Ado Onaiwu",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "308133",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/308133",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Harumi Minamino",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "729051",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/729051",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Renji Hidano",
+   "club": "Urawa Red Diamonds",
+   "clubId": "828",
+   "playerId": "1121048",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1121048",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Halls",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "734169",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/734169",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Masaaki Murakami",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "362779",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/362779",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Gakuji Ota",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "255908",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/255908",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Kentaro Kakoi",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "308118",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/308118",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Akira Fantini",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "395867",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/395867",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Henrique Trevisan",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "374090",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/374090",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Weverton",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "668262",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/668262",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Yoshinori Suzuki",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "344090",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/344090",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Hisashi Appiah Tawiah",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "533680",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/533680",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Kodai Nagata",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "800697",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/800697",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Kyo Sato",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "683331",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683331",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Ren Kato",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "936234",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/936234",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Takaaki Shichi",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "374561",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/374561",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Ryosuke Yamanaka",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "171418",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/171418",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
+   "name": "Yuta Ueda",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "671107",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/671107",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Yusuke Ishida",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "854038",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/854038",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "João Pedro",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "862924",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/862924",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Sung-jun Yoon",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "1308893",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1308893",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Hiroto Morooka",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "641572",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/641572",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Mitsuki Saito",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "353878",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/353878",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Takuji Yonemoto",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "80874",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/80874",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Shimpei Fukuoka",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "405390",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/405390",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Ryuma Nakano",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "686441",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/686441",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Haruki Arai",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "854668",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/854668",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Taiyo Hiraoka",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "780297",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/780297",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Temma Matsuda",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "524743",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/524743",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Fuchi Honda",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "672620",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672620",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Masaya Okugawa",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "307052",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/307052",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Sora Hiraga",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "915228",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/915228",
+   "value": 225000,
+   "raw": "€225.0K"
   },
   {
    "name": "Rafael Elias",
@@ -537,40 +2823,526 @@
    "raw": "€3.20M"
   },
   {
-   "name": "Shinnosuke Nakatani",
-   "club": "Gamba Osaka",
-   "clubId": "596",
-   "playerId": "275532",
-   "url": "https://www.transfermarkt.com/x/profil/spieler/275532",
-   "value": 1200000,
-   "raw": "€1.20M"
+   "name": "Marco Túlio",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "551275",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/551275",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
-   "name": "Riku Handa",
-   "club": "Gamba Osaka",
-   "clubId": "596",
-   "playerId": "532054",
-   "url": "https://www.transfermarkt.com/x/profil/spieler/532054",
-   "value": 1200000,
-   "raw": "€1.20M"
+   "name": "Alex Souza",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "910903",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/910903",
+   "value": 700000,
+   "raw": "€700.0K"
   },
   {
-   "name": "Welton",
-   "club": "Gamba Osaka",
-   "clubId": "596",
-   "playerId": "858213",
-   "url": "https://www.transfermarkt.com/x/profil/spieler/858213",
-   "value": 1200000,
-   "raw": "€1.20M"
+   "name": "Takumi Kato",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "610793",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/610793",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
-   "name": "Deniz Hümmet",
-   "club": "Gamba Osaka",
-   "clubId": "596",
-   "playerId": "271787",
-   "url": "https://www.transfermarkt.com/x/profil/spieler/271787",
-   "value": 2500000,
-   "raw": "€2.50M"
+   "name": "David Silva",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "1363690",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1363690",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Shun Nagasawa",
+   "club": "Kyoto Sanga",
+   "clubId": "593",
+   "playerId": "79640",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/79640",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Daniel Schmidt",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "158799",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/158799",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Alexandre Pisano",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "916599",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/916599",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Yohei Takeda",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "79647",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/79647",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Haruya Fujii",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "570385",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/570385",
+   "value": 1700000,
+   "raw": "€1.70M"
+  },
+  {
+   "name": "Yota Sato",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "683268",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683268",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Yuki Nogami",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "222276",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/222276",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Shuhei Tokumoto",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "555392",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/555392",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Teruki Hara",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "470130",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/470130",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Tomoki Takamine",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "504852",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/504852",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Sho Inagaki",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "290660",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/290660",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Katsuhiro Nakayama",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "635021",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/635021",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Tomoya Koyamatsu",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "308243",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/308243",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Ryuji Izumi",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "396749",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/396749",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Masahito Ono",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "639411",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/639411",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Tsukasa Morishima",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "351564",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/351564",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Yuya Asano",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "633480",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/633480",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Hidemasa Koda",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "746410",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/746410",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Takuya Uchida",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "432592",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432592",
+   "value": 325000,
+   "raw": "€325.0K"
+  },
+  {
+   "name": "Taichi Kikuchi",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "683325",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683325",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Shungo Sugiura",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "1024050",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1024050",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Mateus Castro",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "334828",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/334828",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Yudai Kimura",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "895578",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/895578",
+   "value": 850000,
+   "raw": "€850.0K"
+  },
+  {
+   "name": "Marcus Vinicius",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "476360",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/476360",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Yuya Yamagishi",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "391632",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/391632",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Kensuke Nagai",
+   "club": "Nagoya Grampus",
+   "clubId": "1066",
+   "playerId": "103305",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/103305",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "José Suárez",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "223720",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/223720",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Ryota Suzuki",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "197500",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/197500",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Haruto Usui",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "683321",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683321",
+   "value": 25000,
+   "raw": "€25.0K"
+  },
+  {
+   "name": "Daniel Hall",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "833592",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/833592",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Koji Toriumi",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "246840",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/246840",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Takashi Kawano",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "639457",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/639457",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Boniface Nduka",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "554495",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/554495",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Takayuki Mae",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "198135",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/198135",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Ryota Kuboniwa",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "1109901",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1109901",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Daisuke Suzuki",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "79344",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/79344",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Rikuto Ishio",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "1112013",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1112013",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Masaru Hidaka",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "500137",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/500137",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Takahiro Iida",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "486196",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/486196",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Koki Yonekura",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "49362",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/49362",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Matheus Índio",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "842384",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/842384",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Eduardo",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "415728",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/415728",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Manato Shinada",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "464741",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/464741",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Taiki Amagasa",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "796610",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/796610",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Hinata Kida",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "405391",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/405391",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Yusuke Kobayashi",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "221969",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/221969",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Taishi Taguchi",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "84812",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/84812",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
+   "name": "Takuya Yasui",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "489084",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489084",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Kazuki Tanaka",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "509452",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/509452",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
+   "name": "Makoto Himeno",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "1199832",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1199832",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Naoki Tsubaki",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "491198",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/491198",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Zain Issaka",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "681948",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/681948",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Naohiro Sugiyama",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "840362",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/840362",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Takumi Tsukui",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "786986",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/786986",
+   "value": 800000,
+   "raw": "€800.0K"
   },
   {
    "name": "Erison",
@@ -582,6 +3354,456 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Leonardo Rocha",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "479675",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/479675",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Daichi Ishikawa",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "391529",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/391529",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Ken Yamura",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "505470",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/505470",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Hiroto Goya",
+   "club": "JEF United Chiba",
+   "clubId": "672",
+   "playerId": "417609",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/417609",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Rui Araki",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "1052339",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1052339",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Jun Ichimori",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "315655",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/315655",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Masaaki Higashiguchi",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "113712",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/113712",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Aolin Zhang",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "915094",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/915094",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Shinnosuke Nakatani",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "275532",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/275532",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Shota Fukuoka",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "308642",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/308642",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Genta Miura",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "261931",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/261931",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Shogo Sasaki",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "629641",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/629641",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Ryo Hatsuse",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "414926",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/414926",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Shinya Nakano",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "565999",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/565999",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Riku Handa",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "532054",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/532054",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Soya Fujiwara",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "561337",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/561337",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Takeru Kishimoto",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "351566",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/351566",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Ginjiro Ikegaya",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "671106",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/671106",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
+   "name": "Tokuma Suzuki",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "295086",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/295086",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Rin Mito",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "895616",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/895616",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Shuto Abe",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "678075",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/678075",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Juanpe",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "455066",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/455066",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Shu Kurata",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "79415",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/79415",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Welton",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "858213",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/858213",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Kanji Okunuki",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "515654",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/515654",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Ryotaro Meshino",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "426666",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/426666",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Ryoya Yamashita",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "744917",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/744917",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Eli Adams",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "899856",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/899856",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Koshiro Sumi",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "566357",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/566357",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Takashi Usami",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "111881",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/111881",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Deniz Hümmet",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "271787",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/271787",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Asahi Uenaka",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "702798",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/702798",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Daichi Hayashi",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "690993",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/690993",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Tsuyoshi Ogashiwa",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "679904",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/679904",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Yusei Toshida",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "895363",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/895363",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Issam Jebali",
+   "club": "Gamba Osaka",
+   "clubId": "596",
+   "playerId": "122635",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/122635",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Yuya Oki",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "538050",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/538050",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Togo Umeda",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "509800",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/509800",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Kei Ishikawa",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "164251",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/164251",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Yui Inokoshi",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "1129837",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1129837",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Seung-wook Park",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "658776",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/658776",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
+   "name": "Jelani Reshaun Sumiyoshi",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "503236",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/503236",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Mateus Brunetti",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "642983",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/642983",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Sen Takagi",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "1126413",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1126413",
+   "value": 375000,
+   "raw": "€375.0K"
+  },
+  {
+   "name": "Sodai Hasukawa",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "440021",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/440021",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Yuji Takahashi",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "212120",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/212120",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Yuki Honda",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "255637",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/255637",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Yutaka Yoshida",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "116223",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/116223",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Hidehiro Sugai",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "679907",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/679907",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Haruto Hidaka",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "1380108",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1380108",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
    "name": "Dieguinho",
    "club": "Shimizu S-Pulse",
    "clubId": "1062",
@@ -589,6 +3811,114 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/548846",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Du-jae Won",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "429696",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/429696",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Kei Koizumi",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "313137",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/313137",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Masaki Yumiba",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "781906",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/781906",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Rinsei Ohata",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "1377296",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1377296",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
+   "name": "Yudai Shimamoto",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "1025001",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1025001",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Kai Matsuzaki",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "733642",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/733642",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Tomoya Fujii",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "680697",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/680697",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Kenta Inoue",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "744698",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/744698",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Taiki Hirato",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "415034",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/415034",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Ryota Hariu",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "1233873",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1233873",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Kazuki Kozuka",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "250984",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/250984",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Capixaba",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "435253",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/435253",
+   "value": 600000,
+   "raw": "€600.0K"
   },
   {
    "name": "Se-hun Oh",
@@ -600,6 +3930,33 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Koya Kitagawa",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "290705",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/290705",
+   "value": 850000,
+   "raw": "€850.0K"
+  },
+  {
+   "name": "Ryo Germain",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "511448",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/511448",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Kosuke Kinoshita",
+   "club": "Shimizu S-Pulse",
+   "clubId": "1062",
+   "playerId": "221968",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/221968",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
    "name": "Konosuke Nishikawa",
    "club": "Mito HollyHock",
    "clubId": "21975",
@@ -607,6 +3964,303 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/843027",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Jakub Slowik",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "154530",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/154530",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Shuhei Matsubara",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "221495",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/221495",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Kenta Itakura",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "1311363",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1311363",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Rei Ieizumi",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "654455",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/654455",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Akinari Kawazura",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "489073",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489073",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Yasuki Kimoto",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "383310",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/383310",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Malick Fofana",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "1104816",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1104816",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Koshi Osaki",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "847526",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/847526",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Kazuma Okamoto",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "957527",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/957527",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Takumi Mase",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "749070",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/749070",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Yuto Yamashita",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "675742",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/675742",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Yu Funabashi",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "821190",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/821190",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Motoki Nishihara",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "946837",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/946837",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Yoshiki Torikai",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "683549",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683549",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Chihiro Kato",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "537863",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/537863",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Jin Okumura",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "1188411",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1188411",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Taishi Semba",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "345901",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/345901",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Kiichi Yamazaki",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "1151843",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1151843",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Hayata Yamamoto",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "1266095",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1266095",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Mizuki Arai",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "419615",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/419615",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Shota Yamashita",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "1446982",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1446982",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Arata Watanabe",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "391631",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/391631",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Kaito Taniguchi",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "505466",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/505466",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Keisuke Tada",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "1018782",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1018782",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Ryo Nemoto",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "683517",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683517",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Kotaro Uchino",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "910311",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/910311",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
+   "name": "Kishin Gokita",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "908653",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/908653",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Patryck",
+   "club": "Mito HollyHock",
+   "clubId": "21975",
+   "playerId": "973566",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/973566",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Kosuke Nakamura",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "165794",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/165794",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Koto Abe",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "295022",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/295022",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Shinnosuke Hatanaka",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "310916",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/310916",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Rikito Inoue",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "362694",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/362694",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Travis Takahashi",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "1226425",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1226425",
+   "value": 300000,
+   "raw": "€300.0K"
   },
   {
    "name": "Javi Hernández",
@@ -618,6 +4272,51 @@
    "raw": "€2.00M"
   },
   {
+   "name": "Ayumu Ohata",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "693037",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/693037",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Kyohei Noborizato",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "114205",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/114205",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Dion Cools",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "316422",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/316422",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Hayato Okuda",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "674089",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/674089",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Takumi Nakamura",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "590651",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/590651",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
    "name": "Shunta Tanaka",
    "club": "Cerezo Osaka",
    "clubId": "1022",
@@ -625,6 +4324,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/673858",
    "value": 1200000,
    "raw": "€1.20M"
+  },
+  {
+   "name": "Kosei Okazawa",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "792816",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/792816",
+   "value": 400000,
+   "raw": "€400.0K"
   },
   {
    "name": "Jackson Irvine",
@@ -645,6 +4353,24 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Yota Komi",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "786987",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/786987",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Satoki Uejo",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "415209",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/415209",
+   "value": 325000,
+   "raw": "€325.0K"
+  },
+  {
    "name": "Yumeki Yokoyama",
    "club": "Cerezo Osaka",
    "clubId": "1022",
@@ -652,6 +4378,15 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/1122580",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Shinji Kagawa",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "81785",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/81785",
+   "value": 150000,
+   "raw": "€150.0K"
   },
   {
    "name": "Thiago Andrade",
@@ -663,6 +4398,78 @@
    "raw": "€1.20M"
   },
   {
+   "name": "Masaya Shibayama",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "828385",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/828385",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Reiya Sakata",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "999688",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/999688",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Pablo Sabbag",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "426325",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/426325",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Solomon Sakuragawa",
+   "club": "Cerezo Osaka",
+   "clubId": "1022",
+   "playerId": "590654",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/590654",
+   "value": 750000,
+   "raw": "€750.0K"
+  },
+  {
+   "name": "Matheus",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "218119",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/218119",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Yuya Nagasawa",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "644726",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/644726",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Hiroki Mawatari",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "489428",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489428",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Keisuke Nakamura",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "1025089",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1025089",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Yu-min Cho",
    "club": "Tokyo Verdy",
    "clubId": "3734",
@@ -670,6 +4477,96 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/561212",
    "value": 1700000,
    "raw": "€1.70M"
+  },
+  {
+   "name": "Ryota Inoue",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "1018755",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1018755",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Kaito Suzuki",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "712473",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/712473",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Naoki Hayashi",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "789059",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/789059",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Maaya Sako",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "632372",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/632372",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Taiju Yoshida",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "1031395",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1031395",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Shuhei Mizoguchi",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "913994",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/913994",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Kazuya Miyahara",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "264142",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/264142",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Yosuke Uchida",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "1280388",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1280388",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Shuto Tanabe",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "786983",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/786983",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Riku Matsuda",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "553818",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/553818",
+   "value": 125000,
+   "raw": "€125.0K"
   },
   {
    "name": "Koki Morita",
@@ -681,6 +4578,60 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Kai Shibato",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "577217",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/577217",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Joi Yamamoto",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "943834",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/943834",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Soma Meshino",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "432399",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432399",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
+   "name": "Yuan Matsuhashi",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "668673",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/668673",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Yuya Fukuda",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "550581",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/550581",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Yuta Arai",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "1143563",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1143563",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
    "name": "Kanya Fujimoto",
    "club": "Tokyo Verdy",
    "clubId": "3734",
@@ -688,6 +4639,159 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/415525",
    "value": 2000000,
    "raw": "€2.00M"
+  },
+  {
+   "name": "Kosuke Saito",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "421427",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/421427",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Rei Hirakawa",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "471154",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/471154",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Hiroto Yamami",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "590091",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/590091",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Issei Kumatoriya",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "1061515",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1061515",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Shion Nakayama",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "1131908",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1131908",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Itsuki Someno",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "683014",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/683014",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Kazunari Ichimi",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "417610",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/417610",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Hyun-woo Kim",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "1201722",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1201722",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Shimon Teranuma",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "681954",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/681954",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Goki Yamada",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "680075",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/680075",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Soma Kanda",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "1025096",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1025096",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Ryosuke Shirai",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "936271",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/936271",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
+   "name": "Hayato Hirao",
+   "club": "Tokyo Verdy",
+   "clubId": "3734",
+   "playerId": "1433420",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1433420",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Masaaki Goto",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "489409",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489409",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Go Hatano",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "387502",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/387502",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Luka Radotic",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "595519",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/595519",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Kaito Ioka",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "685064",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/685064",
+   "value": 25000,
+   "raw": "€25.0K"
   },
   {
    "name": "Takuma Ominami",
@@ -699,6 +4803,141 @@
    "raw": "€1.00M"
   },
   {
+   "name": "Kanta Doi",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "925371",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/925371",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Ryosuke Shindo",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "288210",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/288210",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Eduardo",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "218138",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/218138",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Yusei Egawa",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "640322",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/640322",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Ikki Arai",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "396744",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/396744",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Hijiri Onaga",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "489440",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489440",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Shunya Yoneda",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "557101",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/557101",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Keita Takahata",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "624900",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/624900",
+   "value": 375000,
+   "raw": "€375.0K"
+  },
+  {
+   "name": "Kenshin Yasuda",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "915610",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/915610",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Riku Yamada",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "489077",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489077",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Hotaru Yamaguchi",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "118492",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/118492",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Diego Pituca",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "546000",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/546000",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Temmu Matsumoto",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "1021017",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1021017",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Asahi Masuyama",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "353792",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/353792",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Takashi Sawada",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "309464",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/309464",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
    "name": "Matheus Jesus",
    "club": "V-Varen Nagasaki",
    "clubId": "23581",
@@ -708,6 +4947,303 @@
    "raw": "€1.80M"
   },
   {
+   "name": "Motoki Hasegawa",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "685036",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/685036",
+   "value": 900000,
+   "raw": "€900.0K"
+  },
+  {
+   "name": "Takumi Nagura",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "498867",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/498867",
+   "value": 175000,
+   "raw": "€175.0K"
+  },
+  {
+   "name": "Keita Nakamura",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "422594",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/422594",
+   "value": 150000,
+   "raw": "€150.0K"
+  },
+  {
+   "name": "Yuto Iwasaki",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "353880",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/353880",
+   "value": 650000,
+   "raw": "€650.0K"
+  },
+  {
+   "name": "Emerson",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "687347",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/687347",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Norman Campbell",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "809880",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/809880",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Thiago Santana",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "376175",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/376175",
+   "value": 700000,
+   "raw": "€700.0K"
+  },
+  {
+   "name": "Jonathan Júnior",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "599259",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/599259",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Ryogo Yamasaki",
+   "club": "V-Varen Nagasaki",
+   "clubId": "23581",
+   "playerId": "288611",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/288611",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Yuma Obata",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "653097",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/653097",
+   "value": 275000,
+   "raw": "€275.0K"
+  },
+  {
+   "name": "Takumi Nagaishi",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "508266",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/508266",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Kazuki Fujita",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "639354",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/639354",
+   "value": 225000,
+   "raw": "€225.0K"
+  },
+  {
+   "name": "Powell Obinna Obi",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "358216",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/358216",
+   "value": 75000,
+   "raw": "€75.0K"
+  },
+  {
+   "name": "Takumi Kamijima",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "599023",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/599023",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Teppei Oka",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "661678",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/661678",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Kennedy Egbus Mikuni",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "590648",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/590648",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Yuma Tsujioka",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "1018205",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1018205",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Masaya Tashiro",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "420752",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/420752",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Daiki Miya",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "509575",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/509575",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
+   "name": "Yota Maejima",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "421426",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/421426",
+   "value": 550000,
+   "raw": "€550.0K"
+  },
+  {
+   "name": "Daiki Fukazawa",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "746415",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/746415",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Yu Hashimoto",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "1228234",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1228234",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Masato Yuzawa",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "418402",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/418402",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Kaoru Yamawaki",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "1021132",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1021132",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Keiya Shiihashi",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "417506",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/417506",
+   "value": 600000,
+   "raw": "€600.0K"
+  },
+  {
+   "name": "Kohei Okuno",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "532055",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/532055",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Oriol Romeu",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "66100",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/66100",
+   "value": 400000,
+   "raw": "€400.0K"
+  },
+  {
+   "name": "Hiroki Akino",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "165778",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/165778",
+   "value": 250000,
+   "raw": "€250.0K"
+  },
+  {
+   "name": "Kokoro Maeda",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "1456731",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1456731",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Masato Shigemi",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "1122577",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1122577",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Kazuki Fukushima",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "1130141",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1130141",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Shu Morooka",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "814089",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/814089",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Yuji Kitajima",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "571709",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/571709",
+   "value": 300000,
+   "raw": "€300.0K"
+  },
+  {
    "name": "Tomoya Miki",
    "club": "Avispa Fukuoka",
    "clubId": "9597",
@@ -715,6 +5251,96 @@
    "url": "https://www.transfermarkt.com/x/profil/spieler/684058",
    "value": 1000000,
    "raw": "€1.00M"
+  },
+  {
+   "name": "Shintaro Nago",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "391547",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/391547",
+   "value": 800000,
+   "raw": "€800.0K"
+  },
+  {
+   "name": "Kazuki Fujimoto",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "681679",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/681679",
+   "value": 500000,
+   "raw": "€500.0K"
+  },
+  {
+   "name": "Hikaru Maeda",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "1398532",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1398532",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Sonosuke Sato",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "1376508",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1376508",
+   "value": 125000,
+   "raw": "€125.0K"
+  },
+  {
+   "name": "Shosei Usui",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "1017813",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1017813",
+   "value": 450000,
+   "raw": "€450.0K"
+  },
+  {
+   "name": "Werik Popó",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "902507",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/902507",
+   "value": 350000,
+   "raw": "€350.0K"
+  },
+  {
+   "name": "Reiju Tsuruno",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "932021",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/932021",
+   "value": 200000,
+   "raw": "€200.0K"
+  },
+  {
+   "name": "Hanan Sani Brown",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "1306860",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1306860",
+   "value": 100000,
+   "raw": "€100.0K"
+  },
+  {
+   "name": "Ichika Maeda",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "1115426",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1115426",
+   "value": 50000,
+   "raw": "€50.0K"
+  },
+  {
+   "name": "Hisashi Jogo",
+   "club": "Avispa Fukuoka",
+   "clubId": "9597",
+   "playerId": "117013",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/117013",
+   "value": 25000,
+   "raw": "€25.0K"
   }
  ]
 }
