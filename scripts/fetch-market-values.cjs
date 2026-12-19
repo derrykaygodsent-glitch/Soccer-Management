@@ -72,6 +72,7 @@ async function browserGet(url) {
   const run = (async () => {
     if (!sharedPage || sharedPage.isClosed()) {
       sharedPage = await b.newPage();
+      await sharedPage.setCacheEnabled(false);
       await sharedPage.setUserAgent('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36');
       await sharedPage.evaluateOnNewDocument(() => {
         Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
@@ -252,7 +253,8 @@ async function main() {
       let dupPages = 0;
       for (let page = 1; page <= 80; page++) {
         const pagePath = page === 1 ? 'plus/1' : 'plus/1/page/' + page;
-        const html = await get('https://www.transfermarkt.com/' + t.slug + '/marktwerte/wettbewerb/' + code + '/pos//detailpos/0/altersklasse/alle/' + pagePath);
+        const pageUrl = 'https://www.transfermarkt.com/' + t.slug + '/marktwerte/wettbewerb/' + code + '/pos//detailpos/0/altersklasse/alle/' + pagePath;
+        const html = await get(pageUrl + (page === 1 ? '' : '?cb=' + Date.now()));
         if (t === targets[0] && page <= 3) { try { fs.writeFileSync(path.join(OUT, '_sample-p' + page + '.html'), html); } catch {} }
         const rows = parseRows(html);
         if (process.env.GITHUB_ACTIONS) console.log('::notice::' + t.id + ' page ' + page + ' rows ' + rows.length);
@@ -265,7 +267,24 @@ async function main() {
           if (rawSamples.length < 5 && !rawSamples.includes(r.raw)) rawSamples.push(r.raw);
         }
         if (!added) {
-          /* A repeated page must not end the league: skip ahead and keep paginating. */
+          /* A stuck edge can replay an earlier page: bust it once with a referer, then move on. */
+          if (dupPages === 0 && page > 1) {
+            try {
+              const again = await get(pageUrl + '?cb=' + Date.now() + '&again=1');
+              const retryRows = parseRows(again);
+              for (const r of retryRows) {
+                const key = (r.clubId || r.club) + ':' + r.name;
+                if (seen.has(key)) continue;
+                seen.add(key); players.push(r); added++;
+                if (rawSamples.length < 5 && !rawSamples.includes(r.raw)) rawSamples.push(r.raw);
+              }
+              if (added) {
+                if (process.env.GITHUB_ACTIONS) console.log('::notice::' + t.id + ' page ' + page + ' recovered on refetch, added ' + added);
+              }
+            } catch (err) {
+              if (process.env.GITHUB_ACTIONS) console.log('::warning::refetch failed: ' + err.message);
+            }
+          }
           dupPages++;
           if (dupPages >= 3) break;
           if (process.env.GITHUB_ACTIONS) console.log('::warning::' + t.id + ' page ' + page + ' duplicated earlier rows');
