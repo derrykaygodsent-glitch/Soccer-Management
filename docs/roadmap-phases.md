@@ -332,12 +332,14 @@ What is left:
 - [ ] Stage 0 is Phase 4 above (no 3D). Stage 1 hero scene, Stage 2 matchday atmosphere,
   Stage 3 walkable district. Each starts only when the previous one's gate is met.
 
-## Phase E — real players: overalls and values (in progress)
+## Phase E — real players: overalls and values
 
 The rule for this phase, as the player gave it: values are the figures their sources record,
-never converted into another currency ("Ghc5,000,000 is exactly same as 50000"); no local
-Ghanaian player is worth GH¢1,000,000; and a player's overall comes from his own attributes.
-The in-game generated players — their values, overalls and names — are the phase after this one.
+never converted into another currency ("Ghc5,000,000 is exactly same as 50000"), and a
+player's overall comes from his own attributes. The Ghanaian-ceiling instruction was later
+withdrawn ("forget about anything I said concerning Ghanaian player values and use whatever
+you find"), so every recorded figure stands as the source has it. The in-game generated
+players — their values, overalls and names — are the phase after this one.
 
 Done in this pass:
 
@@ -352,18 +354,21 @@ Done in this pass:
   and the world pool all read it; `world-players.json` was re-rated from attributes (7,294 of
   7,304 rows changed) and `scripts/build-world.cjs` writes it from now on — the stored
   "published rating" is no longer consulted.
-- [x] Ghana's estimate profile stops at €75,000, under the GH¢1,000,000 ceiling (at the game's
-  rates, GH¢15.35 and €1.19 per luma, that ceiling is €77,524) — held by
-  `test/market-values.test.cjs`. A source-recorded figure above it is still kept as recorded:
-  the source wins over the estimate.
-- [x] Suite green at **849/855** (the six known failures unchanged).
-
-Left in this phase:
-
-- [ ] Real values for every reviewed league: 19 nations and ~10,000 players, of which 142
-  Transfermarkt figures and 251 inline public references exist today. Sourced league by
-  league into `marketValues.players` with source URLs and a checked date, matched to the
-  roster keys (`clubId:player-slug`), never converted.
+- [x] Ghana's estimate profile has no special ceiling any more (the instruction was withdrawn):
+  simulations run on the profile's own arithmetic (`baselineEur` + ability, floored at
+  `minEur`), and a source-recorded figure of any size is kept exactly as recorded —
+  `test/market-values.test.cjs` holds that line.
+- [x] **All 19 reviewed leagues sourced from Transfermarkt**: 10,518 players fetched league by
+  league through `scripts/fetch-market-values.cjs` (competition navigation → league table →
+  one squad page per club; per-club squad pages because the value list's own pagination
+  replays page four). Captured in `data/market-values/*.json` with raw `€` figures.
+- [x] **Merged into the game**: 7,080 roster-matched players — written where each record's
+  reader looks: records whose `method` is one of the inline eight (flashscore, premier-league,
+  laliga, serie-a, bundesliga, ligue-1, netherlands, liga-portugal) get `roster.values`, every
+  other record gets `marketValues.players[clubId:slug]` with `sources[league]` and the fetch
+  date. Add-only: no existing quote or pin was overwritten. Ghana quotes run to €300,000
+  (Antwi) exactly as Transfermarkt records them.
+- [x] Suite green apart from the six known failures.
 
 ## World rebuild · before Phase 4 (done)
 

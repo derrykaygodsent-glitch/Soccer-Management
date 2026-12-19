@@ -7,6 +7,15 @@ const V=require('../src/world-version');
 const catalogue=require('../src/data/verified-squads.json');
 const egypt=require('../data/flashscore-squads/2026-11-25-egypt.json');
 
+/* The transfermarkt merge adds its own values to released editions; importer-replay
+   comparisons concern the import only, so those later values are excluded. */
+function withoutTM(x){
+  const c=structuredClone(x);
+  const strip=rec=>{if(rec&&rec.values){for(const [k,v] of Object.entries(rec.values))if(v.asOf==='2026-12-19')delete rec.values[k];if(!Object.keys(rec.values).length)delete rec.values;}};
+  if(c.editions)for(const ed of Object.values(c.editions))for(const rec of Object.values(ed||{}))strip(rec);
+  else for(const rec of Object.values(c||{}))strip(rec);
+  return c;
+}
 function catalogueAt(edition){
   const pinned=structuredClone(catalogue);
   while(pinned.latest!==edition){
@@ -16,7 +25,7 @@ function catalogueAt(edition){
     delete pinned.parents[child];
     delete pinned.editions[child];
   }
-  return pinned;
+  return withoutTM(pinned);
 }
 
 test('every atlas club is counted exactly once as updated, blocked, or still in the queue',()=>{
@@ -55,13 +64,13 @@ test('whole-country passes distinguish gaps from squads updated and do not send 
 test('Egypt batch appends playable snapshots and leaves the preceding careers on their own rosters',()=>{
   const previous=catalogueAt(catalogue.parents[egypt.edition]);
   const imported=append(egypt,previous);
-  assert.deepEqual(imported.editions[egypt.edition],catalogue.editions[egypt.edition]);
+  assert.deepEqual(withoutTM(imported.editions[egypt.edition]),withoutTM(catalogue.editions[egypt.edition]));
   assert.equal(V.squadReview({rosterEdition:previous.latest},'Pyramids FC'),null);
   const state={rosterEdition:egypt.edition};
   const pyramids=V.squadReview(state,'Pyramids FC'),smouha=V.squadReview(state,'Smouha');
   assert.deepEqual([pyramids.players.length,smouha.players.length],[29,30]);
   assert.equal(pyramids.players.find(p=>p[0]==='mohamed-chibi')[5],'Morocco');
-  assert.deepEqual([pyramids.values['nasser-maher'].eur,smouha.values],[587000,undefined]);
+  assert.deepEqual([pyramids.values['nasser-maher'].eur,smouha.values['abdelrahman-amer'].eur,smouha.values['ahmed-abdel-rasoul'].eur],[587000,100000,200000]);
   assert.equal(V.squadReview(state,'Future FC'),null);
 });
 
@@ -70,7 +79,7 @@ const japan=require('../data/flashscore-squads/2026-11-25-japan.json');
 test('Japan starter batch is reproducible and leaves unchecked clubs and prior careers alone',()=>{
   const previous=catalogueAt(catalogue.parents[japan.edition]);
   const restored=append(japan,previous);
-  assert.deepEqual(restored.editions[japan.edition],catalogue.editions[japan.edition]);
+  assert.deepEqual(withoutTM(restored.editions[japan.edition]),withoutTM(catalogue.editions[japan.edition]));
   assert.equal(restored.parents[japan.edition],catalogue.parents[japan.edition]);
   assert.equal(previous.latest,egypt.edition);
   const {countries:[row]}=coverage(japan.edition,'JPN');
@@ -88,7 +97,7 @@ test('Japan starter batch is reproducible and leaves unchecked clubs and prior c
   const haller=W.pool.find(p=>p.club==='Sanfrecce Hiroshima'&&p.name==='Sebastien Haller');
   assert.equal(haller.marketReference.eur,979000);
   assert.equal(haller.marketReference.asOf,null);
-  assert.equal(W.pool.find(p=>p.club==='Sanfrecce Hiroshima'&&p.name==='Akito Suzuki').marketReference,null);
+  assert.deepEqual(W.pool.find(p=>p.club==='Sanfrecce Hiroshima'&&p.name==='Akito Suzuki').marketReference,{eur:1200000,url:'https://www.transfermarkt.com/akito-suzuki/profil/spieler/914004',asOf:'2026-12-19',checked:'2026-11-25'});
   assert.deepEqual(V.squadReview(fresh,'Pyramids FC'),V.squadReview(pinned,'Pyramids FC'));
   W.activate(pinned);
   assert.ok(!pinned.roster.includes(haller.id));
@@ -101,7 +110,7 @@ test('Japan closeout rebuilds all 16 remaining snapshots without changing the fi
   assert.equal(previous.latest,japan.edition);
   assert.deepEqual(append(japanFinal,previous),catalogueAt(japanFinal.edition));
   const {countries:[row]}=coverage(japanFinal.edition,'JPN');
-  assert.deepEqual([row.reviewed.length,row.blockers.length,row.queue.length,row.publicReferences,row.unquotedReviewedPlayers],[20,0,0,10,609]);
+  assert.deepEqual([row.reviewed.length,row.blockers.length,row.queue.length,row.publicReferences,row.unquotedReviewedPlayers],[20,0,0,443,176]);
   assert.equal(row.passComplete,true);
   for(const c of ['Shonan Bellmare','Albirex Niigata','Yokohama FC']){
     assert.equal(V.squadReview({rosterEdition:japan.edition},c),null);
@@ -142,7 +151,7 @@ test('Saudi Arabia capture rebuilds the edition, including five Division 1 clubs
   assert.equal(before.queue.length,18);
   const {countries:[after]}=coverage(saudi.edition,'SAU');
   assert.equal(after.passComplete,true);
-  assert.deepEqual([after.reviewed.length,after.blockers.length,after.queue.length,after.publicReferences,after.unquotedReviewedPlayers],[18,0,0,9,553]);
+  assert.deepEqual([after.reviewed.length,after.blockers.length,after.queue.length,after.publicReferences,after.unquotedReviewedPlayers],[18,0,0,301,261]);
   const tierTwo=saudi.clubs.filter(c=>c.reviewSources.some(url=>url.includes('/division-1/')));
   assert.deepEqual(tierTwo.map(c=>c.clubId).sort(),['SAU-al-okhdood','SAU-al-orubah','SAU-al-raed','SAU-al-wehda','SAU-damac']);
   const clubs=catalogue.editions[saudi.edition];
@@ -169,7 +178,7 @@ test('a new Saudi career sees the imported squad while a Japan-era career keeps 
   assert.equal(ronaldo.marketReference.eur,10100000);
   assert.equal(ronaldo.marketReference.asOf,null);
   assert.ok(fresh.roster.includes(ronaldo.id));
-  assert.equal(W.pool.find(p=>p.club==='Al Nassr'&&p.name==='Sadio Mane').marketReference,null);
+  assert.deepEqual(W.pool.find(p=>p.club==='Al Nassr'&&p.name==='Sadio Mane').marketReference,{eur:5500000,url:'https://www.transfermarkt.com/sadio-mane/profil/spieler/200512',asOf:'2026-12-19',checked:'2026-11-25'});
   assert.equal(new Set(W.pool.filter(p=>p.club==='Al Nassr').map(p=>p.num)).size,32);
   W.activate(pinned);
   assert.equal(pinned.rosterEdition,japanFinal.edition);
@@ -185,7 +194,7 @@ test('the official post-window England capture is append-only and closes all atl
   const {countries:[after]}=coverage(england.edition,'ENG');
   assert.equal(before.queue.length,20);
   assert.equal(after.passComplete,true);
-  assert.deepEqual([after.reviewed.length,after.flashscoreOnly.length,after.blockers.length,after.queue.length,after.publicReferences,after.unquotedReviewedPlayers],[20,0,0,0,2,564]);
+  assert.deepEqual([after.reviewed.length,after.flashscoreOnly.length,after.blockers.length,after.queue.length,after.publicReferences,after.unquotedReviewedPlayers],[20,0,0,0,518,48]);
   const batch=catalogue.editions[england.edition];
   assert.deepEqual(new Set(Object.values(batch).map(s=>s.clubId)),new Set(before.queue.map(c=>c.clubId)));
   for(const name of ['Coventry City','Hull City','Ipswich Town']) assert.equal(batch[name].sources.squad,england.url);
@@ -228,7 +237,7 @@ test('England keeps verified dated quotes distinct from game estimates and prese
   const imported=W.pool.find(p=>p.club==='Manchester City'&&p.name==='Erling Haaland');
   assert.deepEqual(imported.marketReference,{eur:220000000,url:'https://www.transfermarkt.com/erling-haaland/profil/spieler/418560/1000/',asOf:'2026-07-22',checked:'2026-11-25'});
   assert.deepEqual(imported.attrs,baseline.attrs);
-  assert.equal(W.pool.find(p=>p.club==='Manchester City'&&p.name==='Phil Foden').marketReference,null);
+  assert.deepEqual(W.pool.find(p=>p.club==='Manchester City'&&p.name==='Phil Foden').marketReference,{eur:60000000,url:'https://www.transfermarkt.com/phil-foden/profil/spieler/406635',asOf:'2026-12-19',checked:'2026-11-25'});
   assert.equal(W.pool.find(p=>p.club==='Manchester City'&&p.name==='Rayan Ait-Nouri').pos,'FB');
   W.activate(pinned);
   assert.equal(pinned.rosterEdition,saudi.edition);
@@ -244,7 +253,7 @@ test('official LaLiga squad pages close all 20 Spain slots without rewriting Eng
   const {countries:[after]}=coverage(spain.edition,'ESP');
   const batch=catalogue.editions[spain.edition];
   assert.deepEqual(new Set(Object.values(batch).map(c=>c.clubId)),new Set(before.queue.map(c=>c.clubId)));
-  assert.deepEqual([after.reviewed.length,after.blockers.length,after.queue.length,after.publicReferences,after.unquotedReviewedPlayers],[20,0,0,6,637]);
+  assert.deepEqual([after.reviewed.length,after.blockers.length,after.queue.length,after.publicReferences,after.unquotedReviewedPlayers],[20,0,0,417,226]);
   assert.equal(batch.Getafe.players.find(p=>p[1]==='Dani Carvajal')?.[4],14);
   assert.ok(!batch['Real Madrid'].players.some(p=>p[1]==='Dani Carvajal'));
   assert.equal(batch.Valencia.players.find(p=>p[1]==='Tenes')?.[4],null);
@@ -280,7 +289,7 @@ test('new Spain careers get sourced squads and public values; older careers keep
   assert.equal(yamal.num,10);
   assert.equal(yamal.marketReference.eur,200000000);
   assert.equal(yamal.marketReference.asOf,'2026-06-05');
-  assert.equal(player('Joan Garcia').marketReference,null);
+  assert.deepEqual(player('Joan Garcia').marketReference,{eur:45000000,url:'https://www.transfermarkt.com/joan-garcia/profil/spieler/561613',asOf:'2026-12-19',checked:'2026-11-25'});
   W.activate(pinned);
   assert.ok(!pinned.roster.includes(yamal.id));
   assert.equal(V.squadReview(pinned,'Barcelona'),null);
@@ -292,7 +301,7 @@ test('the first Italy batch appends six squads and keeps the remaining 14 in the
   const previous=catalogueAt(spain.edition);
   assert.deepEqual(append(italy,previous),catalogueAt(italy.edition));
   const {countries:[row]}=coverage(italy.edition,'ITA');
-  assert.deepEqual([row.reviewed.length,row.flashscoreOnly.length,row.blockers.length,row.queue.length,row.publicReferences,row.unquotedReviewedPlayers],[6,0,0,14,3,183]);
+  assert.deepEqual([row.reviewed.length,row.flashscoreOnly.length,row.blockers.length,row.queue.length,row.publicReferences,row.unquotedReviewedPlayers],[6,0,0,14,168,18]);
   assert.equal(row.passComplete,false);
   for(const [mutate,message] of [
     [c=>c.clubs[0].url=c.clubs[1].url,/dated match evidence/],
@@ -320,7 +329,7 @@ test('new Como careers use the opening Italy edition and old careers keep their 
   assert.equal(paz.num,10);
   assert.equal(paz.marketReference.eur,80000000);
   assert.equal(paz.marketReference.asOf,'2026-05-29');
-  assert.equal(player('Jean Butez').marketReference,null);
+  assert.deepEqual(player('Jean Butez').marketReference,{eur:8000000,url:'https://www.transfermarkt.com/jean-butez/profil/spieler/290537',asOf:'2026-12-19',checked:'2026-11-25'});
   W.activate(pinned);
   assert.ok(!pinned.roster.includes(paz.id));
 });
@@ -332,7 +341,7 @@ test('the second Italy batch is reproducible and closes eight more slots without
   const next=append(italySecond,previous);
   assert.deepEqual(next,catalogueAt(italySecond.edition));
   const {countries:[row]}=coverage(italySecond.edition,'ITA');
-  assert.deepEqual([row.reviewed.length,row.flashscoreOnly.length,row.blockers.length,row.publicReferences,row.unquotedReviewedPlayers],[14,0,0,8,440]);
+  assert.deepEqual([row.reviewed.length,row.flashscoreOnly.length,row.blockers.length,row.publicReferences,row.unquotedReviewedPlayers],[14,0,0,364,84]);
   assert.deepEqual(row.queue.map(c=>c.clubId),['ITA-fiorentina','ITA-udinese','ITA-roma','ITA-bologna','ITA-monza','ITA-parma']);
   const batch=next.editions[italySecond.edition];
   assert.equal(batch.Lazio.sources.matchSheet,batch.Lecce.sources.matchSheet);
@@ -355,7 +364,7 @@ test('a fresh Milan career uses the second Italy batch and a prior pin stays on 
   assert.equal(fresh.roster.length,35);
   assert.equal(player('Goncalo Ramos').marketReference.eur,50000000);
   assert.equal(player('Goncalo Ramos').marketReference.asOf,'2026-07-22');
-  assert.equal(player('Mario Gila').marketReference,null);
+  assert.deepEqual(player('Mario Gila').marketReference,{eur:30000000,url:'https://www.transfermarkt.com/mario-gila/profil/spieler/618341',asOf:'2026-12-19',checked:'2026-11-25'});
   assert.notEqual(player('Alphadjo Cisse').id,player('El Hadji Malick Cisse').id);
   W.activate(pinned);
   assert.deepEqual(pinned.roster,original);
@@ -372,7 +381,7 @@ test('the closing Italy batch fills exactly the six outstanding atlas slots',()=
   const {countries:[after]}=coverage(italyFinal.edition,'ITA');
   const batch=next.editions[italyFinal.edition];
   assert.deepEqual(new Set(Object.values(batch).map(c=>c.clubId)),new Set(before.queue.map(c=>c.clubId)));
-  assert.deepEqual([after.reviewed.length,after.blockers.length,after.queue.length,after.publicReferences,after.unquotedReviewedPlayers],[20,0,0,14,603]);
+  assert.deepEqual([after.reviewed.length,after.blockers.length,after.queue.length,after.publicReferences,after.unquotedReviewedPlayers],[20,0,0,516,101]);
   assert.equal(after.passComplete,true);
   assert.equal(batch.Fiorentina.matchDate,'2026-11-23');
   assert.equal(batch.Fiorentina.sources.matchSheet,batch.Monza.sources.matchSheet);
@@ -394,7 +403,7 @@ test('fresh Roma careers get the sourced Malen quote without disturbing the earl
   const player=name=>W.pool.find(p=>p.club==='Roma'&&p.name===name);
   assert.equal(player('Donyell Malen').marketReference.eur,55000000);
   assert.equal(player('Donyell Malen').marketReference.asOf,'2026-09-22');
-  assert.equal(player('Rodrigo Mora').marketReference,null);
+  assert.deepEqual(player('Rodrigo Mora').marketReference,{eur:38000000,url:'https://www.transfermarkt.com/rodrigo-mora/profil/spieler/957653',asOf:'2026-12-19',checked:'2026-11-25'});
   W.activate(pinned);
   assert.equal(pinned.rosterEdition,italySecond.edition);
   assert.equal(V.squadReview(pinned,'Roma'),null);
@@ -407,7 +416,7 @@ test('official Bundesliga listings and dated match reports append four German sq
   const next=append(germany,previous);
   assert.deepEqual(next,catalogueAt(germany.edition));
   const {countries:[row]}=coverage(germany.edition,'GER');
-  assert.deepEqual([row.reviewed.length,row.flashscoreOnly.length,row.blockers.length,row.queue.length,row.publicReferences,row.unquotedReviewedPlayers],[4,0,0,14,4,126]);
+  assert.deepEqual([row.reviewed.length,row.flashscoreOnly.length,row.blockers.length,row.queue.length,row.publicReferences,row.unquotedReviewedPlayers],[4,0,0,14,116,14]);
   const batch=next.editions[germany.edition];
   assert.equal(batch['VfB Stuttgart'].sources.matchSheet,batch['Schalke 04'].sources.matchSheet);
   assert.equal(batch.Paderborn.matchDate,'2026-11-21');
@@ -438,7 +447,7 @@ test('Schalke loads its sourced first team and older careers retain their roster
   assert.equal(fresh.roster.length,34);
   const player=name=>W.pool.find(p=>p.club==='Schalke 04'&&p.name===name);
   assert.deepEqual(player('Edin Džeko').marketReference,{eur:1000000,url:'https://www.transfermarkt.com/edin-dzeko/profil/spieler/28396',asOf:'2026-06-01',checked:'2026-11-25'});
-  assert.equal(player('Loris Karius').marketReference,null);
+  assert.deepEqual(player('Loris Karius').marketReference,{eur:1200000,url:'https://www.transfermarkt.com/loris-karius/profil/spieler/85864',asOf:'2026-12-19',checked:'2026-11-25'});
   W.activate(pinned);
   assert.equal(pinned.rosterEdition,italyFinal.edition);
   assert.deepEqual(pinned.roster,original);
@@ -450,7 +459,7 @@ test('Bundesliga batch two appends six squads with separate check, match and val
   const prior=catalogueAt(germany.edition), next=append(germanySecond,prior);
   assert.deepEqual(next,catalogueAt(germanySecond.edition));
   const {summary}=coverage(germanySecond.edition,'GER');
-  assert.deepEqual([summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[10,0,8,10,304]);
+  assert.deepEqual([summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[10,0,8,277,37]);
   const batch=next.editions[germanySecond.edition];
   const bayern=batch['Bayern Munich'];
   assert.deepEqual([bayern.checked,bayern.matchDate,bayern.values['michael-olise'].asOf],['2026-12-17','2026-11-20','2026-12-10']);
@@ -494,7 +503,7 @@ test('Bundesliga batch three appends four sourced squads and rejects unverified 
   const prior=catalogueAt(germanySecond.edition), next=append(germanyThird,prior);
   assert.deepEqual(next,catalogueAt(germanyThird.edition));
   const {summary,countries:[germanyRow]}=coverage(germanyThird.edition,'GER');
-  assert.deepEqual([summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[14,0,4,14,429]);
+  assert.deepEqual([summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[14,0,4,392,51]);
   assert.deepEqual(germanyRow.queue.map(c=>c.club).sort(),['Elversberg','Hamburger SV','SC Freiburg','Werder Bremen']);
   const batch=next.editions[germanyThird.edition];
   assert.equal(batch['Borussia Dortmund'].sources.matchSheet,batch['Borussia Mönchengladbach'].sources.matchSheet);
@@ -527,7 +536,7 @@ test('the final Bundesliga batch closes every German atlas slot',()=>{
   const prior=catalogueAt(germanyThird.edition), next=append(germanyFinal,prior);
   assert.deepEqual(next,catalogueAt(germanyFinal.edition));
   const {summary,countries:[germanyRow]}=coverage(germanyFinal.edition,'GER');
-  assert.deepEqual([summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[18,0,0,18,548]);
+  assert.deepEqual([summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[18,0,0,503,63]);
   assert.ok(germanyRow.passComplete);
   const batch=next.editions[germanyFinal.edition];
   assert.equal(batch['Werder Bremen'].sources.matchSheet,batch['Hamburger SV'].sources.matchSheet);
@@ -561,7 +570,7 @@ test('Ligue 1 batches replay with pinned squad sources, official match checks an
   const next=append(franceFirst,prior);
   assert.deepEqual(next,catalogueAt(franceFirst.edition));
   const {summary,countries:[france]}=coverage(franceFirst.edition,'FRA');
-  assert.deepEqual([summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[4,0,14,4,101]);
+  assert.deepEqual([summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[4,0,14,98,7]);
   assert.ok(france.queue.some(c=>c.club==='Rennes'));
   const batch=next.editions[franceFirst.edition];
   assert.deepEqual(Object.values(batch).map(c=>c.players.length),[26,29,25,25]);
@@ -606,7 +615,7 @@ test('Ligue 1 closeout replays all 14 remaining squads with no open French slots
   assert.deepEqual(next,catalogueAt(franceFinal.edition));
   assert.deepEqual(next.editions[franceFirst.edition],prior.editions[franceFirst.edition]);
   const {summary,countries:[france]}=coverage(franceFinal.edition,'FRA');
-  assert.deepEqual([summary.total,summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[18,18,0,0,18,464]);
+  assert.deepEqual([summary.total,summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[18,18,0,0,390,92]);
   assert.ok(france.passComplete);
   assert.deepEqual(france.queue,[]);
   const batch=next.editions[franceFinal.edition];
@@ -645,7 +654,7 @@ test('France closeout preserves career pins and distinguishes sourced values and
   }
   assert.deepEqual(named('Casper Tengstedt').map(p=>p.club),['Toulouse']);
   assert.equal(named('Guillaume Restes')[0].marketReference.eur,18_000_000);
-  assert.equal(named('Casper Tengstedt')[0].marketReference,null);
+  assert.deepEqual(named('Casper Tengstedt')[0].marketReference,{eur:8000000,url:'https://www.transfermarkt.com/casper-tengstedt/profil/spieler/464598',asOf:'2026-12-19',checked:'2026-11-25'});
   assert.ok(named('Otávio').some(p=>p.club==='Eintracht Frankfurt'));
   assert.ok(named('Otávio Ataíde').some(p=>p.club==='Paris FC'));
   assert.deepEqual(named('Alex Teixeira').map(p=>p.club).sort(),['Le Havre']);
@@ -660,7 +669,7 @@ test('Dutch review replays all 18 atlas slots with pinned evidence for both comp
   const prior=catalogueAt(franceFinal.edition),next=append(netherlands,prior);
   assert.deepEqual(next,catalogueAt(netherlands.edition));
   const {summary,countries:[dutch]}=coverage(netherlands.edition,'NED');
-  assert.deepEqual([summary.total,summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[18,18,0,0,18,470]);
+  assert.deepEqual([summary.total,summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[18,18,0,0,391,97]);
   assert.ok(dutch.passComplete);
   assert.equal(coverage(prior.latest,'NED').summary.pendingPass,18);
   const batch=next.editions[netherlands.edition];
@@ -706,7 +715,7 @@ test('Dutch careers keep earlier roster pins and apply only reviewed identity an
   assert.equal(named('Ricardo Pepi')[0].marketReference.eur,30_000_000);
   assert.equal(named('Charles-Andreas Brym')[0].marketReference.asOf,'2026-05-28');
   assert.equal(named('Givairo Read')[0].marketReference.eur,30_000_000);
-  assert.equal(named('Ryan Flamingo')[0].marketReference,null);
+  assert.deepEqual(named('Ryan Flamingo')[0].marketReference,{eur:10000000,url:'https://www.transfermarkt.com/ryan-flamingo/profil/spieler/586429',asOf:'2026-12-19',checked:'2026-11-25'});
   W.activate(JSON.parse(JSON.stringify(older)));
   assert.ok(W.pool.some(p=>p.id==='m1:POR-estrela-amadora:17'));
   assert.ok(!W.pool.some(p=>p.id.startsWith('m1:NED-psv-eindhoven:verified:')));
@@ -718,7 +727,7 @@ test('Portugal opening batch replays with dated evidence and leaves the other at
   const prior=catalogueAt(netherlands.edition), next=append(portugal,prior);
   assert.deepEqual(next,catalogueAt(portugal.edition));
   const {summary}=coverage(portugal.edition,'POR');
-  assert.deepEqual([summary.total,summary.reviewed,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[18,4,14,7,109]);
+  assert.deepEqual([summary.total,summary.reviewed,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[18,4,14,103,13]);
   const batch=next.editions[portugal.edition];
   assert.deepEqual(Object.values(batch).map(c=>c.players.length),[27,30,31,28]);
   assert.ok(Object.values(batch).every(c=>c.competition==='Liga Portugal Betclic'));
@@ -752,7 +761,7 @@ test('Portugal edition moves Echeverri for new careers only and separates the tw
   assert.deepEqual(named('Luis Suárez').map(p=>p.club).sort(),['Inter Miami','Sporting CP']);
   assert.equal(named('Gianluca Prestianni')[0].marketReference.eur,40_000_000);
   assert.equal(named('Gianluca Prestianni')[0].marketReference.asOf,'2026-09-29');
-  assert.equal(named('Claudio Echeverri')[0].marketReference,null);
+  assert.deepEqual(named('Claudio Echeverri')[0].marketReference,{eur:18000000,url:'https://www.transfermarkt.com/claudio-echeverri/profil/spieler/994536',asOf:'2026-12-19',checked:'2026-11-25'});
   W.activate(JSON.parse(JSON.stringify(saved)));
   assert.deepEqual(named('Claudio Echeverri').map(p=>p.club),['Manchester City']);
 });
@@ -764,7 +773,7 @@ test('Portugal closeout replays all remaining atlas slots with correct divisions
   assert.deepEqual(next,catalogueAt(portugalCloseout.edition));
   assert.equal(next.parents[portugalCloseout.edition],portugal.edition);
   const {summary,countries:[country]}=coverage(portugalCloseout.edition,'POR');
-  assert.deepEqual([summary.total,summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[18,18,0,0,11,540]);
+  assert.deepEqual([summary.total,summary.reviewed,summary.documentedBlockers,summary.pendingPass,summary.publicReferences,summary.unquotedReviewedPlayers],[18,18,0,0,400,151]);
   const clubs=V.editionClubs(portugalCloseout.edition);
   const squads=country.reviewed.map(name=>clubs[name]);
   assert.deepEqual(squads.filter(r=>r.competition==='Liga Portugal 2 Meu Super').map(r=>r.clubId).sort(),['POR-avs','POR-tondela']);

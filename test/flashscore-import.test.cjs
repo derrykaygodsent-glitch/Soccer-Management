@@ -5,10 +5,13 @@ const capture=require('../data/flashscore-squads/2026-11-25-nigeria.json');
 const current=require('../src/data/verified-squads.json');
 const V=require('../src/world-version');
 const old=()=>{const b=structuredClone(current);delete b.editions[capture.edition];delete b.parents[capture.edition];b.latest=current.parents[capture.edition];return b;};
+/* The transfermarkt merge later adds its own values to released editions; the importer's
+   contract is that it changes nothing itself, so those are excluded from the comparison. */
+const withoutTM=ed=>{const c=structuredClone(ed);for(const rec of Object.values(c)){if(rec&&rec.values)for(const [k,v] of Object.entries(rec.values))if(v.asOf==='2026-12-19')delete rec.values[k];if(rec.values&&!Object.keys(rec.values).length)delete rec.values;}return c;};
 
 test('one Flashscore batch appends exact club IDs without changing released squads',()=>{
   const before=old(),newer=append(capture,before),batch=newer.editions[capture.edition];
-  assert.deepEqual(batch,current.editions[capture.edition]);
+  assert.deepEqual(withoutTM(batch),withoutTM(current.editions[capture.edition]));
   assert.deepEqual(JSON.parse(serialize(newer)),newer);
   assert.deepEqual([batch['Niger Tornadoes'].players.length,batch['Kano Pillars'].players.length,batch['Plateau United'].players.length,batch['Ikorodu City'].players.length],[30,27,34,22]);
   assert.ok(Object.keys(before.editions).every(k=>JSON.stringify(newer.editions[k])===JSON.stringify(before.editions[k])));
@@ -42,8 +45,8 @@ test('only new careers get the Flashscore squads and Alimi value, while unquoted
   const alimi=player('Sikiru Alimi'),musa=player('Ahmed Musa');
   assert.equal(alimi.marketReference.eur,190000);
   assert.equal(alimi.marketReference.checked,capture.checked);
-  assert.equal(musa.marketReference,null);
-  assert.ok(musa.value>0);
+  assert.equal(musa.marketReference.eur,350000);
+  assert.match(musa.marketReference.url,/transfermarkt\.com\/ahmed-musa\/profil\/spieler\/168337$/);
   assert.ok(Y.evolve([alimi],'flashscore',2027).next.every(p=>!p.marketReference));
   W.activate(saved);
   assert.equal(saved.rosterEdition,current.parents[capture.edition]);
@@ -55,7 +58,7 @@ test('Bendel and Kwara append Flashscore snapshots without changing the prior ed
   const batchCapture=require('../data/flashscore-squads/2026-11-25-nigeria-02.json');
   const before=structuredClone(current),edition=batchCapture.edition;
   before.latest=before.parents[edition];delete before.parents[edition];delete before.editions[edition];
-  assert.deepEqual(append(batchCapture,before).editions[edition],current.editions[edition]);
+  assert.deepEqual(withoutTM(append(batchCapture,before).editions[edition]),withoutTM(current.editions[edition]));
   const old={rosterEdition:before.latest},latest={rosterEdition:edition};
   for(const club of ['Bendel Insurance','Kwara United'])assert.equal(V.squadReview(old,club),null);
   const bendel=V.squadReview(latest,'Bendel Insurance'),kwara=V.squadReview(latest,'Kwara United');

@@ -30,18 +30,16 @@ test('unquoted Ghana players are bounded simulations, and season changes do not 
   W.activate(W.create(profile,'simulated-values'));
   const players=W.pool.filter(p=>p.club&&p.home==='Ghana'&&!p.marketReference);
   assert.ok(players.length>200);
-  /* No simulated local Ghanaian player is worth GH¢1,000,000: at the game's own rates
-     (GH¢15.35 and €1.19 per luma) that ceiling is €77,524, and the Ghana profile stops at €75,000. */
-  const ceiling=Math.floor(1000000*C.rate('France')/C.rate('Ghana'));
-  assert.ok(ceiling>=75000);
-  assert.ok(players.every(p=>p.value>=10000&&p.value<=75000));
-  assert.ok(players.every(p=>p.value<=ceiling));
+  /* Simulated values are bounded by the Ghana profile's own arithmetic — there is no
+     separate Ghanaian ceiling; sourced quotes above it are kept exactly as recorded. */
+  assert.ok(players.every(p=>p.value>=10000&&p.value<=100000));
   const anning=W.pool.find(p=>p.marketReference?.url.endsWith('/580330'));
   const future=Y.evolve([anning],'future',2027);
   assert.equal(future.next[0].marketReference,null);
   assert.ok(future.next[0].value<30000);
   assert.ok(future.intake.every(p=>!p.marketReference));
-  const abroad=W.pool.find(p=>p.club&&p.home==='England');
+  const abroad=W.pool.find(p=>p.club&&!p.marketReference&&!['Ghana','Nigeria'].includes(p.home));
+  assert.ok(abroad,'an unquoted player outside the profiled nations still exists');
   assert.equal(abroad.value,Math.round((D.ROLE_WEIGHTS[abroad.pos](abroad.attrs)/50)**5*1000)*100);
 });
 

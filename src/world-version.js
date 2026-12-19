@@ -66,7 +66,8 @@
     const ageFactor = player.age < 19 ? .7 : player.age > 30 ? Math.max(.45, 1 - (player.age - 30) * .1) : 1;
     const roleFactor = player.pos === 'GK' ? .85 : 1;
     const euros = Math.round(((profile.baselineEur + (ability-65)*1600)*ageFactor*roleFactor)/5000)*5000;
-    return {value:Math.max(profile.minEur,Math.min(profile.maxEur,euros)), marketReference:null};
+    const capped = profile.maxEur == null ? euros : Math.min(profile.maxEur, euros);
+    return {value:Math.max(profile.minEur,capped), marketReference:null};
   }
 
   /* A reviewed club is a whole roster replacement, never a merge with national-pool names.
