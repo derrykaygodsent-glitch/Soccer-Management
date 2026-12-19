@@ -370,6 +370,37 @@ Done in this pass:
   (Antwi) exactly as Transfermarkt records them.
 - [x] Suite green apart from the six known failures.
 
+## Phase F — generated players: names, values, overalls
+
+The phase Phase E promised: the players the game invents itself — retiring legends' regens and
+every academy graduate — meet the same three rules as the real ones. Their name comes from their
+own nation's traditions, their value from the league they actually play in (figures as recorded,
+never converted), and their overall is read off their own attributes.
+
+Done in this pass:
+
+- [x] **Names** (`src/season-turnover.js`): a regen is generated through
+  `world-people.person(id, {nation, club, home})`, so a Ghanaian legend's heir carries a Ghanaian
+  name instead of a splice of two strangers from the world's name pools. The two draws the old
+  splice made are kept as no-ops so the attribute and age stream behind every regen is unchanged.
+  Academy graduates were already named through their club's heritage — untouched.
+- [x] **Overalls** (`src/season-turnover.js`): every player rebuilt at a season turn — the regen,
+  the graduate, the veteran whose attributes just moved — now carries
+  `ovr: D.overall(pos, attrs)`. Nobody wears the overall the man before him had.
+- [x] **Values — league profiles derived from real figures** (`scripts/build-market-profiles.cjs`
+  → `marketValues.profiles`): each of the 19 reviewed leagues now carries a profile of
+  `baselineEur` = the median figure its own sources record and `minEur` = the cheapest figure
+  they record (England €20M/€50k, Spain €4.5M/€100k, Japan €400k/€25k, …). Ghana and Nigeria keep
+  their hand-authored profiles exactly.
+- [x] **The generated-player price** (`valuation()`): `baseline × (1 + (ability − 65) × 4%)`,
+  then the existing age and position factors, floored at the league's own cheapest figure. For
+  Ghana this is byte-for-byte the arithmetic it always had. Quotes still return first and stay
+  verbatim; a player with no quote and no profiled league (Kenya, and the rest of the world)
+  keeps the pure ability curve.
+- [x] The profile follows the **club's nation**, not any heritage field, so an academy graduate
+  born abroad is still priced by the league that employs him.
+- [x] Suite green apart from the six known failures (856 tests).
+
 ## World rebuild · before Phase 4 (done)
 
 The crests were rejected twice before they were right, and the content they sat on was rejected

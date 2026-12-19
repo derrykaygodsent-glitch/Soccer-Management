@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d141e">
-  <meta name="tl-build" content="ea9c92f2efec70d8faf5">
+  <meta name="tl-build" content="9f7dc6dad99793f8379f">
   <title>Touchline 26</title>
   <style>/* ============================================================================
    Touchline 26: canonical design tokens (Phase 0)
@@ -31479,7 +31479,7 @@ const technical=new Set('corners crossing dribbling finishing firstTouch freeKic
 function opportunity(w,p,key){if(!w)return 0;const sharp=signal(w.sharpness),mood=signal(w.mood),settled=signal(w.settled),cohesion=signal(w.teamCohesion),chemistry=signal(w.chemistry),form=w.matchRating==null?0:Math.max(-1,Math.min(1,(Number(w.matchRating)-6)/4)),sessions=ratio(w.sessions,30),coached=ratio(w.coached,30),minutes=ratio(w.minutes,6000),matches=ratio(w.appearances,30),role=(roleSkills[p?.pos]||'').split(' ').includes(key);let focus=0;if(technical.has(key))focus=sessions*.025+coached*.02+(role?minutes*.015:0);else if(physical.has(key))focus=sessions*.025+sharp*.012+(role?minutes*.012:0);else if(mental.has(key))focus=cohesion*.02+minutes*.02+form*.012+(role?matches*.01:0);else if(keepers.has(key))focus=sessions*.018+coached*.02+(role?minutes*.02:0);return -.12+Math.min(.24,(w.minutes||0)/6000)+Math.min(.18,(w.sessions||0)*.012)+Math.min(.09,(w.coached||0)*.008)+Math.min(.07,(w.ground||0)*.006)-Math.min(.28,(w.injuryDays||0)*.005)+Math.min(.04,(w.appearances||0)*.0014)+sharp*.035+mood*.02+settled*.02+cohesion*.025+chemistry*.02+form*.025+focus;}
 function evolve(players,seed,y,work={}){const retired=[],intake=[],next=players.map(p=>{const random=D.mulberry32(D.seedFor(`${seed}:${p.id}:${y}`)),age=p.age+1,attrs={...p.attrs};let q;if(age>=(p.pos==='GK'?37:34)&&(random()<.28||age>=41)){const id=`y1:${y}:${p.club||p.nation}:${p.num}:${retired.length}`;/* A regen is the same nationality as the man he replaces, so his name comes from that
    nation's own naming traditions rather than a splice of two strangers from the whole world.
-   The two draws the old splice made are kept so the attribute stream behind them is unchanged. */const heir=people().person(id,{nation:p.nation,club:p.club,home:p.club});random();random();for(const k of Object.keys(attrs))attrs[k]=Math.max(1,Math.min(18,Math.round((attrs[k]+6+random()*7)/2+random()*4-3)));q={...p,id,name:heir.name,age:16+Math.floor(random()*3),attrs,ceiling:undefined,intakeYear:y,change:null};retired.push(p);intake.push(q);}else{const iq=(g.TLZones||require('./tactical-zones')).ability(p),changes={};for(const k of Object.keys(attrs)){const isPhysical=physical.has(k),roll=random(),delta=age<=24&&iq.ca<iq.pa&&roll<.20+iq.professionalism*.009+opportunity(work[p.id],p,k)?1:age>=30&&isPhysical&&roll<.48?-1:age>=34&&roll<.17?-1:!isPhysical&&age<=34&&iq.ca<iq.pa&&roll>.93-opportunity(work[p.id],p,k)*.35?1:0;const val=Math.max(1,Math.min(20,attrs[k]+delta));if(val!==attrs[k])changes[k]=val-attrs[k];attrs[k]=val;if(work[p.id]&&delta>0&&(g.TLZones||require('./tactical-zones')).ability({...p,attrs}).ca>iq.pa){attrs[k]-=delta;delete changes[k];}}q={...p,attrs,age,ceiling:iq.pa,change:changes};}return Object.assign(q,val().valuation(q,D,p));});/* Every academy graduates a small cohort each year, whether or not a veteran retired to make room:
+   The two draws the old splice made are kept so the attribute stream behind them is unchanged. */const heir=people().person(id,{nation:p.nation,club:p.club,home:p.club});random();random();for(const k of Object.keys(attrs))attrs[k]=Math.max(1,Math.min(18,Math.round((attrs[k]+6+random()*7)/2+random()*4-3)));q={...p,id,name:heir.name,age:16+Math.floor(random()*3),attrs,ovr:D.overall(p.pos,attrs),ceiling:undefined,intakeYear:y,change:null};retired.push(p);intake.push(q);}else{const iq=(g.TLZones||require('./tactical-zones')).ability(p),changes={};for(const k of Object.keys(attrs)){const isPhysical=physical.has(k),roll=random(),delta=age<=24&&iq.ca<iq.pa&&roll<.20+iq.professionalism*.009+opportunity(work[p.id],p,k)?1:age>=30&&isPhysical&&roll<.48?-1:age>=34&&roll<.17?-1:!isPhysical&&age<=34&&iq.ca<iq.pa&&roll>.93-opportunity(work[p.id],p,k)*.35?1:0;const val=Math.max(1,Math.min(20,attrs[k]+delta));if(val!==attrs[k])changes[k]=val-attrs[k];attrs[k]=val;if(work[p.id]&&delta>0&&(g.TLZones||require('./tactical-zones')).ability({...p,attrs}).ca>iq.pa){attrs[k]-=delta;delete changes[k];}}q={...p,attrs,age,ovr:D.overall(p.pos,attrs),ceiling:iq.pa,change:changes};}return Object.assign(q,val().valuation(q,D,p));});/* Every academy graduates a small cohort each year, whether or not a veteran retired to make room:
    the family path (a child earning a trial) needs a real place to earn. */
   const atlas=g.TLMeridian||require('./meridian');
   const squadSize=new Map();
@@ -31490,7 +31490,7 @@ function evolve(players,seed,y,work={}){const retired=[],intake=[],next=players.
     const seed=`y1:${y}:${m.id}`;
     D.genSquad({id:seed,rep:52},D.seedFor(seed)).slice(0,need).forEach((p,i)=>{
       const id=seed+':'+i;
-      const youth={...p,id,nation:c.name,club:m.name,age:16+(D.seedFor(id+':age')%3),intakeYear:y,change:null};
+      const youth={...p,id,nation:c.name,club:m.name,age:16+(D.seedFor(id+':age')%3),ovr:D.overall(p.pos,p.attrs),intakeYear:y,change:null};
       Object.assign(youth,val().valuation(youth,D));
       intake.push(youth);next.push(youth);squadSize.set(m.name,(squadSize.get(m.name)||0)+1);
     });
@@ -175630,6 +175630,91 @@ const api={season,dayOf,round,opportunity,evolve};g.TLTurnover=api;if(typeof mod
     "baselineEur": 35000,
     "minEur": 10000,
     "maxEur": 100000
+   },
+   "Argentina": {
+    "source": "argentina",
+    "baselineEur": 500000,
+    "minEur": 10000
+   },
+   "Brazil": {
+    "source": "brazil",
+    "baselineEur": 1500000,
+    "minEur": 50000
+   },
+   "Colombia": {
+    "source": "colombia",
+    "baselineEur": 250000,
+    "minEur": 25000
+   },
+   "Egypt": {
+    "source": "egypt",
+    "baselineEur": 150000,
+    "minEur": 25000
+   },
+   "England": {
+    "source": "england",
+    "baselineEur": 20000000,
+    "minEur": 50000
+   },
+   "France": {
+    "source": "france",
+    "baselineEur": 4000000,
+    "minEur": 50000
+   },
+   "Germany": {
+    "source": "germany",
+    "baselineEur": 4500000,
+    "minEur": 100000
+   },
+   "Italy": {
+    "source": "italy",
+    "baselineEur": 6000000,
+    "minEur": 50000
+   },
+   "Japan": {
+    "source": "japan",
+    "baselineEur": 400000,
+    "minEur": 25000
+   },
+   "Mexico": {
+    "source": "mexico",
+    "baselineEur": 1300000,
+    "minEur": 25000
+   },
+   "Netherlands": {
+    "source": "netherlands",
+    "baselineEur": 1000000,
+    "minEur": 25000
+   },
+   "Poland": {
+    "source": "poland",
+    "baselineEur": 400000,
+    "minEur": 25000
+   },
+   "Portugal": {
+    "source": "portugal",
+    "baselineEur": 1000000,
+    "minEur": 50000
+   },
+   "Saudi Arabia": {
+    "source": "saudi",
+    "baselineEur": 350000,
+    "minEur": 10000
+   },
+   "Spain": {
+    "source": "spain",
+    "baselineEur": 4500000,
+    "minEur": 100000
+   },
+   "Turkey": {
+    "source": "turkey",
+    "baselineEur": 1500000,
+    "minEur": 25000
+   },
+   "United States": {
+    "source": "usa",
+    "baselineEur": 1000000,
+    "minEur": 25000
    }
   },
   "players": {
@@ -191253,7 +191338,11 @@ const api={season,dayOf,round,opportunity,evolve};g.TLTurnover=api;if(typeof mod
       const [eur, source, asOf] = price;
       return {value:eur, marketReference:{eur, url:market.sources[source], asOf, checked:market.checked}};
     }
-    const profile = player.club && market.profiles?.[player.home || player.nation];
+    // A generated player is priced like the league he plays in: the club's own nation first,
+    // so an academy graduate who carries a foreign heritage at home still meets the market
+    // of the league that employs him.
+    const league = (g.TLMeridian||require('./meridian')).clubNation?.[player.club];
+    const profile = player.club && market.profiles?.[league || player.home || player.nation];
     if (!profile) return {value:Math.round((ability/50)**5*100000/100)*100, marketReference:null};
     if (previous?.id === player.id && (price || previous?.marketReference)) {
       // After time passes in a career, the result is simulated rather than an unchanged public quote.
@@ -191262,7 +191351,11 @@ const api={season,dayOf,round,opportunity,evolve};g.TLTurnover=api;if(typeof mod
     }
     const ageFactor = player.age < 19 ? .7 : player.age > 30 ? Math.max(.45, 1 - (player.age - 30) * .1) : 1;
     const roleFactor = player.pos === 'GK' ? .85 : 1;
-    const euros = Math.round(((profile.baselineEur + (ability-65)*1600)*ageFactor*roleFactor)/5000)*5000;
+    /* A generated player is priced like the league he plays in: the profile's baseline is the
+       median figure that league's own sources record, each ability point past the middle is
+       worth 4% of that baseline, and age and position factor it as before. For Ghana (baseline
+       40,000) this is byte-for-byte the arithmetic the profile was authored with. */
+    const euros = Math.round((profile.baselineEur * (1 + (ability-65)*.04) * ageFactor * roleFactor)/5000)*5000;
     const capped = profile.maxEur == null ? euros : Math.min(profile.maxEur, euros);
     return {value:Math.max(profile.minEur,capped), marketReference:null};
   }

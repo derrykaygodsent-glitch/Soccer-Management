@@ -144088,6 +144088,91 @@
     "baselineEur": 35000,
     "minEur": 10000,
     "maxEur": 100000
+   },
+   "Argentina": {
+    "source": "argentina",
+    "baselineEur": 500000,
+    "minEur": 10000
+   },
+   "Brazil": {
+    "source": "brazil",
+    "baselineEur": 1500000,
+    "minEur": 50000
+   },
+   "Colombia": {
+    "source": "colombia",
+    "baselineEur": 250000,
+    "minEur": 25000
+   },
+   "Egypt": {
+    "source": "egypt",
+    "baselineEur": 150000,
+    "minEur": 25000
+   },
+   "England": {
+    "source": "england",
+    "baselineEur": 20000000,
+    "minEur": 50000
+   },
+   "France": {
+    "source": "france",
+    "baselineEur": 4000000,
+    "minEur": 50000
+   },
+   "Germany": {
+    "source": "germany",
+    "baselineEur": 4500000,
+    "minEur": 100000
+   },
+   "Italy": {
+    "source": "italy",
+    "baselineEur": 6000000,
+    "minEur": 50000
+   },
+   "Japan": {
+    "source": "japan",
+    "baselineEur": 400000,
+    "minEur": 25000
+   },
+   "Mexico": {
+    "source": "mexico",
+    "baselineEur": 1300000,
+    "minEur": 25000
+   },
+   "Netherlands": {
+    "source": "netherlands",
+    "baselineEur": 1000000,
+    "minEur": 25000
+   },
+   "Poland": {
+    "source": "poland",
+    "baselineEur": 400000,
+    "minEur": 25000
+   },
+   "Portugal": {
+    "source": "portugal",
+    "baselineEur": 1000000,
+    "minEur": 50000
+   },
+   "Saudi Arabia": {
+    "source": "saudi",
+    "baselineEur": 350000,
+    "minEur": 10000
+   },
+   "Spain": {
+    "source": "spain",
+    "baselineEur": 4500000,
+    "minEur": 100000
+   },
+   "Turkey": {
+    "source": "turkey",
+    "baselineEur": 1500000,
+    "minEur": 25000
+   },
+   "United States": {
+    "source": "usa",
+    "baselineEur": 1000000,
+    "minEur": 25000
    }
   },
   "players": {

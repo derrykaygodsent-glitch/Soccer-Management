@@ -56,7 +56,11 @@
       const [eur, source, asOf] = price;
       return {value:eur, marketReference:{eur, url:market.sources[source], asOf, checked:market.checked}};
     }
-    const profile = player.club && market.profiles?.[player.home || player.nation];
+    // A generated player is priced like the league he plays in: the club's own nation first,
+    // so an academy graduate who carries a foreign heritage at home still meets the market
+    // of the league that employs him.
+    const league = (g.TLMeridian||require('./meridian')).clubNation?.[player.club];
+    const profile = player.club && market.profiles?.[league || player.home || player.nation];
     if (!profile) return {value:Math.round((ability/50)**5*100000/100)*100, marketReference:null};
     if (previous?.id === player.id && (price || previous?.marketReference)) {
       // After time passes in a career, the result is simulated rather than an unchanged public quote.
@@ -65,7 +69,11 @@
     }
     const ageFactor = player.age < 19 ? .7 : player.age > 30 ? Math.max(.45, 1 - (player.age - 30) * .1) : 1;
     const roleFactor = player.pos === 'GK' ? .85 : 1;
-    const euros = Math.round(((profile.baselineEur + (ability-65)*1600)*ageFactor*roleFactor)/5000)*5000;
+    /* A generated player is priced like the league he plays in: the profile's baseline is the
+       median figure that league's own sources record, each ability point past the middle is
+       worth 4% of that baseline, and age and position factor it as before. For Ghana (baseline
+       40,000) this is byte-for-byte the arithmetic the profile was authored with. */
+    const euros = Math.round((profile.baselineEur * (1 + (ability-65)*.04) * ageFactor * roleFactor)/5000)*5000;
     const capped = profile.maxEur == null ? euros : Math.min(profile.maxEur, euros);
     return {value:Math.max(profile.minEur,capped), marketReference:null};
   }

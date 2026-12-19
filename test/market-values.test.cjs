@@ -38,9 +38,46 @@ test('unquoted Ghana players are bounded simulations, and season changes do not 
   assert.equal(future.next[0].marketReference,null);
   assert.ok(future.next[0].value<30000);
   assert.ok(future.intake.every(p=>!p.marketReference));
-  const abroad=W.pool.find(p=>p.club&&!p.marketReference&&!['Ghana','Nigeria'].includes(p.home));
+  /* Every generated player — the regen, the graduates — carries an overall read off his own
+     fresh attributes, never the one the man before him wore. */
+  assert.equal(future.next[0].ovr,D.overall(future.next[0].pos,future.next[0].attrs));
+  assert.ok(future.intake.every(p=>p.ovr===D.overall(p.pos,p.attrs)),'graduates are rated from their attributes');
+  assert.ok(future.intake.every(p=>p.value>0),'every graduate carries a value');
+  const abroad=W.pool.find(p=>p.club&&!p.marketReference&&!Object.hasOwn(marketValues.profiles,p.home));
   assert.ok(abroad,'an unquoted player outside the profiled nations still exists');
   assert.equal(abroad.value,Math.round((D.ROLE_WEIGHTS[abroad.pos](abroad.attrs)/50)**5*1000)*100);
+});
+
+test('Every league prices its unquoted players from its own recorded market figures',()=>{
+  W.activate(W.create(profile,'profiled-values'));
+  const {profiles}=marketValues;
+  /* The two hand-authored profiles are left exactly as they were written. */
+  assert.deepEqual(profiles.Ghana,{source:'league',baselineEur:40000,minEur:10000});
+  assert.deepEqual(profiles.Nigeria,{source:'npfl',baselineEur:35000,minEur:10000,maxEur:100000});
+  /* Every other reviewed league carries the median and the cheapest figure its own
+     sources record — the same numbers, never converted, never invented. */
+  const derived={
+    Argentina:[500000,10000], Brazil:[1500000,50000], Colombia:[250000,25000],
+    Egypt:[150000,25000], England:[20000000,50000], France:[4000000,50000],
+    Germany:[4500000,100000], Italy:[6000000,50000], Japan:[400000,25000],
+    Mexico:[1300000,25000], Netherlands:[1000000,25000], Poland:[400000,25000],
+    Portugal:[1000000,50000], 'Saudi Arabia':[350000,10000], Spain:[4500000,100000],
+    Turkey:[1500000,25000], 'United States':[1000000,25000],
+  };
+  assert.deepEqual(Object.keys(profiles).sort(),['Ghana','Nigeria',...Object.keys(derived)].sort(),'one profile per reviewed league');
+  for(const [nation,[baselineEur,minEur]] of Object.entries(derived)){
+    assert.equal(profiles[nation].baselineEur,baselineEur,`${nation} baseline`);
+    assert.equal(profiles[nation].minEur,minEur,`${nation} floor`);
+  }
+  /* An unquoted player in a profiled league is priced by his league, his own ability and age. */
+  const p=W.pool.find(p=>p.club&&p.home==='England'&&!p.marketReference);
+  assert.ok(p,'an unquoted English player exists');
+  const ability=D.ROLE_WEIGHTS[p.pos](p.attrs);
+  const ageFactor=p.age<19?.7:p.age>30?Math.max(.45,1-(p.age-30)*.1):1;
+  const roleFactor=p.pos==='GK'?.85:1;
+  assert.equal(p.value,Math.max(50000,Math.round((20000000*(1+(ability-65)*.04)*ageFactor*roleFactor)/5000)*5000));
+  assert.equal(p.marketReference,null);
+  assert.ok(p.value>=50000&&p.value<=50000000,'inside the league\'s recorded range');
 });
 
 test('reopening a pinned career leaves balance, roster and signed wage and release terms intact',()=>{
