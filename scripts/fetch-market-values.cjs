@@ -116,7 +116,7 @@ async function httpGet(url) {
   return { status: res.status, text: await res.text() };
 }
 
-async function get(url, tries = 3) {
+async function get(url, tries = 4) {
   const challenge = (status, text) => status === 202 || (status === 200 && text.length < 10000);
   let challengeSaved = false;
   const log = (...a) => { if (process.env.MV_VERBOSE || process.env.GITHUB_ACTIONS) console.log('[get]', ...a); };
@@ -135,7 +135,7 @@ async function get(url, tries = 3) {
       try { fs.writeFileSync(path.join(OUT, '_challenge.html'), text); } catch {}
     }
     const retryable = wasChallenge || status === 429 || status >= 500;
-    if (retryable && attempt < tries) { await sleep(4000 * attempt); continue; }
+    if (retryable && attempt < tries) { await sleep(wasChallenge ? 15000 * attempt : 4000 * attempt); continue; }
     break;
   }
   /* Last resorts: the .co.uk mirror and public proxies, whose IPs transfermarkt does not
@@ -243,6 +243,7 @@ async function main() {
       const out = { league: t.id, slug: t.slug, code, source, fetchedAt: new Date().toISOString().slice(0, 10), players };
       fs.writeFileSync(path.join(OUT, t.id + '.json'), JSON.stringify(out, null, 1));
       note('- **' + t.id + '**: ' + players.length + ' players · values ' + rawSamples.join(', ') + ' · first: ' + players.slice(0, 3).map(p => p.club + ' — ' + p.name + ' — €' + p.value).join(' | '));
+      await sleep(3000);
     } catch (err) {
       failures.push(t.id + ': ' + (err && err.message || err));
       note('- **' + t.id + '** FAILED: ' + (err && err.message || err));
@@ -256,7 +257,7 @@ async function main() {
   }
 }
 
-const DELAY_MS = 900;
+const DELAY_MS = 1500;
 
 if (require.main === module) {
   main().catch(err => {
