@@ -1,48 +1,50 @@
-node: v22.24.0  head: ef09cd5e07fdf5122aa47b9ca491c933f3b21928
-total 652
-drwxr-xr-x 2 runner runner   4096 Dec 19 00:05 .
-drwxr-xr-x 5 runner runner   4096 Dec 19 00:05 ..
--rw-r--r-- 1 runner runner  22638 Dec 19 00:06 _challenge.html
--rw-r--r-- 1 runner runner     63 Dec 19 00:06 _diag.txt
--rw-r--r-- 1 runner runner    374 Dec 19 00:05 _error.txt
--rw-r--r-- 1 runner runner     89 Dec 19 00:05 _failures.txt
--rw-r--r-- 1 runner runner   1549 Dec 19 00:06 _fetch-log.txt
--rw-r--r-- 1 runner runner      0 Dec 19 00:05 _nav-probe.html
--rw-r--r-- 1 runner runner      0 Dec 19 00:05 _nav.html
--rw-r--r-- 1 runner runner 147550 Dec 19 00:06 _sample-p1.html
--rw-r--r-- 1 runner runner 146854 Dec 19 00:06 _sample-p2.html
--rw-r--r-- 1 runner runner 146327 Dec 19 00:06 _sample-p3.html
--rw-r--r-- 1 runner runner 146018 Dec 19 00:05 _sample.html
--rw-r--r-- 1 runner runner  22473 Dec 19 00:06 england.json
+node: v22.24.0  head: 071e85da9a672713623e3a9367290954775b2d56
+total 1080
+drwxr-xr-x 2 runner runner   4096 Dec 19 00:28 .
+drwxr-xr-x 5 runner runner   4096 Dec 19 00:27 ..
+-rw-r--r-- 1 runner runner 164647 Dec 19 00:28 _challenge.html
+-rw-r--r-- 1 runner runner     63 Dec 19 01:07 _diag.txt
+-rw-r--r-- 1 runner runner 146111 Dec 19 00:28 _dup-p5.html
+-rw-r--r-- 1 runner runner 146086 Dec 19 00:28 _dup-p6.html
+-rw-r--r-- 1 runner runner    374 Dec 19 00:27 _error.txt
+-rw-r--r-- 1 runner runner     89 Dec 19 00:27 _failures.txt
+-rw-r--r-- 1 runner runner   2011 Dec 19 00:28 _fetch-log.txt
+-rw-r--r-- 1 runner runner      0 Dec 19 00:27 _nav-probe.html
+-rw-r--r-- 1 runner runner      0 Dec 19 00:27 _nav.html
+-rw-r--r-- 1 runner runner 145993 Dec 19 00:28 _sample-p1.html
+-rw-r--r-- 1 runner runner 148246 Dec 19 00:28 _sample-p2.html
+-rw-r--r-- 1 runner runner 146494 Dec 19 00:28 _sample-p3.html
+-rw-r--r-- 1 runner runner 146018 Dec 19 00:27 _sample.html
+-rw-r--r-- 1 runner runner  22473 Dec 19 00:28 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: ef09cd5e07fdf5122aa47b9ca491c933f3b21928
-total 652
-drwxr-xr-x 2 runner runner   4096 Dec 19 00:05 .
-drwxr-xr-x 5 runner runner   4096 Dec 19 00:05 ..
--rw-r--r-- 1 runner runner  22638 Dec 19 00:06 _challenge.html
--rw-r--r-- 1 runner runner     63 Dec 19 00:06 _diag.txt
--rw-r--r-- 1 runner runner    374 Dec 19 00:05 _error.txt
--rw-r--r-- 1 runner runner     89 Dec 19 00:05 _failures.txt
--rw-r--r-- 1 runner runner   1549 Dec 19 00:06 _fetch-log.txt
--rw-r--r-- 1 runner runner      0 Dec 19 00:05 _nav-probe.html
--rw-r--r-- 1 runner runner      0 Dec 19 00:05 _nav.html
--rw-r--r-- 1 runner runner 147550 Dec 19 00:06 _sample-p1.html
--rw-r--r-- 1 runner runner 146854 Dec 19 00:06 _sample-p2.html
--rw-r--r-- 1 runner runner 146327 Dec 19 00:06 _sample-p3.html
--rw-r--r-- 1 runner runner 146018 Dec 19 00:05 _sample.html
--rw-r--r-- 1 runner runner  22473 Dec 19 00:06 england.json
+node: v22.24.0  head: 071e85da9a672713623e3a9367290954775b2d56
+total 1080
+drwxr-xr-x 2 runner runner   4096 Dec 19 00:28 .
+drwxr-xr-x 5 runner runner   4096 Dec 19 00:27 ..
+-rw-r--r-- 1 runner runner 164647 Dec 19 00:28 _challenge.html
+-rw-r--r-- 1 runner runner     63 Dec 19 01:07 _diag.txt
+-rw-r--r-- 1 runner runner 146111 Dec 19 00:28 _dup-p5.html
+-rw-r--r-- 1 runner runner 146086 Dec 19 00:28 _dup-p6.html
+-rw-r--r-- 1 runner runner    374 Dec 19 00:27 _error.txt
+-rw-r--r-- 1 runner runner     89 Dec 19 00:27 _failures.txt
+-rw-r--r-- 1 runner runner   2011 Dec 19 00:28 _fetch-log.txt
+-rw-r--r-- 1 runner runner      0 Dec 19 00:27 _nav-probe.html
+-rw-r--r-- 1 runner runner      0 Dec 19 00:27 _nav.html
+-rw-r--r-- 1 runner runner 145993 Dec 19 00:28 _sample-p1.html
+-rw-r--r-- 1 runner runner 148246 Dec 19 00:28 _sample-p2.html
+-rw-r--r-- 1 runner runner 146494 Dec 19 00:28 _sample-p3.html
+-rw-r--r-- 1 runner runner 146018 Dec 19 00:27 _sample.html
+-rw-r--r-- 1 runner runner  22473 Dec 19 00:28 england.json
 == data/market-values/_diag.txt
-node: v22.24.0  head: ef09cd5e07fdf5122aa47b9ca491c933f3b21928
-total 652
-drwxr-xr-x 2 runner runner   4096 Dec 19 00:05 .
-drwxr-xr-x 5 runner runner   4096 Dec 19 00:05 ..
--rw-r--r-- 1 runner runner  22638 Dec 19 00:06 _challenge.html
--rw-r--r-- 1 runner runner     63 Dec 19 00:06 _diag.txt
--rw-r--r-- 1 runner runner    374 Dec 19 00:05 _error.txt
--rw-r--r-- 1 runner runner     89 Dec 19 00:05 _failures.txt
--rw-r--r-- 1 runner runner   1549 Dec 19 00:06 _fetch-log.txt
--rw-r--r-- 1 runner runner      0 Dec 19 00:05 _nav-probe.html
--rw-r--r-- 1 runner runner    
+node: v22.24.0  head: 071e85da9a672713623e3a9367290954775b2d56
+total 1080
+drwxr-xr-x 2 runner runner   4096 Dec 19 00:28 .
+drwxr-xr-x 5 runner runner   4096 Dec 19 00:27 ..
+-rw-r--r-- 1 runner runner 164647 Dec 19 00:28 _challenge.html
+-rw-r--r-- 1 runner runner     63 Dec 19 01:07 _diag.txt
+-rw-r--r-- 1 runner runner 146111 Dec 19 00:28 _dup-p5.html
+-rw-r--r-- 1 runner runner 146086 Dec 19 00:28 _dup-p6.html
+-rw-r--r-- 1 runner runner    37
 == data/market-values/_error.txt
 Error: 202 challenge https://www.transfermarkt.com/navigation/wettbewerbe
     at get (/home/runner/work/Soccer-Management/Soccer-Management/scripts/fetch-market-values.cjs:75:9)
@@ -54,23 +56,25 @@ england: startseite 202 challenge https://www.transfermarkt.com/premier-league/s
 == data/market-values/_fetch-log.txt
 npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
 
-added 76 packages in 3s
-[get] direct 1 202 22638 https://www.transfermarkt.com/navigation/wettbewerbe
-::notice::direct attempt 1 202 22638B https://www.transfermarkt.com/navigation/wettbewerbe
+added 76 packages in 5s
+[get] direct 1 202 164626 https://www.transfermarkt.com/navigation/wettbewerbe
+::notice::direct attempt 1 202 164626B https://www.transfermarkt.com/navigation/wettbewerbe
 [get] direct ok 200 165563 https://www.transfermarkt.com/navigation/wettbewerbe
-[get] direct ok 200 147353 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1
+[get] direct ok 200 145796 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1
 ::notice::england page 1 rows 25
-[get] direct ok 200 146645 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/2
+[get] direct ok 200 148037 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/2
 ::notice::england page 2 rows 25
-[get] direct ok 200 146150 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/3
+[get] direct ok 200 146317 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/3
 ::notice::england page 3 rows 25
-[get] direct ok 200 145922 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/4
+[get] direct ok 200 147291 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/4
 ::notice::england page 4 rows 25
-[get] direct ok 200 145908 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/5
+[get] direct ok 200 145922 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/5
 ::notice::england page 5 rows 25
-- **england**: 100 players · values €220.00M, €120.00M, €110.00M, €100.00M, €90.00M · first: Manchester City — Erling Haaland — €220000000 | Manchester City — Elliot Anderson — €120000000
+::warning::england page 5 duplicated earlier rows
+[get] direct ok 200 145897 https://www.transfermarkt.com/premier-league/marktwerte/wettbewerb/GB1/pos//detailpos/0/altersklasse/alle/plus/1/page/6
+::notice::en
 module loads: parseRows,euros,strip
 euros: 220000000
 puppeteer: ok; got-scraping: ok
 nav probe: 202 0 bytes; GB1 link: false
-nav headers: {"access-control-allow-methods":"OPTIONS,GET,POST","access-control-allow-origin":"*","access-control-expose-headers":"x-amzn-waf-action","access-control-max-age":"86400","cache-control":"no-store, max-age=0","connection":"keep-alive","content-length":"0","content-type":"text/html; charset=UTF-8","date":"Sat, 19 Dec 2026 00:06:51 GMT","server":"CloudFront","via":"1.1 647c3e98115c4ab47c4723bfcf2cff24.cloudfront.net (CloudFront)","x-amz-cf-id":"T8U9mZ-hlzZ0ndbiV5lfN3JopxbcMK4QGR0_V2TOAxHAYDrVIC24lA==","x-amz-cf-pop":"DFW56-P4","x-amzn-waf-action":"challenge","x-cache":"Error from cloudfront"}
+nav headers: {"access-control-allow-methods":"OPTIONS,GET,POST","access-control-allow-origin":"*","access-control-expose-headers":"x-amzn-waf-action","access-control-max-age":"86400","cache-control":"no-store, max-age=0","connection":"keep-alive","content-length":"0","content-type":"text/html; charset=UTF-8","date":"Sat, 19 Dec 2026 01:07:07 GMT","server":"CloudFront","via":"1.1 cea67f5ca1b497624430e599aa6b7c62.cloudfront.net (CloudFront)","x-amz-cf-id":"1g9SPa5Tr2zO7tBmSd1OVWvzSgmwZS61phrfkUX7-k0TsUviDOBtTQ==","x-amz-cf-pop":"IAD89-P1","x-amzn-waf-action":"challenge","x-cache":"Error from cloudfront"}
