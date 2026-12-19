@@ -204,12 +204,18 @@ function parseRows(html, ctx) {
     if (value == null || value <= 0) continue;
     const before = html.slice(Math.max(0, m.index - 6000), m.index);
     const clubs = [...before.matchAll(/<a title="([^"]+)" href="[^"]*?\/(?:startseite|kader)\/verein\/(\d+)/g)];
-    const players = [...before.matchAll(/<a title="([^"]+)" href="[^"]*?\/profil\/spieler\/(\d+)/g)];
-    const same = players.filter(p => p[2] === playerId);
+    const players = [];
+    for (const pm of before.matchAll(/<a title="([^"]+)" href="[^"]*?\/profil\/spieler\/(\d+)/g)) players.push({ name: pm[1], id: pm[2] });
+    for (const pm of before.matchAll(/<a href="[^"]*?\/profil\/spieler\/(\d+)[^"]*"[^>]*>([\s\S]*?)<\/a>/g)) {
+      const text = strip(pm[2]);
+      const fallback = (/title="([^"]+)"/.exec(pm[0]) || [])[1] || '';
+      players.push({ name: text || fallback, id: pm[1] });
+    }
+    const same = players.filter(p => p.id === playerId && p.name);
     const hasCtx = ctx && ctx.club;
     if (!same.length || (!hasCtx && !clubs.length)) continue;
     rows.push({
-      name: same[same.length - 1][1],
+      name: same[same.length - 1].name,
       club: hasCtx ? ctx.club : clubs[clubs.length - 1][1],
       clubId: hasCtx ? String(ctx.clubId) : clubs[clubs.length - 1][2],
       playerId,
