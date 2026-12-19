@@ -1,0 +1,3654 @@
+{
+ "league": "brazil",
+ "slug": "campeonato-brasileiro-serie-a",
+ "code": "BRA1",
+ "source": "https://www.transfermarkt.com/campeonato-brasileiro-serie-a/tabelle/wettbewerb/BRA1",
+ "fetchedAt": "2026-12-19",
+ "players": [
+  {
+   "name": "Agustín Rossi",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "352324",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/352324",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "Andrew",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "610417",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/610417",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Léo Pereira",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "288431",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/288431",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Léo Ortiz",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "374136",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/374136",
+   "value": 11000000,
+   "raw": "€11.00M"
+  },
+  {
+   "name": "Vitão",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "428783",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/428783",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Danilo",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "145707",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/145707",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Ayrton Lucas",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "349585",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/349585",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Emerson Royal",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "476344",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/476344",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Evertton Araújo",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "931007",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/931007",
+   "value": 13000000,
+   "raw": "€13.00M"
+  },
+  {
+   "name": "Erick Pulgar",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "215616",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/215616",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Jorginho",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "102017",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/102017",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Nicolás de la Cruz",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "397458",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/397458",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Lucas Paquetá",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "444523",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/444523",
+   "value": 22000000,
+   "raw": "€22.00M"
+  },
+  {
+   "name": "Jorge Carrascal",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "354145",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/354145",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Giorgian de Arrascaeta",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "248410",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/248410",
+   "value": 13000000,
+   "raw": "€13.00M"
+  },
+  {
+   "name": "Samuel Lino",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "694928",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/694928",
+   "value": 28000000,
+   "raw": "€28.00M"
+  },
+  {
+   "name": "Gonzalo Plata",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "592735",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/592735",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Luiz Araújo",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "435485",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/435485",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Anthony Valencia",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "974374",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/974374",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Pedro",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "432895",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432895",
+   "value": 22000000,
+   "raw": "€22.00M"
+  },
+  {
+   "name": "Joaquín Freitas",
+   "club": "CR Flamengo",
+   "clubId": "614",
+   "playerId": "1324003",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1324003",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Carlos Miguel",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "641458",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/641458",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Murilo",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "458710",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/458710",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Alexander Barboza",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "379752",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/379752",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Luis Benedetti",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "1253807",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1253807",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Bruno Fuchs",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "563692",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/563692",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Gustavo Gómez",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "215390",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/215390",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Joaquín Piquerez",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "496268",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/496268",
+   "value": 11000000,
+   "raw": "€11.00M"
+  },
+  {
+   "name": "Arthur Gabriel",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "1115722",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1115722",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Jefté",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "851595",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/851595",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Agustín Giay",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "849582",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/849582",
+   "value": 14000000,
+   "raw": "€14.00M"
+  },
+  {
+   "name": "Khellven",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "653348",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/653348",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Marlon Freitas",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "364972",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/364972",
+   "value": 5500000,
+   "raw": "€5.50M"
+  },
+  {
+   "name": "Emiliano Martínez",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "707447",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/707447",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Luis Pacheco",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "1268048",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1268048",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Andreas Pereira",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "203394",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/203394",
+   "value": 13000000,
+   "raw": "€13.00M"
+  },
+  {
+   "name": "Lucas Evangelista",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "270188",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/270188",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Larson",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "1116605",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1116605",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Mauricio",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "678439",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/678439",
+   "value": 20000000,
+   "raw": "€20.00M"
+  },
+  {
+   "name": "Erick Belé",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "1180021",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1180021",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Ramón Sosa",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "745191",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/745191",
+   "value": 11000000,
+   "raw": "€11.00M"
+  },
+  {
+   "name": "Jhon Arias",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "588989",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/588989",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Paulinho",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "428791",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/428791",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Vitor Roque",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "943837",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/943837",
+   "value": 32000000,
+   "raw": "€32.00M"
+  },
+  {
+   "name": "José Manuel López",
+   "club": "Sociedade Esportiva Palmeiras",
+   "clubId": "1023",
+   "playerId": "844797",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/844797",
+   "value": 32000000,
+   "raw": "€32.00M"
+  },
+  {
+   "name": "Otávio",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "997947",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/997947",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Jonathan Jesus",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "1083207",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1083207",
+   "value": 20000000,
+   "raw": "€20.00M"
+  },
+  {
+   "name": "Fabrício Bruno",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "432773",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432773",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "João Marcelo",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "744024",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/744024",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Lucas Villalba",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "240913",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/240913",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Gabriel Rojas",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "471639",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/471639",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Matías Viña",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "439072",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/439072",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Kauã Moraes",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "1388409",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1388409",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "William",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "341710",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/341710",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Zé Lucas",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "1365897",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1365897",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Lucas Romero",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "242201",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/242201",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Gerson",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "341705",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/341705",
+   "value": 16000000,
+   "raw": "€16.00M"
+  },
+  {
+   "name": "Matheus Henrique",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "552549",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/552549",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Matheus Pereira",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "225984",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/225984",
+   "value": 14000000,
+   "raw": "€14.00M"
+  },
+  {
+   "name": "Felipe Morais",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "1360820",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1360820",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Luis Sinisterra",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "512385",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/512385",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "Wesley",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "1007378",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1007378",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Kaique Kenji",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "1253814",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1253814",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Wanderson",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "236202",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/236202",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Bruno Rodrigues",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "406766",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/406766",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Keny Arroyo",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "1074584",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1074584",
+   "value": 14000000,
+   "raw": "€14.00M"
+  },
+  {
+   "name": "Gabriel Pec",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "703321",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/703321",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Marquinhos",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "668268",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/668268",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "João Costa",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "936536",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/936536",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Kaio Jorge",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "620477",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/620477",
+   "value": 28000000,
+   "raw": "€28.00M"
+  },
+  {
+   "name": "Luciano Rodríguez",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "856143",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/856143",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Néiser Villarreal",
+   "club": "Cruzeiro Esporte Clube",
+   "clubId": "609",
+   "playerId": "1182665",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1182665",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Juan Pablo Freytes",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "628750",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/628750",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Julián Millán",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "495689",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/495689",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Ignácio",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "624291",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/624291",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Jemmes",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "1141364",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1141364",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Igor Rabello",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "341701",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/341701",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Guilherme Arana",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "346766",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/346766",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Guga",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "592344",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/592344",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Julio Fidelis",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "1119008",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1119008",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Martinelli",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "815558",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/815558",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Hércules",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "982617",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/982617",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Nonato",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "546172",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/546172",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Luciano Acosta",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "315169",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/315169",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Jefferson Savarino",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "309193",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/309193",
+   "value": 7500000,
+   "raw": "€7.50M"
+  },
+  {
+   "name": "Yeferson Soteldo",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "312294",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/312294",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Wesley Natã",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "1339559",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1339559",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Agustín Canobbio",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "457533",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/457533",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Riquelme",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "1219749",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1219749",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Kevin Serna",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "745927",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/745927",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "John Kennedy",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "856085",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/856085",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Rodrigo Castillo",
+   "club": "Fluminense Football Club",
+   "clubId": "2462",
+   "playerId": "984416",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/984416",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Ronaldo",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "387925",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/387925",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Guido Herrera",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "230014",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/230014",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Kanu",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "524446",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/524446",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "David Duarte",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "373446",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/373446",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Marcos Victor",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "980463",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/980463",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Luciano Juba",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "676035",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/676035",
+   "value": 16000000,
+   "raw": "€16.00M"
+  },
+  {
+   "name": "Román Gómez",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "1241022",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1241022",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Nicolás Acevedo",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "625569",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/625569",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Caio Alexandre",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "727751",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/727751",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Erick",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "633212",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/633212",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Jean Lucas",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "578872",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/578872",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Rodrigo Nestor",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "468304",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/468304",
+   "value": 11000000,
+   "raw": "€11.00M"
+  },
+  {
+   "name": "David Martins",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "1255012",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1255012",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Erick Pulga",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "936544",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/936544",
+   "value": 13000000,
+   "raw": "€13.00M"
+  },
+  {
+   "name": "Ruan Pablo",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "1220614",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1220614",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Mateo Sanabria",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "984480",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/984480",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Kauê Furquim",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "1423021",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1423021",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Cristian Olivera",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "657746",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/657746",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Michel Araújo",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "482144",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/482144",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Ademir",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "544259",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/544259",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Alejo Veliz",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "888493",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/888493",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "Dell",
+   "club": "Esporte Clube Bahia",
+   "clubId": "10010",
+   "playerId": "1328021",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1328021",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Mycael",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "743586",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/743586",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Arthur Dias",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "1233473",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1233473",
+   "value": 22000000,
+   "raw": "€22.00M"
+  },
+  {
+   "name": "Carlos Terán",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "649184",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/649184",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Juan Felipe Aguirre",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "570521",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/570521",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Lucas Esquivel",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "829969",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/829969",
+   "value": 11000000,
+   "raw": "€11.00M"
+  },
+  {
+   "name": "Léo Derik",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "1052819",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1052819",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Gastón Benavídez",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "696719",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/696719",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Gilberto Junior",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "1093864",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1093864",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Gilberto",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "231614",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/231614",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Diogo Riquelme",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "1221388",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1221388",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "João Cruz",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "1004738",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1004738",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "Juan Portilla",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "585747",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/585747",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Felipinho",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "1115489",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1115489",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Dudu",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "1004728",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1004728",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Bruno Zapelli",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "711600",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/711600",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Chiqueti",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "1094387",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1094387",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Kerwin Vargas",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "907649",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/907649",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Leozinho",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "1110658",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1110658",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Kevin Viveros",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "580461",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/580461",
+   "value": 22000000,
+   "raw": "€22.00M"
+  },
+  {
+   "name": "Jorge Rivaldo",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "1071293",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1071293",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Renan Peixoto",
+   "club": "Club Athletico Paranaense",
+   "clubId": "679",
+   "playerId": "883623",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/883623",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Gabriel Brazão",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "371247",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/371247",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Diógenes",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "907359",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/907359",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "João Paulo",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "275412",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/275412",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "João Ananias",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "1256755",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1256755",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Lucas Veríssimo",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "411662",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/411662",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Alexis Duarte",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "491587",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/491587",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "João Alencar",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "1117807",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1117807",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Vinicius Lira",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "1253844",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1253844",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Gabriel Menino",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "608216",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/608216",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Igor Vinícius",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "552240",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/552240",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Gustavinho",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "1101124",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1101124",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Arthur Melo",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "362842",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/362842",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Christian Oliva",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "563812",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/563812",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Gabriel Bontempo",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "1089958",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1089958",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Neymar",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "68290",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/68290",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Miguelito",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "1063811",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1063811",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Philippe Coutinho",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "80444",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/80444",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Lima",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "387611",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/387611",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Nadson",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "1355386",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1355386",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Álvaro Barreal",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "613873",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/613873",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Everton",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "321239",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/321239",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Moisés",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "788361",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/788361",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Gustavo Caballero",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "891672",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/891672",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Benjamín Rollheiser",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "491704",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/491704",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Gabriel Barbosa",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "244275",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/244275",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Rony",
+   "club": "Santos FC",
+   "clubId": "221",
+   "playerId": "371009",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/371009",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Cleiton",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "468247",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/468247",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Gustavo Marques",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "977465",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/977465",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Alix Vinicius",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "880217",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/880217",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Guzmán Rodríguez",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "732899",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/732899",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Juninho Capixaba",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "406676",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/406676",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Vanderlan",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "816129",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/816129",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Agustín Sant'Anna",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "400661",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/400661",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "José Andrés Hurtado",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "680506",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/680506",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Ryan Augusto",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "1311456",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1311456",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Fabinho",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "627230",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/627230",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Patrick",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "1082625",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1082625",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Matheus Fernandes",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "351892",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/351892",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Ignacio Sosa",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "881645",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/881645",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Eric Ramires",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "614328",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/614328",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Gustavo Neves",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "1084081",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1084081",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Rodriguinho",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "743593",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/743593",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Bruninho",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "668234",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/668234",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Henry Mosquera",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "975191",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/975191",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Vinicinho",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "1082593",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1082593",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Lucas Barbosa",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "816144",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/816144",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "José Herrera",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "668953",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/668953",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Isidro Pitta",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "675178",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/675178",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Wallace Yan",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "1082602",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1082602",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Fernando",
+   "club": "Red Bull Bragantino",
+   "clubId": "8793",
+   "playerId": "550495",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/550495",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Léo Jardim",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "288415",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/288415",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Robert Renan",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "958598",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/958598",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Carlos Cuesta",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "474589",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/474589",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Gabriel Pereira",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "742095",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/742095",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Lucas Freitas",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "809716",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/809716",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Alan Saldivia",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "989455",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/989455",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Cuiabano",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "891353",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/891353",
+   "value": 13000000,
+   "raw": "€13.00M"
+  },
+  {
+   "name": "Lucas Piton",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "670201",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/670201",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Paulo Henrique",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "412594",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/412594",
+   "value": 5500000,
+   "raw": "€5.50M"
+  },
+  {
+   "name": "José Luis Rodríguez",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "430339",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/430339",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Santiago Sosa",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "576026",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/576026",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Cauan Barros",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "1083966",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1083966",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Ramon Rique",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "1221773",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1221773",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Alan Lescano",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "991134",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/991134",
+   "value": 7500000,
+   "raw": "€7.50M"
+  },
+  {
+   "name": "Johan Rojas",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "974652",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/974652",
+   "value": 3800000,
+   "raw": "€3.80M"
+  },
+  {
+   "name": "Guilherme Estrella",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "1083969",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1083969",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Andrés Gómez",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "957461",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/957461",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "David",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "373189",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/373189",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Nuno Moreira",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "461937",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/461937",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Marino Hinestroza",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "663319",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/663319",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Adson",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "868891",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/868891",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Loide Augusto",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "696693",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/696693",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Facundo Colidio",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "491705",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/491705",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Bruno Duarte",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "598629",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/598629",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Brenner",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "412366",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/412366",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Claudio Spinelli",
+   "club": "Clube de Regatas Vasco da Gama",
+   "clubId": "978",
+   "playerId": "504882",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/504882",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Gabriel Delfim",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "978121",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/978121",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Vitão",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "1355486",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1355486",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Ruan",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "555015",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/555015",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Lyanco",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "379807",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/379807",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Léo Duarte",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "312678",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/312678",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Renan Lodi",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "476352",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/476352",
+   "value": 11000000,
+   "raw": "€11.00M"
+  },
+  {
+   "name": "Kauã Pascini",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "1355484",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1355484",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Natanael",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "740295",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/740295",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Angelo Preciado",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "450241",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/450241",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Alexsander",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "997714",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/997714",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Kevin Castaño",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "857948",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/857948",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Tomás Pérez",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "1152154",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1152154",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Victor Hugo",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "749559",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/749559",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Alan Franco",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "400960",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/400960",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Fred",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "191614",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/191614",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Mamady Cissé",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "1410674",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1410674",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Maycon",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "421935",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/421935",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Reinier",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "627226",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/627226",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Gustavo Scarpa",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "330085",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/330085",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Igor Gomes",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "553459",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/553459",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Tomás Cuello",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "503052",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/503052",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Alan Minda",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "897051",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/897051",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Mateo Cassierra",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "362667",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/362667",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Thiago Borbas",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "743951",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/743951",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Cauã Soares",
+   "club": "Clube Atlético Mineiro",
+   "clubId": "330",
+   "playerId": "1365061",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1365061",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Carlos Coronel",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "378871",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/378871",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Sabino",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "546033",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/546033",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Enzo Díaz",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "540458",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/540458",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Iago",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "520468",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/520468",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Pedro Lima",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "1193867",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1193867",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Aurélio Buta",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "258039",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/258039",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Pablo Maia",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "892089",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/892089",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Newton",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "811219",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/811219",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Marcos Antônio",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "468301",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/468301",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Damián Bobadilla",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "861852",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/861852",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Djhordney",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "1383716",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1383716",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Cauly",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "162812",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/162812",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Lucca",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "1269378",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1269378",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Ferreirinha",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "689017",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/689017",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Victor Sá",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "381724",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/381724",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Tetê",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "1355277",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1355277",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Artur",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "440658",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/440658",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Lucas Moura",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "77100",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/77100",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Ryan Francisco",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "1202387",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1202387",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "André Silva",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "565232",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/565232",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Gustavo Santana",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "1095834",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1095834",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Jonathan Calleri",
+   "club": "São Paulo Futebol Clube",
+   "clubId": "585",
+   "playerId": "284727",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/284727",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Hugo Souza",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "574901",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/574901",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Kauê",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "1005653",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1005653",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "João Pedro Tchoca",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "1005650",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1005650",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Iago Machado",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "1497709",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1497709",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Matheus Bidu",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "670021",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/670021",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Matheuzinho",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "594226",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/594226",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Pedro Milans",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "657743",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/657743",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Raniele",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "546530",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/546530",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Allan",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "385271",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/385271",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Breno Bidon",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "1029227",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1029227",
+   "value": 25000000,
+   "raw": "€25.00M"
+  },
+  {
+   "name": "André",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "1221818",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1221818",
+   "value": 16000000,
+   "raw": "€16.00M"
+  },
+  {
+   "name": "Matheus Pereira",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "323934",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/323934",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Rodrigo Garro",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "565009",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/565009",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Jesse Lingard",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "141660",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/141660",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Kayke",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "1082700",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1082700",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Kaio César",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "766258",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/766258",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "Dieguinho",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "1257132",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1257132",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Yuri Alberto",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "489893",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489893",
+   "value": 20000000,
+   "raw": "€20.00M"
+  },
+  {
+   "name": "Memphis Depay",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "167850",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/167850",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Gui Negão",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "1257133",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1257133",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Pedro Raul",
+   "club": "Sport Club Corinthians Paulista",
+   "clubId": "199",
+   "playerId": "547443",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/547443",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Pedro Morisco",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "974488",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/974488",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Pedro Rangel",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "841263",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/841263",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Tiago Cóser",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "834443",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/834443",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Jacy",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "593382",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/593382",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Felipe Jonatan",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "587786",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/587786",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Fabricio Bustos",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "275381",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/275381",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Nicolás Fonseca",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "462070",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/462070",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Sebastián Gómez",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "570522",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/570522",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Joaquín Lavega",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "895926",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/895926",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Breno Lopes",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "542598",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/542598",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Brian Ocampo",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "598765",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/598765",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Lucas Ronier",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "1090819",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1090819",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Fabinho",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "704558",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/704558",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Paulo Roberto",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "1089181",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1089181",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Pedro Rocha",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "362844",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/362844",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Renato Marques",
+   "club": "Coritiba Foot Ball Club",
+   "clubId": "776",
+   "playerId": "985351",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/985351",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Lucas Arcanjo",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "645602",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/645602",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Riccieli",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "646677",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/646677",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Cacá",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "603122",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/603122",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Zé Marcos",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "323850",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/323850",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Luan Cândido",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "432166",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432166",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Ramon",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "663578",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/663578",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Nathan Mendes",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "887801",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/887801",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Fabiano",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "657387",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/657387",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Baralhas",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "552242",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/552242",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Walace",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "323954",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/323954",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Matheuzinho",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "365368",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/365368",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Tomás Pochettino",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "348354",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/348354",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Emmanuel Martínez",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "360526",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/360526",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Renê",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "1093951",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1093951",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Diego Tarzia",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "1225755",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1225755",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Erick",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "515638",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/515638",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Ignacio Laquintana",
+   "club": "Esporte Clube Vitória",
+   "clubId": "2125",
+   "playerId": "577407",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/577407",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Gabriel Grando",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "878037",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/878037",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Gustavo Martins",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "874223",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/874223",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Wallace",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "1219466",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1219466",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Wagner Leonardo",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "671572",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/671572",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Marlon",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "406675",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/406675",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Pedro Gabriel",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "1253927",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1253927",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Caio Paulista",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "601011",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/601011",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Diego Caito",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "1092620",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1092620",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "João Pedro",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "342024",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/342024",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Erick Noriega",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "723853",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/723853",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Mathías Villasanti",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "436385",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/436385",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Danilo Barbosa",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "273438",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/273438",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Filip Krovinovic",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "261988",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/261988",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Juan Nardoni",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "689211",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/689211",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Riquelme",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "1221317",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1221317",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Francis Amuzu",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "423604",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/423604",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Jovane Cabral",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "448466",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/448466",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Tetê",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "371256",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/371256",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Cristian Pavón",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "373170",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/373170",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "José Enamorado",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "633428",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/633428",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Carlos Vinícius",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "525287",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/525287",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Matheus Nascimento",
+   "club": "Grêmio Foot-Ball Porto Alegrense",
+   "clubId": "210",
+   "playerId": "743594",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/743594",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Willian Machado",
+   "club": "Mirassol Futebol Clube (SP)",
+   "clubId": "3876",
+   "playerId": "592340",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/592340",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Lucas Oliveira",
+   "club": "Mirassol Futebol Clube (SP)",
+   "clubId": "3876",
+   "playerId": "592373",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/592373",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "João Victor",
+   "club": "Mirassol Futebol Clube (SP)",
+   "clubId": "3876",
+   "playerId": "626110",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/626110",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Igor Formiga",
+   "club": "Mirassol Futebol Clube (SP)",
+   "clubId": "3876",
+   "playerId": "688690",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/688690",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Neto Moura",
+   "club": "Mirassol Futebol Clube (SP)",
+   "clubId": "3876",
+   "playerId": "329843",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/329843",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Denilson",
+   "club": "Mirassol Futebol Clube (SP)",
+   "clubId": "3876",
+   "playerId": "808507",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/808507",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Aldo Filho",
+   "club": "Mirassol Futebol Clube (SP)",
+   "clubId": "3876",
+   "playerId": "644204",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/644204",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Japa",
+   "club": "Mirassol Futebol Clube (SP)",
+   "clubId": "3876",
+   "playerId": "432157",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432157",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Shaylon",
+   "club": "Mirassol Futebol Clube (SP)",
+   "clubId": "3876",
+   "playerId": "480274",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/480274",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Alesson",
+   "club": "Mirassol Futebol Clube (SP)",
+   "clubId": "3876",
+   "playerId": "480225",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/480225",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Negueba",
+   "club": "Mirassol Futebol Clube (SP)",
+   "clubId": "3876",
+   "playerId": "680681",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/680681",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Edson Carioca",
+   "club": "Mirassol Futebol Clube (SP)",
+   "clubId": "3876",
+   "playerId": "794925",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/794925",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Gabriel Batista",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "401535",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/401535",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Warleson",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "477460",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/477460",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Nahuel Ferraresi",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "466336",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/466336",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Arthur Chaves",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "875332",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/875332",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Gabriel Justino",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "1127043",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1127043",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Kaio",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "523363",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/523363",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Lucas Monzón",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "796973",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/796973",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Alex Telles",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "255755",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/255755",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Vitinho",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "468249",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/468249",
+   "value": 7500000,
+   "raw": "€7.50M"
+  },
+  {
+   "name": "Mateo Ponte",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "856047",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/856047",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Huguinho",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "1364573",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1364573",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Domingos Andrade",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "666541",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/666541",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Wallace Davi",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "1279908",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1279908",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Danilo",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "808509",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/808509",
+   "value": 28000000,
+   "raw": "€28.00M"
+  },
+  {
+   "name": "Cristian Medina",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "661133",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/661133",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Jordan Barrera",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "1087334",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1087334",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Álvaro Montoro",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "1228194",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1228194",
+   "value": 14000000,
+   "raw": "€14.00M"
+  },
+  {
+   "name": "Matheus Martins",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "668228",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/668228",
+   "value": 5500000,
+   "raw": "€5.50M"
+  },
+  {
+   "name": "Júnior Santos",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "592347",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/592347",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Hakim Ziyech",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "217111",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/217111",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Lucas Villalba",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "874844",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/874844",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Kauan Toledo",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "1096605",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1096605",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Arthur Cabral",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "390638",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/390638",
+   "value": 7500000,
+   "raw": "€7.50M"
+  },
+  {
+   "name": "Kadir Barría",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "1464878",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1464878",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Lucas Emanuel",
+   "club": "Botafogo de Futebol e Regatas",
+   "clubId": "537",
+   "playerId": "1568045",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1568045",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Anthoni",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "869437",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/869437",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Matheus Cunha",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "876739",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/876739",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Sergio Rochet",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "264014",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/264014",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Victor Gabriel",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "834444",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/834444",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Guillermo Maripán",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "249730",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/249730",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Alexandro Bernabei",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "719635",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/719635",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Matheus Bahia",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "741021",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/741021",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Bruno Gomes",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "703322",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/703322",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Braian Aguirre",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "829378",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/829378",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Rodrigo Villagra",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "657220",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/657220",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Ronaldo",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "405768",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/405768",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Thiago Maia",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "294873",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/294873",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Niclas Eliasson",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "251813",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/251813",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Alan Patrick",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "104505",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/104505",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Calebe",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "798114",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/798114",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Allex",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "1220008",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1220008",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Johan Carbonero",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "572042",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/572042",
+   "value": 6500000,
+   "raw": "€6.50M"
+  },
+  {
+   "name": "Vitinho",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "670965",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/670965",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Kayky",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "668265",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/668265",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Alerrandro",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "371996",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/371996",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Antonio Sanabria",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "234523",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/234523",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Raykkonen",
+   "club": "Sport Club Internacional",
+   "clubId": "6600",
+   "playerId": "1355429",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1355429",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Zé Ivaldo",
+   "club": "Clube do Remo (PA)",
+   "clubId": "10997",
+   "playerId": "484848",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/484848",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Leonel Picco",
+   "club": "Clube do Remo (PA)",
+   "clubId": "10997",
+   "playerId": "663077",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/663077",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Jajá",
+   "club": "Clube do Remo (PA)",
+   "clubId": "10997",
+   "playerId": "726092",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/726092",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Antonio Galeano",
+   "club": "Clube do Remo (PA)",
+   "clubId": "10997",
+   "playerId": "491599",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/491599",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Gabriel Taliari",
+   "club": "Clube do Remo (PA)",
+   "clubId": "10997",
+   "playerId": "585876",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/585876",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Doma",
+   "club": "Associação Chapecoense de Futebol",
+   "clubId": "17776",
+   "playerId": "698784",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/698784",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Carvalheira",
+   "club": "Associação Chapecoense de Futebol",
+   "clubId": "17776",
+   "playerId": "722133",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/722133",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Camilo",
+   "club": "Associação Chapecoense de Futebol",
+   "clubId": "17776",
+   "playerId": "672202",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672202",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Yago Felipe",
+   "club": "Associação Chapecoense de Futebol",
+   "clubId": "17776",
+   "playerId": "346935",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/346935",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Tulio Eduardo",
+   "club": "Associação Chapecoense de Futebol",
+   "clubId": "17776",
+   "playerId": "1102308",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1102308",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Perotti",
+   "club": "Associação Chapecoense de Futebol",
+   "clubId": "17776",
+   "playerId": "432959",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432959",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Franco Rossi",
+   "club": "Associação Chapecoense de Futebol",
+   "clubId": "17776",
+   "playerId": "1118587",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1118587",
+   "value": 1200000,
+   "raw": "€1.20M"
+  }
+ ]
+}

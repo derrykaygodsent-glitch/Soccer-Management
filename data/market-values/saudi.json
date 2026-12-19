@@ -1,0 +1,1449 @@
+{
+ "league": "saudi",
+ "slug": "saudi-professional-league",
+ "code": "SA1",
+ "source": "https://www.transfermarkt.com/saudi-professional-league/tabelle/wettbewerb/SA1",
+ "fetchedAt": "2026-12-19",
+ "players": [
+  {
+   "name": "Bento",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "691906",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/691906",
+   "value": 8500000,
+   "raw": "€8.50M"
+  },
+  {
+   "name": "Mohamed Simakan",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "666234",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/666234",
+   "value": 20000000,
+   "raw": "€20.00M"
+  },
+  {
+   "name": "Iñigo Martínez",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "158863",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/158863",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Abdulelah Al-Amri",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "509894",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/509894",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Ayman Yahya",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "735815",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/735815",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Nawaf Boushal",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "821377",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/821377",
+   "value": 1600000,
+   "raw": "€1.60M"
+  },
+  {
+   "name": "Sultan Al-Ghannam",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "435045",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/435045",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Samú Costa",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "657430",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/657430",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Kingsley Coman",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "243714",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/243714",
+   "value": 14000000,
+   "raw": "€14.00M"
+  },
+  {
+   "name": "Sadio Mané",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "200512",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/200512",
+   "value": 5500000,
+   "raw": "€5.50M"
+  },
+  {
+   "name": "Ângelo",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "743598",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/743598",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "João Félix",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "462250",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/462250",
+   "value": 30000000,
+   "raw": "€30.00M"
+  },
+  {
+   "name": "Cristiano Ronaldo",
+   "club": "Al-Nassr FC",
+   "clubId": "18544",
+   "playerId": "8198",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/8198",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Yassine Bounou",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "207834",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/207834",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Yusuf Akçiçek",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "1100642",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1100642",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Kalidou Koulibaly",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "93128",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/93128",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Hassan Tambakti",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "509897",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/509897",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Theo Hernández",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "339808",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/339808",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Moteb Al-Harbi",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "869509",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/869509",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Mohammed Mahzari",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "1169184",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1169184",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Rúben Neves",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "225161",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/225161",
+   "value": 23000000,
+   "raw": "€23.00M"
+  },
+  {
+   "name": "Sergej Milinković-Savić",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "266302",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/266302",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Nasser Al-Dawsari",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "509911",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/509911",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Murad Al-Hawsawi",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "1161121",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1161121",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Saïmon Bouabré",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "955356",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/955356",
+   "value": 14000000,
+   "raw": "€14.00M"
+  },
+  {
+   "name": "Gabriel Martinelli",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "655488",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/655488",
+   "value": 45000000,
+   "raw": "€45.00M"
+  },
+  {
+   "name": "Crysencio Summerville",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "474701",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/474701",
+   "value": 40000000,
+   "raw": "€40.00M"
+  },
+  {
+   "name": "Salem Al-Dawsari",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "195332",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/195332",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Sabri Dahal",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "1238031",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1238031",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Ollie Watkins",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "324358",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/324358",
+   "value": 22000000,
+   "raw": "€22.00M"
+  },
+  {
+   "name": "Kader Meïté",
+   "club": "Al-Hilal SFC",
+   "clubId": "1114",
+   "playerId": "1141560",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1141560",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Koen Casteels",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "108880",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/108880",
+   "value": 3200000,
+   "raw": "€3.20M"
+  },
+  {
+   "name": "Gastón Álvarez",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "577486",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/577486",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Ali Badra Diabaté",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "1457367",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1457367",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Nacho Fernández",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "58884",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/58884",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Waleed Al-Ahmad",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "380205",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/380205",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Jehad Thakri",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "901334",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/901334",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Mohammed Abu Al-Shamat",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "1181852",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1181852",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Julian Weigl",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "196792",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/196792",
+   "value": 4200000,
+   "raw": "€4.20M"
+  },
+  {
+   "name": "Tijjani Reijnders",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "460939",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/460939",
+   "value": 45000000,
+   "raw": "€45.00M"
+  },
+  {
+   "name": "Musab Al-Juwayr",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "901181",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/901181",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Nahitan Nández",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "315063",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/315063",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Christopher Bonsu Baah",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "1119447",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1119447",
+   "value": 16000000,
+   "raw": "€16.00M"
+  },
+  {
+   "name": "Suleman Sani",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "1235583",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1235583",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Mateo Retegui",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "554903",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/554903",
+   "value": 28000000,
+   "raw": "€28.00M"
+  },
+  {
+   "name": "Julián Quiñones",
+   "club": "Al-Qadsiah FC",
+   "clubId": "26069",
+   "playerId": "416090",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/416090",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Edouard Mendy",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "442531",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/442531",
+   "value": 3800000,
+   "raw": "€3.80M"
+  },
+  {
+   "name": "Roger Ibañez",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "524481",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/524481",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Merih Demiral",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "340879",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/340879",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Abubacarr Sedi Kinteh",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "1385275",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1385275",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Ali Majrashi",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "672391",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/672391",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Ibrahima Diaby",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "1053160",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1053160",
+   "value": 7500000,
+   "raw": "€7.50M"
+  },
+  {
+   "name": "Valentin Atangana",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "923759",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/923759",
+   "value": 20000000,
+   "raw": "€20.00M"
+  },
+  {
+   "name": "Naif Masoud",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "1092630",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1092630",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Eduard Spertsyan",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "515744",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/515744",
+   "value": 25000000,
+   "raw": "€25.00M"
+  },
+  {
+   "name": "Artem Bondarenko",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "537854",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/537854",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Galeno",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "454121",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/454121",
+   "value": 20000000,
+   "raw": "€20.00M"
+  },
+  {
+   "name": "Francisco Trincão",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "412669",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/412669",
+   "value": 40000000,
+   "raw": "€40.00M"
+  },
+  {
+   "name": "Matheus Gonçalves",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "961046",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/961046",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Ivan Toney",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "251664",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/251664",
+   "value": 18000000,
+   "raw": "€18.00M"
+  },
+  {
+   "name": "Feras Al-Buraikan",
+   "club": "Al-Ahli SFC",
+   "clubId": "18487",
+   "playerId": "631922",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/631922",
+   "value": 3200000,
+   "raw": "€3.20M"
+  },
+  {
+   "name": "Predrag Rajković",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "190263",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/190263",
+   "value": 6500000,
+   "raw": "€6.50M"
+  },
+  {
+   "name": "Jan-Carlo Simić",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "800948",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/800948",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Danilo Pereira",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "141050",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/141050",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Saad Al-Mousa",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "928499",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/928499",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Muhannad Al-Shanqeeti",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "229879",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/229879",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Richard Ríos",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "735573",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/735573",
+   "value": 25000000,
+   "raw": "€25.00M"
+  },
+  {
+   "name": "Dion Lopy",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "649033",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/649033",
+   "value": 14000000,
+   "raw": "€14.00M"
+  },
+  {
+   "name": "Mahamadou Doumbia",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "1033919",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1033919",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "Georginio Wijnaldum",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "49499",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/49499",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Houssem Aouar",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "395693",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/395693",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Steven Bergwijn",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "284165",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/284165",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Roger Fernandes",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "906329",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/906329",
+   "value": 20000000,
+   "raw": "€20.00M"
+  },
+  {
+   "name": "Youssef En-Nesyri",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "433049",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/433049",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "George Ilenikhena",
+   "club": "Al-Ittihad Club",
+   "clubId": "8023",
+   "playerId": "1004834",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1004834",
+   "value": 14000000,
+   "raw": "€14.00M"
+  },
+  {
+   "name": "Shaquille Pinas",
+   "club": "Al-Kholood Club",
+   "clubId": "91427",
+   "playerId": "446248",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/446248",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Edgaras Utkus",
+   "club": "Al-Kholood Club",
+   "clubId": "91427",
+   "playerId": "379315",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/379315",
+   "value": 1700000,
+   "raw": "€1.70M"
+  },
+  {
+   "name": "John Buckley",
+   "club": "Al-Kholood Club",
+   "clubId": "91427",
+   "playerId": "503781",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/503781",
+   "value": 2200000,
+   "raw": "€2.20M"
+  },
+  {
+   "name": "Seydouba Cissé",
+   "club": "Al-Kholood Club",
+   "clubId": "91427",
+   "playerId": "543537",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/543537",
+   "value": 2200000,
+   "raw": "€2.20M"
+  },
+  {
+   "name": "Coba da Costa",
+   "club": "Al-Kholood Club",
+   "clubId": "91427",
+   "playerId": "1033005",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1033005",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Ramiro Enrique",
+   "club": "Al-Kholood Club",
+   "clubId": "91427",
+   "playerId": "863139",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/863139",
+   "value": 3800000,
+   "raw": "€3.80M"
+  },
+  {
+   "name": "Tin Jedvaj",
+   "club": "Al-Shabab FC",
+   "clubId": "9840",
+   "playerId": "206386",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/206386",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Mamadou Thierno Barry",
+   "club": "Al-Shabab FC",
+   "clubId": "9840",
+   "playerId": "1250976",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1250976",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Yacine Adli",
+   "club": "Al-Shabab FC",
+   "clubId": "9840",
+   "playerId": "395236",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/395236",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "Thomas Partey",
+   "club": "Al-Shabab FC",
+   "clubId": "9840",
+   "playerId": "230784",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/230784",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Josh Brownhill",
+   "club": "Al-Shabab FC",
+   "clubId": "9840",
+   "playerId": "293569",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/293569",
+   "value": 7500000,
+   "raw": "€7.50M"
+  },
+  {
+   "name": "Yannick Carrasco",
+   "club": "Al-Shabab FC",
+   "clubId": "9840",
+   "playerId": "140776",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/140776",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Daniel Podence",
+   "club": "Al-Shabab FC",
+   "clubId": "9840",
+   "playerId": "256977",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/256977",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Ricardo Mathias",
+   "club": "Al-Shabab FC",
+   "clubId": "9840",
+   "playerId": "1044132",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1044132",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "Roger Martínez",
+   "club": "Al-Shabab FC",
+   "clubId": "9840",
+   "playerId": "285771",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/285771",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Marcin Bulka",
+   "club": "NEOM SC",
+   "clubId": "34911",
+   "playerId": "465955",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/465955",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Luís Maximiano",
+   "club": "NEOM SC",
+   "clubId": "34911",
+   "playerId": "367464",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/367464",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Malang Sarr",
+   "club": "NEOM SC",
+   "clubId": "34911",
+   "playerId": "344596",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/344596",
+   "value": 22000000,
+   "raw": "€22.00M"
+  },
+  {
+   "name": "Nathan Zézé",
+   "club": "NEOM SC",
+   "clubId": "34911",
+   "playerId": "923832",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/923832",
+   "value": 20000000,
+   "raw": "€20.00M"
+  },
+  {
+   "name": "Amadou Koné",
+   "club": "NEOM SC",
+   "clubId": "34911",
+   "playerId": "1178474",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1178474",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "Valentín Vada",
+   "club": "NEOM SC",
+   "clubId": "34911",
+   "playerId": "225004",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/225004",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Faisal Al-Ghamdi",
+   "club": "NEOM SC",
+   "clubId": "34911",
+   "playerId": "901082",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/901082",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Saïd Benrahma",
+   "club": "NEOM SC",
+   "clubId": "34911",
+   "playerId": "290532",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/290532",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Georgios Masouras",
+   "club": "NEOM SC",
+   "clubId": "34911",
+   "playerId": "329517",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/329517",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Alexandre Lacazette",
+   "club": "NEOM SC",
+   "clubId": "34911",
+   "playerId": "93720",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/93720",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Marek Rodák",
+   "club": "Al-Ettifaq FC",
+   "clubId": "7732",
+   "playerId": "186901",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/186901",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Pedro Henrique",
+   "club": "Al-Ettifaq FC",
+   "clubId": "7732",
+   "playerId": "329720",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/329720",
+   "value": 3200000,
+   "raw": "€3.20M"
+  },
+  {
+   "name": "Jack Hendry",
+   "club": "Al-Ettifaq FC",
+   "clubId": "7732",
+   "playerId": "363223",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/363223",
+   "value": 2200000,
+   "raw": "€2.20M"
+  },
+  {
+   "name": "Abdoulaye Kanté",
+   "club": "Al-Ettifaq FC",
+   "clubId": "7732",
+   "playerId": "1091219",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1091219",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Álvaro Medrán",
+   "club": "Al-Ettifaq FC",
+   "clubId": "7732",
+   "playerId": "253839",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/253839",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Ondrej Duda",
+   "club": "Al-Ettifaq FC",
+   "clubId": "7732",
+   "playerId": "232418",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/232418",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Bersant Celina",
+   "club": "Al-Ettifaq FC",
+   "clubId": "7732",
+   "playerId": "229695",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/229695",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Rayane Messi",
+   "club": "Al-Ettifaq FC",
+   "clubId": "7732",
+   "playerId": "1075590",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1075590",
+   "value": 2600000,
+   "raw": "€2.60M"
+  },
+  {
+   "name": "Khalid Al-Ghannam",
+   "club": "Al-Ettifaq FC",
+   "clubId": "7732",
+   "playerId": "631923",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/631923",
+   "value": 2200000,
+   "raw": "€2.20M"
+  },
+  {
+   "name": "Jordan Larsson",
+   "club": "Al-Ettifaq FC",
+   "clubId": "7732",
+   "playerId": "308552",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/308552",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Moussa Dembélé",
+   "club": "Al-Ettifaq FC",
+   "clubId": "7732",
+   "playerId": "229004",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/229004",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Nikola Vasilj",
+   "club": "Al-Diriyah FC",
+   "clubId": "52358",
+   "playerId": "248454",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/248454",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Berat Djimsiti",
+   "club": "Al-Diriyah FC",
+   "clubId": "52358",
+   "playerId": "165513",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/165513",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Chancel Mbemba",
+   "club": "Al-Diriyah FC",
+   "clubId": "52358",
+   "playerId": "203348",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/203348",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Mathys de Carvalho",
+   "club": "Al-Diriyah FC",
+   "clubId": "52358",
+   "playerId": "1004486",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1004486",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Enzo Millot",
+   "club": "Al-Diriyah FC",
+   "clubId": "52358",
+   "playerId": "569366",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/569366",
+   "value": 22000000,
+   "raw": "€22.00M"
+  },
+  {
+   "name": "Óscar Rodríguez",
+   "club": "Al-Diriyah FC",
+   "clubId": "52358",
+   "playerId": "284884",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/284884",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Adil Boulbina",
+   "club": "Al-Diriyah FC",
+   "clubId": "52358",
+   "playerId": "748443",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/748443",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Clayton Diandy",
+   "club": "Al-Diriyah FC",
+   "clubId": "52358",
+   "playerId": "1200313",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1200313",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Darwin Núñez",
+   "club": "Al-Diriyah FC",
+   "clubId": "52358",
+   "playerId": "546543",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/546543",
+   "value": 16000000,
+   "raw": "€16.00M"
+  },
+  {
+   "name": "Gaëtan Laborde",
+   "club": "Al-Diriyah FC",
+   "clubId": "52358",
+   "playerId": "181378",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/181378",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Anthony Moris",
+   "club": "Al-Khaleej FC",
+   "clubId": "6070",
+   "playerId": "78570",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/78570",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Kiki Kouyaté",
+   "club": "Al-Khaleej FC",
+   "clubId": "6070",
+   "playerId": "211637",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/211637",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Miguel Crespo",
+   "club": "Al-Khaleej FC",
+   "clubId": "6070",
+   "playerId": "498529",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/498529",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Angelo Fulgini",
+   "club": "Al-Khaleej FC",
+   "clubId": "6070",
+   "playerId": "250013",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/250013",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Musa Barrow",
+   "club": "Al-Khaleej FC",
+   "clubId": "6070",
+   "playerId": "486624",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/486624",
+   "value": 5500000,
+   "raw": "€5.50M"
+  },
+  {
+   "name": "Joshua King",
+   "club": "Al-Khaleej FC",
+   "clubId": "6070",
+   "playerId": "91059",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/91059",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Omar Colley",
+   "club": "Al-Fayha FC",
+   "clubId": "50531",
+   "playerId": "174733",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/174733",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Hugo Moura",
+   "club": "Al-Fayha FC",
+   "clubId": "50531",
+   "playerId": "644157",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/644157",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Fashion Sakala",
+   "club": "Al-Fayha FC",
+   "clubId": "50531",
+   "playerId": "485729",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/485729",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Jason Remeseiro",
+   "club": "Al-Fayha FC",
+   "clubId": "50531",
+   "playerId": "263860",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/263860",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Lázaro",
+   "club": "Al-Fayha FC",
+   "clubId": "50531",
+   "playerId": "574772",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/574772",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Andrei Girotto",
+   "club": "Al-Faisaly FC",
+   "clubId": "28848",
+   "playerId": "270051",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/270051",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Flávio",
+   "club": "Al-Faisaly FC",
+   "clubId": "28848",
+   "playerId": "373191",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/373191",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Théo Bongonda",
+   "club": "Al-Faisaly FC",
+   "clubId": "28848",
+   "playerId": "280701",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/280701",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Jindrich Stanek",
+   "club": "Al-Hazem SC",
+   "clubId": "9131",
+   "playerId": "242089",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/242089",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Elton Acolatse",
+   "club": "Al-Hazem SC",
+   "clubId": "9131",
+   "playerId": "206740",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/206740",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Afimico Pululu",
+   "club": "Al-Hazem SC",
+   "clubId": "9131",
+   "playerId": "410649",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/410649",
+   "value": 3800000,
+   "raw": "€3.80M"
+  },
+  {
+   "name": "Abdul Kader Keita",
+   "club": "Al-Riyadh SC",
+   "clubId": "31008",
+   "playerId": "658835",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/658835",
+   "value": 1300000,
+   "raw": "€1.30M"
+  },
+  {
+   "name": "Bernard Mensah",
+   "club": "Al-Riyadh SC",
+   "clubId": "31008",
+   "playerId": "324321",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/324321",
+   "value": 1600000,
+   "raw": "€1.60M"
+  },
+  {
+   "name": "Trezeguet",
+   "club": "Al-Riyadh SC",
+   "clubId": "31008",
+   "playerId": "234189",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/234189",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Teddy Okou",
+   "club": "Al-Riyadh SC",
+   "clubId": "31008",
+   "playerId": "503327",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/503327",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Leandro Antunes",
+   "club": "Al-Riyadh SC",
+   "clubId": "31008",
+   "playerId": "379875",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/379875",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Mailson",
+   "club": "Al-Taawoun FC",
+   "clubId": "28844",
+   "playerId": "515496",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/515496",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Zineddine Belaid",
+   "club": "Al-Taawoun FC",
+   "clubId": "28844",
+   "playerId": "625142",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/625142",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Aschraf El Mahdioui",
+   "club": "Al-Taawoun FC",
+   "clubId": "28844",
+   "playerId": "295764",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/295764",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Oscar",
+   "club": "Al-Taawoun FC",
+   "clubId": "28844",
+   "playerId": "401475",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/401475",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Nedim Bajrami",
+   "club": "Al-Taawoun FC",
+   "clubId": "28844",
+   "playerId": "390177",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/390177",
+   "value": 2200000,
+   "raw": "€2.20M"
+  },
+  {
+   "name": "Parfait Guiagon",
+   "club": "Al-Taawoun FC",
+   "clubId": "28844",
+   "playerId": "624913",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/624913",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Marin Petkov",
+   "club": "Al-Taawoun FC",
+   "clubId": "28844",
+   "playerId": "675946",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/675946",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Adrian Semper",
+   "club": "Al-Fateh SC",
+   "clubId": "27221",
+   "playerId": "317057",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/317057",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Kennedy Boateng",
+   "club": "Al-Fateh SC",
+   "clubId": "27221",
+   "playerId": "451317",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/451317",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Zaydou Youssouf",
+   "club": "Al-Fateh SC",
+   "clubId": "27221",
+   "playerId": "471582",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/471582",
+   "value": 5500000,
+   "raw": "€5.50M"
+  },
+  {
+   "name": "Lukas Haraslin",
+   "club": "Al-Fateh SC",
+   "clubId": "27221",
+   "playerId": "239941",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/239941",
+   "value": 5500000,
+   "raw": "€5.50M"
+  },
+  {
+   "name": "Wilfried Kanga",
+   "club": "Al-Fateh SC",
+   "clubId": "27221",
+   "playerId": "395523",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/395523",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Abdou Diallo",
+   "club": "Abha Club",
+   "clubId": "40039",
+   "playerId": "229005",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/229005",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Nabil Fekir",
+   "club": "Abha Club",
+   "clubId": "40039",
+   "playerId": "203496",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/203496",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Georges-Kevin N'Koudou",
+   "club": "Abha Club",
+   "clubId": "40039",
+   "playerId": "215679",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/215679",
+   "value": 2200000,
+   "raw": "€2.20M"
+  },
+  {
+   "name": "Alimami Gory",
+   "club": "Abha Club",
+   "clubId": "40039",
+   "playerId": "435492",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/435492",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Michy Batshuayi",
+   "club": "Abha Club",
+   "clubId": "40039",
+   "playerId": "179184",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/179184",
+   "value": 1500000,
+   "raw": "€1.50M"
+  }
+ ]
+}

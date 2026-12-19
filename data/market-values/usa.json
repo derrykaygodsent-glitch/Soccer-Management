@@ -1,0 +1,4221 @@
+{
+ "league": "usa",
+ "slug": "major-league-soccer",
+ "code": "MLS1",
+ "source": "https://www.transfermarkt.com/major-league-soccer/tabelle/wettbewerb/MLS1",
+ "fetchedAt": "2026-12-19",
+ "players": [
+  {
+   "name": "Dayne St. Clair",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "439750",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/439750",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Micael",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "867847",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/867847",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Gonzalo Luján",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "896536",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/896536",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Maximiliano Falcón",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "437993",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/437993",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Ian Fray",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "744586",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/744586",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Sergio Reguilón",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "282429",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/282429",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Facundo Mura",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "642759",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/642759",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Casemiro",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "16306",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/16306",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "David Ayala",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "661094",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/661094",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Yannick Bright",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "634692",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/634692",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Rodrigo De Paul",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "255901",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/255901",
+   "value": 14000000,
+   "raw": "€14.00M"
+  },
+  {
+   "name": "Telasco Segovia",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "858719",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/858719",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Matías Galarza",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "661269",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/661269",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Mateo Silvetti",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "1213080",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1213080",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Riquelme Fillipi",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "1124298",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1124298",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Lionel Messi",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "28003",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/28003",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Tadeo Allende",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "872184",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/872184",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Germán Berterame",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "401572",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/401572",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Luis Suárez",
+   "club": "Inter Miami CF",
+   "clubId": "69261",
+   "playerId": "44352",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/44352",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Justin Haak",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "610628",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/610628",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Jakob Glesnes",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "185636",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/185636",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Julián Aude",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "661128",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/661128",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Calegari",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "686597",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/686597",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Lucas Sanabria",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "1220232",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1220232",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Riqui Puig",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "331511",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/331511",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Sergi Roberto",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "85370",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/85370",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Elijah Wynder",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "667157",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/667157",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Pablo Ruiz",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "401580",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/401580",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Marco Reus",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "35207",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/35207",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Erik Thommy",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "156779",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/156779",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Joseph Paintsil",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "534435",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/534435",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Hirving Lozano",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "316889",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/316889",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Robert Taylor",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "251836",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/251836",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "João Klauss",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "498862",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/498862",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Kyogo Furuhashi",
+   "club": "Los Angeles Galaxy",
+   "clubId": "1061",
+   "playerId": "489463",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/489463",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Brian Schwake",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "747967",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/747967",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Maxwell Woledzi",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "658529",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/658529",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Jack Maher",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "405189",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/405189",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Famara Camara",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "1393963",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1393963",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Matthew Corcoran",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "886747",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/886747",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Patrick Yazbek",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "867762",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/867762",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Edvard Tagseth",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "432700",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/432700",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Hany Mukhtar",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "146155",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/146155",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Ahmed Qasem",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "833817",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/833817",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Elias Saad",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "526466",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/526466",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Warren Madrigal",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "799682",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/799682",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Cristian Espinoza",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "278992",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/278992",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Alex Muyl",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "413690",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/413690",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Sam Surridge",
+   "club": "Nashville SC",
+   "clubId": "63966",
+   "playerId": "398402",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/398402",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Matt Turner",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "425306",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/425306",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Mamadou Fofana",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "402004",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/402004",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Peyton Miller",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "1016918",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1016918",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Will Sands",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "393327",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/393327",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Ilay Feingold",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "945017",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/945017",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Alhassan Yusuf",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "600481",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/600481",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Brooklyn Raines",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "940016",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/940016",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Jackson Yueill",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "349707",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/349707",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Dániel Gazdag",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "249030",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/249030",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Carles Gil",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "127987",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/127987",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Jack Harrison",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "417346",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/417346",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Diego Fagúndez",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "170100",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/170100",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Luca Langoni",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "1022383",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1022383",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Griffin Yow",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "627205",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/627205",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Dor Turgeman",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "703460",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/703460",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Leonardo Campana",
+   "club": "New England Revolution",
+   "clubId": "626",
+   "playerId": "606872",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/606872",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Chris Brady",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "765504",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/765504",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Mbekezeli Mbokazi",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "1378320",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1378320",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Andreas Hanche-Olsen",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "370683",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/370683",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Jack Elliott",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "490362",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/490362",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Mauricio Pineda",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "345621",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/345621",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Noah Allen",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "819603",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/819603",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Andrew Gutman",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "638408",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/638408",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Leonardo Barroso",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "741501",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/741501",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Djé D'Avilla",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "890368",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/890368",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Anzor Mekvabishvili",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "502671",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/502671",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Anton Salétros",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "249102",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/249102",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Robin Lod",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "173573",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/173573",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Sergio Oregel",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "830604",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/830604",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Maren Haile-Selassie",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "421807",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/421807",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "André Franco",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "448470",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/448470",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Jonathan Bamba",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "292818",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/292818",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Philip Zinckernagel",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "271098",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/271098",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Puso Dithejane",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "1151605",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1151605",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Robert Lewandowski",
+   "club": "Chicago Fire FC",
+   "clubId": "432",
+   "playerId": "38253",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/38253",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Kristijan Kahlina",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "133831",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/133831",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Henry Kessler",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "638732",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/638732",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Andrew Privett",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "1112735",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1112735",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Morrison",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "1246704",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1246704",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Harry Toffolo",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "198516",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/198516",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "David Schnegg",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "378260",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/378260",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Djibril Diani",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "354335",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/354335",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Luca de la Torre",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "315762",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/315762",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Baye Coulibaly",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "1132631",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1132631",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Brandt Bronico",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "271183",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/271183",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Pep Biel",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "263804",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/263804",
+   "value": 5500000,
+   "raw": "€5.50M"
+  },
+  {
+   "name": "Abdoulaye Doucouré",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "127187",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/127187",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Allan Saint-Maximin",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "272642",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/272642",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Nimfasha Berchimas",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "1000273",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1000273",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Liel Abada",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "519514",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/519514",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Rodolfo Aloko",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "1111922",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1111922",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Idan Toklomati",
+   "club": "Charlotte FC",
+   "clubId": "78435",
+   "playerId": "950443",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/950443",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Neil Pierre",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "1007391",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1007391",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Japhet Sery Larsen",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "403690",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/403690",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Kai Wagner",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "357842",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/357842",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Philippe Ndinga",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "1117720",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1117720",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Frankie Westfield",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "999299",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/999299",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Nathan Harriel",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "610627",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/610627",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Danley Jean Jacques",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "628834",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/628834",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Jovan Lukić",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "699208",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/699208",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Quinn Sullivan",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "795232",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/795232",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Cavan Sullivan",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "1009732",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1009732",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Agustín Anello",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "860812",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/860812",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Indiana Vassilev",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "469860",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/469860",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Ezekiel Alladoh",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "1309585",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1309585",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Milan Iloski",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "637271",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/637271",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Bruno Damiani",
+   "club": "Philadelphia Union",
+   "clubId": "25467",
+   "playerId": "1110360",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1110360",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Patrick Schulte",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "649397",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/649397",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Sean Zawadzki",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "600170",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/600170",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Eric Bailly",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "286384",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/286384",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Malte Amundsen",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "363466",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/363466",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Brooks Lennon",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "345627",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/345627",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Andrés Herrera",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "621369",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/621369",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Steven Moreira",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "203517",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/203517",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Taha Habroune",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "1093277",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1093277",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "André Gomes",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "221025",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/221025",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Dylan Chambost",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "508941",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/508941",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Mohamed Farsi",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "674013",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/674013",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Brais Méndez",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "309110",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/309110",
+   "value": 6500000,
+   "raw": "€6.50M"
+  },
+  {
+   "name": "Santiago Rodríguez",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "465819",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/465819",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Anass Zaroury",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "491296",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/491296",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Lautaro Giaccone",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "851803",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/851803",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Wessam Abou Ali",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "422929",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/422929",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Gonzalo Tapia",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "662739",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/662739",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Josef Martínez",
+   "club": "Columbus Crew",
+   "clubId": "813",
+   "playerId": "162569",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/162569",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Maxime Crépeau",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "189014",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/189014",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "David Brekalo",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "371864",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/371864",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Iago Teodoro",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "1012174",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1012174",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Adrián Marín",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "295414",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/295414",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Vinícius Nogueira",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "1110258",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1110258",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Griffin Dorsey",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "405187",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/405187",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Braian Ojeda",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "491596",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/491596",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Luis Otávio",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "1253921",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1253921",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Wilder Cartagena",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "224669",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/224669",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Eduard Atuesta",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "469135",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/469135",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Martín Ojeda",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "440988",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/440988",
+   "value": 9000000,
+   "raw": "€9.00M"
+  },
+  {
+   "name": "Tiago",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "1083095",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1083095",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Iván Angulo",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "498686",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/498686",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Marco Pašalić",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "395928",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/395928",
+   "value": 6500000,
+   "raw": "€6.50M"
+  },
+  {
+   "name": "Antoine Griezmann",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "125781",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/125781",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Justin Ellis",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "1008429",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1008429",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Daryl Dike",
+   "club": "Orlando City SC",
+   "clubId": "45604",
+   "playerId": "638741",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/638741",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Roman Celentano",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "972454",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/972454",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Miles Robinson",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "468022",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/468022",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Julián Malatini",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "830108",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/830108",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Tyrell Malacia",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "339340",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/339340",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Obinna Nwobodo",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "364299",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/364299",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "José Martínez",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "415666",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/415666",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Pavel Bucha",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "563033",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/563033",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Samuel Gidi",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "1018754",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1018754",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "David Doudera",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "493758",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/493758",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Evander",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "323874",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/323874",
+   "value": 16000000,
+   "raw": "€16.00M"
+  },
+  {
+   "name": "Gerardo Valenzuela",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "999302",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/999302",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Bryan Ramírez",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "989271",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/989271",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Ender Echenique",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "856791",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/856791",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Kévin Denkey",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "482072",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/482072",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Ayoub Jabbari",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "794116",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/794116",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Kenji Mboma Dem",
+   "club": "FC Cincinnati",
+   "clubId": "51772",
+   "playerId": "1257409",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1257409",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Ethan Horvath",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "242284",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/242284",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Matthew Dos Santos",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "1273983",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1273983",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Omar Valencia",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "1002223",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1002223",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Jahkeele Marshall-Rutty",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "640852",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/640852",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Dylan Nealis",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "638385",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/638385",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Justin Che",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "796429",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/796429",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Adri Mehmeti",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "1193844",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1193844",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "David Ruíz",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "914681",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/914681",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Ronald Donkor",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "1135739",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1135739",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Jorge Ruvalcaba",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "950873",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/950873",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Cade Cowell",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "647235",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/647235",
+   "value": 3800000,
+   "raw": "€3.80M"
+  },
+  {
+   "name": "Emil Forsberg",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "111078",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/111078",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Mohammed Sofo",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "1143504",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1143504",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Andy Rojas",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "1056759",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1056759",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Julian Hall",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "1054470",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1054470",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Eric-Maxim Choupo-Moting",
+   "club": "Red Bull New York",
+   "clubId": "623",
+   "playerId": "45660",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/45660",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Matt Freese",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "500309",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/500309",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Thiago Martins",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "277318",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/277318",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Matt Miazga",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "245893",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/245893",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Raul Gustavo",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "792345",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/792345",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Kevin O'Toole",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "437874",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/437874",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Tayvon Gray",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "627200",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/627200",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Mitja Ilenič",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "822074",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/822074",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "James Sands",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "393321",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/393321",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Aiden O'Neill",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "385918",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/385918",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Keaton Parks",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "451860",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/451860",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Andrés Perea",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "491536",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/491536",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Kai Trewin",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "691326",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/691326",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Jonathan Shore",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "1042945",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1042945",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Bénie Traoré",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "852024",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/852024",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Agustín Ojeda",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "907131",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/907131",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Talles Magno",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "677512",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/677512",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Hannes Wolf",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "321070",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/321070",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Nicolás Fernández Mercau",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "739315",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/739315",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Alonso Martínez",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "479870",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/479870",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Luighi",
+   "club": "New York City FC",
+   "clubId": "40058",
+   "playerId": "1158001",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1158001",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Benjamín Kuščević",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "340840",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/340840",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Walker Zimmerman",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "245337",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/245337",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Matheus Pereira",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "739438",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/739438",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Richie Laryea",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "417348",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/417348",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Niklas Dorsch",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "251302",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/251302",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Nelson Palacio",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "842357",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/842357",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Alonso Coello",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "1001938",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1001938",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Jonathan Osorio",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "260807",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/260807",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Djordje Mihailovic",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "484756",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/484756",
+   "value": 5500000,
+   "raw": "€5.50M"
+  },
+  {
+   "name": "Dániel Sallói",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "321946",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/321946",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Lewis Morgan",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "311351",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/311351",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Theo Corbeanu",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "568535",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/568535",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Josh Sargent",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "393325",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/393325",
+   "value": 16000000,
+   "raw": "€16.00M"
+  },
+  {
+   "name": "Emilio Aristizábal",
+   "club": "Toronto FC",
+   "clubId": "11141",
+   "playerId": "1199583",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1199583",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Tomás Jacob",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "950131",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/950131",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Enea Mihaj",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "448920",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/448920",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Paulo Díaz",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "271478",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/271478",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Júnior Alonso",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "273000",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/273000",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Elías Báez",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "1160854",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1160854",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Tristan Muyumba",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "318521",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/318521",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Giuliano Galoppo",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "567249",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/567249",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Steven Alzate",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "476237",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/476237",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Mauricio Amaro",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "1106325",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1106325",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Ajani Fortune",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "793361",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/793361",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Cooper Sanchez",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "1054467",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1054467",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Aleksey Miranchuk",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "255450",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/255450",
+   "value": 7500000,
+   "raw": "€7.50M"
+  },
+  {
+   "name": "Miguel Almirón",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "272999",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/272999",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Breel Embolo",
+   "club": "Atlanta United FC",
+   "clubId": "51663",
+   "playerId": "237662",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/237662",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Lucas Bartlett",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "972456",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/972456",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Kye Rowles",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "399990",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/399990",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Sean Nealis",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "644798",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/644798",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Keisuke Kurokawa",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "641029",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/641029",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Kimito Nono",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "1145045",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1145045",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Matti Peltola",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "592379",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/592379",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Andre Dozzell",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "346467",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/346467",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Jackson Hopkins",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "912098",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/912098",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Peglow",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "627227",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/627227",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Jared Stroud",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "573442",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/573442",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Tai Baribo",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "492252",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/492252",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Louis Munteanu",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "547786",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/547786",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Nathan Ordaz",
+   "club": "D.C. United",
+   "clubId": "2440",
+   "playerId": "994598",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/994598",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Thomas Gillier",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "886152",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/886152",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Brayan Ceballos",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "650863",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/650863",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Brayan Vera",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "642967",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/642967",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Viktor Radojević",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "698536",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/698536",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Bode Hidalgo",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "763768",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/763768",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Daniel Pereira",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "856498",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/856498",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Matty Longstaff",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "484387",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/484387",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Frankie Amaya",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "575368",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/575368",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Victor Loturi",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "670119",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/670119",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Wikelman Carmona",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "661147",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/661147",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Gennadiy Synchuk",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "1082915",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1082915",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Dante Sealy",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "568179",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/568179",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Alexis Sánchez",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "40433",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/40433",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Prince Owusu",
+   "club": "CF Montréal",
+   "clubId": "4078",
+   "playerId": "207593",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/207593",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Yohei Takaoka",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "309196",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/309196",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Mathías Laborda",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "577405",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/577405",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Tristan Blackmon",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "562383",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/562383",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Ranko Veselinović",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "336381",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/336381",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Tate Johnson",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "1005510",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1005510",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Édier Ocampo",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "958473",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/958473",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Andrés Cubas",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "323872",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/323872",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Aleksa Cvetković",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "944536",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/944536",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Jeevan Badwal",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "1067259",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1067259",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Oliver Larraz",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "728312",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/728312",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Ryan Gauld",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "193081",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/193081",
+   "value": 3800000,
+   "raw": "€3.80M"
+  },
+  {
+   "name": "Cheikh Sabaly",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "568696",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/568696",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Bruno Caicedo",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "1241373",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1241373",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Kenji Cabrera",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "865641",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/865641",
+   "value": 1600000,
+   "raw": "€1.60M"
+  },
+  {
+   "name": "Emmanuel Sabbi",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "381187",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/381187",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Rui Modesto",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "671799",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/671799",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Thomas Müller",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "58358",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/58358",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Brian White",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "562555",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/562555",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Rayan Elloumi",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "1273985",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1273985",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Yadaly Diaby",
+   "club": "Vancouver Whitecaps FC",
+   "clubId": "6321",
+   "playerId": "806496",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/806496",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Osaze Urhoghide",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "491738",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/491738",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Shaq Moore",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "336168",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/336168",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Kaick",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "1086377",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1086377",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Patrickson Delgado",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "659802",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/659802",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Ran Binyamin",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "984971",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/984971",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Herman Johansson",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "744853",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/744853",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Joaquín Valiente",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "803018",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/803018",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Daniel Job",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "1237900",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1237900",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Santiago Moreno",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "654766",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/654766",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Anderson Julio",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "310640",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/310640",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Bernard Kamungo",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "876809",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/876809",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Petar Musa",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "387110",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/387110",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Logan Farrington",
+   "club": "FC Dallas",
+   "clubId": "8816",
+   "playerId": "1214806",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1214806",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Roman Bürki",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "59027",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/59027",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Fallou Fall",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "1038821",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1038821",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Dante Polvara",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "971613",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/971613",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Kyle Hiebert",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "982519",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/982519",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Tomas Totland",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "442470",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/442470",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Chris Durkin",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "367423",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/367423",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Daniel Edelman",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "724413",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/724413",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Conrad Wallem",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "504189",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/504189",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Carlo Holse",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "345577",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/345577",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Alexandru Matan",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "368942",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/368942",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Rafael Navarro",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "371267",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/371267",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Damion Downs",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "820241",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/820241",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Sang-bin Jeong",
+   "club": "St. Louis CITY SC",
+   "clubId": "82686",
+   "playerId": "638571",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/638571",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Angus Gunn",
+   "club": "San Jose Earthquakes",
+   "clubId": "218",
+   "playerId": "201574",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/201574",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Daniel Munie",
+   "club": "San Jose Earthquakes",
+   "clubId": "218",
+   "playerId": "638416",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/638416",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Reid Roberts",
+   "club": "San Jose Earthquakes",
+   "clubId": "218",
+   "playerId": "1365590",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1365590",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "DeJuan Jones",
+   "club": "San Jose Earthquakes",
+   "clubId": "218",
+   "playerId": "637146",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/637146",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Niko Tsakiris",
+   "club": "San Jose Earthquakes",
+   "clubId": "218",
+   "playerId": "973420",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/973420",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Eduard Löwen",
+   "club": "San Jose Earthquakes",
+   "clubId": "218",
+   "playerId": "260655",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/260655",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Beau Leroux",
+   "club": "San Jose Earthquakes",
+   "clubId": "218",
+   "playerId": "1245678",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1245678",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Noel Buck",
+   "club": "San Jose Earthquakes",
+   "clubId": "218",
+   "playerId": "882657",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/882657",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Ousseni Bouda",
+   "club": "San Jose Earthquakes",
+   "clubId": "218",
+   "playerId": "972453",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/972453",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Timo Werner",
+   "club": "San Jose Earthquakes",
+   "clubId": "218",
+   "playerId": "170527",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/170527",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Preston Judd",
+   "club": "San Jose Earthquakes",
+   "clubId": "218",
+   "playerId": "855145",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/855145",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Luka Jovanović",
+   "club": "San Jose Earthquakes",
+   "clubId": "218",
+   "playerId": "1038441",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1038441",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Lucas Halter",
+   "club": "Houston Dynamo FC",
+   "clubId": "9168",
+   "playerId": "468302",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/468302",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Felipe Andrade",
+   "club": "Houston Dynamo FC",
+   "clubId": "9168",
+   "playerId": "884070",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/884070",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Marcelo Saracchi",
+   "club": "Houston Dynamo FC",
+   "clubId": "9168",
+   "playerId": "373916",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/373916",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Artur",
+   "club": "Houston Dynamo FC",
+   "clubId": "9168",
+   "playerId": "435488",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/435488",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Diadié Samassékou",
+   "club": "Houston Dynamo FC",
+   "clubId": "9168",
+   "playerId": "315604",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/315604",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Mateusz Bogusz",
+   "club": "Houston Dynamo FC",
+   "clubId": "9168",
+   "playerId": "431475",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/431475",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Guilherme",
+   "club": "Houston Dynamo FC",
+   "clubId": "9168",
+   "playerId": "444920",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/444920",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Lawrence Ennali",
+   "club": "Houston Dynamo FC",
+   "clubId": "9168",
+   "playerId": "604069",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/604069",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Lyle Foster",
+   "club": "Houston Dynamo FC",
+   "clubId": "9168",
+   "playerId": "467623",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/467623",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Duncan McGuire",
+   "club": "Houston Dynamo FC",
+   "clubId": "9168",
+   "playerId": "1089572",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1089572",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Ibrahim Aliyu",
+   "club": "Houston Dynamo FC",
+   "clubId": "9168",
+   "playerId": "647958",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/647958",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Hugo Lloris",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "17965",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/17965",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Ryan Porteous",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "446093",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/446093",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Eddie Segura",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "459466",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/459466",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Nkosi Tafari",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "501877",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/501877",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Yevgen Cheberko",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "343153",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/343153",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Sergi Palencia",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "268176",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/268176",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Igor Jesus",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "978037",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/978037",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Sergio Vásquez",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "983022",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/983022",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Timothy Tillman",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "310662",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/310662",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Mark Delgado",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "222565",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/222565",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Jude Terry",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "1046464",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1046464",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Mathieu Choinière",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "589006",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/589006",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Leo Walta",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "674054",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/674054",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Heung-min Son",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "91845",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/91845",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Denis Bouanga",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "236045",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/236045",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Jacob Shaffelburg",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "637632",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/637632",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Thayllon",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "1225124",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1225124",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Armindo Sieb",
+   "club": "Los Angeles FC",
+   "clubId": "51828",
+   "playerId": "569033",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/569033",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "James Pantemis",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "429217",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/429217",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Finn Surman",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "724809",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/724809",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Kamal Miller",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "487504",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/487504",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Joel Waterman",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "441738",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/441738",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Alex Bonetig",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "1013240",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1013240",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Jimer Fory",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "659838",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/659838",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Juan Mosquera",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "659826",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/659826",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Brandon Bye",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "562389",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/562389",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "José Caicedo",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "662451",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/662451",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Joao Ortiz",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "348630",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/348630",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "David Da Costa",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "719442",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/719442",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Cole Bassett",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "605144",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/605144",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Antony",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "798687",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/798687",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Kristoffer Velde",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "499859",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/499859",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Alexander Aravena",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "662742",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/662742",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Omir Fernandez",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "467271",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/467271",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Vincent Janssen",
+   "club": "Portland Timbers",
+   "clubId": "4291",
+   "playerId": "207015",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/207015",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Jackson Ragen",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "507901",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/507901",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Yeimar Gómez Andrade",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "343359",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/343359",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Nouhou",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "436332",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/436332",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Álex Roldán",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "562560",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/562560",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Kalani Kossa-Rienzi",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "1129770",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1129770",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Snyder Brunell",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "999382",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/999382",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Cristian Roldán",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "354792",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/354792",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Hassani Dotson",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "636081",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/636081",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Nikola Petković",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "619303",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/619303",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Albert Rusnák",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "43228",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/43228",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Paul Rothrock",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "503092",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/503092",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Paul Arriola",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "189876",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/189876",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Pedro de la Vega",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "618984",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/618984",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Dejan Joveljić",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "336382",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/336382",
+   "value": 6500000,
+   "raw": "€6.50M"
+  },
+  {
+   "name": "Jesús Ferreira",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "474249",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/474249",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Jordan Morris",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "337807",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/337807",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Danny Musovski",
+   "club": "Seattle Sounders FC",
+   "clubId": "9636",
+   "playerId": "562494",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/562494",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Luc De Fougerolles",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "921995",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/921995",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Justen Glad",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "334597",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/334597",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Juan Jose Arias",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "989937",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/989937",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Juan Manuel Sanabria",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "446106",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/446106",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Lukas Engel",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "511534",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/511534",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Alexandros Katranis",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "324341",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/324341",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Emeka Eneli",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "670168",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/670168",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Stijn Spierings",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "241501",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/241501",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Noel Caliskan",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "343334",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/343334",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Diego Luna",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "880626",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/880626",
+   "value": 8000000,
+   "raw": "€8.00M"
+  },
+  {
+   "name": "Saba Lobjanidze",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "251029",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/251029",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Dusan Zagar",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "999057",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/999057",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Morgan Guilavogui",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "691786",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/691786",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Aiden Hezarkhani",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "1242126",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1242126",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Dominik Marczuk",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "699488",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/699488",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Taylor Booth",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "513963",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/513963",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Sergi Solans",
+   "club": "Real Salt Lake City",
+   "clubId": "6643",
+   "playerId": "1090787",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1090787",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Drake Callender",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "723561",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/723561",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Nicolás Romero",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "863144",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/863144",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Morris Duggan",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "682933",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/682933",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Jefferson Díaz",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "867873",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/867873",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Anthony Markanich Jr.",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "972467",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/972467",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Kyle Duncan",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "349699",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/349699",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Joaquín Pereyra",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "424043",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/424043",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Nectarios Triantis",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "957224",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/957224",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Owen Gene",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "947362",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/947362",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Julian Gressel",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "229640",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/229640",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "AZ Jackson",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "889193",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/889193",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Tomás Chancalay",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "533565",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/533565",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Bongokuhle Hlongwane",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "669202",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/669202",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Kelvin Yeboah",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "589737",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/589737",
+   "value": 7000000,
+   "raw": "€7.00M"
+  },
+  {
+   "name": "Maurice Malone",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "405568",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/405568",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Marcus Caldeira",
+   "club": "Minnesota United FC",
+   "clubId": "56089",
+   "playerId": "1004299",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1004299",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Zack Steffen",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "221624",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/221624",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Loïc Williams",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "707272",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/707272",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Rob Holding",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "253341",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/253341",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Noah Cobb",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "895884",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/895884",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Miguel Navarro",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "509390",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/509390",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Reggie Cannon",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "478940",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/478940",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Hamzat Ojediran",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "718312",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/718312",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Josh Atencio",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "504205",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/504205",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Paxten Aaronson",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "795738",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/795738",
+   "value": 6000000,
+   "raw": "€6.00M"
+  },
+  {
+   "name": "Theodore Ku-DiPietro",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "677832",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/677832",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Youssef Maziz",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "481116",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/481116",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Morgan Whittaker",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "502075",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/502075",
+   "value": 12000000,
+   "raw": "€12.00M"
+  },
+  {
+   "name": "Ibrahim Sadiq",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "543501",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/543501",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Georgi Minoungou",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "996140",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/996140",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Sayed Abu Farkhi",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "1002520",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1002520",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Darren Yapi",
+   "club": "Colorado Rapids",
+   "clubId": "1247",
+   "playerId": "746837",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/746837",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Duran Ferree",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "978562",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/978562",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "CJ dos Santos",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "532096",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/532096",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Manu Duah",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "1355954",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1355954",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Christopher McVey",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "321155",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/321155",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Ian Murphy",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "636800",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/636800",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Kieran Sargeant",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "1234665",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1234665",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Oscar Verhoeven",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "994258",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/994258",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Dagur Dan Thórhallsson",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "447482",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/447482",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Willy Kumado",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "875178",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/875178",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "David Vazquez",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "1010300",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1010300",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Onni Valakari",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "407663",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/407663",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Gabriel Pirani",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "813107",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/813107",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Elias Achouri",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "645589",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/645589",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Anders Dreyer",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "342389",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/342389",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Marcus Ingvartsen",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "269878",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/269878",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Cédric Bakambu",
+   "club": "San Diego FC",
+   "clubId": "114977",
+   "playerId": "127048",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/127048",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Oleksandr Svatok",
+   "club": "Austin FC",
+   "clubId": "72309",
+   "playerId": "244271",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/244271",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Brendan Hines-Ike",
+   "club": "Austin FC",
+   "clubId": "72309",
+   "playerId": "411302",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/411302",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Mateja Djordjević",
+   "club": "Austin FC",
+   "clubId": "72309",
+   "playerId": "740102",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/740102",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Joseph Rosales",
+   "club": "Austin FC",
+   "clubId": "72309",
+   "playerId": "657225",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/657225",
+   "value": 2500000,
+   "raw": "€2.50M"
+  },
+  {
+   "name": "Guilherme Biro",
+   "club": "Austin FC",
+   "clubId": "72309",
+   "playerId": "740293",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/740293",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Jon Gallagher",
+   "club": "Austin FC",
+   "clubId": "72309",
+   "playerId": "562553",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/562553",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Mikkel Desler",
+   "club": "Austin FC",
+   "clubId": "72309",
+   "playerId": "221873",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/221873",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Besard Šabović",
+   "club": "Austin FC",
+   "clubId": "72309",
+   "playerId": "322077",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/322077",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Myrto Uzuni",
+   "club": "Austin FC",
+   "clubId": "72309",
+   "playerId": "315289",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/315289",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Przemysław Płacheta",
+   "club": "Austin FC",
+   "clubId": "72309",
+   "playerId": "383109",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/383109",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Facundo Torres",
+   "club": "Austin FC",
+   "clubId": "72309",
+   "playerId": "465822",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/465822",
+   "value": 10000000,
+   "raw": "€10.00M"
+  },
+  {
+   "name": "Brandon Vazquez",
+   "club": "Austin FC",
+   "clubId": "72309",
+   "playerId": "389255",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/389255",
+   "value": 5000000,
+   "raw": "€5.00M"
+  },
+  {
+   "name": "Moisés Mosquera",
+   "club": "Sporting Kansas City",
+   "clubId": "4284",
+   "playerId": "817133",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/817133",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Or Blorian",
+   "club": "Sporting Kansas City",
+   "clubId": "4284",
+   "playerId": "468540",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/468540",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Diego Borges",
+   "club": "Sporting Kansas City",
+   "clubId": "4284",
+   "playerId": "1095789",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1095789",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Emir Karić",
+   "club": "Sporting Kansas City",
+   "clubId": "4284",
+   "playerId": "286596",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/286596",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Jake Davis",
+   "club": "Sporting Kansas City",
+   "clubId": "4284",
+   "playerId": "658053",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/658053",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Jacob Bartlett",
+   "club": "Sporting Kansas City",
+   "clubId": "4284",
+   "playerId": "1130945",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1130945",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Owen Wolff",
+   "club": "Sporting Kansas City",
+   "clubId": "4284",
+   "playerId": "797414",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/797414",
+   "value": 4000000,
+   "raw": "€4.00M"
+  },
+  {
+   "name": "Lasse Berg Johnsen",
+   "club": "Sporting Kansas City",
+   "clubId": "4284",
+   "playerId": "663424",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/663424",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Zorhan Bassong",
+   "club": "Sporting Kansas City",
+   "clubId": "4284",
+   "playerId": "531835",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/531835",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Capita",
+   "club": "Sporting Kansas City",
+   "clubId": "4284",
+   "playerId": "666545",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/666545",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "André Luiz",
+   "club": "Sporting Kansas City",
+   "clubId": "4284",
+   "playerId": "919262",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/919262",
+   "value": 15000000,
+   "raw": "€15.00M"
+  },
+  {
+   "name": "Shapi Suleymanov",
+   "club": "Sporting Kansas City",
+   "clubId": "4284",
+   "playerId": "335725",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/335725",
+   "value": 2500000,
+   "raw": "€2.50M"
+  }
+ ]
+}

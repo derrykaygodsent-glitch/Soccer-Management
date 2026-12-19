@@ -1,0 +1,414 @@
+{
+ "league": "colombia",
+ "slug": "liga-betplay-dimayor",
+ "code": "COLP",
+ "source": "https://www.transfermarkt.com/liga-betplay-dimayor/tabelle/wettbewerb/COLP",
+ "fetchedAt": "2026-12-19",
+ "players": [
+  {
+   "name": "Joel Canchimbo",
+   "club": "Junior FC",
+   "clubId": "11854",
+   "playerId": "1166097",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1166097",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Cristian Barrios",
+   "club": "Junior FC",
+   "clubId": "11854",
+   "playerId": "587296",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/587296",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Néider Parra",
+   "club": "Atlético Nacional",
+   "clubId": "8172",
+   "playerId": "1411391",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1411391",
+   "value": 3500000,
+   "raw": "€3.50M"
+  },
+  {
+   "name": "Samuel Velásquez",
+   "club": "Atlético Nacional",
+   "clubId": "8172",
+   "playerId": "638216",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/638216",
+   "value": 1600000,
+   "raw": "€1.60M"
+  },
+  {
+   "name": "Jorman Campuzano",
+   "club": "Atlético Nacional",
+   "clubId": "8172",
+   "playerId": "459467",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/459467",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Juan Manuel Rengifo",
+   "club": "Atlético Nacional",
+   "clubId": "8172",
+   "playerId": "1439518",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1439518",
+   "value": 4500000,
+   "raw": "€4.50M"
+  },
+  {
+   "name": "Elías Cabrera",
+   "club": "Atlético Nacional",
+   "clubId": "8172",
+   "playerId": "668513",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/668513",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "James Rodríguez",
+   "club": "Atlético Nacional",
+   "clubId": "8172",
+   "playerId": "88103",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/88103",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Ian Poveda",
+   "club": "Atlético Nacional",
+   "clubId": "8172",
+   "playerId": "392763",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/392763",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Alfredo Morelos",
+   "club": "Atlético Nacional",
+   "clubId": "8172",
+   "playerId": "338962",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/338962",
+   "value": 1400000,
+   "raw": "€1.40M"
+  },
+  {
+   "name": "Cristian Arango",
+   "club": "Atlético Nacional",
+   "clubId": "8172",
+   "playerId": "262999",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/262999",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Hervin Goyes",
+   "club": "Asociación Deportivo Pasto",
+   "clubId": "10090",
+   "playerId": "1415104",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1415104",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Mateo Castillo",
+   "club": "CD América de Cali",
+   "clubId": "2352",
+   "playerId": "1130046",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1130046",
+   "value": 1400000,
+   "raw": "€1.40M"
+  },
+  {
+   "name": "Josen Escobar",
+   "club": "CD América de Cali",
+   "clubId": "2352",
+   "playerId": "1175703",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1175703",
+   "value": 2800000,
+   "raw": "€2.80M"
+  },
+  {
+   "name": "Yeison Guzmán",
+   "club": "CD América de Cali",
+   "clubId": "2352",
+   "playerId": "498687",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/498687",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Tilman Palacios",
+   "club": "CD América de Cali",
+   "clubId": "2352",
+   "playerId": "1371667",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1371667",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Tomás Ángel",
+   "club": "CD América de Cali",
+   "clubId": "2352",
+   "playerId": "856184",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/856184",
+   "value": 1400000,
+   "raw": "€1.40M"
+  },
+  {
+   "name": "Joan Parra",
+   "club": "Once Caldas",
+   "clubId": "6984",
+   "playerId": "610566",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/610566",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Jefry Zapata",
+   "club": "Once Caldas",
+   "clubId": "6984",
+   "playerId": "1031525",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1031525",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Jhojan Torres",
+   "club": "Independiente Santa Fe",
+   "clubId": "11648",
+   "playerId": "1045952",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1045952",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Emerson Rodríguez",
+   "club": "Independiente Santa Fe",
+   "clubId": "11648",
+   "playerId": "715140",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/715140",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Franco Fagúndez",
+   "club": "Independiente Santa Fe",
+   "clubId": "11648",
+   "playerId": "929438",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/929438",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Nahuel Bustos",
+   "club": "Independiente Santa Fe",
+   "clubId": "11648",
+   "playerId": "439629",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/439629",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Carlos Vivas",
+   "club": "Internacional de Bogotá",
+   "clubId": "17425",
+   "playerId": "657784",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/657784",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Fabricio Sanguinetti",
+   "club": "Internacional de Bogotá",
+   "clubId": "17425",
+   "playerId": "671959",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/671959",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Fernando Álvarez",
+   "club": "Deportivo Cali",
+   "clubId": "9961",
+   "playerId": "911337",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/911337",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Nicolás Benedetti",
+   "club": "Deportivo Cali",
+   "clubId": "9961",
+   "playerId": "382836",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/382836",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Johan Martínez",
+   "club": "Deportivo Cali",
+   "clubId": "9961",
+   "playerId": "1053759",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1053759",
+   "value": 1800000,
+   "raw": "€1.80M"
+  },
+  {
+   "name": "Alexis Manyoma",
+   "club": "Deportivo Cali",
+   "clubId": "9961",
+   "playerId": "908293",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/908293",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Stiven Barreiro",
+   "club": "Millonarios FC",
+   "clubId": "2350",
+   "playerId": "212699",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/212699",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Andrés Llinás",
+   "club": "Millonarios FC",
+   "clubId": "2350",
+   "playerId": "626693",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/626693",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Mateo García",
+   "club": "Millonarios FC",
+   "clubId": "2350",
+   "playerId": "630924",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/630924",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Francisco Chaverra",
+   "club": "Millonarios FC",
+   "clubId": "2350",
+   "playerId": "657092",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/657092",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Daniel Ruiz",
+   "club": "Millonarios FC",
+   "clubId": "2350",
+   "playerId": "650833",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/650833",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Rodrigo Contreras",
+   "club": "Millonarios FC",
+   "clubId": "2350",
+   "playerId": "266906",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/266906",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Halam Loboa",
+   "club": "Independiente Medellín",
+   "clubId": "10093",
+   "playerId": "1406511",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1406511",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Juan Fernando Quintero",
+   "club": "Independiente Medellín",
+   "clubId": "10093",
+   "playerId": "122582",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/122582",
+   "value": 1400000,
+   "raw": "€1.40M"
+  },
+  {
+   "name": "Agustín Martegani",
+   "club": "Independiente Medellín",
+   "clubId": "10093",
+   "playerId": "732507",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/732507",
+   "value": 1400000,
+   "raw": "€1.40M"
+  },
+  {
+   "name": "John Edwin Montaño",
+   "club": "Independiente Medellín",
+   "clubId": "10093",
+   "playerId": "1119752",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1119752",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "Javier Mena",
+   "club": "Rionegro Águilas",
+   "clubId": "20590",
+   "playerId": "1186148",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1186148",
+   "value": 1500000,
+   "raw": "€1.50M"
+  },
+  {
+   "name": "Cristopher Fiermarín",
+   "club": "Atlético Bucaramanga",
+   "clubId": "6495",
+   "playerId": "563089",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/563089",
+   "value": 2000000,
+   "raw": "€2.00M"
+  },
+  {
+   "name": "José García",
+   "club": "Atlético Bucaramanga",
+   "clubId": "6495",
+   "playerId": "958457",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/958457",
+   "value": 1000000,
+   "raw": "€1.00M"
+  },
+  {
+   "name": "Emerson Batalla",
+   "club": "Atlético Bucaramanga",
+   "clubId": "6495",
+   "playerId": "747148",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/747148",
+   "value": 3000000,
+   "raw": "€3.00M"
+  },
+  {
+   "name": "Léider Berdugo",
+   "club": "Cúcuta Deportivo",
+   "clubId": "13379",
+   "playerId": "871077",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/871077",
+   "value": 1200000,
+   "raw": "€1.20M"
+  },
+  {
+   "name": "Jaime Peralta",
+   "club": "Cúcuta Deportivo",
+   "clubId": "13379",
+   "playerId": "1157809",
+   "url": "https://www.transfermarkt.com/x/profil/spieler/1157809",
+   "value": 1400000,
+   "raw": "€1.40M"
+  }
+ ]
+}
