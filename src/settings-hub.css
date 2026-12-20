@@ -312,7 +312,7 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
 .sth-exp-card:hover .sth-exp-ico { color: #ffb0b2; }
 .sth-exp-card b { grid-area: title; font: 650 10.5px/1.2 var(--ui-font-ui); color: #fff; }
 .sth-exp-card small { grid-area: tag; font: 500 9px/1.2 var(--ui-font-ui); color: var(--sth-amber); }
-.sth-exp-card em { grid-area: note; font: 500 9px/1.2 var(--ui-font-ui); color: var(--sth-mute); font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sth-exp-card em { grid-area: note; font: 500 8.5px/1.2 var(--ui-font-ui); color: var(--sth-mute); font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---- rooms ---- */
 .sth-room { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 12px; align-items: start; }

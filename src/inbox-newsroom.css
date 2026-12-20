@@ -537,7 +537,7 @@
   border-radius: 2px;
   background: #8a7767;
   color: #1a1214;
-  font: 800 9px/1 var(--ui-font-ui);
+  font: 800 8px/1 var(--ui-font-ui);
   font-style: normal;
 }
 .nws-room .nws .nws-form i[data-f="W"],
@@ -2151,7 +2151,7 @@
   background: var(--sk-high);
   color: var(--sk-ink);
 }
-.nws-room[data-skin="stitch"] .st-pager .mail-pager button:disabled { color: #9694a0; cursor: default; }
+.nws-room[data-skin="stitch"] .st-pager .mail-pager button:disabled { color: #6a686f; cursor: default; }
 .nws-room[data-skin="stitch"] .st-back { display: none; }
 
 /* ---- the page ------------------------------------------------------------- */
