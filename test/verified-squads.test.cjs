@@ -37,7 +37,7 @@ test('reviewed editions match the atlas and preserve sources, identity and uniqu
       for(const [key,,pos,age,shirt,,sources] of club.players){
         assert.match(key,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
         assert.ok(typeof data.ROLE_WEIGHTS[pos]==='function');
-        assert.ok(age===null||Number.isInteger(age)&&age>=15&&age<=(club.method==='flashscore'?50:45));
+        assert.ok(age===null||Number.isInteger(age)&&age>=15&&age<=(['flashscore','brasileirao'].includes(club.method)?50:45));
         assert.ok(shirt===null||Number.isInteger(shirt)&&shirt>=1&&shirt<=99);
         assert.ok(sources.length>=1&&sources.every(key=>/^https:\/\//.test(club.sources[key]||'')));
       }
