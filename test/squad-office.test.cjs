@@ -132,6 +132,13 @@ test('team overview sits under the selected player, without season or fixture pa
   assert.doesNotMatch(html, /Current Formation|Squad Planner|Season Summary|Next 3 Matches|Matches Played|Kumasi Corinthians/);
 });
 
+test('the desktop player column contributes its full height and clears the fixed dock', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../src/squad-office.css'), 'utf8');
+  assert.match(css, /\.sqd-main \{ flex: 1 0 520px; min-height: auto; \}/);
+  assert.match(css, /\.sqd-side \{ min-height: auto; \}/);
+  assert.match(css, /#clubPage \{ padding: 70px 18px 132px 30px; \}/);
+});
+
 test('any roster row can be selected and opened with the keyboard', () => {
   const html = render({ pick: 'p4' });
   assert.match(html, /<tr data-sqd-pick="p4" aria-selected="true" tabindex="0">/);

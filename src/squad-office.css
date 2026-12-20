@@ -397,7 +397,7 @@
 .sqd-keys span, .sqd-keys b { font-size: 11px; }
 .sqd-card-body { gap: 8px; }
 .sqd-note p { font-size: 11px; }
-#homeScreen.mof-on[data-mof-page="squad"] #clubPage { padding: 70px 18px 56px 30px; }
+#homeScreen.mof-on[data-mof-page="squad"] #clubPage { padding: 70px 18px 132px 30px; }
 .sqd-in { height: calc(100dvh - 126px); }
 .sqd-head { gap: 14px; }
 .sqd-fact { padding: 2.5px 0; }
@@ -432,7 +432,7 @@
   .sqd-list { max-height: 290px; }
 }
 @media (max-width: 900px) {
-  #homeScreen.mof-on[data-mof-page="squad"] #clubPage { padding: 62px 12px 112px; }
+  #homeScreen.mof-on[data-mof-page="squad"] #clubPage { padding: 62px 12px 132px; }
 }
 @media (max-width: 760px) {
   .sqd-head { grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -463,7 +463,8 @@
 @media (min-width: 1181px) {
   /* Give the roster and player file the room; the desk page scrolls below the compact header. */
   .sqd-in { height: auto; min-height: calc(100dvh - 126px); }
-  .sqd-main { flex: 1 0 520px; }
+  .sqd-main { flex: 1 0 520px; min-height: auto; }
+  .sqd-side { min-height: auto; }
   .sqd-card { height: auto; }
   .sqd-card-body { flex: none; }
 }
