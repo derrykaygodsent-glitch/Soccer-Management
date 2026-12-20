@@ -463,10 +463,13 @@
 @media (min-width: 1181px) {
   /* Give the roster and player file the room; the desk page scrolls below the compact header. */
   .sqd-in { height: auto; min-height: calc(100dvh - 126px); }
-  .sqd-main { flex: 1 0 520px; min-height: auto; }
+  .sqd-main { flex: 1 0 520px; min-height: 0; }
   .sqd-side { min-height: auto; }
   .sqd-card { height: auto; }
   .sqd-card-body { flex: none; }
+  /* Match the roster to the full player + overview stack; scroll its rows inside. */
+  .sqd-list { height: 100%; max-height: none; overflow: hidden; }
+  .sqd-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 }
 
 /* a phone keeps the four columns that pick a player; the rest live in the card */

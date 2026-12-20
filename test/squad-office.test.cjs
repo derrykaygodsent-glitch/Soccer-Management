@@ -134,8 +134,10 @@ test('team overview sits under the selected player, without season or fixture pa
 
 test('the desktop player column contributes its full height and clears the fixed dock', () => {
   const css = fs.readFileSync(path.join(__dirname, '../src/squad-office.css'), 'utf8');
-  assert.match(css, /\.sqd-main \{ flex: 1 0 520px; min-height: auto; \}/);
+  assert.match(css, /\.sqd-main \{ flex: 1 0 520px; min-height: 0; \}/);
   assert.match(css, /\.sqd-side \{ min-height: auto; \}/);
+  assert.match(css, /\.sqd-list \{ height: 100%; max-height: none; overflow: hidden; \}/);
+  assert.match(css, /\.sqd-scroll \{ flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; \}/);
   assert.match(css, /#clubPage \{ padding: 70px 18px 132px 30px; \}/);
 });
 
