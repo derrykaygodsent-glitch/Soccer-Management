@@ -148,11 +148,15 @@ test('every room the roster reaches is one click away', () => {
   }
 });
 
-test('values are written as their source records them and wages stay in luma', () => {
-  const html = render();
+test('player values stay in euros and wages stay in luma without estimate labels', () => {
+  const p = global.TLManagerLife.pool[0];
+  p.marketReference = { eur: 228800, url: 'https://example.test/player', checked: '2026-11-25' };
+  const html = render({ pick: p.id });
+  delete p.marketReference;
   assert.match(html, /€228,800/);
   assert.match(html, /€1,866,600/);
   assert.match(html, /L3,200/);
+  assert.doesNotMatch(html, /Public est\.|Game est\.|public estimate|value-note|example\.test/);
   assert.doesNotMatch(html, /[\u20a5\u00a5\u00a3$]/);
   assert.doesNotMatch(html, /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u);
 });

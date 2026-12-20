@@ -82,8 +82,6 @@
   /* Player values are written exactly as their source records them — no conversion. */
   const euro = (n) => (g.TLCurrency || require('./currency')).euro(n);
   const refDate = day => day && new Date(day+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-  const refAmount = r => euro(r.eur);
-  const valueNote = p => p.marketReference ? `${refAmount(p.marketReference)} public estimate · ${p.marketReference.asOf ? 'valued '+refDate(p.marketReference.asOf) : 'checked '+refDate(p.marketReference.checked)} · not a transfer fee` : 'In-game estimate · no published value used';
   const slug = (v) => String(v || '').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 
   /* ---------- the header ---------- */
@@ -133,7 +131,7 @@
         <td><span class="sqd-fit" data-bars="${bars}" title="Fitness ${Math.round(Number(v.fitness) || 0)}%">${'<i></i>'.repeat(5)}</span></td>
         <td><span class="sqd-mood" data-tone="${mo.tone}" title="Morale ${Number.isFinite(Number(v.mood)) ? Math.round(v.mood) + '%' : 'not recorded'}"><i data-m="${mo.mark}"></i>${esc(mo.label)}</span></td>
         <td class="sqd-term">${esc(termOf(s, p))}</td>
-        <td class="sqd-value" title="${esc(valueNote(p))}">${esc(euro(p.value))}<small class="sqd-value-basis">${p.marketReference ? 'Public est.' : 'Game est.'}</small></td>
+        <td class="sqd-value">${esc(euro(p.value))}</td>
       </tr>`;
     }).join('');
   }
@@ -233,7 +231,6 @@
         ['Wage', c ? money(c.wage) : 'No agreed terms'], ['Contract expires', termOf(s, p)]]
         .map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('')}
     </dl>
-    <p class="sqd-value-note">${esc(valueNote(p))}${p.marketReference ? ` · <a href="${esc(p.marketReference.url)}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}</p>
     <div class="sqd-keys">
       <small>Key Attributes</small>
       ${keys.slice(0, 5).map((k) => `<div><span>${esc(label(k))}</span><b data-v="${Math.round(ratings[k] || 0)}">${Math.round(ratings[k] || 0)}</b></div>`).join('')}
