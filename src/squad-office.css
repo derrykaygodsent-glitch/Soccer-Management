@@ -107,7 +107,7 @@
   height: 100%;
   max-height: none;
   overflow: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior: auto;
   border: 1px solid var(--mof-edge, rgba(255, 236, 220, .1));
   border-radius: var(--mof-radius, 14px);
   background: var(--mof-panel, linear-gradient(180deg, rgba(30, 19, 21, .94), rgba(14, 9, 10, .96)));
