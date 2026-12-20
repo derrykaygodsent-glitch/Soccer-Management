@@ -414,3 +414,9 @@
   .ast-asset { grid-template-columns: 72px minmax(0, 1fr); }
   .ast-money-row { align-items: flex-start; }
 }
+
+@media (max-width: 430px) {
+  .ast-top, .ast-shelf, .ast-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ast-hero, .ast-opportunities { grid-column: 1 / -1; }
+  .ast-shelf > .ast-group:last-child { grid-column: 1 / -1; }
+}

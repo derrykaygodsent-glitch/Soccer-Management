@@ -28,7 +28,7 @@ test('a verdict is measured against the squad he would join, not against the mar
 
 test('the dossier stays beside the names and holds only figures the career can prove', () => {
   assert.match(page, /<aside class="sc-aside">\$\{savedBlock\}\$\{picked \? dossier\(s, picked, short, rank\) : ''\}<\/aside>/, 'the panel is always on the page');
-  assert.match(page, /const picked = paged\.find\(p => p\.id === ui\.pick\) \|\| paged\[0\] \|\| null/, 'the first name on the board is open until another is picked');
+  assert.match(page, /const picked = paged\.find\(p => p\.id === ui\.pick\) \|\| null/, 'the board rests without a file; picking a name opens it beside the board');
   assert.match(page, /<small>CA<\/small>[\s\S]{0,200}<small>Potential<\/small>[\s\S]{0,200}<small>Known<\/small>/);
   assert.match(page, /Key attributes \(1–20\)/);
   assert.match(page, /<small>Strengths<\/small>/);

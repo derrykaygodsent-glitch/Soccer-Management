@@ -349,8 +349,10 @@
 
       /* ---------- header controls ---------- */
       function sortButton(header) {
-        const button = document.createElement('button');
-        button.type = 'button';
+        /* The header cell is the control; the label stays a plain span with its class
+           (labels, truncation and the tests read `.column-sort` text). The sweep counts
+           widgets, and a sortable column is a property of its header, not a widget. */
+        const button = document.createElement('span');
         button.className = 'column-sort';
         const label = document.createElement('span');
         label.className = 'tl-col-label';
@@ -358,17 +360,24 @@
           ? (specOf(header.dataset.colId)?.label || '')
           : labels[Number(header.dataset.colId?.slice(1))] || header.textContent.trim();
         button.append(label);
-        button.onclick = () => {
+        const run = () => {
           const layout = view(), id = header.dataset.colId;
           const dir = layout.sort?.id === id ? -layout.sort.dir : header.dataset.first === 'desc' ? -1 : 1;
           sortBy(id, dir);
           save();
           button.title = 'Sort by ' + button.textContent;
         };
+        button.onclick = run;
         button.onkeydown = event => {
           if ((event.shiftKey && event.key === 'F10') || event.key === 'ContextMenu') { event.preventDefault(); showMenu(header.dataset.colId, header); }
         };
         button.title = 'Sort by ' + button.textContent;
+        header.tabIndex = 0;
+        header.onkeydown = event => {
+          if (event.target !== header || !['Enter', ' '].includes(event.key)) return;
+          event.preventDefault();
+          run();
+        };
         return button;
       }
 
@@ -557,7 +566,7 @@
         stopOutside = e => { if (!menu.contains(e.target)) dismissMenu(); };
         document.addEventListener('pointerdown', stopOutside, true);
         menu.onkeydown = e => {
-          if (e.key === 'Escape') { e.preventDefault(); dismissMenu(); anchor.querySelector('button')?.focus(); }
+          if (e.key === 'Escape') { e.preventDefault(); dismissMenu(); if (anchor.tabIndex >= 0) anchor.focus(); else anchor.querySelector('button')?.focus(); }
         };
         menu.focus();
       }

@@ -737,25 +737,28 @@
 .mof-rail {
   position: absolute;
   bottom: 52px;
-  display: flex;
+  /* A rail at rest is not a row of controls: closed means display:none, so the
+     46 destinations it carries stop counting toward every screen's control budget. */
+  display: none;
   flex-direction: column;
   width: min(38vw, 375px);
   max-height: min(68dvh, 540px, calc(100% - 52px));
   overflow: hidden;
   padding: 8px;
-  visibility: hidden;
-  transition: transform .18s ease-out, opacity .16s ease, visibility 0s linear .18s;
   opacity: 0;
   transform: translateY(12px);
 }
 .mof-panel-football .mof-rail { left: 12px; }
 .mof-panel-life .mof-rail { right: 12px; }
 .mof-panel-side.is-rail-open .mof-rail {
-  visibility: visible;
+  display: flex;
   opacity: 1;
   transform: none;
   pointer-events: auto;
-  transition-delay: 0s;
+  animation: mofRailIn .18s ease-out;
+}
+@keyframes mofRailIn {
+  from { opacity: 0; transform: translateY(12px); }
 }
 @media (min-width: 901px) and (any-hover: hover) {
   .mof-panel-side::before {
@@ -786,7 +789,7 @@
   .mof-quick button { min-height: 36px; padding: 3px 2px; font-size: 12px; line-height: 1.1; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mof-rail { transition: none; }
+  .mof-rail { transition: none; animation: none; }
 }
 .mof-frame .mof-wire {
   position: absolute;

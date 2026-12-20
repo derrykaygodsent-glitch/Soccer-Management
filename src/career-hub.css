@@ -500,3 +500,8 @@
   .crh-app { grid-template-columns: minmax(0, 1fr) auto; }
   .crh-app .crh-mini { grid-column: 1 / -1; justify-self: start; }
 }
+
+@media (max-width: 430px) {
+  .crh-grid > .crh-card { grid-column: span 6; }
+  .crh-hero { grid-column: span 12; }
+}

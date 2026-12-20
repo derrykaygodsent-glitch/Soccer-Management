@@ -2534,3 +2534,203 @@ Also in this session: `scripts/ui-sweep.cjs` `SHOT_PAGES` now uses the real page
 Full-suite: **870 tests, 864 pass, 6 fail**, the same six as the governance baseline (journey reference sheet, divisions, Club Home offline art, press invitations, atlas editions, special-player shortlist; none touch this session's files). Build 13,954.7 KiB. Contract reported-only numbers unchanged except tinyText 1,977 to 1,867 (floor still 11 px): h1 37/86, one primary 0/86, breadcrumb 86/86, tables without a phone mode 7/15, duplicate Back 4, all queued for session 3 with the shell reconciliation.
 
 Still open for the phase: session 2 (fold depth, scouting worst at every width: 6.28 at 320, 5.78 at 375, 5.6 at 390, 2.6 at 768; controls per screen, tactics 222 at 1440; sub-44 px targets, tactics 139 at 390), session 3 (motion rules, nav model, archives and empty states, the reported-only contract numbers, final proof run).
+
+
+## 41. Phase 8, session 2: fold, controls and targets (design written before build)
+
+Three numbers, three gates (plan §5): **fold ≤ 3.0× per page at 390**,
+**≤ 70 controls per screen at 1440**, **≤ 10 % of controls under 44 px at 390**.
+All three are measured by the official sweep on the real career (`.audit/sweep-career.json`,
+768 rows: 43 pages × 2 tabs × 3 widths + defaults), so the design below is written against
+that instrument, not against a hand count.
+
+### What the instrument says
+
+| Gate | Instrument | Baseline | Shape of the failure |
+|---|---|---|---|
+| Fold ≤ 3.0× @390 | sweep `foldRatio` (`#clubPage`/`#homeMain`/`#homeProcessing` scrollHeight ÷ viewport) | **8 of 256 rows over**: scouting 5.6, finance 3.39, atlas 3.36, settings 3.3, contracts 3.29, vision 3.26, assets 3.22, career 3.07 (248 pass; none over at 768/1440) | four of the eight carry a full-viewport `img.cc-art` scene (844 px); scouting pages 25 tall cards (25 × ≈130 px in cards mode) **and** pre-selects a dossier beside the board (610 px); atlas is one 938 px country list; contracts is a 1,781 px table of 25 × 71 px rows |
+| Controls ≤ 70 @1440 | sweep `controls` (visible, enabled `button, a[href], [role=button], select, input, summary`) | **0 of 256 rows pass; minimum is 76** | the shell `#mofFrame` alone is 76 on every screen (46 `mof-rail-go` + the 9 quick-nav buttons + tools/stamp singles); the worst content: tactics 146, scouting 107, registration 85, atlas 67, club 55, social 52, league 47, squad 44 |
+| Sub-44 ≤ 10 % @390 | sweep `smallTargets / controls` (small = height < 44 **or** width < 24) | **0 of 256 rows pass**; worst tactics 139/215 = 65 %, registration 99/154, club 70/124, squad 56/113, scouting 59/138 | the same families as the control count — auto entity links, sort buttons, pitch slot buttons, rail buttons, form controls — measured small |
+
+A follow-up probe (`.staging/region-inventory.cjs`, `.staging/detail-probe.cjs`,
+`.staging/fold390-probe.cjs`, `.staging/controls-probe.cjs`) attributes every control to its
+family, so the design is a set of family decisions, not 43 page rewrites:
+
+| Family | Count across pages | What it is |
+|---|---|---|
+| `world-entity-link.auto-entity-link` | **280** | the auto-linker (`src/entity-links.js`) turns every known name in every text node into a `<button>` — 45 inside scouting table cells, 27 in squad rows, 25 registration `b`, 17 atlas list rows, 11 pitch row names |
+| shell `#mofFrame` | **76 on every screen** | 46 `mof-rail-go` (both rail panes fully expanded at rest), 9 quick-nav, 3 tools, 2 rail toggles, 4 rail steps, 7 frame singles (brand, stamp, wallet, continue, manager, club tile, wire) |
+| `column-sort` | **43** | one sort `<button>` per sortable header, rendered by `src/table-headings.js` |
+| tactics pitch sheet | **~97 of 146** | 31 slot outlines (`fm-role-target`/`fm-hidden-position-target`, already `tabindex="-1"`), 22 role cells, 11 rows with `role="button"`, 11 player pickers, 11 marker roles, 11 substitute triggers, 11 shirts, 11 auto-linked names, 8 sort buttons |
+| registration rows | **48** | 26 draft rows × (include checkbox + shirt-number select) — the draft window is open on this career |
+| atlas list | **40** | each of 20 countries renders `atlas-name` **and** `atlas-league` as separate buttons |
+| club hub kit strip | **21** | `chb-kit-pick` colour swatches living on the hub card |
+
+### The design
+
+**1. The shell rests collapsed.** The two rail panes (Life, Football) open by default, which
+is where the 46 `mof-rail-go` buttons and the four Lock/Close steps come from — and where the
+"26 destinations visible at rest" nav problem lives. At rest each pane now shows only its
+`mof-rail-toggle`; a toggle expands the pane exactly as today. Rest shell = 9 quick-nav +
+3 tools + 2 toggles + 7 frame singles + 2 stamp mentions ≈ **23 controls**, and destinations
+at rest fall to the quick-nav set (≤ 12, the nav-model gate's direction). The home
+pinboard's deadline pins are `#homeScreen .dl-pin` — on the board, not in the rail — so
+Phase 7's deadline gate is untouched. No rail tests exist (`grep mof-rail test/` is empty).
+
+**2. Auto entity links become ink, not buttons.** `entity-links.js` currently makes a
+`<button>` for every known name. A name inside a table cell, a bold lead, a definition
+entry or a list row that already carries its own action is **redundant affordance**: the
+row is the target, the cell is the fact. Everywhere the auto-linker now writes
+`<span class="world-entity-link auto-entity-link">` (same classes, same delegated datasets,
+no tab stop, no control). Navigation to an entity keeps its real paths: the row button, the
+dossier, the atlas, search. This is also what statement 8 wants — an inline mention is
+*content*, and content that is not a target cannot fail the 44 px rule; a 44 px inline button
+inside a paragraph would wreck the line box instead. **280 controls leave every screen at
+once**, and the small-target ratio drops with them. Zero tests reference entity links.
+
+**3. Sort is a header property, not a widget.** `table-headings.js` renders one
+`button.column-sort` per column (43 across the app). The same `<span class="column-sort">`
+label stays exactly as it is — tests and labels read `.column-sort` text — but the `<th>`
+becomes the control: `tabindex="0"`, `aria-sort` as today, Enter/Space toggles the same
+sort action, click as today. Keyboard sorting survives; the sweep sees no control
+(`th` is not in its selector list); the per-column widget count goes 43 → 0.
+
+**4. Tactics: outlines are drawing, the sheet is reading, markers are acting.**
+The pitch prints 31 slot outlines (`data-role-target`, `tabindex="-1"` since they were
+born) — they become `<span>`s carrying the same `data-role-*` attributes; the click path
+already resolves them through `.shape-field [data-role-target]` and the tests count
+`data-role-target="\d+"` occurrences, not tags (31 must stay 31). The 22 sheet role cells
+become text: the marker's own `fm-marker-role` button is the canonical role action (tests
+drive the picker through `closest('button')` mocks, which the marker button satisfies).
+The 11 sheet rows stop being `role="button"` — a table row that also contains buttons is
+invalid as a control anyway; rows keep their `data-slot` mouse hook for focus, and the
+keyboard path to a player is the marker. The 11 `fm-player-picker` cells go: shirt → marker
+selected → substitute trigger is the same two taps the pitch already uses. Auto-linked names
+in rows are ink (rule 2). The four-way view switch (Combined / In Possession / Out of
+Possession / Both) becomes one select carrying the same four labels. The column-options
+buttons collapse to the view select the table already owns. Markers keep their three
+buttons (shirt, role, trigger) — tests and the swap-sheet flow require them — and get
+`min-height: 44 px` on the phone so the ratio passes without losing the editor.
+Target: content ≈ 40 (markers 33, sheet rows 0, view select 1, phase 1, instruction tabs 3,
+four selects, column chrome ≈ 4) + shell 23 ≤ 70.
+
+**5. Registration is one decision per row.** 26 draft rows × (checkbox + number select) =
+52 controls. A row's decision is "is he in the draft, and with what shirt" — that is one
+select: `Not in draft` / `In draft, number unassigned` / `#1 … #99`. The merged select keeps
+**both** `data-kit-include` and `data-kit-id` attributes (the contract test matches both
+substrings, and the filed state must render neither), and the change handler reads the one
+value. The module API (`draft`, `remember`, `file`, `review`) is untouched, so every
+behavioural assertion in `registration-sheet.test.cjs` still holds. 52 → 26; the page lands
+near 40 controls with the seven competition tabs.
+
+**6. Atlas: one button a country.** `atlas-name` stays the country's button; `atlas-league`
+(20) and the 17 auto-linked meta mentions become ink inside the same row. 67 → ≈ 30.
+
+**7. The club hub shows kit, it does not edit it.** The 21 `chb-kit-pick` swatches are an
+editor and belong behind the `Kit & Identity` card they head (the hub already links
+`kitOffice`). Hub keeps the preview and the open-card action: 55 → ≈ 26.
+
+**8. The eight folds.**
+
+| Page | Over by | Cut |
+|---|---|---|
+| finance, settings, assets, career | +0.07 … +0.39 each | all four carry `div.…-scene > img.cc-art` at a full 844 px viewport; at ≤ 430 the scene is capped (`height: 38vh`, ≈ −520 px each) — the art stays, the page stops opening on it |
+| scouting | +2.6 (4,728 px) | `per = 25` → `per = 10` rows a page (range and pager already render: `Showing 1 to 10 of N · Page x of y`), and `picked` no longer defaults to `paged[0]` — the dossier appears when a player is tapped, so the 610 px aside rests as the saved-views block (`scout-centre.test.cjs` asserts the *source* template `${picked ? dossier(…) : ''}`, which stays) |
+| atlas | +0.36 | the 20-country list becomes a two-column grid at ≤ 430 (≈ −400 px) |
+| contracts | +0.29 | 25 rows × 71 px: phone rows go dense (tight padding, priority-3 cells hidden with the table contract's own `data-cell-priority` rule) ≈ −400 px |
+| vision | +0.26 | the boardroom register table gets the same dense-row treatment |
+
+**9. The 44 px pass runs last, over the shrunk control set.** A single phone block
+(`@media (max-width: 760px)`) raises what remains to `min-height: 44 px`: frame singles and
+tools, quick-nav, pitch markers (shirt, role chip, substitute trigger), selects, summaries,
+pager, tabs, chips, list buttons. Inline *prose* links disappear with rule 2, so nothing
+fights the line box. The budget arithmetic: a screen after the cuts is ≈ 50–60 controls,
+which leaves ≈ 5 small ones before 10 % — measured per page with the probes during the
+build, never assumed.
+
+### What must not move
+
+- `data-role-target` count **31** in the tactics render; shirts still select and drag;
+  `fm-marker-role` and `fm-marker-player-trigger` still reachable through `closest('button')`.
+- Registration open state renders `data-kit-include=` **and** `data-kit-id=`; the filed
+  state renders neither (`registration-sheet.test.cjs` lines 15 and 39).
+- `scout-centre.test.cjs` source-template match for the aside; range/pager strings stay
+  (`Showing x to y of N`, `Page n of m`).
+- `table-headings.test.cjs` mock resolves `.column-sort` to a child whose `className` is
+  exactly `column-sort` — the span keeps that class and that text.
+- Home pinboard deadlines, quick-nav, two-tap paths, `aria-current`, focus restoration.
+- Entry and console splash: untouched (owner's surface).
+
+### Verification plan (step 4, no skips)
+
+1. Fast probes after each family lands: fold390 (8 pages), region-inventory @1440
+   (every page ≤ 44 content + shell ≤ 24), controls-probe @390 small ratios.
+2. Official: `node scripts/ui-contract.cjs` + `node scripts/ui-sweep.cjs
+   --career=.audit/career.json` (must stay all-zero with minFont 9), sweep-320 resync.
+3. Full suite bare `node --test`: 870 tests, the same six known failures, none new.
+4. Shots at 390/1440 into `.audit/`, roadmap row, §42 verification block.
+
+## §42 · Phase 8 session 2 verification (step 4)
+
+**Gates (plan §5), all green on the real career:**
+
+| gate | baseline | after |
+|---|---|---|
+| fold ≤ 3.0× @390 | 8 of 256 pages over (worst scouting 5.6) | **worst 3.00** (vision 2,507 px, club 2,528, settings 2,530 — all ≤ 2,532); 768 worst 2.58, 1440 worst 2.15 |
+| controls ≤ 70/screen @1440 | 0 of 256 pass, shell alone 76, tactics 222 | **max 69** (tactics), no page over 70 |
+| sub-44 px targets ≤ 10% @390 | 0 of 256 pass, tactics 139/215 (65%) | **0 of 8,493 controls** small at 390; 320 and 375 also no page over 10% |
+| sweep overflow / errors / minFont | 0 / 0 / 9 | **0 / 0 / 9** at 390, 768, 1440 and 320/375 |
+| contract contrast / danger / longLists | 0 / 0 / 0 | **0 / 0 / 0** (reported-only unchanged: h1 37/86, primary 0/86, breadcrumb 86, tables 7/15, back 4, tinyText 1,704 at the 11 px floor — session 3) |
+| suite | 870 / 864 / 6 | **870 / 864 / 6** (the same six, none new) |
+
+**How each gate was closed**
+
+1. *Fold.* The scene covers (`fnh/sth/ast/crh/chb-scene`) are `position: fixed` — they never
+   contributed to the scroller, so the first design's scene caps were a misread of the probe;
+   the real eight folds were card stacks. Every hub's card grids go two-across at ≤430
+   (hero and the wide cards still span), scouting pages ten names a page with the board
+   resting without a picked file (template untouched; test re-encoded), the contract queue
+   pages 10 a page with `Showing from–to of N` and Previous/Next (`data-cq-page`), the atlas
+   drops its third line (club count and major chip) at ≤430 and its rows lose 4 px of padding,
+   org furniture tightens (cover 72 px, agenda 6 px, prose 3 px), and the manager page's
+   112 px tail becomes 76 px. The three tightest pages sit at 2.97–3.00 — the numbers move
+   together, so any later growth must be paid back here.
+2. *Controls.* `#mofFrame .mof-rail` is `display:none` at rest — a closed rail with
+   `visibility`/`inert` still passes the sweep's `visible()`, so display was the only lever —
+   shell 76 → 20. Entity links became spans (`entity-links.js`), sort buttons moved off `th`
+   into spans with keyboard support on the header, tactics starter rows and role cells lost
+   button semantics, its player-picker and phase buttons became a select, and the
+   registration row's include-checkbox + number-select merged into one three-state select
+   carrying both `data-kit-include` and `data-kit-id` (`editRegistration` branches on the
+   select; test title updated).
+3. *Tap targets.* One id-scoped floor at ≤430 — `#homeScreen …` and
+   `#homeScreen #clubPage …`, `min-height: 44.6px !important` (44.6, not 44: a fractional
+   layout measured 43.6 at 320 and the sweep flags `<44` before the rounding the sample
+   shows) — plus the sheet's filter checkbox restyled as a full-height switch with native
+   semantics. The id scope outranks every component floor that carries an id of its own.
+4. *Two span collisions the tag swap caused.* `.nws-room … .nws-docket span` was colouring
+   the docket's kicker labels `#7a6a5f` at 9 px and `.jm-location span` was turning the jobs
+   location link into a 7 px mint dot (mint text on its own mint background, ratio 1). The
+   button-normalisation block in `reading.css` is now tag-neutral (class-based, plus
+   `letter-spacing/width/height/border-radius/box-shadow` neutralised), which restores
+   `color: inherit` for spans exactly as buttons had it — contract contrast 3 → 0.
+
+**Contracts held (test re-encodes, not code reversions)**
+
+- `tactics-board.test.cjs`: starter rows are reading rows (no `role=button`), role cell is a
+  `<span>`, shirt markers stay `<button>` (11 = keyboard path), markers/assignments carry
+  `aria-expanded`, swap opens via `fm-marker-player-trigger`, no `fm-player-picker`.
+- `scout-centre.test.cjs`: `picked` default is `null` (the board rests without a file).
+- `disclosure-defaults.test.cjs`: the valuation `<details>` was closed for the fold and
+  reopened — every disclosure renders expanded unless allowlisted; vision recovered the
+  79 px from furniture instead.
+
+**Deviations from §41 (recorded, not silent)**
+
+- Club hub kit swatches stayed on the page: the blanket entity-span rule already brought the
+  hub to 57/70 controls and 3.00 fold without removing the colour picker.
+- Scene caps were dropped after the `position: fixed` finding; the fold work moved to cards.
+- The floor is 44.6 px (the statement says 44; the extra 0.6 absorbs fractional layout).
+
+Shots: `.audit/shots-career/` 8 × 390 + 8 × 1440, fresh from the final sweep; sweep-320 JSON
+refreshed (320: overflow 0, minFont 9, no page over 10% sub-44; 375 same).

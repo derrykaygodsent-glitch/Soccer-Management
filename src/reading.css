@@ -413,10 +413,10 @@ body.resizing-table-column,body.resizing-table-column *{cursor:col-resize!import
 .table-context-menu button:hover,.table-context-menu button:focus-visible{background:#303a48;outline:0}
 .table-context-menu button:disabled{opacity:.45;cursor:not-allowed}
 /* Entity buttons behave like the surrounding text, not decorated link controls. */
-button.world-entity-link,button.guide-inline-link,button.auto-entity-link,.tc-club button{appearance:none!important;box-sizing:inherit;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:inherit!important;font:inherit!important;font-weight:inherit!important;text-align:inherit;text-decoration:none!important;text-decoration-line:none!important}
-button.world-entity-link,button.guide-inline-link,button.auto-entity-link{display:inline;min-height:0!important;width:auto!important;margin:0!important;padding:0!important;vertical-align:baseline;cursor:pointer}
-button.world-entity-link:hover,button.guide-inline-link:hover,button.auto-entity-link:hover,.guide-jump:hover span{color:#b8ead8!important;}.entity-context-menu{position:fixed;z-index:10000;padding:.25rem;background:#1a2028;border:1px solid #78978b;border-radius:8px;box-shadow:0 8px 24px #0008}.entity-context-menu button{display:block;min-height:36px;padding:.35rem .65rem;color:#e5f0eb;background:transparent;border:0;border-radius:5px;text-align:left}.entity-context-menu button:hover,.entity-context-menu button:focus-visible{background:#384454;color:#fff}
-button.world-entity-link:focus-visible,button.guide-inline-link:focus-visible,button.auto-entity-link:focus-visible{outline:2px solid #9ed1b3;outline-offset:2px}
+.world-entity-link,.guide-inline-link,.auto-entity-link,.tc-club button{appearance:none!important;box-sizing:inherit;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:inherit!important;font:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important;text-align:inherit;text-decoration:none!important;text-decoration-line:none!important}
+.world-entity-link,.guide-inline-link,.auto-entity-link{display:inline;min-height:0!important;min-width:0!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;vertical-align:baseline;cursor:pointer}
+.world-entity-link:hover,.guide-inline-link:hover,.auto-entity-link:hover,.guide-jump:hover span{color:#b8ead8!important;}.entity-context-menu{position:fixed;z-index:10000;padding:.25rem;background:#1a2028;border:1px solid #78978b;border-radius:8px;box-shadow:0 8px 24px #0008}.entity-context-menu button{display:block;min-height:36px;padding:.35rem .65rem;color:#e5f0eb;background:transparent;border:0;border-radius:5px;text-align:left}.entity-context-menu button:hover,.entity-context-menu button:focus-visible{background:#384454;color:#fff}
+.world-entity-link:focus-visible,.guide-inline-link:focus-visible,.auto-entity-link:focus-visible{outline:2px solid #9ed1b3;outline-offset:2px}
 /* Hybrid phase tactics: preserve the grassboard as the focal element. */
 .board-room .phase-arrows{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}.board-room .phase-arrows line{stroke:#c81d29;stroke-width:.72;stroke-dasharray:1.8 1.5;opacity:.82;marker-end:url(#phase-arrow)}.board-room .shape-field[data-phase-view="combined"] .phase-arrows line{stroke:#ff4d57;stroke-dasharray:1 1.2;opacity:.94}.fm-phase-shape{display:flex;align-items:center;gap:.65rem;margin:.35rem 0 .75rem}.fm-phase-shape label{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:#c3b3a6}.fm-phase-shape select{max-width:15rem}.fm-phase-shape small{color:#9c8b7e;font-size:.72rem}.fm-tactical-feedback{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.6rem 0;padding:.65rem .8rem;background:#1d1518;border:1px solid #3a2a2e;border-radius:6px;color:#ecdccd;font-size:.78rem}.fm-tactical-feedback section{min-width:0}.fm-tactical-feedback b{display:block;color:#f9f0e8;margin-bottom:.2rem}.fm-tactical-feedback p{margin:.25rem 0}.fm-tactical-feedback small{color:#c3b3a6}.fm-warning{padding-left:.55rem;border-left:2px solid #ff4d57}.fm-warning.fm-warning{border-color:#ff4d57}.fm-warning.fm-info{border-color:#9c8b7e}.fm-opposition{padding:.75rem .9rem;background:#1d1518;border:1px solid #4d3a3e;border-radius:6px}.fm-opposition>small{color:#9c8b7e;letter-spacing:.14em;font-size:11px;font-weight:700}.fm-opposition h3{margin:.3rem 0}.fm-opposition p{color:#ecdccd;font-size:.83rem}.fm-individual{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.4rem;padding:.45rem 0}.fm-individual summary{grid-column:1/-1;color:#c3b3a6}.fm-individual label{display:grid;gap:.2rem;font-size:.76rem}
 @media(max-width:760px){.fm-tactical-feedback{grid-template-columns:1fr}.fm-phase-shape{align-items:flex-start;flex-direction:column}}
@@ -1055,7 +1055,28 @@ button.world-entity-link:focus-visible,button.guide-inline-link:focus-visible,bu
 .atlas-meta{color:#a9c0c2;font-size:11.5px}
 .atlas-clubs{color:#bcd3cd;font-size:11.5px;white-space:nowrap}
 .atlas-major{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ui-accent-ink);background:var(--ui-accent-strong);border-radius:3px;padding:2px 5px;justify-self:start}
-.atlas-league{min-height:44px;padding:0 12px;border:1px solid #46606b;border-radius:8px;background:#20343f;color:#dbeae4;font:inherit;font-weight:650;font-size:12.5px;cursor:pointer}
+.atlas-league{padding:0 4px;color:#9fb3ad;font:inherit;font-weight:650;font-size:12.5px;cursor:default}
+@media (max-width: 430px) {
+  .atlas-row { padding: 5px 2px; }
+  .atlas-clubs, .atlas-major { display: none; }
+  .br-table th { padding: 4px 6px; }
+  .br-table td { padding: 4px 6px; }
+  .br-table[data-tl-table=cards] tr { padding: 2px 6px; gap: 1px 6px; }
+  .br-table[data-tl-table=cards] th { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; }
+  .br-table[data-tl-table=cards] th small { display: inline; }
+  .br-register { margin: 8px 0 4px; }
+  .br-head { margin-bottom: 4px; gap: 4px 8px; flex-wrap: wrap; }
+  .br-head > div { min-width: 0; flex: 1 1 120px; }
+  .br-head .br-range { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .br-search { width: auto; flex: 1 1 132px; min-width: 0; }
+  .br-head h3 { margin: 2px 0; }
+  .br-range { margin: 0; }
+  .br-search { margin-top: 4px; }
+  .br-loan-facts { gap: 4px 8px; margin-bottom: 4px; }
+  .br-note { margin: 4px 0 0; }
+  .org-agenda p { margin: 4px 0; }
+  details > p { margin: 4px 0; }
+}
 .atlas-pick{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0;font-size:13px;color:#bcd3cd}
 .atlas-pick small{flex:1 1 100%;font-size:11px;letter-spacing:.07em;color:#9fc0b5;font-weight:750}
 .atlas-pick b{color:#eaf7ea;font-size:15px}

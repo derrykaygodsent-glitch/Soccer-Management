@@ -555,7 +555,7 @@
     panels[side].mode = mode;
     paintPanel(side);
     if (restore) zone.querySelector('[data-rail-toggle]').focus({preventScroll: true});
-    else if (focus) zone.querySelector('.mof-rail-go')?.focus({preventScroll: true});
+    else if (focus) { const go = zone.querySelector('.mof-rail-go'); if (go) { void go.offsetWidth; go.focus({preventScroll: true}); } }
   }
 
   function lockPanel(side, locked) {

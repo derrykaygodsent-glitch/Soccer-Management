@@ -492,3 +492,32 @@
   .fnw-top { gap: 12px; }
   .fnw-top b { font-size: 17px; }
 }
+
+@media (max-width: 430px) {
+  .fnh-top, .fnh-mid, .fnh-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fnh-hero, .fnh-health, .fnh-decisions { grid-column: 1 / -1; }
+  .fnh-card { padding: 0 0 8px; }
+  .fnh-decision { padding: 6px 8px; }
+  .fnh-decisions .fnh-decision-grid { gap: 7px; grid-template-columns: minmax(0, 1fr); }
+  .fnh-decision p { margin: 2px 0; }
+  .fnh-decision-art { display: none; }
+  .fnh-checks li { padding: 3px 0; }
+  .fnh-decision-art { width: 64px; height: 56px; flex: none; }
+  .fnh-decision { padding: 5px 7px; }
+  .fnh-card h3 { margin: 3px 0; }
+  .fnh-card p { margin: 4px 0; }
+  .fnh-ledger li, .fnh-flow li { padding: 3px 0; }
+  .fnh-hero-copy h2 { font-size: 22px; margin: 2px 0; }
+  .fnh-hero-copy p { margin: 3px 0; line-height: 1.4; }
+  .fnh-actions { margin-top: 6px; }
+  .fnh-flows li { padding: 2px 0; }
+  .fnh-budget-list li { padding: 2px 0; }
+  .fnh-decision-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 8px; }
+  .fnh-decision-body h4 { grid-column: 1 / -1; margin: 0; }
+  .fnh-decision-body p { grid-column: 1; margin: 0; }
+  .fnh-decision-body .fnh-price { grid-column: 2; grid-row: 2; }
+  .fnh-title p { margin: 2px 0; line-height: 1.35; }
+  .fnh-chips { margin-top: 4px; gap: 4px; }
+  .fnh-card-head h3 { margin: 0; }
+  .fnh-note { margin: 3px 0; line-height: 1.35; }
+}
