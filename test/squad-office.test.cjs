@@ -78,7 +78,7 @@ const render = (patch) => { squad.reset(); squad.set(patch || {}); return squad.
 
 test('the register lists every player with the numbers that decide selection', () => {
   const html = render();
-  assert.match(html, /<h1>Squad<\/h1>/);
+  assert.match(html, /<h2>Squad<\/h2>/);
   assert.match(html, /First Team/);
   assert.match(html, /First Team · <b>5<\/b> Players/);
   for (const name of ['Kofi Bell', 'Haru Mensa', 'Javi Costa', 'Luca Costa', 'Theo Soro']) {

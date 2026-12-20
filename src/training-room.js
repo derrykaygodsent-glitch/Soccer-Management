@@ -26,7 +26,7 @@
     const workload=s.dressing?.workload||{};
     const stat=k=>team.reduce((total,p)=>total+(workload[p.id]?.[k]||0),0);
     return `<section class="training-room">
-      <header class="tg-heading"><div><small>${s.club?esc(s.club.name):'Football operations'}</small><h1>Training</h1><p>${esc(date(s.day))}</p></div></header>
+      <header class="tg-heading"><div><small>${s.club?esc(s.club.name):'Football operations'}</small><h2>Training</h2><p>${esc(date(s.day))}</p></div></header>
       <section class="tg-practice" aria-labelledby="tg-practice-title">
         <div class="tg-session">
           <div class="tg-session-title"><small class="tg-status" data-status="${next?'booked':'open'}">${next?'Booked':control.active?'Awaiting coach review':'Not booked'}</small><h2 id="tg-practice-title">Team practice</h2>${next?`<p>${esc(dateLabel(s,sessionDay))}</p>`:!team.length?'<p>No squad yet</p>':canBook?'':'<p>No session on the calendar</p>'}</div>
@@ -46,7 +46,7 @@
           ${nextWork?`<ul class="tg-activity"><li><small>Next assignment · ${esc(short(nextWork.next))}</small><b>${esc(nextDuty)}</b><p>${esc(nextWork.staff)} · ${esc(nextWork.role)}</p></li>${latest?`<li><small>Last report · ${esc(short(latest.day))}</small><b>${esc(latest.text)}</b><p>${esc(latest.role)}${latest.success?'':' · Needs follow-up'}</p></li>`:''}</ul>`:'<p class="tg-note">No training staff assigned.</p>'}
         </section>
         <footer class="tg-archive">
-          ${assignments.length?`<details class="tg-history"><summary>Training staff reports</summary><ul>${reports.map(r=>`<li><small>${esc(short(r.day))} · ${esc(r.staff)} · ${esc(r.performance.label)}</small><p>${esc(r.text)}</p></li>`).join('')||'<li>No completed reports yet.</li>'}</ul></details>`:''}
+          ${assignments.length?`<details class="tg-history"><summary>Training staff reports</summary><ul>${reports.map(r=>`<li><small>${esc(short(r.day))} · ${esc(r.staff)} · ${esc(r.performance.label)}</small><p>${esc(r.text)}</p></li>`).join('')||`<li>${g.TLStates.empty('No completed reports yet.')}</li>`}</ul></details>`:''}
           ${team.length?`<details class="tg-history"><summary>Season training record</summary><dl><div><dt>Player sessions</dt><dd>${stat('sessions')}</dd></div><div><dt>Coach contributions</dt><dd>${stat('coached')}</dd></div><div><dt>Ground sessions</dt><dd>${stat('ground')}</dd></div></dl>${route('development','Player development')}</details>`:''}
         </footer>
       </div>

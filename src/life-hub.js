@@ -407,7 +407,7 @@
       <div class="lhb-in">
         <header class="lhb-head">
           <div class="lhb-title">
-            <h1>My Life</h1>
+            <h2>My Life</h2>
             <p>Home · Family · Health · Activities · Personal Goals</p>
           </div>
           <div class="lhb-head-chips">

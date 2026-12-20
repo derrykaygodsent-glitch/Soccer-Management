@@ -53,7 +53,7 @@
   gap: 18px;
   min-width: 0;
 }
-.sqd-title h1 {
+.sqd-title :is(h1,h2) {
   margin: 0;
   font: italic 800 30px/1 var(--ui-font-display, var(--ui-font-ui));
   letter-spacing: -.02em;
@@ -120,7 +120,7 @@
   background: rgba(16, 10, 12, .97);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(255, 236, 220, .13);
-  font: 700 10px/1 var(--ui-font-ui);
+  font: 700 11.5px/1 var(--ui-font-ui);
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--mof-faint, #9c8b7e);
@@ -278,7 +278,7 @@
 }
 
 .sqd-note { margin: 0; padding: 9px 11px; border-left: 2px solid var(--mof-red, #e4202e); background: rgba(255, 240, 230, .05); border-radius: 0 8px 8px 0; }
-.sqd-note b { display: block; font: 700 9.5px/1 var(--ui-font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); margin-bottom: 4px; }
+.sqd-note b { display: block; font: 700 11px/1 var(--ui-font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); margin-bottom: 4px; }
 .sqd-note p { margin: 0; font: 400 11.5px/1.45 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
 
 .sqd-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -370,7 +370,7 @@
   .sqd-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .sqd-title h1 { font-size: 25px; }
+  .sqd-title :is(h1,h2) { font-size: 25px; }
   .sqd-filters button { padding: 7px 11px; font-size: 11px; }
   .sqd-vitals { gap: 12px; }
   .sqd-vitals b { font-size: 13px; }
@@ -433,7 +433,7 @@
   margin: auto 0 0;
   padding: 8px 12px;
   border-top: 1px solid rgba(255, 236, 220, .08);
-  font: 500 10.5px/1.3 var(--ui-font-ui);
+  font: 500 11px/1.3 var(--ui-font-ui);
   color: var(--mof-faint, #9c8b7e);
 }
 
@@ -457,14 +457,14 @@
   .sqd-filters { justify-content: flex-start; }
   .sqd-vitals { grid-column: auto; justify-content: space-between; justify-self: stretch; }
   .sqd-vitals div + div { padding-left: 0; border-left: 0; }
-  .sqd-title h1 { font-size: 24px; }
+  .sqd-title :is(h1,h2) { font-size: 24px; }
   .sqd-card-name h2 { font-size: 16px; }
   .sqd-ovr-badge { min-width: 44px; }
   .sqd-card-art { width: 56px; height: 66px; }
 }
 .sqd-list-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .sqd-elsewhere { display: flex; gap: 12px; }
-.sqd-elsewhere button { color: var(--mof-soft, #c6b6a8); font: 600 10.5px/1 var(--ui-font-ui); text-decoration: underline; text-underline-offset: 2px; }
+.sqd-elsewhere button { color: var(--mof-soft, #c6b6a8); font: 600 11px/1 var(--ui-font-ui); text-decoration: underline; text-underline-offset: 2px; }
 .sqd-elsewhere button:hover { color: #fff; }
 @media (max-width: 760px) {
   .sqd-table thead th:nth-child(9), .sqd-table td.sqd-value { display: none; }
@@ -504,13 +504,13 @@
 .sqd-gaps header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; }
 .sqd-gaps h3 { margin:0; font-size:.9rem; }
 .sqd-gaps ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); padding:0; margin:6px 0 0; list-style:none; gap:5px 10px; }
-.sqd-gaps li { display:grid; gap:2px; border-inline-start:2px solid #91795e; padding:4px 7px; font-size:.75rem; min-width:0; }
+.sqd-gaps li { display:grid; gap:2px; border-inline-start:2px solid #91795e; padding:4px 7px; font-size:.79rem; min-width:0; }
 .sqd-gaps li[data-gap="gap"] { border-color:#ee928e; }
 .sqd-gaps li span { color:#e0c6b3; }
-.sqd-title .sqd-roster-source{display:block;margin-top:3px;color:var(--mof-soft,#c6b6a8);font-size:.72rem;line-height:1.3;letter-spacing:normal;text-transform:none}
+.sqd-title .sqd-roster-source{display:block;margin-top:3px;color:var(--mof-soft,#c6b6a8);font-size:.79rem;line-height:1.3;letter-spacing:normal;text-transform:none}
 
-.sqd-value-basis{display:block;font-size:.66rem;color:var(--mof-soft,#c6b6a8);white-space:nowrap}
-.sqd-value-note{font-size:.74rem;color:var(--mof-soft,#c6b6a8);margin:.4rem 0 .85rem}
+.sqd-value-basis{display:block;font-size:.79rem;color:var(--mof-soft,#c6b6a8);white-space:nowrap}
+.sqd-value-note{font-size:.79rem;color:var(--mof-soft,#c6b6a8);margin:.4rem 0 .85rem}
 .sqd-value-note a{color:inherit;text-underline-offset:.15em}
 
 .sqd-title a.sqd-roster-source{width:fit-content;text-decoration:underline;text-underline-offset:2px}

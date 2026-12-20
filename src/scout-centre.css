@@ -26,7 +26,7 @@
 }
 .sc-kpis > div:first-child { border-left: 0; padding-left: 0; }
 .sc-kpis dt {
-  font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--ui-dim);
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ui-dim);
 }
 .sc-kpis dd {
   margin: 0; font-size: 15px; font-weight: 700; line-height: 1.1;
@@ -58,7 +58,7 @@
 .sc-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(106px, 1fr)); gap: 6px 7px; margin: 0; }
 .sc-filters label { display: grid; gap: 3px; min-width: 0; }
 .sc-filters label > span {
-  font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim);
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim);
 }
 .rec-desk .sc-filters input, .rec-desk .sc-filters select {
   width: 100%; min-width: 0; height: 29px; padding: 0 7px; font: inherit; font-size: 11.5px;
@@ -69,7 +69,7 @@
 .sc-filters input:focus-visible, .sc-filters select:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 1px; }
 .sc-filter-actions { display: flex; align-items: flex-end; gap: 6px; margin: 8px 0 0; padding: 7px 0 0; border-top: 1px solid var(--ui-edge-soft); }
 .sc-filter-actions label { display: grid; gap: 3px; width: 132px; }
-.sc-filter-actions label > span { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
+.sc-filter-actions label > span { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
 .rec-desk .sc-filter-actions select {
   width: 100%; height: 29px; padding: 0 7px; font: inherit; font-size: 11.5px;
   color: var(--ui-ink-2); background: var(--ui-surface-inset); border: 1px solid var(--ui-edge); border-radius: 6px;
@@ -78,7 +78,7 @@
 .sc-range { margin: 7px 0 0; font-size: 10.5px; color: var(--ui-dim); }
 
 .sc-btn {
-  appearance: none; font: inherit; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase;
+  appearance: none; font: inherit; font-size: 11px; letter-spacing: .05em; text-transform: uppercase;
   min-height: 29px; padding: 0 11px; border-radius: 6px; cursor: pointer;
   color: var(--ui-accent-ink); background: var(--ui-accent-strong); border: 1px solid var(--ui-edge-action);
 }
@@ -162,7 +162,7 @@
   font: inherit; font-size: 11px; color: var(--ui-ink-2); text-align: left; cursor: pointer;
 }
 .sc-view span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sc-view b { font-size: 10px; color: var(--ui-dim); font-variant-numeric: tabular-nums; }
+.sc-view b { font-size: 11px; color: var(--ui-dim); font-variant-numeric: tabular-nums; }
 .sc-view:hover { background: var(--ui-surface-4); color: var(--ui-ink); }
 .sc-view[aria-current="true"] { background: var(--ui-accent-soft); color: var(--ui-ink); box-shadow: inset 2px 0 0 var(--ui-accent-strong); }
 .sc-forget {
@@ -224,7 +224,7 @@
 .sc-card-foot { background: var(--ui-surface-inset); padding: 6px 9px 7px; }
 .sc-card-foot p { margin: 2px 0 6px; font-size: 10.5px; line-height: 1.35; color: var(--ui-ink-2); }
 .sc-actions { display: flex; flex-wrap: wrap; gap: 5px; }
-.sc-actions .sc-btn { flex: 1 1 auto; min-height: 26px; font-size: 10px; }
+.sc-actions .sc-btn { flex: 1 1 auto; min-height: 26px; font-size: 11px; }
 
 /* ---- the player file: one column, whatever the viewport ------------------- */
 .sc-desk.rec-file { display: grid; gap: 10px; }
@@ -272,7 +272,7 @@
 .sc-tablewrap .tl-col-views { padding: 4px 6px; gap: 5px; border-bottom: 1px solid var(--ui-edge-soft); background: var(--ui-surface-2); }
 .sc-tablewrap .tl-col-views label span { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
 .sc-tablewrap .tl-col-views .tl-col-btn {
-  min-height: 24px; font-size: 10px; padding: 0 8px; border-radius: 6px;
+  min-height: 24px; font-size: 11px; padding: 0 8px; border-radius: 6px;
   background: var(--ui-surface-4); color: var(--ui-ink-2); border: 1px solid var(--ui-edge);
 }
 

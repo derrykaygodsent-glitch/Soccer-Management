@@ -221,7 +221,7 @@
           ${line('home', ctx.club, `<b>Day ${ctx.day}</b>`)}
           ${line('lock', 'Recovery slot', `<b>${ctx.removed ? '1 career' : 'Empty'}</b>`)}
         </div>
-        <div class="sth-actions">${btn('export-all', 'Back up now', 'is-quiet')}${btn('reset', 'Reset data', 'is-danger')}</div>
+        <div class="sth-actions">${btn('export-all', 'Backup now', 'is-quiet')}${btn('reset', 'Reset data', 'is-danger')}</div>
       </article>
       <article class="sth-card">
         ${head('Experience', 'star')}
@@ -532,7 +532,7 @@
       <div class="sth-scene" aria-hidden="true">${art('hero')}</div>
       <div class="sth-in">
         <header class="sth-page-head">
-          <div class="sth-title"><h1>Settings</h1><p>Game Preferences · Save &amp; Load · Experience · Display · Audio · Controls</p></div>
+          <div class="sth-title"><h2>Settings</h2><p>Game Preferences · Save &amp; Load · Experience · Display · Audio · Controls</p></div>
           <div class="sth-chips">${chips}</div>
           <nav class="sth-tabs" aria-label="Settings sections">${tabs}</nav>
         </header>

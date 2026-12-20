@@ -1,7 +1,7 @@
 /* Founding workshop and the same strip artwork in the club dossier. */
 .founder-studio{container-type:inline-size;display:grid;gap:1rem;margin:1rem 0;padding:clamp(.75rem,2vw,1.5rem);border:1px solid #ffffff24;border-radius:14px;background:#191520;color:#f8f1e9;min-width:0}
 .founder-studio :is(h3,h4,p),.founder-preview :is(h3,p){margin:0}
-.founder-kicker,.founder-studio .founder-kicker{display:block;color:#ecd19c;font-size:.73rem;letter-spacing:.11em;text-transform:uppercase;font-weight:750}
+.founder-kicker,.founder-studio .founder-kicker{display:block;color:#ecd19c;font-size:.79rem;letter-spacing:.11em;text-transform:uppercase;font-weight:750}
 .founder-studio-head h3{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.12;margin:.28rem 0}
 .founder-studio-head p,.founder-help,.founder-actions p{color:#d4c8d7;line-height:1.4}
 .founder-studio-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.8rem;align-items:start}
@@ -14,7 +14,7 @@
 .founder-studio input::placeholder{color:#c5b5c8;opacity:1}
 .founder-studio input[type=color]{padding:.2rem .32rem;cursor:pointer}
 .founder-studio :is(input,select,button):focus-visible{outline:2px solid #ffe2a8;outline-offset:2px}
-.founder-studio .founder-help{font-size:.78rem;margin-top:.65rem}
+.founder-studio .founder-help{font-size:.79rem;margin-top:.65rem}
 .founder-preview{min-width:0;background:radial-gradient(ellipse at top left,#484053,#221b2b 72%);border:1px solid #ffffff22;border-radius:11px;padding:1rem;color:#fcf4e7}
 .founder-preview-brand{display:flex;align-items:center;gap:.75rem;padding-bottom:1rem;border-bottom:1px solid #ffffff26}
 .founder-preview-brand .tl-crest{width:clamp(48px,9vw,78px);height:auto;flex-shrink:0}
@@ -24,7 +24,7 @@
 .founder-strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:.7rem 0 0}
 .founder-strips figure{margin:0;padding:.35rem .15rem;background:#ffffff0b;border-radius:6px;text-align:center;min-width:0}
 .founder-strip-art{display:block;width:100%;max-width:86px;height:auto;margin:auto}
-.founder-strips figcaption{font-size:.75rem;font-weight:700;margin:.15rem 0;color:#f5e9ef}
+.founder-strips figcaption{font-size:.79rem;font-weight:700;margin:.15rem 0;color:#f5e9ef}
 .founder-kit-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
 .founder-kit-controls{min-width:0;background:#ffffff08;padding:.55rem;border-radius:6px}
 .founder-kit-controls h4{margin:0 0 .45rem;font-size:.95rem}

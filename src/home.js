@@ -136,9 +136,9 @@
     if(!desk||!season)return;
     const c=desk.context(), s=season.value, unread=c.unread().length;
     clock(s.now);
-    const badge=$('homeUnread');badge.hidden=unread===0;badge.textContent=unread;badge.setAttribute('aria-label',`${unread} unread messages`);
-    const b=$('homeContinue'),[label,cmd,tip,glyph]=action();
-    b.querySelector('span').textContent=label;b.title=tip;b.dataset.action=cmd;b.disabled=cmd==='end';
+    const badge=$('homeUnread'),wasBadge=badge.textContent;badge.hidden=unread===0;badge.textContent=unread;badge.setAttribute('aria-label',`${unread} unread messages`);if(unread&&badge.textContent!==wasBadge){badge.classList.remove('tl-tick-on');void badge.offsetWidth;badge.classList.add('tl-tick-on');}
+    const b=$('homeContinue'),[label,cmd,tip,glyph]=action(),wasAction=b.dataset.action+':'+b.disabled;
+    b.querySelector('span').textContent=label;b.title=tip;b.dataset.action=cmd;b.disabled=cmd==='end';if(wasAction!==b.dataset.action+':'+b.disabled){b.classList.remove('tl-tick-on');void b.offsetWidth;b.classList.add('tl-tick-on');}
     $('homeContinueIcon').setAttribute('href',`#${glyph.startsWith('i-')?glyph:'hc-i-'+glyph}`);
     if(!processor?.running&&c.r.page==='home'&&(state.homeSnapshot?.s!==s||state.homeSnapshot?.club!==c.s)){
       state.homeSnapshot={s,club:c.s};$('homeMain').innerHTML=Office.clubhouse(c);

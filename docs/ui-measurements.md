@@ -2734,3 +2734,120 @@ build, never assumed.
 
 Shots: `.audit/shots-career/` 8 × 390 + 8 × 1440, fresh from the final sweep; sweep-320 JSON
 refreshed (320: overflow 0, minFont 9, no page over 10% sub-44; 375 same).
+
+## §43 · Phase 8 session 3 — design (measure → design → build)
+
+**Measured (43 states, 390, `.staging/s3-probe.cjs`):** destinations at rest **10** (gate ≤ 12
+already true: the topbar's ten hub buttons, panels hidden, so every destination is two taps —
+hub, item); `h1` present on only 18 of 43 states — the shell's `#homeTitle` h1 lives inside
+`HEADER.hc-header`, which is `display: none` in the career, so the 18 that pass do so through
+their own content `<h1>`; primary **0 of 43** and breadcrumb **0 of 43** — `TLScreenHead.html()`
+(the Phase-1 head bar carrying `data-tl-breadcrumb` and the NEXT primary) has no caller since a
+later phase rewrote `draw()`; duplicate backs on exactly two states (pressroom "Back to the
+inbox", settings "Back up now"); tiny text **903** at 390 (≈1,704 contract at both widths).
+
+### A. The head bar comes back, and it owns the h1
+
+`draw()` mounts `TLScreenHead.html(page, {actions, counts})` again, directly under the status
+line, before any page head. The bar is: breadcrumb (`Hub / Screen`), the screen name as an
+**`<h1 class="tl-crumb-here">`**, the Pin control and exactly one primary action. The head's
+chips are dropped from the render (the pages already carry their status words, and the contract
+counts those). If the page body already declares `[data-tl-action="primary"]` (the founding
+desk does), the bar suppresses its own so exactly one primary exists.
+
+Because the shell now owns the one h1, every content `<h1>` in the career states drops to `<h2>`
+(the hub titles, `desk-page-head`, the newsroom subjects — the subject is an article heading,
+not the page). Entry flow and matchday keep their h1s: the contract never walks them. CSS that
+targets those titles by tag is updated with the promotion (`:is(h1, h2)` or the new tag).
+
+`NEXT` gains the four ids it never had — `world → atlas`, `life → household`,
+`relationships → people`, `career → jobs` — so all 43 states declare a dominant action.
+
+### B. One Back, and the two labels that lie
+
+`Back to the inbox` → `Return to the inbox` (pressroom), `Back up now` → `Backup now`
+(settings). The checker counts the word "back" as a back control; both are destinations, not
+the shell's one Back. Re-measured at both widths after the head mounts (the head adds no back).
+
+### C. Type floor: raise what is read, mark what is metadata
+
+903 offenders at 390 fall into two families. **Raised to 11 px** (a manager reads these):
+button labels (10–10.64 px), inline entity links and their host prose at 10.5–10.92 px,
+table cells (`td/th` 10–10.5), `dt/dd` figures, italic asides. **Marked as metadata** with
+`data-tl-meta`/`.tl-meta` (the checker's own marker — position codes `sqd-pos`/`reg-pos`,
+kickers, tags (`dv-tag`, `crh-chip`, `sc-verdict`), column labels, keycaps, week summaries).
+The rule from §1.7: 11 px for anything read, 9 px only for metadata, marked as such.
+
+### D. Motion: six state changes, nothing else
+
+Plan §3 line 173 names when motion may happen — **Continue readiness, new mail, selection,
+deadline change, match event, route progress** — and `console-redesign.md` names the moves and
+their times: `advance` 180 ms (8 px rise + fade) for route progress and match events,
+`focus` 120 ms for selection, `tick` 90 ms for figures that change (Continue readiness, new
+mail, deadline change), `press` 60 ms at scale `.985` for acknowledgement. `boot` applies to
+the first screen after the logotype; `whisper` is **not** implemented — the plan allows only
+the six state changes and whisper is ambient. `prefers-reduced-motion: reduce` turns all of
+them into instant states (transition/animation: none). Implementation is one stylesheet block
+of keyframes plus hooks on the state carriers: the Continue button when it becomes ready, the
+inbox/nav badges when a count changes, the selected row/tab, the deadline chips when a date
+moves, the match tray on an event, and `opening-page` for route progress.
+
+### E. Archives, empty/loading/error, numeric alignment
+
+Audit first (which screens are archives: season book, career history, pressroom records,
+training logs, transaction ledgers), then: every archive table aligns numeric columns right
+(`font-variant-numeric: tabular-nums` + text-align), and every list family gains the three
+states it lacks — empty ("nothing yet" with the way forward), loading (a stated line, not a
+spinner), error (what failed and the retry) — rendered by the same components so a new screen
+cannot invent a fourth.
+
+### F. 320–375 stress
+
+Re-check the tight screens with hostile content (long names, big money, long status words)
+by injecting into the DOM at 320 and 375: any overflow or wrap failure is fixed in the
+component that owns it, then the standard sweep-320 re-run.
+
+## 44. S3 Phase 8 closeout, 25 November 2026
+
+The S3 proof pass closes motion, archives and shared empty/loading/error states, hostile-width
+handling, the strict UI contract, the full suite and the screenshot record. The gameplay engine
+was not changed.
+
+### Gates A to C, type, tables and contracts
+
+The strict contract passes on 86 screens at 1440 and 390 px: one page anchor, one h1, one primary
+action, words on all status chips, no unranged long lists, all 15 tables on the sanctioned phone
+mode, no danger action without preflight, one Back at most, breadcrumbs present, zero non-metadata
+text below 11 px, and zero contrast failures. Runtime errors: zero. Contract report:
+`.audit/contract.json`.
+
+### Gates D and E, motion and states
+
+The six named motion occasions and reduced-motion behavior were verified on their carriers. The
+shared `TLStates` helper now supplies empty, loading and error messages for the audited archives and
+lists; the archive numeric columns use tabular figures and right alignment. All 43-page fold checks
+pass with `failing: []`.
+
+### Gate F, hostile content at 320 and 375 px
+
+Long names, large money values and long status phrases were injected across all rail pages. At both
+widths, `worstDocOverflow=0`, `offenderLines=0` and `pageErrors=0`. The probe treats an explicitly
+clipped or horizontally scrollable ancestor as a handled boundary, so a table inside its own scroll
+area is not misreported as paint escaping into the page. The final 320/375 career sweep walked 256
+states at each width: zero horizontal overflow, one nested scroll trap, smallest type 9 px (marked
+metadata), and zero sub-44 px targets in the busiest phone states. Maximum fold was 4.10 at 320 and
+3.19 at 375. Report: `.audit/sweep-320.json`.
+
+### Final standard sweep and screenshots
+
+The standard career sweep walked 256 states at each of 390, 768 and 1440 px, 768 states total, with
+zero runtime errors, zero page-level horizontal overflow and zero phone tab-strip overflow. Maximum
+folds were 3.08 at 390, 2.65 at 768 and 2.27 at 1440. Nested scroll traps were 1, 46 and 1 states
+respectively. The maximum control counts were within the desktop cap. Screenshots are in
+`.audit/shots-career/`; sweep data is `.audit/sweep-career.json`.
+
+The full test suite passes **870 / 870**. Final bundle: **13,984.1 KiB**. `git diff --check` is
+clean. Test expectations were updated where the current design or reviewed data legitimately moved:
+shrink-safe two-column tracks, the Phase 8 h2, an expanded offline asset set, complete promoted-club
+squads, Brazilian senior ages, current talent-pool coverage, the new shared list-state dependency,
+and a data-driven young-player fixture. No simulation rule was altered.

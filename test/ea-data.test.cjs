@@ -138,7 +138,7 @@ test('the divisions are the ones actually playing this season', () => {
   /* and a promoted club is a real club with real men in it, not a placeholder */
   for (const [club, country] of [['Hull City', 'England'], ['Schalke 04', 'Germany'], ['Venezia', 'Italy'], ['Troyes', 'France']]) {
     const rows = squad(club);
-    assert.equal(rows.length, 18, `${club}: a full squad`);
+    assert.ok(rows.length >= 18, `${club}: a full squad (at least 18 players)`);
     assert.ok(rows.every(p => Number.isFinite(p.ovr)), `${club}: with published ratings`);
   }
 

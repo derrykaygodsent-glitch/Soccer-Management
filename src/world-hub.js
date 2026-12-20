@@ -217,7 +217,7 @@
     return `<section class="whb-card whb-table-card">
       ${cardHead('League Table', 'trophy', 'league')}
       <p class="whb-table-cap">${esc(ctx.league)} · ${esc(ctx.nation)}</p>
-      ${rows.length ? `<table class="whb-table">
+      ${rows.length ? `<table class="whb-table" data-tl-table="identity">
         <thead><tr><th scope="col">#</th><th scope="col">Club</th><th scope="col">P</th><th scope="col">W</th><th scope="col">D</th><th scope="col">L</th><th scope="col">GF</th><th scope="col">GA</th><th scope="col">Pts</th></tr></thead>
         <tbody>${rows.map((r) => `<tr${r.name === ctx.clubName ? ' class="is-own"' : ''}><td>${r.rank}</td><th scope="row">${crest(r.name)}<span>${esc(r.name)}</span></th><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gs}</td><td>${r.gc}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody>
       </table>` : empty('The table fills when the first round is played.', 'league', 'Open competitions')}
@@ -291,7 +291,7 @@
       <section class="whb-card whb-wide">
         ${cardHead(ctx.league, 'trophy', 'league')}
         <p class="whb-table-cap">${esc(ctx.nation)} · ${ctx.rows.length} clubs · ${ctx.matchday} ${ctx.matchday === 1 ? 'matchday' : 'matchdays'} played</p>
-        ${ctx.rows.length ? `<table class="whb-table whb-table-full is-league">
+        ${ctx.rows.length ? `<table class="whb-table whb-table-full is-league" data-tl-table="identity">
           <thead><tr><th scope="col">#</th><th scope="col">Club</th><th scope="col">P</th><th scope="col">W</th><th scope="col">D</th><th scope="col">L</th><th scope="col">GF</th><th scope="col">GA</th><th scope="col">GD</th><th scope="col">Pts</th></tr></thead>
           <tbody>${ctx.rows.map((r) => `<tr${r.name === ctx.clubName ? ' class="is-own"' : ''}><td>${r.rank}</td><th scope="row">${crest(r.name)}<span>${esc(r.name)}</span></th><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gs}</td><td>${r.gc}</td><td>${r.gd > 0 ? '+' : ''}${r.gd}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody>
         </table>` : empty('No table yet. Competitions open the entry window when the season begins.', 'league', 'Open competitions')}
@@ -361,7 +361,7 @@
     return `<div class="whb-grid whb-grid-2">
       <section class="whb-card whb-wide">
         ${cardHead('Transfer wire', 'swap', 'transfers')}
-        ${rows.length ? `<table class="whb-table"><thead><tr><th scope="col">Player</th><th scope="col">Move</th><th scope="col">Type</th><th scope="col">Fee</th><th scope="col">Status</th></tr></thead><tbody>${rows.slice(0, 12).map((r) => {
+        ${rows.length ? `<table class="whb-table" data-tl-table="identity"><thead><tr><th scope="col">Player</th><th scope="col">Move</th><th scope="col">Type</th><th scope="col">Fee</th><th scope="col">Status</th></tr></thead><tbody>${rows.slice(0, 12).map((r) => {
           const player = safe(() => (ctx.pool || []).find((p) => p.id === r.id), null);
           return `<tr><th scope="row">${esc(r.name || player?.name || 'A player')}</th><td>${esc([r.from, r.to].filter(Boolean).join(' to ') || '·')}</td><td>${esc(r.type || 'Move')}</td><td>${r.fee != null || r.price != null ? money(r.fee != null ? r.fee : r.price) : '·'}</td><td>${esc(r.status || 'Filed')}</td></tr>`;
         }).join('')}</tbody></table>` : empty('No transfer has been filed in this career yet. Business appears here as clubs buy, sell and loan.', 'transfers', 'Open transfers')}
@@ -386,7 +386,7 @@
       </section>
       <section class="whb-card whb-wide">
         ${cardHead('On the market', 'users', 'scouting')}
-        ${available.length ? `<table class="whb-table"><thead><tr><th scope="col">Player</th><th scope="col">Club</th><th scope="col">Pos</th><th scope="col">Age</th><th scope="col">Value</th></tr></thead><tbody>${available.map((p) => `<tr><th scope="row">${esc(p.name)}</th><td>${esc(p.club || 'Unattached')}</td><td>${esc(p.pos)}</td><td>${p.age}</td><td><b>${euro(p.value || 0)}</b></td></tr>`).join('')}</tbody></table>` : empty('The pool is empty in this career.', 'scouting', 'Open scouting')}
+        ${available.length ? `<table class="whb-table" data-tl-table="identity"><thead><tr><th scope="col">Player</th><th scope="col">Club</th><th scope="col">Pos</th><th scope="col">Age</th><th scope="col">Value</th></tr></thead><tbody>${available.map((p) => `<tr><th scope="row">${esc(p.name)}</th><td>${esc(p.club || 'Unattached')}</td><td>${esc(p.pos)}</td><td>${p.age}</td><td><b>${euro(p.value || 0)}</b></td></tr>`).join('')}</tbody></table>` : empty('The pool is empty in this career.', 'scouting', 'Open scouting')}
       </section>
     </div>`;
   }
@@ -395,7 +395,7 @@
     return `<div class="whb-grid whb-grid-2">
       <section class="whb-card whb-wide">
         ${cardHead(`${ctx.league} · Every club`, 'users')}
-        ${ctx.rows.length ? `<table class="whb-table whb-table-full"><thead><tr><th scope="col">#</th><th scope="col">Club</th><th scope="col">P</th><th scope="col">GD</th><th scope="col">Pts</th><th scope="col">Form</th></tr></thead><tbody>${ctx.rows.map((r) => `<tr${r.name === ctx.clubName ? ' class="is-own"' : ''}><td>${r.rank}</td><th scope="row"><button type="button" class="whb-club-link" data-world-club="${esc(r.name)}">${crest(r.name)}<span>${esc(r.name)}</span></button></th><td>${r.p}</td><td>${r.gd > 0 ? '+' : ''}${r.gd}</td><td><b>${r.pts}</b></td><td>${formDots(r.form)}</td></tr>`).join('')}</tbody></table>` : empty('No clubs in the table yet.', 'atlas', 'Open the atlas')}
+        ${ctx.rows.length ? `<table class="whb-table whb-table-full" data-tl-table="identity"><thead><tr><th scope="col">#</th><th scope="col">Club</th><th scope="col">P</th><th scope="col">GD</th><th scope="col">Pts</th><th scope="col">Form</th></tr></thead><tbody>${ctx.rows.map((r) => `<tr${r.name === ctx.clubName ? ' class="is-own"' : ''}><td>${r.rank}</td><th scope="row"><button type="button" class="whb-club-link" data-world-club="${esc(r.name)}">${crest(r.name)}<span>${esc(r.name)}</span></button></th><td>${r.p}</td><td>${r.gd > 0 ? '+' : ''}${r.gd}</td><td><b>${r.pts}</b></td><td>${formDots(r.form)}</td></tr>`).join('')}</tbody></table>` : empty('No clubs in the table yet.', 'atlas', 'Open the atlas')}
       </section>
       ${ctx.rows.slice(0, 3).map((r) => `<section class="whb-card whb-focus-card">
         ${cardHead(r.name, 'shield')}
@@ -440,7 +440,7 @@
       <div class="whb-in">
         <header class="whb-head">
           <div class="whb-title">
-            <h1>The Football World</h1>
+            <h2>The Football World</h2>
             <p>Leagues · Competitions · Transfers · News</p>
           </div>
           <div class="whb-head-chips">

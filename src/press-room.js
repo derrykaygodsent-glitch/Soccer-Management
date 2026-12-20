@@ -146,7 +146,7 @@
         <article><small>LAST SESSION</small>${last ? `<b>${e(last.title)}</b><p>${e(last.headline || 'Closed without answers.')} · ${e(date(last.answeredDay || last.declinedDay || last.day))}</p>` : '<b>None yet</b><p>No conference has been held in this career.</p>'}</article>
       </div>
       <footer class="pr-exit"><p>The next invitation will be written to you.</p>
-        <div class="pr-exit-actions"><button type="button" class="pr-btn" data-life="go" data-v="inbox">Back to the inbox</button>
+        <div class="pr-exit-actions"><button type="button" class="pr-btn" data-life="go" data-v="inbox">Return to the inbox</button>
         <button type="button" class="pr-btn is-quiet" data-life="go" data-v="social">News &amp; social</button></div>
       </footer>
     </section>`;

@@ -66,11 +66,16 @@
     create: { go: 'club', label: 'Open the club profile' },
     succession: { go: 'legacy', label: 'Open legacy' },
 
+    world: { go: 'atlas', label: 'Open the atlas' },
+    life: { go: 'household', label: 'Open the household' },
+    relationships: { go: 'people', label: 'Open people' },
+    connections: { go: 'relationships', label: 'Open relationships' },
+    career: { go: 'jobs', label: 'Open the job market' },
     district: { go: 'neighbourhood', label: 'Open the community' },
     neighbourhood: { go: 'people', label: 'Open people' },
     people: { go: 'social', label: 'Open news & social' },
     social: { go: 'neighbourhood', label: 'Open the community' },
-    pressroom: { go: 'inbox', label: 'Back to the inbox' },
+    pressroom: { go: 'inbox', label: 'Return to the inbox' },
     atlas: { go: 'scouting', label: 'Open scouting' },
 
     household: { go: 'personal', label: 'Open personal accounts' },
@@ -152,21 +157,21 @@
 
   /* One bar: where you are on the left, what needs doing and the one primary action on the right.
      The screen's own heading carries the title, so this line never repeats it. */
-  function html(page, ctx) {
+  function html(page, ctx, opts) {
     const alias = HUB_ALIAS[page];
     const hub = hubOf(page) || (alias && HUBS.find(h => h.id === alias.hub));
     const title = RAIL_LABEL[page] || (alias && alias.label) || TITLES.get(page) || String(page || '');
     const next = NEXT[page];
     const walkable = hub && (hub.items.length > 1 || (alias && alias.go));
     const crumbs = walkable
-      ? `<button type="button" class="tl-crumb-link" data-hc-open="${esc((alias && alias.go) || hub.items[0][0])}">${esc(hub.label)}</button><span class="tl-crumb-sep" aria-hidden="true"></span><span class="tl-crumb-here" aria-current="page">${esc(title)}</span>`
-      : `<span class="tl-crumb-here" aria-current="page">${esc(title)}</span>`;
-    const action = next
+      ? `<span class="tl-crumb-link">${esc(hub.label)}</span><span class="tl-crumb-sep" aria-hidden="true"></span><h1 class="tl-crumb-here" aria-current="page">${esc(title)}</h1>`
+      : `<h1 class="tl-crumb-here" aria-current="page">${esc(title)}</h1>`;
+    const action = next && !(opts && opts.noPrimary)
       ? `<button type="button" class="tl-primary" data-tl-action="primary" ${next.do ? `data-tl-do="${esc(next.do)}"` : `data-hc-open="${esc(next.go)}"`}>${esc(next.label)}</button>`
       : '';
     return `<section class="tl-head" data-tl-page="${esc(page)}" aria-label="Screen header">
 <nav class="tl-crumb" data-tl-breadcrumb aria-label="Breadcrumb">${crumbs}</nav>
-<div class="tl-head-side">${chips(page, ctx)}<button type="button" class="tl-pin-btn" data-tl-pin="${esc(page)}" title="Pin or unpin this screen" aria-label="Pin or unpin this screen">Pin</button>${action}</div>
+<div class="tl-head-side"><button type="button" class="tl-pin-btn" data-tl-pin="${esc(page)}" title="Pin or unpin this screen" aria-label="Pin or unpin this screen">Pin</button>${action}</div>
 </section>`;
   }
 

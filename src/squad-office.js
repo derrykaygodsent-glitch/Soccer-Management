@@ -99,7 +99,7 @@
     const source=review?`${review.season}${review.competition?` ${review.competition}`:''} starting squad · ${provider?`${provider} snapshot · listed players only · `:''}${publication}checked ${reviewDate}`:latest?'Older starting squad · the reviewed roster is available in new careers.':s.club&&!s.club.owner?'Starting squad not yet reviewed':'';
     return `<header class="sqd-head">
       <div class="sqd-title">
-        <h1>Squad</h1>
+        <h2>Squad</h2>
         <p>First Team · <b>${list.length}</b> ${list.length === 1 ? 'Player' : 'Players'}</p>
         ${source?`<small class="sqd-roster-source">${esc(source)}</small>${provider?` <a class="sqd-roster-source" href="${esc(review.sources.squad)}" target="_blank" rel="noopener noreferrer">${esc(provider)} source</a>${review.sources.officialSquad?` <a class="sqd-roster-source" href="${esc(review.sources.officialSquad)}" target="_blank" rel="noopener noreferrer">Official squad</a>`:''}${review.matchDate?` <a class="sqd-roster-source" href="${esc(review.sources.matchSheet)}" target="_blank" rel="noopener noreferrer">Match check (${esc(refDate(review.matchDate))})</a>`:''}`:''}`:''}
       </div>
@@ -143,7 +143,7 @@
       return `<div class="sqd-empty"><b>No players in this part of the squad.</b><p>Try another filter, or invite a player from scouting.</p>
         <button type="button" class="sqd-btn" data-hc-open="scouting">Open scouting</button></div>`;
     }
-    return `<div class="sqd-scroll"><table class="sqd-table">
+    return `<div class="sqd-scroll"><table class="sqd-table" data-tl-table="identity">
       <thead><tr>
         <th scope="col" class="sqd-num">#</th><th scope="col">Player</th><th scope="col">Pos</th><th scope="col">Age</th>
         <th scope="col">OVR</th><th scope="col">Fitness</th><th scope="col">Morale</th><th scope="col">Contract</th><th scope="col">Value</th>

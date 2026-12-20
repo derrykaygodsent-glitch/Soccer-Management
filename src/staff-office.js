@@ -155,7 +155,7 @@ function render(s,tab='overview',focus=null,roleFocus=null){
   const e=g.TLClubUI.esc;
   const button=(cmd,value,label,disabled=false)=>`<button type="button" data-life="${cmd}" data-v="${e(value)}" ${disabled?'disabled':''}>${e(label)}</button>`;
   const switchTo=(id,label)=>`<button type="button" data-staff-tab="${id}">${e(label)}</button>`;
-  if(!s.club)return `<section class="backroom"><header class="brm-title"><small>Club operations</small><h1>Backroom &amp; recruitment</h1></header><p>Take charge of a club to appoint staff and set responsibilities.</p></section>`;
+  if(!s.club)return `<section class="backroom"><header class="brm-title"><small>Club operations</small><h2>Backroom &amp; recruitment</h2></header><p>Take charge of a club to appoint staff and set responsibilities.</p></section>`;
   const o=read(s), control=trainingControl(s,o), rule=renewalPolicy(o);
   const team=Object.entries(o.members).map(([i,m])=>({i:+i,m,spec:specs[i]}));
   const vacancies=specs.map((spec,i)=>({spec,i})).filter(x=>!o.members[x.i]);
@@ -237,7 +237,7 @@ function render(s,tab='overview',focus=null,roleFocus=null){
     return `<section class="brm-section"><h3>Latest work</h3>${control.review?`<p class="brm-review"><b>Training planning · ${e(control.review.staff)}</b> ${e(control.review.text)}</p>`:''}${log.length?`<ul class="brm-feed brm-log">${log.map(r=>`<li><time>${e(date(r.day))}</time><div><b>${e(r.staff)}</b><small>${e(r.role)}</small><p>${e(r.text)}</p></div>${badge(r.success?'Delivered':'Needs follow-up',r.success?'good':'warn')}</li>`).join('')}</ul>`:'<p>No completed staff reports yet.</p>'}</section>`;
   }
   const selected=tabs.find(([id])=>id===view)[1];
-  return `<section class="backroom"><header class="brm-title"><small>${e(s.club.name)} / Club operations</small><h1>Backroom &amp; recruitment</h1><dl><div><dt>Staff</dt><dd>${team.length}/${roles.length}</dd></div><div><dt>Weekly payroll</dt><dd>${e(cash(wage))}</dd></div><div><dt>Club funds</dt><dd>${e(cash(s.fund))}</dd></div></dl></header>
+  return `<section class="backroom"><header class="brm-title"><small>${e(s.club.name)} / Club operations</small><h2>Backroom &amp; recruitment</h2><dl><div><dt>Staff</dt><dd>${team.length}/${roles.length}</dd></div><div><dt>Weekly payroll</dt><dd>${e(cash(wage))}</dd></div><div><dt>Club funds</dt><dd>${e(cash(s.fund))}</dd></div></dl></header>
     <div class="brm-layout"><nav class="brm-nav" aria-label="Staff views">${tabs.map(([id,label],i)=>`<button type="button" data-staff-tab="${id}" aria-pressed="${view===id}"><small aria-hidden="true">0${i+1}</small><span>${label}</span>${id==='pipeline'&&pending.length?`<b>${pending.length}</b>`:''}</button>`).join('')}</nav><section class="brm-main" aria-label="${selected}"><h2>${selected}</h2>${view==='people'?people():view==='contracts'?contracts():view==='recruitment'?recruitment():view==='pipeline'?pipeline():view==='reports'?work():overview()}</section></div>
   </section>`;
 }

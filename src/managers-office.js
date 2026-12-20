@@ -470,7 +470,6 @@
         <span class="mof-tools">
           <button type="button" class="mof-tool" data-rail-search aria-label="Find a page" title="Find a page (Ctrl K)">${ico('search')}</button>
           <button type="button" class="mof-tool" data-hc-open="inbox" aria-label="Office mail${unread ? `, ${unread} unread` : ''}" title="Mail">${ico('mail')}${dot(unread)}</button>
-          <button type="button" class="mof-tool" data-hc-open="inbox" aria-label="Notifications${bell ? `, ${bell} to review` : ''}" title="Notifications">${ico('bell')}${dot(bell)}</button>
         </span>
         <button type="button" class="mof-wallet" data-hc-open="finance" title="Personal wallet, open the accounts">${ico('money')}<span>${esc(wallet)}</span></button>
         <button type="button" class="mof-continue" data-rail-continue>Continue ${ico('chevron')}</button>
@@ -726,7 +725,7 @@
       <div class="mof-body">
         <div class="mof-hero">
           <p class="mof-kicker">Manager's Office</p>
-          <h1>Today <em>Overview</em></h1>
+          <h2>Today <em>Overview</em></h2>
           <span class="mof-rule" aria-hidden="true"></span>
           <h2>${esc(greet(s))}, ${esc((p.name || 'Manager').split(' ')[0])}</h2>
           <p>A new week in your Touchline journey.<br>Here's what's ahead.</p>

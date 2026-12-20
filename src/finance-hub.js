@@ -289,7 +289,7 @@
     </article>`;
   }
   function budgetList(rows, total) {
-    if (!rows.length) return `<p class="fnh-none">No spending is on record for this month yet.</p>`;
+    if (!rows.length) return `${g.TLStates.empty(`No spending is on record for this month yet.`)}`;
     return `<ul class="fnh-budget-list">${rows.map((row) => `<li>
       <span class="fnh-budget-ico" aria-hidden="true">${ico(row.icon)}</span>
       <span class="fnh-budget-label">${esc(row.label)}</span>
@@ -315,7 +315,7 @@
         <b>${money(row.amount)}</b>
         <span class="fnh-gauge-bar" data-tone="${row.id}"><i style="width:${clamp(row.pct, 3, 100)}%"></i></span>
         <span class="fnh-gauge-pct">${row.pct}%</span>
-      </li>`).join('')}</ul>` : `<p class="fnh-none">No club costs on file yet. Sign a player or appoint staff and the monthly budget fills in.</p>`}
+      </li>`).join('')}</ul>` : `${g.TLStates.empty(`No club costs on file yet. Sign a player or appoint staff and the monthly budget fills in.`)}`}
       <p class="fnh-note">Wages are the weekly bill times four, plus everything the journal recorded as spent.</p>
     </article>`;
   }
@@ -339,7 +339,7 @@
           <span class="fnh-tx-label">${esc(row.label || 'Career transaction')}</span>
           <b class="fnh-tx-amount" data-tone="${value >= 0 ? 'good' : 'bad'}">${value >= 0 ? '+' : '−'} ${money(Math.abs(value))}</b>
         </li>`;
-      }).join('')}</ul>` : `<p class="fnh-none">No money has moved yet. Shifts, gate receipts and transfers are written here.</p>`}
+      }).join('')}</ul>` : `${g.TLStates.empty(`No money has moved yet. Shifts, gate receipts and transfers are written here.`)}`}
     </article>`;
   }
   function incomeCard(ctx) {
@@ -350,7 +350,7 @@
         <span class="fnh-source-ico" aria-hidden="true">${ico(row.icon)}</span>
         <span class="fnh-source-label">${esc(row.label)}<small>${esc(row.note)}</small></span>
         <b>${money(row.amount)}</b>
-      </li>`).join('')}</ul>` : `<p class="fnh-none">No income recorded this month. Gate receipts arrive on home matchdays; sponsors and personal shifts add the rest.</p>`}
+      </li>`).join('')}</ul>` : `${g.TLStates.empty(`No income recorded this month. Gate receipts arrive on home matchdays; sponsors and personal shifts add the rest.`)}`}
       <div class="fnh-actions"><button type="button" class="fnh-btn is-quiet" data-fnh-tab="income">Open income</button></div>
     </article>`;
   }
@@ -447,7 +447,7 @@
               <span class="fnh-tx-ico" aria-hidden="true">${ico(iconFor(row.label))}</span>
               <span class="fnh-tx-label">${esc(row.label || 'Personal movement')}</span>
               <b class="fnh-tx-amount" data-tone="${v >= 0 ? 'good' : 'bad'}">${v >= 0 ? '+' : '−'} ${money(Math.abs(v))}</b></li>`;
-          }).join('')}</ul>` : `<p class="fnh-none">Nothing has moved in your wallet yet. A shift at the market is the fastest way to start.</p>`}
+          }).join('')}</ul>` : `${g.TLStates.empty(`Nothing has moved in your wallet yet. A shift at the market is the fastest way to start.`)}`}
           <div class="fnh-actions"><button type="button" class="fnh-btn is-quiet" data-life="go" data-v="personal">Open personal accounts</button></div>
         </article>
       </div>
@@ -501,7 +501,7 @@
           ${cardHead('The wage bill', 'users')}
           ${ctx.contracts.length ? `<table class="fnh-table"><thead><tr><th scope="col">Player</th><th scope="col">Wage</th><th scope="col">Contract to</th></tr></thead><tbody>
             ${ctx.contracts.slice(0, 8).map((p) => `<tr><th scope="row">${esc(p.name)}</th><td>${money(p.wage)}/wk</td><td>${esc(shortDate(p.end))}</td></tr>`).join('')}
-          </tbody></table>` : `<p class="fnh-none">No player contracts are on file. Agree terms with a player and the weekly wage bill appears here.</p>`}
+          </tbody></table>` : `${g.TLStates.empty(`No player contracts are on file. Agree terms with a player and the weekly wage bill appears here.`)}`}
           <div class="fnh-actions"><button type="button" class="fnh-btn is-quiet" data-life="go" data-v="contracts">Open contracts</button></div>
         </article>
       </div>
@@ -589,7 +589,7 @@
             <span class="fnh-gauge-bar" data-tone="${row.id}"><i style="width:${clamp(row.pct, 3, 100)}%"></i></span>
             <span class="fnh-gauge-pct">${row.pct}%</span>
           </li>`).join('')}</ul>
-          ${clubGroups.length ? '' : '<p class="fnh-none">No club spending recorded yet this month.</p>'}
+          ${clubGroups.length ? '' : '${g.TLStates.empty(`No club spending recorded yet this month.`)}'}
         </article>
         <article class="fnh-card">
           ${cardHead('Committed every week', 'clock')}
@@ -608,7 +608,7 @@
             <span class="fnh-tx-ico" aria-hidden="true">${ico(iconFor(row.label))}</span>
             <span class="fnh-tx-label">${esc(row.label)}</span>
             <b class="fnh-tx-amount" data-tone="bad">− ${money(Math.abs(Number(row.club)))}</b>
-          </li>`).join('')}</ul>` : `<p class="fnh-none">No club payments recorded in the journal yet.</p>`}
+          </li>`).join('')}</ul>` : `${g.TLStates.empty(`No club payments recorded in the journal yet.`)}`}
         </article>
       </div>
       <aside class="fnh-room-side">
@@ -645,7 +645,7 @@
           ${cardHead('Your personal plan', 'chart')}
           ${planRows.length ? `<table class="fnh-table"><thead><tr><th scope="col">Line</th><th scope="col">Plan each month</th><th scope="col">Share</th></tr></thead><tbody>
             ${planRows.map((r) => `<tr><th scope="row">${ico(r.icon)}${esc(r.label)}</th><td>${money(r.planned)}</td><td>${plannedTotal ? Math.round(r.planned / plannedTotal * 100) : 0}%</td></tr>`).join('')}
-          </tbody></table>` : `<p class="fnh-none">No personal commitments are on file. Start the household account or take a loan and the plan fills in.</p>`}
+          </tbody></table>` : `${g.TLStates.empty(`No personal commitments are on file. Start the household account or take a loan and the plan fills in.`)}`}
           <p class="fnh-note">Essentials and the loan instalment repeat every month; everything else is what the last 28 days actually cost.</p>
         </article>
         ${personalBudgetCard(ctx)}
@@ -657,7 +657,7 @@
             <span class="fnh-gauge-bar" data-tone="${row.id}"><i style="width:${clamp(row.pct, 3, 100)}%"></i></span>
             <span class="fnh-gauge-pct">${row.pct}%</span>
           </li>`).join('')}</ul>
-          ${ctx.clubBudget.rows.length ? '' : '<p class="fnh-none">No club commitments yet.</p>'}
+          ${ctx.clubBudget.rows.length ? '' : '${g.TLStates.empty(`No club commitments yet.`)}'}
         </article>
       </div>
       <aside class="fnh-room-side">
@@ -698,7 +698,7 @@
             <div><b class="fnh-huge">${money(ctx.equity.total)}</b><small>Cash, property and holdings</small></div>
             <div><b>${money(ctx.cash)}</b><small>Spendable today</small></div>
           </div>
-          ${rows.length ? `<table class="fnh-table"><thead><tr><th scope="col">Holding</th><th scope="col">Value</th></tr></thead><tbody>${rows.map(([label, value]) => `<tr><th scope="row">${esc(label)}</th><td${value < 0 ? ' class="fnh-neg"' : ''}>${money(value)}</td></tr>`).join('')}</tbody></table>` : `<p class="fnh-none">No holdings yet. A deposit, a home or a local venture all add to this figure.</p>`}
+          ${rows.length ? `<table class="fnh-table"><thead><tr><th scope="col">Holding</th><th scope="col">Value</th></tr></thead><tbody>${rows.map(([label, value]) => `<tr><th scope="row">${esc(label)}</th><td${value < 0 ? ' class="fnh-neg"' : ''}>${money(value)}</td></tr>`).join('')}</tbody></table>` : `${g.TLStates.empty(`No holdings yet. A deposit, a home or a local venture all add to this figure.`)}`}
           <p class="fnh-note">Nothing here touches club money. Investments settle in the career morning, never from opening a page.</p>
         </article>
         <article class="fnh-card">
@@ -755,7 +755,7 @@
       <div class="fnh-scene" aria-hidden="true">${art('officeDusk')}</div>
       <div class="fnh-in">
         <header class="fnh-head">
-          <div class="fnh-title"><h1>Finance</h1><p>Personal finances · Club finances · Income · Expenses · Investments</p></div>
+          <div class="fnh-title"><h2>Finance</h2><p>Personal finances · Club finances · Income · Expenses · Investments</p></div>
           <div class="fnh-chips">${chips}</div>
           <nav class="fnh-tabs" aria-label="Finance sections">${tabs}</nav>
         </header>

@@ -638,13 +638,13 @@
   border-bottom: 1px solid var(--tac-line) !important;
   background: none !important;
   color: var(--tac-dim) !important;
-  font: 800 9px/1.2 system-ui, sans-serif !important;
+  font: 800 11px/1.2 system-ui, sans-serif !important;
   letter-spacing: .15em !important;
   text-transform: uppercase;
   text-align: left;
   cursor: pointer;
 }
-#homeScreen:has(.fm-tactics-workspace) .fm-squad-subhead small { color: var(--tac-teal); font-size: 9.5px; letter-spacing: .02em; text-transform: none; }
+#homeScreen:has(.fm-tactics-workspace) .fm-squad-subhead small { color: var(--tac-teal); font-size: 11px; letter-spacing: .02em; text-transform: none; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-row.fm-sub { min-height: 34px !important; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-row.fm-sub > .fm-person span { color: var(--tac-body); font-size: 11.5px; }
 #homeScreen:has(.fm-tactics-workspace) .fm-empty { color: var(--tac-dim); font-size: 11px; }
@@ -892,7 +892,7 @@
   border-radius: 3px;
   background: transparent !important;
   color: #f9f0e8;
-  font: 700 10px/1 system-ui, sans-serif;
+  font: 700 11px/1 system-ui, sans-serif;
   cursor: pointer;
 }
 /* the shared pitch rules push buttons with translate(-50%,50%) and the press
@@ -1151,7 +1151,7 @@
     border-radius: 6px;
   }
   #homeScreen:has(.fm-tactics-workspace) .shape-field .fm-marker-card > .shirt-marker > svg { width: 34px; height: 30px; }
-  #homeScreen:has(.fm-tactics-workspace) .shape-field .fm-marker-card > .fm-marker-role { padding: 0 10px; font-size: 9px; letter-spacing: 0; }
+  #homeScreen:has(.fm-tactics-workspace) .shape-field .fm-marker-card > .fm-marker-role { padding: 0 10px; font-size: 11px; letter-spacing: 0; }
   #homeScreen:has(.fm-tactics-workspace) .shape-field .fm-marker-card > .fm-marker-role::after { right: 3px; border-left-width: 2.5px; border-right-width: 2.5px; border-top-width: 3px; }
   #homeScreen:has(.fm-tactics-workspace) .shape-field .fm-marker-card > .fm-marker-player { grid-template-columns: minmax(0, 1fr); padding: 0 10px 0 3px; }
   #homeScreen:has(.fm-tactics-workspace) .shape-field .fm-marker-player > svg { display: none; }
@@ -2179,7 +2179,7 @@
     padding: 10px 12px !important;
     border-radius: 0 !important;
   }
-  #homeScreen:has(.fm-tactics-workspace) .fm-strip-label { font-size: 10px; }
+  #homeScreen:has(.fm-tactics-workspace) .fm-strip-label { font-size: 11px; }
   #homeScreen:has(.fm-tactics-workspace) .fm-strip-controls {
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch;
@@ -2510,7 +2510,7 @@ th[data-col-id] > .column-sort::after { flex: none; }
   background: transparent !important;
   color: #c3b3a6 !important;
   text-align: left;
-  font: 800 9.5px/1.2 Inter, system-ui, sans-serif !important;
+  font: 800 11px/1.2 Inter, system-ui, sans-serif !important;
   letter-spacing: .12em !important;
   text-transform: uppercase;
   cursor: pointer;
@@ -2518,10 +2518,10 @@ th[data-col-id] > .column-sort::after { flex: none; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-squad-subhead:hover { color: #ecdccd !important; }
 
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-squad-subhead small {
-  display: inline; color: #ff4d57 !important; font-size: 9px; font-weight: 800; letter-spacing: .08em;
+  display: inline; color: #ff4d57 !important; font-size: 11px; font-weight: 800; letter-spacing: .08em;
 }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table td .position-tag { font-size: 10px; }
-#homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table .fm-stars { font-size: 10px; }
+#homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table .fm-stars { font-size: 11px; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table .fm-role-cell button { font-size: 11.5px; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table .fm-sheet-role { display: table-cell !important; }
 #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table .fm-person { font-size: 12px; font-weight: 600; }
@@ -2656,7 +2656,7 @@ tr.fm-drag-placeholder { display: table-row !important; min-height: 0; }
 /* narrow desktops: the star strip and the longest role names are the first
    things to run out of room, so they ease off a touch before anything clips */
 @media (min-width: 1101px) and (max-width: 1279px) {
-  #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table .fm-sheet-ability .fm-stars { font-size: 9.5px; }
+  #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table .fm-sheet-ability .fm-stars { font-size: 11px; }
   #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table td,
   #homeScreen:has(.fm-tactics-workspace) .fm-squad-panel .fm-sheet-table th { padding-left: 5px; padding-right: 5px; }
   /* the two long role headers give way first so the short ones stay whole */
@@ -2970,3 +2970,8 @@ summary,
     white-space: normal; overflow-wrap: anywhere; text-overflow: clip;
   }
 }
+
+#homeScreen:has(.fm-tactics-workspace) .fm-marker-player-trigger{font-size:11px}
+#homeScreen:has(.fm-tactics-workspace) .fm-squad-subhead{font-size:11px}
+
+#homeScreen:has(.fm-tactics-workspace) .fm-shape-switch .sr-only{font-size:11px}

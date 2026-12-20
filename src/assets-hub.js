@@ -611,7 +611,7 @@
       <div class="ast-scene" aria-hidden="true">${art('world')}</div>
       <div class="ast-in">
         <header class="ast-page-head">
-          <div class="ast-title"><h1>Assets</h1><p>Property · Vehicles · Businesses · Club Facilities · Investments</p></div>
+          <div class="ast-title"><h2>Assets</h2><p>Property · Vehicles · Businesses · Club Facilities · Investments</p></div>
           <div class="ast-chips">${chips}</div>
           <nav class="ast-tabs" aria-label="Asset sections">${tabs}</nav>
         </header>
