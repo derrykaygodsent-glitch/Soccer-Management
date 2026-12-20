@@ -5,7 +5,7 @@ function setup(){
   W.activate(s);s.club={name:'Asante Kotoko'};s.roster=W.pool.filter(p=>p.club===s.club.name).map(p=>p.id);s.day=0;
   return {s,pool:W.pool,c:K.contests(s,W.pool)[0]};
 }
-test('one selected competition opens a draft sheet with a single draft-and-shirt control per row',()=>{
+test('one selected competition opens a draft sheet with independent inclusion and shirt controls',()=>{
   const {s,pool,c}=setup(),original=JSON.stringify(s),cup=K.contests(s,pool).find(x=>x.title==='National Cup');
   const html=K.render(s,pool,{title:cup.title});
   a.match(html,/Registration &amp; numbers/);

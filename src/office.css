@@ -2189,23 +2189,3 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .gov-tabs button[aria-pressed="true"]{color:#efe6da;border-color:#8a7a7f;background:#241a1e;box-shadow:inset 0 -2px 0 var(--ui-attention)}
 .gov-tabs button:hover{color:#efe6da}
 #clubPage .phone-fold-toggle small { color: #c4b4a6; }
-
-/* ---- Phase 8 · session 2 · the org pages fold under three at 390 ------------- */
-@media (max-width: 430px) {
-  .org-cover { min-height: 72px; }
-  .org-cover > div { padding: 8px 10px; }
-  .org-cover h2 { margin: 2px 0 0; }
-  .org-agenda { padding: 6px; margin-top: 4px; }
-  .org h3 { font-size: 16px; margin: 2px 0; }
-  .org-agenda p, .org-agenda > p { margin: 3px 0; }
-  summary { padding: 2px 0; }
-  .board-equity > header p { margin: 2px 0; }
-  .org-actions, .cal-tools { padding: 6px 0; }
-  .phone-fold-toggle { padding: 5px 8px; }
-  .board-equity { margin: 4px 0; }
-  .board-equity > header { padding: 0; }
-  .board-equity > header > strong { font-size: 30px; }
-  .life-desk:has(.board-equity) .org-agenda .org-cover { min-height: 64px; padding: 8px 12px; }
-  .cc-workspace .org h2 { font-size: 24px; }
-  summary { padding: 4px 0; }
-}

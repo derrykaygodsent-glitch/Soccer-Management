@@ -87,11 +87,9 @@
     }
     return false;
   }
-  /* A mention inside a table cell, a list row or a bold lead is ink, not a control:
-     the row beside it is the target, and a 44 px inline button would wreck the line box.
-     The datasets stay so the context menu and the world layer keep their handle. */
   function makeButton(label, target) {
-    const button = document.createElement('span');
+    const button = document.createElement('button');
+    button.type = 'button';
     button.className = 'world-entity-link auto-entity-link';
     button.textContent = label;
     if (target.kind === 'club') { button.dataset.worldClub = target.name; if (target.id) button.dataset.worldClubId = target.id; }
@@ -103,10 +101,13 @@
       button.dataset.dossierOpen = `${target.type}|${target.id}`;
       button.dataset.entityType = target.type;
       button.dataset.entityId = target.id;
+      button.title = `Open ${target.type} dossier`;
     } else {
       button.dataset.worldManager = target.id;
       if (target.club) button.dataset.worldManagerClub = target.club;
+      button.title = 'Open manager dossier';
     }
+    if (!button.title) button.title = `Open ${target.kind === 'league' ? 'competition' : target.kind} dossier`;
     return button;
   }
   function link(root, s) {

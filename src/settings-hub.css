@@ -388,23 +388,3 @@ html[data-scenes="off"] .sth-scene .cc-art { opacity: 0; }
   .sth-careers li { grid-template-columns: 24px minmax(0, 1fr) auto; }
   .sth-careers li .sth-btn { grid-column: 2 / -1; justify-self: start; }
 }
-
-@media (max-width: 430px) {
-  .sth-top, .sth-mid, .sth-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .sth-hero, .sth-controls { grid-column: 1 / -1; }
-  .sth-card { padding: 0 0 6px; }
-  .sth-audio-art { height: 64px; }
-  .sth-page-head { padding-bottom: 2px; }
-  .sth-lines { gap: 3px; }
-  .sth-line { padding: 0; }
-  .sth-sim li { padding: 3px 0; }
-  .sth-topic { padding: 2px 0; }
-  .sth-page-head { gap: 4px; padding-bottom: 0; }
-  .sth-hero { padding-bottom: 7px; }
-  .sth-title p { margin: 2px 0 0; }
-  .sth-chips { gap: 4px; }
-  .sth-title h1 { margin: 0; }
-  .sth-sim li { gap: 4px; }
-  .sth-audio-body { gap: 6px; }
-  .sth-mid-grid { padding: 7px 9px 0; gap: 6px; }
-}

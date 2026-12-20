@@ -129,12 +129,12 @@ function render(s, ui) {
   const rank = squadLevel(s);
   const rows = pool.filter(matches).sort((a, b) => ({ young: a.age - b.age, old: b.age - a.age, cheap: a.value - b.value, value: b.value - a.value, name: a.name.localeCompare(b.name), fit: score(b) - score(a) }[order]) || a.name.localeCompare(b.name));
 
-  const per = 10, total = rows.length, pages = Math.max(1, Math.ceil(total / per));
+  const per = 25, total = rows.length, pages = Math.max(1, Math.ceil(total / per));
   const at = Math.min(Math.max(0, Number(ui.page) || 0), pages - 1), paged = rows.slice(at * per, at * per + per);
   const from = total ? at * per + 1 : 0, to = Math.min(total, (at + 1) * per);
   const rangeLine = total ? (from === to ? `Showing ${from} of ${total} ${total === 1 ? 'player' : 'players'}` : `Showing ${from} to ${to} of ${total} players`) : 'No players match these filters';
   const pager = pages > 1 ? `<div class="recq-pager"><button type="button" data-life="recPage" data-v="-1" ${at === 0 ? 'disabled' : ''}>Previous</button><span>Page ${at + 1} of ${pages}</span><button type="button" data-life="recPage" data-v="1" ${at >= pages - 1 ? 'disabled' : ''}>Next</button></div>` : '';
-  const picked = paged.find(p => p.id === ui.pick) || null;
+  const picked = paged.find(p => p.id === ui.pick) || paged[0] || null;
 
   const savedViews = views(s);
   const savedBlock = `<section class="sc-saved">

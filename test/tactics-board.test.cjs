@@ -44,10 +44,8 @@ test('tactics workspace gives shape, squad and instructions dedicated space', ()
   a.ok(!html.includes('fm-squad-group'), 'no position-group bands inside the sheet');
   a.ok(!html.includes('fm-squad-columns'), 'no static heading strip above the sheet');
   a.match(html, /<tr class="fm-row fm-sub[^"]*" role="button" tabindex="0" data-bench="[^"]+" data-board="bench\|[^"]+"/, 'substitutes are table rows that carry their own command');
-  const sheetRows = (html.match(/<tr class="fm-row/g) || []).length;
-  a.ok(sheetRows >= 11, 'the sheet lists every starter');
-  a.ok(!/<tr class="fm-row(?: on)?"[^>]*role="button"/.test(html), 'a starter row is a reading row: the shirt on the pitch is the focusable control, so no invalid button nests inside it');
-  a.equal((html.match(/class="shirt-marker/g) || []).length, 11, 'every starting position keeps its focusable shirt');
+  const sheetRows = (html.match(/<tr class="fm-row[^"]*" role="button" tabindex="0"/g) || []).length;
+  a.ok(sheetRows >= 11, 'the sheet lists every starter as a focusable row');
   a.equal((html.match(/<td class="fm-sheet-pos"/g) || []).length, sheetRows, 'every sheet row starts with a position cell');
   a.equal((html.match(/<td class="fm-sheet-player fm-person"/g) || []).length, sheetRows, 'every sheet row carries the player column');
   a.ok(!html.includes('fm-tactical-nav'), 'the long legacy navigation rail is gone');
@@ -360,20 +358,17 @@ test('explicit pitch phase edits stay in that phase, including from Both and Com
 test('starter rows allow real player selection without invalid nested buttons around the player picker', () => {
   const s = career(); s.id = 'starter-row-selection';
   const html = TLBoardRoom.render(s, pool);
-  a.match(html, /<tr class="fm-row[^"]*" data-slot="0"/);
-  a.doesNotMatch(html, /<tr class="fm-row(?: on)?"[^>]*role="button"[^>]*data-slot=/, 'the row no longer claims button semantics around the cells it holds');
-  a.doesNotMatch(html, /fm-player-picker/, 'the cell carries no picker button of its own');
-  a.match(html, /<button[^>]*data-slot="0"[^>]*class="shirt-marker/, 'the shirt on the pitch is the focusable control for slot 0');
+  a.match(html, /<tr class="fm-row[^\"]*" role="button" tabindex="0" data-slot="0"/);
+  a.doesNotMatch(html, /<button[^>]*class="fm-row[^>]*>[\s\S]*?<select class="fm-player-picker/);
   const handlers = {}, root = { addEventListener: (kind, fn) => { handlers[kind] = fn; }, querySelector: () => null };
   let draws = 0;
   TLBoardRoom.bind(root, () => {}, () => draws++);
   const row = { dataset: { slot: '0' }, hasAttribute: name => name === 'data-slot', closest: selector => ['.fm-row[data-slot]', '.fm-row[data-slot][role="button"]'].includes(selector) ? row : null };
   handlers.click({ target: { closest: selector => selector === '[data-player-pick]' ? null : selector === '.fm-row[data-slot]' ? row : null } });
   a.equal(draws, 1, 'clicking the starter row selects it and opens its player detail editor');
-  a.match(TLBoardRoom.render(s, pool), /class="fm-row on" data-slot="0"/);
-  const shirt = { dataset: { slot: '0' }, hasAttribute: name => name === 'data-slot', closest: selector => ['button', '.shape-field [data-slot]'].includes(selector) ? shirt : null };
-  handlers.click({ target: shirt, clientX: 0, clientY: 0 });
-  a.equal(draws, 2, 'the shirt button is a real control, so keyboard activation toggles the same selection');
+  a.match(TLBoardRoom.render(s, pool), /class="fm-row on" role="button"[^>]*aria-pressed="true"/);
+  handlers.keydown({ target: row, key: 'Enter', preventDefault() {} });
+  a.equal(draws, 2, 'keyboard activation can deselect the focused player row');
   const picker = { closest: selector => selector === 'select,input,textarea,button,[contenteditable="true"]' ? picker : selector === '.fm-row[data-slot][role="button"]' ? row : null };
   handlers.keydown({ target: picker, key: 'Enter', preventDefault() {} });
   a.equal(draws, 2, 'the row keyboard shortcut does not steal keyboard interaction from the nested player picker');
@@ -424,8 +419,7 @@ test('the in-possession and out-of-possession role cells open the same in-game r
   a.match(board, /const roleMenu=rolePicker\?\(\(\)=>\{[\s\S]{0,900}class="fm-role-menu" role="dialog"/, 'the role picker renders as an anchored sheet');
   a.match(board, /class="fm-role-menu-row\$\{current===name\?' is-current':''\}"/, 'the current role is marked in the list');
   a.match(board, /data-role-choice="\$\{e\(name\)\}" data-role-choice-slot="\$\{index\}" data-role-choice-phase="\$\{phaseName\}"/, 'each row carries the slot, phase and role it sets');
-  a.match(board, /<div class="fm-role-cell"><span data-role-picker-open="\$\{index\}" data-role-picker-phase="\$\{phaseName\}"/, 'the team-sheet cell is text, not a widget');
-  a.match(board, /data-role-picker-open="\$\{i\}" data-role-picker-phase="\$\{rolePhase\}" aria-haspopup="dialog" aria-expanded="\$\{rolePicker\?\.slot===i/, 'the marker button reports whether its role list is open');
+  a.match(board, /data-role-picker-open="\$\{index\}" data-role-picker-phase="\$\{phaseName\}"[^>]*aria-expanded="\$\{rolePicker\?\.slot===index/, 'the sheet cell reports whether its list is open');
   a.match(board, /function placeRoleMenu\(\)\{[\s\S]{0,900}const sel=rolePicker\.kind==='marker'[\s\S]{0,700}const cr=anchorEl\?\.getBoundingClientRect\(\)\|\|rolePicker\.anchor/, 'the sheet pins itself to the control that was clicked, marker or team-sheet cell');
   a.match(board, /if\(b\?\.hasAttribute\('data-role-picker-open'\)\)\{[\s\S]{0,700}afterPaint\(placeRoleMenu\)/, 'opening places the sheet after paint');
   a.match(board, /if\(rolePicker&&!ev\.target\.closest\?\.\('\.fm-role-menu'\)&&!ev\.target\.closest\?\.\('\[data-role-picker-open\]'\)/, 'a click outside closes the role sheet');
@@ -445,19 +439,18 @@ test('status and squad metrics are legible text, with team-instruction responsib
   a.doesNotMatch(css, /fm-drag-ghost/, 'dragging uses the source item, not a cloned lifted ghost');
 });
 
-test('the team-sheet cell opens the same in-game swap sheet through the marker trigger', () => {
+test('the team-sheet player cell opens the same in-game swap sheet', () => {
   const s = career(); s.id = 'sheet-picker-swap';
   const handlers = {}, actions = [], root = { addEventListener: (kind, fn) => { handlers[kind] = fn; }, querySelector: () => null };
   TLBoardRoom.bind(root, (action, value) => { actions.push(value); if (action === 'matchBoard') TLMatchBoard.update(s, value, pool); }, () => {});
   const html = TLBoardRoom.render(s, pool);
   a.doesNotMatch(html, /<select class="fm-player-picker/, 'the team sheet no longer renders a native select');
-  a.doesNotMatch(html, /fm-player-picker/, 'the row carries no separate picker trigger; the shared sheet hangs off the marker');
-  a.match(html, /<button type="button" class="fm-marker-player-trigger" data-marker-substitute="3"/, 'the marker on the pitch carries the substitute trigger');
-  const trigger = { dataset: { markerSubstitute: '3' }, hasAttribute: name => name === 'data-marker-substitute', classList: { contains: name => name === 'fm-marker-player-trigger' } };
-  handlers.click({ target: { closest: selector => selector === 'button' ? trigger : selector === '.fm-marker-player' ? {} : null } });
+  a.match(html, /<button type="button" class="fm-player-picker" data-player-pick="3"/, 'the player cell carries an in-game picker trigger');
+  const trigger = { dataset: { playerPick: '3' }, hasAttribute: name => name === 'data-player-pick' };
+  handlers.click({ target: { closest: selector => selector === '[data-player-pick]' ? trigger : null } });
   const open = TLBoardRoom.render(s, pool);
-  a.match(open, /class="fm-marker-player is-open"/, 'the marker opens the shared swap sheet');
-  a.match(open, /aria-labelledby="fm-swap-title-marker-3"/, 'the sheet panel is labelled for its slot');
+  a.match(open, /class="fm-marker-menu is-sheet-menu"/, 'the team sheet opens the shared swap sheet');
+  a.match(open, /aria-labelledby="fm-swap-title-sheet-3"/, 'the sheet panel is labelled for its slot');
   const slot = TLMatchBoard.sheet(s.tactic, TLMatchBoard.active(s), pool).slots[3];
   const target = open.match(/data-marker-pick="([^"]+)" data-marker-slot="3"/)[1];
   a.notEqual(target, slot.player.id, 'the player already in the slot is never listed against himself');

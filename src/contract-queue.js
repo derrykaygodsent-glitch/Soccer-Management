@@ -57,19 +57,13 @@
     const free = rows.filter(r => !r.c);
     const groups = BUCKETS.map(([limit, label, note], i) => ({ i, label, days: limit, note }));
     const urgent = held.filter(r => r.days <= 90)[0] || held[0];
-    const pages = Math.max(1, Math.ceil(held.length / per));
-    at = Math.min(at, pages - 1);
-    const shown = held.slice(at * per, at * per + per);
-    const from = held.length ? at * per + 1 : 0, to = Math.min(held.length, (at + 1) * per);
-    const rangeLine = held.length ? (from === to ? `Showing ${from} of ${held.length} players` : `Showing ${from} to ${to} of ${held.length} players`) : '';
     const next = urgent
       ? `<div class="cp-next"><button type="button" class="cc-btn" data-squad-player="${e(urgent.p.id)}">Start with ${e(urgent.p.name)} · ${urgent.days} ${urgent.days === 1 ? 'day' : 'days'} left</button></div>`
       : free.length
         ? `<div class="cp-next"><button type="button" class="cc-btn" data-squad-player="${e(free[0].p.id)}">Offer terms to ${e(free[0].p.name)}</button></div>`
         : '';
-    const pager = pages > 1 ? `<div class="recq-pager"><button type="button" data-cq-page="-1" ${at === 0 ? 'disabled' : ''}>Previous</button><span>Page ${at + 1} of ${pages}</span><button type="button" data-cq-page="1" ${at >= pages - 1 ? 'disabled' : ''}>Next</button></div><footer class="recq-foot"><span>${rangeLine}</span><span>Page ${at + 1} of ${pages}</span></footer>` : '';
     const body = groups.map(g => {
-      const list = shown.filter(r => bucketOf(r.days) === g.i);
+      const list = held.filter(r => bucketOf(r.days) === g.i);
       if (!list.length) return '';
       return `<tr class="tr-group" data-group="${g.i}"><th colspan="6" scope="colgroup">${e(g.label)} · ${list.length}</th></tr>${list.map(row).join('')}`;
     }).join('');
@@ -77,14 +71,10 @@
       summary(s, rows) +
       `<article class="org-agenda"><h3>Expiry queue</h3><p class="cp-muted">Grouped by what the rules allow: talks open inside the final 90 days, and wages owed are paid from club funds before anything else.</p>` +
       next +
-      `<div class="directory-scroll"><table class="cp-table tr-table" data-tl-table="cards" data-sort-table="contracts"><thead><tr><th scope="col" data-col="name">Player</th><th scope="col" data-col="pos">Position</th><th scope="col" data-col="ends">Expires</th><th scope="col" data-col="days">Days left</th><th scope="col" data-col="wage">Wage</th><th scope="col" data-col="state">Status</th></tr></thead><tbody>${body || '<tr><td colspan="6">No player is under professional terms.</td></tr>'}</tbody></table></div>${pager}</article>` +
+      `<div class="directory-scroll"><table class="cp-table tr-table" data-tl-table="cards" data-sort-table="contracts"><thead><tr><th scope="col" data-col="name">Player</th><th scope="col" data-col="pos">Position</th><th scope="col" data-col="ends">Expires</th><th scope="col" data-col="days">Days left</th><th scope="col" data-col="wage">Wage</th><th scope="col" data-col="state">Status</th></tr></thead><tbody>${body || '<tr><td colspan="6">No player is under professional terms.</td></tr>'}</tbody></table></div></article>` +
       (free.length ? `<article class="org-agenda"><small>NO PROFESSIONAL TERMS</small><h3>${free.length} ${free.length === 1 ? 'player has' : 'players have'} no contract</h3><p>Amateur squad members cost no wages. Open a player to offer professional terms from the contract desk.</p><div class="sq-list">${free.map(r => `<div data-state="ok"><button type="button" data-squad-player="${e(r.p.id)}"><b>${e(r.p.name)}</b><small>${e(r.p.pos)} · ${r.p.age}</small></button><span class="tl-status">No terms</span></div>`).join('')}</div></article>` : '') +
       `</section>`;
   }
 
-  let at = 0;
-  const per = 10;
-  function turn(step){ at = Math.max(0, at + step); }
-
-  g.TLContractQueue = { render, lines, bucketOf, turn };
+  g.TLContractQueue = { render, lines, bucketOf };
 })(window);
