@@ -239,7 +239,7 @@
 .lhb-story-copy { position: relative; display: grid; gap: 2px; padding: 8px 9px; }
 .lhb-story-copy b { font: 700 11px/1.2 var(--ui-font-ui); color: #fff; }
 .lhb-story-copy small { font: 500 9.5px/1.35 var(--ui-font-ui); color: #d9c9bb; }
-.lhb-story-when { font: 600 8.5px/1 var(--ui-font-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.lhb-story-when { font: 600 9px/1 var(--ui-font-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
 .lhb-story-mark { position: absolute; top: 7px; right: 7px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(120, 180, 60, .85); color: #0c1a06; }
 .lhb-story[data-tone="next"] .lhb-story-mark { background: rgba(228, 32, 46, .9); color: #fff; }
 .lhb-story-mark .lhb-i { width: 11px; height: 11px; stroke-width: 2.4; }

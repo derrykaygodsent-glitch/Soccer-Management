@@ -26,7 +26,7 @@
 }
 .sc-kpis > div:first-child { border-left: 0; padding-left: 0; }
 .sc-kpis dt {
-  font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ui-dim);
+  font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--ui-dim);
 }
 .sc-kpis dd {
   margin: 0; font-size: 15px; font-weight: 700; line-height: 1.1;
@@ -58,7 +58,7 @@
 .sc-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(106px, 1fr)); gap: 6px 7px; margin: 0; }
 .sc-filters label { display: grid; gap: 3px; min-width: 0; }
 .sc-filters label > span {
-  font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim);
+  font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim);
 }
 .rec-desk .sc-filters input, .rec-desk .sc-filters select {
   width: 100%; min-width: 0; height: 29px; padding: 0 7px; font: inherit; font-size: 11.5px;
@@ -69,7 +69,7 @@
 .sc-filters input:focus-visible, .sc-filters select:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 1px; }
 .sc-filter-actions { display: flex; align-items: flex-end; gap: 6px; margin: 8px 0 0; padding: 7px 0 0; border-top: 1px solid var(--ui-edge-soft); }
 .sc-filter-actions label { display: grid; gap: 3px; width: 132px; }
-.sc-filter-actions label > span { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
+.sc-filter-actions label > span { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
 .rec-desk .sc-filter-actions select {
   width: 100%; height: 29px; padding: 0 7px; font: inherit; font-size: 11.5px;
   color: var(--ui-ink-2); background: var(--ui-surface-inset); border: 1px solid var(--ui-edge); border-radius: 6px;
@@ -98,7 +98,7 @@
 .sc-table thead th {
   position: sticky; top: 0; z-index: 2;
   padding: 6px 6px 5px; text-align: left; white-space: nowrap;
-  font-size: 8.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
   color: var(--ui-dim); background: var(--ui-surface-2); border-bottom: 1px solid var(--ui-edge);
 }
 .sc-table tbody th, .sc-table tbody td {
@@ -121,7 +121,7 @@
 .sc-table thead th[data-col="verdict"] { text-align: left; }
 .sc-table .column-sort {
   appearance: none; width: auto; margin: 0; padding: 0; border: 0; background: none;
-  font: inherit; font-size: 8.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  font: inherit; font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
   color: var(--ui-dim); cursor: pointer; text-align: left;
 }
 .sc-table .column-sort:hover { color: var(--ui-ink-2); }
@@ -134,7 +134,7 @@
 /* ---- verdict badges: three ranks, three colours, nothing else ------------- */
 .sc-verdict {
   display: inline-block; padding: 1.5px 6px; border-radius: 999px;
-  font-size: 8.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
   border: 1px solid var(--ui-edge); color: var(--ui-muted); background: var(--ui-surface-inset);
 }
 .sc-verdict.is-high { color: var(--ui-positive); border-color: var(--ui-positive); opacity: .92; background: var(--ui-positive-soft); }
@@ -152,7 +152,7 @@
   padding-bottom: 5px; border-bottom: 1px solid var(--ui-edge-soft);
 }
 .sc-saved > header small {
-  font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ui-dim);
+  font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--ui-dim);
 }
 .sc-viewlist { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
 .sc-viewlist li { display: flex; align-items: center; gap: 4px; }
@@ -171,7 +171,7 @@
 }
 .sc-forget:hover { color: var(--ui-danger); background: var(--ui-danger-soft); }
 .sc-save { margin: 5px 0 0; padding-top: 5px; border-top: 1px solid var(--ui-edge-soft); }
-.sc-save label { flex: 1; min-width: 0; display: grid; gap: 2px; font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
+.sc-save label { flex: 1; min-width: 0; display: grid; gap: 2px; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
 .sc-save input {
   width: 100%; height: 25px; padding: 0 6px; font: inherit; font-size: 11px;
   color: var(--ui-ink-2); background: var(--ui-surface-inset);
@@ -189,7 +189,7 @@
 .sc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--ui-edge-soft); }
 .sc-tile { padding: 4px 8px; display: grid; gap: 3px; border-left: 1px solid var(--ui-edge-soft); }
 .sc-tile:first-child { border-left: 0; }
-.sc-tile small { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
+.sc-tile small { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
 .sc-tile b { font-size: 14px; line-height: 1.02; color: var(--ui-ink); font-variant-numeric: tabular-nums; }
 .sc-bar { display: block; height: 3px; border-radius: 2px; background: var(--ui-surface-inset); overflow: hidden; }
 .sc-bar i { display: block; height: 100%; background: var(--ui-accent-strong); border-radius: 2px; }
@@ -200,17 +200,17 @@
 }
 .sc-facts > div { padding: 4px 8px; display: grid; gap: 1px; border-left: 1px solid var(--ui-edge-soft); }
 .sc-facts > div:first-child { border-left: 0; }
-.sc-facts dt { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
+.sc-facts dt { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
 .sc-facts dd { margin: 0; font-size: 11.5px; color: var(--ui-ink-2); font-variant-numeric: tabular-nums; }
 .sc-attrs { padding: 5px 9px; border-bottom: 1px solid var(--ui-edge-soft); }
 .sc-attrs > small, .sc-prose > small, .sc-card-foot > small {
-  display: block; font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim);
+  display: block; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim);
 }
 .sc-attrs > small { margin-bottom: 3px; }
 .sc-attr-groups { display: flex; flex-wrap: wrap; gap: 4px 9px; }
 .sc-attr-groups > div { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
 .sc-attr-groups span {
-  font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ui-ghost);
+  font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--ui-ghost);
   margin-right: 2px;
 }
 .sc-attr-groups b {
@@ -241,7 +241,7 @@
 }
 .sc-panel > header { padding-bottom: 6px; border-bottom: 1px solid var(--ui-edge-soft); margin-bottom: 7px; }
 .sc-panel > header small {
-  display: block; font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ui-dim);
+  display: block; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--ui-dim);
 }
 .sc-panel > header h3 { margin: 2px 0 0; font-size: 14px; color: var(--ui-ink); }
 .sc-desk .sc-panel :is(.rec-box, .tl-panel, .cc-card, .org-agenda, .staff-destination-reports) {
@@ -270,7 +270,7 @@
 
 /* the column view bar lands inside the scroll wrap: keep it quiet */
 .sc-tablewrap .tl-col-views { padding: 4px 6px; gap: 5px; border-bottom: 1px solid var(--ui-edge-soft); background: var(--ui-surface-2); }
-.sc-tablewrap .tl-col-views label span { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
+.sc-tablewrap .tl-col-views label span { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-dim); }
 .sc-tablewrap .tl-col-views .tl-col-btn {
   min-height: 24px; font-size: 10px; padding: 0 8px; border-radius: 6px;
   background: var(--ui-surface-4); color: var(--ui-ink-2); border: 1px solid var(--ui-edge);
@@ -295,3 +295,11 @@
 .sc-desk .rec-plot polygon.signature { fill: var(--ui-accent-soft); fill-opacity: .9; stroke: var(--ui-accent); }
 .sc-desk .rec-plot polygon, .sc-desk .rec-plot line { stroke: var(--ui-edge-strong); }
 .sc-desk .rec-plot text { fill: var(--ui-muted); }
+
+/* scouting table drops quiet columns before it outgrows the desk */
+@media (max-width: 820px) {
+  .sc-table :is(th, td)[data-col="nation"],
+  .sc-table :is(th, td)[data-col="foot"],
+  .sc-table :is(th, td)[data-col="wage"],
+  .sc-table :is(th, td)[data-col="known"] { display: none; }
+}

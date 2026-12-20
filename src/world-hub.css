@@ -113,7 +113,7 @@
   border-radius: 5px 5px 7px 7px;
   background: linear-gradient(165deg, hsl(var(--h, 350) 62% 42%), hsl(var(--h, 350) 40% 14%));
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
-  font: 800 8px/1 var(--ui-font-ui);
+  font: 800 9px/1 var(--ui-font-ui);
   color: #fff;
   letter-spacing: .02em;
 }
@@ -194,7 +194,7 @@
 .whb-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .whb-table-cap { margin: -2px 0 2px; font: 500 9.5px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
 .whb-table thead th:nth-child(n+3), .whb-table tbody td { text-align: right; }
-.whb-table thead th { padding: 5px 4px; text-align: left; font: 700 8px/1 var(--ui-font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); border-bottom: 1px solid rgba(255, 236, 220, .1); }
+.whb-table thead th { padding: 5px 4px; text-align: left; font: 700 9px/1 var(--ui-font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); border-bottom: 1px solid rgba(255, 236, 220, .1); }
 .whb-table tbody td { padding: 5px 4px; font: 500 10.5px/1.2 var(--ui-font-ui); color: var(--mof-soft, #c6b6a8); }
 .whb-table tbody th { padding: 5px 4px; text-align: left; font: 600 10.5px/1.2 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
 .whb-table tbody tr { border-bottom: 1px solid rgba(255, 236, 220, .05); }
@@ -239,14 +239,14 @@
 .whb-player-body { display: grid; align-content: start; gap: 3px; min-width: 0; }
 .whb-player-name { margin: 0; display: flex; align-items: center; gap: 6px; }
 .whb-player-name b { font: 700 13px/1.2 var(--ui-font-ui); color: #fff; }
-.whb-pos { padding: 2px 5px; border-radius: 4px; background: rgba(200, 190, 80, .2); font: 800 8.5px/1 var(--ui-font-ui); letter-spacing: .06em; color: #f0e2a2; }
+.whb-pos { padding: 2px 5px; border-radius: 4px; background: rgba(200, 190, 80, .2); font: 800 9px/1 var(--ui-font-ui); letter-spacing: .06em; color: #f0e2a2; }
 .whb-player-club { margin: 0; font: 500 10px/1.3 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
 .whb-player-facts { display: flex; gap: 14px; padding: 5px 0; border-top: 1px solid rgba(255, 236, 220, .07); border-bottom: 1px solid rgba(255, 236, 220, .07); }
 .whb-player-facts span { display: grid; gap: 1px; }
-.whb-player-facts small { font: 600 8.5px/1 var(--ui-font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.whb-player-facts small { font: 600 9px/1 var(--ui-font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
 .whb-player-facts b { font: 800 13px/1 var(--ui-font-ui); color: #cfee92; }
 .whb-interest { margin: 0; display: flex; align-items: center; gap: 6px; }
-.whb-interest small, .whb-value small { font: 600 8.5px/1 var(--ui-font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
+.whb-interest small, .whb-value small { font: 600 9px/1 var(--ui-font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--mof-faint, #9c8b7e); }
 .whb-interest span { display: flex; gap: 3px; }
 .whb-value { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 3px; }
 .whb-value b { font: 700 11px/1.2 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); }
@@ -254,7 +254,7 @@
 /* ---- clubs in focus ---- */
 .whb-club-list li > button { justify-content: flex-start; }
 .whb-form { display: inline-flex; gap: 2px; margin-left: 4px; vertical-align: middle; }
-.whb-form i { display: grid; place-items: center; width: 13px; height: 13px; border-radius: 3px; font: 700 7px/1 var(--ui-font-ui); font-style: normal; }
+.whb-form i { display: grid; place-items: center; width: 13px; height: 13px; border-radius: 3px; font: 700 9px/1 var(--ui-font-ui); font-style: normal; }
 .whb-form i[data-tone="w"] { background: rgba(120, 180, 60, .26); color: #d3efa0; }
 .whb-form i[data-tone="d"] { background: rgba(200, 170, 90, .2); color: #f0d79a; }
 .whb-form i[data-tone="l"] { background: rgba(200, 60, 60, .26); color: #ffb3b6; }

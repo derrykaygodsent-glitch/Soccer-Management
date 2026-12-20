@@ -117,7 +117,7 @@
   text-shadow: 0 2px 12px rgba(0, 0, 0, .5);
 }
 .mof-wordmark em { font-style: italic; color: var(--mof-red); margin-left: 2px; text-shadow: 0 0 18px rgba(228, 32, 46, .5); }
-.mof-brand small { font: 600 8.5px/1 var(--ui-font-ui); letter-spacing: .34em; color: rgba(246, 238, 227, .72); padding-left: 2px; }
+.mof-brand small { font: 600 9px/1 var(--ui-font-ui); letter-spacing: .34em; color: rgba(246, 238, 227, .72); padding-left: 2px; }
 
 .mof-strip {
   display: flex;

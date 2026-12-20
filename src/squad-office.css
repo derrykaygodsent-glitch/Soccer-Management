@@ -244,7 +244,7 @@
   background: rgba(240, 194, 74, .12);
 }
 .sqd-ovr-badge b { font: 800 21px/1 var(--ui-font-ui); color: #ffd76a; }
-.sqd-ovr-badge small { font: 700 8.5px/1 var(--ui-font-ui); letter-spacing: .12em; color: rgba(255, 215, 106, .78); }
+.sqd-ovr-badge small { font: 700 9px/1 var(--ui-font-ui); letter-spacing: .12em; color: rgba(255, 215, 106, .78); }
 
 .sqd-card-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-bottom: 1px solid rgba(255, 236, 220, .12); }
 .sqd-card-tabs button {
@@ -326,7 +326,7 @@
 .sqd-fact b[data-tone="good"] { color: #9ee08a; }
 .sqd-fact b[data-tone="bad"] { color: #ff9c9c; }
 .sqd-i { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; color: var(--mof-faint, #9c8b7e); }
-.sqd-wdl { width: 16px; height: 16px; flex: none; display: inline-grid; place-items: center; border-radius: 4px; font: 800 8.5px/1 var(--ui-font-ui); font-style: normal; }
+.sqd-wdl { width: 16px; height: 16px; flex: none; display: inline-grid; place-items: center; border-radius: 4px; font: 800 9px/1 var(--ui-font-ui); font-style: normal; }
 .sqd-wdl[data-k="w"] { background: rgba(127, 208, 106, .2); color: #9ee08a; }
 .sqd-wdl[data-k="d"] { background: rgba(240, 194, 74, .2); color: #f0c24a; }
 .sqd-wdl[data-k="l"] { background: rgba(228, 32, 46, .24); color: #ff9c9c; }
@@ -377,6 +377,7 @@
   .sqd-foot { grid-template-columns: minmax(0, 1fr); }
   .sqd-list { max-height: 300px; }
   .sqd-table thead th:nth-child(4), .sqd-table td.sqd-age,
+  .sqd-table thead th:nth-child(6), .sqd-table td:nth-child(6),
   .sqd-table thead th:nth-child(8), .sqd-table td.sqd-term { display: none; }
   .sqd-card-art { width: 64px; height: 78px; }
 }
@@ -484,6 +485,10 @@
 
 /* a phone keeps the four columns that pick a player; the rest live in the card */
 @media (max-width: 460px) {
+  /* fixed layout keeps the picker inside a 320px phone: name ellipsises, the rest hold their widths */
+  .sqd-table { table-layout: fixed; width: 100%; }
+  .sqd-table thead th:nth-child(3) { width: 40px; }
+  .sqd-table thead th:nth-child(5) { width: 46px; }
   .sqd-table thead th:nth-child(7), .sqd-table td:nth-child(7) { display: none; }
   .sqd-table td, .sqd-table tbody th { padding: 6px 5px; }
   .sqd-table td.sqd-num, .sqd-table thead th.sqd-num { width: 20px; padding-left: 3px; }

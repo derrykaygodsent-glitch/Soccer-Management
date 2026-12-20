@@ -35,7 +35,7 @@
 .match-team { display:grid; justify-items:center; align-self:start; min-width:0; gap:5px; }
 .match-team .match-crest { width:clamp(45px,10cqi,100px); margin-bottom:4px; filter:drop-shadow(0 5px 8px #080f0c7a); }
 .match-team strong { font-size:clamp(.9rem,2.6cqi,1.9rem); line-height:1.13; overflow-wrap:anywhere; text-wrap:balance; }
-.match-team small { text-transform:uppercase; letter-spacing:.13em; font-size:.61rem; color:#bbd2c5; }
+.match-team small { text-transform:uppercase; letter-spacing:.13em; font-size:9px; color:#bbd2c5; }
 .match-versus { position:relative; display:grid; place-items:center; inline-size:28px; block-size:28px; box-sizing:border-box; border:1px solid #658574; background:#1c332a; font:800 .82rem/1 var(--ui-font-ui,system-ui); color:#d5e5dc; border-radius:50%; }
 /* Anchor the pitch marking to its centre spot, not to the card height. */
 .match-centre-circle { position:absolute; top:50%; left:50%; translate:-50% -50%; box-sizing:border-box; width:clamp(58px,14cqi,160px); aspect-ratio:1; border:1px solid #83b49b39; border-radius:50%; pointer-events:none; }
@@ -53,7 +53,7 @@
 .match-job { width:100%; appearance:none; cursor:pointer; text-align:left; border:1px solid #3a554b; color:inherit; background:#1c3028; padding:.48rem .59rem; border-radius:7px; font:inherit; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 7px; min-height:44px; }
 .match-job b { font-size:.85rem; }
 .match-job span { grid-column:1/-1; color:var(--mc-dim); font-size:.75rem; overflow-wrap:anywhere; }
-.match-job small { grid-column:2; grid-row:1; align-self:center; color:#ffe0a3; text-transform:uppercase; letter-spacing:.05em; font-size:.57rem; font-weight:830; }
+.match-job small { grid-column:2; grid-row:1; align-self:center; color:#ffe0a3; text-transform:uppercase; letter-spacing:.05em; font-size:9px; font-weight:830; }
 .match-job-open { background:#30291d; border-color:#6d5334; }
 .match-job:hover { border-color:#9cb19e; }
 .match-prep-other summary { cursor:pointer; color:#cbddd4; font-size:.82rem; padding:.35rem 0; min-height:32px; }

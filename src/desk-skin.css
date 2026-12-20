@@ -583,3 +583,8 @@
   background: var(--ds-card);
 }
 .ds-legacy .people-summary :is(b, strong) { font-size: 20px; }
+
+/* state colours the blanket small rule above must not flatten */
+.ds-legacy .jm-badge { color: #b1c5bd; }
+.ds-legacy .jm-badge.is-ready { color: #aef4ca; }
+.ds-legacy .jm-badge.is-locked { color: #f1d3a9; }

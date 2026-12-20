@@ -35,7 +35,7 @@ const CAREER = CAREER_FILE ? (() => {
   return raw.career || raw;
 })() : null;
 const WIDTHS = [390, 768, 1440];
-const SHOT_PAGES = new Set(['home', 'inbox', 'squad', 'tactics', 'schedule', 'leagues', 'finance', 'dynamics']);
+const SHOT_PAGES = new Set(['home', 'inbox', 'squad', 'tactics', 'fixtures', 'league', 'finance', 'dynamics']);
 
 /* Runs inside the page. Returns one flat object of measurements. */
 function measure() {
