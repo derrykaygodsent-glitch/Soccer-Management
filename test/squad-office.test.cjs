@@ -89,6 +89,7 @@ test('the register lists every player with the numbers that decide selection', (
   for (const head of ['Player', 'Pos', 'Age', 'OVR', 'Fitness', 'Morale', 'Contract', 'Value']) {
     assert.match(html, new RegExp(`>${head}<`), `the table is missing the ${head} column`);
   }
+  assert.match(html, /class="sqd-scroll" role="region" aria-label="Player roster rows" tabindex="0"/, 'the roster scroller is named and keyboard reachable');
 });
 
 test('the filters narrow the roster to one unit and never invent players', () => {
@@ -132,12 +133,14 @@ test('team overview sits under the selected player, without season or fixture pa
   assert.doesNotMatch(html, /Current Formation|Squad Planner|Season Summary|Next 3 Matches|Matches Played|Kumasi Corinthians/);
 });
 
-test('the desktop player column contributes its full height and clears the fixed dock', () => {
+test('the desktop roster matches its player column and the page clears the fixed dock', () => {
   const css = fs.readFileSync(path.join(__dirname, '../src/squad-office.css'), 'utf8');
-  assert.match(css, /\.sqd-main \{ flex: 1 0 520px; min-height: 0; \}/);
+  assert.match(css, /\.sqd-main \{ flex: 0 0 auto; min-height: 0; \}/);
   assert.match(css, /\.sqd-side \{ min-height: auto; \}/);
   assert.match(css, /\.sqd-list \{ height: 100%; max-height: none; overflow: hidden; \}/);
   assert.match(css, /\.sqd-scroll \{ flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; \}/);
+  assert.match(css, /#homeScreen\.mof-on\[data-mof-page="squad"\] #homeFrame #clubPage \{\s*padding-bottom: calc\(132px \+ env\(safe-area-inset-bottom\)\);/);
+  assert.match(css, /@media \(max-width: 1180px\) \{\s*\.sqd-list \{ height: auto; max-height: none; \}\s*\.sqd-scroll \{ flex: 0 0 auto; max-height: none; overflow: visible; \}/);
   assert.match(css, /#clubPage \{ padding: 70px 18px 132px 30px; \}/);
 });
 

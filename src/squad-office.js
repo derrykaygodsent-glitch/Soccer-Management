@@ -141,7 +141,7 @@
       return `<div class="sqd-empty"><b>No players in this part of the squad.</b><p>Try another filter, or invite a player from scouting.</p>
         <button type="button" class="sqd-btn" data-hc-open="scouting">Open scouting</button></div>`;
     }
-    return `<div class="sqd-scroll"><table class="sqd-table" data-tl-table="identity">
+    return `<div class="sqd-scroll" role="region" aria-label="Player roster rows" tabindex="0"><table class="sqd-table" data-tl-table="identity">
       <thead><tr>
         <th scope="col" class="sqd-num">#</th><th scope="col">Player</th><th scope="col">Pos</th><th scope="col">Age</th>
         <th scope="col">OVR</th><th scope="col">Fitness</th><th scope="col">Morale</th><th scope="col">Contract</th><th scope="col">Value</th>
