@@ -348,7 +348,6 @@
   .sqd-head { grid-template-columns: auto minmax(0, 1fr); }
   .sqd-vitals { grid-column: 1 / -1; justify-self: stretch; justify-content: flex-end; }
   .sqd-in { height: auto; min-height: 0; }
-  .sqd-main { grid-template-columns: minmax(0, 1fr); }
   .sqd-list { height: auto; max-height: 360px; }
   .sqd-list .sqd-table { flex: none; }
   .sqd-list-foot { margin-top: 0; }
@@ -421,8 +420,8 @@
   color: var(--mof-faint, #9c8b7e);
 }
 
-/* last word on stacked desks: nothing is pinned to the viewport height */
-@media (max-width: 1180px) {
+/* Narrow layouts stack the columns and let the short roster scroller hand off to the page. */
+@media (max-width: 860px) {
   .sqd-in { height: auto; min-height: 0; }
   .sqd-main { grid-template-columns: minmax(0, 1fr); flex: none; }
   .sqd-list { height: auto; max-height: 340px; }
@@ -467,11 +466,11 @@
 .sqd-scroll::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 10px; background: rgba(255, 236, 220, .48); background-clip: padding-box; }
 .sqd-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 236, 220, .72); background-clip: padding-box; }
 .sqd-list-foot { flex: none; }
-@media (max-width: 1180px) {
+@media (max-width: 860px) {
   .sqd-list { max-height: 340px; }
   .sqd-scroll { max-height: 300px; }
 }
-@media (min-width: 1181px) {
+@media (min-width: 861px) {
   /* Give the roster and player file the room; the desk page scrolls below the compact header. */
   .sqd-in { height: auto; min-height: 0; }
   .sqd-main { flex: 0 0 auto; min-height: 0; }

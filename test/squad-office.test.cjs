@@ -135,14 +135,15 @@ test('team overview sits under the selected player, without season or fixture pa
 
 test('the desktop roster matches its player column and the page clears the fixed dock', () => {
   const css = fs.readFileSync(path.join(__dirname, '../src/squad-office.css'), 'utf8');
-  assert.match(css, /\.sqd-main \{ flex: 0 0 auto; min-height: 0; \}/);
+  assert.match(css, /@media \(min-width: 861px\) \{[\s\S]*?\.sqd-main \{ flex: 0 0 auto; min-height: 0; \}/);
   assert.match(css, /\.sqd-side \{ min-height: auto; \}/);
   assert.match(css, /\.sqd-list \{ height: 100%; max-height: none; overflow: hidden; \}/);
   assert.match(css, /\.sqd-scroll \{ flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: auto; \}/);
   assert.match(css, /\.sqd-list \{[\s\S]*?overscroll-behavior: auto;/);
   assert.doesNotMatch(css, /\.sqd-(?:list|scroll)\s*\{[^}]*overscroll-behavior:\s*contain/);
   assert.match(css, /#homeScreen\.mof-on\[data-mof-page="squad"\] #homeFrame #clubPage \{\s*padding-bottom: calc\(132px \+ env\(safe-area-inset-bottom\)\);/);
-  assert.match(css, /@media \(max-width: 1180px\) \{\s*\.sqd-list \{ max-height: 340px; \}\s*\.sqd-scroll \{ max-height: 300px; \}/);
+  assert.match(css, /@media \(max-width: 860px\) \{\s*\.sqd-list \{ max-height: 340px; \}\s*\.sqd-scroll \{ max-height: 300px; \}/);
+  assert.match(css, /@media \(max-width: 860px\) \{\s*\.sqd-in \{ height: auto; min-height: 0; \}\s*\.sqd-main \{ grid-template-columns: minmax\(0, 1fr\); flex: none; \}/);
   assert.match(css, /#clubPage \{ padding: 70px 18px 132px 30px; \}/);
 });
 
