@@ -516,9 +516,3 @@
 #homeScreen.mof-on[data-mof-page="squad"] #homeFrame #clubPage {
   padding-bottom: calc(132px + env(safe-area-inset-bottom));
 }
-
-/* Stacked layouts use the page's native scroll instead of a tiny nested roster scroller. */
-@media (max-width: 1180px) {
-  .sqd-list { height: auto; max-height: none; }
-  .sqd-scroll { flex: 0 0 auto; max-height: none; overflow: visible; }
-}

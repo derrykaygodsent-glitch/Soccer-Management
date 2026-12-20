@@ -142,7 +142,7 @@ test('the desktop roster matches its player column and the page clears the fixed
   assert.match(css, /\.sqd-list \{[\s\S]*?overscroll-behavior: auto;/);
   assert.doesNotMatch(css, /\.sqd-(?:list|scroll)\s*\{[^}]*overscroll-behavior:\s*contain/);
   assert.match(css, /#homeScreen\.mof-on\[data-mof-page="squad"\] #homeFrame #clubPage \{\s*padding-bottom: calc\(132px \+ env\(safe-area-inset-bottom\)\);/);
-  assert.match(css, /@media \(max-width: 1180px\) \{\s*\.sqd-list \{ height: auto; max-height: none; \}\s*\.sqd-scroll \{ flex: 0 0 auto; max-height: none; overflow: visible; \}/);
+  assert.match(css, /@media \(max-width: 1180px\) \{\s*\.sqd-list \{ max-height: 340px; \}\s*\.sqd-scroll \{ max-height: 300px; \}/);
   assert.match(css, /#clubPage \{ padding: 70px 18px 132px 30px; \}/);
 });
 
