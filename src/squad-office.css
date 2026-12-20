@@ -479,6 +479,9 @@
   .sqd-scroll { max-height: 300px; }
 }
 @media (min-width: 1181px) {
+  /* Keep the roster usable on short desktop viewports; let the desk page scroll below it. */
+  .sqd-in { height: auto; min-height: calc(100dvh - 126px); }
+  .sqd-main { flex: 1 0 320px; }
   .sqd-card { height: 100%; }
   .sqd-card-body { flex: 1 1 auto; }
 }
