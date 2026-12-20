@@ -138,7 +138,7 @@ test('the desktop roster matches its player column and the page clears the fixed
   assert.match(css, /\.sqd-main \{ flex: 0 0 auto; min-height: 0; \}/);
   assert.match(css, /\.sqd-side \{ min-height: auto; \}/);
   assert.match(css, /\.sqd-list \{ height: 100%; max-height: none; overflow: hidden; \}/);
-  assert.match(css, /\.sqd-scroll \{ flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; \}/);
+  assert.match(css, /\.sqd-scroll \{ flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: auto; \}/);
   assert.match(css, /#homeScreen\.mof-on\[data-mof-page="squad"\] #homeFrame #clubPage \{\s*padding-bottom: calc\(132px \+ env\(safe-area-inset-bottom\)\);/);
   assert.match(css, /@media \(max-width: 1180px\) \{\s*\.sqd-list \{ height: auto; max-height: none; \}\s*\.sqd-scroll \{ flex: 0 0 auto; max-height: none; overflow: visible; \}/);
   assert.match(css, /#clubPage \{ padding: 70px 18px 132px 30px; \}/);
