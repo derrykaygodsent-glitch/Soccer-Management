@@ -248,14 +248,14 @@
 /* hero */
 .mof-hero { padding-top: 12px; min-width: 0; }
 .mof-kicker { margin: 0; font: 500 20px/1.2 var(--ui-font-ui); color: rgba(246, 238, 227, .9); }
-.mof-hero :is(h1,h2) {
+.mof-hero h1 {
   margin: 2px 0 0;
   font: italic 800 clamp(38px, 3.55vw, 52px)/1.02 var(--ui-font-ui);
   letter-spacing: -.028em;
   color: #fff;
   text-shadow: 0 4px 26px rgba(0, 0, 0, .55);
 }
-.mof-hero :is(h1,h2) em { font-style: italic; color: var(--mof-red); text-shadow: 0 0 26px rgba(228, 32, 46, .38); }
+.mof-hero h1 em { font-style: italic; color: var(--mof-red); text-shadow: 0 0 26px rgba(228, 32, 46, .38); }
 .mof-rule { display: block; width: 58px; height: 3px; margin: 12px 0 22px; background: rgba(255, 246, 236, .88); border-radius: 2px; }
 .mof-hero h2 { margin: 0 0 7px; font: 600 21px/1.2 var(--ui-font-ui); color: #fff; }
 .mof-hero p { margin: 0; font: 400 14px/1.55 var(--ui-font-ui); color: rgba(246, 238, 227, .82); max-width: 30ch; }
@@ -552,7 +552,7 @@
   .mof-stat b { font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mof-stats { gap: 10px; }
   .mof-body { grid-template-columns: minmax(0, 1fr) clamp(360px, 42vw, 520px); }
-  .mof-hero :is(h1,h2) { font-size: clamp(34px, 3.6vw, 46px); }
+  .mof-hero h1 { font-size: clamp(34px, 3.6vw, 46px); }
   .mof-open { grid-template-columns: 118px minmax(0, 1fr) auto; }
   .mof-open-art { width: 118px; }
   .mof-where { display: none; }
@@ -561,7 +561,7 @@
   .mof { grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "top" "rail" "body" "wire"; }
   .mof-body { padding: 18px 16px 6px; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .mof-hero { padding-top: 0; }
-  .mof-hero :is(h1,h2) { font-size: clamp(32px, 6vw, 44px); }
+  .mof-hero h1 { font-size: clamp(32px, 6vw, 44px); }
   .mof-strip { height: 48px; }
   .mof-stamp { padding: 0 10px; }
   .mof-strip .mof-weather { display: none; }
@@ -606,7 +606,7 @@
   .mof-scene::after { background: linear-gradient(180deg, rgba(10, 6, 8, .78), rgba(10, 6, 8, .46) 34%, rgba(8, 5, 6, .9)); }
   .mof-body { padding: 14px 12px 4px; }
   .mof-hero p { font-size: 13px; }
-  .mof-hero :is(h1,h2) { font-size: 34px; }
+  .mof-hero h1 { font-size: 34px; }
   .mof-stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .mof-wire-lines span:nth-child(n+3) { display: none; }
 }
@@ -617,7 +617,7 @@
   .mof-brand .mof-wordmark { font-size: 26px; }
   .mof-body { padding-top: 16px; gap: 12px; }
   .mof-hero { padding-top: 6px; }
-  .mof-hero :is(h1,h2) { font-size: clamp(34px, 3.2vw, 44px); }
+  .mof-hero h1 { font-size: clamp(34px, 3.2vw, 44px); }
   .mof-rule { margin: 9px 0 15px; }
   .mof-hero h2 { font-size: 19px; }
   .mof-hero p { font-size: 13px; }
@@ -1056,7 +1056,7 @@
 .mof-path ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
 .mof-path li { display: grid; grid-template-columns: 14px minmax(0,1fr) auto; align-items: center; gap: 8px; font-size: .86rem; color: #c3b3a6; }
 .mof-path li .mof-box { width: 12px; height: 12px; }
-.mof-path li b { font-variant-numeric: tabular-nums; color: #9c8b7e; font-weight: 600; font-size:.79rem; }
+.mof-path li b { font-variant-numeric: tabular-nums; color: #9c8b7e; font-weight: 600; font-size: .78rem; }
 .mof-path li.is-done { color: #9c8b7e; }
 .mof-path li.is-done span:not(.mof-box) { text-decoration: line-through; text-decoration-color: #4d3a3e; }
 .mof-path li.is-done .mof-box { background: #ff4d57; border-color: #ff4d57; }
@@ -1069,10 +1069,10 @@
 .mof-path-drop { appearance: none; border: 0; background: none; color: #7d6d62; font-size: 1rem; line-height: 1; padding: 0 2px; cursor: pointer; }
 .mof-path-drop:hover { color: #ff4d57; }
 .mof-path-offers { display: grid; gap: 5px; margin-top: 10px; }
-.mof-path-offers>small { color: #9c8b7e; letter-spacing: .08em; text-transform: uppercase; font-size:.79rem; }
+.mof-path-offers>small { color: #9c8b7e; letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; }
 .mof-path-pick { display: grid; gap: 1px; text-align: left; padding: 7px 9px; border: 1px solid #3a2a2e; border-radius: 7px; background: #1d1518; color: #ecdccd; font: inherit; font-size: .84rem; cursor: pointer; }
 .mof-path-pick:hover { border-color: #7d2a31; }
-.mof-path-pick small { color: #9c8b7e; font-size:.79rem; }
+.mof-path-pick small { color: #9c8b7e; font-size: .74rem; }
 /* What happened: per-career occurrences, and the one decision waiting for an answer. */
 .ev-deck li { grid-template-columns: 74px minmax(0,1fr); align-items: start; font-size: .8rem; }
 .ev-deck li small { color: #7d6d62; font-variant-numeric: tabular-nums; }

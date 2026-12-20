@@ -552,7 +552,7 @@
       <div class="rlh-scene" aria-hidden="true">${art('life')}</div>
       <div class="rlh-in">
         <header class="rlh-head">
-          <div class="rlh-title"><h2>Relationships</h2><p>Family · Friends · Romance · Colleagues · Mentors</p></div>
+          <div class="rlh-title"><h1>Relationships</h1><p>Family · Friends · Romance · Colleagues · Mentors</p></div>
           <div class="rlh-chips">${chips}</div>
           <nav class="rlh-tabs" aria-label="Relationship sections">${tabs}</nav>
         </header>

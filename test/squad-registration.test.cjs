@@ -24,8 +24,8 @@ test('a fit captain omitted from an official list creates one local story and a 
  const result=require('../src/football-press').answer(s,c.id,'explain-list');a.equal(result.complete,true);a.match(c.headline,/omission/);
 });
 test('a first young inclusion and a significant shirt handover are news but not press invitations',()=>{
- const s=setup(),pool=W.pool.map(p=>({...p,age:26})),c=K.contests(s,pool)[0],list=K.draft(s,pool,c);
- const young=pool.find(p=>list[p.id]);young.age=21;
+ const s=setup(),pool=W.pool.map(p=>({...p,age:p.name==='Victor Eletu'?21:26})),c=K.contests(s,pool)[0],list=K.draft(s,pool,c);
+ const young=pool.find(p=>list[p.id]&&p.name==='Victor Eletu');
  K.file(s,pool,{title:c.title,numbers:list});a.equal(s.kitWire[0].kind,'first-list');a.equal(s.kitWire[0].playerId,young.id);
  const previous=Object.keys(list).find(id=>list[id]===10), replacement=Object.keys(list).find(id=>list[id]===11);
  s.armband=[previous];s.day++;K.file(s,pool,{title:c.title,numbers:{...list,[previous]:11,[replacement]:10}});

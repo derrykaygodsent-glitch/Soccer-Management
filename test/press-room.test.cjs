@@ -146,7 +146,7 @@ test('the room is a page in the desk, the rail and the reducer', () => {
   assert.match(desk, /case 'pressroom':return g\.TLPressRoom\.render\(s\)/);
   assert.match(desk, /cmd==='mediaEnter'\)page='pressroom'/);
   assert.match(head, /\['pressroom', 'Press room'\]/, 'the rail carries a door into the room');
-  assert.match(head, /pressroom: \{ go: 'inbox', label: 'Return to the inbox' \}/);
+  assert.match(head, /pressroom: \{ go: 'inbox', label: 'Back to the inbox' \}/);
   for (const command of ['mediaEnter', 'mediaLeave', 'mediaDecline']) {
     assert.match(life, new RegExp(`case '${command}'`), `${command} is a real command`);
   }

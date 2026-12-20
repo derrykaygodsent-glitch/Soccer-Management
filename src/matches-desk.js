@@ -183,7 +183,7 @@
     const here=SECTIONS.some(([id])=>id===view)?view:'next';
     const L=ledger(s);
     const nav=`<nav class="match-nav" aria-label="Matches sections">${SECTIONS.map(([id,label])=>`<button type="button" data-match-tab="${id}" aria-pressed="${here===id}">${esc(label)}</button>`).join('')}</nav>`;
-    return `<section class="matches-desk"><header class="match-heading"><div><span class="match-eyebrow">CLUB FOOTBALL</span><h2>Match Centre</h2></div>${s.club?`<span class="match-heading-club">${crest(s,s.club.name,'match-heading')}${esc(s.club.name)}</span>`:''}</header>${nav}<div class="match-body">${here==='season'?seasonView(s,L,filter):nextView(s,L)}</div></section>`;
+    return `<section class="matches-desk"><header class="match-heading"><div><span class="match-eyebrow">CLUB FOOTBALL</span><h1>Match Centre</h1></div>${s.club?`<span class="match-heading-club">${crest(s,s.club.name,'match-heading')}${esc(s.club.name)}</span>`:''}</header>${nav}<div class="match-body">${here==='season'?seasonView(s,L,filter):nextView(s,L)}</div></section>`;
   }
 
   const api={render,SECTIONS,ledger,jobs};

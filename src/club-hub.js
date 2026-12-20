@@ -244,7 +244,7 @@
     return `<span class="chb-bar" role="img" aria-label="${Math.round(pct)} percent"><i style="width:${clamp(pct, 0, 100)}%"></i></span>`;
   }
   function empty(text, action) {
-    return g.TLStates.empty(text, action ? `<button type="button" class="chb-btn is-quiet" data-life="go" data-v="${action[0]}">${esc(action[1])}</button>` : '');
+    return `<p class="chb-none">${esc(text)}</p>${action ? `<button type="button" class="chb-btn is-quiet" data-life="go" data-v="${action[0]}">${esc(action[1])}</button>` : ''}`;
   }
 
   /* ---------- overview cards ---------- */
@@ -588,7 +588,7 @@
       return `<section class="chb" aria-label="Club Hub">
         <div class="chb-scene" aria-hidden="true"></div>
         <div class="chb-in">
-          <header class="chb-head"><div class="chb-title"><h2>Club Hub</h2><p>No club yet</p></div></header>
+          <header class="chb-head"><div class="chb-title"><h1>Club Hub</h1><p>No club yet</p></div></header>
           <div class="chb-grid">
             <section class="chb-card chb-empty-wide">
               <h3>${ico('shield')}No club is registered</h3>
@@ -619,7 +619,7 @@
       <div class="chb-in">
         <header class="chb-head">
           <div class="chb-title">
-            <h2>Club Hub</h2>
+            <h1>Club Hub</h1>
             <p>${esc(ctx.club.name)}</p>
           </div>
           <span class="chb-division">${ico('globe')}${esc(ctx.nation)}</span>

@@ -53,7 +53,7 @@
     const head = HEADS[page];
     if (!head || !s) return '';
     return `<header class="ds-head">
-      <div><small>${esc(head.kicker)}</small><h2>${esc(head.title)}</h2><p>${esc(head.sub)}</p></div>
+      <div><small>${esc(head.kicker)}</small><h1>${esc(head.title)}</h1><p>${esc(head.sub)}</p></div>
       <div class="ds-head-chips">${chips(s)}</div>
     </header>`;
   }

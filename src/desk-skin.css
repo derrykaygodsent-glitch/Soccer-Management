@@ -39,7 +39,7 @@
   text-transform: uppercase;
   color: var(--ui-accent);
 }
-.ds-head :is(h1,h2) {
+.ds-head h1 {
   margin: 4px 0 0;
   font: italic 800 27px/1 var(--ui-font-display, var(--ui-font-ui));
   letter-spacing: -.015em;
@@ -55,7 +55,7 @@
   border: 1px solid rgba(255, 236, 220, .15);
   border-radius: 999px;
   background: rgba(255, 236, 220, .04);
-  font: 600 11px/1.2 var(--ui-font-ui);
+  font: 600 10.5px/1.2 var(--ui-font-ui);
   color: var(--ds-soft);
   white-space: nowrap;
 }
@@ -71,7 +71,7 @@
 }
 .ds-legacy :is(.org-cover, .comp-band, .tc-hero, .pulse-mast, .atlas-head,
   .legacy-hero, .history-hero, .mp-hero, .rec-banner, .kit-band, .work-band,
-  .luma-cover) :is(h1,h2),
+  .luma-cover) h1,
 .ds-legacy :is(.org-cover, .comp-band, .tc-hero, .pulse-mast, .atlas-head,
   .legacy-hero, .history-hero, .mp-hero, .rec-banner, .kit-band, .work-band,
   .luma-cover) h2 {
@@ -372,7 +372,7 @@
 }
 
 @media (max-width: 520px) {
-  .ds-head :is(h1,h2) { font-size: 23px; }
+  .ds-head h1 { font-size: 23px; }
   .ds-legacy .inbox { min-height: 0; }
 }
 
@@ -427,7 +427,7 @@
 /* ---- a readable floor, without shrinking the display type ---------------- */
 .ds-legacy :is(p, li, dd) { font-size: 12.5px; line-height: 1.5; }
 .ds-legacy :is(small, time) { font-size: 10.5px; }
-.ds-legacy :is(label, .fm-kicker) { font-size: 11px; }
+.ds-legacy :is(label, .fm-kicker) { font-size: 10.5px; }
 
 /* ---- table toolbars become one pill row --------------------------------- */
 .ds-legacy :is(.tl-col-views, .tl-table-sort) {

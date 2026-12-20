@@ -6,7 +6,6 @@ global.window=globalThis;
 global.TLClubUI={esc:x=>String(x),art:()=>''};
 global.TLTurnover={season:()=>2026};
 global.TLManagerLife={pool:[],nations:{Ghana:['Asante Kotoko']},date:d=>String(d)};
-require('../src/list-states.js');
 require('../src/season-book.js');
 const ghana={Ghana:{table:[['Asante Kotoko',38,30,74],['Hearts of Oak',38,28,70]],boot:['Steve Asante','Asante Kotoko',18],results:[['Asante Kotoko','Hearts of Oak',2,1],['Hearts of Oak','Asante Kotoko',1,1]],clubs:{'Asante Kotoko':'Asante Kotoko','Hearts of Oak':'Hearts of Oak'}}};
 const book=(year,nations,departures=[])=>({year,departures,nations});

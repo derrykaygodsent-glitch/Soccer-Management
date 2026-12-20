@@ -21,7 +21,7 @@ test('confirm your journey follows the reference sheet', () => {
   assert.ok(css.includes('.cf2-intro h1 em{font-style:normal;color:var(--ui-accent)}'), 'the accent word is red');
 
   // Two columns: the headline at the left, the review at the right.
-  assert.ok(css.includes('grid-template-columns:minmax(0,40.5fr) minmax(0,59.5fr)'), 'the body is the two column sheet with shrink-safe tracks');
+  assert.ok(css.includes('grid-template-columns:40.5fr 59.5fr'), 'the body is the two column sheet');
   assert.ok(block.includes('class="cf2-intro"') && block.includes('class="cf2-review"'), 'the intro and the review sit in their own columns');
 
   // The manager card: portrait, name, nation, age and the licence crest.

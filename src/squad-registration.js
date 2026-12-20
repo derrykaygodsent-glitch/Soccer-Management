@@ -82,7 +82,7 @@ function render(s,pool,view={}){
   const W=g.TLManagerLife,e=g.TLClubUI.esc;
   const format=d=>new Date(W.iso(d)+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const button=(page,text)=>`<button type="button" data-life="go" data-v="${page}">${text}</button>`;
-  const heading=`<header class="reg-head"><div><small>Squad administration</small><h2>Registration &amp; numbers</h2><p>${s.club?`${e(s.club.name)} · ${Y.season(s.day)}/${Y.season(s.day)+1}`:'Competition lists and shirts'}</p></div></header>`;
+  const heading=`<header class="reg-head"><div><small>Squad administration</small><h1>Registration &amp; numbers</h1><p>${s.club?`${e(s.club.name)} · ${Y.season(s.day)}/${Y.season(s.day)+1}`:'Competition lists and shirts'}</p></div></header>`;
   if(!s.club)return `<section class="reg">${heading}<section class="reg-entry"><h2>No club to register</h2><p>Found a club or take a manager job before filing players.</p></section></section>`;
   const y=Y.season(s.day),cs=contests(s,pool),c=cs.find(x=>x.title===view.title)||cs[0],open=windowOpen(s,c);
   const prev=history(s,s.club.name,y,c.title).at(-1),official=prev?.numbers||{};

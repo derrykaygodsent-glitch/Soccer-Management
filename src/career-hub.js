@@ -272,7 +272,7 @@
     return `<span class="crh-chip" data-tone="${tone || 'idle'}">${esc(text)}</span>`;
   }
   function empty(text, to, label) {
-    return g.TLStates.empty(text, to ? `<div class="crh-actions"><button type="button" class="crh-btn is-quiet" data-life="go" data-v="${to}">${esc(label || 'Open')}</button></div>` : '');
+    return `<p class="crh-none">${esc(text)}</p>${to ? `<div class="crh-actions"><button type="button" class="crh-btn is-quiet" data-life="go" data-v="${to}">${esc(label || 'Open')}</button></div>` : ''}`;
   }
   const roleName = (s) => (s.club ? (s.club.owner ? 'Founder-manager' : 'Manager') : 'Unattached manager');
   const roleStatus = (s) => (s.legacy && s.legacy.status === 'Retired' ? 'Retired' : s.club ? 'Active' : s.draft ? 'Founding' : 'Seeking a club');
@@ -449,7 +449,7 @@
     if (s.club) rows.unshift(`<li><span class="crh-hist-copy"><b>${esc(s.club.name)}</b><small>Since ${esc(dayText(s.club.appointed ?? s.startDay ?? 0))} · ${esc(ctx.nation)}</small></span>${chip('Current', 'open')}</li>`);
     return `<article class="crh-card crh-history">
       ${cardHead('Career History', 'clock', 'succession', 'Full history')}
-      ${rows.length ? `<ul class="crh-hist">${rows.join('')}</ul>` : g.TLStates.empty('No managerial spells on file yet. The first appointment is written here with its dates.')}
+      ${rows.length ? `<ul class="crh-hist">${rows.join('')}</ul>` : '<p class="crh-none">No managerial spells on file yet. The first appointment is written here with its dates.</p>'}
       <dl class="crh-facts">
         <div><dt>Clubs managed</dt><dd>${ctx.career.clubs}</dd></div>
         <div><dt>Seasons filed</dt><dd>${ctx.career.seasons}</dd></div>
@@ -536,7 +536,7 @@
       </article>
       <article class="crh-card crh-side">
         ${cardHead('Cooling-off', 'clock')}
-        ${wait.length ? `<ul class="crh-wait">${wait.map(([club, until]) => `<li><span>${esc(club)}</span><small>Can apply again ${esc(dayText(until))}</small></li>`).join('')}</ul>` : g.TLStates.empty('No club is cooling off on you.')}
+        ${wait.length ? `<ul class="crh-wait">${wait.map(([club, until]) => `<li><span>${esc(club)}</span><small>Can apply again ${esc(dayText(until))}</small></li>`).join('')}</ul>` : '<p class="crh-none">No club is cooling off on you.</p>'}
         <dl class="crh-facts">
           <div><dt>Applications on file</dt><dd>${rows.length}</dd></div>
           <div><dt>Active</dt><dd>${ctx.apps.active.length}</dd></div>
@@ -610,12 +610,12 @@
       <article class="crh-card crh-wide">
         ${cardHead('Career history', 'clock')}
         ${s.club ? `<div class="crh-current"><b>${esc(s.club.name)}</b><span>In post since ${esc(dayText(s.club.appointed ?? s.startDay ?? 0))} · ${esc(ctx.nation)}</span>${chip('Current', 'open')}</div>` : ''}
-        ${rows ? `<ul class="crh-spells">${rows}</ul>` : g.TLStates.empty('No completed spells on file. A spell is written here when you leave a club; it keeps its dates, its record and its squad.')}
+        ${rows ? `<ul class="crh-spells">${rows}</ul>` : '<p class="crh-none">No completed spells on file. A spell is written here when you leave a club; it keeps its dates, its record and its squad.</p>'}
         <div class="crh-actions"><button type="button" class="crh-btn" data-life="go" data-v="succession">Open the full career history</button></div>
       </article>
       <article class="crh-card crh-side">
         ${cardHead('Seasons filed', 'book')}
-        ${seasons ? `<ul class="crh-seasons">${seasons}</ul>` : g.TLStates.empty('No season has been filed yet. Each completed season is written here with its honours and its development record.')}
+        ${seasons ? `<ul class="crh-seasons">${seasons}</ul>` : '<p class="crh-none">No season has been filed yet. Each completed season is written here with its honours and its development record.</p>'}
         <dl class="crh-facts">
           <div><dt>Clubs managed</dt><dd>${ctx.career.clubs}</dd></div>
           <div><dt>Spells</dt><dd>${ctx.career.spells.length + (s.club ? 1 : 0)}</dd></div>
@@ -645,7 +645,7 @@
       <div class="crh-in">
         <header class="crh-head">
           <div class="crh-title">
-            <h2>My Career</h2>
+            <h1>My Career</h1>
             <p>Jobs · Progression · Qualifications · Skills · Performance</p>
           </div>
           <div class="crh-chips">${chips}</div>
