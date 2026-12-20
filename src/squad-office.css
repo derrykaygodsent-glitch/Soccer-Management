@@ -91,13 +91,16 @@
 /* ---------- roster ---------- */
 .sqd-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.62fr) minmax(320px, .84fr);
+  grid-template-columns: minmax(0, 1.72fr) minmax(320px, .84fr);
   gap: 13px;
   align-items: stretch;
   min-width: 0;
   flex: 1 1 auto;
   min-height: 0;
 }
+.sqd-side { display: flex; flex-direction: column; gap: 13px; min-width: 0; min-height: 0; }
+.sqd-side .sqd-card { flex: 1 1 auto; height: auto; }
+.sqd-side .sqd-panel { flex: none; }
 .sqd-list {
   position: relative;
   height: 100%;
@@ -303,8 +306,7 @@
 .sqd-attr i { height: 4px; border-radius: 3px; background: rgba(255, 240, 230, .13); overflow: hidden; }
 .sqd-attr i > i { display: block; height: 100%; background: linear-gradient(90deg, #c81724, #ff6a72); }
 
-/* ---------- the four facts ---------- */
-.sqd-foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; flex: none; }
+/* ---------- team overview below the opened player ---------- */
 .sqd-panel {
   display: grid;
   align-content: start;
@@ -317,8 +319,6 @@
   min-width: 0;
 }
 .sqd-panel h3 { margin: 0 0 6px; font: 700 12px/1.2 var(--ui-font-ui); color: #fff; }
-.sqd-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.sqd-panel-head b { font: 700 12px/1 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); }
 .sqd-fact { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3.5px 0; border-bottom: 1px solid rgba(255, 236, 220, .06); }
 .sqd-fact:last-child { border-bottom: 0; }
 .sqd-fact span { display: flex; align-items: center; gap: 7px; min-width: 0; color: var(--mof-soft, #c6b6a8); font: 500 11.5px/1.3 var(--ui-font-ui); }
@@ -326,24 +326,9 @@
 .sqd-fact b[data-tone="good"] { color: #9ee08a; }
 .sqd-fact b[data-tone="bad"] { color: #ff9c9c; }
 .sqd-i { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; color: var(--mof-faint, #9c8b7e); }
-.sqd-wdl { width: 16px; height: 16px; flex: none; display: inline-grid; place-items: center; border-radius: 4px; font: 800 9px/1 var(--ui-font-ui); font-style: normal; }
-.sqd-wdl[data-k="w"] { background: rgba(127, 208, 106, .2); color: #9ee08a; }
-.sqd-wdl[data-k="d"] { background: rgba(240, 194, 74, .2); color: #f0c24a; }
-.sqd-wdl[data-k="l"] { background: rgba(228, 32, 46, .24); color: #ff9c9c; }
 
 /* mini pitch */
 
-
-/* next matches */
-.sqd-fixture { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 0; border-bottom: 1px solid rgba(255, 236, 220, .07); }
-.sqd-fixture:last-child { border-bottom: 0; }
-.sqd-fixture:hover { background: rgba(255, 240, 230, .05); }
-.sqd-fixture-crest { flex: none; width: 26px; height: 29px; display: grid; place-items: center; }
-.sqd-fixture-crest svg { width: 26px; height: 29px; }
-.sqd-fixture-text { display: grid; gap: 2px; min-width: 0; }
-.sqd-fixture-text b { font: 650 11.5px/1.25 var(--ui-font-ui); color: var(--mof-ink, #f6eee3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sqd-fixture-text small { font: 500 10.5px/1.25 var(--ui-font-ui); color: var(--mof-faint, #9c8b7e); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sqd-fixture .sqd-i-turn { margin-left: auto; width: 13px; height: 13px; color: var(--mof-faint, #9c8b7e); }
 
 /* empty states */
 .sqd-empty { display: grid; gap: 8px; justify-items: start; padding: 22px 18px; }
@@ -367,14 +352,12 @@
   .sqd-list-foot { margin-top: 0; }
   .sqd-card { height: auto; }
   .sqd-card-body { max-height: none; }
-  .sqd-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .sqd-title :is(h1,h2) { font-size: 25px; }
   .sqd-filters button { padding: 7px 11px; font-size: 11px; }
   .sqd-vitals { gap: 12px; }
   .sqd-vitals b { font-size: 13px; }
-  .sqd-foot { grid-template-columns: minmax(0, 1fr); }
   .sqd-list { max-height: 300px; }
   .sqd-table thead th:nth-child(4), .sqd-table td.sqd-age,
   .sqd-table thead th:nth-child(6), .sqd-table td:nth-child(6),
@@ -415,7 +398,6 @@
 #homeScreen.mof-on[data-mof-page="squad"] #clubPage { padding: 70px 18px 56px 30px; }
 .sqd-in { height: calc(100dvh - 126px); }
 .sqd-head { gap: 14px; }
-.sqd-foot { gap: 11px; }
 .sqd-fact { padding: 2.5px 0; }
 .sqd-panel { padding: 11px 12px; gap: 3px; }
 
@@ -443,11 +425,9 @@
   .sqd-main { grid-template-columns: minmax(0, 1fr); flex: none; }
   .sqd-list { height: auto; max-height: 340px; }
   .sqd-card { height: auto; }
-  .sqd-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .sqd-list { max-height: 290px; }
-  .sqd-foot { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   #homeScreen.mof-on[data-mof-page="squad"] #clubPage { padding: 62px 12px 112px; }
@@ -481,7 +461,7 @@
 @media (min-width: 1181px) {
   /* Keep the roster usable on short desktop viewports; let the desk page scroll below it. */
   .sqd-in { height: auto; min-height: calc(100dvh - 126px); }
-  .sqd-main { flex: 1 0 320px; }
+  .sqd-main { flex: 1 0 420px; }
   .sqd-card { height: 100%; }
   .sqd-card-body { flex: 1 1 auto; }
 }

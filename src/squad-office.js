@@ -276,51 +276,6 @@
     </section>`;
   }
 
-  function seasonPanel(s) {
-    let rows = [];
-    try { rows = g.TLMatchesDesk.ledger(s).played || []; } catch { rows = []; }
-    let w = 0, d = 0, l = 0, gf = 0, ga = 0;
-    for (const r of rows) {
-      if (!r.score) continue;
-      const mine = r.own === 0 ? r.score[0] : r.score[1], theirs = r.own === 0 ? r.score[1] : r.score[0];
-      if (typeof mine !== 'number' || typeof theirs !== 'number') continue;
-      gf += mine; ga += theirs;
-      if (mine > theirs) w += 1; else if (mine === theirs) d += 1; else l += 1;
-    }
-    const diff = gf - ga;
-    return `<section class="sqd-panel">
-      <h3>Season Summary</h3>
-      <div class="sqd-fact"><span>${ico('calendar')}Matches Played</span><b>${rows.length}</b></div>
-      <div class="sqd-fact"><span><i class="sqd-wdl" data-k="w">W</i>Won</span><b data-tone="good">${w}</b></div>
-      <div class="sqd-fact"><span><i class="sqd-wdl" data-k="d">D</i>Drawn</span><b>${d}</b></div>
-      <div class="sqd-fact"><span><i class="sqd-wdl" data-k="l">L</i>Lost</span><b data-tone="bad">${l}</b></div>
-      <div class="sqd-fact"><span>${ico('ball')}Goals For</span><b>${gf}</b></div>
-      <div class="sqd-fact"><span>${ico('ball')}Goals Against</span><b>${ga}</b></div>
-      <div class="sqd-fact"><span>${ico('pulse')}Goal Difference</span><b data-tone="${diff >= 0 ? 'good' : 'bad'}">${diff > 0 ? '+' : ''}${diff}</b></div>
-    </section>`;
-  }
-
-  function nextPanel(s) {
-    const club = s.club;
-    let ahead = [];
-    try { ahead = (g.TLMatchesDesk.ledger(s).ahead || []).slice(0, 3); } catch { ahead = []; }
-    if (!ahead.length && s.friendly) ahead = [{ ...s.friendly, comp: 'Friendly' }];
-    return `<section class="sqd-panel">
-      <h3>Next 3 Matches</h3>
-      ${ahead.length ? ahead.map((f) => {
-        const home = f.host === club?.name;
-        const opponent = home ? f.team : (f.host || 'Opponent');
-        const when = new Date(W().iso(f.day) + 'T12:00:00Z');
-        const date = Number.isNaN(when.getTime()) ? '' : when.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
-        return `<button type="button" class="sqd-fixture" data-hc-open="fixtures">
-          <span class="sqd-fixture-crest">${g.TLManagersOffice?.crest ? g.TLManagersOffice.crest(opponent) : ico('shield')}</span>
-          <span class="sqd-fixture-text"><b>${esc(opponent)} (${home ? 'H' : 'A'})</b><small>${esc(f.comp || 'Premier Division')} · ${esc(date)}${f.kickoff ? ' · ' + esc(f.kickoff) : ''}</small></span>
-          ${ico('chevron', 'sqd-i-turn')}
-        </button>`;
-      }).join('') : '<p class="sqd-muted">No fixtures in the diary yet.</p>'}
-    </section>`;
-  }
-
   /* ---------- the page ---------- */
   function render(s) {
     const list = roster(s);
@@ -338,9 +293,11 @@
         ${g.TLSquadDepth?.render(s,list)||''}
         ${list.length ? `<div class="sqd-main">
           <section class="sqd-list" aria-label="First team roster">${table(s, shown, captain)}</section>
-          ${card(s, picked, captain)}
-        </div>
-        <div class="sqd-foot">${teamPanel(list)}${seasonPanel(s)}${nextPanel(s)}</div>`
+          <div class="sqd-side">
+            ${card(s, picked, captain)}
+            ${teamPanel(list)}
+          </div>
+        </div>`
           : `<div class="sqd-empty sqd-empty-wide"><b>The first shirt is still open.</b><p>Invite a player from scouting and the register will fill in here.</p>
              <button type="button" class="sqd-btn" data-hc-open="scouting">Open scouting</button></div>`}
       </div>

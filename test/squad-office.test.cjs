@@ -1,6 +1,8 @@
 /* The Squad room: the roster, the opened player and the four facts under it. */
 const test = require('node:test');
 const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -120,20 +122,23 @@ test('the opened player shows his file, his terms and his movement', () => {
   assert.match(attributes, /data-band=/);
 });
 
-test('the facts under the roster read the career, not a script', () => {
+test('team overview sits under the selected player, without season or fixture panels', () => {
   const html = render();
-  assert.match(html, /Team Overview/);
+  const playerCard = html.indexOf('<aside class="sqd-card"');
+  const teamOverview = html.indexOf('<h3>Team Overview</h3>');
+  assert.ok(playerCard >= 0 && teamOverview > playerCard, 'Team Overview follows the selected player card');
   assert.match(html, /Average Rating/);
   assert.match(html, /Squad Size/);
-  assert.doesNotMatch(html, /Current Formation|Squad Planner/);
-  assert.match(html, /Season Summary/);
-  assert.match(html, /Matches Played/);
-  assert.match(html, /Next 3 Matches/);
-  assert.match(html, /Kumasi Corinthians/);
-  /* one win and one draw from the ledger, two goals for and one against */
-  assert.match(html, /Won<\/span><b[^>]*>1</);
-  assert.match(html, /Drawn<\/span><b[^>]*>1</);
-  assert.match(html, /Goal Difference<\/span><b[^>]*>\+1</);
+  assert.doesNotMatch(html, /Current Formation|Squad Planner|Season Summary|Next 3 Matches|Matches Played|Kumasi Corinthians/);
+});
+
+test('any roster row can be selected and opened with the keyboard', () => {
+  const html = render({ pick: 'p4' });
+  assert.match(html, /<tr data-sqd-pick="p4" aria-selected="true" tabindex="0">/);
+  assert.match(html, /<aside class="sqd-card" aria-label="Luca Costa"/);
+  const managerDesk = fs.readFileSync(path.join(__dirname, '../src/manager-desk.js'), 'utf8');
+  assert.match(managerDesk, /closest\('tr\[data-sqd-pick\]'\)/, 'manager desk delegates row clicks and keyboard selection');
+  assert.match(managerDesk, /\['Enter',\s*' '\]\.includes\(e\.key\)/, 'Enter and Space activate a focused player row');
 });
 
 test('every room the roster reaches is one click away', () => {
