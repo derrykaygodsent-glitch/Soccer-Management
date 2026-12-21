@@ -12,6 +12,7 @@ const demo=W.create({name:'Ama Mensah',age:30,gender:'Female',nation:'Ghana',job
 const club='Asante Kotoko';
 demo.club={name:club,owner:false,appointed:0,stadium:'Baba Yara Sports Stadium'};
 demo.tactic='4-4-2';
+W.activate(demo);
 const players=W.pool.filter(p=>p.club===club);
 demo.roster=players.map(p=>p.id);
 demo.fund=1000000;
@@ -70,6 +71,11 @@ async function check(browser,url,width,height){
     await page.goto(url);
     const room=page.locator('.training-room');
     await room.getByRole('heading',{name:'Training',exact:true}).waitFor();
+    await room.getByRole('heading',{name:'Individual training'}).waitFor();
+    const focus=room.locator('[data-training-focus]').first();
+    await focus.getByLabel('Training focus').selectOption('pace');
+    await focus.getByRole('button',{name:'Save focus'}).click();
+    assert.equal(await page.evaluate(id=>{const save=JSON.parse(localStorage.getItem('touchline.careers.v2')).find(c=>c.id===id),player=document.querySelector('[data-training-focus] input[name=id]').value;return save.trainingFocus[player];},demo.id),'pace');
     const coaching=room.getByRole('region',{name:'Staff activity'}), practice=room.getByRole('region',{name:'Team practice'});
     await coaching.getByText(/rehearsed 4-4-2 with 11 players/).waitFor();
     await coaching.getByText('Next assignment').waitFor();
@@ -77,7 +83,8 @@ async function check(browser,url,width,height){
     await practice.getByText('Booked by',{exact:true}).waitFor();
     await practice.getByText('Booked',{exact:true}).waitFor();
     assert.equal(await practice.getByRole('button',{name:'Schedule practice'}).count(),0);
-    assert.deepEqual(await room.evaluate(el=>[el,...el.querySelectorAll('.tg-staff-work,.tg-practice,.tg-effect,.tg-heading')].filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.className)),[]);
+    assert.deepEqual(await room.evaluate(el=>[el,...el.querySelectorAll('.tg-staff-work,.tg-practice,.tg-effect,.tg-heading,.tg-individual,.tg-player-grid,.tg-player-focus')].filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.className)),[]);
+    if(width>=1200){const size=await room.evaluate(el=>({width:el.getBoundingClientRect().width,maxWidth:getComputedStyle(el).maxWidth}));assert.equal(size.maxWidth,'none');assert.ok(size.width>1120,`Training page should use the available desktop width, got ${size.width}px`);}
     assert.equal(await room.locator('details[open]').count(),0);
     if(process.env.TRAINING_SCREENSHOTS)await page.screenshot({path:`${process.env.TRAINING_SCREENSHOTS}/training-${width}.png`});
     await room.locator('summary').filter({hasText:'Training staff reports'}).click();

@@ -7,6 +7,8 @@
   const responsibility='<button type="button" data-staff-tab="overview" data-open-staff>Manage responsibility</button>';
   const dateLabel=(s,d)=>d===s.day?'Today · '+date(d):d===s.day+1?'Tomorrow · '+date(d):date(d);
   const short=d=>Number.isInteger(d)?date(d).replace(/ \d{4}$/,''):'Date pending';
+  const focusGroups={Technical:['corners','crossing','dribbling','finishing','firstTouch','freeKicks','passing','tackling','technique'],Physical:['acceleration','agility','balance','jumpingReach','naturalFitness','pace','stamina','strength']};
+  const skillName=k=>k.replace(/([A-Z])/g,' $1').replace(/^./,x=>x.toUpperCase());
   function render(s,team=[]){
     const next=(s.plans||[]).filter(e=>e.kind==='training').sort((a,b)=>a.due-b.due)[0];
     const control=g.TLStaffOffice?.trainingControl?.(s)||{};
@@ -25,6 +27,8 @@
     const canBook=s.club&&team.length&&!next&&!control.active;
     const workload=s.dressing?.workload||{};
     const stat=k=>team.reduce((total,p)=>total+(workload[p.id]?.[k]||0),0);
+    const players=team.slice().sort((a,b)=>a.name.localeCompare(b.name));
+    const individual=players.length?`<section class="tg-individual" aria-labelledby="tg-individual-title"><header><div><small>PLAYER DEVELOPMENT</small><h2 id="tg-individual-title">Individual training</h2></div><p>Set a preferred attribute for each player. Development coaches can target it during their recurring sessions; team practice still works as before.</p></header><div class="tg-player-grid">${players.map(p=>{const focus=s.trainingFocus?.[p.id]||'';return `<form class="tg-player-focus" data-training-focus><div><b>${esc(p.name)}</b><small>${esc(p.pos)} · ${p.age} years</small></div><input type="hidden" name="id" value="${esc(p.id)}"><label>Training focus<select name="attribute"><option value="">Coach’s choice</option>${Object.entries(focusGroups).map(([group,keys])=>`<optgroup label="${group}">${keys.map(k=>`<option value="${k}" ${focus===k?'selected':''}>${esc(skillName(k))}</option>`).join('')}</optgroup>`).join('')}</select></label><button type="submit">Save focus</button></form>`;}).join('')}</div><p class="tg-focus-note">A focus is a saved preference, not an instant attribute boost. Coaches’ eligibility and scheduled work determine when development is applied.</p></section>`:'<section class="tg-individual"><h2>Individual training</h2><p class="tg-note">Recruit players to set their development preferences here.</p></section>';
     return `<section class="training-room">
       <header class="tg-heading"><div><small>${s.club?esc(s.club.name):'Football operations'}</small><h1>Training</h1><p>${esc(date(s.day))}</p></div></header>
       <section class="tg-practice" aria-labelledby="tg-practice-title">
@@ -40,6 +44,7 @@
         ${!s.club?'<p class="tg-note">Take charge of a club to plan team practice.</p>':!team.length&&!next?'<p class="tg-note">Recruit players before scheduling.</p>':''}
         ${team.length&&estimate&&(next||canBook)?`<div class="tg-session-impact"><small>${next?'Session estimate':'Booking preview'}</small><dl class="tg-effect"><div><dt>Sharpness</dt><dd>+${estimate.sharpness} pts</dd></div><div><dt>Fitness</dt><dd>−${estimate.fitness} pts</dd></div><div><dt>Expected out</dt><dd data-practice-out>${projectedOut(sessionDay)}</dd></div></dl></div>`:''}
       </section>
+      ${individual}
       <div class="tg-secondary">
         ${out.length||tired.length?`<div class="tg-availability"><p><b>Squad availability</b> ${[out.length?`${out.length} injured`:'',tired.length?`${tired.length} low fitness`:''].filter(Boolean).join(' · ')}</p>${route('medical','Medical')}</div>`:''}
         <section class="tg-staff-work" aria-labelledby="tg-staff-title"><header><h2 id="tg-staff-title">Staff activity</h2>${s.club?route('staff','Staff office'):''}</header>
