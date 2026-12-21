@@ -137,7 +137,7 @@ test('the desktop roster matches its player column and the page clears the fixed
   const css = fs.readFileSync(path.join(__dirname, '../src/squad-office.css'), 'utf8');
   assert.match(css, /@media \(min-width: 861px\) \{[\s\S]*?\.sqd-main \{ flex: 0 0 auto; min-height: 0; \}/);
   assert.match(css, /\.sqd-side \{ min-height: auto; \}/);
-  assert.match(css, /\.sqd-list \{ height: 100%; max-height: 70dvh; overflow: hidden; \}/);
+  assert.match(css, /\.sqd-list \{ height: 100%; max-height: none; overflow: hidden; contain: size; \}/);
   assert.match(css, /\.sqd-scroll \{ flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: auto; \}/);
   assert.match(css, /\.sqd-list \{[\s\S]*?overscroll-behavior: auto;/);
   assert.doesNotMatch(css, /\.sqd-(?:list|scroll)\s*\{[^}]*overscroll-behavior:\s*contain/);

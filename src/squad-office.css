@@ -478,7 +478,7 @@
   .sqd-card { height: auto; }
   .sqd-card-body { flex: none; }
   /* Match the roster to the full player + overview stack; scroll its rows inside. */
-  .sqd-list { height: 100%; max-height: 70dvh; overflow: hidden; }
+  .sqd-list { height: 100%; max-height: none; overflow: hidden; contain: size; }
   .sqd-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: auto; }
 }
 
