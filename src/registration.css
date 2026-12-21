@@ -1,5 +1,5 @@
 /* Registration: a competition register and a separate filing check, styled like a kit inventory. */
-.reg{width:100%;max-width:1130px;margin-inline:auto;container-type:inline-size;color:#f9eee6;--r-bg:#231719;--r-line:#513739;--r-muted:#cfb7ad;--r-gold:#f5cb96;--r-accent:#982d37;overflow-wrap:anywhere}
+.reg{width:100%;max-width:none;margin-inline:0;container-type:inline-size;color:#f9eee6;--r-bg:#231719;--r-line:#513739;--r-muted:#cfb7ad;--r-gold:#f5cb96;--r-accent:#982d37;overflow-wrap:anywhere}
 .reg-head{position:relative;isolation:isolate;min-height:111px;display:flex;align-items:center;border-bottom:2px solid #a3444b;border-radius:8px 8px 0 0;background:#2b1719;padding:10px 17px;overflow:hidden}
 .reg-head:before{content:'';position:absolute;z-index:-1;inset:0 0 0 auto;width:min(70%,610px);background:linear-gradient(90deg,#2b1719 1%,#2b171930 55%,transparent),url('data:image/webp;base64,{{REGISTRATION_KIT_ROOM}}') right 52%/cover}
 .reg-head small,.reg-kicker,.reg-state{font-size:.79rem;text-transform:uppercase;font-weight:800;letter-spacing:.11em;color:var(--r-gold)}

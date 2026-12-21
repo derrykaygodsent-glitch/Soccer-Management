@@ -525,6 +525,8 @@
 
 /* ---- bulletin pages: keep measure readable, not stranded ----------------- */
 .ds-legacy :is(.cc-card, .org-agenda) { max-width: 1060px; }
+/* Contracts is a full-width management workspace, not a narrow bulletin card. */
+.ds-legacy .contract-room > .org-agenda { max-width: none; }
 .ds-legacy .org-agenda > :is(p, ul, ol, .org-line) { max-width: 78ch; }
 .ds-legacy :is(.life-desk > .org-agenda, .cc-card .org-agenda) {
   display: grid;
