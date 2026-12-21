@@ -1,5 +1,5 @@
 /* Operations console: numbered rail, one work area, amber only for decisions. */
-.backroom{--brm-ink:#f4eee4;--brm-dim:#c1b5a7;--brm-panel:#201b19;--brm-line:#514139;--brm-accent:#ffc18d;box-sizing:border-box;width:100%;max-width:1160px;margin:auto;color:var(--brm-ink);container-type:inline-size}
+.backroom{--brm-ink:#f4eee4;--brm-dim:#c1b5a7;--brm-panel:#201b19;--brm-line:#514139;--brm-accent:#ffc18d;box-sizing:border-box;width:100%;max-width:none;margin-inline:0;color:var(--brm-ink);container-type:inline-size}
 .backroom :is(h1,h2,h3,p,dl,dd,ul){margin:0}.backroom ul{padding:0;list-style:none}
 .brm-title{border-top:4px solid #b66745;border-bottom:1px solid var(--brm-line);padding:14px 0 12px}
 .brm-title>small,.brm-section header small{color:var(--brm-accent);font:750 .68rem/1.25 var(--ui-font-numeric,monospace);text-transform:uppercase;letter-spacing:.11em}
