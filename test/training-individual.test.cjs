@@ -22,6 +22,22 @@ test('individual development focus is saved per roster player and guides eligibl
   a.equal(s.trainingFocus[player.id],undefined);
 });
 
+test('individual training can be delegated globally with per-player manager overrides',()=>{
+  const s=make();
+  a.throws(()=>O.act(s,'staffIndividualTrainingOwner','staff'),/Appoint an active/);
+  O.act(s,'staffHire','7|0');
+  O.act(s,'staffIndividualTrainingOwner','staff');
+  a.equal(O.individualTrainingControl(s).owner,'staff');
+  a.throws(()=>O.act(s,'trainingFocus',{id:player.id,attribute:'pace'}),/Take manager control/);
+  O.act(s,'trainingFocusOverride',{id:player.id,owner:'manager'});
+  O.act(s,'trainingFocus',{id:player.id,attribute:'pace'});
+  a.equal(s.trainingFocus[player.id],'pace');
+  a.equal(s.trainingFocusOverrides[player.id],true);
+  O.act(s,'trainingFocusOverride',{id:player.id,owner:'staff'});
+  a.equal(s.trainingFocus[player.id],undefined);
+  a.equal(s.trainingFocusOverrides[player.id],undefined);
+});
+
 test('training page exposes saved individual focus controls alongside the existing team practice',()=>{
   const s=make();s.trainingFocus={[player.id]:'pace'};
   const html=Room.render(s,[player]);

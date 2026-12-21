@@ -76,6 +76,16 @@ async function check(browser,url,width,height){
     await focus.getByLabel('Training focus').selectOption('pace');
     await focus.getByRole('button',{name:'Save focus'}).click();
     assert.equal(await page.evaluate(id=>{const save=JSON.parse(localStorage.getItem('touchline.careers.v2')).find(c=>c.id===id),player=document.querySelector('[data-training-focus] input[name=id]').value;return save.trainingFocus[player];},demo.id),'pace');
+    await room.locator('[data-training-focus-owner] select').selectOption('staff');
+    await room.locator('[data-training-focus-owner]').getByRole('button',{name:'Save lead'}).click();
+    const shared=room.locator('[data-training-focus]').nth(1);
+    await shared.getByRole('button',{name:'Take control'}).click();
+    await shared.getByLabel('Training focus').selectOption('agility');
+    await shared.getByRole('button',{name:'Save focus'}).click();
+    assert.equal(await page.evaluate(id=>{const save=JSON.parse(localStorage.getItem('touchline.careers.v2')).find(c=>c.id===id),player=document.querySelectorAll('[data-training-focus] input[name=id]')[1].value;return save.trainingFocus[player];},demo.id),'agility');
+    await shared.getByRole('button',{name:'Return to staff'}).click();
+    await room.locator('[data-training-focus-owner] select').selectOption('manager');
+    await room.locator('[data-training-focus-owner]').getByRole('button',{name:'Save lead'}).click();
     const coaching=room.getByRole('region',{name:'Staff activity'}), practice=room.getByRole('region',{name:'Team practice'});
     await coaching.getByText(/rehearsed 4-4-2 with 11 players/).waitFor();
     await coaching.getByText('Next assignment').waitFor();
