@@ -776,7 +776,6 @@
 }
 .ds-legacy .comp-room .comp-panel-head { align-items: center; gap: 8px 16px; }
 .ds-legacy .comp-room .comp-panel-head > div { min-width: 0; }
-.ds-legacy .comp-room .comp-panel-head h3 { margin-top: 3px; font-size: clamp(18px,2vw,22px); }
 .ds-legacy .comp-room .comp-kicker,
 .ds-legacy .comp-room .org-cover small,
 .ds-legacy .comp-room .cup-hero small {
@@ -846,13 +845,10 @@
   background: rgba(255,236,220,.025);
 }
 .ds-legacy .comp-room .cup-hero {
-  min-height: 142px;
-  padding: 18px;
-  border: 1px solid rgba(255,236,220,.1);
-  border-left: 3px solid #b4d2a4;
-  border-radius: 13px;
+  min-height: 104px;
+  padding: 14px 18px;
+  border-left: 3px solid #ffc18d;
 }
-.ds-legacy .comp-room .cup-hero h2 { margin: 5px 0; font-size: clamp(22px,3vw,30px); letter-spacing: -.035em; }
 .ds-legacy .comp-room .cup-hero p { max-width: 66ch; margin: 5px 0 0; color: #ded0c4; font-size: 12px; line-height: 1.45; }
 .ds-legacy .comp-room .cup-summary { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 .ds-legacy .comp-room .cup-summary span {
@@ -872,7 +868,6 @@
 .ds-legacy .comp-room .cup-card > header h3 { font-size: 16px; }
 .ds-legacy .comp-room .cup-meta { display: flex; flex-wrap: wrap; gap: 5px 9px; color: var(--ds-mute); font-size: 11px; line-height: 1.4; }
 .ds-legacy .comp-room .cup-meta span:first-child { color: #d7c5b4; font-weight: 750; }
-.ds-legacy .comp-room .org-cover { padding: 16px 18px; }
 .ds-legacy .comp-room .org-cover p { max-width: 65ch; margin: 5px 0 0; color: #dfd1c6; font-size: 12px; line-height: 1.45; }
 .ds-legacy .comp-room .org-agenda > p { max-width: 75ch; line-height: 1.5; }
 .ds-legacy .comp-room .award-entry { border-left: 2px solid rgba(180,210,164,.55); }
