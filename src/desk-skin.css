@@ -129,6 +129,17 @@
   border-color: rgba(255, 236, 220, .26);
 }
 .ds-legacy :is(.cc-btn-outline) { background: transparent; }
+/* Club/player names are links, not pills; keep the action affordance without a frame. */
+.ds-legacy .comp-room .comp-board th[data-col="club"] .guide-jump,
+.ds-legacy .contract-room table[data-tl-table="cards"] td[data-col="name"] > button,
+.ds-legacy .contract-room .sq-list > div > button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ds-legacy .contract-room table[data-tl-table="cards"] td[data-col="name"] > button,
+.ds-legacy .contract-room .sq-list > div > button { padding-inline: 0; }
 .ds-legacy :is(.cc-btn.is-primary, .cc-btn-primary, .is-primary, .cc-btn[aria-pressed="true"]) {
   background: linear-gradient(96deg, #a8111d, var(--ds-red) 62%, #f0313d);
   border-color: transparent;

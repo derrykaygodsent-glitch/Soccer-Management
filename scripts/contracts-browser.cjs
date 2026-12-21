@@ -30,8 +30,18 @@ async function check(browser,url,width,height){
     assert.ok(metrics.agendas.length>=1&&metrics.agendas.every(a=>a.scrollWidth<=a.width+1),`Agenda overflow at ${width}px: ${JSON.stringify(metrics.agendas)}`);
     if(width>=1200){assert.ok(metrics.width>1130,`Contracts should fill desktop width, got ${metrics.width}px`);assert.ok(metrics.agendas[0].width>1100,`Expiry queue should expand on desktop, got ${metrics.agendas[0].width}px`);assert.equal(metrics.agendas[0].maxWidth,'none');}
     if(process.env.CONTRACT_SCREENSHOTS)await page.screenshot({path:path.join(process.env.CONTRACT_SCREENSHOTS,`contracts-${width}.png`)});
-    await room.getByRole('button',{name:squad[0].name,exact:true}).click();
+    const playerName=room.locator('table[data-tl-table=cards] td[data-col=name] > button').first();
+    const nameFrame=await playerName.evaluate(el=>({border:getComputedStyle(el).borderTopWidth,background:getComputedStyle(el).backgroundColor}));
+    assert.equal(nameFrame.border,'0px');assert.equal(nameFrame.background,'rgba(0, 0, 0, 0)');
+    const freeName=room.locator('.sq-list > div > button').first();
+    if(await freeName.count())assert.equal(await freeName.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+    await playerName.click();
     await page.locator('.rec-box').getByRole('heading',{name:new RegExp(`${squad[0].name}.*contract desk`)}).waitFor();
+    await page.locator('#homeNav [data-hc-open="league"]').evaluate(el=>el.click());
+    const clubName=page.locator('.comp-room .comp-board th[data-col="club"] .guide-jump').first();
+    await clubName.waitFor();
+    const clubFrame=await clubName.evaluate(el=>({border:getComputedStyle(el).borderTopWidth,background:getComputedStyle(el).backgroundColor}));
+    assert.equal(clubFrame.border,'0px');assert.equal(clubFrame.background,'rgba(0, 0, 0, 0)');
     assert.deepEqual(errors,[]);
     console.log(`${width}×${height}: contract workspace width, expiry records and player navigation passed`);
   }finally{await page.close();}
