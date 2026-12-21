@@ -8,7 +8,7 @@ const W=require('../src/manager-life'), Dynamics=require('../src/team-dynamics')
 const save=W.create({name:'Ama Mensah',age:30,gender:'Female',nation:'Ghana',job:'Community coach',marital:'Single',children:[],face:'Oval',skin:'Brown',path:'found'},'development-daily-demo');
 const club='Asante Kotoko';
 save.club={name:club,owner:false,appointed:0};save.day=35;W.activate(save);
-const players=W.pool.filter(p=>p.club===club), victor=players.find(p=>p.name==='Victor Eletu'), rockson=players.find(p=>p.name==='Rockson Yeboah');
+const players=W.pool.filter(p=>p.club===club), [victor,rockson]=players;
 save.roster=players.map(p=>p.id);
 save.playerGrowth={[victor.id]:{attrs:{passing:1,firstTouch:1},log:[{day:34,attribute:'passing',delta:1,staff:'Kwame Owusu',source:'Youth development coach'},{day:18,attribute:'firstTouch',delta:1,staff:'Kwame Owusu',source:'Youth development coach'}]}};
 save.staffGrowth={[victor.id]:{sessions:8,points:1}};
@@ -38,6 +38,7 @@ async function check(browser,url,width,height){
     await screen.getByText('186',{exact:true}).waitFor();
     await screen.getByText('Build sharpness',{exact:true}).waitFor();
     assert.ok(await screen.evaluate(el=>el.clientWidth>0&&el.scrollWidth<=el.clientWidth+1));
+    if(width>=1200){const size=await screen.evaluate(el=>({width:el.getBoundingClientRect().width,maxWidth:getComputedStyle(el).maxWidth,focus:el.querySelector('.dvx-focus').getBoundingClientRect().width}));assert.equal(size.maxWidth,'none');assert.ok(size.width>1130,`Player Development should fill desktop width, got ${size.width}px`);assert.ok(size.focus>700,`Player focus should expand with the page, got ${size.focus}px`);}
     assert.ok(await screen.locator('.dvx-heading').evaluate(el=>getComputedStyle(el,'::before').backgroundImage.includes('data:image/webp;base64,')));
     if(process.env.DEVELOPMENT_SCREENSHOTS)await page.screenshot({path:path.join(process.env.DEVELOPMENT_SCREENSHOTS,`development-modern-${width}.png`)});
     const button=screen.getByRole('button',{name:new RegExp(rockson.name)});

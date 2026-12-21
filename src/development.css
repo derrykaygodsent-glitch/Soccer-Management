@@ -1,5 +1,5 @@
 /* Player development: a daily worklist beside the active player's progress. */
-.dvx{width:100%;max-width:1130px;margin:auto;container-type:inline-size;--ink:#eef4ff;--mute:#aabbd1;--edge:#2c3d54;--blue:#a1c8ff;--base:#101b2b;color:var(--ink);overflow-wrap:anywhere}
+.dvx{width:100%;max-width:none;min-width:0;box-sizing:border-box;margin:0;container-type:inline-size;--ink:#eef4ff;--mute:#aabbd1;--edge:#2c3d54;--blue:#a1c8ff;--base:#101b2b;color:var(--ink);overflow-wrap:anywhere}
 .dvx-heading{position:relative;display:flex;align-items:center;min-height:116px;border:1px solid var(--edge);border-radius:10px;padding:12px 20px;background:#111d2f;overflow:hidden}
 .dvx-heading:before{content:'';position:absolute;inset:0 0 0 auto;width:65%;background:linear-gradient(90deg,#111d2f 2%,#111d2f60 40%,#08132128),url('data:image/webp;base64,{{DEVELOPMENT_ANALYSIS}}') center 48%/cover}
 .dvx-heading>div{position:relative}.dvx-label{display:block;text-transform:uppercase;letter-spacing:.12em;color:#a9caff;font-size:.66rem;font-weight:800}
