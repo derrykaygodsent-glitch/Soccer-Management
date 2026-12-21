@@ -50,6 +50,7 @@ async function check(browser,url,width,height){
     const size=await cover.boundingBox();
     assert.ok(size.height<=160,`cover is ${size.height}px high`);
     assert.equal(await room.evaluate(el=>el.scrollWidth-el.clientWidth),0);
+    if(width>=1200){const size=await room.evaluate(el=>({width:el.getBoundingClientRect().width,maxWidth:getComputedStyle(el).maxWidth,work:el.querySelector('.sd-work').getBoundingClientRect().width}));assert.equal(size.maxWidth,'none');assert.ok(size.width>1080,`Squad Dynamics should fill desktop width, got ${size.width}px`);assert.ok(size.work>1080,`Squad Dynamics view should use desktop width, got ${size.work}px`);}
     const nav=room.getByRole('navigation',{name:'Squad Dynamics views'});
     const tab=name=>nav.getByRole('button',{name,exact:true});
     await room.getByRole('heading',{name:'Conversations',exact:true}).waitFor();
