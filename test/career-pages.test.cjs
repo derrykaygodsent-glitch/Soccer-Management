@@ -138,14 +138,22 @@ test('Dynamics says when there are no concerns and leaves player detail to its o
 test('Dynamics hierarchy uses captaincy appointments and relationship filters do not change career data',()=>{
   const state={...career,armband:['p2','p4','gone']}, original=JSON.stringify(state);
   const hierarchy=g.TLDynamics.render(state,pool,false,{tab:'hierarchy'});
-  a.match(hierarchy,/aria-label="Squad leadership hierarchy"/);
-  a.match(hierarchy,/<details class="sd-squad-tier">/);
-  a.match(hierarchy,/<small>Captain<\/small><b>Haru Vale/);
-  a.match(hierarchy,/<small>Third in line<\/small><b>Not assigned/);
+  a.match(hierarchy,/aria-label="Squad influence pyramid"/);
+  a.match(hierarchy,/data-tier="leaders"[\s\S]*data-tier="most"[\s\S]*data-tier="influential"/);
+  a.match(hierarchy,/<span class="sd-rank">Captain<\/span><div><b>Haru Vale/);
+  a.match(hierarchy,/Most influential/);
+  a.match(hierarchy,/Influential/);
+  a.doesNotMatch(hierarchy,/<details|<summary/);
+  a.equal((hierarchy.match(/class="sd-pyramid-tier[^"]*" data-tier=/g)||[]).length,3);
   const relationships=g.TLDynamics.render(state,pool,false,{tab:'relationships',player:'p2'});
   a.match(relationships,/value="p2" selected/);
   a.match(relationships,/sd-topic">Friction/);
   a.doesNotMatch(relationships,/sd-topic">Friends/);
+  a.match(relationships,/share training or match minutes/);
+  const noLinks=g.TLDynamics.render({...state,dressing:null},pool,false,{tab:'relationships'});
+  a.match(noLinks,/No link means no direct interaction has been recorded yet/);
+  a.equal((noLinks.match(/class="sd-link-list"[\s\S]*?<\/ul>/)?.[0].match(/<li>/g)||[]).length,pool.length);
+  a.doesNotMatch(noLinks,/<details|<summary/);
   const concerns=g.TLDynamics.render(state,pool,false,{tab:'concerns'});
   a.match(concerns,/Player mood and settling/);
   a.equal(JSON.stringify(state),original);
