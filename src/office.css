@@ -2188,3 +2188,57 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .gov-tabs button{font-family:var(--tl-head);font-size:13px;padding:8px 14px;min-height:36px;border:1px solid #44393d;border-radius:6px;background:transparent;color:#a7959a;cursor:pointer}
 .gov-tabs button[aria-pressed="true"]{color:#efe6da;border-color:#8a7a7f;background:#241a1e;box-shadow:inset 0 -2px 0 var(--ui-attention)}
 .gov-tabs button:hover{color:#efe6da}
+
+
+/* Boardroom visual pass — make the valuation, people and decisions read as distinct layers.
+   Deliberately leaves all existing headings and wording intact. */
+.life-desk:has(.board-equity)>.org{display:grid;gap:12px}
+.life-desk:has(.board-equity)>.org>.org-cover{min-height:112px;border:1px solid #443235;background:#21171a}
+.life-desk:has(.board-equity)>.org>.org-cover>div{padding:14px 18px}
+.life-desk:has(.board-equity) .board-equity{display:grid;gap:10px;padding:12px;border:1px solid #443235;border-radius:14px;background:linear-gradient(145deg,#21171a,#1b1416 75%)}
+.life-desk:has(.board-equity) .board-equity>header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;min-height:0;padding:13px 16px;border:1px solid #4a3438;border-radius:11px;background:radial-gradient(ellipse at 94% 4%,#d7283422,transparent 34%),linear-gradient(110deg,#281b1f,#21171a)}
+.life-desk:has(.board-equity) .board-equity>header>small{grid-column:1/-1;color:#ff777d;font-weight:800;letter-spacing:.13em}
+.life-desk:has(.board-equity) .board-equity>header>h3{grid-column:1;grid-row:2;margin:0;color:#f4e9df;font-size:14px}
+.life-desk:has(.board-equity) .board-equity>header>strong{grid-column:2;grid-row:2/4;color:#fff4e9;font-size:clamp(24px,3vw,34px);line-height:1;letter-spacing:-.035em;text-align:right;font-variant-numeric:tabular-nums}
+.life-desk:has(.board-equity) .board-equity>header>p{grid-column:1;grid-row:3;max-width:68ch;margin:2px 0 0;color:#d3c2b5;font-size:12px;line-height:1.45}
+.life-desk:has(.board-equity) .board-equity>details{margin:0;padding:0 12px;border:1px solid #382a2d;border-radius:9px;background:#1b1416}
+.life-desk:has(.board-equity) .board-equity>details>summary{padding:8px 0;color:#e5d5c8;font-weight:700}
+.life-desk:has(.board-equity) .br-register{margin:0;padding:11px;border:1px solid #3d2d30;border-radius:11px;background:#1c1417}
+.life-desk:has(.board-equity) .br-register .br-head{align-items:center;margin:0 0 9px;padding:0 0 8px;border-bottom:1px solid #ffffff12}
+.life-desk:has(.board-equity) .br-register .br-range{margin:2px 0 0;color:#bca99a;font-size:11px}
+.life-desk:has(.board-equity) .br-table tbody tr[aria-selected="true"]{background:#302125;box-shadow:inset 2px 0 #e34b54}
+.life-desk:has(.board-equity) .br-table tbody tr[aria-selected="true"]>th button{color:#fff2e8}
+.life-desk:has(.board-equity) .br-pane{padding:12px;border:1px solid #493538;border-radius:10px;background:linear-gradient(145deg,#261b1e,#1c1417)}
+.life-desk:has(.board-equity) .br-pane>small{color:#ff777d;font-weight:800;letter-spacing:.12em}
+.life-desk:has(.board-equity) .br-pane>h3{margin:3px 0;color:#f5eade;font-size:17px}
+.life-desk:has(.board-equity) .br-facts{margin:8px 0;padding:7px 9px;border-radius:8px;background:#171113}
+.life-desk:has(.board-equity) .br-facts>div{padding:4px 0;border-bottom:1px solid #ffffff0d}
+.life-desk:has(.board-equity) .br-facts>div:last-child{border-bottom:0}
+.life-desk:has(.board-equity) .br-facts dd{font-variant-numeric:tabular-nums}
+.life-desk:has(.board-equity) .br-loans{padding:12px;border:1px solid #3d2d30;border-radius:11px;background:#1c1417}
+.life-desk:has(.board-equity) .br-loans>h3{margin:0 0 7px;color:#f1e5d9;font-size:15px}
+.life-desk:has(.board-equity) .br-loan-facts{padding:7px 10px;border-radius:8px;background:#171113}
+.life-desk:has(.board-equity) .br-lend-row{padding:8px 0;border-bottom:1px solid #ffffff12}
+.life-desk:has(.board-equity) .board-equity:has(>button[data-life="boardDividend"])>h3{margin:2px 0 0;padding-top:11px;border-top:1px solid #ffffff18;color:#ff777d;font-size:15px}
+.life-desk:has(.board-equity) .board-equity:has(>button[data-life="boardDividend"])>h3~p{max-width:86ch;margin:0;color:#d3c2b5;font-size:12px;line-height:1.5}
+.life-desk:has(.board-equity) .board-equity>button[data-life="boardDividend"]{justify-self:start;min-height:40px;padding:8px 14px;border-color:#d83b45;background:#a92530;color:#fff4eb;font-size:12px;font-weight:800;box-shadow:0 5px 16px #0003}
+.life-desk:has(.board-equity) .board-equity>button[data-life="boardDividend"]:hover:not(:disabled){border-color:#ff7d83;background:#c52b38;transform:translateY(-1px)}
+.life-desk:has(.board-equity) .board-equity>button[data-life="boardDividend"]:disabled{border-color:#473638;background:#241a1d;color:#98857c;box-shadow:none}
+.life-desk:has(.board-equity) .org-agenda{border-color:#403034;background:linear-gradient(145deg,#201619,#1b1416)}
+.life-desk:has(.board-equity) .org-agenda.br-wage{border-top:2px solid #8b343d}
+.life-desk:has(.board-equity) .org-agenda.br-wage>h3{font-size:17px}
+.life-desk:has(.board-equity) .br-minutes{border-radius:8px;overflow:hidden}
+.life-desk:has(.board-equity) .br-minutes tbody tr:nth-child(even){background:#ffffff05}
+.life-desk:has(.board-equity) .org button:focus-visible{outline:2px solid #ff777d;outline-offset:2px}
+@media(max-width:720px){
+  .life-desk:has(.board-equity)>.org{gap:9px}
+  .life-desk:has(.board-equity)>.org>.org-cover{min-height:0}
+  .life-desk:has(.board-equity) .board-equity{gap:8px;padding:8px;border-radius:11px}
+  .life-desk:has(.board-equity) .board-equity>header{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:9px 10px}
+  .life-desk:has(.board-equity) .board-equity>header>strong{font-size:clamp(20px,6vw,27px)}
+  .life-desk:has(.board-equity) .board-equity>header>p{font-size:.74rem}
+  .life-desk:has(.board-equity) .br-register{padding:8px;border-radius:9px}
+  .life-desk:has(.board-equity) .br-pane{border-radius:8px}
+  .life-desk:has(.board-equity) .br-loans{padding:9px;border-radius:9px}
+  .life-desk:has(.board-equity) .board-equity>button[data-life="boardDividend"]{width:100%;justify-content:center}
+}
