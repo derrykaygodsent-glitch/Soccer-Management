@@ -1249,7 +1249,7 @@ button.world-entity-link:focus-visible,button.guide-inline-link:focus-visible,bu
 @media(max-width:640px){.br-loan-facts{grid-template-columns:minmax(0,1fr)}}
 
 /* A compact dressing-room entrance and dedicated views for the people inside. */
-.squad-dynamics{--sd-rule:#503c33;--sd-ink:#faf0e8;--sd-muted:#cbbab0;--sd-focus:#ffd19c;width:100%;max-width:none;min-width:0;margin:0;color:var(--sd-ink);container-type:inline-size}
+.squad-dynamics{--sd-rule:#503c33;--sd-ink:#faf0e8;--sd-muted:#cbbab0;--sd-focus:#ffd19c;width:100%;max-width:none;min-width:0;margin:0;color:var(--sd-ink);background:#100b0d;container-type:inline-size}
 .squad-dynamics :is(h2,h3,p,ul){margin:0}.squad-dynamics ul{list-style:none;padding:0}
 .squad-dynamics .dyn-dressing-cover{min-height:108px;align-items:center}.squad-dynamics .dyn-dressing-cover>div{padding:12px 18px}.squad-dynamics .dyn-dressing-cover p{font-size:.78rem;color:#eaddd2}.squad-dynamics .dyn-dressing-cover h2{font-size:clamp(1.55rem,3.4cqi,2.35rem);line-height:1.08}
 .squad-dynamics .sd-room-scene{overflow:hidden;border:1px solid #594337;border-radius:6px;background:#221713}.squad-dynamics .sd-room-scene .dyn-dressing-cover{border:0;border-radius:0;box-shadow:none}
