@@ -21,9 +21,9 @@ test('the Season Book index picks a sealed season and keeps the rest in the docu
   assert.match(html,/data-sb-season="2025" hidden/,'other seasons stay in the document, hidden');
   /* Disclosures render expanded (the standing contract), but only the picked season
      is in the document as visible content. */
-  assert.match(html,/<details open><summary>Results · 2 matches/);
+  assert.match(html,/<details open><summary>Match results · 2 matches/);
   assert.doesNotMatch(html,/data-sb-season="2025"><small>SEALED/,'only the picked season renders its block open');
-  assert.match(html,/Retired players · Ghana/);
+  assert.match(html,/Retirements · Ghana/);
   assert.match(html,/Legend · GK · 38 · Asante Kotoko/);
 });
 

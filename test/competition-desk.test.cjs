@@ -32,11 +32,25 @@ test('the bar carries the picker, the seven views and the atlas', () => {
   assert.match(bar, /data-offline-status/, 'and the offline line is kept, small, in the bar');
 });
 
-test('the standings stay a sortable table with every column', () => {
+test('the standings stay a sortable table with every column and a clear explanation', () => {
   assert.match(room, /<table data-sort-table="standings" data-tl-table="cards" data-tl-layout="table">/, 'sorting is kept');
   assert.match(room, /\['#', 'Club', 'GP', 'W', 'D', 'L', 'GS', 'GC', 'GD', 'Pts', 'Last five'\]/, 'all eleven columns are still there');
+  assert.match(room, /class="comp-panel-dek">Every club’s record at a glance/, 'the page tells the manager what the table contains');
+  assert.match(room, /class="comp-count">\$\{field\.rows\.length\} clubs/, 'the table shows its scope');
   assert.doesNotMatch(room, /<div class="comp-board"><header>/, 'the panel no longer repeats the band');
   assert.match(room, /class="comp-scroll" tabindex="0"/, 'and a phone can still scroll every statistic');
+});
+
+test('competition navigation uses descriptive section names', () => {
+  assert.match(room, /\['Table', 'Standings'\]/);
+  assert.match(room, /\['Players', 'Player stats'\]/);
+  assert.match(room, /\['Bench', 'Manager directory'\]/);
+  assert.match(room, /\['Book', 'Season archive'\]/);
+  assert.match(room, /\['Bench', 'Manager directory'\]/);
+  assert.match(room, /\['Honours', 'Honours'\]/);
+  assert.match(room, /'Association records' : major \? 'Premier League'/, 'the hero context changes for archive views');
+  assert.match(room, /class="comp-panel-dek">Browse the season round by round/);
+  assert.match(room, /class="comp-panel-dek">Rank players by goals, assists or goalkeeper clean sheets/);
 });
 
 test('a cup is a card with group grids and paged rounds', () => {

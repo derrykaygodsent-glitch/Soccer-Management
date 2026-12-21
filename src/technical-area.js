@@ -29,7 +29,7 @@ function render(s, n) {
     </article>`;
   }).join('');
   return `<section class="dugouts">
-    <header class="cup-hero">${art('briefing')}<div><small>${e(n)}　 /　 Technical area</small><h2>In the dugout</h2><p>${list.length} clubs · ${(() => { const open = list.filter(c => !office(s, c, n, list).coach).length; return open ? `${open} without a permanent manager` : 'every club has a manager'; })()}</p></div></header>
+    <header class="cup-hero">${art('briefing')}<div><small>${e(n)}　 /　 MANAGER DIRECTORY</small><h2>Managers &amp; boards</h2><p>Compare each club’s manager, tactical approach, board target and available budget. Open a history to see previous appointments.</p><div class="cup-summary"><span><b>${list.length}</b> clubs</span><span><b>${list.filter(c => !office(s, c, n, list).coach).length}</b> vacancies</span></div></div></header>
     <div class="dugout-grid" data-wire-stream="dugouts" data-wire-key="dugouts:${e(n)}" data-wire-size="12" data-wire-size-phone="8" data-wire-noun="clubs">${rows}</div>
   </section>`;
 }

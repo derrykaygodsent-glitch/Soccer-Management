@@ -741,3 +741,176 @@
   .ds-legacy .comp-room .comp-tabs button,
   .ds-legacy .comp-room .comp-board tbody tr { transition: none; }
 }
+
+/* Competition 2.0: a football editorial hierarchy, with the meaning of each view up front. */
+.ds-legacy .comp-room .comp-bar {
+  padding: 10px;
+  border: 1px solid rgba(255,236,220,.12);
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(38,57,40,.32), rgba(255,236,220,.025) 58%);
+}
+.ds-legacy .comp-room .comp-tabs { gap: 8px 12px; }
+.ds-legacy .comp-room .comp-tabs-main { gap: 5px; }
+.ds-legacy .comp-room .comp-tabs-records { gap: 5px; }
+.ds-legacy .comp-room .comp-tabs button {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  white-space: normal;
+  line-height: 1.15;
+}
+.ds-legacy .comp-room .comp-tabs-main button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--nation) 50%, transparent);
+  background: color-mix(in srgb, var(--nation) 16%, #201719);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nation) 10%, transparent);
+}
+.ds-legacy .comp-room .comp-tabs-records button[aria-pressed="true"] {
+  border-color: rgba(255,193,141,.4);
+  background: rgba(255,193,141,.12);
+  box-shadow: inset 0 0 0 1px rgba(255,193,141,.08);
+}
+.ds-legacy .comp-room :is(.comp-board, .comp-fixtures, .cup-circuit, .dugouts, .org) {
+  border-color: rgba(255,236,220,.13);
+  background: linear-gradient(155deg, #21191a 0%, #181315 72%);
+  box-shadow: 0 16px 36px rgba(0,0,0,.16), inset 0 1px rgba(255,236,220,.035);
+}
+.ds-legacy .comp-room .comp-panel-head { align-items: center; gap: 8px 16px; }
+.ds-legacy .comp-room .comp-panel-head > div { min-width: 0; }
+.ds-legacy .comp-room .comp-panel-head h3 { margin-top: 3px; font-size: clamp(18px,2vw,22px); }
+.ds-legacy .comp-room .comp-kicker,
+.ds-legacy .comp-room .org-cover small,
+.ds-legacy .comp-room .cup-hero small {
+  color: #b4d2a4;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+.ds-legacy .comp-room .comp-panel-dek {
+  max-width: 68ch;
+  margin: 5px 0 0;
+  color: #b8aaa0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ds-legacy .comp-room .comp-count {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border: 1px solid rgba(255,236,220,.12);
+  border-radius: 999px;
+  background: rgba(255,236,220,.035);
+  color: var(--ds-soft);
+  font-size: 11px;
+  font-weight: 700;
+}
+.ds-legacy .comp-room .comp-standings { padding: 17px; }
+.ds-legacy .comp-room .comp-standings .comp-scroll {
+  margin-top: 14px;
+  border: 1px solid rgba(255,236,220,.085);
+  border-radius: 11px;
+  background: rgba(0,0,0,.13);
+}
+.ds-legacy .comp-room .comp-standings thead th { color: #c6b8a8; }
+.ds-legacy .comp-room .comp-standings tbody tr:not(.tier-heading):nth-child(even) { background: rgba(255,236,220,.018); }
+.ds-legacy .comp-room .comp-standings tbody td[data-col="pts"] { color: #f0d49c; font-weight: 850; }
+.ds-legacy .comp-room .comp-standings td.top { box-shadow: inset 3px 0 #a7d78e; }
+.ds-legacy .comp-room .comp-standings td.low { box-shadow: inset 3px 0 #d58a76; }
+.ds-legacy .comp-room .comp-table-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 15px;
+  margin: 11px 1px 0;
+  color: var(--ds-soft);
+  font-size: 11px;
+}
+.ds-legacy .comp-room .comp-table-note > span { display: inline-flex; align-items: center; gap: 6px; }
+.ds-legacy .comp-room .comp-table-note small { flex: 1 1 260px; color: var(--ds-mute); line-height: 1.45; }
+.ds-legacy .comp-room .zone-dot { width: 8px; height: 8px; border-radius: 50%; background: #a7d78e; }
+.ds-legacy .comp-room .zone-tail { background: #d58a76; }
+.ds-legacy .comp-room .comp-fixtures .comp-panel-head { padding-bottom: 12px; }
+.ds-legacy .comp-room .comp-fixtures .fix-filters { padding: 12px 0; }
+.ds-legacy .comp-room .fix-filters button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--nation) 46%, transparent);
+  background: color-mix(in srgb, var(--nation) 16%, #201719);
+  color: var(--ds-ink);
+}
+.ds-legacy .comp-room .comp-metrics button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--nation) 46%, transparent);
+  background: color-mix(in srgb, var(--nation) 16%, #201719);
+  color: var(--ds-ink);
+}
+.ds-legacy .comp-room .lead-filters {
+  padding: 11px;
+  border: 1px solid rgba(255,236,220,.09);
+  border-radius: 11px;
+  background: rgba(255,236,220,.025);
+}
+.ds-legacy .comp-room .cup-hero {
+  min-height: 142px;
+  padding: 18px;
+  border: 1px solid rgba(255,236,220,.1);
+  border-left: 3px solid #b4d2a4;
+  border-radius: 13px;
+}
+.ds-legacy .comp-room .cup-hero h2 { margin: 5px 0; font-size: clamp(22px,3vw,30px); letter-spacing: -.035em; }
+.ds-legacy .comp-room .cup-hero p { max-width: 66ch; margin: 5px 0 0; color: #ded0c4; font-size: 12px; line-height: 1.45; }
+.ds-legacy .comp-room .cup-summary { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.ds-legacy .comp-room .cup-summary span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255,236,220,.14);
+  border-radius: 999px;
+  background: rgba(16,12,13,.32);
+  color: #e3d6ca;
+  font-size: 10px;
+}
+.ds-legacy .comp-room .cup-summary b { color: #d5e7c6; font-size: 12px; }
+.ds-legacy .comp-room .cup-card { padding: 14px; }
+.ds-legacy .comp-room .cup-card > header { gap: 8px; align-items: baseline; }
+.ds-legacy .comp-room .cup-card > header h3 { font-size: 16px; }
+.ds-legacy .comp-room .cup-meta { display: flex; flex-wrap: wrap; gap: 5px 9px; color: var(--ds-mute); font-size: 11px; line-height: 1.4; }
+.ds-legacy .comp-room .cup-meta span:first-child { color: #d7c5b4; font-weight: 750; }
+.ds-legacy .comp-room .org-cover { padding: 16px 18px; }
+.ds-legacy .comp-room .org-cover p { max-width: 65ch; margin: 5px 0 0; color: #dfd1c6; font-size: 12px; line-height: 1.45; }
+.ds-legacy .comp-room .org-agenda > p { max-width: 75ch; line-height: 1.5; }
+.ds-legacy .comp-room .award-entry { border-left: 2px solid rgba(180,210,164,.55); }
+.ds-legacy .comp-room .dugout-row { padding: 13px; }
+.ds-legacy .comp-room .dugout-row header { padding-bottom: 7px; border-bottom: 1px solid rgba(255,236,220,.08); }
+.ds-legacy .comp-room .sb-season { border-top: 2px solid rgba(180,210,164,.38); }
+@media (max-width: 1099px) {
+  .ds-legacy .comp-room .comp-tabs-records { flex: 1 1 100%; }
+}
+@media (max-width: 520px) {
+  .ds-legacy .comp-room .comp-tabs-main,
+  .ds-legacy .comp-room .comp-tabs-records { width: 100%; }
+  .ds-legacy .comp-room .comp-tabs-main button { flex: 1 1 42%; }
+  .ds-legacy .comp-room .comp-tabs-records button { flex: 1 1 35%; }
+  .ds-legacy .comp-room .comp-tabs-label { flex: 1 1 100%; }
+  .ds-legacy .comp-room .comp-standings { padding: 11px; }
+  .ds-legacy .comp-room .cup-summary { gap: 5px; }
+}
+
+/* Final fit-and-finish from the browser review: use the whole canvas for match lists,
+   awards and player rankings instead of inheriting legacy reading-width limits. */
+.ds-legacy .comp-room .comp-fixtures > .fix-list { width: 100%; max-width: none; }
+.ds-legacy .comp-room .comp-fixtures > .fix-list .fix-row { width: 100%; }
+.ds-legacy .comp-room .honours-room > :is(.org-agenda, details) { grid-column: 1 / -1; max-width: none; }
+.ds-legacy .comp-room .comp-leaders {
+  color: var(--ds-ink);
+  background: transparent;
+}
+.ds-legacy .comp-room .comp-leaders tbody tr { background: transparent; }
+.ds-legacy .comp-room .comp-leaders tbody tr:nth-child(even) { background: rgba(255,236,220,.025); }
+.ds-legacy .comp-room .comp-leaders :is(td, th) { border-bottom-color: rgba(255,236,220,.08); }
+.ds-legacy .comp-room .comp-leaders thead th { color: #c8b8aa; }
+.ds-legacy .comp-room .comp-leaders td[data-col="rank"] { background: rgba(255,236,220,.035); }
+.ds-legacy .comp-room .comp-leaders td[data-col="value"] { color: #d5e7c6; }
+.ds-legacy .comp-room .comp-leaders th[data-col="name"] button { color: var(--ds-ink); }
+.ds-legacy .comp-room .honours-room .award-grid { grid-template-columns: repeat(auto-fit, minmax(min(270px,100%), 1fr)); gap: 10px; }
+.ds-legacy .comp-room .honours-room .award-entry { min-height: 74px; padding: 11px 13px; }
+.ds-legacy .comp-room .comp-code { white-space: nowrap; }
+@media (max-width: 520px) {
+  .ds-legacy .comp-room .comp-code { font-size: 9px; padding: 4px 6px; }
+}
